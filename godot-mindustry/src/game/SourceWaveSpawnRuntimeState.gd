@@ -322,3 +322,70 @@ static func _item_stacks_equal(a: Variant, b: Variant) -> bool:
 	if not (a is Dictionary) or not (b is Dictionary):
 		return false
 	return str(a.get("item", "")) == str(b.get("item", "")) and int(a.get("amount", 0)) == int(b.get("amount", 0))
+
+# SpawnGroup.hashCode() (N2496).
+# SpawnGroup.hashCode() (SpawnGroup.java:193-195): `return
+# Arrays.hashCode(new Object[]{type, end, begin, spacing, max,
+# unitScaling, shields, shieldScaling, unitAmount, effect,
+# items});` -- result = 1, then result = 31 * result + (e ==
+# null ? 0 : e.hashCode()) per element, in exactly that
+# 11-field order, with 32-bit signed wraparound on every
+# step. The 8 primitive elements hash exactly: an int is
+# itself; a float is Float.hashCode() = Float.floatToIntBits
+# (NaN canonicalizes to 0x7fc00000, -0.0f and 0.0f have
+# different bits -- see _float32_bits below). The 3 object
+# elements (type, effect, items) have NO hashCode() override
+# in Java, so their element hash is the JVM identity hash,
+# which cannot be recomputed from a content name: it arrives
+# as a precomputed input (null input = null object = 0
+# contribution, exactly as Arrays.hashCode does for null).
+# shields/shieldScaling ARE hashed here although toString
+# (N2492) does not print them. Upstream wart, kept as-is:
+# equals (N2457) compares type/effect by content NAME while
+# hashCode uses identity, so two groups that are equal per
+# N2457 can still have different hashCodes -- this function
+# ports the Java behavior, it does not "fix" the contract.
+# The group arrives as the N2457 Dictionary model (camelCase
+# keys unitScaling/unitAmount; items is the {"item", "amount"}
+# Dictionary or null); missing keys fall back to this file's
+# SPAWN_GROUP_*_DEFAULT constants, exactly as equals does.
+# GDScript ints are 64-bit, so 31 * result + hash never
+# overflows in GD -- _java_int32 wraps every step back to
+# the signed int32 range Java would have produced.
+static func source_spawn_group_hash_code_state(group: Dictionary, type_hash: Variant, effect_hash: Variant, items_hash: Variant) -> Dictionary:
+	var result: int = 1
+	result = _java_int32(31 * result + (0 if type_hash == null else int(type_hash)))
+	result = _java_int32(31 * result + int(group.get("end", SPAWN_GROUP_END_DEFAULT)))
+	result = _java_int32(31 * result + int(group.get("begin", SPAWN_GROUP_BEGIN_DEFAULT)))
+	result = _java_int32(31 * result + int(group.get("spacing", SPAWN_GROUP_SPACING_DEFAULT)))
+	result = _java_int32(31 * result + int(group.get("max", SPAWN_GROUP_MAX_DEFAULT)))
+	result = _java_int32(31 * result + _float32_bits(float(group.get("unitScaling", SPAWN_GROUP_UNIT_SCALING_DEFAULT))))
+	result = _java_int32(31 * result + _float32_bits(float(group.get("shields", 0.0))))
+	result = _java_int32(31 * result + _float32_bits(float(group.get("shieldScaling", 0.0))))
+	result = _java_int32(31 * result + int(group.get("unitAmount", SPAWN_GROUP_UNIT_AMOUNT_DEFAULT)))
+	result = _java_int32(31 * result + (0 if effect_hash == null else int(effect_hash)))
+	result = _java_int32(31 * result + (0 if items_hash == null else int(items_hash)))
+	return {"hash_code": result}
+
+# Java int (32-bit signed) wraparound: mask to the low 32
+# bits, then re-sign them (0x80000000..0xFFFFFFFF are the
+# negative ints).
+static func _java_int32(value: int) -> int:
+	var wrapped: int = value & 0xFFFFFFFF
+	if wrapped >= 0x80000000:
+		wrapped -= 0x100000000
+	return wrapped
+
+# Java Float.hashCode(float) == Float.floatToIntBits(float):
+# the IEEE754 single-precision bit pattern as a signed
+# int32 (-0.0f -> 0x80000000, 0.0f -> 0). NaN is
+# canonicalized to 0x7fc00000 by floatToIntBits, whatever
+# NaN bit pattern the runtime produced, so NaN is handled
+# before the byte pattern is read.
+static func _float32_bits(value: float) -> int:
+	if is_nan(value):
+		return 2143289344
+	var bytes := PackedByteArray()
+	bytes.resize(4)
+	bytes.encode_float(0, value)
+	return bytes.decode_s32(0)

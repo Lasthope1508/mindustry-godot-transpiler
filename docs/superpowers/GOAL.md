@@ -705,6 +705,8 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
     Scene tới Windows theo slice commit ``. Chưa chạy trên Windows Godot.
   - [ ] N2495 `C07TeamCompInFogToProof` — Linux GREEN 2026-11-28 ~22:16 (8 key). First commit: 119e35db.
     Scene tới Windows theo slice commit ``. Chưa chạy trên Windows Godot.
+  - [ ] N2496 `C07SpawnGroupHashCodeProof` — Linux GREEN 2026-11-29 ~00:57 (8 key). First commit: f31fbcdb.
+    Scene tới Windows theo slice commit ``. Chưa chạy trên Windows Godot.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

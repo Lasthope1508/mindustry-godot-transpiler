@@ -191736,6 +191736,86 @@
         "test_reference_graph_and_actual_c07_team_comp_in_fog_to"
       ],
       "runtime_proof": "/root/C07TeamCompInFogToProof"
+    },
+    "source_spawn_group_hash_code_state_input.group": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state",
+      "godot_symbol": "source_spawn_group_hash_code_state_input.group",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.hashCode()",
+      "java_expr": "public class SpawnGroup implements JsonSerializable, Cloneable",
+      "rule": "The SpawnGroup being hashed (SpawnGroup.java:22, `public class SpawnGroup implements JsonSerializable, Cloneable`): a Dictionary with the hashed fields type, end, begin, spacing, max, unitScaling, shields, shieldScaling, unitAmount, effect, items (the N2457 Dictionary model, camelCase keys unitScaling/unitAmount, items as {\"item\": <name>, \"amount\": <int>} or null) -- plus the unhashed spawn, payloads, team fields, which never affect the result.",
+      "tests": [
+        "test_c07_spawn_group_hash_code_registration",
+        "test_all_c07_spawn_group_hash_code_input_evidence_is_exact",
+        "test_spawn_group_hash_code_state",
+        "test_reference_graph_and_actual_c07_spawn_group_hash_code"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupHashCodeProof"
+    },
+    "source_spawn_group_hash_code_state_input.type_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state",
+      "godot_symbol": "source_spawn_group_hash_code_state_input.type_hash",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.hashCode()",
+      "java_expr": "    public UnitType type = UnitTypes.dagger;",
+      "rule": "The precomputed JVM identity hash of the type element (SpawnGroup.java:26, `    public UnitType type = UnitTypes.dagger;`): UnitType has NO hashCode() override, so its element hash is the JVM identity hash, which cannot be recomputed from the content name; null (type is null) contributes 0, exactly as Arrays.hashCode does for a null element.",
+      "tests": [
+        "test_c07_spawn_group_hash_code_registration",
+        "test_all_c07_spawn_group_hash_code_input_evidence_is_exact",
+        "test_spawn_group_hash_code_state",
+        "test_reference_graph_and_actual_c07_spawn_group_hash_code"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupHashCodeProof"
+    },
+    "source_spawn_group_hash_code_state_input.effect_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state",
+      "godot_symbol": "source_spawn_group_hash_code_state_input.effect_hash",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.hashCode()",
+      "java_expr": "    public @Nullable StatusEffect effect;",
+      "rule": "The precomputed JVM identity hash of the effect element (SpawnGroup.java:48, `    public @Nullable StatusEffect effect;`): StatusEffect has NO hashCode() override, so its element hash is the JVM identity hash; null (\"Null to disable\") contributes 0.",
+      "tests": [
+        "test_c07_spawn_group_hash_code_registration",
+        "test_all_c07_spawn_group_hash_code_input_evidence_is_exact",
+        "test_spawn_group_hash_code_state",
+        "test_reference_graph_and_actual_c07_spawn_group_hash_code"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupHashCodeProof"
+    },
+    "source_spawn_group_hash_code_state_input.items_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state",
+      "godot_symbol": "source_spawn_group_hash_code_state_input.items_hash",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.hashCode()",
+      "java_expr": "    public @Nullable ItemStack items;",
+      "rule": "The precomputed JVM identity hash of the items element (SpawnGroup.java:50, `    public @Nullable ItemStack items;`): a single ItemStack, NOT an array, and ItemStack has NO hashCode() override (it overrides equals only), so its element hash is the JVM identity hash; null (\"Null to disable\") contributes 0.",
+      "tests": [
+        "test_c07_spawn_group_hash_code_registration",
+        "test_all_c07_spawn_group_hash_code_input_evidence_is_exact",
+        "test_spawn_group_hash_code_state",
+        "test_reference_graph_and_actual_c07_spawn_group_hash_code"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupHashCodeProof"
+    },
+    "source_spawn_group_hash_code_state_result.hash_code": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state",
+      "godot_symbol": "source_spawn_group_hash_code_state_result.hash_code",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.hashCode()",
+      "java_expr": "        return Arrays.hashCode(new Object[]{type, end, begin, spacing, max, unitScaling, shields, shieldScaling, unitAmount, effect, items});",
+      "rule": "The Java Arrays.hashCode of the 11 fields in Java order (SpawnGroup.java:194): result = 1, then result = 31 * result + element hash per field, with 32-bit signed wraparound; ints hash as themselves, floats via Float.hashCode = floatToIntBits (NaN canonicalizes to 0x7fc00000, -0.0f != 0.0f), null objects contribute 0.",
+      "tests": [
+        "test_c07_spawn_group_hash_code_registration",
+        "test_all_c07_spawn_group_hash_code_input_evidence_is_exact",
+        "test_spawn_group_hash_code_state",
+        "test_reference_graph_and_actual_c07_spawn_group_hash_code"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupHashCodeProof"
     }
   },
   "version": 1

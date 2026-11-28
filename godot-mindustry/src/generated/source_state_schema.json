@@ -265632,6 +265632,74 @@
       },
       "runtime_proof": "/root/C07TeamCompInFogToProof",
       "rule": "Source-backed TeamComp.inFogTo() state from TeamComp.java."
+    },
+    "source_spawn_group_hash_code_state_input": {
+      "status": "active",
+      "owner": "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state",
+      "source_slice": "N2496",
+      "keys": {
+        "group": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "public class SpawnGroup implements JsonSerializable, Cloneable",
+          "rule": "The SpawnGroup being hashed (SpawnGroup.java:22, `public class SpawnGroup implements JsonSerializable, Cloneable`): a Dictionary with the hashed fields type, end, begin, spacing, max, unitScaling, shields, shieldScaling, unitAmount, effect, items (the N2457 Dictionary model, camelCase keys unitScaling/unitAmount, items as {\"item\": <name>, \"amount\": <int>} or null) -- plus the unhashed spawn, payloads, team fields, which never affect the result.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state"
+          ]
+        },
+        "type_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "    public UnitType type = UnitTypes.dagger;",
+          "rule": "The precomputed JVM identity hash of the type element (SpawnGroup.java:26, `    public UnitType type = UnitTypes.dagger;`): UnitType has NO hashCode() override, so its element hash is the JVM identity hash, which cannot be recomputed from the content name; null (type is null) contributes 0, exactly as Arrays.hashCode does for a null element.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state"
+          ]
+        },
+        "effect_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "    public @Nullable StatusEffect effect;",
+          "rule": "The precomputed JVM identity hash of the effect element (SpawnGroup.java:48, `    public @Nullable StatusEffect effect;`): StatusEffect has NO hashCode() override, so its element hash is the JVM identity hash; null (\"Null to disable\") contributes 0.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state"
+          ]
+        },
+        "items_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "    public @Nullable ItemStack items;",
+          "rule": "The precomputed JVM identity hash of the items element (SpawnGroup.java:50, `    public @Nullable ItemStack items;`): a single ItemStack, NOT an array, and ItemStack has NO hashCode() override (it overrides equals only), so its element hash is the JVM identity hash; null (\"Null to disable\") contributes 0.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07SpawnGroupHashCodeProof",
+      "rule": "Source-backed SpawnGroup.hashCode() state from SpawnGroup.java."
+    },
+    "source_spawn_group_hash_code_state_result": {
+      "status": "active",
+      "owner": "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state",
+      "source_slice": "N2496",
+      "keys": {
+        "hash_code": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        return Arrays.hashCode(new Object[]{type, end, begin, spacing, max, unitScaling, shields, shieldScaling, unitAmount, effect, items});",
+          "rule": "The Java Arrays.hashCode of the 11 fields in Java order (SpawnGroup.java:194): result = 1, then result = 31 * result + element hash per field, with 32-bit signed wraparound; ints hash as themselves, floats via Float.hashCode = floatToIntBits (NaN canonicalizes to 0x7fc00000, -0.0f != 0.0f), null objects contribute 0.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07SpawnGroupHashCodeProof",
+      "rule": "Source-backed SpawnGroup.hashCode() state from SpawnGroup.java."
     }
   },
   "version": 1

@@ -123192,6 +123192,38 @@
         "FogControl.isVisible(Team, float, float) (FogControl.java:113-115) is the callee, NOT ported: its result arrives as the precomputed is_visible input -- the isVisibleTile lookup (FogControl.java:117-124: fog off / team null / team.isAI() -> true, no data -> false, else the discovered bit with a clamp) lives in a later slice and is never re-implemented here; this slice only negates the precomputed value when the teams differ, and never consults it when team == viewer (short-circuit &&).",
         "TeamComp.inFogTo() Windows Godot proof -- debt in GOAL.md section 5: the N2495 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2496": {
+      "status": "done",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_class": "mindustry.game.SpawnGroup",
+      "java_method": "SpawnGroup.hashCode()",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state",
+      "exact_exprs": [
+        "    public int hashCode(){",
+        "        return Arrays.hashCode(new Object[]{type, end, begin, spacing, max, unitScaling, shields, shieldScaling, unitAmount, effect, items});"
+      ],
+      "source_symbols": [
+        "source_spawn_group_hash_code_state_input.group",
+        "source_spawn_group_hash_code_state_input.type_hash",
+        "source_spawn_group_hash_code_state_input.effect_hash",
+        "source_spawn_group_hash_code_state_input.items_hash",
+        "source_spawn_group_hash_code_state_result.hash_code"
+      ],
+      "tests": [
+        "test_c07_spawn_group_hash_code_registration",
+        "test_all_c07_spawn_group_hash_code_input_evidence_is_exact",
+        "test_spawn_group_hash_code_state",
+        "test_reference_graph_and_actual_c07_spawn_group_hash_code"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupHashCodeProof",
+      "deferred_exprs": [
+        "SpawnGroup.copy() (SpawnGroup.java:173-179, clone-based shallow copy) is NOT in this slice: it belongs to its own slice (backup A of the C8 batch 3); hashCode only reads the 11 listed fields and never clones.",
+        "SpawnGroup.read(Json, JsonValue) / write(Json) (SpawnGroup.java:112-155, JSON serialization with content lookup) are NOT in this slice: serialization belongs to later slices; hashCode is a pure in-memory computation.",
+        "The unhashed fields spawn (:44), payloads (:46) and team (:52) are deliberately NOT in the hash: Arrays.hashCode is called with exactly the 11 listed fields (SpawnGroup.java:194), the same set equals (N2457) compares; spawn/payloads/team behavior belongs to other slices.",
+        "UnitType/StatusEffect/ItemStack have NO hashCode() override in Java (verified by grep: only SpawnGroup.java itself declares hashCode) -- their element hash is the JVM identity hash, which arrives here as a precomputed input (null input = null object = 0); there is no GD function to port for them, and the hash must never be invented from a content name.",
+        "SpawnGroup.hashCode() Windows Godot proof -- debt in GOAL.md section 5: the N2496 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

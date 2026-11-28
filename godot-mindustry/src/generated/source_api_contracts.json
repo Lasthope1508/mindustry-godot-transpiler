@@ -83372,6 +83372,46 @@
       ],
       "runtime_proof": "/root/C07TeamCompInFogToProof",
       "rule": "Source-backed TeamComp.inFogTo() state from TeamComp.java."
+    },
+    "SourceWaveSpawnRuntimeState.source_spawn_group_hash_code_state": {
+      "status": "active",
+      "source_slice": "N2496",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "source_method": "SpawnGroup.hashCode()",
+      "params": [
+        {
+          "name": "group",
+          "type": "Dictionary",
+          "schema": "source_spawn_group_hash_code_state_input.group"
+        },
+        {
+          "name": "type_hash",
+          "type": "Variant",
+          "schema": "source_spawn_group_hash_code_state_input.type_hash"
+        },
+        {
+          "name": "effect_hash",
+          "type": "Variant",
+          "schema": "source_spawn_group_hash_code_state_input.effect_hash"
+        },
+        {
+          "name": "items_hash",
+          "type": "Variant",
+          "schema": "source_spawn_group_hash_code_state_input.items_hash"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "hash_code"
+      ],
+      "tests": [
+        "test_c07_spawn_group_hash_code_registration",
+        "test_all_c07_spawn_group_hash_code_input_evidence_is_exact",
+        "test_spawn_group_hash_code_state",
+        "test_reference_graph_and_actual_c07_spawn_group_hash_code"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupHashCodeProof",
+      "rule": "Source-backed SpawnGroup.hashCode() state from SpawnGroup.java."
     }
   },
   "policy": {
