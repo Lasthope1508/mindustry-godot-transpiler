@@ -191640,6 +191640,102 @@
         "test_reference_graph_and_actual_c07_team_localized"
       ],
       "runtime_proof": "/root/C07TeamLocalizedProof"
+    },
+    "source_team_comp_in_fog_to_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_comp_in_fog_to_state",
+      "godot_symbol": "source_team_comp_in_fog_to_state_input.x",
+      "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+      "java_method": "TeamComp.inFogTo(Team)",
+      "java_expr": "    @Import float x, y;",
+      "rule": "The query x (TeamComp.java:13, `    @Import float x, y;`): the entity position x -- evidence of the calling entity, the N2099 cheating precedent; inFogTo() itself takes no position, the fields pin which entity's team is queried.",
+      "tests": [
+        "test_c07_team_comp_in_fog_to_registration",
+        "test_all_c07_team_comp_in_fog_to_input_evidence_is_exact",
+        "test_team_comp_in_fog_to_state",
+        "test_reference_graph_and_actual_c07_team_comp_in_fog_to"
+      ],
+      "runtime_proof": "/root/C07TeamCompInFogToProof"
+    },
+    "source_team_comp_in_fog_to_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_comp_in_fog_to_state",
+      "godot_symbol": "source_team_comp_in_fog_to_state_input.y",
+      "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+      "java_method": "TeamComp.inFogTo(Team)",
+      "java_expr": "    @Import float x, y;",
+      "rule": "The query y (TeamComp.java:13, `    @Import float x, y;`): the entity position y -- evidence of the calling entity, the N2099 cheating precedent; inFogTo() itself takes no position, the fields pin which entity's team is queried.",
+      "tests": [
+        "test_c07_team_comp_in_fog_to_registration",
+        "test_all_c07_team_comp_in_fog_to_input_evidence_is_exact",
+        "test_team_comp_in_fog_to_state",
+        "test_reference_graph_and_actual_c07_team_comp_in_fog_to"
+      ],
+      "runtime_proof": "/root/C07TeamCompInFogToProof"
+    },
+    "source_team_comp_in_fog_to_state_input.team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_comp_in_fog_to_state",
+      "godot_symbol": "source_team_comp_in_fog_to_state_input.team_id",
+      "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+      "java_method": "TeamComp.inFogTo(Team)",
+      "java_expr": "    Team team = Team.derelict;",
+      "rule": "The team id (TeamComp.java:15, `    Team team = Team.derelict;`, default derelict): the entity team compared against the viewer -- by id, the N2099 cheating precedent; evidence of the call.",
+      "tests": [
+        "test_c07_team_comp_in_fog_to_registration",
+        "test_all_c07_team_comp_in_fog_to_input_evidence_is_exact",
+        "test_team_comp_in_fog_to_state",
+        "test_reference_graph_and_actual_c07_team_comp_in_fog_to"
+      ],
+      "runtime_proof": "/root/C07TeamCompInFogToProof"
+    },
+    "source_team_comp_in_fog_to_state_input.viewer_team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_comp_in_fog_to_state",
+      "godot_symbol": "source_team_comp_in_fog_to_state_input.viewer_team_id",
+      "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+      "java_method": "TeamComp.inFogTo(Team)",
+      "java_expr": "    boolean inFogTo(Team viewer){",
+      "rule": "The viewer team id (TeamComp.java:22, `    boolean inFogTo(Team viewer){`): the team the entity's center visibility is checked against -- by id, the N2099 cheating precedent; the short-circuit compares this against team_id.",
+      "tests": [
+        "test_c07_team_comp_in_fog_to_registration",
+        "test_all_c07_team_comp_in_fog_to_input_evidence_is_exact",
+        "test_team_comp_in_fog_to_state",
+        "test_reference_graph_and_actual_c07_team_comp_in_fog_to"
+      ],
+      "runtime_proof": "/root/C07TeamCompInFogToProof"
+    },
+    "source_team_comp_in_fog_to_state_input.is_visible": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_comp_in_fog_to_state",
+      "godot_symbol": "source_team_comp_in_fog_to_state_input.is_visible",
+      "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+      "java_method": "TeamComp.inFogTo(Team)",
+      "java_expr": "        return this.team != viewer && !fogControl.isVisible(viewer, x, y);",
+      "rule": "The precomputed callee result (TeamComp.java:23, `        return this.team != viewer && !fogControl.isVisible(viewer, x, y);`): whatever FogControl.isVisible(viewer, x, y) returns -- true when the entity center is visible to the viewer, false when hidden. The value arrives already computed (the fog lookup lives in a later slice); this slice only negates it when the teams differ. Null means no visibility value was supplied -- only legitimate in the short-circuit branch (team == viewer), where the GD returns false without reading it.",
+      "tests": [
+        "test_c07_team_comp_in_fog_to_registration",
+        "test_all_c07_team_comp_in_fog_to_input_evidence_is_exact",
+        "test_team_comp_in_fog_to_state",
+        "test_reference_graph_and_actual_c07_team_comp_in_fog_to"
+      ],
+      "runtime_proof": "/root/C07TeamCompInFogToProof"
+    },
+    "source_team_comp_in_fog_to_state_result.in_fog_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_comp_in_fog_to_state",
+      "godot_symbol": "source_team_comp_in_fog_to_state_result.in_fog_to",
+      "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+      "java_method": "TeamComp.inFogTo(Team)",
+      "java_expr": "        return this.team != viewer && !fogControl.isVisible(viewer, x, y);",
+      "rule": "Whether the entity center is in fog to the viewer (TeamComp.java:23): false when team_id == viewer_team_id (short-circuit &&, isVisible never consulted) or when the precomputed is_visible is true; true only when the teams differ and the precomputed is_visible is false.",
+      "tests": [
+        "test_c07_team_comp_in_fog_to_registration",
+        "test_all_c07_team_comp_in_fog_to_input_evidence_is_exact",
+        "test_team_comp_in_fog_to_state",
+        "test_reference_graph_and_actual_c07_team_comp_in_fog_to"
+      ],
+      "runtime_proof": "/root/C07TeamCompInFogToProof"
     }
   },
   "version": 1

@@ -5674,6 +5674,28 @@
       ],
       "runtime_proof": "/root/C07TeamCompCoreProof"
     },
+    "N2495": {
+      "canonical_ledger": "source_slice_ledger.N2495",
+      "status": "done",
+      "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+      "java_method": "TeamComp.inFogTo(Team)",
+      "godot_owner": "SourceRulesRuntimeState.source_team_comp_in_fog_to_state",
+      "source_symbols": [
+        "source_team_comp_in_fog_to_state_input.x",
+        "source_team_comp_in_fog_to_state_input.y",
+        "source_team_comp_in_fog_to_state_input.team_id",
+        "source_team_comp_in_fog_to_state_input.viewer_team_id",
+        "source_team_comp_in_fog_to_state_input.is_visible",
+        "source_team_comp_in_fog_to_state_result.in_fog_to"
+      ],
+      "tests": [
+        "test_c07_team_comp_in_fog_to_registration",
+        "test_all_c07_team_comp_in_fog_to_input_evidence_is_exact",
+        "test_team_comp_in_fog_to_state",
+        "test_reference_graph_and_actual_c07_team_comp_in_fog_to"
+      ],
+      "runtime_proof": "/root/C07TeamCompInFogToProof"
+    },
     "N2506": {
       "canonical_ledger": "source_slice_ledger.N2506",
       "status": "done",

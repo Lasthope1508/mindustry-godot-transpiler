@@ -482,6 +482,39 @@ static func source_team_cheating_state(rules_state: Variant, team_id: int) -> Di
 	return {"cheating": cheat}
 
 
+# TeamComp.inFogTo(Team) — TeamComp.java:21-23:
+#     /** @return whether the center of this entity is visible to the viewing team. */
+#     boolean inFogTo(Team viewer){
+#         return this.team != viewer && !fogControl.isVisible(viewer, x, y);
+#     }
+# Package-private; the last TeamComp method. The callee
+# FogControl.isVisible(viewer, x, y) (FogControl.java:113-115,
+# `return isVisibleTile(team, World.toTile(x), World.toTile(y));`)
+# is NOT ported, so its result arrives as the precomputed
+# is_visible input (the precomputed-input precedent: N2477
+# buildRotation takes the precomputed unit.rotation(), N2488
+# coloredName takes the precomputed localized(), N2489
+# closestCore, N2490 closestEnemyCore and N2491 core take the
+# precomputed callee result). Short-circuit `&&`: team == viewer
+# returns false WITHOUT calling isVisible -- the GD returns
+# false before reading the input, so a null (missing)
+# is_visible is accepted in that branch. Teams are compared
+# by team_id (the N2099 cheating precedent). The `x` / `y` /
+# `team` of the call are the entity's own fields (`@Import
+# float x, y;` TeamComp.java:13, `Team team = Team.derelict;`
+# :15), so they arrive as evidence inputs. Java order:
+# inFogTo() (:21-23) comes before core() (:27-29), so this
+# function sits between source_team_cheating_state and
+# source_team_comp_core_state. The declaration line also
+# appears in 7 other inFogTo slices of other classes
+# (N592/N593/N594, N1096/N1097/N1098, N1844 UnitComp, whose
+# body differs) -- a generic signature collision only.
+static func source_team_comp_in_fog_to_state(x: float, y: float, team_id: int, viewer_team_id: int, is_visible: Variant) -> Dictionary:
+	if team_id == viewer_team_id:
+		return {"in_fog_to": false}
+	return {"in_fog_to": not bool(is_visible)}
+
+
 # TeamComp.core() — TeamComp.java:27-29:
 #     @Nullable
 #     public CoreBuild core(){
@@ -514,7 +547,7 @@ static func source_team_cheating_state(rules_state: Variant, team_id: int) -> Di
 # order: core() (:27-29) comes before
 # closestCore() (:31-34), so this function sits
 # right before source_team_comp_closest_core_state
-# (inFogTo :21-23 is still unported). The
+# (inFogTo :21-23 is ported as N2495, right above). The
 # signature `public CoreBuild core(){` also
 # appears in N2374 (TeamData.core) and N2450
 # (Team.core) -- a generic name collision only,
@@ -549,8 +582,8 @@ static func source_team_comp_core_state(x: float, y: float, team_id: int, core: 
 # evidence inputs (team by id, the N2099 cheating
 # precedent). Java order: cheating() (:17-19) comes
 # before closestCore() (:31-34), so this function sits
-# right after source_team_cheating_state (inFogTo :21-23
-# and core() :27-29 are unported).
+# right after source_team_comp_core_state (inFogTo :21-23
+# is ported as N2495 and core() :27-29 as N2491, both above).
 static func source_team_comp_closest_core_state(x: float, y: float, team_id: int, closest_core: Variant) -> Dictionary:
 	return {"closest_core": closest_core}
 

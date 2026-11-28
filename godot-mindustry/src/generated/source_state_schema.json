@@ -265554,6 +265554,84 @@
       },
       "runtime_proof": "/root/C07TeamLocalizedProof",
       "rule": "Source-backed Team.localized() state from Team.java."
+    },
+    "source_team_comp_in_fog_to_state_input": {
+      "status": "active",
+      "owner": "SourceRulesRuntimeState.source_team_comp_in_fog_to_state",
+      "source_slice": "N2495",
+      "keys": {
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+          "java_expr": "    @Import float x, y;",
+          "rule": "The query x (TeamComp.java:13, `    @Import float x, y;`): the entity position x -- evidence of the calling entity, the N2099 cheating precedent; inFogTo() itself takes no position, the fields pin which entity's team is queried.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_comp_in_fog_to_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+          "java_expr": "    @Import float x, y;",
+          "rule": "The query y (TeamComp.java:13, `    @Import float x, y;`): the entity position y -- evidence of the calling entity, the N2099 cheating precedent; inFogTo() itself takes no position, the fields pin which entity's team is queried.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_comp_in_fog_to_state"
+          ]
+        },
+        "team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+          "java_expr": "    Team team = Team.derelict;",
+          "rule": "The team id (TeamComp.java:15, `    Team team = Team.derelict;`, default derelict): the entity team compared against the viewer -- by id, the N2099 cheating precedent; evidence of the call.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_comp_in_fog_to_state"
+          ]
+        },
+        "viewer_team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+          "java_expr": "    boolean inFogTo(Team viewer){",
+          "rule": "The viewer team id (TeamComp.java:22, `    boolean inFogTo(Team viewer){`): the team the entity's center visibility is checked against -- by id, the N2099 cheating precedent; the short-circuit compares this against team_id.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_comp_in_fog_to_state"
+          ]
+        },
+        "is_visible": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+          "java_expr": "        return this.team != viewer && !fogControl.isVisible(viewer, x, y);",
+          "rule": "The precomputed callee result (TeamComp.java:23, `        return this.team != viewer && !fogControl.isVisible(viewer, x, y);`): whatever FogControl.isVisible(viewer, x, y) returns -- true when the entity center is visible to the viewer, false when hidden. The value arrives already computed (the fog lookup lives in a later slice); this slice only negates it when the teams differ. Null means no visibility value was supplied -- only legitimate in the short-circuit branch (team == viewer), where the GD returns false without reading it.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_comp_in_fog_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07TeamCompInFogToProof",
+      "rule": "Source-backed TeamComp.inFogTo() state from TeamComp.java."
+    },
+    "source_team_comp_in_fog_to_state_result": {
+      "status": "active",
+      "owner": "SourceRulesRuntimeState.source_team_comp_in_fog_to_state",
+      "source_slice": "N2495",
+      "keys": {
+        "in_fog_to": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+          "java_expr": "        return this.team != viewer && !fogControl.isVisible(viewer, x, y);",
+          "rule": "Whether the entity center is in fog to the viewer (TeamComp.java:23): false when team_id == viewer_team_id (short-circuit &&, isVisible never consulted) or when the precomputed is_visible is true; true only when the teams differ and the precomputed is_visible is false.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_comp_in_fog_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07TeamCompInFogToProof",
+      "rule": "Source-backed TeamComp.inFogTo() state from TeamComp.java."
     }
   },
   "version": 1

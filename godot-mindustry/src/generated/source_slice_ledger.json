@@ -123155,6 +123155,43 @@
         "Team.activateUnitFactories() (Team.java:127) and Team.isAI() (Team.java:112) need a twin-register approval of their own (their body literals are exact_exprs of N2124) -- they are NOT in this slice and must not be taken as slots without that approval (the N2474 precedent).",
         "Team.rules() (Team.java:88) needs a twin-register approval of its own (its body literal is an exact_expr of N2099/N2107) -- it is NOT in this slice."
       ]
+    },
+    "N2495": {
+      "status": "done",
+      "java_source": "core/src/mindustry/entities/comp/TeamComp.java",
+      "java_class": "mindustry.entities.comp.TeamComp",
+      "java_method": "TeamComp.inFogTo(Team)",
+      "godot_owner": "SourceRulesRuntimeState.source_team_comp_in_fog_to_state",
+      "exact_exprs": [
+        "abstract class TeamComp implements Posc{",
+        "    @Import float x, y;",
+        "    Team team = Team.derelict;",
+        "    /** @return whether the center of this entity is visible to the viewing team. */",
+        "    boolean inFogTo(Team viewer){",
+        "        return this.team != viewer && !fogControl.isVisible(viewer, x, y);"
+      ],
+      "source_symbols": [
+        "source_team_comp_in_fog_to_state_input.x",
+        "source_team_comp_in_fog_to_state_input.y",
+        "source_team_comp_in_fog_to_state_input.team_id",
+        "source_team_comp_in_fog_to_state_input.viewer_team_id",
+        "source_team_comp_in_fog_to_state_input.is_visible",
+        "source_team_comp_in_fog_to_state_result.in_fog_to"
+      ],
+      "tests": [
+        "test_c07_team_comp_in_fog_to_registration",
+        "test_all_c07_team_comp_in_fog_to_input_evidence_is_exact",
+        "test_team_comp_in_fog_to_state",
+        "test_reference_graph_and_actual_c07_team_comp_in_fog_to"
+      ],
+      "runtime_proof": "/root/C07TeamCompInFogToProof",
+      "deferred_exprs": [
+        "TeamComp.core() (TeamComp.java:27-29) is NOT in this slice: already ported as N2491 (source_team_comp_core_state, the sibling delegate right below this function) -- the two methods share the same file and the same x/y/team evidence, but each owns its own formula.",
+        "TeamComp.closestCore() (TeamComp.java:31-34) is NOT in this slice: already ported as N2489 (source_team_comp_closest_core_state, the sibling delegate below core) -- the Geometry.findClosest scan lives in the N2392 callee and is never re-implemented here.",
+        "TeamComp.closestEnemyCore() (TeamComp.java:36-39) is NOT in this slice: already ported as N2490 (source_team_comp_closest_enemy_core_state, the sibling delegate below closestCore) -- the enemy-core scan lives in the N2354 callee and is never re-implemented here.",
+        "FogControl.isVisible(Team, float, float) (FogControl.java:113-115) is the callee, NOT ported: its result arrives as the precomputed is_visible input -- the isVisibleTile lookup (FogControl.java:117-124: fog off / team null / team.isAI() -> true, no data -> false, else the discovered bit with a clamp) lives in a later slice and is never re-implemented here; this slice only negates the precomputed value when the teams differ, and never consults it when team == viewer (short-circuit &&).",
+        "TeamComp.inFogTo() Windows Godot proof -- debt in GOAL.md section 5: the N2495 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1
