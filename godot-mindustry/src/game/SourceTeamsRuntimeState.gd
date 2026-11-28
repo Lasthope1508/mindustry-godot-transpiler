@@ -695,6 +695,74 @@ static func source_team_colored_name_state(emoji: String, color_hex: String, loc
 	return {"colored_name": colored_name}
 
 
+static func source_team_set_palette_state(pal1_hex: String, pal2_hex: String, pal3_hex: String) -> Dictionary:
+	# Team.setPalette (Team.java:148-157):
+	# `public void setPalette(Color pal1, Color pal2, Color pal3){`
+	# `color.set(pal1);`
+	# `palette[0].set(pal1);`
+	# `palette[1].set(pal2);`
+	# `palette[2].set(pal3);`
+	# `for(int i = 0; i < 3; i++){`
+	# `palettei[i] = palette[i].rgba();`
+	# `}`
+	# `hasPalette = true;`
+	# `}`
+	# A mutator, ported as a state transform: it
+	# overwrites color, palette[0..2], palettei[0..2]
+	# and hasPalette unconditionally, so it reads no
+	# previous state and takes no previous-state input.
+	# Colors arrive as RRGGBBAA hex strings (the N2488
+	# coloredName precedent, arc Color.toString());
+	# Color.set copies components, so the post-call
+	# color IS pal1 and palette[i] IS pal_(i+1).
+	# palettei[i] is arc Color.rgba8888 of palette[i]
+	# (arc-core Color.java:211-213): ((int)(r * 255)
+	# << 24) | ((int)(g * 255) << 16) | ((int)(b *
+	# 255) << 8) | (int)(a * 255), computed here from
+	# the hex bytes -- the float32 round-trip byte ->
+	# byte/255f (Color.valueOf) -> (int)(f * 255) is
+	# exact for all 256 byte values (verified by an
+	# independent Python float32 reference), so direct
+	# byte packing IS the Java result. The packed
+	# value is a signed int32 (0xffd37fff -> -2916353).
+	var palette_hex: Array = [_team_color_hex8(pal1_hex), _team_color_hex8(pal2_hex), _team_color_hex8(pal3_hex)]
+	var color_hex: String = String(palette_hex[0])
+	var palettei_packed: Array = [_team_color_rgba8888(color_hex), _team_color_rgba8888(String(palette_hex[1])), _team_color_rgba8888(String(palette_hex[2]))]
+	return {"color": color_hex, "palette": palette_hex, "palettei": palettei_packed, "has_palette": true}
+
+
+static func _team_color_hex8(hex_string: String) -> String:
+	# arc Color.valueOf (arc-core Color.java:122-131):
+	# RRGGBBAA; a leading '#' is skipped and a 6-char
+	# hex defaults alpha to ff. Normalized to
+	# lowercase 8-char RRGGBBAA.
+	var hex: String = hex_string.strip_edges().to_lower()
+	if hex.begins_with("#"):
+		hex = hex.substr(1)
+	if hex.length() == 6:
+		hex += "ff"
+	return hex
+
+
+static func _team_color_rgba8888(hex8: String) -> int:
+	# arc Color.rgba8888 (arc-core Color.java:211-213):
+	# ((int)(r * 255) << 24) | ((int)(g * 255) << 16)
+	# | ((int)(b * 255) << 8) | (int)(a * 255), with r,
+	# g, b, a the byte values of the RRGGBBAA hex --
+	# exact, because the float32 round-trip is exact
+	# for all byte values (see
+	# source_team_set_palette_state). Returned as a
+	# signed int32 like Java's int.
+	var r: int = hex8.substr(0, 2).hex_to_int()
+	var g: int = hex8.substr(2, 2).hex_to_int()
+	var b: int = hex8.substr(4, 2).hex_to_int()
+	var a: int = hex8.substr(6, 2).hex_to_int()
+	var packed: int = (r << 24) | (g << 16) | (b << 8) | a
+	if packed >= 0x80000000:
+		packed -= 0x100000000
+	return packed
+
+
 static func source_team_compare_to_state(team_id: int, other_team_id: int) -> Dictionary:
 	# Team.compareTo (Team.java:159-162):
 	# `@Override`

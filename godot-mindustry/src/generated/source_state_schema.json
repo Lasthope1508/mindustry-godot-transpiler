@@ -265700,6 +265700,94 @@
       },
       "runtime_proof": "/root/C07SpawnGroupHashCodeProof",
       "rule": "Source-backed SpawnGroup.hashCode() state from SpawnGroup.java."
+    },
+    "source_team_set_palette_state_input": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_set_palette_state",
+      "source_slice": "N2497",
+      "keys": {
+        "pal1_hex": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        color.set(pal1);",
+          "rule": "The first palette color (Team.java:149, `color.set(pal1);`): it becomes both the team color and palette[0]. It arrives as an RRGGBBAA hex string (the N2488 coloredName precedent, arc Color.toString()); a 6-char hex defaults alpha to ff per Color.valueOf (arc-core Color.java:122-131).",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_set_palette_state"
+          ]
+        },
+        "pal2_hex": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        palette[1].set(pal2);",
+          "rule": "The second palette color (Team.java:151, `palette[1].set(pal2);`): it becomes palette[1]. It arrives as an RRGGBBAA hex string (the N2488 coloredName precedent, arc Color.toString()); a 6-char hex defaults alpha to ff per Color.valueOf (arc-core Color.java:122-131).",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_set_palette_state"
+          ]
+        },
+        "pal3_hex": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        palette[2].set(pal3);",
+          "rule": "The third palette color (Team.java:152, `palette[2].set(pal3);`): it becomes palette[2]. It arrives as an RRGGBBAA hex string (the N2488 coloredName precedent, arc Color.toString()); a 6-char hex defaults alpha to ff per Color.valueOf (arc-core Color.java:122-131).",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_set_palette_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07TeamSetPaletteProof",
+      "rule": "Source-backed Team.setPalette() state from Team.java."
+    },
+    "source_team_set_palette_state_result": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_set_palette_state",
+      "source_slice": "N2497",
+      "keys": {
+        "color": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        color.set(pal1);",
+          "rule": "The team color after the call (Team.java:149, `color.set(pal1);`): Color.set copies the components, so the color IS pal1, normalized to lowercase 8-char RRGGBBAA.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_set_palette_state"
+          ]
+        },
+        "palette": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "    public final Color[] palette = {new Color(), new Color(), new Color()};",
+          "rule": "The palette after the call (Team.java:150-152, `palette[0].set(pal1); palette[1].set(pal2); palette[2].set(pal3);`): the three input colors in order, each normalized to lowercase 8-char RRGGBBAA.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_set_palette_state"
+          ]
+        },
+        "palettei": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "            palettei[i] = palette[i].rgba();",
+          "rule": "The packed palette ints after the call (Team.java:154, `palettei[i] = palette[i].rgba();`): arc Color.rgba8888 (Color.java:211-213) of each palette color, computed by the GD function from the hex bytes, returned as signed int32 values.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_set_palette_state"
+          ]
+        },
+        "has_palette": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        hasPalette = true;",
+          "rule": "Whether the team has a palette after the call (Team.java:156, `hasPalette = true;`): always true for the 3-arg form -- contrast the 1-arg overload, which sets it false after delegating.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_set_palette_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07TeamSetPaletteProof",
+      "rule": "Source-backed Team.setPalette() state from Team.java."
     }
   },
   "version": 1

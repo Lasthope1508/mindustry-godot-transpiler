@@ -123224,6 +123224,53 @@
         "UnitType/StatusEffect/ItemStack have NO hashCode() override in Java (verified by grep: only SpawnGroup.java itself declares hashCode) -- their element hash is the JVM identity hash, which arrives here as a precomputed input (null input = null object = 0); there is no GD function to port for them, and the hash must never be invented from a content name.",
         "SpawnGroup.hashCode() Windows Godot proof -- debt in GOAL.md section 5: the N2496 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2497": {
+      "status": "done",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_class": "mindustry.game.Team",
+      "java_method": "Team.setPalette(Color, Color, Color)",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_set_palette_state",
+      "exact_exprs": [
+        "public class Team implements Comparable<Team>, Senseable{",
+        "    public final Color color = new Color();",
+        "    public final Color[] palette = {new Color(), new Color(), new Color()};",
+        "    public final int[] palettei = new int[3];",
+        "    public boolean hasPalette;",
+        "    public void setPalette(Color pal1, Color pal2, Color pal3){",
+        "        color.set(pal1);",
+        "        palette[0].set(pal1);",
+        "        palette[1].set(pal2);",
+        "        palette[2].set(pal3);",
+        "        for(int i = 0; i < 3; i++){",
+        "            palettei[i] = palette[i].rgba();",
+        "        }",
+        "        hasPalette = true;",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_team_set_palette_state_input.pal1_hex",
+        "source_team_set_palette_state_input.pal2_hex",
+        "source_team_set_palette_state_input.pal3_hex",
+        "source_team_set_palette_state_result.color",
+        "source_team_set_palette_state_result.palette",
+        "source_team_set_palette_state_result.palettei",
+        "source_team_set_palette_state_result.has_palette"
+      ],
+      "tests": [
+        "test_c07_team_set_palette_registration",
+        "test_all_c07_team_set_palette_input_evidence_is_exact",
+        "test_team_set_palette_state",
+        "test_reference_graph_and_actual_c07_team_set_palette"
+      ],
+      "runtime_proof": "/root/C07TeamSetPaletteProof",
+      "deferred_exprs": [
+        "The 1-arg overload setPalette(Color) (Team.java:143-146) is a SEPARATE later slice: it delegates to this 3-arg setPalette and then sets hasPalette = false, so its final state has hasPalette=false despite the delegate setting true -- it must NOT be folded into this slice.",
+        "The palettei packing is computed by the GD function itself from the hex inputs via arc Color.rgba8888 (arc-core Color.java:211-213), never taken as a precomputed input: the float32 round-trip byte -> byte/255f (Color.valueOf) -> (int)(f * 255) is exact for all 256 byte values (verified by an independent Python float32 reference), so direct byte packing equals the Java result; values are returned as signed int32.",
+        "Colors are modeled as RRGGBBAA hex strings (the N2488 coloredName precedent, arc Color.toString()); a 6-char hex defaults alpha to ff and a leading \"#\" is stripped, exactly the Color.valueOf rule (arc-core Color.java:122-131).",
+        "The 4-arg Team constructor (Team.java:74-79) calls setPalette(pal1, pal2, pal3) and then re-sets this.color to its own color argument, so the constructed team color is NOT pal1 -- that ordering belongs to a later constructor slice, not this one.",
+        "Team.setPalette() Windows Godot proof -- debt in GOAL.md section 5: the N2497 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

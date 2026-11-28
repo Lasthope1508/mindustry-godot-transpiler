@@ -83412,6 +83412,44 @@
       ],
       "runtime_proof": "/root/C07SpawnGroupHashCodeProof",
       "rule": "Source-backed SpawnGroup.hashCode() state from SpawnGroup.java."
+    },
+    "SourceTeamsRuntimeState.source_team_set_palette_state": {
+      "status": "active",
+      "source_slice": "N2497",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "source_method": "Team.setPalette(Color, Color, Color)",
+      "params": [
+        {
+          "name": "pal1_hex",
+          "type": "String",
+          "schema": "source_team_set_palette_state_input.pal1_hex"
+        },
+        {
+          "name": "pal2_hex",
+          "type": "String",
+          "schema": "source_team_set_palette_state_input.pal2_hex"
+        },
+        {
+          "name": "pal3_hex",
+          "type": "String",
+          "schema": "source_team_set_palette_state_input.pal3_hex"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "color",
+        "palette",
+        "palettei",
+        "has_palette"
+      ],
+      "tests": [
+        "test_c07_team_set_palette_registration",
+        "test_all_c07_team_set_palette_input_evidence_is_exact",
+        "test_team_set_palette_state",
+        "test_reference_graph_and_actual_c07_team_set_palette"
+      ],
+      "runtime_proof": "/root/C07TeamSetPaletteProof",
+      "rule": "Source-backed Team.setPalette() state from Team.java."
     }
   },
   "policy": {
