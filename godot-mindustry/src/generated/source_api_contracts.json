@@ -83634,6 +83634,66 @@
       ],
       "runtime_proof": "/root/C07SpawnGroupWriteProof",
       "rule": "Source-backed SpawnGroup.write(Json) state from SpawnGroup.java."
+    },
+    "SourceWaveSpawnRuntimeState.source_spawn_group_read_state": {
+      "status": "active",
+      "source_slice": "N2504",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "source_method": "SpawnGroup.read(Json, JsonValue)",
+      "params": [
+        {
+          "name": "group",
+          "type": "Dictionary",
+          "schema": "source_spawn_group_read_state_input.group"
+        },
+        {
+          "name": "data",
+          "type": "Dictionary",
+          "schema": "source_spawn_group_read_state_input.data"
+        },
+        {
+          "name": "resolved_type",
+          "type": "Variant",
+          "schema": "source_spawn_group_read_state_input.resolved_type"
+        },
+        {
+          "name": "resolved_type_internal",
+          "type": "bool",
+          "schema": "source_spawn_group_read_state_input.resolved_type_internal"
+        },
+        {
+          "name": "resolved_effect",
+          "type": "Variant",
+          "schema": "source_spawn_group_read_state_input.resolved_effect"
+        },
+        {
+          "name": "mapped_payloads",
+          "type": "Array",
+          "schema": "source_spawn_group_read_state_input.mapped_payloads"
+        },
+        {
+          "name": "items_value",
+          "type": "Variant",
+          "schema": "source_spawn_group_read_state_input.items_value"
+        },
+        {
+          "name": "team_value",
+          "type": "Variant",
+          "schema": "source_spawn_group_read_state_input.team_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "read"
+      ],
+      "tests": [
+        "test_c07_spawn_group_read_registration",
+        "test_all_c07_spawn_group_read_input_evidence_is_exact",
+        "test_spawn_group_read_state",
+        "test_reference_graph_and_actual_c07_spawn_group_read"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupReadProof",
+      "rule": "Source-backed SpawnGroup.read(Json, JsonValue) state from SpawnGroup.java."
     }
   },
   "policy": {

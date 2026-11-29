@@ -185,6 +185,91 @@ static func source_spawn_group_write_state(group: Dictionary) -> Dictionary:
 		written["team"] = int((team as Dictionary).get("id", 0))
 	return {"write": written}
 
+# SpawnGroup.read(Json, JsonValue) (N2504).
+# SpawnGroup.read(Json, JsonValue) (SpawnGroup.java:131-156): a
+# CONDITIONAL mutator that reads the group back from the sparse
+# JSON object write() (N2503) produced. The unconditional fields
+# are always overwritten from the data dict, with the Java field
+# defaults when a key is missing -- type from the "type" name
+# (:132-135), begin 0, end never, spacing 1, max 40,
+# unitScaling from the RENAMED key "scaling" default never,
+# shields 0, shieldScaling 0, unitAmount from the RENAMED key
+# "amount" default 1, spawn -1. The conditional fields
+# (payloads, items, team) are only overwritten when their key
+# is present in the data (:145-147). The content lookups are
+# precomputed inputs, never ported: content.unit(
+# LegacyIO.unitMap.get(tname, tname)) arrives as resolved_type
+# (the looked-up UnitType name, or null) plus the
+# resolved_type_internal flag -- the caller applies
+# LegacyIO.unitMap.get(tname, tname) first, then content.unit;
+# GD only applies the fallback `if(type == null ||
+# type.internal) type = UnitTypes.dagger;` (:135). A missing
+# "type" key defaults to "dagger" before the lookup (:132), so
+# the caller resolves the lookup for "dagger" in that case.
+# content.statusEffect(name) arrives as resolved_effect (the
+# looked-up StatusEffect name, or null) for the effective name
+# (the string effect, or "none"); the legacy boss-ID branch
+# (:151-154) assigns StatusEffects.boss -- the name "boss" --
+# when "effect" is a number equal to 8, without any lookup.
+# The content::unit-mapped payloads arrive as mapped_payloads
+# -- the Array AFTER the content::unit mapping but BEFORE
+# removeAll -- so GD itself does the `removeAll(t -> t ==
+# null)` (:145) and stores a fresh filtered Array.
+# json.readValue(ItemStack.class, ...) arrives as items_value,
+# the {"item", "amount"} shape (JsonIO.java:263-276, the same
+# shape write N2503 used); GD stores a duplicate, so the
+# mutated group does not alias the lookup input. Team.get(id)
+# arrives as team_value, a Dictionary {"id": <int>} or null.
+# Missing keys fall back to the Java FIELD defaults
+# (SpawnGroup.java:25-52: end never = Integer.MAX_VALUE =
+# 2147483647, max 40, unitScaling never = (float)
+# Integer.MAX_VALUE = 2147483648.0) -- NOT this file's
+# SPAWN_GROUP_*_DEFAULT fill constants (end 999999999, max
+# 60, unitScaling 1.0), which are the getSpawned/equals/
+# hashCode/copy missing-key model; using them here would read
+# defaults Java never wrote for a default group (the N2503
+# trap, mirrored because read defaults must mirror write's
+# sparse conditions exactly). Floats pass through un-narrowed:
+# the GD double IS the decimal model of the float32 value (the
+# N2503 precedent). -0.0 needs no special case: Java -0.0f
+# == 0 is true, and GD -0.0 == 0.0 is true too. GD mutates
+# the input group Dictionary in place (Java mutates `this`)
+# and returns it in the one-key envelope {"read": group} (the
+# N2503 envelope precedent).
+static func source_spawn_group_read_state(group: Dictionary, data: Dictionary, resolved_type: Variant, resolved_type_internal: bool, resolved_effect: Variant, mapped_payloads: Array, items_value: Variant, team_value: Variant) -> Dictionary:
+	var type_name: Variant = resolved_type
+	if type_name == null or resolved_type_internal:
+		type_name = "dagger"
+	group["type"] = type_name
+	group["begin"] = int(data.get("begin", 0))
+	group["end"] = int(data.get("end", 2147483647))
+	group["spacing"] = int(data.get("spacing", 1))
+	group["max"] = int(data.get("max", 40))
+	group["unitScaling"] = float(data.get("scaling", 2147483648.0))
+	group["shields"] = float(data.get("shields", 0.0))
+	group["shieldScaling"] = float(data.get("shieldScaling", 0.0))
+	group["unitAmount"] = int(data.get("amount", 1))
+	group["spawn"] = int(data.get("spawn", -1))
+	if data.has("payloads"):
+		var filtered: Array = []
+		for payload in mapped_payloads:
+			if payload != null:
+				filtered.append(payload)
+		group["payloads"] = filtered
+	if data.has("items"):
+		if items_value == null:
+			group["items"] = null
+		else:
+			group["items"] = (items_value as Dictionary).duplicate()
+	if data.has("team"):
+		group["team"] = team_value
+	var effect_value: Variant = data.get("effect", null)
+	if data.has("effect") and (typeof(effect_value) == TYPE_INT or typeof(effect_value) == TYPE_FLOAT) and int(effect_value) == 8:
+		group["effect"] = "boss"
+	else:
+		group["effect"] = resolved_effect
+	return {"read": group}
+
 # SpawnGroup.toString() (N2492).
 # SpawnGroup.toString() (SpawnGroup.java:159-170): a mechanical
 # concatenation of exactly the 9 fields type, end, begin, spacing,

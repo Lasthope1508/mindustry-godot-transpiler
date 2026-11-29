@@ -266116,6 +266116,114 @@
       },
       "runtime_proof": "/root/C07SpawnGroupWriteProof",
       "rule": "Source-backed SpawnGroup.write(Json) state from SpawnGroup.java."
+    },
+    "source_spawn_group_read_state_input": {
+      "status": "active",
+      "owner": "SourceWaveSpawnRuntimeState.source_spawn_group_read_state",
+      "source_slice": "N2504",
+      "keys": {
+        "group": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "public class SpawnGroup implements JsonSerializable, Cloneable",
+          "rule": "The SpawnGroup being read into (SpawnGroup.java:22, `public class SpawnGroup implements JsonSerializable, Cloneable`): a Dictionary with the 14 fields type, end, begin, spacing, max, unitScaling, shields, shieldScaling, unitAmount, spawn, payloads, effect, items (the N2457 Dictionary model, camelCase keys unitScaling/unitAmount, items as {\"item\": <name>, \"amount\": <int>} or null, payloads as an Array of UnitType name strings or null) and team as a Dictionary {\"id\": <int>} or null -- GD mutates it in place, exactly as Java mutates `this`, and returns it in the {\"read\": ...} envelope.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_read_state"
+          ]
+        },
+        "data": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        String tname = data.getString(\"type\", \"dagger\");",
+          "rule": "The JsonValue data being read (SpawnGroup.java:131, `public void read(Json json, JsonValue data)`): a Dictionary with the sparse keys write() (N2503) produced -- \"type\", \"begin\", \"end\", \"spacing\", \"max\", \"scaling\" (renamed from unitScaling), \"shields\", \"shieldScaling\", \"amount\" (renamed from unitAmount), \"effect\", \"spawn\", \"payloads\", \"items\", \"team\" -- missing keys fall back to the Java field defaults (end never, max 40, unitScaling never), NOT the file's SPAWN_GROUP_*_DEFAULT fill constants.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_read_state"
+          ]
+        },
+        "resolved_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        type = content.unit(LegacyIO.unitMap.get(tname, tname));",
+          "rule": "The precomputed content.unit lookup result (SpawnGroup.java:134, `type = content.unit(LegacyIO.unitMap.get(tname, tname));`): the looked-up UnitType name string, or null when the (legacy-mapped) name has no content -- the caller applies LegacyIO.unitMap.get(tname, tname) first, then content.unit; GD only applies the dagger fallback on this value, never the lookup itself.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_read_state"
+          ]
+        },
+        "resolved_type_internal": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        if(type == null || type.internal) type = UnitTypes.dagger;",
+          "rule": "Whether the resolved type is internal (SpawnGroup.java:135, `if(type == null || type.internal) type = UnitTypes.dagger;`): true when the looked-up UnitType has internal == true -- GD falls back to \"dagger\" when this is true, exactly as Java does; a null resolved_type falls back regardless of this flag.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_read_state"
+          ]
+        },
+        "resolved_effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "            effect = content.statusEffect(data.has(\"effect\") && data.get(\"effect\").isString() ? data.getString(\"effect\", \"none\") : \"none\");",
+          "rule": "The precomputed content.statusEffect lookup result (SpawnGroup.java:154): the looked-up StatusEffect name string, or null when the name has no content -- the effective name is the string \"effect\" when present and a string, else \"none\"; GD only assigns this value, never the lookup itself. Not consulted when the effect is the numeric legacy boss ID 8.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_read_state"
+          ]
+        },
+        "mapped_payloads": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        if(data.has(\"payloads\")) payloads = Seq.with(json.readValue(String[].class, data.get(\"payloads\"))).map(content::unit).removeAll(t -> t == null);",
+          "rule": "The content::unit-mapped payload names (SpawnGroup.java:145, `payloads = Seq.with(json.readValue(String[].class, data.get(\"payloads\"))).map(content::unit).removeAll(t -> t == null);`): an Array of UnitType name strings or null, AFTER the content::unit mapping but BEFORE removeAll -- GD itself removes the nulls and stores a fresh filtered Array, so the proof pins the removeAll; only consulted when the data has the \"payloads\" key.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_read_state"
+          ]
+        },
+        "items_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        if(data.has(\"items\")) items = json.readValue(ItemStack.class, data.get(\"items\"));",
+          "rule": "The parsed ItemStack value (SpawnGroup.java:146, `items = json.readValue(ItemStack.class, data.get(\"items\"));`): a Dictionary {\"item\": <name>, \"amount\": <int>} (the JsonIO.java:263-276 serializer shape, the same shape write N2503 used), or null -- only consulted when the data has the \"items\" key; GD stores a duplicate, so the mutated group does not alias this input.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_read_state"
+          ]
+        },
+        "team_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        if(data.has(\"team\")) team = Team.get(data.getInt(\"team\"));",
+          "rule": "The precomputed Team.get(id) result (SpawnGroup.java:147, `team = Team.get(data.getInt(\"team\"));`): a Dictionary {\"id\": <int>} (the TileModuleProof precedent) or null -- only consulted when the data has the \"team\" key.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07SpawnGroupReadProof",
+      "rule": "Source-backed SpawnGroup.read(Json, JsonValue) state from SpawnGroup.java."
+    },
+    "source_spawn_group_read_state_result": {
+      "status": "active",
+      "owner": "SourceWaveSpawnRuntimeState.source_spawn_group_read_state",
+      "source_slice": "N2504",
+      "keys": {
+        "read": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        if(type == null || type.internal) type = UnitTypes.dagger;",
+          "rule": "The mutated group (SpawnGroup.java:131-156): the same input group Dictionary, mutated in place exactly as Java mutates `this` -- unconditional fields always overwritten from the data (with Java field defaults for missing keys), conditional fields (payloads/items/team) overwritten only when their key is present, the type fallen back to \"dagger\" on a null or internal lookup, and the effect set to \"boss\" for the numeric legacy ID 8 or to the resolved_effect lookup otherwise -- returned in the one-key envelope {\"read\": group}.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07SpawnGroupReadProof",
+      "rule": "Source-backed SpawnGroup.read(Json, JsonValue) state from SpawnGroup.java."
     }
   },
   "version": 1

@@ -123487,6 +123487,58 @@
         "Missing keys fall back to the Java FIELD defaults (SpawnGroup.java:25-52: end never = Integer.MAX_VALUE, max 40, unitScaling never), NOT this file's SPAWN_GROUP_*_DEFAULT fill constants (end 999999999, max 60, unitScaling 1.0), which are the getSpawned/equals/hashCode/copy missing-key model -- using them here would emit keys Java never writes for a default group.",
         "SpawnGroup.write(Json) Windows Godot proof -- debt in GOAL.md section 5: the N2503 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2504": {
+      "status": "done",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_class": "mindustry.game.SpawnGroup",
+      "java_method": "SpawnGroup.read(Json, JsonValue)",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_read_state",
+      "exact_exprs": [
+        "        String tname = data.getString(\"type\", \"dagger\");",
+        "        type = content.unit(LegacyIO.unitMap.get(tname, tname));",
+        "        if(type == null || type.internal) type = UnitTypes.dagger;",
+        "        begin = data.getInt(\"begin\", 0);",
+        "        end = data.getInt(\"end\", never);",
+        "        spacing = data.getInt(\"spacing\", 1);",
+        "        max = data.getInt(\"max\", 40);",
+        "        unitScaling = data.getFloat(\"scaling\", never);",
+        "        shields = data.getFloat(\"shields\", 0);",
+        "        shieldScaling = data.getFloat(\"shieldScaling\", 0);",
+        "        unitAmount = data.getInt(\"amount\", 1);",
+        "        spawn = data.getInt(\"spawn\", -1);",
+        "        if(data.has(\"payloads\")) payloads = Seq.with(json.readValue(String[].class, data.get(\"payloads\"))).map(content::unit).removeAll(t -> t == null);",
+        "        if(data.has(\"items\")) items = json.readValue(ItemStack.class, data.get(\"items\"));",
+        "        if(data.has(\"team\")) team = Team.get(data.getInt(\"team\"));",
+        "        if(data.has(\"effect\") && data.get(\"effect\").isNumber() && data.getInt(\"effect\", -1) == 8){",
+        "            effect = StatusEffects.boss;",
+        "            effect = content.statusEffect(data.has(\"effect\") && data.get(\"effect\").isString() ? data.getString(\"effect\", \"none\") : \"none\");"
+      ],
+      "source_symbols": [
+        "source_spawn_group_read_state_input.group",
+        "source_spawn_group_read_state_input.data",
+        "source_spawn_group_read_state_input.resolved_type",
+        "source_spawn_group_read_state_input.resolved_type_internal",
+        "source_spawn_group_read_state_input.resolved_effect",
+        "source_spawn_group_read_state_input.mapped_payloads",
+        "source_spawn_group_read_state_input.items_value",
+        "source_spawn_group_read_state_input.team_value",
+        "source_spawn_group_read_state_result.read"
+      ],
+      "tests": [
+        "test_c07_spawn_group_read_registration",
+        "test_all_c07_spawn_group_read_input_evidence_is_exact",
+        "test_spawn_group_read_state",
+        "test_reference_graph_and_actual_c07_spawn_group_read"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupReadProof",
+      "deferred_exprs": [
+        "The content lookups are precomputed inputs, never ported here: content.unit(LegacyIO.unitMap.get(tname, tname)) (SpawnGroup.java:134) arrives as resolved_type + resolved_type_internal, content.statusEffect(name) (:154) as resolved_effect, the content::unit-mapped payloads (:145) as mapped_payloads, json.readValue(ItemStack.class, ...) (:146) as items_value, and Team.get(id) (:147) as team_value -- a later slice could port the lookups themselves, but read() only consumes their results.",
+        "LegacyIO.unitMap (SpawnGroup.java:134, `LegacyIO.unitMap.get(tname, tname)` -- the legacy unit-name map, missing names pass through unchanged) is NOT ported: it arrives folded into the resolved_type precomputed input; the caller applies the map before the content.unit lookup.",
+        "The bare signature `public void read(Json json, JsonValue data){` (SpawnGroup.java:131) is NOT registered: it is already an exact_expr of N1783 (Attributes.read, a different class with a different body) as a shared override signature only -- the N2481/N2503 precedent -- so the registered exact_exprs are the 18 body lines.",
+        "Missing keys fall back to the Java FIELD defaults (SpawnGroup.java:25-52: end never = 2147483647, max 40, unitScaling never = 2147483648.0), NOT this file's SPAWN_GROUP_*_DEFAULT fill constants -- the N2503 trap, mirrored here because read defaults must mirror write's sparse conditions exactly.",
+        "SpawnGroup.read(Json, JsonValue) Windows Godot proof -- debt in GOAL.md section 5: the N2504 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1
