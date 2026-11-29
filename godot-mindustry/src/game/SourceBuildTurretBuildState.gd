@@ -63,6 +63,60 @@ static func source_build_turret_bind_frame_state(sprite: Sprite2D, block: Object
 	sprite.set_meta(SOURCE_BUILD_TURRET_BUILDING_META_KEY, frame)
 	return {"applied": true, "frame": frame}
 
+static func source_build_turret_after_patch_state(rotate_speed: float, build_beam_offset: float, range_value: float, build_speed: float, unit_type: Dictionary, super_after_patch: Dictionary) -> Dictionary:
+	# BuildTurret.afterPatch() (BuildTurret.java:72-78, N2500):
+	#     super.afterPatch();
+	#     unitType.rotateSpeed = rotateSpeed;
+	#     unitType.buildBeamOffset = buildBeamOffset;
+	#     unitType.buildRange = range;
+	#     unitType.buildSpeed = buildSpeed;
+	# on `public class BuildTurret extends BaseTurret{`
+	# (BuildTurret.java:27) -- a BLOCK method (Java :72),
+	# standing BEFORE the inner class BuildTurretBuild
+	# (Java :92), so this function sits at the head of this
+	# file's ported methods, before canControl (:103-105,
+	# N2480) and every other BuildTurretBuild function.
+	# GD models the mutator as a state transform: the four
+	# live block fields + the current unit-type state (the
+	# init() product, N2426) + the precomputed
+	# super.afterPatch() result go in, the synced unit-type
+	# state comes out; the caller's dict is not mutated.
+	# TRAP: `unitType` is `public @Nullable UnitType
+	# unitType;` (BuildTurret.java:37) and the body has NO
+	# null-guard -- in the real lifecycle init()
+	# (BuildTurret.java:50-58) assigns it before afterPatch
+	# runs, so unit_type is a REQUIRED input here and no
+	# fallback or null branch is invented. TRAP: the 4
+	# assignments OVERWRITE the values the anonymous
+	# UnitType init block just set (BuildTurret.java:63-66)
+	# -- afterPatch is a sync point, so the result carries
+	# the live BLOCK field values, not the stale unit-type
+	# values; every other unit-type key (hidden, internal,
+	# speed, hit_size, health, item_capacity -- the N2426
+	# init constants) survives untouched. TRAP: `range` is
+	# the Block field `range`, assigned straight to
+	# build_range -- no formula (the param is named
+	# range_value, the source_turret_range_state
+	# precedent). TRAP: `buildSpeed` is the BuildTurret
+	# BLOCK field (BuildTurret.java:33, 1f; build-tower
+	# def 1.5f, Blocks.java:2003) -- NOT Rules.buildSpeed
+	# (N2472) and NOT unitBuildSpeed (N2464). The super
+	# leg is Block.afterPatch, already ported at N1703
+	# (PortGame.source_block_after_patch_stats_bars_state):
+	# its result arrives as the precomputed super_after_patch
+	# input and is passed through unchanged -- NOT
+	# re-ported here. TWIN-REGISTER with N2184 (main-thread
+	# approval 2026-11-28 ~22:11): the body literals are
+	# also exact_exprs of N2184 as class-context evidence;
+	# N2184 is the original owner of the literals and
+	# ports no afterPatch function.
+	var synced: Dictionary = unit_type.duplicate()
+	synced["rotate_speed"] = rotate_speed
+	synced["build_beam_offset"] = build_beam_offset
+	synced["build_range"] = range_value
+	synced["build_speed"] = build_speed
+	return {"unit_type": synced, "super_after_patch": super_after_patch}
+
 static func source_build_turret_can_control_state() -> Dictionary:
 	# BuildTurretBuild.canControl() (BuildTurret.java:103-105, N2480):
 	#     return true;

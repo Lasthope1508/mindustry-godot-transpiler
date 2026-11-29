@@ -83501,6 +83501,56 @@
       ],
       "runtime_proof": "/root/C07WaveSpawnerResetProof",
       "rule": "Source-backed WaveSpawner.reset() state from WaveSpawner.java."
+    },
+    "SourceBuildTurretBuildState.source_build_turret_after_patch_state": {
+      "status": "active",
+      "source_slice": "N2500",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "source_method": "BuildTurret.afterPatch()",
+      "params": [
+        {
+          "name": "rotate_speed",
+          "type": "float",
+          "schema": "source_build_turret_after_patch_state_input.rotate_speed"
+        },
+        {
+          "name": "build_beam_offset",
+          "type": "float",
+          "schema": "source_build_turret_after_patch_state_input.build_beam_offset"
+        },
+        {
+          "name": "range_value",
+          "type": "float",
+          "schema": "source_build_turret_after_patch_state_input.range_value"
+        },
+        {
+          "name": "build_speed",
+          "type": "float",
+          "schema": "source_build_turret_after_patch_state_input.build_speed"
+        },
+        {
+          "name": "unit_type",
+          "type": "Dictionary",
+          "schema": "source_build_turret_after_patch_state_input.unit_type"
+        },
+        {
+          "name": "super_after_patch",
+          "type": "Dictionary",
+          "schema": "source_build_turret_after_patch_state_input.super_after_patch"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unit_type"
+      ],
+      "tests": [
+        "test_c07_build_turret_after_patch_registration",
+        "test_all_c07_build_turret_after_patch_input_evidence_is_exact",
+        "test_build_turret_after_patch_state",
+        "test_reference_graph_and_actual_c07_build_turret_after_patch"
+      ],
+      "runtime_proof": "/root/C07BuildTurretAfterPatchProof",
+      "rule": "Source-backed BuildTurret.afterPatch() state from BuildTurret.java."
     }
   },
   "policy": {

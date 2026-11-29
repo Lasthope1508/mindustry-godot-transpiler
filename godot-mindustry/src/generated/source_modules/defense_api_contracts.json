@@ -7973,6 +7973,57 @@
       "rule": "Source-backed BaseTurret() ctor field defaults state from BaseTurret.java.",
       "return_type": "Dictionary"
     },
+    "SourceBuildTurretBuildState.source_build_turret_after_patch_state": {
+      "canonical_contract": "source_api_contracts.SourceBuildTurretBuildState.source_build_turret_after_patch_state",
+      "status": "active",
+      "source_slice": "N2500",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "source_method": "BuildTurret.afterPatch()",
+      "params": [
+        {
+          "name": "rotate_speed",
+          "type": "float",
+          "schema": "source_build_turret_after_patch_state_input.rotate_speed"
+        },
+        {
+          "name": "build_beam_offset",
+          "type": "float",
+          "schema": "source_build_turret_after_patch_state_input.build_beam_offset"
+        },
+        {
+          "name": "range_value",
+          "type": "float",
+          "schema": "source_build_turret_after_patch_state_input.range_value"
+        },
+        {
+          "name": "build_speed",
+          "type": "float",
+          "schema": "source_build_turret_after_patch_state_input.build_speed"
+        },
+        {
+          "name": "unit_type",
+          "type": "Dictionary",
+          "schema": "source_build_turret_after_patch_state_input.unit_type"
+        },
+        {
+          "name": "super_after_patch",
+          "type": "Dictionary",
+          "schema": "source_build_turret_after_patch_state_input.super_after_patch"
+        }
+      ],
+      "return_keys": [
+        "unit_type"
+      ],
+      "tests": [
+        "test_c07_build_turret_after_patch_registration",
+        "test_all_c07_build_turret_after_patch_input_evidence_is_exact",
+        "test_build_turret_after_patch_state",
+        "test_reference_graph_and_actual_c07_build_turret_after_patch"
+      ],
+      "runtime_proof": "/root/C07BuildTurretAfterPatchProof",
+      "rule": "Source-backed BuildTurret.afterPatch() state from BuildTurret.java.",
+      "return_type": "Dictionary"
+    },
     "SourceBuildTurretBuildState.source_build_turret_build_rotation_state": {
       "canonical_contract": "source_api_contracts.SourceBuildTurretBuildState.source_build_turret_build_rotation_state",
       "status": "active",

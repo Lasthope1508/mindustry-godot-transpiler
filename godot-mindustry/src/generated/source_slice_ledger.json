@@ -123335,6 +123335,45 @@
         "`Tile.overlay()` (N1803 bundle) and `Blocks.spawn` identity are NOT re-ported here: GD compares the tile dict's \"overlay\" name to \"spawn\" (Blocks.java:193, `spawn = new SpawnBlock(\"spawn\")`); the live overlay resolution belongs to N1803.",
         "WaveSpawner.reset() Windows Godot proof -- debt in GOAL.md section 5: the N2499 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2500": {
+      "status": "done",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "java_class": "mindustry.world.blocks.defense.BuildTurret",
+      "java_method": "BuildTurret.afterPatch()",
+      "godot_owner": "SourceBuildTurretBuildState.source_build_turret_after_patch_state",
+      "exact_exprs": [
+        "    public void afterPatch(){",
+        "        super.afterPatch();",
+        "        unitType.rotateSpeed = rotateSpeed;",
+        "        unitType.buildBeamOffset = buildBeamOffset;",
+        "        unitType.buildRange = range;",
+        "        unitType.buildSpeed = buildSpeed;",
+        "    public @Nullable UnitType unitType;"
+      ],
+      "source_symbols": [
+        "source_build_turret_after_patch_state_input.rotate_speed",
+        "source_build_turret_after_patch_state_input.build_beam_offset",
+        "source_build_turret_after_patch_state_input.range_value",
+        "source_build_turret_after_patch_state_input.build_speed",
+        "source_build_turret_after_patch_state_input.unit_type",
+        "source_build_turret_after_patch_state_input.super_after_patch",
+        "source_build_turret_after_patch_state_result.unit_type"
+      ],
+      "tests": [
+        "test_c07_build_turret_after_patch_registration",
+        "test_all_c07_build_turret_after_patch_input_evidence_is_exact",
+        "test_build_turret_after_patch_state",
+        "test_reference_graph_and_actual_c07_build_turret_after_patch"
+      ],
+      "runtime_proof": "/root/C07BuildTurretAfterPatchProof",
+      "deferred_exprs": [
+        "BuildTurret.afterPatch() is a TWIN-REGISTER with explicit main-thread approval (2026-11-28 ~22:11): the literals `public void afterPatch(){`, `super.afterPatch();`, `unitType.rotateSpeed = rotateSpeed;`, `unitType.buildBeamOffset = buildBeamOffset;`, `unitType.buildRange = range;` and `unitType.buildSpeed = buildSpeed;` are also exact_exprs of N2184 (BuildTurretBuild.updateTile), which cites the BuildTurret.java:72-78 rows only as class-context evidence and ports no afterPatch function; N2184 is the original owner of the literals. The decl + super call are also exact_exprs of N1703 (Block.afterPatch, the super method). Precedent: N2482 (warmup, same owner), N2474, N2477, N2480, N2421, N2389, N2418.",
+        "Block.afterPatch() itself (N1703, PortGame.source_block_after_patch_stats_bars_state -- barMap.clear, setBars, offset/sizeOffset, itemFilter/liquidFilter, consumeBuilder apply) is NOT re-ported in this slice: the super.afterPatch() result arrives as the precomputed `super_after_patch` input frame and is passed through unchanged.",
+        "The `unitType == null` case is NOT modeled: `unitType` is @Nullable (BuildTurret.java:37) but afterPatch has no null-guard (Java would NPE); in the real lifecycle init() (BuildTurret.java:50-58) assigns unitType before afterPatch runs, so GD takes the unit-type state as a required input -- do not invent a fallback or null branch.",
+        "BuildTurret.setStats() (BuildTurret.java:81-85, `stats.addPercent(Stat.buildSpeed, buildSpeed);`) is NOT in this slice: it is the next Block method in Java order, a twin-register with N2184 approved at the same time (2026-11-28 ~22:11), and waits for its own slice (backup A of the C8 batch 4).",
+        "BuildTurret.afterPatch() Windows Godot proof -- debt in GOAL.md section 5: the N2500 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

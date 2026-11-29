@@ -5600,6 +5600,29 @@
       ],
       "runtime_proof": "/root/C07PayloadTurretGetAmmoFractionProof"
     },
+    "N2500": {
+      "canonical_ledger": "source_slice_ledger.N2500",
+      "status": "done",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "java_method": "BuildTurret.afterPatch()",
+      "godot_owner": "SourceBuildTurretBuildState.source_build_turret_after_patch_state",
+      "source_symbols": [
+        "source_build_turret_after_patch_state_input.rotate_speed",
+        "source_build_turret_after_patch_state_input.build_beam_offset",
+        "source_build_turret_after_patch_state_input.range_value",
+        "source_build_turret_after_patch_state_input.build_speed",
+        "source_build_turret_after_patch_state_input.unit_type",
+        "source_build_turret_after_patch_state_input.super_after_patch",
+        "source_build_turret_after_patch_state_result.unit_type"
+      ],
+      "tests": [
+        "test_c07_build_turret_after_patch_registration",
+        "test_all_c07_build_turret_after_patch_input_evidence_is_exact",
+        "test_build_turret_after_patch_state",
+        "test_reference_graph_and_actual_c07_build_turret_after_patch"
+      ],
+      "runtime_proof": "/root/C07BuildTurretAfterPatchProof"
+    },
     "N2523": {
       "canonical_ledger": "source_slice_ledger.N2523",
       "status": "done",

@@ -192008,6 +192008,118 @@
         "test_reference_graph_and_actual_c07_wave_spawner_reset"
       ],
       "runtime_proof": "/root/C07WaveSpawnerResetProof"
+    },
+    "source_build_turret_after_patch_state_input.rotate_speed": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildTurretBuildState.source_build_turret_after_patch_state",
+      "godot_symbol": "source_build_turret_after_patch_state_input.rotate_speed",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "java_method": "BuildTurret.afterPatch()",
+      "java_expr": "        unitType.rotateSpeed = rotateSpeed;",
+      "rule": "The live block field `rotateSpeed` (BaseTurret.java:23, default 5f; the BuildTurret constructor sets 10f, BuildTurret.java:45) read at BuildTurret.java:74: afterPatch assigns it straight onto unitType.rotateSpeed, overwriting the value the anonymous UnitType init block set at BuildTurret.java:63.",
+      "tests": [
+        "test_c07_build_turret_after_patch_registration",
+        "test_all_c07_build_turret_after_patch_input_evidence_is_exact",
+        "test_build_turret_after_patch_state",
+        "test_reference_graph_and_actual_c07_build_turret_after_patch"
+      ],
+      "runtime_proof": "/root/C07BuildTurretAfterPatchProof"
+    },
+    "source_build_turret_after_patch_state_input.build_beam_offset": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildTurretBuildState.source_build_turret_after_patch_state",
+      "godot_symbol": "source_build_turret_after_patch_state_input.build_beam_offset",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "java_method": "BuildTurret.afterPatch()",
+      "java_expr": "        unitType.buildBeamOffset = buildBeamOffset;",
+      "rule": "The live block field `public float buildBeamOffset = 5f;` (BuildTurret.java:34) read at BuildTurret.java:75: assigned straight onto unitType.buildBeamOffset, overwriting the init value of BuildTurret.java:64.",
+      "tests": [
+        "test_c07_build_turret_after_patch_registration",
+        "test_all_c07_build_turret_after_patch_input_evidence_is_exact",
+        "test_build_turret_after_patch_state",
+        "test_reference_graph_and_actual_c07_build_turret_after_patch"
+      ],
+      "runtime_proof": "/root/C07BuildTurretAfterPatchProof"
+    },
+    "source_build_turret_after_patch_state_input.range_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildTurretBuildState.source_build_turret_after_patch_state",
+      "godot_symbol": "source_build_turret_after_patch_state_input.range_value",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "java_method": "BuildTurret.afterPatch()",
+      "java_expr": "        unitType.buildRange = range;",
+      "rule": "The live BLOCK field `range` read at BuildTurret.java:76: assigned straight onto unitType.buildRange -- no formula, no turret-range recompute (the GD name is `range_value`, the source_turret_range_state precedent; the build-tower def sets range = 200f, Blocks.java:2001).",
+      "tests": [
+        "test_c07_build_turret_after_patch_registration",
+        "test_all_c07_build_turret_after_patch_input_evidence_is_exact",
+        "test_build_turret_after_patch_state",
+        "test_reference_graph_and_actual_c07_build_turret_after_patch"
+      ],
+      "runtime_proof": "/root/C07BuildTurretAfterPatchProof"
+    },
+    "source_build_turret_after_patch_state_input.build_speed": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildTurretBuildState.source_build_turret_after_patch_state",
+      "godot_symbol": "source_build_turret_after_patch_state_input.build_speed",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "java_method": "BuildTurret.afterPatch()",
+      "java_expr": "        unitType.buildSpeed = buildSpeed;",
+      "rule": "The live BuildTurret BLOCK field `public float buildSpeed = 1f;` (BuildTurret.java:33; build-tower def 1.5f, Blocks.java:2003) read at BuildTurret.java:77: assigned straight onto unitType.buildSpeed -- NOT Rules.buildSpeed(Team) (N2472) and NOT Rules.unitBuildSpeed (N2464).",
+      "tests": [
+        "test_c07_build_turret_after_patch_registration",
+        "test_all_c07_build_turret_after_patch_input_evidence_is_exact",
+        "test_build_turret_after_patch_state",
+        "test_reference_graph_and_actual_c07_build_turret_after_patch"
+      ],
+      "runtime_proof": "/root/C07BuildTurretAfterPatchProof"
+    },
+    "source_build_turret_after_patch_state_input.unit_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildTurretBuildState.source_build_turret_after_patch_state",
+      "godot_symbol": "source_build_turret_after_patch_state_input.unit_type",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "java_method": "BuildTurret.afterPatch()",
+      "java_expr": "    public @Nullable UnitType unitType;",
+      "rule": "The current builder unit-type state (BuildTurret.java:37, `public @Nullable UnitType unitType;`): the Dictionary produced by init() (BuildTurret.java:56-67, ported at N2426 -- hidden, internal, speed, hit_size, health, item_capacity and the four synced fields). A REQUIRED input: afterPatch has no null-guard, and init() assigns unitType before afterPatch runs in the real lifecycle -- no fallback is invented. Only the four synced keys are overwritten; every other key survives untouched.",
+      "tests": [
+        "test_c07_build_turret_after_patch_registration",
+        "test_all_c07_build_turret_after_patch_input_evidence_is_exact",
+        "test_build_turret_after_patch_state",
+        "test_reference_graph_and_actual_c07_build_turret_after_patch"
+      ],
+      "runtime_proof": "/root/C07BuildTurretAfterPatchProof"
+    },
+    "source_build_turret_after_patch_state_input.super_after_patch": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildTurretBuildState.source_build_turret_after_patch_state",
+      "godot_symbol": "source_build_turret_after_patch_state_input.super_after_patch",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "java_method": "BuildTurret.afterPatch()",
+      "java_expr": "        super.afterPatch();",
+      "rule": "The precomputed result of super.afterPatch() (BuildTurret.java:73) = Block.afterPatch, already ported at N1703 (PortGame.source_block_after_patch_stats_bars_state): passed through unchanged as the frame half of the result -- NOT re-ported in this slice.",
+      "tests": [
+        "test_c07_build_turret_after_patch_registration",
+        "test_all_c07_build_turret_after_patch_input_evidence_is_exact",
+        "test_build_turret_after_patch_state",
+        "test_reference_graph_and_actual_c07_build_turret_after_patch"
+      ],
+      "runtime_proof": "/root/C07BuildTurretAfterPatchProof"
+    },
+    "source_build_turret_after_patch_state_result.unit_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildTurretBuildState.source_build_turret_after_patch_state",
+      "godot_symbol": "source_build_turret_after_patch_state_result.unit_type",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "java_method": "BuildTurret.afterPatch()",
+      "java_expr": "        unitType.buildSpeed = buildSpeed;",
+      "rule": "The unit-type state after afterPatch (BuildTurret.java:72-78): a copy of the input unit_type with exactly the four synced keys overwritten from the live block fields (rotate_speed, build_beam_offset, build_range, build_speed -- the last assignment, BuildTurret.java:77, completes the sync); every other key (hidden, internal, speed, hit_size, health, item_capacity) survives untouched, and the caller's input Dictionary is not mutated.",
+      "tests": [
+        "test_c07_build_turret_after_patch_registration",
+        "test_all_c07_build_turret_after_patch_input_evidence_is_exact",
+        "test_build_turret_after_patch_state",
+        "test_reference_graph_and_actual_c07_build_turret_after_patch"
+      ],
+      "runtime_proof": "/root/C07BuildTurretAfterPatchProof"
     }
   },
   "version": 1
