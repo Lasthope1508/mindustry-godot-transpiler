@@ -192456,6 +192456,38 @@
         "test_reference_graph_and_actual_c07_rules_copy"
       ],
       "runtime_proof": "/root/C07RulesCopyProof"
+    },
+    "source_team_rules_write_state_input.teams": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_rules_write_state",
+      "godot_symbol": "source_team_rules_write_state_input.teams",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "TeamRules.write(Json)",
+      "java_expr": "        final TeamRule[] values = new TeamRule[Team.all.length];",
+      "rule": "The sparse TeamRules frame (Rules.java:389, `final TeamRule[] values = new TeamRule[Team.all.length];` -- the N2098/N2505 open-dict model): a Dictionary {team_id: rule_dict | null} where a missing key IS a null entry in the Java values array; keys may be ints (built in GDScript) or strings (from JSON). GD emits only the non-null entries, keyed by team id as a string, in ascending team-id order.",
+      "tests": [
+        "test_c07_team_rules_write_registration",
+        "test_all_c07_team_rules_write_input_evidence_is_exact",
+        "test_team_rules_write_state",
+        "test_reference_graph_and_actual_c07_team_rules_write"
+      ],
+      "runtime_proof": "/root/C07TeamRulesWriteProof"
+    },
+    "source_team_rules_write_state_result.write": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_rules_write_state",
+      "godot_symbol": "source_team_rules_write_state_result.write",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "TeamRules.write(Json)",
+      "java_expr": "                    json.writeValue(team.id + \"\", values[team.id], TeamRule.class);",
+      "rule": "The written TeamRules (Rules.java:400, `json.writeValue(team.id + \"\", values[team.id], TeamRule.class);`): a Dictionary {str(team_id): rule_dict} with only the non-null entries, keys in ascending team-id order, each rule dict deep-duplicated so the output never aliases the input frame -- returned in the one-key envelope {\"write\": ...}.",
+      "tests": [
+        "test_c07_team_rules_write_registration",
+        "test_all_c07_team_rules_write_input_evidence_is_exact",
+        "test_team_rules_write_state",
+        "test_reference_graph_and_actual_c07_team_rules_write"
+      ],
+      "runtime_proof": "/root/C07TeamRulesWriteProof"
     }
   },
   "version": 1

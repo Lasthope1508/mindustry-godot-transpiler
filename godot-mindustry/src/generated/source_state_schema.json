@@ -266262,6 +266262,44 @@
       },
       "runtime_proof": "/root/C07RulesCopyProof",
       "rule": "Source-backed Rules.copy() state from Rules.java."
+    },
+    "source_team_rules_write_state_input": {
+      "status": "active",
+      "owner": "SourceRulesRuntimeState.source_team_rules_write_state",
+      "source_slice": "N2545",
+      "keys": {
+        "teams": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "        final TeamRule[] values = new TeamRule[Team.all.length];",
+          "rule": "The sparse TeamRules frame (Rules.java:389, `final TeamRule[] values = new TeamRule[Team.all.length];` -- the N2098/N2505 open-dict model): a Dictionary {team_id: rule_dict | null} where a missing key IS a null entry in the Java values array; keys may be ints (built in GDScript) or strings (from JSON). GD emits only the non-null entries, keyed by team id as a string, in ascending team-id order.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_rules_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07TeamRulesWriteProof",
+      "rule": "Source-backed Rules.TeamRules.write(Json) state from Rules.java."
+    },
+    "source_team_rules_write_state_result": {
+      "status": "active",
+      "owner": "SourceRulesRuntimeState.source_team_rules_write_state",
+      "source_slice": "N2545",
+      "keys": {
+        "write": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "                    json.writeValue(team.id + \"\", values[team.id], TeamRule.class);",
+          "rule": "The written TeamRules (Rules.java:400, `json.writeValue(team.id + \"\", values[team.id], TeamRule.class);`): a Dictionary {str(team_id): rule_dict} with only the non-null entries, keys in ascending team-id order, each rule dict deep-duplicated so the output never aliases the input frame -- returned in the one-key envelope {\"write\": ...}.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_rules_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07TeamRulesWriteProof",
+      "rule": "Source-backed Rules.TeamRules.write(Json) state from Rules.java."
     }
   },
   "version": 1

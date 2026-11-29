@@ -83719,6 +83719,31 @@
       ],
       "runtime_proof": "/root/C07RulesCopyProof",
       "rule": "Source-backed Rules.copy() state from Rules.java."
+    },
+    "SourceRulesRuntimeState.source_team_rules_write_state": {
+      "status": "active",
+      "source_slice": "N2545",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "source_method": "TeamRules.write(Json)",
+      "params": [
+        {
+          "name": "teams",
+          "type": "Dictionary",
+          "schema": "source_team_rules_write_state_input.teams"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "write"
+      ],
+      "tests": [
+        "test_c07_team_rules_write_registration",
+        "test_all_c07_team_rules_write_input_evidence_is_exact",
+        "test_team_rules_write_state",
+        "test_reference_graph_and_actual_c07_team_rules_write"
+      ],
+      "runtime_proof": "/root/C07TeamRulesWriteProof",
+      "rule": "Source-backed Rules.TeamRules.write(Json) state from Rules.java."
     }
   },
   "policy": {

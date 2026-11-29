@@ -485,6 +485,45 @@ static func source_game_rules_state(rules_state: Variant) -> Dictionary:
 	return {"rules": {"unitCostMultiplier": source_rules_defaults.UNIT_COST_MULTIPLIER_DEFAULT, "teams": {}}}
 
 
+# Rules.TeamRules.write(Json) — Rules.java:397-403 (inner class
+# TeamRules, Rules.java:388):
+#     @Override
+#     public void write(Json json){
+#         for(Team team : Team.all){
+#             if(values[team.id] != null){
+#                 json.writeValue(team.id + "", values[team.id], TeamRule.class);
+#             }
+#         }
+#     }
+# A sparse write: only the non-null TeamRule entries are
+# written, keyed by team id as a string (`team.id + ""`),
+# in Team.all (ascending team id) order. The GD model is a
+# pure state transform on the sparse frame teams dict (the
+# N2098/N2505 open-dict model: a key absent from the frame
+# IS a null entry in the Java values array). The arc
+# serializer json.writeValue is NOT ported -- the rule dicts
+# arrive pre-serialized in the frame and pass through
+# verbatim (deep-duplicated, never aliased). The slice never
+# iterates a fixed 0..255 range: only keys present in the
+# frame are emitted. Frame keys may be ints (built in
+# GDScript) or strings (from JSON); output keys are always
+# strings. A null entry is omitted, never written.
+static func source_team_rules_write_state(teams: Dictionary) -> Dictionary:
+	var write: Dictionary = {}
+	var ids: Array = []
+	for key in teams.keys():
+		if teams[key] == null:
+			continue
+		var team_id: int = int(key)
+		if not ids.has(team_id):
+			ids.append(team_id)
+	ids.sort()
+	for team_id in ids:
+		var rule: Variant = teams.get(team_id, teams.get(str(team_id)))
+		write[str(team_id)] = rule.duplicate(true) if rule is Dictionary else rule
+	return {"write": write}
+
+
 # TeamComp.cheating() — TeamComp.java:17-19:
 #     public boolean cheating(){
 #         return team.rules().cheat;

@@ -123571,6 +123571,41 @@
         "TeamRules is a custom JsonSerializable: its write emits only non-null entries keyed by team id (Rules.java, TeamRules.write/read) -- a sparse \"teams\" dict in the input frame is copied as-is; absent team entries stay absent in the copy, exactly as the Java round-trip leaves them out.",
         "Rules.copy() Windows Godot proof -- debt in GOAL.md section 5: the N2505 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2545": {
+      "status": "done",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_class": "mindustry.game.Rules",
+      "java_method": "TeamRules.write(Json)",
+      "godot_owner": "SourceRulesRuntimeState.source_team_rules_write_state",
+      "exact_exprs": [
+        "        @Override",
+        "        public void write(Json json){",
+        "            for(Team team : Team.all){",
+        "                if(values[team.id] != null){",
+        "                    json.writeValue(team.id + \"\", values[team.id], TeamRule.class);",
+        "                }",
+        "            }",
+        "        }"
+      ],
+      "source_symbols": [
+        "source_team_rules_write_state_input.teams",
+        "source_team_rules_write_state_result.write"
+      ],
+      "tests": [
+        "test_c07_team_rules_write_registration",
+        "test_all_c07_team_rules_write_input_evidence_is_exact",
+        "test_team_rules_write_state",
+        "test_reference_graph_and_actual_c07_team_rules_write"
+      ],
+      "runtime_proof": "/root/C07TeamRulesWriteProof",
+      "deferred_exprs": [
+        "TeamRule has 24 fields and no transient field (Rules.java:324-372; C8-7 draft \u00a73 recount -- not 26 as the C8-6 draft \u00a72.1 said), so arc Json writes every field of a rule dict; the rule dicts arrive pre-serialized in the input frame and write() passes them through verbatim (duplicated, never aliased) -- no field is re-derived or dropped here.",
+        "Sparse frame model (the N2098/N2505 open-dict model): only keys present in the input teams dict are emitted; a key absent from the frame IS a null entry in the Java values array and is omitted from the output -- write() never iterates a fixed 0..255 range over Team.all (Team.java:28), even though Team.all has 256 slots.",
+        "Key order follows Team.all (team id ascending); GD Dictionaries preserve insertion order, so the output keys are emitted sorted numerically ascending, and the test pins that order. Frame keys may be ints (built in GDScript) or strings (from JSON) -- output keys are always strings (`team.id + \"\"`); a non-numeric key has no Java counterpart and is outside this slice's contract.",
+        "The arc serializer json.writeValue is NOT ported -- there is no Json object in GD; the rule dicts arrive pre-serialized in the frame. The matching read half is TeamRules.read (Rules.java:406-410, batch C8-7 slot B), which overlays a data dict onto the same sparse frame.",
+        "Rules.TeamRules.write(Json) Windows Godot proof -- debt in GOAL.md section 5: the N2545 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1
