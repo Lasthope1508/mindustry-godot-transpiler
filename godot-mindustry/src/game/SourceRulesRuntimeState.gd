@@ -3,6 +3,38 @@ class_name SourceRulesRuntimeState
 
 const source_rules_defaults := preload("res://src/game/SourceRulesDefaults.gd")
 
+# Rules.copy() — Rules.java:244-246:
+#     /** Copies this ruleset exactly. Not efficient at all, do not use often. */
+#     public Rules copy(){
+#         return JsonIO.copy(this);
+#     }
+# JsonIO.copy(T) = read(object.getClass(), write(object)) — a JSON
+# round-trip deep copy (JsonIO.java:75-77). Frame B (main thread
+# decided 2026-11-29): the copy is a frame-agnostic deep duplicate
+# of the open rules_state dict (the N2098 open-dict model) —
+# `duplicate(true)`. No canonical full-Rules frame exists in SSOT
+# (Rules has 113 top-level fields; each Rules slice uses its own
+# minimal rules_state shape), so no shape is invented here: every
+# key present is copied deeply, every key absent stays absent
+# (in the open-dict model "absent" IS the Java default, because
+# every consumer reads with `.get(key, java_default)`). The
+# round-trip drops no top-level Rules field (Rules declares no
+# transient field) but drops transient fields INSIDE nested
+# objects (MapObjectives parents/children/editorX/Y/depFinished/
+# arrayIndex/fetchedText/fetchedRegion) and changes the
+# representation of content refs (Sector -> "planet-id", Color ->
+# hex string, Team -> id, ItemStack -> {"item", "amount"}) —
+# both already hold in the input frame, which arrives
+# pre-serialized; copy passes them through verbatim. TeamRules
+# custom write emits only non-null entries by team id, so a
+# sparse "teams" dict stays sparse. The result is the one-key
+# envelope {"copy": <deep duplicate>}; the input dict is never
+# mutated (duplicate(true) builds a fresh tree).
+# rules_state shape: the open rules_state dict (N2098) — any keys.
+static func source_rules_copy_state(rules_state: Dictionary) -> Dictionary:
+	return {"copy": rules_state.duplicate(true)}
+
+
 # Rules.mode() — Rules.java:249-261:
 #     /** Returns the gamemode that best fits these rules. */
 #     public Gamemode mode(){

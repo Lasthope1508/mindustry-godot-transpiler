@@ -123539,6 +123539,38 @@
         "Missing keys fall back to the Java FIELD defaults (SpawnGroup.java:25-52: end never = 2147483647, max 40, unitScaling never = 2147483648.0), NOT this file's SPAWN_GROUP_*_DEFAULT fill constants -- the N2503 trap, mirrored here because read defaults must mirror write's sparse conditions exactly.",
         "SpawnGroup.read(Json, JsonValue) Windows Godot proof -- debt in GOAL.md section 5: the N2504 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2505": {
+      "status": "done",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_class": "mindustry.game.Rules",
+      "java_method": "Rules.copy()",
+      "godot_owner": "SourceRulesRuntimeState.source_rules_copy_state",
+      "exact_exprs": [
+        "    /** Copies this ruleset exactly. Not efficient at all, do not use often. */",
+        "    public Rules copy(){",
+        "        return JsonIO.copy(this);",
+        "    public static <T> T copy(T object){",
+        "        return read((Class<T>)object.getClass(), write(object));"
+      ],
+      "source_symbols": [
+        "source_rules_copy_state_input.rules_state",
+        "source_rules_copy_state_result.copy"
+      ],
+      "tests": [
+        "test_c07_rules_copy_registration",
+        "test_all_c07_rules_copy_input_evidence_is_exact",
+        "test_rules_copy_state",
+        "test_reference_graph_and_actual_c07_rules_copy"
+      ],
+      "runtime_proof": "/root/C07RulesCopyProof",
+      "deferred_exprs": [
+        "Frame B (main thread decided 2026-11-29): copy() is a frame-agnostic deep duplicate of the open rules_state dict (the N2098 open-dict model) -- no canonical full-Rules frame is invented, even though Rules has 113 top-level fields (C8-6 draft \u00a72.1); every key present is copied deeply, every key absent stays absent, because in the open-dict model \"absent\" IS the Java default.",
+        "The arc Json round-trip drops transient/static fields INSIDE nested objects (MapObjectives parents/children/editorX/Y/depFinished/arrayIndex/fetchedText/fetchedRegion, MapObjectives.java:189-199, 743, 852, 1084, 1217, 1283) -- those arrive already dropped in the input rules_state frame; copy() does not re-derive or re-drop them, it duplicates the frame as given.",
+        "Content refs change representation through the round-trip (Sector -> \"planet-id\", Planet -> name, Color -> hex string, Team -> id, ItemStack -> {\"item\", \"amount\"}, MusicContainer -> name; JsonIO.java:97-300+) -- the input frame already carries those representations; copy() passes them through verbatim and never re-serializes them.",
+        "TeamRules is a custom JsonSerializable: its write emits only non-null entries keyed by team id (Rules.java, TeamRules.write/read) -- a sparse \"teams\" dict in the input frame is copied as-is; absent team entries stay absent in the copy, exactly as the Java round-trip leaves them out.",
+        "Rules.copy() Windows Godot proof -- debt in GOAL.md section 5: the N2505 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

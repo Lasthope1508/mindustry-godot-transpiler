@@ -83694,6 +83694,31 @@
       ],
       "runtime_proof": "/root/C07SpawnGroupReadProof",
       "rule": "Source-backed SpawnGroup.read(Json, JsonValue) state from SpawnGroup.java."
+    },
+    "SourceRulesRuntimeState.source_rules_copy_state": {
+      "status": "active",
+      "source_slice": "N2505",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "source_method": "Rules.copy()",
+      "params": [
+        {
+          "name": "rules_state",
+          "type": "Dictionary",
+          "schema": "source_rules_copy_state_input.rules_state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy"
+      ],
+      "tests": [
+        "test_c07_rules_copy_registration",
+        "test_all_c07_rules_copy_input_evidence_is_exact",
+        "test_rules_copy_state",
+        "test_reference_graph_and_actual_c07_rules_copy"
+      ],
+      "runtime_proof": "/root/C07RulesCopyProof",
+      "rule": "Source-backed Rules.copy() state from Rules.java."
     }
   },
   "policy": {

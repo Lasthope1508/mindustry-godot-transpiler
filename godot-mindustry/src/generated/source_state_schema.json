@@ -266224,6 +266224,44 @@
       },
       "runtime_proof": "/root/C07SpawnGroupReadProof",
       "rule": "Source-backed SpawnGroup.read(Json, JsonValue) state from SpawnGroup.java."
+    },
+    "source_rules_copy_state_input": {
+      "status": "active",
+      "owner": "SourceRulesRuntimeState.source_rules_copy_state",
+      "source_slice": "N2505",
+      "keys": {
+        "rules_state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "    public Rules copy(){",
+          "rule": "The ruleset being copied (Rules.java:244-246, `public Rules copy(){ return JsonIO.copy(this); }`): the open rules_state Dictionary (the N2098 open-dict model) -- any keys its producer slices wrote (mode flags, env, multipliers, teams, spawns, sector, colors, tags, ...) -- GD returns a deep duplicate of this dict, never mutating it.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_rules_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07RulesCopyProof",
+      "rule": "Source-backed Rules.copy() state from Rules.java."
+    },
+    "source_rules_copy_state_result": {
+      "status": "active",
+      "owner": "SourceRulesRuntimeState.source_rules_copy_state",
+      "source_slice": "N2505",
+      "keys": {
+        "copy": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "        return JsonIO.copy(this);",
+          "rule": "The copied ruleset (Rules.java:245, `return JsonIO.copy(this);` -- JsonIO.copy(T) = read(object.getClass(), write(object)), JsonIO.java:75-77): a deep duplicate of the input rules_state (duplicate(true)) -- every key present copied deeply, every key absent stays absent -- returned in the one-key envelope {\"copy\": ...}.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_rules_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07RulesCopyProof",
+      "rule": "Source-backed Rules.copy() state from Rules.java."
     }
   },
   "version": 1
