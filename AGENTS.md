@@ -46,8 +46,9 @@ Do not stage or revert known workspace noise unless the user explicitly asks:
 - `*.gd.uid`
 
 Agent use:
-- Spawn agents only for independent non-conflicting work.
-- Do not spawn agents for slices touching shared SSOT JSON, checklist totals, or `godot-mindustry/src/game/PortGame.gd`.
+- Spawn slice agents strictly one at a time (sequential): every slice touches shared SSOT JSON, checklist totals, or shared family GD files, so two slice agents in parallel collide. Never spawn agents for `godot-mindustry/src/game/PortGame.gd`.
+- Research agents (drafts, inventories) are read-only and SHOULD run in parallel, one batch ahead, so the pipeline never idles during a gate.
+- Full rules: `docs/agent-orchestration.md` — read it before spawning any agent.
 
 ## Full gate on this VM: run it sharded (2026-11-24)
 
