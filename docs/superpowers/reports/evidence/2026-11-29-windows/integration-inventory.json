@@ -1,0 +1,517 @@
+{
+  "base": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+  "previous_base": "e64d277ce2c59cda828c49a820e7878fda6cb406",
+  "total": 54,
+  "passed": 54,
+  "historical_red_count": 15,
+  "resolved_historical_red": [
+    "C07LightBlockConfigColorRowsProof",
+    "C07SeparatorUpdateTileProof",
+    "C07SeparatorOffloadRoutingProof",
+    "C07SeparatorNeighbourWriteBackProof",
+    "C07WallCrafterTimerDumpProof",
+    "C07FrackerDumpLiquidProof",
+    "C07BurstDrillTimerDumpWriteBackProof",
+    "C07SeparatorTimerDumpWriteBackProof",
+    "C07BeamDrillTimerDumpWriteBackProof",
+    "C07LiquidNeighbourWriteBackProof",
+    "C07SolidPumpDumpLiquidWriteBackProof",
+    "C07PumpLiquidNeighbourWriteBackProof",
+    "C07LiquidBridgeDumpWriteBackProof",
+    "C07PayloadUnloaderDumpLiquidWriteBackProof",
+    "C07WallCrafterOffloadRoutingProof"
+  ],
+  "remaining_red": [],
+  "scope": "Integration snapshot only. No implementation ancestry adopted into main.",
+  "queue": [
+    {
+      "scene": "C07BaseShieldScansProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_base_shield_scans"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07BeamDrillDumpNeighbourLiveFillProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_beam_drill_dump_neighbour_live_fill"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07BeamDrillFacingTilesFillProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_beam_drill_facing_tiles_fill"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07BeamDrillTimerDumpWriteBackProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_beam_drill_timer_dump_write_back"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07BuildTurretShouldConsumeProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_build_turret_should_consume"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07BuildTurretUpdateTileProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_build_turret_update_tile"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07BurstDrillDumpNeighbourLiveFillProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_burst_drill_dump_neighbour_live_fill"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07BurstDrillOffloadNeighborRoutingProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_burst_drill_offload_neighbor_routing"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07BurstDrillShouldConsumeProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_burst_drill_should_consume"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07BurstDrillTimerDumpWriteBackProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_burst_drill_timer_dump_write_back"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07BurstDrillUpdateTileProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_burst_drill_update_tile"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07FactoryBatteryEnabledStampProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_factory_battery_enabled_stamp"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07FrackerDumpLiquidProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_fracker_dump_liquid"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07FrackerShouldConsumeProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_fracker_should_consume"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07ImpactReactorUpdateTileProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_impact_reactor_update_tile"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07ItemBridgeDumpNeighbourLiveFillProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_item_bridge_dump_neighbour_live_fill"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07LightBlockConfigColorRowsProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_light_block_config_color_rows"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07LiquidBridgeDumpWriteBackProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_liquid_bridge_dump_write_back"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07LiquidNeighbourWriteBackProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_liquid_neighbour_write_back"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07MassDriverAcceptItemProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_mass_driver_accept_item"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07MassDriverDumpProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_mass_driver_dump"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07OverdriveProjectorUpdateTileProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_overdrive_projector_update_tile"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07PayloadDeconstructorDumpNeighbourLiveFillProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_payload_deconstructor_dump_neighbour_live_fill"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07PayloadDeconstructorDumpProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_payload_deconstructor_dump"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07PayloadDeconstructorDumpWriteBackProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_payload_deconstructor_dump_write_back"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07PayloadLoaderLoadTimerProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_payload_loader_load_timer"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07PayloadMassDriverLargeVariantProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_payload_mass_driver_large_variant"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07PayloadUnloaderDumpLiquidWriteBackProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_payload_unloader_dump_liquid_write_back"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07PayloadUnloaderShouldConsumeProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_payload_unloader_should_consume"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07PumpLiquidNeighbourWriteBackProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_pump_liquid_neighbour_write_back"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07RegenProjectorHealApplicationProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_regen_projector_heal_application"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07RegenProjectorMendMapFlushProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_regen_projector_mend_map_flush"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07RegenProjectorPrivilegedFlagFillProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_regen_projector_privileged_flag_fill"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07RegenProjectorShouldConsumeProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_regen_projector_should_consume"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07RegenProjectorTargetsFillProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_regen_projector_targets_fill"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07RegenProjectorTargetsNarrowProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_regen_projector_targets_narrow"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07RegenProjectorUpdateTileProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_regen_projector_update_tile"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07RepairTurretCoolantProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_repair_turret_coolant"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07SeparatorDumpNeighbourLiveFillProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_separator_dump_neighbour_live_fill"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07SeparatorNeighbourWriteBackProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_separator_neighbour_write_back"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07SeparatorOffloadRoutingProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_separator_offload_routing"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07SeparatorShouldConsumeProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_separator_should_consume"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07SeparatorTimerDumpWriteBackProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_separator_timer_dump_write_back"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07SeparatorUpdateTileProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_separator_update_tile"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07ShockwaveTowerBulletScanHitboxProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_shockwave_tower_bullet_scan_hitbox"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07SolidPumpDumpLiquidWriteBackProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_solid_pump_dump_liquid_write_back"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07StackRouterLiveProximityQueryProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_stack_router_live_proximity_query"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07StackRouterTargetProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_stack_router_target"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07UnitAssemblerCheckTierWiringProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_unit_assembler_check_tier_wiring"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07UnitAssemblerModuleFlaggedBuildingsFillProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_unit_assembler_module_flagged_buildings_fill"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07UnitCargoLoaderShouldConsumeProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_unit_cargo_loader_should_consume"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07WallCrafterOffloadRoutingProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_wall_crafter_offload_routing"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07WallCrafterShouldConsumeProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_wall_crafter_should_consume"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07WallCrafterTimerDumpProof",
+      "slice": "wave36-owner-fix-and-pending-rerun",
+      "modules": [
+        "test_c07_wall_crafter_timer_dump"
+      ],
+      "quick": false
+    }
+  ],
+  "changed_paths": [
+    "godot-mindustry/src/game/SourceBuildingItemState.gd",
+    "godot-mindustry/src/game/SourceBuildingLiquidState.gd",
+    "godot-mindustry/src/game/SourceLightBlockBuildState.gd",
+    "godot-mindustry/src/game/SourceSeparatorBuildState.gd",
+    "godot-mindustry/tools/runtime_proofs/C07BaseShieldScansProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07BeamDrillDumpNeighbourLiveFillProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07BeamDrillFacingTilesFillProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07BeamDrillTimerDumpWriteBackProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07BuildTurretShouldConsumeProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07BuildTurretUpdateTileProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07BurstDrillDumpNeighbourLiveFillProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07BurstDrillOffloadNeighborRoutingProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07BurstDrillShouldConsumeProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07BurstDrillTimerDumpWriteBackProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07BurstDrillUpdateTileProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07FactoryBatteryEnabledStampProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07FrackerDumpLiquidProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07FrackerShouldConsumeProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07ImpactReactorUpdateTileProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07ItemBridgeDumpNeighbourLiveFillProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07LightBlockConfigColorRowsProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07LiquidBridgeDumpWriteBackProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07LiquidNeighbourWriteBackProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07MassDriverAcceptItemProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07MassDriverDumpProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07OverdriveProjectorUpdateTileProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07PayloadDeconstructorDumpNeighbourLiveFillProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07PayloadDeconstructorDumpProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07PayloadDeconstructorDumpWriteBackProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07PayloadLoaderLoadTimerProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07PayloadMassDriverLargeVariantProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07PayloadUnloaderDumpLiquidWriteBackProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07PayloadUnloaderShouldConsumeProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07PumpLiquidNeighbourWriteBackProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07RegenProjectorHealApplicationProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07RegenProjectorMendMapFlushProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07RegenProjectorPrivilegedFlagFillProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07RegenProjectorShouldConsumeProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07RegenProjectorTargetsFillProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07RegenProjectorTargetsNarrowProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07RegenProjectorUpdateTileProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07RepairTurretCoolantProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07SeparatorDumpNeighbourLiveFillProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07SeparatorShouldConsumeProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07ShockwaveTowerBulletScanHitboxProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07SolidPumpDumpLiquidWriteBackProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07StackRouterLiveProximityQueryProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07StackRouterTargetProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07UnitAssemblerCheckTierWiringProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07UnitAssemblerModuleFlaggedBuildingsFillProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07UnitCargoLoaderShouldConsumeProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07WallCrafterOffloadRoutingProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07WallCrafterShouldConsumeProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07WallCrafterTimerDumpProof.gd",
+    "tools/mindustry_godot_transpiler/tests/test_c07_stack_conveyor_blends_plan_rows.py"
+  ]
+}

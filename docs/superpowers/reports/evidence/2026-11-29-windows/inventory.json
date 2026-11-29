@@ -1,0 +1,211 @@
+{
+  "base": "d639d0156c8414d8ca26685b313293fed752f26c",
+  "previous_main": "c90cf754cd6c69102c2ead2b6e2763acd2353d52",
+  "started": "2026-11-29T03:55:24.573824+00:00",
+  "queue": [
+    {
+      "scene": "C07SpawnGroupCopyProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_c07_spawn_group_copy"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07SpawnGroupHashCodeProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_c07_spawn_group_hash_code"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07SpawnGroupToStringProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_c07_spawn_group_to_string"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07TeamCompClosestEnemyCoreProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_c07_team_comp_closest_enemy_core"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07TeamCompCoreProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_c07_team_comp_core"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07TeamCompInFogToProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_c07_team_comp_in_fog_to"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07TeamEntryGetContentTypeProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_c07_team_entry_get_content_type"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07TeamLocalizedProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_c07_team_localized"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "C07TeamSetPaletteProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_c07_team_set_palette"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "FactoryRuntimeModuleProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_playable"
+      ],
+      "quick": true
+    },
+    {
+      "scene": "GeneratedClassPathHeadquarterProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_playable"
+      ],
+      "quick": true
+    },
+    {
+      "scene": "PlacedBlockStateModuleProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_playable"
+      ],
+      "quick": true
+    },
+    {
+      "scene": "UnitFactoryConsumerBindingProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_unit_factory_consumer_binding"
+      ],
+      "quick": true
+    },
+    {
+      "scene": "WorldInitialBuildRuntimeStateModuleProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_playable"
+      ],
+      "quick": true
+    },
+    {
+      "scene": "CampaignMapTerrainRuntimeProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_playable"
+      ],
+      "quick": true
+    },
+    {
+      "scene": "TextureRuntimeModuleProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [],
+      "quick": true
+    },
+    {
+      "scene": "FactoryConsumerBindingProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_factory_consumer_binding"
+      ],
+      "quick": false
+    },
+    {
+      "scene": "WorldTerrainRuntimeStateModuleProof",
+      "slice": "new-main-or-3939c78d2-rerun",
+      "modules": [
+        "test_playable"
+      ],
+      "quick": true
+    }
+  ],
+  "changed_paths": [
+    "docs/superpowers/GOAL.md",
+    "docs/superpowers/plans/2026-11-29-c08-mo-scope-4785-ke-hoach-ban-giao.md",
+    "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd",
+    "godot-mindustry/src/game/SourceGameBootstrapPortBridge.gd",
+    "godot-mindustry/src/game/SourceRulesRuntimeState.gd",
+    "godot-mindustry/src/game/SourceTeamsRuntimeState.gd",
+    "godot-mindustry/src/game/SourceTextureRuntimeState.gd",
+    "godot-mindustry/src/game/SourceWaveSpawnRuntimeState.gd",
+    "godot-mindustry/src/generated/source_api_contracts.json",
+    "godot-mindustry/src/generated/source_modules/comp_api_contracts.json",
+    "godot-mindustry/src/generated/source_modules/comp_slices.json",
+    "godot-mindustry/src/generated/source_modules/type_api_contracts.json",
+    "godot-mindustry/src/generated/source_modules/type_slices.json",
+    "godot-mindustry/src/generated/source_slice_ledger.json",
+    "godot-mindustry/src/generated/source_state_schema.json",
+    "godot-mindustry/src/generated/source_symbol_registry.json",
+    "godot-mindustry/tools/runtime_proofs/C07SpawnGroupCopyProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07SpawnGroupCopyProof.tscn",
+    "godot-mindustry/tools/runtime_proofs/C07SpawnGroupHashCodeProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07SpawnGroupHashCodeProof.tscn",
+    "godot-mindustry/tools/runtime_proofs/C07SpawnGroupToStringProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07SpawnGroupToStringProof.tscn",
+    "godot-mindustry/tools/runtime_proofs/C07TeamCompClosestEnemyCoreProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07TeamCompClosestEnemyCoreProof.tscn",
+    "godot-mindustry/tools/runtime_proofs/C07TeamCompCoreProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07TeamCompCoreProof.tscn",
+    "godot-mindustry/tools/runtime_proofs/C07TeamCompInFogToProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07TeamCompInFogToProof.tscn",
+    "godot-mindustry/tools/runtime_proofs/C07TeamEntryGetContentTypeProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07TeamEntryGetContentTypeProof.tscn",
+    "godot-mindustry/tools/runtime_proofs/C07TeamLocalizedProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07TeamLocalizedProof.tscn",
+    "godot-mindustry/tools/runtime_proofs/C07TeamSetPaletteProof.gd",
+    "godot-mindustry/tools/runtime_proofs/C07TeamSetPaletteProof.tscn",
+    "godot-mindustry/tools/runtime_proofs/FactoryRuntimeModuleProof.gd",
+    "godot-mindustry/tools/runtime_proofs/GeneratedClassPathHeadquarterProof.gd",
+    "godot-mindustry/tools/runtime_proofs/PlacedBlockStateModuleProof.gd",
+    "godot-mindustry/tools/runtime_proofs/UnitFactoryConsumerBindingProof.gd",
+    "godot-mindustry/tools/runtime_proofs/WorldInitialBuildRuntimeStateModuleProof.gd",
+    "tools/mindustry_godot_transpiler/register_c07_spawn_group_copy.py",
+    "tools/mindustry_godot_transpiler/register_c07_spawn_group_hash_code.py",
+    "tools/mindustry_godot_transpiler/register_c07_spawn_group_to_string.py",
+    "tools/mindustry_godot_transpiler/register_c07_team_comp_closest_enemy_core.py",
+    "tools/mindustry_godot_transpiler/register_c07_team_comp_core.py",
+    "tools/mindustry_godot_transpiler/register_c07_team_comp_in_fog_to.py",
+    "tools/mindustry_godot_transpiler/register_c07_team_entry_get_content_type.py",
+    "tools/mindustry_godot_transpiler/register_c07_team_localized.py",
+    "tools/mindustry_godot_transpiler/register_c07_team_set_palette.py",
+    "tools/mindustry_godot_transpiler/tests/test_c07_spawn_group_copy.py",
+    "tools/mindustry_godot_transpiler/tests/test_c07_spawn_group_hash_code.py",
+    "tools/mindustry_godot_transpiler/tests/test_c07_spawn_group_to_string.py",
+    "tools/mindustry_godot_transpiler/tests/test_c07_team_comp_closest_enemy_core.py",
+    "tools/mindustry_godot_transpiler/tests/test_c07_team_comp_core.py",
+    "tools/mindustry_godot_transpiler/tests/test_c07_team_comp_in_fog_to.py",
+    "tools/mindustry_godot_transpiler/tests/test_c07_team_entry_get_content_type.py",
+    "tools/mindustry_godot_transpiler/tests/test_c07_team_localized.py",
+    "tools/mindustry_godot_transpiler/tests/test_c07_team_set_palette.py",
+    "tools/mindustry_godot_transpiler/tests/test_playable.py"
+  ],
+  "scope": "New Windows proofs and rerun six prior RED after owner fix 3939c78d2; selected direct rendering/factory neighbors. No migration implementation edits.",
+  "status": "complete"
+}
