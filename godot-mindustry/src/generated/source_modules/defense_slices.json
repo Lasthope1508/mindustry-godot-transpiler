@@ -5623,6 +5623,25 @@
       ],
       "runtime_proof": "/root/C07BuildTurretAfterPatchProof"
     },
+    "N2501": {
+      "canonical_ledger": "source_slice_ledger.N2501",
+      "status": "done",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "java_method": "BuildTurret.setStats()",
+      "godot_owner": "SourceBuildTurretBuildState.source_build_turret_set_stats_state",
+      "source_symbols": [
+        "source_build_turret_set_stats_state_input.frame",
+        "source_build_turret_set_stats_state_input.build_speed",
+        "source_build_turret_set_stats_state_result.stat_row"
+      ],
+      "tests": [
+        "test_c07_build_turret_set_stats_registration",
+        "test_all_c07_build_turret_set_stats_input_evidence_is_exact",
+        "test_build_turret_set_stats_state",
+        "test_reference_graph_and_actual_c07_build_turret_set_stats"
+      ],
+      "runtime_proof": "/root/C07BuildTurretSetStatsProof"
+    },
     "N2523": {
       "canonical_ledger": "source_slice_ledger.N2523",
       "status": "done",

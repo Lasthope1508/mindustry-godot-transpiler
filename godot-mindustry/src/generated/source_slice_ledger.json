@@ -123374,6 +123374,38 @@
         "BuildTurret.setStats() (BuildTurret.java:81-85, `stats.addPercent(Stat.buildSpeed, buildSpeed);`) is NOT in this slice: it is the next Block method in Java order, a twin-register with N2184 approved at the same time (2026-11-28 ~22:11), and waits for its own slice (backup A of the C8 batch 4).",
         "BuildTurret.afterPatch() Windows Godot proof -- debt in GOAL.md section 5: the N2500 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2501": {
+      "status": "done",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "java_class": "mindustry.world.blocks.defense.BuildTurret",
+      "java_method": "BuildTurret.setStats()",
+      "godot_owner": "SourceBuildTurretBuildState.source_build_turret_set_stats_state",
+      "exact_exprs": [
+        "    public void setStats(){",
+        "        super.setStats();",
+        "        stats.addPercent(Stat.buildSpeed, buildSpeed);",
+        "    public float buildSpeed = 1f;"
+      ],
+      "source_symbols": [
+        "source_build_turret_set_stats_state_input.frame",
+        "source_build_turret_set_stats_state_input.build_speed",
+        "source_build_turret_set_stats_state_result.stat_row"
+      ],
+      "tests": [
+        "test_c07_build_turret_set_stats_registration",
+        "test_all_c07_build_turret_set_stats_input_evidence_is_exact",
+        "test_build_turret_set_stats_state",
+        "test_reference_graph_and_actual_c07_build_turret_set_stats"
+      ],
+      "runtime_proof": "/root/C07BuildTurretSetStatsProof",
+      "deferred_exprs": [
+        "BuildTurret.setStats() is a TWIN-REGISTER with explicit main-thread approval (2026-11-28 ~22:11): the literal `stats.addPercent(Stat.buildSpeed, buildSpeed);` is also an exact_expr of N2184 (BuildTurretBuild.updateTile), which cites the BuildTurret.java:81-85 rows only as class-context evidence and ports no setStats function; N2184 is the original owner of the literal. The decl + super call are generic (shared override signature, the N2481 precedent); the super method itself is Block.setStats, ported at N1696. Precedent: N2482 (warmup, same owner), N2500 (afterPatch, same owner), N2474, N2477, N2480, N2421, N2389, N2418.",
+        "Block.setStats() itself (N1696, PortGame.source_block_set_stats_state) is NOT re-ported in this slice: the super.setStats() leg contributes its rows in its own slice; this slice adds ONLY the one `stats.addPercent(Stat.buildSpeed, buildSpeed);` row (BuildTurret.java:84).",
+        "The addPercent display conversion is NOT modeled: Stats.addPercent renders `(int)(value * 100)` with StatUnit.percent (Stats.java:37-39, `add(stat, StatValues.number((int)(value * 100), StatUnit.percent));`) -- the row stores the RAW build_speed and the percent conversion happens at display time; the proof pins the raw value and the int(value * 100) display value, but no display renderer is ported here.",
+        "There is NO driver tick line: setStats is a stat-display read, not a tick write (the N2309/N2224 setStats lifecycle precedent); the frame carries no live keys for this block-level stat read -- buildSpeed is per-def static state, not a live frame key (the N2212/N2224 per-def-param precedent), and the proof calls the pure function directly with per-def params.",
+        "BuildTurret.setStats() Windows Godot proof -- debt in GOAL.md section 5: the N2501 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

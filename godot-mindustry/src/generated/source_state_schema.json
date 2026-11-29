@@ -265962,6 +265962,54 @@
       },
       "runtime_proof": "/root/C07BuildTurretAfterPatchProof",
       "rule": "Source-backed BuildTurret.afterPatch() state from BuildTurret.java."
+    },
+    "source_build_turret_set_stats_state_input": {
+      "status": "active",
+      "owner": "SourceBuildTurretBuildState.source_build_turret_set_stats_state",
+      "source_slice": "N2501",
+      "keys": {
+        "frame": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+          "java_expr": "    public void setStats(){",
+          "rule": "The build-turret frame (BuildTurret.setStats, BuildTurret.java:81): carries no live keys for this block-level stat read -- buildSpeed is per-def static state, not a live frame key (the N2212 / N2224 per-def-param precedent); frame is the canonical first param of this family file.",
+          "used_by": [
+            "SourceBuildTurretBuildState.source_build_turret_set_stats_state"
+          ]
+        },
+        "build_speed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+          "java_expr": "    public float buildSpeed = 1f;",
+          "rule": "The live BuildTurret BLOCK field `public float buildSpeed = 1f;` (BuildTurret.java:33; build-tower def 1.5f, Blocks.java:2003) read at BuildTurret.java:84: passed straight to `stats.addPercent(Stat.buildSpeed, buildSpeed);` -- NOT Rules.buildSpeed(Team) (N2472) and NOT Rules.unitBuildSpeed (N2464).",
+          "used_by": [
+            "SourceBuildTurretBuildState.source_build_turret_set_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07BuildTurretSetStatsProof",
+      "rule": "Source-backed BuildTurret.setStats() state from BuildTurret.java."
+    },
+    "source_build_turret_set_stats_state_result": {
+      "status": "active",
+      "owner": "SourceBuildTurretBuildState.source_build_turret_set_stats_state",
+      "source_slice": "N2501",
+      "keys": {
+        "stat_row": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+          "java_expr": "        stats.addPercent(Stat.buildSpeed, buildSpeed);",
+          "rule": "The Stat.buildSpeed row added by BuildTurret.setStats (BuildTurret.java:84, `stats.addPercent(Stat.buildSpeed, buildSpeed);`): {\"stat\": \"Stat.buildSpeed\", \"kind\": \"percent\", \"value\": build_speed} -- the row stores the RAW build_speed; Stats.addPercent renders (int)(value * 100) with StatUnit.percent at display time (Stats.java:37-39), so a build-tower def of 1.5f displays as 150%. Stat.buildSpeed is `buildSpeed = new Stat(\"buildSpeed\"),` (Stat.java:30).",
+          "used_by": [
+            "SourceBuildTurretBuildState.source_build_turret_set_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07BuildTurretSetStatsProof",
+      "rule": "Source-backed BuildTurret.setStats() state from BuildTurret.java."
     }
   },
   "version": 1

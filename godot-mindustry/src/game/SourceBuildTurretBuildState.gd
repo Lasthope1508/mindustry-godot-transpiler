@@ -117,6 +117,46 @@ static func source_build_turret_after_patch_state(rotate_speed: float, build_bea
 	synced["build_speed"] = build_speed
 	return {"unit_type": synced, "super_after_patch": super_after_patch}
 
+static func source_build_turret_set_stats_state(frame: Dictionary, build_speed: float) -> Dictionary:
+	# BuildTurret.setStats() (BuildTurret.java:81-85, N2501):
+	#     super.setStats();
+	#
+	#     stats.addPercent(Stat.buildSpeed, buildSpeed);
+	# on `public class BuildTurret extends BaseTurret{`
+	# (BuildTurret.java:27) -- a BLOCK method (Java :81),
+	# standing after afterPatch (:72-78, N2500) and before
+	# the inner class BuildTurretBuild (Java :92), so this
+	# function sits between source_build_turret_after_patch_state
+	# and source_build_turret_can_control_state.
+	# GD models the stat-display as a pure function: the
+	# frame + the live block field buildSpeed go in, the
+	# one addPercent row comes out. The super leg is
+	# Block.setStats, already ported at N1696
+	# (PortGame.source_block_set_stats_state): its rows
+	# are NOT re-ported here -- this slice adds ONLY
+	# the one addPercent row. TRAP: `buildSpeed` is the
+	# BuildTurret BLOCK field (BuildTurret.java:33, 1f;
+	# build-tower def 1.5f, Blocks.java:2003) -- NOT
+	# Rules.buildSpeed (N2472) and NOT unitBuildSpeed
+	# (N2464). TRAP: Stats.addPercent renders
+	# `(int)(value * 100)` with StatUnit.percent
+	# (Stats.java:37-39, `add(stat, StatValues.number(
+	# (int)(value * 100), StatUnit.percent));`) -- the row
+	# stores the RAW build_speed; the percent conversion
+	# happens at display time, not in this slice. There
+	# is NO driver tick line: setStats is a stat-display
+	# read, not a tick write (the N2309/N2224 setStats
+	# lifecycle precedent); frame carries no live keys
+	# for this block-level stat read -- buildSpeed is
+	# per-def static state, not a live frame key (the
+	# N2212/N2224 per-def-param precedent). TWIN-REGISTER
+	# with N2184 (main-thread approval 2026-11-28
+	# ~22:11): the `stats.addPercent(Stat.buildSpeed,
+	# buildSpeed);` line is also an exact_expr of N2184
+	# as class-context evidence; N2184 is the original
+	# owner of the literal and ports no setStats function.
+	return {"stat_row": {"stat": "Stat.buildSpeed", "kind": "percent", "value": build_speed}}
+
 static func source_build_turret_can_control_state() -> Dictionary:
 	# BuildTurretBuild.canControl() (BuildTurret.java:103-105, N2480):
 	#     return true;

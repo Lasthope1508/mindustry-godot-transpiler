@@ -8260,6 +8260,37 @@
       "rule": "Source-backed BuildTurretBuild.sense() state from BuildTurret.java + UnitComp.java + BuildingComp.java + LAccess.java.",
       "return_type": "Dictionary"
     },
+    "SourceBuildTurretBuildState.source_build_turret_set_stats_state": {
+      "canonical_contract": "source_api_contracts.SourceBuildTurretBuildState.source_build_turret_set_stats_state",
+      "status": "active",
+      "source_slice": "N2501",
+      "java_source": "core/src/mindustry/world/blocks/defense/BuildTurret.java",
+      "source_method": "BuildTurret.setStats()",
+      "params": [
+        {
+          "name": "frame",
+          "type": "Dictionary",
+          "schema": "source_build_turret_set_stats_state_input.frame"
+        },
+        {
+          "name": "build_speed",
+          "type": "float",
+          "schema": "source_build_turret_set_stats_state_input.build_speed"
+        }
+      ],
+      "return_keys": [
+        "stat_row"
+      ],
+      "tests": [
+        "test_c07_build_turret_set_stats_registration",
+        "test_all_c07_build_turret_set_stats_input_evidence_is_exact",
+        "test_build_turret_set_stats_state",
+        "test_reference_graph_and_actual_c07_build_turret_set_stats"
+      ],
+      "runtime_proof": "/root/C07BuildTurretSetStatsProof",
+      "rule": "Source-backed BuildTurret.setStats() state from BuildTurret.java.",
+      "return_type": "Dictionary"
+    },
     "SourceBuildTurretBuildState.source_build_turret_should_consume_state": {
       "canonical_contract": "source_api_contracts.SourceBuildTurretBuildState.source_build_turret_should_consume_state",
       "status": "active",
