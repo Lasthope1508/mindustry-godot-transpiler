@@ -104,6 +104,87 @@ static func source_wave_spawn_can_spawn_state(spawn: int, position: int) -> Dict
 	# N2444 isSpawning, same pure-predicate shape.
 	return {"can_spawn": spawn == -1 or spawn == position}
 
+# SpawnGroup.write(Json) (N2503).
+# SpawnGroup.write(Json) (SpawnGroup.java:112-128): a SPARSE
+# write of the group as a JSON object. `if(type == null) type
+# = UnitTypes.dagger;` (:113) mutates the group first, then
+# "type" is ALWAYS written (:114); every other key is written
+# only when its field differs from the Java field default --
+# begin != 0, end != never, spacing != 1, max != 40,
+# unitScaling != never (key "scaling"), shields != 0,
+# shieldScaling != 0, unitAmount != 1 (key "amount"),
+# effect != null, spawn != -1, payloads non-null AND
+# non-empty, items non-null AND amount > 0, team != null.
+# The key order is fixed by the Java body: type, begin, end,
+# spacing, max, scaling, shields, shieldScaling, amount,
+# effect, spawn, payloads, items, team (GD Dictionary keeps
+# insertion order, and the test pins it). The arc Json
+# parameter is NOT modeled (fixed infrastructure); only the
+# ItemStack serializer shape (JsonIO.java:263-276, {"item":
+# <name>, "amount": <int>}) matters for the "items" value.
+# The type mutation IS ported: GD writes "dagger" into the
+# input Dictionary's "type" key when it is null/missing --
+# callers reusing the group after write see "dagger",
+# exactly as Java assigns the field. Missing keys fall back
+# to the Java FIELD defaults (SpawnGroup.java:25-52: end
+# never = Integer.MAX_VALUE = 2147483647, max 40,
+# unitScaling never = (float)Integer.MAX_VALUE =
+# 2147483648.0) -- NOT this file's SPAWN_GROUP_*_DEFAULT
+# fill constants (end 999999999, max 60, unitScaling 1.0),
+# which are the getSpawned/equals/hashCode/copy missing-key
+# model; using them here would emit keys Java never writes
+# for a default group. Floats pass through un-narrowed:
+# the GD double IS the decimal model of the float32 value
+# (str(0.1) is "0.1", as Java Float.toString(0.1f) is),
+# while narrowing through _float32 would corrupt the JSON
+# display value (0.10000000149...). -0.0 needs no special
+# case: Java -0.0f == 0 is true, and GD -0.0 == 0.0 is
+# true too, so a -0.0 shields/shieldScaling is omitted
+# exactly as Java omits it. Team is a Dictionary {"id":
+# <int>} (the TileModuleProof precedent); write emits
+# team.id as an int. Payloads arrive as an Array of
+# UnitType name strings (the N2457/N2498 model); Java
+# writes a NEW String[] via toArray, so GD stores a
+# duplicate Array -- and items a duplicate Dictionary --
+# in the fresh output dict, so the written snapshot does
+# not alias the input. A null payload element would NPE
+# in Java (payloads.map(u -> u.name)); read() removes
+# nulls, so null elements are not modeled here.
+static func source_spawn_group_write_state(group: Dictionary) -> Dictionary:
+	if group.get("type", null) == null:
+		group["type"] = "dagger"
+	var written: Dictionary = {"type": str(group["type"])}
+	if int(group.get("begin", 0)) != 0:
+		written["begin"] = int(group["begin"])
+	if int(group.get("end", 2147483647)) != 2147483647:
+		written["end"] = int(group["end"])
+	if int(group.get("spacing", 1)) != 1:
+		written["spacing"] = int(group["spacing"])
+	if int(group.get("max", 40)) != 40:
+		written["max"] = int(group["max"])
+	if float(group.get("unitScaling", 2147483648.0)) != 2147483648.0:
+		written["scaling"] = float(group["unitScaling"])
+	if float(group.get("shields", 0.0)) != 0.0:
+		written["shields"] = float(group["shields"])
+	if float(group.get("shieldScaling", 0.0)) != 0.0:
+		written["shieldScaling"] = float(group["shieldScaling"])
+	if int(group.get("unitAmount", 1)) != 1:
+		written["amount"] = int(group["unitAmount"])
+	if group.get("effect", null) != null:
+		written["effect"] = str(group["effect"])
+	if int(group.get("spawn", -1)) != -1:
+		written["spawn"] = int(group["spawn"])
+	var payloads: Variant = group.get("payloads", null)
+	if payloads != null and not (payloads as Array).is_empty():
+		written["payloads"] = (payloads as Array).duplicate()
+	var items: Variant = group.get("items", null)
+	if items != null and int((items as Dictionary).get("amount", 0)) > 0:
+		written["items"] = (items as Dictionary).duplicate()
+	var team: Variant = group.get("team", null)
+	if team != null:
+		written["team"] = int((team as Dictionary).get("id", 0))
+	return {"write": written}
+
 # SpawnGroup.toString() (N2492).
 # SpawnGroup.toString() (SpawnGroup.java:159-170): a mechanical
 # concatenation of exactly the 9 fields type, end, begin, spacing,

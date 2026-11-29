@@ -123445,6 +123445,48 @@
         "The 3-arg Team constructor (Team.java:62-71) calls this 1-arg setPalette(color) at line 70, so single-color teams (derelict, green, blue, neoplastic) get their palette from this slice -- the constructor itself (id/name/color wiring, baseTeams/all registration) belongs to a later constructor slice, not this one.",
         "Team.setPalette() Windows Godot proof -- debt in GOAL.md section 5: the N2502 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2503": {
+      "status": "done",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_class": "mindustry.game.SpawnGroup",
+      "java_method": "SpawnGroup.write(Json)",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_write_state",
+      "exact_exprs": [
+        "        if(type == null) type = UnitTypes.dagger;",
+        "        json.writeValue(\"type\", type.name);",
+        "        if(begin != 0) json.writeValue(\"begin\", begin);",
+        "        if(end != never) json.writeValue(\"end\", end);",
+        "        if(spacing != 1) json.writeValue(\"spacing\", spacing);",
+        "        if(max != 40) json.writeValue(\"max\", max);",
+        "        if(unitScaling != never) json.writeValue(\"scaling\", unitScaling);",
+        "        if(shields != 0) json.writeValue(\"shields\", shields);",
+        "        if(shieldScaling != 0) json.writeValue(\"shieldScaling\", shieldScaling);",
+        "        if(unitAmount != 1) json.writeValue(\"amount\", unitAmount);",
+        "        if(effect != null) json.writeValue(\"effect\", effect.name);",
+        "        if(spawn != -1) json.writeValue(\"spawn\", spawn);",
+        "        if(payloads != null && payloads.any()) json.writeValue(\"payloads\", payloads.map(u -> u.name).toArray(String.class));",
+        "        if(items != null && items.amount > 0) json.writeValue(\"items\", items);",
+        "        if(team != null) json.writeValue(\"team\", team.id);"
+      ],
+      "source_symbols": [
+        "source_spawn_group_write_state_input.group",
+        "source_spawn_group_write_state_result.write"
+      ],
+      "tests": [
+        "test_c07_spawn_group_write_registration",
+        "test_all_c07_spawn_group_write_input_evidence_is_exact",
+        "test_spawn_group_write_state",
+        "test_reference_graph_and_actual_c07_spawn_group_write"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupWriteProof",
+      "deferred_exprs": [
+        "SpawnGroup.read(Json, JsonValue) (SpawnGroup.java:131-157, JSON deserialization with content lookup) is NOT in this slice: read belongs to a later slice (backup B of batch C8-5); round-trip write->read is not part of write.",
+        "The arc Json parameter itself is NOT modeled: Json + JsonIO serializers are fixed infrastructure, not group state; only the ItemStack serializer shape (JsonIO.java:263-276, {\"item\": <name>, \"amount\": <int>}) is ported, for the \"items\" value.",
+        "The type mutation `if(type == null) type = UnitTypes.dagger;` (SpawnGroup.java:113) IS ported: GD writes \"dagger\" into the input Dictionary's \"type\" key when it is null/missing -- callers reusing the group after write see \"dagger\", exactly as Java assigns the field; the proof pins this.",
+        "Missing keys fall back to the Java FIELD defaults (SpawnGroup.java:25-52: end never = Integer.MAX_VALUE, max 40, unitScaling never), NOT this file's SPAWN_GROUP_*_DEFAULT fill constants (end 999999999, max 60, unitScaling 1.0), which are the getSpawned/equals/hashCode/copy missing-key model -- using them here would emit keys Java never writes for a default group.",
+        "SpawnGroup.write(Json) Windows Godot proof -- debt in GOAL.md section 5: the N2503 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

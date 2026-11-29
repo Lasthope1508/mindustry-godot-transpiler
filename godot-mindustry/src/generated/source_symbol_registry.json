@@ -192248,6 +192248,38 @@
         "test_reference_graph_and_actual_c07_team_set_palette_1arg"
       ],
       "runtime_proof": "/root/C07TeamSetPalette1ArgProof"
+    },
+    "source_spawn_group_write_state_input.group": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_write_state",
+      "godot_symbol": "source_spawn_group_write_state_input.group",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.write(Json)",
+      "java_expr": "public class SpawnGroup implements JsonSerializable, Cloneable",
+      "rule": "The SpawnGroup being written (SpawnGroup.java:22, `public class SpawnGroup implements JsonSerializable, Cloneable`): a Dictionary with the 14 fields type, end, begin, spacing, max, unitScaling, shields, shieldScaling, unitAmount, spawn, payloads, effect, items (the N2457 Dictionary model, camelCase keys unitScaling/unitAmount, items as {\"item\": <name>, \"amount\": <int>} or null, payloads as an Array of UnitType name strings or null) and team as a Dictionary {\"id\": <int>} or null -- missing keys fall back to the Java field defaults (end never, max 40, unitScaling never), NOT the file's SPAWN_GROUP_*_DEFAULT fill constants.",
+      "tests": [
+        "test_c07_spawn_group_write_registration",
+        "test_all_c07_spawn_group_write_input_evidence_is_exact",
+        "test_spawn_group_write_state",
+        "test_reference_graph_and_actual_c07_spawn_group_write"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupWriteProof"
+    },
+    "source_spawn_group_write_state_result.write": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_write_state",
+      "godot_symbol": "source_spawn_group_write_state_result.write",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.write(Json)",
+      "java_expr": "        json.writeValue(\"type\", type.name);",
+      "rule": "The written JSON object (SpawnGroup.java:114-127): a fresh Dictionary with \"type\" always present (null type becomes \"dagger\", mutating the input group per SpawnGroup.java:113), and every other key present only when its field differs from the Java field default, in Java body order -- type, begin, end, spacing, max, scaling, shields, shieldScaling, amount, effect, spawn, payloads, items, team; unitScaling is written as \"scaling\" and unitAmount as \"amount\"; payloads is a fresh Array of name strings; items is a fresh {\"item\", \"amount\"} Dictionary; team is the team id int.",
+      "tests": [
+        "test_c07_spawn_group_write_registration",
+        "test_all_c07_spawn_group_write_input_evidence_is_exact",
+        "test_spawn_group_write_state",
+        "test_reference_graph_and_actual_c07_spawn_group_write"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupWriteProof"
     }
   },
   "version": 1

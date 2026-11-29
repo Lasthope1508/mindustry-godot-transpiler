@@ -83609,6 +83609,31 @@
       ],
       "runtime_proof": "/root/C07TeamSetPalette1ArgProof",
       "rule": "Source-backed Team.setPalette() 1-arg state from Team.java."
+    },
+    "SourceWaveSpawnRuntimeState.source_spawn_group_write_state": {
+      "status": "active",
+      "source_slice": "N2503",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "source_method": "SpawnGroup.write(Json)",
+      "params": [
+        {
+          "name": "group",
+          "type": "Dictionary",
+          "schema": "source_spawn_group_write_state_input.group"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "write"
+      ],
+      "tests": [
+        "test_c07_spawn_group_write_registration",
+        "test_all_c07_spawn_group_write_input_evidence_is_exact",
+        "test_spawn_group_write_state",
+        "test_reference_graph_and_actual_c07_spawn_group_write"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupWriteProof",
+      "rule": "Source-backed SpawnGroup.write(Json) state from SpawnGroup.java."
     }
   },
   "policy": {
