@@ -225,6 +225,50 @@ static func _float32_negative(value: float) -> bool:
 	bytes.encode_float(0, value)
 	return (bytes[3] & 0x80) != 0
 
+# SpawnGroup.copy() (N2498).
+# SpawnGroup.copy() (SpawnGroup.java:173-179): `try{ return
+# (SpawnGroup)clone(); }catch(CloneNotSupportedException how){
+# throw new RuntimeException("If you see this, what did you
+# even do?", how); }` -- Object.clone() on a class that
+# implements Cloneable is a SHALLOW copy: all 14 fields are
+# copied, but the reference fields (type, effect, items,
+# payloads, team) are SHARED with the original, not
+# deep-copied. GD builds a fresh top-level Dictionary from
+# the same nested values, which is exactly that: the nested
+# items Dictionary and payloads Array stored in the copy
+# are the same references as the original's (Dictionary.get
+# returns the stored reference, and the new Dictionary
+# literal stores it unchanged). The catch branch is dead
+# code in practice (the class implements Cloneable, so
+# clone() never throws) -- it is recorded in deferred, not
+# ported as behavior. Copy is the only slice that moves
+# spawn (:44), payloads (:46) and team (:52): toString
+# (N2492) does not print them and equals (N2457) /
+# hashCode (N2496) do not compare/hash them, but clone
+# copies them. Missing keys are filled from this file's
+# SPAWN_GROUP_*_DEFAULT constants (the N2457/N2496
+# missing-key model), so the copy always carries all 14
+# fields. No arithmetic touches the floats, so -0.0f and
+# NaN bit patterns pass through unchanged.
+static func source_spawn_group_copy_state(group: Dictionary) -> Dictionary:
+	var copy: Dictionary = {
+		"type": group.get("type", null),
+		"end": int(group.get("end", SPAWN_GROUP_END_DEFAULT)),
+		"begin": int(group.get("begin", SPAWN_GROUP_BEGIN_DEFAULT)),
+		"spacing": int(group.get("spacing", SPAWN_GROUP_SPACING_DEFAULT)),
+		"max": int(group.get("max", SPAWN_GROUP_MAX_DEFAULT)),
+		"unitScaling": float(group.get("unitScaling", SPAWN_GROUP_UNIT_SCALING_DEFAULT)),
+		"shields": float(group.get("shields", 0.0)),
+		"shieldScaling": float(group.get("shieldScaling", 0.0)),
+		"unitAmount": int(group.get("unitAmount", SPAWN_GROUP_UNIT_AMOUNT_DEFAULT)),
+		"spawn": int(group.get("spawn", -1)),
+		"payloads": group.get("payloads", null),
+		"effect": group.get("effect", null),
+		"items": group.get("items", null),
+		"team": group.get("team", null),
+	}
+	return {"copy": copy}
+
 # SpawnGroup.equals(Object) (N2457).
 # SpawnGroup.equals(Object) (SpawnGroup.java:181-190): `if(this == o)
 # return true;` (:183), `if(o == null || getClass() != o.getClass())

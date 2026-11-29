@@ -123271,6 +123271,36 @@
         "The 4-arg Team constructor (Team.java:74-79) calls setPalette(pal1, pal2, pal3) and then re-sets this.color to its own color argument, so the constructed team color is NOT pal1 -- that ordering belongs to a later constructor slice, not this one.",
         "Team.setPalette() Windows Godot proof -- debt in GOAL.md section 5: the N2497 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2498": {
+      "status": "done",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_class": "mindustry.game.SpawnGroup",
+      "java_method": "SpawnGroup.copy()",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_copy_state",
+      "exact_exprs": [
+        "    public SpawnGroup copy(){",
+        "            return (SpawnGroup)clone();",
+        "            throw new RuntimeException(\"If you see this, what did you even do?\", how);"
+      ],
+      "source_symbols": [
+        "source_spawn_group_copy_state_input.group",
+        "source_spawn_group_copy_state_result.copy"
+      ],
+      "tests": [
+        "test_c07_spawn_group_copy_registration",
+        "test_all_c07_spawn_group_copy_input_evidence_is_exact",
+        "test_spawn_group_copy_state",
+        "test_reference_graph_and_actual_c07_spawn_group_copy"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupCopyProof",
+      "deferred_exprs": [
+        "SpawnGroup.read(Json, JsonValue) / write(Json) (SpawnGroup.java:112-155, JSON serialization with content lookup) are NOT in this slice: serialization belongs to later slices; copy is a pure in-memory shallow clone.",
+        "The catch branch of copy() (SpawnGroup.java:176-177, `throw new RuntimeException(\"If you see this, what did you even do?\", how);`) is dead code in practice: SpawnGroup implements Cloneable (SpawnGroup.java:22), so clone() never throws CloneNotSupportedException -- the throw is recorded here, not ported as behavior.",
+        "The uncompared/unhashed fields spawn (:44), payloads (:46) and team (:52) ARE copied here even though equals (N2457) does not compare them and hashCode (N2496) does not hash them: clone() copies all 14 fields, and this slice is the only one that moves those three.",
+        "The copy is SHALLOW: the nested items Dictionary and payloads Array are the same references as the original's -- mutating them through the copy mutates the original, exactly as Java clone() shares reference fields. A deep copy would be wrong here; the proof pins the sharing.",
+        "SpawnGroup.copy() Windows Godot proof -- debt in GOAL.md section 5: the N2498 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

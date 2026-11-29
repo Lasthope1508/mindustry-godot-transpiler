@@ -265788,6 +265788,44 @@
       },
       "runtime_proof": "/root/C07TeamSetPaletteProof",
       "rule": "Source-backed Team.setPalette() state from Team.java."
+    },
+    "source_spawn_group_copy_state_input": {
+      "status": "active",
+      "owner": "SourceWaveSpawnRuntimeState.source_spawn_group_copy_state",
+      "source_slice": "N2498",
+      "keys": {
+        "group": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "public class SpawnGroup implements JsonSerializable, Cloneable",
+          "rule": "The SpawnGroup being copied (SpawnGroup.java:22, `public class SpawnGroup implements JsonSerializable, Cloneable`): a Dictionary with the 14 fields type, end, begin, spacing, max, unitScaling, shields, shieldScaling, unitAmount, spawn, payloads, effect, items (the N2457 Dictionary model, camelCase keys unitScaling/unitAmount, items as {\"item\": <name>, \"amount\": <int>} or null) -- missing keys fall back to this file's SPAWN_GROUP_*_DEFAULT constants, exactly as equals/hashCode do.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07SpawnGroupCopyProof",
+      "rule": "Source-backed SpawnGroup.copy() state from SpawnGroup.java."
+    },
+    "source_spawn_group_copy_state_result": {
+      "status": "active",
+      "owner": "SourceWaveSpawnRuntimeState.source_spawn_group_copy_state",
+      "source_slice": "N2498",
+      "keys": {
+        "copy": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "            return (SpawnGroup)clone();",
+          "rule": "The shallow copy of the group (SpawnGroup.java:175, `return (SpawnGroup)clone();`): a fresh top-level Dictionary carrying all 14 fields, with the nested items Dictionary and payloads Array shared by reference with the original, exactly as Java clone() shares reference fields; spawn/payloads/team are copied even though equals/hashCode ignore them.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07SpawnGroupCopyProof",
+      "rule": "Source-backed SpawnGroup.copy() state from SpawnGroup.java."
     }
   },
   "version": 1

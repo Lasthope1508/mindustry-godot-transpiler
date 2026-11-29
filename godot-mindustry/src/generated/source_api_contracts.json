@@ -83450,6 +83450,31 @@
       ],
       "runtime_proof": "/root/C07TeamSetPaletteProof",
       "rule": "Source-backed Team.setPalette() state from Team.java."
+    },
+    "SourceWaveSpawnRuntimeState.source_spawn_group_copy_state": {
+      "status": "active",
+      "source_slice": "N2498",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "source_method": "SpawnGroup.copy()",
+      "params": [
+        {
+          "name": "group",
+          "type": "Dictionary",
+          "schema": "source_spawn_group_copy_state_input.group"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy"
+      ],
+      "tests": [
+        "test_c07_spawn_group_copy_registration",
+        "test_all_c07_spawn_group_copy_input_evidence_is_exact",
+        "test_spawn_group_copy_state",
+        "test_reference_graph_and_actual_c07_spawn_group_copy"
+      ],
+      "runtime_proof": "/root/C07SpawnGroupCopyProof",
+      "rule": "Source-backed SpawnGroup.copy() state from SpawnGroup.java."
     }
   },
   "policy": {
