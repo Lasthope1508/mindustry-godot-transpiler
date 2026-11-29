@@ -1,0 +1,2041 @@
+[
+  {
+    "scene": "C07BaseShieldScansProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 48.281999999890104,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_base_shield_scans"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "bullet_scan_admits_in_rect": true,
+      "bullet_scan_excludes_out_of_rect": true,
+      "live_tick_passes_scanned_lists": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "scans_empty_when_radius_small": true,
+      "unit_scan_admits_enemy_in_range": true,
+      "unit_scan_excludes_out_of_range": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07BaseShieldScansProof.gd": "8c033142c723f4c6d77c4c3d17fb386ea0a81234",
+      "godot-mindustry/src/game/SourceBaseShieldBuildState.gd": "ccec3117b8e1d9007cbc613bc55352f8836e1371",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:20:32.771742+00:00"
+  },
+  {
+    "scene": "C07BeamDrillDumpNeighbourLiveFillProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 26.281000000191852,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_beam_drill_dump_neighbour_live_fill"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "fill_accepts_from_live_neighbours": true,
+      "fill_accepts_gate_requires_capacity": true,
+      "fill_accepts_gate_requires_consumes_item": true,
+      "fill_can_dump_from_live_neighbours": true,
+      "fill_no_frame_neighbour_reports_empty": true,
+      "live_tick_dumps_with_live_fill": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07BeamDrillDumpNeighbourLiveFillProof.gd": "8cedfe182294b750cf6cb4b5a2050ee644bcda1c",
+      "godot-mindustry/src/game/SourceBeamDrillBuildState.gd": "1e2bb3ca2badb298b1f2db4f0974bd0af6867ca3",
+      "godot-mindustry/src/game/SourceFactoryBuildState.gd": "ad4a5072496dfaf0d159c6787d5d6ad969eb341a",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:21:26.320556+00:00"
+  },
+  {
+    "scene": "C07BeamDrillFacingTilesFillProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 26.75,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_beam_drill_facing_tiles_fill"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "fill_feeds_scan_count": true,
+      "live_tick_stamps_facing_tiles": true,
+      "matches": true,
+      "missing_short_rays_and_bounds": true,
+      "null_and_nonsolid_tiles_pass_through": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "rotation_changes_ray_direction": true,
+      "walks_rays_from_laser_origins": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07BeamDrillFacingTilesFillProof.gd": "fd4781f9bc2da37ab72a0ce4f781782e5f1b0384",
+      "godot-mindustry/src/game/SourceBeamDrillBuildState.gd": "1e2bb3ca2badb298b1f2db4f0974bd0af6867ca3",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:22:20.289137+00:00"
+  },
+  {
+    "scene": "C07BeamDrillTimerDumpWriteBackProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 26.733999999938533,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_beam_drill_timer_dump_write_back"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "advance_exposes_routed_neighbour_index": true,
+      "live_tick_dumped_item_leaves_drill_without_frame": true,
+      "live_tick_writes_dumped_item_to_neighbour_frame": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07BeamDrillTimerDumpWriteBackProof.gd": "97af255994d2c7abe3cb9bc68c83c2edb3a76790",
+      "godot-mindustry/src/game/SourceBeamDrillBuildState.gd": "1e2bb3ca2badb298b1f2db4f0974bd0af6867ca3",
+      "godot-mindustry/src/game/SourceSeparatorBuildState.gd": "6f61a97837914a9b19708cd0c633958f6e262951",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:23:14.431738+00:00"
+  },
+  {
+    "scene": "C07BuildTurretShouldConsumeProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.438000000081956,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_build_turret_should_consume"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "efficiency_folds_power_when_gate_true": true,
+      "efficiency_zero_when_gate_false": true,
+      "frame_plans_default_empty": true,
+      "gate_false_when_heal_suppressed": true,
+      "gate_false_when_plans_empty": true,
+      "gate_true_when_plans_nonempty": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07BuildTurretShouldConsumeProof.gd": "8185c6466119197499c2e391f8261edf802e5168",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceBuildTurretBuildState.gd": "c485be686a5c31b9dc92b28cd132af801acb9d5d",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:24:07.275172+00:00"
+  },
+  {
+    "scene": "C07BuildTurretUpdateTileProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.70299999997951,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_build_turret_update_tile"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "look_at_when_building": true,
+      "matches": true,
+      "multipliers_scale_with_potential": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "rotation_follows_unit": true,
+      "suppression_zeroes_efficiency": true,
+      "warmup_decays_when_idle": true,
+      "warmup_lerps_when_building": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07BuildTurretUpdateTileProof.gd": "8c0afe98662463a0f7d6de6d6af709267857cbec",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceBuildTurretBuildState.gd": "c485be686a5c31b9dc92b28cd132af801acb9d5d",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:25:00.412596+00:00"
+  },
+  {
+    "scene": "C07BurstDrillDumpNeighbourLiveFillProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.734000000171363,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_burst_drill_dump_neighbour_live_fill"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "fill_accepts_from_live_neighbours": true,
+      "fill_accepts_gate_requires_capacity": true,
+      "fill_accepts_gate_requires_consumes_item": true,
+      "fill_can_dump_from_live_neighbours": true,
+      "fill_no_frame_neighbour_reports_empty": true,
+      "live_tick_dumps_with_live_fill": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07BurstDrillDumpNeighbourLiveFillProof.gd": "b00d0def631db53bb95a6ec29f45bf267d1b54dc",
+      "godot-mindustry/src/game/SourceBurstDrillBuildState.gd": "02b6d0394dd01cf81044d770fb453c49042625c3",
+      "godot-mindustry/src/game/SourceFactoryBuildState.gd": "ad4a5072496dfaf0d159c6787d5d6ad969eb341a",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceDrillConsumptionRuntimeState.gd": "196a82c8cc256f69b1d2e8522630f7c828f020d9",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2",
+      "godot-mindustry/src/game/SourceWorldTerrainRuntimeState.gd": "aca58b527806efa4aff3e0503099a2324479cebf"
+    },
+    "timestamp": "2026-11-29T04:25:53.565659+00:00"
+  },
+  {
+    "scene": "C07BurstDrillOffloadNeighborRoutingProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 26.875,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_burst_drill_offload_neighbor_routing"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "route_cdump_advances": true,
+      "route_fallback": true,
+      "route_first_accepting": true,
+      "route_live_tick": true,
+      "route_loop_cdump": true,
+      "route_skips_rejecting": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07BurstDrillOffloadNeighborRoutingProof.gd": "3b2ffcef3846a5a84509b3d3d78f3d0e269fecb7",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceBurstDrillBuildState.gd": "02b6d0394dd01cf81044d770fb453c49042625c3",
+      "godot-mindustry/src/game/SourceFactoryBuildState.gd": "ad4a5072496dfaf0d159c6787d5d6ad969eb341a",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceDrillConsumptionRuntimeState.gd": "196a82c8cc256f69b1d2e8522630f7c828f020d9",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2",
+      "godot-mindustry/src/game/SourceWorldTerrainRuntimeState.gd": "aca58b527806efa4aff3e0503099a2324479cebf"
+    },
+    "timestamp": "2026-11-29T04:26:48.021423+00:00"
+  },
+  {
+    "scene": "C07BurstDrillShouldConsumeProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 27.0,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_burst_drill_should_consume"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "efficiency_kept_when_gate_open": true,
+      "efficiency_zero_when_gate_closed": true,
+      "gate_closed_when_disabled": true,
+      "gate_closed_when_over_threshold": true,
+      "gate_open_at_boundary": true,
+      "gate_open_below_threshold": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07BurstDrillShouldConsumeProof.gd": "4070e7e7b7e570ac812f39ce01974686606e2d7c",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceBurstDrillBuildState.gd": "02b6d0394dd01cf81044d770fb453c49042625c3",
+      "godot-mindustry/src/game/SourceDrillConsumptionRuntimeState.gd": "196a82c8cc256f69b1d2e8522630f7c828f020d9",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2",
+      "godot-mindustry/src/game/SourceWorldTerrainRuntimeState.gd": "aca58b527806efa4aff3e0503099a2324479cebf"
+    },
+    "timestamp": "2026-11-29T04:27:42.477330+00:00"
+  },
+  {
+    "scene": "C07BurstDrillTimerDumpWriteBackProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 27.109000000171363,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_burst_drill_timer_dump_write_back"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "advance_exposes_dumped_neighbour_index": true,
+      "live_tick_dumped_item_leaves_drill_without_frame": true,
+      "live_tick_writes_dumped_item_to_neighbour_frame": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07BurstDrillTimerDumpWriteBackProof.gd": "62273e1b03e3e10311a226f92aa6909d5a8202a8",
+      "godot-mindustry/src/game/SourceBurstDrillBuildState.gd": "02b6d0394dd01cf81044d770fb453c49042625c3",
+      "godot-mindustry/src/game/SourceBuildingItemState.gd": "68a2715881e0589393040dab79b32a985ad0ba74",
+      "godot-mindustry/src/game/SourceSeparatorBuildState.gd": "6f61a97837914a9b19708cd0c633958f6e262951",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceDrillConsumptionRuntimeState.gd": "196a82c8cc256f69b1d2e8522630f7c828f020d9",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2",
+      "godot-mindustry/src/game/SourceWorldTerrainRuntimeState.gd": "aca58b527806efa4aff3e0503099a2324479cebf"
+    },
+    "timestamp": "2026-11-29T04:28:37.056853+00:00"
+  },
+  {
+    "scene": "C07BurstDrillUpdateTileProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 26.530999999959022,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_burst_drill_update_tile"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "invert_time_set_on_offload": true,
+      "last_drill_speed_zero_when_blocked": true,
+      "live_tick_advances_progress": true,
+      "matches": true,
+      "offload_at_drill_time": true,
+      "one_headquarter_per_ssot": true,
+      "progress_advances_when_efficient": true,
+      "registry_valid": true,
+      "warmup_approaches_progress_ratio": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07BurstDrillUpdateTileProof.gd": "af322d1d07c0ba0f13cf414ea01d2d93f44d9f7c",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceBurstDrillBuildState.gd": "02b6d0394dd01cf81044d770fb453c49042625c3",
+      "godot-mindustry/src/game/SourceDrillConsumptionRuntimeState.gd": "196a82c8cc256f69b1d2e8522630f7c828f020d9",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2",
+      "godot-mindustry/src/game/SourceWorldTerrainRuntimeState.gd": "aca58b527806efa4aff3e0503099a2324479cebf"
+    },
+    "timestamp": "2026-11-29T04:29:31.089347+00:00"
+  },
+  {
+    "scene": "C07FactoryBatteryEnabledStampProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 11.297000000020489,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_factory_battery_enabled_stamp"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "factory_stamp_all_enabled_drain_scales_both": true,
+      "factory_stamp_all_enabled_flags_true": true,
+      "factory_stamp_all_enabled_stored_total": true,
+      "factory_stamp_cheat_branch_disabled_untouched": true,
+      "factory_stamp_cheat_branch_stored_total": true,
+      "factory_stamp_disabled_excluded_from_stored": true,
+      "factory_stamp_disabled_flag_false_in_update": true,
+      "factory_stamp_disabled_untouched_by_drain": true,
+      "factory_stamp_enabled_drained": true,
+      "matches": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 75,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07FactoryBatteryEnabledStampProof.gd": "01318ff69bf3e7c45ebc92678c1ea4c38cd48585",
+      "godot-mindustry/src/game/SourceFactoryRuntimeState.gd": "8b28258fc290ea0ce86b44c44605d6c72e793910",
+      "godot-mindustry/src/game/SourceBuildingPowerState.gd": "9a517ca275f3de2c3d1007365766218b743e642c",
+      "godot-mindustry/src/game/SourcePlacedPowerGraphState.gd": "13c0a1a00f9c49cb661a677b09eaf70aba258158",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceAcceleratorBuildState.gd": "986cbe860846f4e54d18857bcb10188cfdf4e40c",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385"
+    },
+    "timestamp": "2026-11-29T04:29:55.716743+00:00"
+  },
+  {
+    "scene": "C07FrackerDumpLiquidProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 26.781000000191852,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_fracker_dump_liquid"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "dump_no_transfer_below_threshold": true,
+      "dump_no_transfer_when_neighbour_full": true,
+      "dump_runs_in_both_branches": true,
+      "dump_scales_by_two": true,
+      "dump_transfers_to_neighbour": true,
+      "live_tick_dumps_liquid": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07FrackerDumpLiquidProof.gd": "ffd97ace696fccf80613452f3e72ed2c16b0302a",
+      "godot-mindustry/src/game/SourceFrackerBuildState.gd": "25a5e35a08d840b8c94a37b6e0119e349fb12af7",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:30:49.853304+00:00"
+  },
+  {
+    "scene": "C07FrackerShouldConsumeProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.75,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_fracker_should_consume"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "def_constant_oil_capacity_forty": true,
+      "efficiency_folds_power_when_gate_true": true,
+      "efficiency_zero_when_gate_false": true,
+      "gate_false_at_capacity": true,
+      "gate_ignores_enabled": true,
+      "gate_true_below_capacity": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07FrackerShouldConsumeProof.gd": "c2e3eb73ee79cd69ea892a464c4c165c3b9aa39a",
+      "godot-mindustry/src/game/SourceFrackerBuildState.gd": "25a5e35a08d840b8c94a37b6e0119e349fb12af7",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:31:42.868720+00:00"
+  },
+  {
+    "scene": "C07ImpactReactorUpdateTileProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 24.390999999828637,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_impact_reactor_update_tile"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "live_tick_keeps_power_row_and_advances": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "production_efficiency_pow_five": true,
+      "registry_valid": true,
+      "total_progress_advances": true,
+      "warmup_decays_toward_zero": true,
+      "warmup_rises_toward_one": true,
+      "warmup_snaps_to_one": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07ImpactReactorUpdateTileProof.gd": "7a70d6ec49eeaa92c330f66052962bff08c4e3c0",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceImpactReactorBuildState.gd": "dc29ab35edffacd5565f6d4961c16c37da88f01c",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:32:34.689541+00:00"
+  },
+  {
+    "scene": "C07ItemBridgeDumpNeighbourLiveFillProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.312000000150874,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_item_bridge_dump_neighbour_live_fill"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "fill_accepts_from_live_neighbour": true,
+      "fill_accepts_gate_requires_capacity": true,
+      "fill_accepts_gate_requires_consumes_item": true,
+      "fill_can_dump_from_live_neighbour": true,
+      "fill_no_frame_neighbour_reports_empty": true,
+      "live_tick_dumps_with_live_fill": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07ItemBridgeDumpNeighbourLiveFillProof.gd": "a7d38f59cf458bfd5b47f5900e9ed00533a12725",
+      "godot-mindustry/src/game/SourceItemBridgeBuildState.gd": "53949f58310c9712ae517ceb640d45f9c7c26c40",
+      "godot-mindustry/src/game/SourceFactoryBuildState.gd": "ad4a5072496dfaf0d159c6787d5d6ad969eb341a",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:33:27.381046+00:00"
+  },
+  {
+    "scene": "C07LightBlockConfigColorRowsProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.563000000081956,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_light_block_config_color_rows"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "configure_set": true,
+      "control_bits": true,
+      "matches": true,
+      "minimap_color_or_ff": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "sense_color_double_bits": true,
+      "sense_delegate": true,
+      "tapped_self_other": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07LightBlockConfigColorRowsProof.gd": "a2c569eef8d3f6c9e50fd022d42ed0c753449cce",
+      "godot-mindustry/src/game/SourceLightBlockBuildState.gd": "20219e8652b0d6a24c23483d9d216f1c47d7e741",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:34:20.128510+00:00"
+  },
+  {
+    "scene": "C07LiquidBridgeDumpWriteBackProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 26.75,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_liquid_bridge_dump_write_back"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "advance_exposes_dump_neighbour_index": true,
+      "live_tick_dumped_liquid_leaves_bridge_without_frame": true,
+      "live_tick_writes_dumped_liquid_to_neighbour_frame": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07LiquidBridgeDumpWriteBackProof.gd": "f691f55fa26f905b2dd19ecb9412534e11094252",
+      "godot-mindustry/src/game/SourceLiquidBridgeBuildState.gd": "1b170c7416338913453a4970f060fbca94b7f108",
+      "godot-mindustry/src/game/SourceBuildingLiquidState.gd": "9cdfc0992e2129d65d2654bd66fd997f7f55db51",
+      "godot-mindustry/src/game/SourceSeparatorBuildState.gd": "6f61a97837914a9b19708cd0c633958f6e262951",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:35:14.361559+00:00"
+  },
+  {
+    "scene": "C07LiquidNeighbourWriteBackProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.108999999938533,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_liquid_neighbour_write_back"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "advance_exposes_dump_neighbour_index": true,
+      "live_tick_dumped_liquid_leaves_fracker_without_frame": true,
+      "live_tick_writes_dumped_liquid_to_neighbour_frame": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "write_back_conduit_neighbour_lands_liquid": true,
+      "write_back_frame_neighbour_lands_liquid": true,
+      "write_back_no_frame_reports_no_frame": true,
+      "write_back_no_sprite_reports_no_sprite": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07LiquidNeighbourWriteBackProof.gd": "768eba3fbd9e01c76f0a78a55cf266860f3b107f",
+      "godot-mindustry/src/game/SourceFrackerBuildState.gd": "25a5e35a08d840b8c94a37b6e0119e349fb12af7",
+      "godot-mindustry/src/game/SourceBuildingLiquidState.gd": "9cdfc0992e2129d65d2654bd66fd997f7f55db51",
+      "godot-mindustry/src/game/SourceSeparatorBuildState.gd": "6f61a97837914a9b19708cd0c633958f6e262951",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:36:06.917642+00:00"
+  },
+  {
+    "scene": "C07MassDriverAcceptItemProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 24.468000000109896,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_mass_driver_accept_item"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "accepts_when_linked_and_room": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "rejects_when_full": true,
+      "rejects_when_partner_out_of_range": true,
+      "rejects_when_partner_wrong_block": true,
+      "rejects_when_partner_wrong_team": true,
+      "rejects_when_unlinked": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07MassDriverAcceptItemProof.gd": "89ae92d51705c1a1a07f8b9bf6086efeab13d597",
+      "godot-mindustry/src/game/SourceMassDriverBuildState.gd": "7cb8b1f0f2db3c0f29948e4fbd618102ec6705e2",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:36:58.688437+00:00"
+  },
+  {
+    "scene": "C07MassDriverDumpProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 26.469000000040978,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_mass_driver_dump"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "dump_blocked_when_shooting": true,
+      "dump_fires_when_accepting": true,
+      "dump_fires_when_idle": true,
+      "dump_removes_item_from_store": true,
+      "dump_runs_without_power": true,
+      "live_tick_dumps_item": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07MassDriverDumpProof.gd": "8d2fe6866a425ad3f958c1a851f02f956b9ca0e7",
+      "godot-mindustry/src/game/SourceMassDriverBuildState.gd": "7cb8b1f0f2db3c0f29948e4fbd618102ec6705e2",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:37:52.351659+00:00"
+  },
+  {
+    "scene": "C07OverdriveProjectorUpdateTileProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.82799999997951,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_overdrive_projector_update_tile"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "charge_advances_and_resets_at_reload": true,
+      "live_tick_advances_frame_and_preserves_power": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "phase_heat_frozen_without_boost": true,
+      "phase_heat_lerps_when_has_boost": true,
+      "registry_valid": true,
+      "smooth_efficiency_heat_lerp_toward_efficiency": true,
+      "use_progress_advances_and_wraps": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07OverdriveProjectorUpdateTileProof.gd": "df1b7d556e276ecbdbbc8e2578aa6997f0ec86ce",
+      "godot-mindustry/src/game/SourceOverdriveProjectorBuildState.gd": "e496b7f8f79156fc75d01a7d26134ef319991b83",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:38:45.328324+00:00"
+  },
+  {
+    "scene": "C07PayloadDeconstructorDumpNeighbourLiveFillProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 24.79700000002049,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_payload_deconstructor_dump_neighbour_live_fill"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "fill_accepts_from_live_neighbour": true,
+      "fill_accepts_gate_requires_capacity": true,
+      "fill_accepts_gate_requires_consumes_item": true,
+      "fill_can_dump_from_live_neighbour": true,
+      "fill_no_frame_neighbour_reports_empty": true,
+      "live_tick_dumps_with_live_fill": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07PayloadDeconstructorDumpNeighbourLiveFillProof.gd": "ac9d0bf3b1caf4168e036180b8d98afd56255f07",
+      "godot-mindustry/src/game/SourcePayloadDeconstructorBuildState.gd": "d7b4a578e49951186fbb1ca811e2028c635fb9ac",
+      "godot-mindustry/src/game/SourceFactoryBuildState.gd": "ad4a5072496dfaf0d159c6787d5d6ad969eb341a",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:39:37.490943+00:00"
+  },
+  {
+    "scene": "C07PayloadDeconstructorDumpProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.70299999997951,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_payload_deconstructor_dump"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "dump_accumulates_with_delta": true,
+      "dump_cursor_advances": true,
+      "dump_fires_when_accum_reaches_one": true,
+      "dump_rate_four_per_tick": true,
+      "dump_removes_item_from_store": true,
+      "live_tick_dumps_item": true,
+      "matches": true,
+      "no_dump_when_items_empty": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07PayloadDeconstructorDumpProof.gd": "94ef654e5c8a1fd0d0ca1701922bb7a46b0ee1a1",
+      "godot-mindustry/src/game/SourcePayloadDeconstructorBuildState.gd": "d7b4a578e49951186fbb1ca811e2028c635fb9ac",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:40:30.441982+00:00"
+  },
+  {
+    "scene": "C07PayloadDeconstructorDumpWriteBackProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 26.5,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_payload_deconstructor_dump_write_back"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "advance_exposes_dump_deliveries": true,
+      "live_tick_dumped_item_leaves_deconstructor_without_frame": true,
+      "live_tick_writes_dumped_item_to_neighbour_frame": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07PayloadDeconstructorDumpWriteBackProof.gd": "a395d46ba0baa6a9488e05c8c069d0bc6543d7d4",
+      "godot-mindustry/src/game/SourcePayloadDeconstructorBuildState.gd": "d7b4a578e49951186fbb1ca811e2028c635fb9ac",
+      "godot-mindustry/src/game/SourceBuildingItemState.gd": "68a2715881e0589393040dab79b32a985ad0ba74",
+      "godot-mindustry/src/game/SourceItemBridgeBuildState.gd": "53949f58310c9712ae517ceb640d45f9c7c26c40",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceConveyorRuntimeState.gd": "383c9f8a2f7852ff318fee447535bff38997b40c",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:41:24.438820+00:00"
+  },
+  {
+    "scene": "C07PayloadLoaderLoadTimerProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 26.063000000081956,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_payload_loader_load_timer"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "live_tick_passes_load_tick_on_fire": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "timer_fires_at_load_time_over_efficiency": true,
+      "timer_fires_when_efficiency_recovers": true,
+      "timer_no_fire_below_threshold": true,
+      "timer_no_fire_when_efficiency_low": true,
+      "timer_no_fire_when_time_scale_zero": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 121,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07PayloadLoaderLoadTimerProof.gd": "a0451e92e6fcc26fa1a4ef32d56b071170763dcf",
+      "godot-mindustry/src/game/SourcePayloadLoaderBuildState.gd": "5333d127c110b44302f8346c43110ca2f4451610",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:42:17.693202+00:00"
+  },
+  {
+    "scene": "C07PayloadMassDriverLargeVariantProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.187999999849126,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_payload_mass_driver_large_variant"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "large_def_accepts_size_32_live": true,
+      "large_def_catalog_rows": true,
+      "large_def_charge_time_100": true,
+      "large_def_range_2100_live_link": true,
+      "large_def_size_5_move_out_dest": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07PayloadMassDriverLargeVariantProof.gd": "7011c62274347b90becda9a4d5a6742f0b715ac8",
+      "godot-mindustry/src/game/SourcePayloadMassDriverBuildState.gd": "3b0630051117283a048cd3a5de0f3391c7bfb1a2",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:43:10.138563+00:00"
+  },
+  {
+    "scene": "C07PayloadUnloaderDumpLiquidWriteBackProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 24.75,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_payload_unloader_dump_liquid_write_back"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "advance_exposes_dump_neighbour_index_and_liquid_name": true,
+      "live_tick_dumped_liquid_leaves_unloader_without_frame": true,
+      "live_tick_writes_dumped_liquid_to_neighbour_frame": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07PayloadUnloaderDumpLiquidWriteBackProof.gd": "c4d9f778ca0d05b3a62fd24eb3e77552d1ae01ac",
+      "godot-mindustry/src/game/SourcePayloadUnloaderBuildState.gd": "15f44028fe50762c8fce80d0a29d85b8e158fe57",
+      "godot-mindustry/src/game/SourceSeparatorBuildState.gd": "6f61a97837914a9b19708cd0c633958f6e262951",
+      "godot-mindustry/src/game/SourceBuildingLiquidState.gd": "9cdfc0992e2129d65d2654bd66fd997f7f55db51",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:44:02.449568+00:00"
+  },
+  {
+    "scene": "C07PayloadUnloaderShouldConsumeProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.389999999897555,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_payload_unloader_should_consume"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "def_payload_unloader_consume_power_two_size_three": true,
+      "efficiency_folds_power_when_gate_true": true,
+      "efficiency_zero_when_gate_false": true,
+      "gate_false_without_payload": true,
+      "gate_ignores_enabled": true,
+      "gate_true_with_payload": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07PayloadUnloaderShouldConsumeProof.gd": "abaa32ad114ae2f37768a1eca5d83624b73f8eb1",
+      "godot-mindustry/src/game/SourcePayloadUnloaderBuildState.gd": "15f44028fe50762c8fce80d0a29d85b8e158fe57",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:44:54.906967+00:00"
+  },
+  {
+    "scene": "C07PumpLiquidNeighbourWriteBackProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.42200000002049,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_pump_liquid_neighbour_write_back"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "advance_exposes_dump_neighbour_index": true,
+      "live_tick_dumped_water_leaves_pump_without_frame": true,
+      "live_tick_writes_dumped_water_to_neighbour_frame": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07PumpLiquidNeighbourWriteBackProof.gd": "e15e81e77da25c0e0a46b3b5409381be31f4423a",
+      "godot-mindustry/src/game/SourceMechanicalPumpBuildState.gd": "a708feaee8e6ea13796a6fb3e33f9b7f3fcac5ac",
+      "godot-mindustry/src/game/SourceBuildingLiquidState.gd": "9cdfc0992e2129d65d2654bd66fd997f7f55db51",
+      "godot-mindustry/src/game/SourceSeparatorBuildState.gd": "6f61a97837914a9b19708cd0c633958f6e262951",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceWorldTerrainRuntimeState.gd": "aca58b527806efa4aff3e0503099a2324479cebf",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:45:47.792032+00:00"
+  },
+  {
+    "scene": "C07RegenProjectorHealApplicationProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 24.530999999959022,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_regen_projector_heal_application"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "heal_application_applies_amount_to_target": true,
+      "heal_application_caps_at_max_health": true,
+      "heal_application_decodes_pos_to_cell": true,
+      "heal_application_no_sprite_reports_no_sprite": true,
+      "live_tick_applies_flush_after_advance": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "recently_healed_deferred_without_time_input": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07RegenProjectorHealApplicationProof.gd": "0301afd456e889e7eeb650f1e1923d4edceb2deb",
+      "godot-mindustry/src/game/SourceRegenProjectorBuildState.gd": "8d6219a44e9c700bc6894050247364fbb0c66b74",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:46:39.742257+00:00"
+  },
+  {
+    "scene": "C07RegenProjectorMendMapFlushProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.453999999910593,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_regen_projector_mend_map_flush"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "flush_fires_without_efficiency": true,
+      "live_tick_flushes_mend_map": true,
+      "matches": true,
+      "mend_map_flushes_on_new_frame": true,
+      "no_flush_when_frame_unchanged": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "suppression_blocks_flush": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07RegenProjectorMendMapFlushProof.gd": "0c3d9ed733124fd82ac55364fdb2c5797a1a8960",
+      "godot-mindustry/src/game/SourceRegenProjectorBuildState.gd": "8d6219a44e9c700bc6894050247364fbb0c66b74",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:47:32.622375+00:00"
+  },
+  {
+    "scene": "C07RegenProjectorPrivilegedFlagFillProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.686999999918044,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_regen_projector_privileged_flag_fill"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "live_tick_excludes_privileged": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "privileged_pure_false_otherwise": true,
+      "privileged_pure_four_defs": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07RegenProjectorPrivilegedFlagFillProof.gd": "56985a58532cd70d9b49c92ca41e02cc669d88c6",
+      "godot-mindustry/src/game/SourceRegenProjectorBuildState.gd": "8d6219a44e9c700bc6894050247364fbb0c66b74",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:48:25.829476+00:00"
+  },
+  {
+    "scene": "C07RegenProjectorShouldConsumeProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 26.25,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_regen_projector_should_consume"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "efficiency_folds_power_when_gate_true": true,
+      "efficiency_zero_when_gate_false": true,
+      "frame_any_targets_default_false": true,
+      "gate_false_when_no_targets": true,
+      "gate_independent_of_enabled": true,
+      "gate_true_when_any_targets": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07RegenProjectorShouldConsumeProof.gd": "a9c2b511934edc102ba606055f5a8ad92541eb0f",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceRegenProjectorBuildState.gd": "8d6219a44e9c700bc6894050247364fbb0c66b74",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:49:19.445625+00:00"
+  },
+  {
+    "scene": "C07RegenProjectorTargetsFillProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.468000000109896,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_regen_projector_targets_fill"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "live_tick_refreshes_targets": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "rect_is_square_not_circle": true,
+      "registry_valid": true,
+      "targets_include_damaged_flag": true,
+      "targets_only_same_team_in_rect": true,
+      "targets_refresh_on_tile_change": true,
+      "targets_unchanged_without_tile_change": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07RegenProjectorTargetsFillProof.gd": "e4d101a6a9a18d4bc3cb57456eb466133a42d556",
+      "godot-mindustry/src/game/SourceRegenProjectorBuildState.gd": "8d6219a44e9c700bc6894050247364fbb0c66b74",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:50:12.320764+00:00"
+  },
+  {
+    "scene": "C07RegenProjectorTargetsNarrowProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 24.264999999897555,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_regen_projector_targets_narrow"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "live_tick_passes_narrowed_targets": true,
+      "matches": true,
+      "narrow_admits_hitbox_straddler": true,
+      "narrow_excludes_at_exact_hitbox_edge": true,
+      "narrow_excludes_privileged": true,
+      "narrow_keeps_rect_entries_intact": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07RegenProjectorTargetsNarrowProof.gd": "16a653a7e1f405e24918e37d681ab37d7dc23928",
+      "godot-mindustry/src/game/SourceRegenProjectorBuildState.gd": "8d6219a44e9c700bc6894050247364fbb0c66b74",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:51:03.999296+00:00"
+  },
+  {
+    "scene": "C07RegenProjectorUpdateTileProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 26.609000000171363,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_regen_projector_update_tile"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "any_targets_folds_damaged_targets": true,
+      "live_tick_advances_regen_frame": true,
+      "matches": true,
+      "mend_map_accumulates_heal_amount": true,
+      "no_heal_when_suppressed": true,
+      "one_headquarter_per_ssot": true,
+      "optional_timer_advances_and_resets": true,
+      "registry_valid": true,
+      "warmup_approaches_one_when_regen": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07RegenProjectorUpdateTileProof.gd": "cf21b61e1b8efcb06deb4363dd0667626225a99d",
+      "godot-mindustry/src/game/SourceRegenProjectorBuildState.gd": "8d6219a44e9c700bc6894050247364fbb0c66b74",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:51:57.961859+00:00"
+  },
+  {
+    "scene": "C07RepairTurretCoolantProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 24.860000000102445,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_repair_turret_coolant"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "coolant_row_folds_optional_when_present": true,
+      "filter_rejects_non_coolant": true,
+      "live_tick_folds_coolant_row": true,
+      "live_tick_removes_coolant_when_running": true,
+      "matches": true,
+      "multiplier_uses_current_heat_capacity": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "repair_point_has_no_coolant_row": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07RepairTurretCoolantProof.gd": "2bb81f4aa54dcb1baca0d120bf7ed94f905106b4",
+      "godot-mindustry/src/game/SourceRepairTurretBuildState.gd": "ae942b7b242cc5e8c0fc4e5efce5cbeac786c9ee",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178"
+    },
+    "timestamp": "2026-11-29T04:52:50.155680+00:00"
+  },
+  {
+    "scene": "C07SeparatorDumpNeighbourLiveFillProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.515999999828637,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_separator_dump_neighbour_live_fill"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "fill_accepts_from_live_neighbours": true,
+      "fill_accepts_gate_requires_capacity": true,
+      "fill_accepts_gate_requires_consumes_item": true,
+      "fill_can_dump_from_live_neighbours": true,
+      "fill_no_frame_neighbour_reports_empty": true,
+      "live_tick_dumps_with_live_fill": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07SeparatorDumpNeighbourLiveFillProof.gd": "335d755f7cc2b08934e00fb72ed62a3debdfff83",
+      "godot-mindustry/src/game/SourceSeparatorBuildState.gd": "6f61a97837914a9b19708cd0c633958f6e262951",
+      "godot-mindustry/src/game/SourceFactoryBuildState.gd": "ad4a5072496dfaf0d159c6787d5d6ad969eb341a",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:53:43.119514+00:00"
+  },
+  {
+    "scene": "C07SeparatorNeighbourWriteBackProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 24.985000000102445,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_separator_neighbour_write_back"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "advance_exposes_routed_neighbour_index": true,
+      "live_tick_routed_item_leaves_separator_without_frame": true,
+      "live_tick_writes_offloaded_item_to_neighbour_frame": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "write_back_belt_neighbour_queues_item": true,
+      "write_back_frame_neighbour_lands_item": true,
+      "write_back_no_frame_reports_no_frame": true,
+      "write_back_no_sprite_reports_no_sprite": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07SeparatorNeighbourWriteBackProof.gd": "dfd132583ee65d4a6284eeef814d688d09768dc9",
+      "godot-mindustry/src/game/SourceSeparatorBuildState.gd": "6f61a97837914a9b19708cd0c633958f6e262951",
+      "godot-mindustry/src/game/SourceBuildingItemState.gd": "68a2715881e0589393040dab79b32a985ad0ba74",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceConveyorRuntimeState.gd": "383c9f8a2f7852ff318fee447535bff38997b40c",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:54:35.553511+00:00"
+  },
+  {
+    "scene": "C07SeparatorOffloadRoutingProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 24.828999999910593,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_separator_offload_routing"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "live_tick_routes_offloaded_item": true,
+      "matches": true,
+      "offload_falls_back_without_accepting_neighbor": true,
+      "offload_respects_item_capacity": true,
+      "offload_routes_to_accepting_neighbor": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "routing_context_builds_neighbors": true,
+      "routing_context_empty_neighbors": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07SeparatorOffloadRoutingProof.gd": "11d05947eb8f1c6d8e6aeec65661cb4e0c3358af",
+      "godot-mindustry/src/game/SourceSeparatorBuildState.gd": "6f61a97837914a9b19708cd0c633958f6e262951",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:55:27.826733+00:00"
+  },
+  {
+    "scene": "C07SeparatorShouldConsumeProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 24.57799999997951,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_separator_should_consume"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "buffer_cons_items_subtracted": true,
+      "efficiency_folds_power_when_gate_true": true,
+      "efficiency_zero_when_gate_false": true,
+      "gate_false_when_disabled": true,
+      "gate_false_when_full": true,
+      "gate_true_below_capacity": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07SeparatorShouldConsumeProof.gd": "f6fdcac34eab525da188d078dccdd40fb35d689a",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceSeparatorBuildState.gd": "6f61a97837914a9b19708cd0c633958f6e262951",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:56:19.731338+00:00"
+  },
+  {
+    "scene": "C07SeparatorTimerDumpWriteBackProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 26.312000000150874,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_separator_timer_dump_write_back"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "advance_exposes_dumped_neighbour_index": true,
+      "live_tick_dumped_item_leaves_separator_without_frame": true,
+      "live_tick_writes_dumped_item_to_neighbour_frame": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07SeparatorTimerDumpWriteBackProof.gd": "ce2b741564554ad934f96666a3fd4d4026ba39a1",
+      "godot-mindustry/src/game/SourceSeparatorBuildState.gd": "6f61a97837914a9b19708cd0c633958f6e262951",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceConveyorRuntimeState.gd": "383c9f8a2f7852ff318fee447535bff38997b40c",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:57:13.401986+00:00"
+  },
+  {
+    "scene": "C07SeparatorUpdateTileProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.812999999849126,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_separator_update_tile"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "craft_completes_at_progress_one": true,
+      "live_tick_advances_progress_and_warmup": true,
+      "matches": true,
+      "offload_picks_weighted_result": true,
+      "one_headquarter_per_ssot": true,
+      "progress_advances_when_efficient": true,
+      "registry_valid": true,
+      "total_progress_advances_with_warmup": true,
+      "warmup_approaches_one_when_efficient": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07SeparatorUpdateTileProof.gd": "afb2cf71642f8bd8c734649bb0517e4caada2d92",
+      "godot-mindustry/src/game/SourceSeparatorBuildState.gd": "6f61a97837914a9b19708cd0c633958f6e262951",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:58:06.590225+00:00"
+  },
+  {
+    "scene": "C07ShockwaveTowerBulletScanHitboxProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.984000000171363,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_shockwave_tower_bullet_scan_hitbox"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "live_tick_passes_refined_bullets": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "refine_admits_edge_hitbox": true,
+      "refine_admits_straddling_hitbox": true,
+      "refine_defaults_missing_hit_size": true,
+      "refine_drops_degenerate_edge_hitbox": true,
+      "refine_empty_stays_empty": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07ShockwaveTowerBulletScanHitboxProof.gd": "085775428055f186182cb3c77b193dc152e6403b",
+      "godot-mindustry/src/game/SourceShockwaveTowerBuildState.gd": "3f705c82a674eb7221dd7813d9ec3d92533ec1f0",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:58:59.890155+00:00"
+  },
+  {
+    "scene": "C07SolidPumpDumpLiquidWriteBackProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.266000000061467,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_solid_pump_dump_liquid_write_back"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "advance_exposes_dump_neighbour_index": true,
+      "live_tick_dumped_liquid_leaves_pump_without_frame": true,
+      "live_tick_writes_dumped_liquid_to_neighbour_frame": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07SolidPumpDumpLiquidWriteBackProof.gd": "508b4056eb6276b01bace0a3b46edb2d4a9945d4",
+      "godot-mindustry/src/game/SourceSolidPumpBuildState.gd": "d6be0a60308f656f8bac306d3c3bccc3c9fe3c5f",
+      "godot-mindustry/src/game/SourceBuildingLiquidState.gd": "9cdfc0992e2129d65d2654bd66fd997f7f55db51",
+      "godot-mindustry/src/game/SourceSeparatorBuildState.gd": "6f61a97837914a9b19708cd0c633958f6e262951",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T04:59:52.642576+00:00"
+  },
+  {
+    "scene": "C07StackRouterLiveProximityQueryProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.483999999938533,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_stack_router_live_proximity_query"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "query_accepts_map": true,
+      "query_live_tick": true,
+      "query_rel_values": true,
+      "query_ring_order": true,
+      "query_supplied_wins": true,
+      "query_team_gate": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07StackRouterLiveProximityQueryProof.gd": "0f097d37d14e5ee02481f1e10e15a05bd4b00099",
+      "godot-mindustry/src/game/SourceStackRouterBuildState.gd": "fc4c649bb43401612c5784469e9f1db6336971f1",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T05:00:45.301788+00:00"
+  },
+  {
+    "scene": "C07StackRouterTargetProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.906000000191852,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_stack_router_target"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "live_tick_passes_targets_to_advance": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "target_scans_from_cdump": true,
+      "target_skips_backwards_neighbour": true,
+      "target_skips_rejecting_neighbour": true,
+      "target_skips_wrong_team": true,
+      "target_sort_item_routing": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 121,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07StackRouterTargetProof.gd": "c63a4870b6d16eac46f9595bf1a9e0e4079abd2f",
+      "godot-mindustry/src/game/SourceStackRouterBuildState.gd": "fc4c649bb43401612c5784469e9f1db6336971f1",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T05:01:38.318560+00:00"
+  },
+  {
+    "scene": "C07UnitAssemblerCheckTierWiringProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 24.968000000109896,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_unit_assembler_check_tier_wiring"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "event_add_climbs_tier": true,
+      "event_add_duplicate_tier_keeps_both": true,
+      "event_remove_absent_noop": true,
+      "event_remove_gap_resets_tier": true,
+      "event_remove_one_of_duplicate": true,
+      "helper_add_writes_frame": true,
+      "helper_missing_sprite_skips": true,
+      "helper_non_factory_skips": true,
+      "live_tick_block_only_link_skips": true,
+      "live_tick_two_modules_link": true,
+      "live_tick_unlink_removes_one": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07UnitAssemblerCheckTierWiringProof.gd": "8fa3576abc5c2b50eb952213a3d01ab5e453e16c",
+      "godot-mindustry/src/game/SourceUnitFactoryBuildState.gd": "47f940d6862cf0b0842897797192fd040b0641d2",
+      "godot-mindustry/src/game/SourceUnitAssemblerModuleBuildState.gd": "1d4b401b08cf53ee1295cc97f63363f54282932d",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T05:02:30.464442+00:00"
+  },
+  {
+    "scene": "C07UnitAssemblerModuleFlaggedBuildingsFillProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.514999999897555,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_unit_assembler_module_flagged_buildings_fill"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "live_tick_discovery_links_fit": true,
+      "live_tick_fills_two_candidates": true,
+      "live_tick_no_assembler_null": true,
+      "live_tick_no_fit_null": true,
+      "live_tick_refresh_adds_assembler": true,
+      "live_tick_seeded_candidate_kept": true,
+      "live_tick_supplied_candidates_win": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "scan_default_area_size": true,
+      "scan_descriptor_format": true,
+      "scan_empty_list": true,
+      "scan_preserves_input_order": true,
+      "scan_same_team_assemblers_only": true,
+      "scan_skips_malformed": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07UnitAssemblerModuleFlaggedBuildingsFillProof.gd": "8348634ef69b1f2a6848fac3308472c647cec511",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceUnitFactoryBuildState.gd": "47f940d6862cf0b0842897797192fd040b0641d2",
+      "godot-mindustry/src/game/SourceUnitAssemblerModuleBuildState.gd": "1d4b401b08cf53ee1295cc97f63363f54282932d",
+      "godot-mindustry/src/game/SourceWorldDefaults.gd": "1253162c5701bdfb83b894690583f645e7883bfb",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T05:03:23.232938+00:00"
+  },
+  {
+    "scene": "C07UnitCargoLoaderShouldConsumeProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.125,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_unit_cargo_loader_should_consume"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "efficiency_folds_power_when_gate_true": true,
+      "efficiency_zero_when_gate_false": true,
+      "frame_unit_default_null": true,
+      "gate_false_when_unit_present": true,
+      "gate_independent_of_enabled": true,
+      "gate_true_when_unit_null": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07UnitCargoLoaderShouldConsumeProof.gd": "d95413ffd55f0a4f75fde3614696cc98b6f89c82",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceUnitCargoLoaderBuildState.gd": "3e3f7b2f7b8a53d06a066eac8dd8d88abfdd097d",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T05:04:15.569175+00:00"
+  },
+  {
+    "scene": "C07WallCrafterOffloadRoutingProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.625,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_wall_crafter_offload_routing"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "advance_exposes_offload_neighbour_index": true,
+      "live_tick_offload_falls_back_to_inventory": true,
+      "live_tick_routed_item_leaves_crafter_without_frame": true,
+      "live_tick_routes_offloaded_item_to_neighbour_frame": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07WallCrafterOffloadRoutingProof.gd": "0d8da624abbda79dc3549daaf33e1ccb78c3d6d4",
+      "godot-mindustry/src/game/SourceWallCrafterBuildState.gd": "70f83e0e4c1beab390411a29dfef1e401386484a",
+      "godot-mindustry/src/game/SourceBlockGeometry.gd": "a280b7dfc952aecbcfe455d95cb878dc494c0385",
+      "godot-mindustry/src/game/SourceConveyorRuntimeState.gd": "383c9f8a2f7852ff318fee447535bff38997b40c",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T05:05:08.501183+00:00"
+  },
+  {
+    "scene": "C07WallCrafterShouldConsumeProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 25.359000000171363,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_wall_crafter_should_consume"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "efficiency_folds_power_when_gate_true": true,
+      "efficiency_zero_when_gate_false": true,
+      "gate_false_at_capacity": true,
+      "gate_ignores_enabled": true,
+      "gate_true_below_capacity": true,
+      "large_def_capacity_twenty": true,
+      "matches": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07WallCrafterShouldConsumeProof.gd": "4078c74be37ad3a6b609c0eeb56ce06e257d6cbd",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceLiquidModuleState.gd": "1bd9081822e7c9f0c83a96438c72ddc1dfb5e4d8",
+      "godot-mindustry/src/game/SourceWallCrafterBuildState.gd": "70f83e0e4c1beab390411a29dfef1e401386484a",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T05:06:01.189425+00:00"
+  },
+  {
+    "scene": "C07WallCrafterTimerDumpProof",
+    "sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+    "windows_pass": true,
+    "targeted": {
+      "exit": 0,
+      "seconds": 24.390000000130385,
+      "context": "4c96a61cdb8fa46f3f6863622ff091c1c0612172:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executed_modules": [
+        "test_c07_wall_crafter_timer_dump"
+      ],
+      "reused_modules": {}
+    },
+    "keys": {
+      "dump_cursor_advances": true,
+      "dump_removes_output_item": true,
+      "live_tick_dumps_output": true,
+      "matches": true,
+      "no_dump_when_output_absent": true,
+      "one_headquarter_per_ssot": true,
+      "registry_valid": true,
+      "timer_fires_at_five_ticks": true,
+      "timer_no_fire_below_threshold": true
+    },
+    "errors": [],
+    "native_exit": null,
+    "capture": "Godot MCP Windows headless debug",
+    "warning_count": 120,
+    "source_blobs": {
+      "godot-mindustry/tools/runtime_proofs/C07WallCrafterTimerDumpProof.gd": "a1cfff49ceeddd1b915de92dcd7890c3aee1b30b",
+      "godot-mindustry/src/game/SourceWallCrafterBuildState.gd": "70f83e0e4c1beab390411a29dfef1e401386484a",
+      "godot-mindustry/src/game/SourceContentRegistryRuntimeState.gd": "3a9d39e86d627edbdc22d68e2aa0d8c2d1811c67",
+      "godot-mindustry/src/game/SourcePlacedBlockState.gd": "086fd60abe43dcca0ed5348af54cd474d699e178",
+      "godot-mindustry/src/game/SourceSsotAccessorRuntimeState.gd": "6c7c991e37e0beedc13c5d7822395d2a45504db2"
+    },
+    "timestamp": "2026-11-29T05:06:52.845827+00:00"
+  }
+]

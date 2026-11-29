@@ -1,0 +1,2631 @@
+{
+  "main": "d639d0156c8414d8ca26685b313293fed752f26c",
+  "entries": [
+    {
+      "slice": "N2156",
+      "scene": "C07MendProjectorPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2157",
+      "scene": "C07OverdriveProjectorPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2158",
+      "scene": "C07ForceProjectorPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2159",
+      "scene": "C07BaseShieldPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2160",
+      "scene": "C07RegenProjectorPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2161",
+      "scene": "C07ConstructorPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2162",
+      "scene": "C07PayloadLoaderPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2163",
+      "scene": "C07PayloadUnloaderPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2164",
+      "scene": "C07PayloadMassDriverPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2165",
+      "scene": "C07UnitCargoLoaderPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2166",
+      "scene": "C07PayloadDeconstructorPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2167",
+      "scene": "C07UnitFactoryPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2168",
+      "scene": "C07UnitAssemblerModulePowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2169",
+      "scene": "C07SeparatorPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2170",
+      "scene": "C07WallCrafterPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2171",
+      "scene": "C07MassDriverPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2172",
+      "scene": "C07LaunchPadPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2173",
+      "scene": "C07RadarPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2174",
+      "scene": "C07RepairTurretPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2175",
+      "scene": "C07ShieldWallPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2176",
+      "scene": "C07RepairTowerPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2177",
+      "scene": "C07ShockwaveTowerPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2178",
+      "scene": "C07ItemBridgePowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2179",
+      "scene": "C07LiquidBridgePowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2180",
+      "scene": "C07StackConveyorPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2181",
+      "scene": "C07StackRouterPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2182",
+      "scene": "C07ImpactReactorPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2183",
+      "scene": "C07AcceleratorPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2184",
+      "scene": "C07BuildTurretPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "5dd2907ce1569da48eb1d59f326996b536256dc2",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2185",
+      "scene": "C07LightBlockPowerStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2186",
+      "scene": "C07ImpactReactorPowerProductionProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2187",
+      "scene": "C07ImpactReactorConsumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2188",
+      "scene": "C07RepairTurretShouldConsumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2189",
+      "scene": "C06UnitFactoryShouldConsumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "5dd2907ce1569da48eb1d59f326996b536256dc2",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2190",
+      "scene": "C07RepairTowerTargetRefreshProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2191",
+      "scene": "C07RepairTowerShouldConsumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2192",
+      "scene": "C07ShockwaveTowerChargeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2193",
+      "scene": "C07ShockwaveTowerShouldConsumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2194",
+      "scene": "C07ShockwaveTowerFireProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2195",
+      "scene": "C07ShockwaveTowerBulletScanProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2196",
+      "scene": "C07ShockwaveTowerWaveDamageProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2197",
+      "scene": "C07ShockwaveTowerFireEffectsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2198",
+      "scene": "C07ShockwaveTowerHitEffectProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2199",
+      "scene": "C07ShockwaveTowerUseEventProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2200",
+      "scene": "C07ShockwaveTowerTimerCadenceProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2201",
+      "scene": "C07BuildTurretShouldConsumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "5dd2907ce1569da48eb1d59f326996b536256dc2",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2202",
+      "scene": "C07ShieldWallBrokenProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2203",
+      "scene": "C07ShieldWallDamageProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2204",
+      "scene": "C07ShieldWallUpdateTileProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2205",
+      "scene": "C07LaunchPadShouldConsumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2206",
+      "scene": "C07LaunchPadSenseProgressProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2207",
+      "scene": "C07LaunchPadUpdateTileProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2208",
+      "scene": "C07MassDriverSenseProgressAcceptItemProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2209",
+      "scene": "C07RepairTurretCoolantProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2210",
+      "scene": "C07UnitsNearbyProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2211",
+      "scene": "C07RepairTowerNearbyDriverProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2212",
+      "scene": "C07RepairTurretTargetAcquireProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2213",
+      "scene": "C07RepairTurretHealAdvanceProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2214",
+      "scene": "C07RepairTurretRotationSlerpProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2215",
+      "scene": "C07RepairTurretStrengthLerpProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2216",
+      "scene": "C07ImpactReactorImpactPowerProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2217",
+      "scene": "C07RepairTurretReadWriteProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2218",
+      "scene": "C07AcceleratorBatteryProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2219",
+      "scene": "C07RepairTurretDrawBeamProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2220",
+      "scene": "C07RepairTurretDrawSelectPlaceProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2221",
+      "scene": "C07RepairTurretShouldAmbientSoundStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2222",
+      "scene": "C07RepairTurretAmbientSoundLoopProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2223",
+      "scene": "C07RepairTurretSenseRangeRotationProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2224",
+      "scene": "C07RepairTurretSetStatsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2225",
+      "scene": "C07RepairTurretDrawProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2226",
+      "scene": "C07RepairTurretInitProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2227",
+      "scene": "C07RepairTurretIconsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2228",
+      "scene": "C07RepairTowerHealAdvanceProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2229",
+      "scene": "C07RepairTowerOzoneConsumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2230",
+      "scene": "C07RepairTowerSetStatsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2231",
+      "scene": "C07RepairTowerDrawSelectPlaceProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2232",
+      "scene": "C07RepairTowerDrawProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2233",
+      "scene": "C07RepairTurretRangeBuildRotationProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2234",
+      "scene": "C07RepairTurretSenseObjectProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2235",
+      "scene": "C07RepairTurretAmbientSoundVolumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2236",
+      "scene": "C07RepairTurretBindBlockIdProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2237",
+      "scene": "C07RepairTurretPerDefStatsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2238",
+      "scene": "C07RepairTowerPerDefStatsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2239",
+      "scene": "C07PointDefenseTurretTargetAcquireProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2240",
+      "scene": "C07PointDefenseTurretAimShootProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2241",
+      "scene": "C07PointDefenseTurretShouldConsumeCoolantProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2242",
+      "scene": "C07PointDefenseTurretLiveBulletsWiringProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2243",
+      "scene": "C07PointDefenseTurretSpawnTeamStampProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2244",
+      "scene": "C07PointDefenseTurretDrawProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2245",
+      "scene": "C07PointDefenseTurretWriteReadProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2246",
+      "scene": "C07PointDefenseTurretSetStatsIconsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2247",
+      "scene": "C07PointDefenseTurretHitSizeRemovalProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2248",
+      "scene": "C07PointDefenseTurretCoolantProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2249",
+      "scene": "C07PointDefenseTurretPersistenceIntegrationProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2250",
+      "scene": "C07ItemTurretAimShootProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2251",
+      "scene": "C07ItemTurretValidateTargetProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2252",
+      "scene": "C07ItemTurretBulletSpawnProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2253",
+      "scene": "C07TurretWarmupProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "requires Windows review/run"
+    },
+    {
+      "slice": "N2254",
+      "scene": "C07TurretRecoilHeatProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2255",
+      "scene": "C07TurretShootStampProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2256",
+      "scene": "C07TurretMultiRecoilProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2257",
+      "scene": "C07TurretMultiRecoilStampProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2258",
+      "scene": "C07TurretRecoilOffsetProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2259",
+      "scene": "C07TurretChargeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2260",
+      "scene": "C07TurretUnitSyncProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2261",
+      "scene": "C07TurretLogicControlTimeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2262",
+      "scene": "C07TurretRotateSyncProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2263",
+      "scene": "C07TurretHeatReqProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2264",
+      "scene": "C07TurretControlProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2265",
+      "scene": "C07TurretEfficiencyMultiplierProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2266",
+      "scene": "C07TurretTargetPositionControlProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2267",
+      "scene": "C07TurretSuperControlProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2268",
+      "scene": "C07TurretConfiguredDispatchProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2269",
+      "scene": "C07TurretQueuedBulletsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2270",
+      "scene": "C07TurretPowerHeatFoldProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2271",
+      "scene": "C07TurretChargeStateProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2272",
+      "scene": "C07TurretCanConsumeHeatGateProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2273",
+      "scene": "C07TurretChargeEffectProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2274",
+      "scene": "C07TurretUnitWorldPositionProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2275",
+      "scene": "C07TurretUnitMaxHealthProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2276",
+      "scene": "C07TurretUnitHealthProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2277",
+      "scene": "C07TurretIsShootingProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2278",
+      "scene": "C07TurretLogicControlledProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "requires Windows review/run"
+    },
+    {
+      "slice": "N2279",
+      "scene": "C07TurretActivationTimerProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2280",
+      "scene": "C07TurretIsActiveProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2281",
+      "scene": "C07TurretCanHealProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "requires Windows review/run"
+    },
+    {
+      "slice": "N2282",
+      "scene": "C07TurretProgressProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2283",
+      "scene": "C07TurretSenseProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2284",
+      "scene": "C07BuildingCompSenseProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2285",
+      "scene": "C07TurretStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2286",
+      "scene": "C07BurstDrillWriteReadProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2287",
+      "scene": "C07SoundControlLoopProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2288",
+      "scene": "C07RadarIconsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2289",
+      "scene": "C07RepairTurretDrawBeamJitterProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2290",
+      "scene": "C07RepairTurretDrawBeamPulseProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2291",
+      "scene": "C07TurretShouldConsumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2292",
+      "scene": "C07TurretProgressProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2293",
+      "scene": "C07TurretSenseProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2294",
+      "scene": "C07BurstDrillUpdateTileProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2295",
+      "scene": "C07BurstDrillShouldConsumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2296",
+      "scene": "C07BurstDrillLiquidRowsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2297",
+      "scene": "C07TurretMicroAccessorsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2298",
+      "scene": "C07DrillSenseProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2299",
+      "scene": "C07SoundControlShouldPlayProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2300",
+      "scene": "C07GameHeadlessProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2301",
+      "scene": "C07TurretEstimateDpsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "e146d4af37647e23df89e109ddaa300c85674b79",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2302",
+      "scene": "C07BurstDrillOnProximityUpdateProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2303",
+      "scene": "C07RadarProgressProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2305",
+      "scene": "C07DrillShouldAmbientSoundProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2306",
+      "scene": "C07SoundControlAlwaysPlayMusicProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2307",
+      "scene": "C07TurretUnitProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2308",
+      "scene": "C07TurretUpdateTileWarmupProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2309",
+      "scene": "C07BurstDrillSetStatsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2310",
+      "scene": "C07RadarWriteReadProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2311",
+      "scene": "C07TurretFogRadiusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2312",
+      "scene": "C07BurstDrillIconsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2313",
+      "scene": "C07TurretHasAmmoProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2314",
+      "scene": "C07BurstDrillDrawProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2315",
+      "scene": "C07SoundControlIsDarkProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2316",
+      "scene": "C07TurretFindTargetProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2317",
+      "scene": "C07BurstDrillAmbientVolumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2318",
+      "scene": "C07RadarCanPickupProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2319",
+      "scene": "C07TurretTrackingRangeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2320",
+      "scene": "C07RadarUpdateTileProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2321",
+      "scene": "C07RadarFogRadiusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2322",
+      "scene": "C07TurretWriteReadProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2323",
+      "scene": "C07DrillAmbientVolumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2327",
+      "scene": "C07RadarDrawProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2328",
+      "scene": "C07TurretIsActiveProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2332",
+      "scene": "C07DrillSetStatsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2333",
+      "scene": "C07RadarDrawSelectProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2340",
+      "scene": "C07TurretMinRangeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2341",
+      "scene": "C07DrillDrawSelectProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2342",
+      "scene": "C07RadarDrawPlaceProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2506",
+      "scene": "C07TurretSenseObjectProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2507",
+      "scene": "C07TurretLogicSenseDispatchProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2508",
+      "scene": "C07TurretLogicSenseContentProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2509",
+      "scene": "C07TurretLogicSenseSizeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2510",
+      "scene": "C07TurretLogicSenseLAccessProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2511",
+      "scene": "C07BuildingCompSenseDeadProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2512",
+      "scene": "C07BuildingCompSenseHealthProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2513",
+      "scene": "C07BuildingCompSenseTotalItemsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2514",
+      "scene": "C07BuildingCompSensePowerNetInProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2515",
+      "scene": "C07BuildingCompSensePowerNetOutProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2516",
+      "scene": "C07BuildingCompSensePowerNetStoredProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2517",
+      "scene": "C07BuildingCompSensePowerNetCapacityProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2518",
+      "scene": "C07BuildingCompSenseCameraProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2519",
+      "scene": "C07BuildingCompSenseWiringProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2520",
+      "scene": "C07TurretSenseFrameStampProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2521",
+      "scene": "C07TurretAmmoItemsStampProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2522",
+      "scene": "C07TurretPowerGraphLastValuesStampProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2523",
+      "scene": "C07TurretControlledStampProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2524",
+      "scene": "C07TurretShouldConsumeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2525",
+      "scene": "C07TurretCoolingProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2526",
+      "scene": "C07TurretRangeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2527",
+      "scene": "C07TurretStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2528",
+      "scene": "C07TurretEstimateDpsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "e146d4af37647e23df89e109ddaa300c85674b79",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2529",
+      "scene": "C07BulletTypeEstimateDpsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2530",
+      "scene": "C07TurretCanControlProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "requires Windows review/run"
+    },
+    {
+      "slice": "N2531",
+      "scene": "C07TurretFogRadiusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2532",
+      "scene": "C07TurretDrawrotProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "requires Windows review/run"
+    },
+    {
+      "slice": "N2533",
+      "scene": "C07UnitTypeEstimateDpsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2534",
+      "scene": "C07WeaponDpsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2535",
+      "scene": "C07WeaponShotsPerSecProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2536",
+      "scene": "C07UnitTypeWeaponsDpsSumProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2537",
+      "scene": "C07WeaponDrawOutlineProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2538",
+      "scene": "C07WeaponDrawProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2539",
+      "scene": "C07WeaponRangeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2540",
+      "scene": "C07WeaponUpdateDecayProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2541",
+      "scene": "C07WeaponUpdateAimProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2542",
+      "scene": "C07WeaponCooldownTimeDefaultProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2543",
+      "scene": "C07WeaponSideFlipDefaultsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2544",
+      "scene": "C07WeaponInitProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2455",
+      "scene": "C07WaveSpawnerGetFirstSpawnProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2456",
+      "scene": "C07TeamGetProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2457",
+      "scene": "C07SpawnGroupEqualsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2460",
+      "scene": "C07GameStatsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2458",
+      "scene": "C07RulesModeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2464",
+      "scene": "C07RulesUnitBuildSpeedProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2465",
+      "scene": "C07RulesIsBannedProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2466",
+      "scene": "C07RulesUnitActivationDelayProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2467",
+      "scene": "C07RulesHasEnvProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2468",
+      "scene": "C07RulesUnitMineSpeedProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2469",
+      "scene": "C07RulesIsBannedUnitProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2470",
+      "scene": "C07RulesBlockHealthProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2471",
+      "scene": "C07RulesBlockDamageProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2472",
+      "scene": "C07RulesBuildSpeedProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2473",
+      "scene": "C07ReloadTurretCanReloadProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2474",
+      "scene": "C07GameStateIsCampaignProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2475",
+      "scene": "C07BaseTurretStatusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "e146d4af37647e23df89e109ddaa300c85674b79",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2476",
+      "scene": "C07ReloadTurretBaseReloadSpeedProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2477",
+      "scene": "C07BuildTurretBuildRotationProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "5dd2907ce1569da48eb1d59f326996b536256dc2",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2478",
+      "scene": "C07BeamDrillGetDrillTimeProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2479",
+      "scene": "C07BaseTurretBuildRotationProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2480",
+      "scene": "C07BuildTurretCanControlProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "5dd2907ce1569da48eb1d59f326996b536256dc2",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2481",
+      "scene": "C07ReloadTurretAmmoReloadMultiplierProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2482",
+      "scene": "C07BuildTurretWarmupProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "5dd2907ce1569da48eb1d59f326996b536256dc2",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2483",
+      "scene": "C07GameStateHasSectorProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2484",
+      "scene": "C07BuildTurretSenseProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "5dd2907ce1569da48eb1d59f326996b536256dc2",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2485",
+      "scene": "C07BuildTurretSenseObjectProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "5dd2907ce1569da48eb1d59f326996b536256dc2",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2486",
+      "scene": "C07BaseTurretEstimateDpsProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "e146d4af37647e23df89e109ddaa300c85674b79",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2487",
+      "scene": "C07PayloadTurretGetAmmoFractionProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "e146d4af37647e23df89e109ddaa300c85674b79",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2488",
+      "scene": "C07TeamColoredNameProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "5c67738e6cb51c242c35bcc59812f4228c183dc8",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2489",
+      "scene": "C07TeamCompClosestCoreProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "5c67738e6cb51c242c35bcc59812f4228c183dc8",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2490",
+      "scene": "C07TeamCompClosestEnemyCoreProof",
+      "checkbox": "unchecked",
+      "current_result": true,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "fresh Windows PASS"
+    },
+    {
+      "slice": "N2491",
+      "scene": "C07TeamCompCoreProof",
+      "checkbox": "unchecked",
+      "current_result": true,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "fresh Windows PASS"
+    },
+    {
+      "slice": "N2492",
+      "scene": "C07SpawnGroupToStringProof",
+      "checkbox": "unchecked",
+      "current_result": true,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "fresh Windows PASS"
+    },
+    {
+      "slice": "N2493",
+      "scene": "C07TeamEntryGetContentTypeProof",
+      "checkbox": "unchecked",
+      "current_result": true,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "fresh Windows PASS"
+    },
+    {
+      "slice": "N2494",
+      "scene": "C07TeamLocalizedProof",
+      "checkbox": "unchecked",
+      "current_result": true,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "fresh Windows PASS"
+    },
+    {
+      "slice": "N2495",
+      "scene": "C07TeamCompInFogToProof",
+      "checkbox": "unchecked",
+      "current_result": true,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "fresh Windows PASS"
+    },
+    {
+      "slice": "N2496",
+      "scene": "C07SpawnGroupHashCodeProof",
+      "checkbox": "unchecked",
+      "current_result": true,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "fresh Windows PASS"
+    },
+    {
+      "slice": "N2497",
+      "scene": "C07TeamSetPaletteProof",
+      "checkbox": "unchecked",
+      "current_result": true,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "fresh Windows PASS"
+    },
+    {
+      "slice": "N2498",
+      "scene": "C07SpawnGroupCopyProof",
+      "checkbox": "unchecked",
+      "current_result": true,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "fresh Windows PASS"
+    },
+    {
+      "slice": "N2463",
+      "scene": "C07TeamCompareToProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "5c67738e6cb51c242c35bcc59812f4228c183dc8",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2462",
+      "scene": "C07RulesUnitDamageProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2461",
+      "scene": "C07RulesBuildRadiusProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    },
+    {
+      "slice": "N2459",
+      "scene": "C07RulesUnitHealthProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": true,
+      "proof_source_unchanged": true,
+      "prior_sha": "375736358640ef3d2e8db58bae4032be3e199b75",
+      "status": "existing Windows PASS; proof unchanged; runtime delta reviewed"
+    }
+  ],
+  "count": 257,
+  "fresh_pass": 9,
+  "prior_pass_unchanged_proof": 243,
+  "uncovered": [
+    {
+      "slice": "N2253",
+      "scene": "C07TurretWarmupProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "requires Windows review/run"
+    },
+    {
+      "slice": "N2278",
+      "scene": "C07TurretLogicControlledProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "requires Windows review/run"
+    },
+    {
+      "slice": "N2281",
+      "scene": "C07TurretCanHealProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "requires Windows review/run"
+    },
+    {
+      "slice": "N2530",
+      "scene": "C07TurretCanControlProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "requires Windows review/run"
+    },
+    {
+      "slice": "N2532",
+      "scene": "C07TurretDrawrotProof",
+      "checkbox": "unchecked",
+      "current_result": null,
+      "prior_windows_pass": false,
+      "proof_source_unchanged": false,
+      "prior_sha": null,
+      "status": "requires Windows review/run"
+    }
+  ],
+  "note": "Checkboxes are not an engine evidence ledger. Runtime additive changes must be reviewed separately. This audit does not edit GOAL totals or claim C08 parity."
+}
