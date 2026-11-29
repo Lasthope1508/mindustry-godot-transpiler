@@ -83475,6 +83475,32 @@
       ],
       "runtime_proof": "/root/C07SpawnGroupCopyProof",
       "rule": "Source-backed SpawnGroup.copy() state from SpawnGroup.java."
+    },
+    "SourceWaveSpawnerState.source_wave_spawner_reset_state": {
+      "status": "active",
+      "source_slice": "N2499",
+      "java_source": "core/src/mindustry/ai/WaveSpawner.java",
+      "source_method": "WaveSpawner.reset()",
+      "params": [
+        {
+          "name": "world_tiles",
+          "type": "Array",
+          "schema": "source_wave_spawner_reset_state_input.world_tiles"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "spawning",
+        "spawns"
+      ],
+      "tests": [
+        "test_c07_wave_spawner_reset_registration",
+        "test_all_c07_wave_spawner_reset_input_evidence_is_exact",
+        "test_wave_spawner_reset_state",
+        "test_reference_graph_and_actual_c07_wave_spawner_reset"
+      ],
+      "runtime_proof": "/root/C07WaveSpawnerResetProof",
+      "rule": "Source-backed WaveSpawner.reset() state from WaveSpawner.java."
     }
   },
   "policy": {

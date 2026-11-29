@@ -30,6 +30,40 @@ static func source_wave_spawner_is_spawning_state(spawning: bool, is_client: boo
 	return {"spawning": spawning and not is_client}
 
 
+static func source_wave_spawner_reset_state(world_tiles: Array) -> Dictionary:
+	# WaveSpawner.reset() (WaveSpawner.java:217-227): the 6
+	# distinct body exprs only -- `spawning = false;` (:218),
+	# `spawns.clear();` (:219), `for(Tile tile : world.tiles){`
+	# (:221), `if(tile.overlay() == Blocks.spawn){` (:222) and
+	# `spawns.add(tile);` (:223). `spawning` is the field
+	# `private boolean spawning = false;` (WaveSpawner.java:27)
+	# and `spawns` is `private Seq<Tile> spawns = new Seq<>(false);`
+	# (:26); both are private, so GD takes the world tiles as
+	# the Array input and returns the rebuilt state. TRAP:
+	# `spawning = false;` is UNCONDITIONAL -- unlike
+	# isSpawning() (:213-215), which ANDs `!net.client()`;
+	# no client condition is folded into reset, and the GD
+	# signature takes no is_client input. `spawns.clear();`
+	# then re-add means NO old spawn tile survives: the output
+	# is built from world.tiles alone, so the function takes
+	# no old-spawns input. `tile.overlay() == Blocks.spawn`
+	# compares by overlay identity; Blocks.spawn is
+	# `new SpawnBlock("spawn")` (Blocks.java:193), so GD
+	# compares the tile dict's "overlay" name to "spawn"
+	# (precedent: content modeled by name; Tile.overlay()
+	# itself is the N1803 bundle, not re-ported here). The
+	# Seq<Tile> order is the world.tiles scan order, so the
+	# output keeps input order. The WorldLoadEvent /
+	# TileOverlayChangeEvent call-sites (:32/:34) are NOT in
+	# this slice -- they belong to the event-bus wiring, a
+	# later slice.
+	var spawns: Array = []
+	for tile in world_tiles:
+		if tile.get("overlay", null) == "spawn":
+			spawns.append(tile)
+	return {"spawning": false, "spawns": spawns}
+
+
 static func source_wave_spawner_get_spawns_state(spawns: Array) -> Dictionary:
 	# WaveSpawner.getSpawns() (WaveSpawner.java:53-55): the 1 body expr
 	# only -- `return spawns;` (:54). `spawns` is the WaveSpawner field

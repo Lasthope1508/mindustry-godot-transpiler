@@ -191960,6 +191960,54 @@
         "test_reference_graph_and_actual_c07_spawn_group_copy"
       ],
       "runtime_proof": "/root/C07SpawnGroupCopyProof"
+    },
+    "source_wave_spawner_reset_state_input.world_tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnerState.source_wave_spawner_reset_state",
+      "godot_symbol": "source_wave_spawner_reset_state_input.world_tiles",
+      "java_source": "core/src/mindustry/ai/WaveSpawner.java",
+      "java_method": "WaveSpawner.reset()",
+      "java_expr": "        for(Tile tile : world.tiles){",
+      "rule": "The full world tile list being scanned (WaveSpawner.java:221, `for(Tile tile : world.tiles){`): an Array of tile Dictionaries, each with an \"overlay\" name (String, or null/missing when the tile has no overlay) -- the scan visits every tile in world.tiles order, and only tiles whose overlay is Blocks.spawn are kept.",
+      "tests": [
+        "test_c07_wave_spawner_reset_registration",
+        "test_all_c07_wave_spawner_reset_input_evidence_is_exact",
+        "test_wave_spawner_reset_state",
+        "test_reference_graph_and_actual_c07_wave_spawner_reset"
+      ],
+      "runtime_proof": "/root/C07WaveSpawnerResetProof"
+    },
+    "source_wave_spawner_reset_state_result.spawning": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnerState.source_wave_spawner_reset_state",
+      "godot_symbol": "source_wave_spawner_reset_state_result.spawning",
+      "java_source": "core/src/mindustry/ai/WaveSpawner.java",
+      "java_method": "WaveSpawner.reset()",
+      "java_expr": "        spawning = false;",
+      "rule": "The WaveSpawner field `private boolean spawning = false;` (WaveSpawner.java:27) after reset (WaveSpawner.java:218, `spawning = false;`): always false, UNCONDITIONALLY -- unlike isSpawning() (:213-215), which ANDs `!net.client()`; no client condition is folded into reset.",
+      "tests": [
+        "test_c07_wave_spawner_reset_registration",
+        "test_all_c07_wave_spawner_reset_input_evidence_is_exact",
+        "test_wave_spawner_reset_state",
+        "test_reference_graph_and_actual_c07_wave_spawner_reset"
+      ],
+      "runtime_proof": "/root/C07WaveSpawnerResetProof"
+    },
+    "source_wave_spawner_reset_state_result.spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnerState.source_wave_spawner_reset_state",
+      "godot_symbol": "source_wave_spawner_reset_state_result.spawns",
+      "java_source": "core/src/mindustry/ai/WaveSpawner.java",
+      "java_method": "WaveSpawner.reset()",
+      "java_expr": "                spawns.add(tile);",
+      "rule": "The rebuilt spawns list (WaveSpawner.java:223, `spawns.add(tile);`): the tiles from world.tiles whose overlay is Blocks.spawn, in scan order -- `spawns.clear();` (:219) first discards every old spawn tile, so no tile outside world.tiles (and no old spawn) can appear here.",
+      "tests": [
+        "test_c07_wave_spawner_reset_registration",
+        "test_all_c07_wave_spawner_reset_input_evidence_is_exact",
+        "test_wave_spawner_reset_state",
+        "test_reference_graph_and_actual_c07_wave_spawner_reset"
+      ],
+      "runtime_proof": "/root/C07WaveSpawnerResetProof"
     }
   },
   "version": 1

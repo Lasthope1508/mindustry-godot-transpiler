@@ -265826,6 +265826,54 @@
       },
       "runtime_proof": "/root/C07SpawnGroupCopyProof",
       "rule": "Source-backed SpawnGroup.copy() state from SpawnGroup.java."
+    },
+    "source_wave_spawner_reset_state_input": {
+      "status": "active",
+      "owner": "SourceWaveSpawnerState.source_wave_spawner_reset_state",
+      "source_slice": "N2499",
+      "keys": {
+        "world_tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ai/WaveSpawner.java",
+          "java_expr": "        for(Tile tile : world.tiles){",
+          "rule": "The full world tile list being scanned (WaveSpawner.java:221, `for(Tile tile : world.tiles){`): an Array of tile Dictionaries, each with an \"overlay\" name (String, or null/missing when the tile has no overlay) -- the scan visits every tile in world.tiles order, and only tiles whose overlay is Blocks.spawn are kept.",
+          "used_by": [
+            "SourceWaveSpawnerState.source_wave_spawner_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07WaveSpawnerResetProof",
+      "rule": "Source-backed WaveSpawner.reset() state from WaveSpawner.java."
+    },
+    "source_wave_spawner_reset_state_result": {
+      "status": "active",
+      "owner": "SourceWaveSpawnerState.source_wave_spawner_reset_state",
+      "source_slice": "N2499",
+      "keys": {
+        "spawning": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ai/WaveSpawner.java",
+          "java_expr": "        spawning = false;",
+          "rule": "The WaveSpawner field `private boolean spawning = false;` (WaveSpawner.java:27) after reset (WaveSpawner.java:218, `spawning = false;`): always false, UNCONDITIONALLY -- unlike isSpawning() (:213-215), which ANDs `!net.client()`; no client condition is folded into reset.",
+          "used_by": [
+            "SourceWaveSpawnerState.source_wave_spawner_reset_state"
+          ]
+        },
+        "spawns": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ai/WaveSpawner.java",
+          "java_expr": "                spawns.add(tile);",
+          "rule": "The rebuilt spawns list (WaveSpawner.java:223, `spawns.add(tile);`): the tiles from world.tiles whose overlay is Blocks.spawn, in scan order -- `spawns.clear();` (:219) first discards every old spawn tile, so no tile outside world.tiles (and no old spawn) can appear here.",
+          "used_by": [
+            "SourceWaveSpawnerState.source_wave_spawner_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07WaveSpawnerResetProof",
+      "rule": "Source-backed WaveSpawner.reset() state from WaveSpawner.java."
     }
   },
   "version": 1

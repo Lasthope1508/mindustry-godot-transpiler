@@ -123301,6 +123301,40 @@
         "The copy is SHALLOW: the nested items Dictionary and payloads Array are the same references as the original's -- mutating them through the copy mutates the original, exactly as Java clone() shares reference fields. A deep copy would be wrong here; the proof pins the sharing.",
         "SpawnGroup.copy() Windows Godot proof -- debt in GOAL.md section 5: the N2498 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2499": {
+      "status": "done",
+      "java_source": "core/src/mindustry/ai/WaveSpawner.java",
+      "java_class": "mindustry.ai.WaveSpawner",
+      "java_method": "WaveSpawner.reset()",
+      "godot_owner": "SourceWaveSpawnerState.source_wave_spawner_reset_state",
+      "exact_exprs": [
+        "    public void reset(){",
+        "        spawning = false;",
+        "        spawns.clear();",
+        "        for(Tile tile : world.tiles){",
+        "            if(tile.overlay() == Blocks.spawn){",
+        "                spawns.add(tile);"
+      ],
+      "source_symbols": [
+        "source_wave_spawner_reset_state_input.world_tiles",
+        "source_wave_spawner_reset_state_result.spawning",
+        "source_wave_spawner_reset_state_result.spawns"
+      ],
+      "tests": [
+        "test_c07_wave_spawner_reset_registration",
+        "test_all_c07_wave_spawner_reset_input_evidence_is_exact",
+        "test_wave_spawner_reset_state",
+        "test_reference_graph_and_actual_c07_wave_spawner_reset"
+      ],
+      "runtime_proof": "/root/C07WaveSpawnerResetProof",
+      "deferred_exprs": [
+        "WaveSpawner.spawnEnemies() / spawnUnit() / doShockwave() / eachGroundSpawn() / eachFlyerSpawn() (WaveSpawner.java:62-110, 121-199) are NOT in this slice: reset only rebuilds the spawns list from the world-tiles scan; the spawn iterators and wave execution belong to later slices.",
+        "The WorldLoadEvent (WaveSpawner.java:32, `Events.on(WorldLoadEvent.class, e -> reset());`) and TileOverlayChangeEvent (:34-36) call-sites that invoke reset() / remove spawn tiles are event-bus wiring, NOT in this slice.",
+        "`spawning = false;` (WaveSpawner.java:218) is UNCONDITIONAL: unlike isSpawning() (:213-215), which ANDs `!net.client()`, reset takes no client condition -- do not fold net.client() into this slice.",
+        "`Tile.overlay()` (N1803 bundle) and `Blocks.spawn` identity are NOT re-ported here: GD compares the tile dict's \"overlay\" name to \"spawn\" (Blocks.java:193, `spawn = new SpawnBlock(\"spawn\")`); the live overlay resolution belongs to N1803.",
+        "WaveSpawner.reset() Windows Godot proof -- debt in GOAL.md section 5: the N2499 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1
