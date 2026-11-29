@@ -695,6 +695,66 @@ static func source_team_colored_name_state(emoji: String, color_hex: String, loc
 	return {"colored_name": colored_name}
 
 
+static func source_team_set_palette_1arg_state(color_hex: String) -> Dictionary:
+	# Team.setPalette (Team.java:143-146):
+	# `public void setPalette(Color color){`
+	# `setPalette(color, color.cpy().mul(0.75f), color.cpy().mul(0.5f));`
+	# `hasPalette = false;`
+	# `}`
+	# A mutator, ported as a state transform: pal2 and
+	# pal3 are derived from the input color by arc
+	# Color.mul (arc-core Color.java:403-408): it
+	# multiplies ONLY r, g, b -- never alpha -- then
+	# clamps to [0, 1]; cpy() (Color.java:1017-1018)
+	# copies first, so the input color is never
+	# mutated. The derived bytes are computed here in
+	# float32 (see _team_color_mul_byte), the result
+	# is the 3-arg delegate (N2497) with has_palette
+	# overridden to false AFTER the delegate -- the
+	# delegate sets it true, the override wins.
+	var pal1_hex: String = _team_color_hex8(color_hex)
+	var pal2_hex: String = _team_color_mul_hex(pal1_hex, 0.75)
+	var pal3_hex: String = _team_color_mul_hex(pal1_hex, 0.5)
+	var result: Dictionary = source_team_set_palette_state(pal1_hex, pal2_hex, pal3_hex)
+	result["has_palette"] = false
+	return result
+
+
+static func _team_color_mul_hex(hex8: String, factor: float) -> String:
+	# arc Color.mul(float) applied to an RRGGBBAA hex:
+	# each RGB byte goes through the float32 chain
+	# (see _team_color_mul_byte); the alpha byte passes
+	# through untouched, because mul never touches it.
+	var r: int = _team_color_mul_byte(hex8.substr(0, 2).hex_to_int(), factor)
+	var g: int = _team_color_mul_byte(hex8.substr(2, 2).hex_to_int(), factor)
+	var b: int = _team_color_mul_byte(hex8.substr(4, 2).hex_to_int(), factor)
+	return "%02x%02x%02x%s" % [r, g, b, hex8.substr(6, 2)]
+
+
+static func _team_color_mul_byte(byte_value: int, factor: float) -> int:
+	# The arc Color float32 chain for one component:
+	# Color.valueOf (arc-core Color.java:122-131) reads
+	# the byte as byte/255f; Color.mul (Color.java:403-408)
+	# multiplies by the factor (float32) and clamps to
+	# [0, 1]; Color.rgba8888 (Color.java:211-213) packs
+	# (int)(f * 255), truncating toward zero.
+	# GDScript floats are float64, so each float32 step
+	# is rounded back through PackedFloat32Array:
+	# float32 * float32 is exact in float64, so the
+	# round-trips reproduce Java exactly. Verified
+	# against an independent Python float32 reference
+	# for all 256 byte values x both factors (0.75/0.5):
+	# 0 mismatches.
+	var component: float = PackedFloat32Array([float(byte_value) / 255.0])[0]
+	var multiplied: float = PackedFloat32Array([component * factor])[0]
+	if multiplied < 0.0:
+		multiplied = 0.0
+	elif multiplied > 1.0:
+		multiplied = 1.0
+	var scaled: float = PackedFloat32Array([multiplied * 255.0])[0]
+	return int(scaled)
+
+
 static func source_team_set_palette_state(pal1_hex: String, pal2_hex: String, pal3_hex: String) -> Dictionary:
 	# Team.setPalette (Team.java:148-157):
 	# `public void setPalette(Color pal1, Color pal2, Color pal3){`

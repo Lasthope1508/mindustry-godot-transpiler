@@ -192168,6 +192168,86 @@
         "test_reference_graph_and_actual_c07_build_turret_set_stats"
       ],
       "runtime_proof": "/root/C07BuildTurretSetStatsProof"
+    },
+    "source_team_set_palette_1arg_state_input.color_hex": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_set_palette_1arg_state",
+      "godot_symbol": "source_team_set_palette_1arg_state_input.color_hex",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.setPalette(Color)",
+      "java_expr": "        setPalette(color, color.cpy().mul(0.75f), color.cpy().mul(0.5f));",
+      "rule": "The single palette color (Team.java:144, the delegate call): it becomes pal1, and pal2/pal3 are derived from it by arc Color.mul (0.75f / 0.5f, RGB only). It arrives as an RRGGBBAA hex string (the N2488 coloredName precedent, arc Color.toString()); a 6-char hex defaults alpha to ff per Color.valueOf (arc-core Color.java:122-131).",
+      "tests": [
+        "test_c07_team_set_palette_1arg_registration",
+        "test_all_c07_team_set_palette_1arg_input_evidence_is_exact",
+        "test_team_set_palette_1arg_state",
+        "test_reference_graph_and_actual_c07_team_set_palette_1arg"
+      ],
+      "runtime_proof": "/root/C07TeamSetPalette1ArgProof"
+    },
+    "source_team_set_palette_1arg_state_result.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_set_palette_1arg_state",
+      "godot_symbol": "source_team_set_palette_1arg_state_result.color",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.setPalette(Color)",
+      "java_expr": "        color.set(pal1);",
+      "rule": "The team color after the call: the delegate (Team.java:149, `color.set(pal1);`) copies pal1, and pal1 IS the input color, normalized to lowercase 8-char RRGGBBAA.",
+      "tests": [
+        "test_c07_team_set_palette_1arg_registration",
+        "test_all_c07_team_set_palette_1arg_input_evidence_is_exact",
+        "test_team_set_palette_1arg_state",
+        "test_reference_graph_and_actual_c07_team_set_palette_1arg"
+      ],
+      "runtime_proof": "/root/C07TeamSetPalette1ArgProof"
+    },
+    "source_team_set_palette_1arg_state_result.palette": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_set_palette_1arg_state",
+      "godot_symbol": "source_team_set_palette_1arg_state_result.palette",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.setPalette(Color)",
+      "java_expr": "        palette[0].set(pal1);",
+      "rule": "The palette after the call (Team.java:150-152, `palette[0].set(pal1); palette[1].set(pal2); palette[2].set(pal3);` via the delegate): [input color, input color mul 0.75f, input color mul 0.5f], each normalized to lowercase 8-char RRGGBBAA, alpha preserved in the derived colors.",
+      "tests": [
+        "test_c07_team_set_palette_1arg_registration",
+        "test_all_c07_team_set_palette_1arg_input_evidence_is_exact",
+        "test_team_set_palette_1arg_state",
+        "test_reference_graph_and_actual_c07_team_set_palette_1arg"
+      ],
+      "runtime_proof": "/root/C07TeamSetPalette1ArgProof"
+    },
+    "source_team_set_palette_1arg_state_result.palettei": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_set_palette_1arg_state",
+      "godot_symbol": "source_team_set_palette_1arg_state_result.palettei",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.setPalette(Color)",
+      "java_expr": "            palettei[i] = palette[i].rgba();",
+      "rule": "The packed palette ints after the call (Team.java:154, `palettei[i] = palette[i].rgba();` via the delegate): arc Color.rgba8888 (Color.java:211-213) of each palette color, computed by the 3-arg delegate from the derived hexes, returned as signed int32 values.",
+      "tests": [
+        "test_c07_team_set_palette_1arg_registration",
+        "test_all_c07_team_set_palette_1arg_input_evidence_is_exact",
+        "test_team_set_palette_1arg_state",
+        "test_reference_graph_and_actual_c07_team_set_palette_1arg"
+      ],
+      "runtime_proof": "/root/C07TeamSetPalette1ArgProof"
+    },
+    "source_team_set_palette_1arg_state_result.has_palette": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_set_palette_1arg_state",
+      "godot_symbol": "source_team_set_palette_1arg_state_result.has_palette",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.setPalette(Color)",
+      "java_expr": "        hasPalette = false;",
+      "rule": "Whether the team has a palette after the call (Team.java:145, `hasPalette = false;`): always false for the 1-arg form -- the override comes AFTER the delegate, which sets it true (Team.java:156).",
+      "tests": [
+        "test_c07_team_set_palette_1arg_registration",
+        "test_all_c07_team_set_palette_1arg_input_evidence_is_exact",
+        "test_team_set_palette_1arg_state",
+        "test_reference_graph_and_actual_c07_team_set_palette_1arg"
+      ],
+      "runtime_proof": "/root/C07TeamSetPalette1ArgProof"
     }
   },
   "version": 1

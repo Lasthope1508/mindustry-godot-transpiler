@@ -83581,6 +83581,34 @@
       ],
       "runtime_proof": "/root/C07BuildTurretSetStatsProof",
       "rule": "Source-backed BuildTurret.setStats() state from BuildTurret.java."
+    },
+    "SourceTeamsRuntimeState.source_team_set_palette_1arg_state": {
+      "status": "active",
+      "source_slice": "N2502",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "source_method": "Team.setPalette(Color)",
+      "params": [
+        {
+          "name": "color_hex",
+          "type": "String",
+          "schema": "source_team_set_palette_1arg_state_input.color_hex"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "color",
+        "palette",
+        "palettei",
+        "has_palette"
+      ],
+      "tests": [
+        "test_c07_team_set_palette_1arg_registration",
+        "test_all_c07_team_set_palette_1arg_input_evidence_is_exact",
+        "test_team_set_palette_1arg_state",
+        "test_reference_graph_and_actual_c07_team_set_palette_1arg"
+      ],
+      "runtime_proof": "/root/C07TeamSetPalette1ArgProof",
+      "rule": "Source-backed Team.setPalette() 1-arg state from Team.java."
     }
   },
   "policy": {

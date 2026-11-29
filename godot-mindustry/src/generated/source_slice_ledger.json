@@ -123406,6 +123406,45 @@
         "There is NO driver tick line: setStats is a stat-display read, not a tick write (the N2309/N2224 setStats lifecycle precedent); the frame carries no live keys for this block-level stat read -- buildSpeed is per-def static state, not a live frame key (the N2212/N2224 per-def-param precedent), and the proof calls the pure function directly with per-def params.",
         "BuildTurret.setStats() Windows Godot proof -- debt in GOAL.md section 5: the N2501 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2502": {
+      "status": "done",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_class": "mindustry.game.Team",
+      "java_method": "Team.setPalette(Color)",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_set_palette_1arg_state",
+      "exact_exprs": [
+        "public class Team implements Comparable<Team>, Senseable{",
+        "    public final Color color = new Color();",
+        "    public final Color[] palette = {new Color(), new Color(), new Color()};",
+        "    public final int[] palettei = new int[3];",
+        "    public boolean hasPalette;",
+        "    public void setPalette(Color color){",
+        "        setPalette(color, color.cpy().mul(0.75f), color.cpy().mul(0.5f));",
+        "        hasPalette = false;",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_team_set_palette_1arg_state_input.color_hex",
+        "source_team_set_palette_1arg_state_result.color",
+        "source_team_set_palette_1arg_state_result.palette",
+        "source_team_set_palette_1arg_state_result.palettei",
+        "source_team_set_palette_1arg_state_result.has_palette"
+      ],
+      "tests": [
+        "test_c07_team_set_palette_1arg_registration",
+        "test_all_c07_team_set_palette_1arg_input_evidence_is_exact",
+        "test_team_set_palette_1arg_state",
+        "test_reference_graph_and_actual_c07_team_set_palette_1arg"
+      ],
+      "runtime_proof": "/root/C07TeamSetPalette1ArgProof",
+      "deferred_exprs": [
+        "The 3-arg delegate setPalette(Color, Color, Color) is N2497 (source_team_set_palette_state): this slice delegates to it and does NOT re-port the 3-arg transform, the hex normalization (_team_color_hex8) or the palettei packing -- only the two float32 derivations and the has_palette=false override belong here.",
+        "The derived pal2/pal3 bytes are computed by the GD function itself in float32 (byte -> byte/255f (Color.valueOf) -> * 0.75f / 0.5f (Color.mul, RGB only, never alpha, then clamp [0, 1]) -> (int)(f * 255) (Color.rgba8888)), rounded through PackedFloat32Array at each float32 step because GDScript floats are float64 -- verified against an independent Python float32 reference for all 256 byte values x both factors (0 mismatches); never scale bytes 0-255 directly.",
+        "Colors are modeled as RRGGBBAA hex strings (the N2488 coloredName precedent, arc Color.toString()); a 6-char hex defaults alpha to ff and a leading \"#\" is stripped, exactly the Color.valueOf rule (arc-core Color.java:122-131), via the shared _team_color_hex8 helper.",
+        "The 3-arg Team constructor (Team.java:62-71) calls this 1-arg setPalette(color) at line 70, so single-color teams (derelict, green, blue, neoplastic) get their palette from this slice -- the constructor itself (id/name/color wiring, baseTeams/all registration) belongs to a later constructor slice, not this one.",
+        "Team.setPalette() Windows Godot proof -- debt in GOAL.md section 5: the N2502 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1
