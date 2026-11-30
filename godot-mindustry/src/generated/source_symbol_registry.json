@@ -192968,6 +192968,54 @@
         "test_reference_graph_and_actual_c08_version_is_at_least_string"
       ],
       "runtime_proof": "/root/C08VersionIsAtLeastStringProof"
+    },
+    "source_content_loader_transform_name_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_transform_name_state",
+      "godot_symbol": "source_content_loader_transform_name_state_input.name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.transformName(String)",
+      "java_expr": "        return currentMod == null ? name : currentMod.name + \"-\" + name;",
+      "rule": "The content name to transform (ContentLoader.java:184, the `name` parameter; returned unchanged when currentMod == null, prefixed with modName + \"-\" otherwise).",
+      "tests": [
+        "test_c08_content_loader_transform_name_registration",
+        "test_all_c08_content_loader_transform_name_input_evidence_is_exact",
+        "test_content_loader_transform_name_state",
+        "test_reference_graph_and_actual_c08_content_loader_transform_name"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderTransformNameProof"
+    },
+    "source_content_loader_transform_name_state_input.current_mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_transform_name_state",
+      "godot_symbol": "source_content_loader_transform_name_state_input.current_mod_name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.transformName(String)",
+      "java_expr": "        return currentMod == null ? name : currentMod.name + \"-\" + name;",
+      "rule": "The current mod name, precomputed from currentMod (ContentLoader.java:30, `private @Nullable LoadedMod currentMod`; LoadedMod.name is `public final String name` at Mods.java:1263): null when currentMod == null, else the mod name string -- the frame model of the nullable LoadedMod, since only its name is read here).",
+      "tests": [
+        "test_c08_content_loader_transform_name_registration",
+        "test_all_c08_content_loader_transform_name_input_evidence_is_exact",
+        "test_content_loader_transform_name_state",
+        "test_reference_graph_and_actual_c08_content_loader_transform_name"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderTransformNameProof"
+    },
+    "source_content_loader_transform_name_state_result.transformed_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_transform_name_state",
+      "godot_symbol": "source_content_loader_transform_name_state_result.transformed_name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.transformName(String)",
+      "java_expr": "        return currentMod == null ? name : currentMod.name + \"-\" + name;",
+      "rule": "The transformed name (ContentLoader.java:185, the whole method: the name unchanged when currentMod == null, else currentMod.name + \"-\" + name).",
+      "tests": [
+        "test_c08_content_loader_transform_name_registration",
+        "test_all_c08_content_loader_transform_name_input_evidence_is_exact",
+        "test_content_loader_transform_name_state",
+        "test_reference_graph_and_actual_c08_content_loader_transform_name"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderTransformNameProof"
     }
   },
   "version": 1

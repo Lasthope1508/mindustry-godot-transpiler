@@ -266726,6 +266726,54 @@
       },
       "runtime_proof": "/root/C08VersionIsAtLeastStringProof",
       "rule": "Source-backed Version.isAtLeast(String) state from Version.java."
+    },
+    "source_content_loader_transform_name_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_transform_name_state",
+      "source_slice": "N2553",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return currentMod == null ? name : currentMod.name + \"-\" + name;",
+          "rule": "The content name to transform (ContentLoader.java:184, the `name` parameter; returned unchanged when currentMod == null, prefixed with modName + \"-\" otherwise).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_transform_name_state"
+          ]
+        },
+        "current_mod_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return currentMod == null ? name : currentMod.name + \"-\" + name;",
+          "rule": "The current mod name, precomputed from currentMod (ContentLoader.java:30, `private @Nullable LoadedMod currentMod`; LoadedMod.name is `public final String name` at Mods.java:1263): null when currentMod == null, else the mod name string -- the frame model of the nullable LoadedMod, since only its name is read here).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_transform_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderTransformNameProof",
+      "rule": "Source-backed ContentLoader.transformName(String) state from ContentLoader.java."
+    },
+    "source_content_loader_transform_name_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_transform_name_state",
+      "source_slice": "N2553",
+      "keys": {
+        "transformed_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return currentMod == null ? name : currentMod.name + \"-\" + name;",
+          "rule": "The transformed name (ContentLoader.java:185, the whole method: the name unchanged when currentMod == null, else currentMod.name + \"-\" + name).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_transform_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderTransformNameProof",
+      "rule": "Source-backed ContentLoader.transformName(String) state from ContentLoader.java."
     }
   },
   "version": 1

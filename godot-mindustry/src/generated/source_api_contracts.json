@@ -83995,6 +83995,36 @@
       ],
       "runtime_proof": "/root/C08VersionIsAtLeastStringProof",
       "rule": "Source-backed Version.isAtLeast(String) state from Version.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_transform_name_state": {
+      "status": "active",
+      "source_slice": "N2553",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.transformName(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_content_loader_transform_name_state_input.name"
+        },
+        {
+          "name": "current_mod_name",
+          "type": "Variant",
+          "schema": "source_content_loader_transform_name_state_input.current_mod_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "transformed_name"
+      ],
+      "tests": [
+        "test_c08_content_loader_transform_name_registration",
+        "test_all_c08_content_loader_transform_name_input_evidence_is_exact",
+        "test_content_loader_transform_name_state",
+        "test_reference_graph_and_actual_c08_content_loader_transform_name"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderTransformNameProof",
+      "rule": "Source-backed ContentLoader.transformName(String) state from ContentLoader.java."
     }
   },
   "policy": {

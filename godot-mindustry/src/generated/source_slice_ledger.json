@@ -123853,6 +123853,37 @@
         "Version.init() (which populates build/revision from version.properties) is NOT ported as its own slice: it is IO (reads a properties file), left for a later data/systems batch. This slice takes build/revision as inputs and does not depend on init() having run.",
         "Version.isAtLeast(String) Windows Godot proof -- debt in GOAL.md section 5: the N2552 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2553": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_class": "mindustry.core.ContentLoader",
+      "java_method": "ContentLoader.transformName(String)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_transform_name_state",
+      "exact_exprs": [
+        "    public String transformName(String name){",
+        "        return currentMod == null ? name : currentMod.name + \"-\" + name;",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_content_loader_transform_name_state_input.name",
+        "source_content_loader_transform_name_state_input.current_mod_name",
+        "source_content_loader_transform_name_state_result.transformed_name"
+      ],
+      "tests": [
+        "test_c08_content_loader_transform_name_registration",
+        "test_all_c08_content_loader_transform_name_input_evidence_is_exact",
+        "test_content_loader_transform_name_state",
+        "test_reference_graph_and_actual_c08_content_loader_transform_name"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderTransformNameProof",
+      "deferred_exprs": [
+        "Null-mod branch (ContentLoader.java:185): `return currentMod == null ? name : currentMod.name + \"-\" + name;` -- currentMod == null returns the name unchanged, with no prefix and no \"-\" added. The GD function keeps the `current_mod_name == null` test first, pinned by the proof (null mod returns \"copper\" and \"\" unchanged).",
+        "Mod prefix with dash (ContentLoader.java:185): `currentMod.name + \"-\" + name` -- with a mod set, the result is the mod name, a literal \"-\", then the name; the dash appears only when a mod is set. The GD function keeps the `current_mod_name + \"-\" + name` concatenation, pinned by the proof (\"my-mod\" + \"copper\" -> \"my-mod-copper\").",
+        "Empty name with a mod (ContentLoader.java:185): name may be the empty string -- the prefix still applies (\"\" -> \"my-mod-\"), and a null mod still returns \"\" unchanged. The GD function does not special-case an empty name, pinned by the proof.",
+        "Empty mod name still prefixes (ContentLoader.java:185): the Java test is `currentMod == null`, NOT the mod name being empty -- LoadedMod.name is `public final String name` (Mods.java:1263), so an empty-string mod name still prefixes \"-\" (\"\" + \"-\" + name = \"-copper\"). The GD function treats only null as \"no mod\", pinned by the proof.",
+        "ContentLoader.transformName(String) Windows Godot proof -- debt in GOAL.md section 5: the N2553 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

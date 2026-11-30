@@ -43,6 +43,34 @@ static func source_liquid_catalog_state(content_catalog: Object) -> Dictionary:
 static func source_team_entry_get_content_type_state() -> Dictionary:
 	return {"content_type": "ContentType.team"}
 
+# ContentLoader.transformName(String) (N2553, ContentLoader.java:184-186):
+#     public String transformName(String name){
+#         return currentMod == null ? name : currentMod.name + "-" + name;
+#     }
+# A pure function on the frame: current_mod_name is
+# the current mod name, precomputed from currentMod
+# (ContentLoader.java:30, `private @Nullable
+# LoadedMod currentMod`; LoadedMod.name is `public
+# final String name` at Mods.java:1263) -- null when
+# currentMod == null, else the mod name string.
+# Only the mod name is read here, so the frame
+# carries the name, not the whole LoadedMod.
+# TRAP (null mod): currentMod == null returns the
+# name unchanged -- no prefix, no "-" added. TRAP
+# (dash): with a mod set the result is modName +
+# "-" + name -- the dash appears only when a mod
+# is set. TRAP (empty name): name may be the empty
+# string -- the prefix still applies with a mod
+# ("" -> "modName-"), and a null mod still returns
+# "" unchanged. TRAP (empty mod name): the Java
+# test is currentMod == null, NOT the mod name
+# being empty -- an empty-string mod name still
+# prefixes "-" ("" + "-" + name = "-name").
+static func source_content_loader_transform_name_state(name: String, current_mod_name) -> Dictionary:
+	if current_mod_name == null:
+		return {"transformed_name": name}
+	return {"transformed_name": current_mod_name + "-" + name}
+
 # ContentLoader.getByID(ContentType, int) (N2551, ContentLoader.java:242-259):
 #     public <T extends Content> T getByID(ContentType type, int id){
 #         if(temporaryMapper != null && temporaryMapper[type.ordinal()] != null && temporaryMapper[type.ordinal()].length != 0){
