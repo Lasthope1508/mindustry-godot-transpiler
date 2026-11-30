@@ -83744,6 +83744,36 @@
       ],
       "runtime_proof": "/root/C07TeamRulesWriteProof",
       "rule": "Source-backed Rules.TeamRules.write(Json) state from Rules.java."
+    },
+    "SourceRulesRuntimeState.source_team_rules_read_state": {
+      "status": "active",
+      "source_slice": "N2546",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "source_method": "TeamRules.read(Json, JsonValue)",
+      "params": [
+        {
+          "name": "teams",
+          "type": "Dictionary",
+          "schema": "source_team_rules_read_state_input.teams"
+        },
+        {
+          "name": "data",
+          "type": "Dictionary",
+          "schema": "source_team_rules_read_state_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "read"
+      ],
+      "tests": [
+        "test_c07_team_rules_read_registration",
+        "test_all_c07_team_rules_read_input_evidence_is_exact",
+        "test_team_rules_read_state",
+        "test_reference_graph_and_actual_c07_team_rules_read"
+      ],
+      "runtime_proof": "/root/C07TeamRulesReadProof",
+      "rule": "Source-backed Rules.TeamRules.read(Json, JsonValue) state from Rules.java."
     }
   },
   "policy": {

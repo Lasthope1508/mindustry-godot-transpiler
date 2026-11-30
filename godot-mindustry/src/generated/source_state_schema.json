@@ -266300,6 +266300,54 @@
       },
       "runtime_proof": "/root/C07TeamRulesWriteProof",
       "rule": "Source-backed Rules.TeamRules.write(Json) state from Rules.java."
+    },
+    "source_team_rules_read_state_input": {
+      "status": "active",
+      "owner": "SourceRulesRuntimeState.source_team_rules_read_state",
+      "source_slice": "N2546",
+      "keys": {
+        "teams": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "        final TeamRule[] values = new TeamRule[Team.all.length];",
+          "rule": "The existing sparse TeamRules frame (Rules.java:389, `final TeamRule[] values = new TeamRule[Team.all.length];` -- the N2098/N2505 open-dict model): a Dictionary {team_id: rule_dict | null} where a missing key IS a null entry in the Java values array; keys may be ints (built in GDScript) or strings (from JSON). Read overlays the data dict onto this frame (no clear first) and returns the same frame object, mutated in place.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_rules_read_state"
+          ]
+        },
+        "data": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "            for(JsonValue value : jsonData){",
+          "rule": "The read data (Rules.java:407, `for(JsonValue value : jsonData){`): a Dictionary {str(team_id): rule_dict} as emitted by TeamRules.write (N2545) -- each entry overwrites teams[int(key)] wholesale, with the 24-field no-arg-ctor defaults (Rules.java:324-372) filled in for missing keys; keys absent from the data leave the frame untouched.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_rules_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07TeamRulesReadProof",
+      "rule": "Source-backed Rules.TeamRules.read(Json, JsonValue) state from Rules.java."
+    },
+    "source_team_rules_read_state_result": {
+      "status": "active",
+      "owner": "SourceRulesRuntimeState.source_team_rules_read_state",
+      "source_slice": "N2546",
+      "keys": {
+        "read": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "                values[Integer.parseInt(value.name)] = json.readValue(TeamRule.class, value);",
+          "rule": "The read TeamRules (Rules.java:408, `values[Integer.parseInt(value.name)] = json.readValue(TeamRule.class, value);`): the same teams frame object, mutated in place by the overlay -- returned in the one-key envelope {\"read\": ...}.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_rules_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07TeamRulesReadProof",
+      "rule": "Source-backed Rules.TeamRules.read(Json, JsonValue) state from Rules.java."
     }
   },
   "version": 1

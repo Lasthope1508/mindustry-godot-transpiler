@@ -192488,6 +192488,54 @@
         "test_reference_graph_and_actual_c07_team_rules_write"
       ],
       "runtime_proof": "/root/C07TeamRulesWriteProof"
+    },
+    "source_team_rules_read_state_input.teams": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_rules_read_state",
+      "godot_symbol": "source_team_rules_read_state_input.teams",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "TeamRules.read(Json, JsonValue)",
+      "java_expr": "        final TeamRule[] values = new TeamRule[Team.all.length];",
+      "rule": "The existing sparse TeamRules frame (Rules.java:389, `final TeamRule[] values = new TeamRule[Team.all.length];` -- the N2098/N2505 open-dict model): a Dictionary {team_id: rule_dict | null} where a missing key IS a null entry in the Java values array; keys may be ints (built in GDScript) or strings (from JSON). Read overlays the data dict onto this frame (no clear first) and returns the same frame object, mutated in place.",
+      "tests": [
+        "test_c07_team_rules_read_registration",
+        "test_all_c07_team_rules_read_input_evidence_is_exact",
+        "test_team_rules_read_state",
+        "test_reference_graph_and_actual_c07_team_rules_read"
+      ],
+      "runtime_proof": "/root/C07TeamRulesReadProof"
+    },
+    "source_team_rules_read_state_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_rules_read_state",
+      "godot_symbol": "source_team_rules_read_state_input.data",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "TeamRules.read(Json, JsonValue)",
+      "java_expr": "            for(JsonValue value : jsonData){",
+      "rule": "The read data (Rules.java:407, `for(JsonValue value : jsonData){`): a Dictionary {str(team_id): rule_dict} as emitted by TeamRules.write (N2545) -- each entry overwrites teams[int(key)] wholesale, with the 24-field no-arg-ctor defaults (Rules.java:324-372) filled in for missing keys; keys absent from the data leave the frame untouched.",
+      "tests": [
+        "test_c07_team_rules_read_registration",
+        "test_all_c07_team_rules_read_input_evidence_is_exact",
+        "test_team_rules_read_state",
+        "test_reference_graph_and_actual_c07_team_rules_read"
+      ],
+      "runtime_proof": "/root/C07TeamRulesReadProof"
+    },
+    "source_team_rules_read_state_result.read": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_rules_read_state",
+      "godot_symbol": "source_team_rules_read_state_result.read",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "TeamRules.read(Json, JsonValue)",
+      "java_expr": "                values[Integer.parseInt(value.name)] = json.readValue(TeamRule.class, value);",
+      "rule": "The read TeamRules (Rules.java:408, `values[Integer.parseInt(value.name)] = json.readValue(TeamRule.class, value);`): the same teams frame object, mutated in place by the overlay -- returned in the one-key envelope {\"read\": ...}.",
+      "tests": [
+        "test_c07_team_rules_read_registration",
+        "test_all_c07_team_rules_read_input_evidence_is_exact",
+        "test_team_rules_read_state",
+        "test_reference_graph_and_actual_c07_team_rules_read"
+      ],
+      "runtime_proof": "/root/C07TeamRulesReadProof"
     }
   },
   "version": 1

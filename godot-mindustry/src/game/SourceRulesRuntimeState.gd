@@ -524,6 +524,81 @@ static func source_team_rules_write_state(teams: Dictionary) -> Dictionary:
 	return {"write": write}
 
 
+# Rules.TeamRules.read(Json, JsonValue) — Rules.java:406-410 (inner class
+# TeamRules, Rules.java:388):
+#     @Override
+#     public void read(Json json, JsonValue jsonData){
+#         for(JsonValue value : jsonData){
+#             values[Integer.parseInt(value.name)] = json.readValue(TeamRule.class, value);
+#         }
+#     }
+# A conditional mutator (overlay, NO clear first): each data entry
+# overwrites values[int(key)] wholesale -- no per-field merge -- and
+# keys absent from the data stay untouched. The GD model overlays a
+# data dict {str(team_id): rule_dict} (the shape TeamRules.write,
+# N2545, emits) onto the existing sparse frame teams dict (the
+# N2098/N2505 open-dict model) and returns the one-key envelope
+# {"read": teams} -- the same frame object, mutated in place (the
+# N2504 SpawnGroup.read precedent). Arc json.readValue is NOT
+# ported -- there is no Json object in GD; the rule dicts arrive
+# pre-parsed in the data dict.
+# TRAP (arc readValue): a JSON rule missing a field takes that
+# field from the NO-ARG ctor TeamRule() field initializers
+# (Rules.java:324-372, 24 fields) -- so a rule dict missing keys
+# gets the full defaults applied (provided values always win).
+# The derelict branch of TeamRule(Team) (Rules.java:376-381,
+# protectCores/checkPlacement = false for Team.derelict) does NOT
+# apply on read -- read uses the no-arg ctor, only get()
+# (Rules.java:391-394, N2547) applies the branch. Key parse is
+# Integer.parseInt(value.name) -- GD int(key); output teams keys
+# are ints, and a pre-existing string-key twin of an overlaid id
+# is erased so one team id never has two frame entries. A data
+# entry whose rule is null assigns null (a cleared entry), the
+# same as arc readValue returning null for a JSON null. Provided
+# container values (Dictionary/Array, e.g. extra keys beyond the
+# 24 fields) are deep-duplicated so the output never aliases
+# the input data dict.
+static func source_team_rules_read_state(teams: Dictionary, data: Dictionary) -> Dictionary:
+	for key in data.keys():
+		var team_id: int = int(key)
+		var rule: Variant = data[key]
+		if rule is Dictionary:
+			var completed: Dictionary = {
+				"aiCoreSpawn": true,
+				"protectCores": true,
+				"checkPlacement": true,
+				"cheat": false,
+				"fillItems": false,
+				"infiniteResources": false,
+				"prebuildAi": false,
+				"buildAi": false,
+				"buildAiTier": 1.0,
+				"rtsAi": false,
+				"rtsMinSquad": 4,
+				"rtsMaxSquad": 50,
+				"rtsMinWeight": 1.2,
+				"unitFactoryActivationDelay": 0.0,
+				"unitBuildSpeedMultiplier": 1.0,
+				"unitDamageMultiplier": 1.0,
+				"unitCrashDamageMultiplier": 1.0,
+				"unitMineSpeedMultiplier": 1.0,
+				"unitCostMultiplier": 1.0,
+				"unitHealthMultiplier": 1.0,
+				"blockHealthMultiplier": 1.0,
+				"blockDamageMultiplier": 1.0,
+				"buildSpeedMultiplier": 1.0,
+				"extraCoreBuildRadius": 0.0,
+			}
+			for field in (rule as Dictionary).keys():
+				var value: Variant = (rule as Dictionary)[field]
+				completed[field] = value.duplicate(true) if value is Dictionary or value is Array else value
+			teams[team_id] = completed
+		else:
+			teams[team_id] = rule
+		teams.erase(str(team_id))
+	return {"read": teams}
+
+
 # TeamComp.cheating() — TeamComp.java:17-19:
 #     public boolean cheating(){
 #         return team.rules().cheat;

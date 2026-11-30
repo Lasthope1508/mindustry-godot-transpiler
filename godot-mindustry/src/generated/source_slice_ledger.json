@@ -123606,6 +123606,40 @@
         "The arc serializer json.writeValue is NOT ported -- there is no Json object in GD; the rule dicts arrive pre-serialized in the frame. The matching read half is TeamRules.read (Rules.java:406-410, batch C8-7 slot B), which overlays a data dict onto the same sparse frame.",
         "Rules.TeamRules.write(Json) Windows Godot proof -- debt in GOAL.md section 5: the N2545 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2546": {
+      "status": "done",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_class": "mindustry.game.Rules",
+      "java_method": "TeamRules.read(Json, JsonValue)",
+      "godot_owner": "SourceRulesRuntimeState.source_team_rules_read_state",
+      "exact_exprs": [
+        "        @Override",
+        "        public void read(Json json, JsonValue jsonData){",
+        "            for(JsonValue value : jsonData){",
+        "                values[Integer.parseInt(value.name)] = json.readValue(TeamRule.class, value);",
+        "            }",
+        "        }"
+      ],
+      "source_symbols": [
+        "source_team_rules_read_state_input.teams",
+        "source_team_rules_read_state_input.data",
+        "source_team_rules_read_state_result.read"
+      ],
+      "tests": [
+        "test_c07_team_rules_read_registration",
+        "test_all_c07_team_rules_read_input_evidence_is_exact",
+        "test_team_rules_read_state",
+        "test_reference_graph_and_actual_c07_team_rules_read"
+      ],
+      "runtime_proof": "/root/C07TeamRulesReadProof",
+      "deferred_exprs": [
+        "No-arg-ctor defaults (Rules.java:324-372, 24 fields): arc Json readValue fills a missing field from the no-arg ctor TeamRule() field initializers -- aiCoreSpawn/protectCores/checkPlacement = true, cheat/fillItems/infiniteResources/prebuildAi/buildAi/rtsAi = false, buildAiTier = 1f, rtsMinSquad = 4, rtsMaxSquad = 50, rtsMinWeight = 1.2f, unitFactoryActivationDelay = 0f, all seven unit/block multipliers = 1f, extraCoreBuildRadius = 0f. A rule dict missing keys gets exactly these defaults; provided values always win. The derelict branch of TeamRule(Team) (Rules.java:376-381, protectCores/checkPlacement = false) does NOT apply on read -- only get() (Rules.java:391-394, N2547) applies it.",
+        "Overlay, no clear first (Rules.java:406-410): each data entry OVERWRITES teams[int(key)] wholesale -- no per-field merge, so old field values do NOT survive an overwrite (the gaps are filled by the no-arg-ctor defaults, entry 1); keys absent from the data stay untouched. A data entry whose rule is null assigns null (a cleared entry), the same as arc readValue returning null for a JSON null.",
+        "Key parse and normalization: JsonValue.name is a string and Java parses it with Integer.parseInt(value.name) -- GD int(key) is the equivalent (no invented fallback; an unparseable key has no Java counterpart and is outside this slice's contract). Output teams keys are ints; a pre-existing string-key twin of an overlaid id is erased so one team id never has two frame entries. Frame keys may be ints (built in GDScript) or strings (from JSON) on input.",
+        "The arc serializer json.readValue is NOT ported -- there is no Json object in GD; the rule dicts arrive pre-parsed in the data dict (content lookups already resolved upstream). The matching write half is TeamRules.write (Rules.java:397-403, N2545); together they close the TeamRules serialization pair the way N2503/N2504 did for SpawnGroup.",
+        "Rules.TeamRules.read(Json, JsonValue) Windows Godot proof -- debt in GOAL.md section 5: the N2546 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1
