@@ -266416,6 +266416,64 @@
       },
       "runtime_proof": "/root/C07TeamRulesGetProof",
       "rule": "Source-backed Rules.TeamRules.get(Team) state from Rules.java."
+    },
+    "source_version_is_at_least_state_input": {
+      "status": "active",
+      "owner": "SourceVersionState.source_version_is_at_least_state",
+      "source_slice": "N2548",
+      "keys": {
+        "build": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        if(build <= 0 || str == null || str.isEmpty()) return true;",
+          "rule": "The build number to compare against (Version.java:64, the first parameter of isAtLeast(int, int, String); the guard at :65 returns true when build <= 0, before any parse -- even when str is null or empty).",
+          "used_by": [
+            "SourceVersionState.source_version_is_at_least_state"
+          ]
+        },
+        "revision": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "            return build > major || (build == major && revision >= minor);",
+          "rule": "The revision number to compare against (Version.java:64, the second parameter of isAtLeast(int, int, String); only consulted in the dotted branch, when build == major, as `revision >= minor` (:71)).",
+          "used_by": [
+            "SourceVersionState.source_version_is_at_least_state"
+          ]
+        },
+        "version_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        int dot = str.indexOf('.');",
+          "rule": "The version string to test (Version.java:64, the third parameter `str`, nullable -- the guard at :65 returns true when str is null or empty; otherwise str is split at the first dot (:67) and its parts are parsed with arc Strings.parseInt (:70, :73)).",
+          "used_by": [
+            "SourceVersionState.source_version_is_at_least_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07VersionIsAtLeastProof",
+      "rule": "Source-backed Version.isAtLeast(int, int, String) state from Version.java."
+    },
+    "source_version_is_at_least_state_result": {
+      "status": "active",
+      "owner": "SourceVersionState.source_version_is_at_least_state",
+      "source_slice": "N2548",
+      "keys": {
+        "is_at_least": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "            return build > major || (build == major && revision >= minor);",
+          "rule": "Whether the given build/revision are at least the version string (Version.java:71, the dotted-branch return `build > major || (build == major && revision >= minor)`; the no-dot branch at :73 returns `build >= Strings.parseInt(str, 0)`; the guard at :65 returns true).",
+          "used_by": [
+            "SourceVersionState.source_version_is_at_least_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07VersionIsAtLeastProof",
+      "rule": "Source-backed Version.isAtLeast(int, int, String) state from Version.java."
     }
   },
   "version": 1

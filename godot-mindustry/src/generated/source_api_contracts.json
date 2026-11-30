@@ -83810,6 +83810,41 @@
       ],
       "runtime_proof": "/root/C07TeamRulesGetProof",
       "rule": "Source-backed Rules.TeamRules.get(Team) state from Rules.java."
+    },
+    "SourceVersionState.source_version_is_at_least_state": {
+      "status": "active",
+      "source_slice": "N2548",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "source_method": "Version.isAtLeast(int, int, String)",
+      "params": [
+        {
+          "name": "build",
+          "type": "int",
+          "schema": "source_version_is_at_least_state_input.build"
+        },
+        {
+          "name": "revision",
+          "type": "int",
+          "schema": "source_version_is_at_least_state_input.revision"
+        },
+        {
+          "name": "version_string",
+          "type": "String",
+          "schema": "source_version_is_at_least_state_input.version_string"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_at_least"
+      ],
+      "tests": [
+        "test_c07_version_is_at_least_registration",
+        "test_all_c07_version_is_at_least_input_evidence_is_exact",
+        "test_version_is_at_least_state",
+        "test_reference_graph_and_actual_c07_version_is_at_least"
+      ],
+      "runtime_proof": "/root/C07VersionIsAtLeastProof",
+      "rule": "Source-backed Version.isAtLeast(int, int, String) state from Version.java."
     }
   },
   "policy": {

@@ -123674,6 +123674,45 @@
         "Sparse frame and key forms: the frame is a sparse dict (the N2098/N2505 open-dict model) -- an absent key IS a null entry in the Java values array, and an explicit null entry is also null, so both trigger creation. Frame keys may be ints (built in GDScript) or strings (from JSON); get looks the int key up first, then the string key, and returns an existing string-keyed rule unchanged. A created rule is always stored under the int key.",
         "Rules.TeamRules.get(Team) Windows Godot proof -- debt in GOAL.md section 5: the N2547 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2548": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_class": "mindustry.core.Version",
+      "java_method": "Version.isAtLeast(int, int, String)",
+      "godot_owner": "SourceVersionState.source_version_is_at_least_state",
+      "exact_exprs": [
+        "    public static boolean isAtLeast(int build, int revision, String str){",
+        "        if(build <= 0 || str == null || str.isEmpty()) return true;",
+        "        int dot = str.indexOf('.');",
+        "        if(dot != -1){",
+        "            int major = Strings.parseInt(str.substring(0, dot), 0), minor = Strings.parseInt(str.substring(dot + 1), 0);",
+        "            return build > major || (build == major && revision >= minor);",
+        "        }else{",
+        "            return build >= Strings.parseInt(str, 0);",
+        "        }",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_version_is_at_least_state_input.build",
+        "source_version_is_at_least_state_input.revision",
+        "source_version_is_at_least_state_input.version_string",
+        "source_version_is_at_least_state_result.is_at_least"
+      ],
+      "tests": [
+        "test_c07_version_is_at_least_registration",
+        "test_all_c07_version_is_at_least_input_evidence_is_exact",
+        "test_version_is_at_least_state",
+        "test_reference_graph_and_actual_c07_version_is_at_least"
+      ],
+      "runtime_proof": "/root/C07VersionIsAtLeastProof",
+      "deferred_exprs": [
+        "Callee Strings.parseInt(String, int) is NOT ported as its own slice (arc Strings.java:506-560): the GD file carries the local helper _strings_parse_int reproducing the arc semantics exactly -- leading +/- accepted, any non-digit -> default, empty/sign-alone -> default, int32 overflow -> default. The parse is the core logic of isAtLeast itself, so it is not a precomputed input (precedent: the local semantic helpers _java_float_string N2492 and _float32_bits N2496). If a later slice ports Strings.parseInt as a GD function, this helper stays as the local semantic copy of this slice.",
+        "Guard short-circuit order (Version.java:65): `if(build <= 0 || str == null || str.isEmpty()) return true;` -- build <= 0 returns true EVEN when str is null or empty; the guard is evaluated first, all three conditions together, before any parse. The GD function keeps the same order with GDScript `or` short-circuit.",
+        "First-dot rule (Version.java:67-71): indexOf(.) is the FIRST dot, so \"120.1.2\" parses minor from \"1.2\" (fails -> default 0), \"120.\" parses minor from \"\" (-> 0), and \".5\" parses major from \"\" (-> 0). The substrings are taken from the same str with the same dot index.",
+        "Branch asymmetry (Version.java:71-73): the dotted branch returns `build > major || (build == major && revision >= minor)` while the no-dot branch returns `build >= Strings.parseInt(str, 0)` -- the no-dot comparison has the `=` on build, the dotted one has it on revision only when build == major. The two branches are pinned separately.",
+        "Version.isAtLeast(int, int, String) Windows Godot proof -- debt in GOAL.md section 5: the N2548 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

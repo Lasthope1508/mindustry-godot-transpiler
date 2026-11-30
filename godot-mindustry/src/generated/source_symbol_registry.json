@@ -192616,6 +192616,70 @@
         "test_reference_graph_and_actual_c07_team_rules_get"
       ],
       "runtime_proof": "/root/C07TeamRulesGetProof"
+    },
+    "source_version_is_at_least_state_input.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_is_at_least_state",
+      "godot_symbol": "source_version_is_at_least_state_input.build",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.isAtLeast(int, int, String)",
+      "java_expr": "        if(build <= 0 || str == null || str.isEmpty()) return true;",
+      "rule": "The build number to compare against (Version.java:64, the first parameter of isAtLeast(int, int, String); the guard at :65 returns true when build <= 0, before any parse -- even when str is null or empty).",
+      "tests": [
+        "test_c07_version_is_at_least_registration",
+        "test_all_c07_version_is_at_least_input_evidence_is_exact",
+        "test_version_is_at_least_state",
+        "test_reference_graph_and_actual_c07_version_is_at_least"
+      ],
+      "runtime_proof": "/root/C07VersionIsAtLeastProof"
+    },
+    "source_version_is_at_least_state_input.revision": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_is_at_least_state",
+      "godot_symbol": "source_version_is_at_least_state_input.revision",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.isAtLeast(int, int, String)",
+      "java_expr": "            return build > major || (build == major && revision >= minor);",
+      "rule": "The revision number to compare against (Version.java:64, the second parameter of isAtLeast(int, int, String); only consulted in the dotted branch, when build == major, as `revision >= minor` (:71)).",
+      "tests": [
+        "test_c07_version_is_at_least_registration",
+        "test_all_c07_version_is_at_least_input_evidence_is_exact",
+        "test_version_is_at_least_state",
+        "test_reference_graph_and_actual_c07_version_is_at_least"
+      ],
+      "runtime_proof": "/root/C07VersionIsAtLeastProof"
+    },
+    "source_version_is_at_least_state_input.version_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_is_at_least_state",
+      "godot_symbol": "source_version_is_at_least_state_input.version_string",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.isAtLeast(int, int, String)",
+      "java_expr": "        int dot = str.indexOf('.');",
+      "rule": "The version string to test (Version.java:64, the third parameter `str`, nullable -- the guard at :65 returns true when str is null or empty; otherwise str is split at the first dot (:67) and its parts are parsed with arc Strings.parseInt (:70, :73)).",
+      "tests": [
+        "test_c07_version_is_at_least_registration",
+        "test_all_c07_version_is_at_least_input_evidence_is_exact",
+        "test_version_is_at_least_state",
+        "test_reference_graph_and_actual_c07_version_is_at_least"
+      ],
+      "runtime_proof": "/root/C07VersionIsAtLeastProof"
+    },
+    "source_version_is_at_least_state_result.is_at_least": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_is_at_least_state",
+      "godot_symbol": "source_version_is_at_least_state_result.is_at_least",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.isAtLeast(int, int, String)",
+      "java_expr": "            return build > major || (build == major && revision >= minor);",
+      "rule": "Whether the given build/revision are at least the version string (Version.java:71, the dotted-branch return `build > major || (build == major && revision >= minor)`; the no-dot branch at :73 returns `build >= Strings.parseInt(str, 0)`; the guard at :65 returns true).",
+      "tests": [
+        "test_c07_version_is_at_least_registration",
+        "test_all_c07_version_is_at_least_input_evidence_is_exact",
+        "test_version_is_at_least_state",
+        "test_reference_graph_and_actual_c07_version_is_at_least"
+      ],
+      "runtime_proof": "/root/C07VersionIsAtLeastProof"
     }
   },
   "version": 1
