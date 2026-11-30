@@ -84025,6 +84025,46 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderTransformNameProof",
       "rule": "Source-backed ContentLoader.transformName(String) state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_get_by_name_state": {
+      "status": "active",
+      "source_slice": "N2554",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.getByName(ContentType, String)",
+      "params": [
+        {
+          "name": "type_ordinal",
+          "type": "int",
+          "schema": "source_content_loader_get_by_name_state_input.type_ordinal"
+        },
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_content_loader_get_by_name_state_input.name"
+        },
+        {
+          "name": "name_map",
+          "type": "Variant",
+          "schema": "source_content_loader_get_by_name_state_input.name_map"
+        },
+        {
+          "name": "fallback_map",
+          "type": "Dictionary",
+          "schema": "source_content_loader_get_by_name_state_input.fallback_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content"
+      ],
+      "tests": [
+        "test_c08_content_loader_get_by_name_registration",
+        "test_all_c08_content_loader_get_by_name_input_evidence_is_exact",
+        "test_content_loader_get_by_name_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_by_name"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetByNameProof",
+      "rule": "Source-backed ContentLoader.getByName(ContentType, String) state from ContentLoader.java."
     }
   },
   "policy": {

@@ -123884,6 +123884,43 @@
         "Empty mod name still prefixes (ContentLoader.java:185): the Java test is `currentMod == null`, NOT the mod name being empty -- LoadedMod.name is `public final String name` (Mods.java:1263), so an empty-string mod name still prefixes \"-\" (\"\" + \"-\" + name = \"-copper\"). The GD function treats only null as \"no mod\", pinned by the proof.",
         "ContentLoader.transformName(String) Windows Godot proof -- debt in GOAL.md section 5: the N2553 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2554": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_class": "mindustry.core.ContentLoader",
+      "java_method": "ContentLoader.getByName(ContentType, String)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_get_by_name_state",
+      "exact_exprs": [
+        "    public <T extends MappableContent> T getByName(ContentType type, String name){",
+        "        if(name == null) return null;",
+        "        var map = contentNameMap[type.ordinal()];",
+        "        if(map == null) return null;",
+        "            name = SaveVersion.modContentNameMap.get(name, name);",
+        "        return (T)map.get(name);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_content_loader_get_by_name_state_input.type_ordinal",
+        "source_content_loader_get_by_name_state_input.name",
+        "source_content_loader_get_by_name_state_input.name_map",
+        "source_content_loader_get_by_name_state_input.fallback_map",
+        "source_content_loader_get_by_name_state_result.content"
+      ],
+      "tests": [
+        "test_c08_content_loader_get_by_name_registration",
+        "test_all_c08_content_loader_get_by_name_input_evidence_is_exact",
+        "test_content_loader_get_by_name_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_by_name"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetByNameProof",
+      "deferred_exprs": [
+        "Null-name guard first (ContentLoader.java:229): `if(name == null) return null;` -- a null name returns null BEFORE anything else, before touching the per-type map and before the fallback. The GD function keeps the `name == null` test first, pinned by the proof (null name returns null for block, item, and null-map frames). The same guard literal also appears in N2331 (SoundControl.findMusic) as a shared generic literal, NOT a twin.",
+        "Null per-type map (ContentLoader.java:232): `if(map == null) return null;` -- contentNameMap[type.ordinal()] may be null (ContentLoader.java:28, the array is allocated per ordinal in the ctor but a slot may stay null in a synthetic frame); a null map returns null in its own branch after the name check. The GD function keeps the `name_map == null` test second, pinned by the proof.",
+        "Block-only fallback (ContentLoader.java:235-237): `if(type == ContentType.block){ name = SaveVersion.modContentNameMap.get(name, name); }` -- the legacy-name fallback applies ONLY when type == ContentType.block (ordinal 1, the second declared constant in ContentType.java); other types never consult the fallback even when the name is in the table. The GD function keeps the `type_ordinal == 1` test, pinned by the proof (item type keeps \"water\" unmapped while block type maps it to \"shallow-water\").",
+        "Fallback keeps the name when absent (ContentLoader.java:236): `SaveVersion.modContentNameMap.get(name, name)` -- the fallback map (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, legacy -> current block names like \"water\" -> \"shallow-water\") returns the name itself as the default when the name is absent, never null; the lookup then proceeds with the unchanged name. The GD function keeps the `fallback_map.get(name, name)` call, pinned by the proof (\"copper\" stays \"copper\" under block type).",
+        "ContentLoader.getByName(ContentType, String) Windows Godot proof -- debt in GOAL.md section 5: the N2554 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

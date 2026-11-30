@@ -71,6 +71,54 @@ static func source_content_loader_transform_name_state(name: String, current_mod
 		return {"transformed_name": name}
 	return {"transformed_name": current_mod_name + "-" + name}
 
+# ContentLoader.getByName(ContentType, String) (N2554, ContentLoader.java:228-240):
+#     public <T extends MappableContent> T getByName(ContentType type, String name){
+#         if(name == null) return null;
+#         var map = contentNameMap[type.ordinal()];
+#         if(map == null) return null;
+#         //load fallbacks
+#         if(type == ContentType.block){
+#             name = SaveVersion.modContentNameMap.get(name, name);
+#         }
+#         return (T)map.get(name);
+#     }
+# A pure lookup on the frame: name_map is the
+# per-type contentNameMap entry (ContentLoader.java:28,
+# ObjectMap<String, MappableContent>[] indexed by
+# ContentType.ordinal()), modeled as a Dictionary
+# name -> content identifier (string), or null when
+# the per-type map is absent; fallback_map is the
+# static modContentNameMap (SaveFileReader.java:70),
+# a Dictionary of legacy -> current block names,
+# passed in as a precomputed input. The returned
+# content is the element itself (passthrough --
+# Java returns the reference). TRAP (null name):
+# name == null returns null BEFORE anything else,
+# even before touching the map. TRAP (null map): a
+# null per-type map returns null, a separate branch
+# after the name check. TRAP (fallback): the
+# legacy-name fallback applies ONLY when type ==
+# ContentType.block -- ordinal 1, the second
+# declared constant in ContentType.java -- other
+# types never consult the fallback even when the
+# name is in the table. TRAP (default keeps name):
+# modContentNameMap.get(name, name) keeps the name
+# itself when absent from the table -- it never
+# returns null. TRAP (missing name): a name absent
+# from the per-type map returns null (ObjectMap.get
+# default). The guard literal `if(name == null)
+# return null;` also appears in N2331
+# (SoundControl.findMusic) as a shared generic
+# literal, NOT a twin -- this slice is CLEAN.
+static func source_content_loader_get_by_name_state(type_ordinal: int, name, name_map, fallback_map: Dictionary) -> Dictionary:
+	if name == null:
+		return {"content": null}
+	if name_map == null:
+		return {"content": null}
+	if type_ordinal == 1:
+		name = fallback_map.get(name, name)
+	return {"content": name_map.get(name)}
+
 # ContentLoader.getByID(ContentType, int) (N2551, ContentLoader.java:242-259):
 #     public <T extends Content> T getByID(ContentType type, int id){
 #         if(temporaryMapper != null && temporaryMapper[type.ordinal()] != null && temporaryMapper[type.ordinal()].length != 0){

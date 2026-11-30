@@ -266774,6 +266774,74 @@
       },
       "runtime_proof": "/root/C08ContentLoaderTransformNameProof",
       "rule": "Source-backed ContentLoader.transformName(String) state from ContentLoader.java."
+    },
+    "source_content_loader_get_by_name_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_get_by_name_state",
+      "source_slice": "N2554",
+      "keys": {
+        "type_ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        var map = contentNameMap[type.ordinal()];",
+          "rule": "The ContentType ordinal selecting the per-type name map (ContentLoader.java:230, `type.ordinal()` indexes contentNameMap; ordinals follow the ContentType declaration order in ctype/ContentType.java -- item=0, block=1, bullet=3, liquid=4, unit=6, team=15 -- and are passed here as a plain int, never inferred; the block-only fallback test keys on ordinal 1).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_by_name_state"
+          ]
+        },
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        if(name == null) return null;",
+          "rule": "The content name to look up (ContentLoader.java:228, the `name` parameter; null returns null before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_by_name_state"
+          ]
+        },
+        "name_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        var map = contentNameMap[type.ordinal()];",
+          "rule": "The per-type contentNameMap entry (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for that type, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_by_name_state"
+          ]
+        },
+        "fallback_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+          "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_by_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderGetByNameProof",
+      "rule": "Source-backed ContentLoader.getByName(ContentType, String) state from ContentLoader.java."
+    },
+    "source_content_loader_get_by_name_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_get_by_name_state",
+      "source_slice": "N2554",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return (T)map.get(name);",
+          "rule": "The looked-up content (ContentLoader.java:239, the whole method: the element itself from the per-type map after the optional block fallback, or null when the name is null, the per-type map is null, or the (possibly remapped) name is absent from the map -- a content identifier string, or null).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_by_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderGetByNameProof",
+      "rule": "Source-backed ContentLoader.getByName(ContentType, String) state from ContentLoader.java."
     }
   },
   "version": 1
