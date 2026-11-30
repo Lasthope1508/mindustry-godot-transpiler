@@ -123781,6 +123781,46 @@
         "Commit-hash suffix rule (Version.java:85): `(commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\")` -- the hash is appended only when it is not \"unknown\", as \" (\" + commitHash + \")\". The GD function keeps the `commit_hash == \"unknown\"` test, pinned by the proof.",
         "Version.combined() Windows Godot proof -- debt in GOAL.md section 5: the N2550 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2551": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_class": "mindustry.core.ContentLoader",
+      "java_method": "ContentLoader.getByID(ContentType, int)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_get_by_id_state",
+      "exact_exprs": [
+        "    public <T extends Content> T getByID(ContentType type, int id){",
+        "        if(temporaryMapper != null && temporaryMapper[type.ordinal()] != null && temporaryMapper[type.ordinal()].length != 0){",
+        "            //-1 = invalid content",
+        "            if(id < 0){",
+        "            if(temporaryMapper[type.ordinal()].length <= id || temporaryMapper[type.ordinal()][id] == null){",
+        "                return (T)contentMap[type.ordinal()].get(0); //default value is always ID 0",
+        "            return (T)temporaryMapper[type.ordinal()][id];",
+        "        if(id >= contentMap[type.ordinal()].size || id < 0){",
+        "        return (T)contentMap[type.ordinal()].get(id);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_content_loader_get_by_id_state_input.type_ordinal",
+        "source_content_loader_get_by_id_state_input.id",
+        "source_content_loader_get_by_id_state_input.content_map",
+        "source_content_loader_get_by_id_state_input.temporary_mapper",
+        "source_content_loader_get_by_id_state_result.content"
+      ],
+      "tests": [
+        "test_c08_content_loader_get_by_id_registration",
+        "test_all_c08_content_loader_get_by_id_input_evidence_is_exact",
+        "test_content_loader_get_by_id_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_by_id"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetByIdProof",
+      "deferred_exprs": [
+        "Mapper activation triple-condition (ContentLoader.java:244): `if(temporaryMapper != null && temporaryMapper[type.ordinal()] != null && temporaryMapper[type.ordinal()].length != 0)` -- all three must hold; a per-type mapper of [] (empty length) or a null per-type entry falls through to the normal branch. The GD function keeps the three-part test, pinned by the proof (empty mapper and null mapper entry both take the normal branch).",
+        "Mapper-branch fallback to ID 0 (ContentLoader.java:250): `if(temporaryMapper[type.ordinal()].length <= id || temporaryMapper[type.ordinal()][id] == null){ return (T)contentMap[type.ordinal()].get(0); }` -- an id past the mapped length OR a null mapped element returns contentMap[type].get(0) (default value is always ID 0), NOT null -- unlike the normal branch. The GD function keeps the `content_map[type_ordinal][0]` fallback, pinned by the proof (mapped null and over-length id both return the first content).",
+        "Mapper-branch negative id (ContentLoader.java:246-248): `if(id < 0){ return null; }` -- id < 0 returns null even inside the mapper branch, before the fallback is considered. The GD function keeps the `id < 0` test first inside the mapper branch, pinned by the proof (-1 and -5 both return null under a live mapper).",
+        "Normal-branch bounds and passthrough (ContentLoader.java:256-259): `if(id >= contentMap[type.ordinal()].size || id < 0){ return null; } return (T)contentMap[type.ordinal()].get(id);` -- the normal branch returns null when id >= size or id < 0, else the element itself (passthrough -- Java returns the reference, the frame returns the element). The GD function keeps the bounds test and the passthrough return, pinned by the proof.",
+        "ContentLoader.getByID(ContentType, int) Windows Godot proof -- debt in GOAL.md section 5: the N2551 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

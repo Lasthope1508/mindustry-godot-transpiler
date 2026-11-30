@@ -83920,6 +83920,46 @@
       ],
       "runtime_proof": "/root/C07VersionCombinedProof",
       "rule": "Source-backed Version.combined() state from Version.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_get_by_id_state": {
+      "status": "active",
+      "source_slice": "N2551",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.getByID(ContentType, int)",
+      "params": [
+        {
+          "name": "type_ordinal",
+          "type": "int",
+          "schema": "source_content_loader_get_by_id_state_input.type_ordinal"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_content_loader_get_by_id_state_input.id"
+        },
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_get_by_id_state_input.content_map"
+        },
+        {
+          "name": "temporary_mapper",
+          "type": "Variant",
+          "schema": "source_content_loader_get_by_id_state_input.temporary_mapper"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content"
+      ],
+      "tests": [
+        "test_c08_content_loader_get_by_id_registration",
+        "test_all_c08_content_loader_get_by_id_input_evidence_is_exact",
+        "test_content_loader_get_by_id_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_by_id"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetByIdProof",
+      "rule": "Source-backed ContentLoader.getByID(ContentType, int) state from ContentLoader.java."
     }
   },
   "policy": {

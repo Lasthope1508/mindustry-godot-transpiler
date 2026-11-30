@@ -266600,6 +266600,74 @@
       },
       "runtime_proof": "/root/C07VersionCombinedProof",
       "rule": "Source-backed Version.combined() state from Version.java."
+    },
+    "source_content_loader_get_by_id_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_get_by_id_state",
+      "source_slice": "N2551",
+      "keys": {
+        "type_ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        if(temporaryMapper != null && temporaryMapper[type.ordinal()] != null && temporaryMapper[type.ordinal()].length != 0){",
+          "rule": "The ContentType ordinal selecting the content list (ContentLoader.java:244, `type.ordinal()` indexes both contentMap and temporaryMapper; ordinals follow the ContentType declaration order in ctype/ContentType.java -- item=0, block=1, bullet=3, liquid=4, unit=6, team=15 -- and are passed here as a plain int, never inferred).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_by_id_state"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        if(id >= contentMap[type.ordinal()].size || id < 0){",
+          "rule": "The content id to look up (ContentLoader.java:256, the `id` parameter; id >= size or id < 0 returns null in the normal branch, and id < 0 returns null in the mapper branch too).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_by_id_state"
+          ]
+        },
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return (T)contentMap[type.ordinal()].get(id);",
+          "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_by_id_state"
+          ]
+        },
+        "temporary_mapper": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        if(temporaryMapper != null && temporaryMapper[type.ordinal()] != null && temporaryMapper[type.ordinal()].length != 0){",
+          "rule": "The temporary mapper (ContentLoader.java:31, `private MappableContent[][] temporaryMapper`): null, or an Array indexed by ContentType.ordinal() whose entries are null or an Array of content identifiers (which may contain nulls) -- the frame model of the per-type mapped ids, used only while a data patcher holds it.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_by_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderGetByIdProof",
+      "rule": "Source-backed ContentLoader.getByID(ContentType, int) state from ContentLoader.java."
+    },
+    "source_content_loader_get_by_id_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_get_by_id_state",
+      "source_slice": "N2551",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return (T)contentMap[type.ordinal()].get(id);",
+          "rule": "The looked-up content (ContentLoader.java:242-259, the whole method: the mapped element in the mapper branch, contentMap[type].get(0) when the mapper falls back, the element itself in the normal branch, or null when the id is invalid in either branch -- a content identifier string, or null).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_by_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderGetByIdProof",
+      "rule": "Source-backed ContentLoader.getByID(ContentType, int) state from ContentLoader.java."
     }
   },
   "version": 1

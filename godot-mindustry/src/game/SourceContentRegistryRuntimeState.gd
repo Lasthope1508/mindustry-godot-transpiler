@@ -43,6 +43,62 @@ static func source_liquid_catalog_state(content_catalog: Object) -> Dictionary:
 static func source_team_entry_get_content_type_state() -> Dictionary:
 	return {"content_type": "ContentType.team"}
 
+# ContentLoader.getByID(ContentType, int) (N2551, ContentLoader.java:242-259):
+#     public <T extends Content> T getByID(ContentType type, int id){
+#         if(temporaryMapper != null && temporaryMapper[type.ordinal()] != null && temporaryMapper[type.ordinal()].length != 0){
+#             //-1 = invalid content
+#             if(id < 0){
+#                 return null;
+#             }
+#             if(temporaryMapper[type.ordinal()].length <= id || temporaryMapper[type.ordinal()][id] == null){
+#                 return (T)contentMap[type.ordinal()].get(0); //default value is always ID 0
+#             }
+#             return (T)temporaryMapper[type.ordinal()][id];
+#         }
+#         if(id >= contentMap[type.ordinal()].size || id < 0){
+#             return null;
+#         }
+#         return (T)contentMap[type.ordinal()].get(id);
+#     }
+# A pure lookup on the frame: content_map is the full
+# contentMap (ContentLoader.java:29, Seq<Content>[]
+# indexed by ContentType.ordinal()), each entry an
+# Array of content identifiers (strings) for that
+# type in id order; temporary_mapper is null or an
+# Array indexed by ordinal whose entries are null or
+# an Array of content identifiers (which may contain
+# nulls) -- the MappableContent[][] of
+# ContentLoader.java:31, held only while a data
+# patcher maps ids. The returned content is the
+# element itself (passthrough -- Java returns the
+# reference). TRAP (activation): the mapper branch
+# fires only when ALL THREE hold -- mapper != null,
+# mapper[type] != null, length != 0 -- so a per-type
+# mapper of [] or a null per-type entry falls through
+# to the normal branch. TRAP (fallback): inside the
+# mapper branch an id past the length OR a null
+# element returns content_map[type][0] (default ID
+# 0), NOT null -- unlike the normal branch, where
+# id >= size or id < 0 returns null. TRAP (negative
+# id): id < 0 returns null even inside the mapper
+# branch, before the fallback is considered.
+# ContentType ordinals follow the declaration order
+# in ctype/ContentType.java (item=0, block=1,
+# bullet=3, liquid=4, unit=6, team=15) and are
+# passed here as a plain int, never inferred.
+static func source_content_loader_get_by_id_state(type_ordinal: int, id: int, content_map: Array, temporary_mapper) -> Dictionary:
+	if temporary_mapper != null and temporary_mapper[type_ordinal] != null and temporary_mapper[type_ordinal].size() != 0:
+		var mapped: Array = temporary_mapper[type_ordinal]
+		if id < 0:
+			return {"content": null}
+		if mapped.size() <= id or mapped[id] == null:
+			return {"content": content_map[type_ordinal][0]}
+		return {"content": mapped[id]}
+	var contents: Array = content_map[type_ordinal]
+	if id >= contents.size() or id < 0:
+		return {"content": null}
+	return {"content": contents[id]}
+
 const source_content_registry_source_text_state := preload("res://src/game/SourceContentRegistrySourceTextState.gd")
 const CONTENT_CATALOG_SCRIPT := source_content_registry_source_text_state.CONTENT_CATALOG_SCRIPT
 const CONTENT_REGISTRY := source_content_registry_source_text_state.CONTENT_REGISTRY
