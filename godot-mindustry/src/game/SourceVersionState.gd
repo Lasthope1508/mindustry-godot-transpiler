@@ -82,3 +82,25 @@ static func source_version_is_at_least_state(build: int, revision: int, version_
 		var minor: int = _strings_parse_int(version_string.substr(dot + 1), 0)
 		return {"is_at_least": build > major or (build == major and revision >= minor)}
 	return {"is_at_least": build >= _strings_parse_int(version_string, 0)}
+
+
+# Version.buildString() — Version.java:76-78:
+#     public static String buildString(){
+#         return build < 0 ? "custom" : build + (revision == 0 ? "" : "." + revision);
+#     }
+# A pure function: build/revision are the Version static fields, passed here
+# as parameters (the same shape as isAtLeast N2548, whose build and revision
+# are method parameters). Java int-to-string concat, no padding
+# (GDScript str(int) is the same plain decimal).
+# TRAP (any negative): the condition is build < 0 -- EVERY negative build
+# returns "custom", unlike combined() (Version.java:81, N2550) which checks
+# build == -1 exactly; build -2 takes the long branch there but "custom"
+# here. TRAP (build 0): build = 0 returns "0", NOT "custom" -- only
+# negatives are custom. TRAP (revision 0): revision == 0 means NO suffix,
+# so (120, 0) -> "120". TRAP (negative revision): revision != 0 still takes
+# the suffix branch, so (120, -1) -> "120.-1" -- the ternary tests revision
+# == 0 only.
+static func source_version_build_string_state(build: int, revision: int) -> Dictionary:
+	if build < 0:
+		return {"build_string": "custom"}
+	return {"build_string": str(build) + ("" if revision == 0 else "." + str(revision))}

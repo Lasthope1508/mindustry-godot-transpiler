@@ -266474,6 +266474,54 @@
       },
       "runtime_proof": "/root/C07VersionIsAtLeastProof",
       "rule": "Source-backed Version.isAtLeast(int, int, String) state from Version.java."
+    },
+    "source_version_build_string_state_input": {
+      "status": "active",
+      "owner": "SourceVersionState.source_version_build_string_state",
+      "source_slice": "N2549",
+      "keys": {
+        "build": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        return build < 0 ? \"custom\" : build + (revision == 0 ? \"\" : \".\" + revision);",
+          "rule": "The build number to render (Version.java:77, the Version static field `build`; the ternary returns \"custom\" when build < 0, otherwise the decimal build is the prefix of the result).",
+          "used_by": [
+            "SourceVersionState.source_version_build_string_state"
+          ]
+        },
+        "revision": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        return build < 0 ? \"custom\" : build + (revision == 0 ? \"\" : \".\" + revision);",
+          "rule": "The revision number to render (Version.java:77, the Version static field `revision`; revision == 0 means no suffix, otherwise \".\" + revision is appended after the build).",
+          "used_by": [
+            "SourceVersionState.source_version_build_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07VersionBuildStringProof",
+      "rule": "Source-backed Version.buildString() state from Version.java."
+    },
+    "source_version_build_string_state_result": {
+      "status": "active",
+      "owner": "SourceVersionState.source_version_build_string_state",
+      "source_slice": "N2549",
+      "keys": {
+        "build_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        return build < 0 ? \"custom\" : build + (revision == 0 ? \"\" : \".\" + revision);",
+          "rule": "The version build string (Version.java:77, the whole ternary: \"custom\" when build < 0, otherwise build + (revision == 0 ? \"\" : \".\" + revision) with Java int-to-string concat, no padding).",
+          "used_by": [
+            "SourceVersionState.source_version_build_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07VersionBuildStringProof",
+      "rule": "Source-backed Version.buildString() state from Version.java."
     }
   },
   "version": 1

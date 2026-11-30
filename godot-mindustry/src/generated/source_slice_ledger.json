@@ -123713,6 +123713,37 @@
         "Branch asymmetry (Version.java:71-73): the dotted branch returns `build > major || (build == major && revision >= minor)` while the no-dot branch returns `build >= Strings.parseInt(str, 0)` -- the no-dot comparison has the `=` on build, the dotted one has it on revision only when build == major. The two branches are pinned separately.",
         "Version.isAtLeast(int, int, String) Windows Godot proof -- debt in GOAL.md section 5: the N2548 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2549": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_class": "mindustry.core.Version",
+      "java_method": "Version.buildString()",
+      "godot_owner": "SourceVersionState.source_version_build_string_state",
+      "exact_exprs": [
+        "    public static String buildString(){",
+        "        return build < 0 ? \"custom\" : build + (revision == 0 ? \"\" : \".\" + revision);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_version_build_string_state_input.build",
+        "source_version_build_string_state_input.revision",
+        "source_version_build_string_state_result.build_string"
+      ],
+      "tests": [
+        "test_c07_version_build_string_registration",
+        "test_all_c07_version_build_string_input_evidence_is_exact",
+        "test_version_build_string_state",
+        "test_reference_graph_and_actual_c07_version_build_string"
+      ],
+      "runtime_proof": "/root/C07VersionBuildStringProof",
+      "deferred_exprs": [
+        "Any-negative rule (Version.java:77): `build < 0 ? \"custom\" : ...` -- EVERY negative build returns \"custom\", unlike combined() (Version.java:81, N2550) which checks `build == -1` exactly, so build -2 takes the long branch there but \"custom\" here. The GD function keeps the `< 0` test, not an `== -1` test.",
+        "Build 0 is not custom (Version.java:77): build = 0 returns \"0\", not \"custom\" -- only negatives are custom. The GD function returns str(build) for build 0, pinned by the proof (0, 0) -> \"0\" and (0, 5) -> \"0.5\".",
+        "Revision-0 no-suffix rule (Version.java:77): `revision == 0 ? \"\" : \".\" + revision` -- revision == 0 means NO suffix, so (120, 0) -> \"120\". A negative revision still takes the suffix branch (the ternary tests revision == 0 only), so (120, -1) -> \"120.-1\".",
+        "Java int-to-string concat, no padding (Version.java:77): `build + ...` concatenates the decimal int with no padding -- (7, 3) -> \"7.3\", not \"07.03\". GDScript str(int) is the same plain decimal, pinned by the proof.",
+        "Version.buildString() Windows Godot proof -- debt in GOAL.md section 5: the N2549 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

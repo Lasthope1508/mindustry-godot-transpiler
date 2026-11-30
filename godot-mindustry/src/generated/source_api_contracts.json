@@ -83845,6 +83845,36 @@
       ],
       "runtime_proof": "/root/C07VersionIsAtLeastProof",
       "rule": "Source-backed Version.isAtLeast(int, int, String) state from Version.java."
+    },
+    "SourceVersionState.source_version_build_string_state": {
+      "status": "active",
+      "source_slice": "N2549",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "source_method": "Version.buildString()",
+      "params": [
+        {
+          "name": "build",
+          "type": "int",
+          "schema": "source_version_build_string_state_input.build"
+        },
+        {
+          "name": "revision",
+          "type": "int",
+          "schema": "source_version_build_string_state_input.revision"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "build_string"
+      ],
+      "tests": [
+        "test_c07_version_build_string_registration",
+        "test_all_c07_version_build_string_input_evidence_is_exact",
+        "test_version_build_string_state",
+        "test_reference_graph_and_actual_c07_version_build_string"
+      ],
+      "runtime_proof": "/root/C07VersionBuildStringProof",
+      "rule": "Source-backed Version.buildString() state from Version.java."
     }
   },
   "policy": {

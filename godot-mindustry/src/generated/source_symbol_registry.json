@@ -192680,6 +192680,54 @@
         "test_reference_graph_and_actual_c07_version_is_at_least"
       ],
       "runtime_proof": "/root/C07VersionIsAtLeastProof"
+    },
+    "source_version_build_string_state_input.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_build_string_state",
+      "godot_symbol": "source_version_build_string_state_input.build",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.buildString()",
+      "java_expr": "        return build < 0 ? \"custom\" : build + (revision == 0 ? \"\" : \".\" + revision);",
+      "rule": "The build number to render (Version.java:77, the Version static field `build`; the ternary returns \"custom\" when build < 0, otherwise the decimal build is the prefix of the result).",
+      "tests": [
+        "test_c07_version_build_string_registration",
+        "test_all_c07_version_build_string_input_evidence_is_exact",
+        "test_version_build_string_state",
+        "test_reference_graph_and_actual_c07_version_build_string"
+      ],
+      "runtime_proof": "/root/C07VersionBuildStringProof"
+    },
+    "source_version_build_string_state_input.revision": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_build_string_state",
+      "godot_symbol": "source_version_build_string_state_input.revision",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.buildString()",
+      "java_expr": "        return build < 0 ? \"custom\" : build + (revision == 0 ? \"\" : \".\" + revision);",
+      "rule": "The revision number to render (Version.java:77, the Version static field `revision`; revision == 0 means no suffix, otherwise \".\" + revision is appended after the build).",
+      "tests": [
+        "test_c07_version_build_string_registration",
+        "test_all_c07_version_build_string_input_evidence_is_exact",
+        "test_version_build_string_state",
+        "test_reference_graph_and_actual_c07_version_build_string"
+      ],
+      "runtime_proof": "/root/C07VersionBuildStringProof"
+    },
+    "source_version_build_string_state_result.build_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_build_string_state",
+      "godot_symbol": "source_version_build_string_state_result.build_string",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.buildString()",
+      "java_expr": "        return build < 0 ? \"custom\" : build + (revision == 0 ? \"\" : \".\" + revision);",
+      "rule": "The version build string (Version.java:77, the whole ternary: \"custom\" when build < 0, otherwise build + (revision == 0 ? \"\" : \".\" + revision) with Java int-to-string concat, no padding).",
+      "tests": [
+        "test_c07_version_build_string_registration",
+        "test_all_c07_version_build_string_input_evidence_is_exact",
+        "test_version_build_string_state",
+        "test_reference_graph_and_actual_c07_version_build_string"
+      ],
+      "runtime_proof": "/root/C07VersionBuildStringProof"
     }
   },
   "version": 1
