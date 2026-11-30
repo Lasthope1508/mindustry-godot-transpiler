@@ -193096,6 +193096,54 @@
         "test_reference_graph_and_actual_c08_content_loader_get_by_name"
       ],
       "runtime_proof": "/root/C08ContentLoaderGetByNameProof"
+    },
+    "source_content_loader_by_name_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_by_name_state",
+      "godot_symbol": "source_content_loader_by_name_state_input.name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.byName(String)",
+      "java_expr": "    public @Nullable MappableContent byName(String name){",
+      "rule": "The content name to look up (ContentLoader.java:214, the `name` parameter; Java has no null-check -- a null name returns null because no null key is ever put in the map, so the frame takes a Variant so null is representable, like the N2554 name input).",
+      "tests": [
+        "test_c08_content_loader_by_name_registration",
+        "test_all_c08_content_loader_by_name_input_evidence_is_exact",
+        "test_content_loader_by_name_state",
+        "test_reference_graph_and_actual_c08_content_loader_by_name"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderByNameProof"
+    },
+    "source_content_loader_by_name_state_input.name_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_by_name_state",
+      "godot_symbol": "source_content_loader_by_name_state_input.name_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.byName(String)",
+      "java_expr": "    private ObjectMap<String, MappableContent> nameMap = new ObjectMap<>();",
+      "rule": "The global nameMap (ContentLoader.java:30, `private ObjectMap<String, MappableContent> nameMap = new ObjectMap<>()`, every content type in one map, filled at ContentLoader.java:206): a Dictionary name -> content identifier (strings), passed in as a precomputed input -- the frame model of the global ObjectMap.",
+      "tests": [
+        "test_c08_content_loader_by_name_registration",
+        "test_all_c08_content_loader_by_name_input_evidence_is_exact",
+        "test_content_loader_by_name_state",
+        "test_reference_graph_and_actual_c08_content_loader_by_name"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderByNameProof"
+    },
+    "source_content_loader_by_name_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_by_name_state",
+      "godot_symbol": "source_content_loader_by_name_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.byName(String)",
+      "java_expr": "        return nameMap.get(name);",
+      "rule": "The looked-up content (ContentLoader.java:215, the whole method: the element itself from the global name map, or null when the name is absent from the map -- a content identifier string, or null).",
+      "tests": [
+        "test_c08_content_loader_by_name_registration",
+        "test_all_c08_content_loader_by_name_input_evidence_is_exact",
+        "test_content_loader_by_name_state",
+        "test_reference_graph_and_actual_c08_content_loader_by_name"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderByNameProof"
     }
   },
   "version": 1

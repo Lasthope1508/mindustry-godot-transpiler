@@ -71,6 +71,41 @@ static func source_content_loader_transform_name_state(name: String, current_mod
 		return {"transformed_name": name}
 	return {"transformed_name": current_mod_name + "-" + name}
 
+# ContentLoader.byName(String) (N2555, ContentLoader.java:214-216):
+#     /** @return the last registered content with the specified name. Note that the content loader makes no attempt to resolve name conflicts. This method can be unreliable. */
+#     public @Nullable MappableContent byName(String name){
+#         return nameMap.get(name);
+#     }
+# A pure lookup on the frame: name_map is the global
+# nameMap (ContentLoader.java:30,
+# ObjectMap<String, MappableContent>, every content
+# type in one map), modeled as a Dictionary name ->
+# content identifier (string), passed in as a
+# precomputed input. The returned content is the
+# element itself (passthrough -- Java returns the
+# reference). TRAP (no null-check): Java calls
+# nameMap.get(name) directly -- a null name returns
+# null because no null key is ever put in the map
+# (content names are non-null strings), NOT because
+# of a guard, so the GD function keeps no guard.
+# TRAP (no fallback): unlike getByName (N2554),
+# byName never consults the legacy-name fallback --
+# a legacy name like "water" returns null when it
+# is absent from nameMap. TRAP (unreliable): the
+# Java docstring warns the method "can be
+# unreliable" -- it makes no attempt to resolve
+# name conflicts; the last registered content with
+# a name wins (nameMap.put overwrites), and that is
+# a property of the precomputed frame, not of this
+# function. TRAP (global map): nameMap holds every
+# content type in one map, unlike the per-type
+# contentNameMap of getByName -- a block name and
+# an item name both resolve through the same lookup,
+# with no type distinction. This slice is CLEAN --
+# its body is 0-hit in the ledger, no twin-register.
+static func source_content_loader_by_name_state(name, name_map: Dictionary) -> Dictionary:
+	return {"content": name_map.get(name)}
+
 # ContentLoader.getByName(ContentType, String) (N2554, ContentLoader.java:228-240):
 #     public <T extends MappableContent> T getByName(ContentType type, String name){
 #         if(name == null) return null;

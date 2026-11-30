@@ -123921,6 +123921,37 @@
         "Fallback keeps the name when absent (ContentLoader.java:236): `SaveVersion.modContentNameMap.get(name, name)` -- the fallback map (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, legacy -> current block names like \"water\" -> \"shallow-water\") returns the name itself as the default when the name is absent, never null; the lookup then proceeds with the unchanged name. The GD function keeps the `fallback_map.get(name, name)` call, pinned by the proof (\"copper\" stays \"copper\" under block type).",
         "ContentLoader.getByName(ContentType, String) Windows Godot proof -- debt in GOAL.md section 5: the N2554 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2555": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_class": "mindustry.core.ContentLoader",
+      "java_method": "ContentLoader.byName(String)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_by_name_state",
+      "exact_exprs": [
+        "    public @Nullable MappableContent byName(String name){",
+        "        return nameMap.get(name);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_content_loader_by_name_state_input.name",
+        "source_content_loader_by_name_state_input.name_map",
+        "source_content_loader_by_name_state_result.content"
+      ],
+      "tests": [
+        "test_c08_content_loader_by_name_registration",
+        "test_all_c08_content_loader_by_name_input_evidence_is_exact",
+        "test_content_loader_by_name_state",
+        "test_reference_graph_and_actual_c08_content_loader_by_name"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderByNameProof",
+      "deferred_exprs": [
+        "No null-check (ContentLoader.java:214-215): `return nameMap.get(name);` -- Java calls nameMap.get(name) directly with no `if(name == null)` guard; a null name returns null because no null key is ever put in the map (content names are non-null strings, put at ContentLoader.java:206), NOT because of a guard. The GD function keeps no guard, pinned by the proof (null name returns null).",
+        "No block fallback (ContentLoader.java:214-215): unlike getByName (N2554, ContentLoader.java:235-237), byName never consults SaveVersion.modContentNameMap -- a legacy name like \"water\" returns null when it is absent from nameMap, even though the fallback table maps it. The GD function has no fallback_map input, pinned by the proof (legacy \"water\" returns null while a real name resolves).",
+        "Last registration wins (ContentLoader.java:213, 206): the Java docstring warns the method \"can be unreliable\" -- it makes no attempt to resolve name conflicts; nameMap.put overwrites, so the last registered content with a name wins. That is a property of the precomputed name_map frame, not of this function -- the GD function only looks the name up, pinned by the proof (a frame built with a duplicate key returns the last value).",
+        "Global map, no type distinction (ContentLoader.java:30): `private ObjectMap<String, MappableContent> nameMap` holds every content type in one map, unlike the per-type contentNameMap (ContentLoader.java:28) indexed by ContentType.ordinal() -- a block name and an item name both resolve through the same lookup. The GD function takes no type ordinal, pinned by the proof (cross-type lookup in one map).",
+        "ContentLoader.byName(String) Windows Godot proof -- debt in GOAL.md section 5: the N2555 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1
