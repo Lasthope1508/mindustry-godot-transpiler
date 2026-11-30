@@ -266522,6 +266522,84 @@
       },
       "runtime_proof": "/root/C07VersionBuildStringProof",
       "rule": "Source-backed Version.buildString() state from Version.java."
+    },
+    "source_version_combined_state_input": {
+      "status": "active",
+      "owner": "SourceVersionState.source_version_combined_state",
+      "source_slice": "N2550",
+      "keys": {
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        return (type.equals(\"official\") ? modifier : type) + \" build \" + build + (revision == 0 ? \"\" : \".\" + revision) + (commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\");",
+          "rule": "The version type to render (Version.java:85, the Version static field `type`; type.equals(\"official\") picks modifier as the label, otherwise type itself is the label).",
+          "used_by": [
+            "SourceVersionState.source_version_combined_state"
+          ]
+        },
+        "modifier": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        return (type.equals(\"official\") ? modifier : type) + \" build \" + build + (revision == 0 ? \"\" : \".\" + revision) + (commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\");",
+          "rule": "The version modifier to render (Version.java:85, the Version static field `modifier`; used as the label only when type == \"official\").",
+          "used_by": [
+            "SourceVersionState.source_version_combined_state"
+          ]
+        },
+        "build": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        if(build == -1){",
+          "rule": "The build number to render (Version.java:82, the Version static field `build`; build == -1 returns \"custom build\", otherwise the decimal build follows \" build \").",
+          "used_by": [
+            "SourceVersionState.source_version_combined_state"
+          ]
+        },
+        "revision": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        return (type.equals(\"official\") ? modifier : type) + \" build \" + build + (revision == 0 ? \"\" : \".\" + revision) + (commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\");",
+          "rule": "The revision number to render (Version.java:85, the Version static field `revision`; revision == 0 means no suffix, otherwise \".\" + revision is appended after the build).",
+          "used_by": [
+            "SourceVersionState.source_version_combined_state"
+          ]
+        },
+        "commit_hash": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        return (type.equals(\"official\") ? modifier : type) + \" build \" + build + (revision == 0 ? \"\" : \".\" + revision) + (commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\");",
+          "rule": "The commit hash to render (Version.java:85, the Version static field `commitHash`; appended as \" (\" + commitHash + \")\" only when it is not \"unknown\").",
+          "used_by": [
+            "SourceVersionState.source_version_combined_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07VersionCombinedProof",
+      "rule": "Source-backed Version.combined() state from Version.java."
+    },
+    "source_version_combined_state_result": {
+      "status": "active",
+      "owner": "SourceVersionState.source_version_combined_state",
+      "source_slice": "N2550",
+      "keys": {
+        "combined": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        return (type.equals(\"official\") ? modifier : type) + \" build \" + build + (revision == 0 ? \"\" : \".\" + revision) + (commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\");",
+          "rule": "The menu version string without colors (Version.java:81-86, the whole method: \"custom build\" when build == -1, otherwise label + \" build \" + build + (revision == 0 ? \"\" : \".\" + revision) + (commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\") with Java int-to-string concat, no padding).",
+          "used_by": [
+            "SourceVersionState.source_version_combined_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07VersionCombinedProof",
+      "rule": "Source-backed Version.combined() state from Version.java."
     }
   },
   "version": 1

@@ -104,3 +104,30 @@ static func source_version_build_string_state(build: int, revision: int) -> Dict
 	if build < 0:
 		return {"build_string": "custom"}
 	return {"build_string": str(build) + ("" if revision == 0 else "." + str(revision))}
+
+
+# Version.combined() — Version.java:81-86:
+#     /** get menu version without colors */
+#     public static String combined(){
+#         if(build == -1){
+#             return "custom build";
+#         }
+#         return (type.equals("official") ? modifier : type) + " build " + build + (revision == 0 ? "" : "." + revision) + (commitHash.equals("unknown") ? "" : " (" + commitHash + ")");
+#     }
+# A pure function: type/modifier/build/revision/commitHash are the Version
+# static fields, passed here as parameters (the same shape as isAtLeast
+# N2548 and buildString N2549). Java int-to-string concat, no padding
+# (GDScript str(int) is the same plain decimal).
+# TRAP (== -1 exactly): the custom branch is build == -1 ONLY -- build -2
+# takes the LONG branch, unlike buildString (Version.java:77, N2549) which
+# checks build < 0. TRAP (label): the label is modifier when type ==
+# "official", otherwise type itself. TRAP (revision 0): revision == 0
+# means NO suffix. TRAP (negative revision): revision != 0 still takes the
+# suffix branch, so (120, -1) -> "120.-1" in the long branch. TRAP (commit
+# hash): commitHash is appended only when it is not "unknown", as
+# " (" + commitHash + ")".
+static func source_version_combined_state(type: String, modifier: String, build: int, revision: int, commit_hash: String) -> Dictionary:
+	if build == -1:
+		return {"combined": "custom build"}
+	var label: String = modifier if type == "official" else type
+	return {"combined": label + " build " + str(build) + ("" if revision == 0 else "." + str(revision)) + ("" if commit_hash == "unknown" else " (" + commit_hash + ")")}

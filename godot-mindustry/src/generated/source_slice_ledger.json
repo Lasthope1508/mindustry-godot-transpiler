@@ -123744,6 +123744,43 @@
         "Java int-to-string concat, no padding (Version.java:77): `build + ...` concatenates the decimal int with no padding -- (7, 3) -> \"7.3\", not \"07.03\". GDScript str(int) is the same plain decimal, pinned by the proof.",
         "Version.buildString() Windows Godot proof -- debt in GOAL.md section 5: the N2549 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2550": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_class": "mindustry.core.Version",
+      "java_method": "Version.combined()",
+      "godot_owner": "SourceVersionState.source_version_combined_state",
+      "exact_exprs": [
+        "    public static String combined(){",
+        "        if(build == -1){",
+        "            return \"custom build\";",
+        "        }",
+        "        return (type.equals(\"official\") ? modifier : type) + \" build \" + build + (revision == 0 ? \"\" : \".\" + revision) + (commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\");",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_version_combined_state_input.type",
+        "source_version_combined_state_input.modifier",
+        "source_version_combined_state_input.build",
+        "source_version_combined_state_input.revision",
+        "source_version_combined_state_input.commit_hash",
+        "source_version_combined_state_result.combined"
+      ],
+      "tests": [
+        "test_c07_version_combined_registration",
+        "test_all_c07_version_combined_input_evidence_is_exact",
+        "test_version_combined_state",
+        "test_reference_graph_and_actual_c07_version_combined"
+      ],
+      "runtime_proof": "/root/C07VersionCombinedProof",
+      "deferred_exprs": [
+        "Custom branch is build == -1 exactly (Version.java:82): `if(build == -1) return \"custom build\";` -- build -2 takes the long branch, unlike buildString (N2549) which checks `build < 0`. The GD function keeps the `== -1` test, not a `< 0` test, pinned by the proof (-2, 0) -> \"alpha build -2\".",
+        "Label rule (Version.java:85): `(type.equals(\"official\") ? modifier : type)` -- the label is modifier when type == \"official\", otherwise type itself. The GD function keeps the `type == \"official\"` test, pinned by the proof (official, alpha) -> \"alpha build ...\" and (beta, alpha) -> \"beta build ...\".",
+        "Revision-0 no-suffix rule (Version.java:85): `revision == 0 ? \"\" : \".\" + revision` -- revision == 0 means NO suffix, so (official, alpha, 120, 0, unknown) -> \"alpha build 120\". A negative revision still takes the suffix branch (the ternary tests revision == 0 only), so (120, -1) -> \"120.-1\" in the long branch.",
+        "Commit-hash suffix rule (Version.java:85): `(commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\")` -- the hash is appended only when it is not \"unknown\", as \" (\" + commitHash + \")\". The GD function keeps the `commit_hash == \"unknown\"` test, pinned by the proof.",
+        "Version.combined() Windows Godot proof -- debt in GOAL.md section 5: the N2550 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

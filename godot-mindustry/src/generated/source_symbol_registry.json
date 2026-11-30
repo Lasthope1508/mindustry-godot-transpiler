@@ -192728,6 +192728,102 @@
         "test_reference_graph_and_actual_c07_version_build_string"
       ],
       "runtime_proof": "/root/C07VersionBuildStringProof"
+    },
+    "source_version_combined_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_combined_state",
+      "godot_symbol": "source_version_combined_state_input.type",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.combined()",
+      "java_expr": "        return (type.equals(\"official\") ? modifier : type) + \" build \" + build + (revision == 0 ? \"\" : \".\" + revision) + (commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\");",
+      "rule": "The version type to render (Version.java:85, the Version static field `type`; type.equals(\"official\") picks modifier as the label, otherwise type itself is the label).",
+      "tests": [
+        "test_c07_version_combined_registration",
+        "test_all_c07_version_combined_input_evidence_is_exact",
+        "test_version_combined_state",
+        "test_reference_graph_and_actual_c07_version_combined"
+      ],
+      "runtime_proof": "/root/C07VersionCombinedProof"
+    },
+    "source_version_combined_state_input.modifier": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_combined_state",
+      "godot_symbol": "source_version_combined_state_input.modifier",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.combined()",
+      "java_expr": "        return (type.equals(\"official\") ? modifier : type) + \" build \" + build + (revision == 0 ? \"\" : \".\" + revision) + (commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\");",
+      "rule": "The version modifier to render (Version.java:85, the Version static field `modifier`; used as the label only when type == \"official\").",
+      "tests": [
+        "test_c07_version_combined_registration",
+        "test_all_c07_version_combined_input_evidence_is_exact",
+        "test_version_combined_state",
+        "test_reference_graph_and_actual_c07_version_combined"
+      ],
+      "runtime_proof": "/root/C07VersionCombinedProof"
+    },
+    "source_version_combined_state_input.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_combined_state",
+      "godot_symbol": "source_version_combined_state_input.build",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.combined()",
+      "java_expr": "        if(build == -1){",
+      "rule": "The build number to render (Version.java:82, the Version static field `build`; build == -1 returns \"custom build\", otherwise the decimal build follows \" build \").",
+      "tests": [
+        "test_c07_version_combined_registration",
+        "test_all_c07_version_combined_input_evidence_is_exact",
+        "test_version_combined_state",
+        "test_reference_graph_and_actual_c07_version_combined"
+      ],
+      "runtime_proof": "/root/C07VersionCombinedProof"
+    },
+    "source_version_combined_state_input.revision": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_combined_state",
+      "godot_symbol": "source_version_combined_state_input.revision",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.combined()",
+      "java_expr": "        return (type.equals(\"official\") ? modifier : type) + \" build \" + build + (revision == 0 ? \"\" : \".\" + revision) + (commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\");",
+      "rule": "The revision number to render (Version.java:85, the Version static field `revision`; revision == 0 means no suffix, otherwise \".\" + revision is appended after the build).",
+      "tests": [
+        "test_c07_version_combined_registration",
+        "test_all_c07_version_combined_input_evidence_is_exact",
+        "test_version_combined_state",
+        "test_reference_graph_and_actual_c07_version_combined"
+      ],
+      "runtime_proof": "/root/C07VersionCombinedProof"
+    },
+    "source_version_combined_state_input.commit_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_combined_state",
+      "godot_symbol": "source_version_combined_state_input.commit_hash",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.combined()",
+      "java_expr": "        return (type.equals(\"official\") ? modifier : type) + \" build \" + build + (revision == 0 ? \"\" : \".\" + revision) + (commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\");",
+      "rule": "The commit hash to render (Version.java:85, the Version static field `commitHash`; appended as \" (\" + commitHash + \")\" only when it is not \"unknown\").",
+      "tests": [
+        "test_c07_version_combined_registration",
+        "test_all_c07_version_combined_input_evidence_is_exact",
+        "test_version_combined_state",
+        "test_reference_graph_and_actual_c07_version_combined"
+      ],
+      "runtime_proof": "/root/C07VersionCombinedProof"
+    },
+    "source_version_combined_state_result.combined": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_combined_state",
+      "godot_symbol": "source_version_combined_state_result.combined",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.combined()",
+      "java_expr": "        return (type.equals(\"official\") ? modifier : type) + \" build \" + build + (revision == 0 ? \"\" : \".\" + revision) + (commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\");",
+      "rule": "The menu version string without colors (Version.java:81-86, the whole method: \"custom build\" when build == -1, otherwise label + \" build \" + build + (revision == 0 ? \"\" : \".\" + revision) + (commitHash.equals(\"unknown\") ? \"\" : \" (\" + commitHash + \")\") with Java int-to-string concat, no padding).",
+      "tests": [
+        "test_c07_version_combined_registration",
+        "test_all_c07_version_combined_input_evidence_is_exact",
+        "test_version_combined_state",
+        "test_reference_graph_and_actual_c07_version_combined"
+      ],
+      "runtime_proof": "/root/C07VersionCombinedProof"
     }
   },
   "version": 1
