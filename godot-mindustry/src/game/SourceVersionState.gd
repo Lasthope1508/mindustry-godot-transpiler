@@ -47,6 +47,23 @@ static func _strings_parse_int(value: String, default_value: int) -> int:
 	return -result if negative else result
 
 
+# Version.isAtLeast(String) — Version.java:59-61:
+#     /** @return whether the current game version is greater than the specified version string, e.g. "120.1"*/
+#     public static boolean isAtLeast(String str){
+#         return isAtLeast(build, revision, str);
+#     }
+# A pure delegate into source_version_is_at_least_state (N2548): build
+# and revision are the Version static fields, passed here as parameters
+# (current_build/current_revision), the same shape as buildString (N2549)
+# and combined (N2550), whose static fields are parameters too. NO logic
+# is copied -- the guard (build <= 0 || str == null || str.isEmpty() ->
+# true), the first-dot rule, the branch asymmetry and the arc parse
+# semantics all live in the callee. Placed BEFORE the 3-arg function in
+# Java order (Version.java 59 precedes 64).
+static func source_version_is_at_least_string_state(current_build: int, current_revision: int, version_string) -> Dictionary:
+	return source_version_is_at_least_state(current_build, current_revision, version_string)
+
+
 # Version.isAtLeast(int, int, String) — Version.java:64-74:
 #     public static boolean isAtLeast(int build, int revision, String str){
 #         if(build <= 0 || str == null || str.isEmpty()) return true;

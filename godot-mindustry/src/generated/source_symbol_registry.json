@@ -192904,6 +192904,70 @@
         "test_reference_graph_and_actual_c08_content_loader_get_by_id"
       ],
       "runtime_proof": "/root/C08ContentLoaderGetByIdProof"
+    },
+    "source_version_is_at_least_string_state_input.current_build": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_is_at_least_string_state",
+      "godot_symbol": "source_version_is_at_least_string_state_input.current_build",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.isAtLeast(String)",
+      "java_expr": "        return isAtLeast(build, revision, str);",
+      "rule": "The current build number to compare against (Version.java:60, the Version static field `build` passed as the first argument of the delegate call `isAtLeast(build, revision, str)`; the callee N2548 returns true when build <= 0, before any parse -- even when str is null or empty).",
+      "tests": [
+        "test_c08_version_is_at_least_string_registration",
+        "test_all_c08_version_is_at_least_string_input_evidence_is_exact",
+        "test_version_is_at_least_string_state",
+        "test_reference_graph_and_actual_c08_version_is_at_least_string"
+      ],
+      "runtime_proof": "/root/C08VersionIsAtLeastStringProof"
+    },
+    "source_version_is_at_least_string_state_input.current_revision": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_is_at_least_string_state",
+      "godot_symbol": "source_version_is_at_least_string_state_input.current_revision",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.isAtLeast(String)",
+      "java_expr": "        return isAtLeast(build, revision, str);",
+      "rule": "The current revision number to compare against (Version.java:60, the Version static field `revision` passed as the second argument of the delegate call `isAtLeast(build, revision, str)`; the callee N2548 only consults it in the dotted branch, when build == major, as `revision >= minor` (:71)).",
+      "tests": [
+        "test_c08_version_is_at_least_string_registration",
+        "test_all_c08_version_is_at_least_string_input_evidence_is_exact",
+        "test_version_is_at_least_string_state",
+        "test_reference_graph_and_actual_c08_version_is_at_least_string"
+      ],
+      "runtime_proof": "/root/C08VersionIsAtLeastStringProof"
+    },
+    "source_version_is_at_least_string_state_input.version_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_is_at_least_string_state",
+      "godot_symbol": "source_version_is_at_least_string_state_input.version_string",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.isAtLeast(String)",
+      "java_expr": "    public static boolean isAtLeast(String str){",
+      "rule": "The version string to test (Version.java:59, the parameter `str` of isAtLeast(String), nullable -- passed through untouched to the callee N2548, whose guard at :65 returns true when str is null or empty; otherwise it is split at the first dot (:67) and its parts are parsed with arc Strings.parseInt (:70, :73)).",
+      "tests": [
+        "test_c08_version_is_at_least_string_registration",
+        "test_all_c08_version_is_at_least_string_input_evidence_is_exact",
+        "test_version_is_at_least_string_state",
+        "test_reference_graph_and_actual_c08_version_is_at_least_string"
+      ],
+      "runtime_proof": "/root/C08VersionIsAtLeastStringProof"
+    },
+    "source_version_is_at_least_string_state_result.is_at_least": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_is_at_least_string_state",
+      "godot_symbol": "source_version_is_at_least_string_state_result.is_at_least",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.isAtLeast(String)",
+      "java_expr": "        return isAtLeast(build, revision, str);",
+      "rule": "Whether the current build/revision are at least the version string (Version.java:60, the boolean returned by the delegate call to isAtLeast(int, int, String); the callee returns true from its guard (:65), `build > major || (build == major && revision >= minor)` in the dotted branch (:71), or `build >= Strings.parseInt(str, 0)` in the no-dot branch (:73)).",
+      "tests": [
+        "test_c08_version_is_at_least_string_registration",
+        "test_all_c08_version_is_at_least_string_input_evidence_is_exact",
+        "test_version_is_at_least_string_state",
+        "test_reference_graph_and_actual_c08_version_is_at_least_string"
+      ],
+      "runtime_proof": "/root/C08VersionIsAtLeastStringProof"
     }
   },
   "version": 1

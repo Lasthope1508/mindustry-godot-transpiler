@@ -123821,6 +123821,38 @@
         "Normal-branch bounds and passthrough (ContentLoader.java:256-259): `if(id >= contentMap[type.ordinal()].size || id < 0){ return null; } return (T)contentMap[type.ordinal()].get(id);` -- the normal branch returns null when id >= size or id < 0, else the element itself (passthrough -- Java returns the reference, the frame returns the element). The GD function keeps the bounds test and the passthrough return, pinned by the proof.",
         "ContentLoader.getByID(ContentType, int) Windows Godot proof -- debt in GOAL.md section 5: the N2551 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2552": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_class": "mindustry.core.Version",
+      "java_method": "Version.isAtLeast(String)",
+      "godot_owner": "SourceVersionState.source_version_is_at_least_string_state",
+      "exact_exprs": [
+        "    public static boolean isAtLeast(String str){",
+        "        return isAtLeast(build, revision, str);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_version_is_at_least_string_state_input.current_build",
+        "source_version_is_at_least_string_state_input.current_revision",
+        "source_version_is_at_least_string_state_input.version_string",
+        "source_version_is_at_least_string_state_result.is_at_least"
+      ],
+      "tests": [
+        "test_c08_version_is_at_least_string_registration",
+        "test_all_c08_version_is_at_least_string_input_evidence_is_exact",
+        "test_version_is_at_least_string_state",
+        "test_reference_graph_and_actual_c08_version_is_at_least_string"
+      ],
+      "runtime_proof": "/root/C08VersionIsAtLeastStringProof",
+      "deferred_exprs": [
+        "Pure delegate into N2548 (Version.java:60): `return isAtLeast(build, revision, str);` -- NO logic is copied into this slice. The guard, the first-dot rule, the branch asymmetry and the arc Strings.parseInt semantics all live in source_version_is_at_least_state (N2548, SourceVersionState.gd). If the callee changes, this delegate follows it with no edit of its own.",
+        "build/revision are the Version static fields, passed as precomputed inputs (current_build/current_revision) -- the same shape as buildString (N2549) and combined (N2550), whose static fields are parameters too. The proof drives the function with synthetic values; no live game state is read.",
+        "Null/empty string behavior is inherited from the callee N2548: its guard (Version.java:65) returns true when str is null or empty, and this slice adds no null handling of its own -- the version_string parameter is passed through untouched.",
+        "Version.init() (which populates build/revision from version.properties) is NOT ported as its own slice: it is IO (reads a properties file), left for a later data/systems batch. This slice takes build/revision as inputs and does not depend on init() having run.",
+        "Version.isAtLeast(String) Windows Godot proof -- debt in GOAL.md section 5: the N2552 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

@@ -83960,6 +83960,41 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderGetByIdProof",
       "rule": "Source-backed ContentLoader.getByID(ContentType, int) state from ContentLoader.java."
+    },
+    "SourceVersionState.source_version_is_at_least_string_state": {
+      "status": "active",
+      "source_slice": "N2552",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "source_method": "Version.isAtLeast(String)",
+      "params": [
+        {
+          "name": "current_build",
+          "type": "int",
+          "schema": "source_version_is_at_least_string_state_input.current_build"
+        },
+        {
+          "name": "current_revision",
+          "type": "int",
+          "schema": "source_version_is_at_least_string_state_input.current_revision"
+        },
+        {
+          "name": "version_string",
+          "type": "String",
+          "schema": "source_version_is_at_least_string_state_input.version_string"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_at_least"
+      ],
+      "tests": [
+        "test_c08_version_is_at_least_string_registration",
+        "test_all_c08_version_is_at_least_string_input_evidence_is_exact",
+        "test_version_is_at_least_string_state",
+        "test_reference_graph_and_actual_c08_version_is_at_least_string"
+      ],
+      "runtime_proof": "/root/C08VersionIsAtLeastStringProof",
+      "rule": "Source-backed Version.isAtLeast(String) state from Version.java."
     }
   },
   "policy": {
