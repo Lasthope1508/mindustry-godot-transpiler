@@ -192536,6 +192536,86 @@
         "test_reference_graph_and_actual_c07_team_rules_read"
       ],
       "runtime_proof": "/root/C07TeamRulesReadProof"
+    },
+    "source_team_rules_get_state_input.teams": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_rules_get_state",
+      "godot_symbol": "source_team_rules_get_state_input.teams",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "TeamRules.get(Team)",
+      "java_expr": "        final TeamRule[] values = new TeamRule[Team.all.length];",
+      "rule": "The existing sparse TeamRules frame (Rules.java:389, `final TeamRule[] values = new TeamRule[Team.all.length];` -- the N2098/N2505 open-dict model): a Dictionary {team_id: rule_dict | null} where a missing key IS a null entry in the Java values array; keys may be ints (built in GDScript) or strings (from JSON). Get returns the stored rule for the team, or creates one, writes it into teams[team_id], and returns it -- the frame is mutated in place on creation only.",
+      "tests": [
+        "test_c07_team_rules_get_registration",
+        "test_all_c07_team_rules_get_input_evidence_is_exact",
+        "test_team_rules_get_state",
+        "test_reference_graph_and_actual_c07_team_rules_get"
+      ],
+      "runtime_proof": "/root/C07TeamRulesGetProof"
+    },
+    "source_team_rules_get_state_input.team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_rules_get_state",
+      "godot_symbol": "source_team_rules_get_state_input.team_id",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "TeamRules.get(Team)",
+      "java_expr": "            TeamRule out = values[team.id];",
+      "rule": "The team to get the rule for (Rules.java:392, `TeamRule out = values[team.id];`): the int index into the Java values array; the frame is keyed by the same id (int first, then the string form on lookup).",
+      "tests": [
+        "test_c07_team_rules_get_registration",
+        "test_all_c07_team_rules_get_input_evidence_is_exact",
+        "test_team_rules_get_state",
+        "test_reference_graph_and_actual_c07_team_rules_get"
+      ],
+      "runtime_proof": "/root/C07TeamRulesGetProof"
+    },
+    "source_team_rules_get_state_input.team_is_derelict": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_rules_get_state",
+      "godot_symbol": "source_team_rules_get_state_input.team_is_derelict",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "TeamRules.get(Team)",
+      "java_expr": "            if(team == Team.derelict){",
+      "rule": "Whether the team is Team.derelict (Rules.java:379, `if(team == Team.derelict){` in the TeamRule(Team) ctor): only when creating a rule for a derelict team are protectCores/checkPlacement set to false; for an existing entry the flag is ignored, and for a non-derelict creation the no-arg-ctor defaults stand.",
+      "tests": [
+        "test_c07_team_rules_get_registration",
+        "test_all_c07_team_rules_get_input_evidence_is_exact",
+        "test_team_rules_get_state",
+        "test_reference_graph_and_actual_c07_team_rules_get"
+      ],
+      "runtime_proof": "/root/C07TeamRulesGetProof"
+    },
+    "source_team_rules_get_state_result.rule": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_rules_get_state",
+      "godot_symbol": "source_team_rules_get_state_result.rule",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "TeamRules.get(Team)",
+      "java_expr": "            return out == null ? (values[team.id] = new TeamRule(team)) : out;",
+      "rule": "The TeamRule for the team (Rules.java:393, `return out == null ? (values[team.id] = new TeamRule(team)) : out;`): the existing rule unchanged, or the freshly created rule with the 24-field defaults and the derelict branch applied when team_is_derelict -- the SAME object stored in teams[team_id].",
+      "tests": [
+        "test_c07_team_rules_get_registration",
+        "test_all_c07_team_rules_get_input_evidence_is_exact",
+        "test_team_rules_get_state",
+        "test_reference_graph_and_actual_c07_team_rules_get"
+      ],
+      "runtime_proof": "/root/C07TeamRulesGetProof"
+    },
+    "source_team_rules_get_state_result.teams": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_team_rules_get_state",
+      "godot_symbol": "source_team_rules_get_state_result.teams",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "TeamRules.get(Team)",
+      "java_expr": "            return out == null ? (values[team.id] = new TeamRule(team)) : out;",
+      "rule": "The TeamRules frame after the get (Rules.java:393, `return out == null ? (values[team.id] = new TeamRule(team)) : out;`): unchanged when the entry existed, otherwise the same frame object with the created rule written into teams[team_id] -- returned in the two-key envelope {\"rule\": ..., \"teams\": ...}.",
+      "tests": [
+        "test_c07_team_rules_get_registration",
+        "test_all_c07_team_rules_get_input_evidence_is_exact",
+        "test_team_rules_get_state",
+        "test_reference_graph_and_actual_c07_team_rules_get"
+      ],
+      "runtime_proof": "/root/C07TeamRulesGetProof"
     }
   },
   "version": 1

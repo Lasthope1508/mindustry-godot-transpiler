@@ -485,6 +485,74 @@ static func source_game_rules_state(rules_state: Variant) -> Dictionary:
 	return {"rules": {"unitCostMultiplier": source_rules_defaults.UNIT_COST_MULTIPLIER_DEFAULT, "teams": {}}}
 
 
+# Rules.TeamRules.get(Team) — Rules.java:391-394 (inner class
+# TeamRules, Rules.java:388):
+#     public TeamRule get(Team team){
+#         TeamRule out = values[team.id];
+#         return out == null ? (values[team.id] = new TeamRule(team)) : out;
+#     }
+# A lazy get-or-create MUTATOR: an existing entry is returned
+# unchanged and the frame is left alone; an absent entry is
+# created from the 24-field no-arg-ctor defaults
+# (Rules.java:324-372), with the derelict branch of
+# TeamRule(Team) (Rules.java:376-381,
+# protectCores/checkPlacement = false for Team.derelict)
+# applied only on creation, then written into teams[team.id]
+# and returned. The GD model takes the sparse frame teams dict
+# (the N2098/N2505 open-dict model: a key absent from the
+# frame IS a null entry in the Java values array) plus team_id
+# and team_is_derelict, and returns the two-key envelope
+# {"rule": ..., "teams": ...} (the updated frame). The
+# returned rule is the SAME object stored in the frame (Java
+# reference semantics: values[team.id] is assigned the new
+# TeamRule and that same reference is returned). TWIN-REGISTER
+# (main thread approved 2026-11-30, the N2474 shape): the
+# return line is an exact_expr of N2099 (TeamComp.cheating)
+# and N2107 (PowerGraph.update), both of which quoted it only
+# as dependency evidence and never ported get() as a GD
+# function; N2547 is the owner of this function. Frame keys
+# may be ints (built in GDScript) or strings (from JSON);
+# lookup tries the int key first, then the string key, and an
+# existing string-keyed rule is returned unchanged. A created
+# rule is always stored under the int key. An explicit null
+# entry is null, so it triggers creation like an absent key.
+static func source_team_rules_get_state(teams: Dictionary, team_id: int, team_is_derelict: bool) -> Dictionary:
+	var rule: Variant = teams.get(team_id, teams.get(str(team_id)))
+	if rule is Dictionary:
+		return {"rule": rule, "teams": teams}
+	var created: Dictionary = {
+		"aiCoreSpawn": true,
+		"protectCores": true,
+		"checkPlacement": true,
+		"cheat": false,
+		"fillItems": false,
+		"infiniteResources": false,
+		"prebuildAi": false,
+		"buildAi": false,
+		"buildAiTier": 1.0,
+		"rtsAi": false,
+		"rtsMinSquad": 4,
+		"rtsMaxSquad": 50,
+		"rtsMinWeight": 1.2,
+		"unitFactoryActivationDelay": 0.0,
+		"unitBuildSpeedMultiplier": 1.0,
+		"unitDamageMultiplier": 1.0,
+		"unitCrashDamageMultiplier": 1.0,
+		"unitMineSpeedMultiplier": 1.0,
+		"unitCostMultiplier": 1.0,
+		"unitHealthMultiplier": 1.0,
+		"blockHealthMultiplier": 1.0,
+		"blockDamageMultiplier": 1.0,
+		"buildSpeedMultiplier": 1.0,
+		"extraCoreBuildRadius": 0.0,
+	}
+	if team_is_derelict:
+		created["protectCores"] = false
+		created["checkPlacement"] = false
+	teams[team_id] = created
+	return {"rule": created, "teams": teams}
+
+
 # Rules.TeamRules.write(Json) — Rules.java:397-403 (inner class
 # TeamRules, Rules.java:388):
 #     @Override

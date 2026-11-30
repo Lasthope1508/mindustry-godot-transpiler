@@ -266348,6 +266348,74 @@
       },
       "runtime_proof": "/root/C07TeamRulesReadProof",
       "rule": "Source-backed Rules.TeamRules.read(Json, JsonValue) state from Rules.java."
+    },
+    "source_team_rules_get_state_input": {
+      "status": "active",
+      "owner": "SourceRulesRuntimeState.source_team_rules_get_state",
+      "source_slice": "N2547",
+      "keys": {
+        "teams": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "        final TeamRule[] values = new TeamRule[Team.all.length];",
+          "rule": "The existing sparse TeamRules frame (Rules.java:389, `final TeamRule[] values = new TeamRule[Team.all.length];` -- the N2098/N2505 open-dict model): a Dictionary {team_id: rule_dict | null} where a missing key IS a null entry in the Java values array; keys may be ints (built in GDScript) or strings (from JSON). Get returns the stored rule for the team, or creates one, writes it into teams[team_id], and returns it -- the frame is mutated in place on creation only.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_rules_get_state"
+          ]
+        },
+        "team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "            TeamRule out = values[team.id];",
+          "rule": "The team to get the rule for (Rules.java:392, `TeamRule out = values[team.id];`): the int index into the Java values array; the frame is keyed by the same id (int first, then the string form on lookup).",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_rules_get_state"
+          ]
+        },
+        "team_is_derelict": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "            if(team == Team.derelict){",
+          "rule": "Whether the team is Team.derelict (Rules.java:379, `if(team == Team.derelict){` in the TeamRule(Team) ctor): only when creating a rule for a derelict team are protectCores/checkPlacement set to false; for an existing entry the flag is ignored, and for a non-derelict creation the no-arg-ctor defaults stand.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_rules_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07TeamRulesGetProof",
+      "rule": "Source-backed Rules.TeamRules.get(Team) state from Rules.java."
+    },
+    "source_team_rules_get_state_result": {
+      "status": "active",
+      "owner": "SourceRulesRuntimeState.source_team_rules_get_state",
+      "source_slice": "N2547",
+      "keys": {
+        "rule": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "            return out == null ? (values[team.id] = new TeamRule(team)) : out;",
+          "rule": "The TeamRule for the team (Rules.java:393, `return out == null ? (values[team.id] = new TeamRule(team)) : out;`): the existing rule unchanged, or the freshly created rule with the 24-field defaults and the derelict branch applied when team_is_derelict -- the SAME object stored in teams[team_id].",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_rules_get_state"
+          ]
+        },
+        "teams": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "            return out == null ? (values[team.id] = new TeamRule(team)) : out;",
+          "rule": "The TeamRules frame after the get (Rules.java:393, `return out == null ? (values[team.id] = new TeamRule(team)) : out;`): unchanged when the entry existed, otherwise the same frame object with the created rule written into teams[team_id] -- returned in the two-key envelope {\"rule\": ..., \"teams\": ...}.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_team_rules_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C07TeamRulesGetProof",
+      "rule": "Source-backed Rules.TeamRules.get(Team) state from Rules.java."
     }
   },
   "version": 1
