@@ -143,11 +143,15 @@ khi là flake port-7777 đã chứng minh bằng proof payload + chạy lại mo
    nào thuộc line nào TRƯỚC khi bắt đầu giai đoạn 2 — đề xuất mặc định của
    line VM: line VM nhận cụm lõi runtime + dữ liệu/hệ thống (giai đoạn 2.1
    và 2.2) trước, cụm gameplay/trình diễn phân tiếp sau khi hai line chốt.
+   → **Đã có phương án tại §7 (2026-12-01); phần thuộc line Windows chờ
+   line Windows xác nhận.**
 2. **Số N.** Range của line VM là N2449–N2999 (AGENTS.md), đã dùng tới
    N2500 → còn ~499 số. 4.785 method không thể 1 method = 1 slice trong
    range này. Cần quyết một trong hai: (a) bundle nhiều method cùng class
    vào một slice (có tiền lệ bundle) và/hoặc (b) mở range số mới cho scope
    này. Line VM KHÔNG tự lấy số N3000+ của line Windows.
+   → **Đã chốt tại §7 (2026-12-01): chỉ dùng (a) bundle, KHÔNG mở range
+   mới, KHÔNG lấy N3000+.**
 3. **Chính sách method thuần trình diễn.** ui/dialogs + ui/fragments +
    editor + graphics chiếm ~967 method; một phần không có runtime state
    (chỉ dựng UI/vẽ). Cần quyết: port hết dạng state slice, hay đánh dấu
@@ -177,3 +181,62 @@ khi là flake port-7777 đã chứng minh bằng proof payload + chạy lại mo
 - Main thread là orchestrator duy nhất: cấp số, kiểm chứng, chạy gate
   (qua watchdog), commit, push. Agent làm slice không tự commit/push/launch
   gate.
+
+## 7. Phương án phân cụm + số N (user chốt 2026-12-01)
+
+Hai điểm §4.1 và §4.2 có phương án dưới đây. Nguyên tắc xuyên suốt:
+**không ảnh hưởng toàn cục** — không đổi scheme số chung, không lấy số của
+line Windows, không xẻ một class cho hai line.
+
+### 7.1 Số liệu theo cụm (kiểm chứng 2026-12-01)
+
+Đếm trực tiếp từ `c08_classified.json` (vòng 1, top-level) +
+`c08_inner_classified.json` (vòng 2, inner class), chỉ gồm các hạng mục
+việc thật (real-work + accessor-real-work + deferred). Tổng 6.451 khớp
+tổng việc thật C08 đã biết (4.834 + 1.617):
+
+| Cụm (package) | real-work | accessor | Tổng |
+| --- | ---: | ---: | ---: |
+| Core runtime (`core`, `ctype`, `content`, `gen`) | 280 | 111 | 391 |
+| Data/systems (`io`, `type`, `mod`, `net`, `service`, `maps`) | 831 | 377 | 1.208 |
+| Gameplay (`world`, `entities`, `ai`, `logic`, `game`, `input`) | 2.433 | 1.048 | 3.481 |
+| Presentation (`graphics`, `ui`, `editor`, `audio`) | 930 | 165 | 1.095 |
+| Platform/tools (`android`, `desktop`, `ios`, `server`, `tools`, `annotations`, `async`) | 197 | 79 | 276 |
+
+Định nghĩa cụm ở bảng này là căn cứ phân công tại §7.2; thứ tự ưu tiên
+trong cụm vẫn theo §3 giai đoạn 2 (phụ thuộc trước, trình diễn sau).
+
+### 7.2 Phân công đề xuất
+
+- **Line VM: core runtime (trọn 391) + data/systems (1.208)**, lấy theo
+  thứ tự `io` → `type` → `maps`/`service` → `mod`/`net`, tới đâu vừa trần
+  số thì thôi. Đây là hai cụm line VM đã bắt đầu làm trên thực tế
+  (Version, ContentLoader, World thuộc `core`; SaveFileReader thuộc `io`).
+- **Line Windows: gameplay (3.481)** — cụm lớn nhất; range N3000+ của line
+  Windows không có trần trên nên chứa được. Đây là ĐỀ XUẤT của line VM,
+  chờ line Windows xác nhận bằng văn bản mới coi là chốt.
+- **Presentation (1.095): gác C11** theo quyết định user 2026-11-30
+  (§4.3): method thuần trình diễn không có runtime state kiểm chứng được
+  thì loại khỏi C08, ghi danh sách rõ ràng.
+- **Platform/tools (276): gác kèm danh sách** như presentation — đây là
+  code nền tảng (android/desktop/ios/server) và tooling, không phải
+  runtime Godot.
+- **Nguyên class không xẻ đôi:** một class thuộc trọn một line (giữ đúng
+  quy tắc ownership 1 family = 1 file GD tại AGENTS.md).
+
+### 7.3 Số N: chỉ gộp (bundle), không mở range mới
+
+- Range line VM còn **444 số** tại thời điểm chốt (N2556–N2999; N2556
+  đang chạy gate). KHÔNG lấy N3000+, KHÔNG thêm dải số phụ, KHÔNG đổi
+  format key `N####` của ledger — ledger là SSOT chung của hai line, đổi
+  format là ảnh hưởng toàn cục thật sự. Số vẫn cấp tuần tự từ max ledger
+  như hiện tại.
+- **Gộp là điều kiện bắt buộc:** delegate/accessor gộp cả họ của một
+  class vào một slice (tiền lệ N1999 gộp `liquids()` + `liquid(String)`;
+  riêng ContentLoader còn ~20 delegate ≈ 2–3 slice thay vì ~20 số);
+  real-work nhỏ cùng class, cùng state file/frame thì gộp 2–3 method;
+  method nặng hoặc live-path vẫn 1 method = 1 slice.
+- Ước tính theo hệ số gộp đó: core + data ≈ **430–500 slice** — vừa sát
+  trần 444. Nếu mức gộp thực tế kém hơn ước tính, phần tràn là `mod`/`net`
+  ở cuối cụm data: chuyển nốt cho line Windows hoặc gác lại, KHÔNG phá
+  trần, KHÔNG tự mở range.
