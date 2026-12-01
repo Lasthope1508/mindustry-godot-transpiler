@@ -289,6 +289,37 @@ static func source_content_loader_get_names_by_state(type_ordinal: int, content_
 static func source_content_loader_block_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(1, id, content_map, temporary_mapper)
 
+# ContentLoader.item(String) (N2564, ContentLoader.java:304-306):
+#     public Item item(String name){
+#         return getByName(ContentType.item, name);
+#     }
+# A pure delegate into source_content_loader_get_by_name_state
+# (N2554) with the type ordinal fixed to 0 (item --
+# ContentType.java declares item=0, the first
+# declared constant). NO logic is copied: the
+# null-name guard, the null-map guard, the
+# block-only fallback and the map lookup all live in
+# the callee. If the callee changes, this delegate
+# follows it with no edit of its own -- the N2552
+# precedent (Version.isAtLeast(String) delegating
+# into N2548). TRAP (inherited name semantics):
+# name == null returns null before anything else; a
+# null per-type map returns null; the legacy-name
+# fallback applies ONLY when type ==
+# ContentType.block -- here the type is always
+# item, so the fallback NEVER applies (unlike
+# block(String), where it always applies); a name
+# absent from the fallback keeps itself, and a name
+# absent from the per-type map returns null. TRAP
+# (no fallback): "water" stays "water" and resolves
+# through the item map, never remapped to
+# "shallow-water". The `_string` suffix is
+# mandatory: item(int) (ContentLoader.java:300-302)
+# delegates into getByID and is a DIFFERENT method
+# -- it is TWIN-PENDING via N1468, NOT ported here.
+static func source_content_loader_item_string_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
+	return source_content_loader_get_by_name_state(0, name, name_map, fallback_map)
+
 # ContentLoader.liquid(int) (N2562, ContentLoader.java:312-314):
 #     public Liquid liquid(int id){
 #         return getByID(ContentType.liquid, id);

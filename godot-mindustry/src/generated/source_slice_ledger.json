@@ -124204,6 +124204,38 @@
         "No modContentNameMap fallback (unlike getByName, N2554): unit(int) goes through getByID, which never consults the legacy-name table -- a legacy unit name has no meaning here, only the numeric id matters. The proof drives ids only, never names.",
         "ContentLoader.unit(int) Windows Godot proof -- debt in GOAL.md section 5: the N2563 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2564": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_class": "mindustry.core.ContentLoader",
+      "java_method": "ContentLoader.item(String)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_item_string_state",
+      "exact_exprs": [
+        "    public Item item(String name){",
+        "        return getByName(ContentType.item, name);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_content_loader_item_string_state_input.name",
+        "source_content_loader_item_string_state_input.name_map",
+        "source_content_loader_item_string_state_input.fallback_map",
+        "source_content_loader_item_string_state_result.content"
+      ],
+      "tests": [
+        "test_c08_content_loader_item_string_registration",
+        "test_all_c08_content_loader_item_string_input_evidence_is_exact",
+        "test_content_loader_item_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_item_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderItemStringProof",
+      "deferred_exprs": [
+        "Pure delegate into N2554 (ContentLoader.java:305): `return getByName(ContentType.item, name);` -- NO logic is copied into this slice. The null-name guard, the null-map guard, the block-only fallback and the map lookup all live in source_content_loader_get_by_name_state (N2554, SourceContentRegistryRuntimeState.gd). If the callee changes, this delegate follows it with no edit of its own.",
+        "Type fixed to ContentType.item, ordinal 0 (ContentLoader.java:305, `getByName(ContentType.item, name)`; ctype/ContentType.java declares item=0, the first declared constant): the GD function passes the literal 0 to the callee, never a type parameter. The proof pins that \"copper\" resolves to the first ITEM (\"copper\"), not the first block (\"stone-wall\") or the first liquid (\"water\").",
+        "Name semantics are inherited whole from the callee N2554 (ContentLoader.java:228-240): name == null returns null before anything else; a null per-type map returns null in its own branch after the name check; a name absent from the per-type map returns null (ObjectMap.get default). This slice adds no branch of its own; the proof drives the delegate through every callee branch.",
+        "No block fallback for item (ContentLoader.java:235-237): the legacy-name fallback `if(type == ContentType.block){ name = SaveVersion.modContentNameMap.get(name, name); }` applies ONLY when type == ContentType.block (ordinal 1) -- here the type is always item, so the fallback NEVER applies (unlike block(String), where it always applies). A name absent from the fallback table keeps itself (get(name, name) never returns null) and is looked up unchanged. The proof pins that \"water\" stays \"water\" and resolves through the item map, never remapped to \"shallow-water\".",
+        "ContentLoader.item(String) Windows Godot proof -- debt in GOAL.md section 5: the N2564 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1
