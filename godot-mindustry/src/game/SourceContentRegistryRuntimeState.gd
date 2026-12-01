@@ -289,6 +289,35 @@ static func source_content_loader_get_names_by_state(type_ordinal: int, content_
 static func source_content_loader_block_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(1, id, content_map, temporary_mapper)
 
+# ContentLoader.liquid(int) (N2562, ContentLoader.java:312-314):
+#     public Liquid liquid(int id){
+#         return getByID(ContentType.liquid, id);
+#     }
+# A pure delegate into source_content_loader_get_by_id_state
+# (N2551) with the type ordinal fixed to 4 (liquid --
+# ContentType.java declares item=0, block=1,
+# mech_UNUSED=2, bullet=3, liquid=4, the fifth
+# declared constant). NO logic is copied: the
+# mapper activation triple-condition, the fallback to
+# contentMap[4][0] (default ID 0) and the negative-id
+# null all live in the callee. If the callee changes,
+# this delegate follows it with no edit of its own --
+# the N2552 precedent (Version.isAtLeast(String)
+# delegating into N2548). TRAP (inherited id
+# semantics): normal branch -- id < 0 or id >= size
+# returns null; mapper branch -- id < 0 returns null,
+# an id past the mapped length OR a null mapped
+# element returns contentMap[4][0], NOT null. TRAP
+# (no name fallback): liquid(int) goes through
+# getByID, which never consults the legacy-name
+# modContentNameMap that getByName (N2554) uses --
+# only the numeric id matters. The `_int` suffix is
+# mandatory: liquid(String) (ContentLoader.java:316-318)
+# delegates into getByName and was already ported,
+# bundled, inside N1999 (liquids() + liquid(String)).
+static func source_content_loader_liquid_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
+	return source_content_loader_get_by_id_state(4, id, content_map, temporary_mapper)
+
 const source_content_registry_source_text_state := preload("res://src/game/SourceContentRegistrySourceTextState.gd")
 const CONTENT_CATALOG_SCRIPT := source_content_registry_source_text_state.CONTENT_CATALOG_SCRIPT
 const CONTENT_REGISTRY := source_content_registry_source_text_state.CONTENT_REGISTRY
