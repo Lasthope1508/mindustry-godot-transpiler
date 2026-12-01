@@ -84190,6 +84190,41 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderGetByProof",
       "rule": "Source-backed ContentLoader.getBy(ContentType) state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_block_int_state": {
+      "status": "active",
+      "source_slice": "N2559",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.block(int)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_content_loader_block_int_state_input.id"
+        },
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_block_int_state_input.content_map"
+        },
+        {
+          "name": "temporary_mapper",
+          "type": "Array",
+          "schema": "source_content_loader_block_int_state_input.temporary_mapper"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content"
+      ],
+      "tests": [
+        "test_c08_content_loader_block_int_registration",
+        "test_all_c08_content_loader_block_int_input_evidence_is_exact",
+        "test_content_loader_block_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_block_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBlockIntProof",
+      "rule": "Source-backed ContentLoader.block(int) state from ContentLoader.java."
     }
   },
   "policy": {

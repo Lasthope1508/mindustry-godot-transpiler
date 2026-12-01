@@ -233,6 +233,33 @@ static func source_content_loader_get_by_id_state(type_ordinal: int, id: int, co
 static func source_content_loader_get_by_state(type_ordinal: int, content_map: Array) -> Dictionary:
 	return {"contents": content_map[type_ordinal]}
 
+# ContentLoader.block(int) (N2559, ContentLoader.java:288-290):
+#     public Block block(int id){
+#         return getByID(ContentType.block, id);
+#     }
+# A pure delegate into source_content_loader_get_by_id_state
+# (N2551) with the type ordinal fixed to 1 (block --
+# ContentType.java declares item=0, block=1, the
+# second declared constant). NO logic is copied: the
+# mapper activation triple-condition, the fallback to
+# contentMap[1][0] (default ID 0) and the negative-id
+# null all live in the callee. If the callee changes,
+# this delegate follows it with no edit of its own --
+# the N2552 precedent (Version.isAtLeast(String)
+# delegating into N2548). TRAP (inherited id
+# semantics): normal branch -- id < 0 or id >= size
+# returns null; mapper branch -- id < 0 returns null,
+# an id past the mapped length OR a null mapped
+# element returns contentMap[1][0], NOT null. TRAP
+# (no name fallback): block(int) goes through
+# getByID, which never consults the legacy-name
+# modContentNameMap that getByName (N2554) uses --
+# only the numeric id matters. The `_int` suffix is
+# mandatory: block(String) (ContentLoader.java:292-294)
+# delegates into getByName and is a separate slot.
+static func source_content_loader_block_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
+	return source_content_loader_get_by_id_state(1, id, content_map, temporary_mapper)
+
 const source_content_registry_source_text_state := preload("res://src/game/SourceContentRegistrySourceTextState.gd")
 const CONTENT_CATALOG_SCRIPT := source_content_registry_source_text_state.CONTENT_CATALOG_SCRIPT
 const CONTENT_REGISTRY := source_content_registry_source_text_state.CONTENT_REGISTRY
