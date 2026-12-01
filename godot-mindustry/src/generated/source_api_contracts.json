@@ -84225,6 +84225,36 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderBlockIntProof",
       "rule": "Source-backed ContentLoader.block(int) state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_get_names_by_state": {
+      "status": "active",
+      "source_slice": "N2560",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.getNamesBy(ContentType)",
+      "params": [
+        {
+          "name": "type_ordinal",
+          "type": "int",
+          "schema": "source_content_loader_get_names_by_state_input.type_ordinal"
+        },
+        {
+          "name": "content_name_map",
+          "type": "Array",
+          "schema": "source_content_loader_get_names_by_state_input.content_name_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "names"
+      ],
+      "tests": [
+        "test_c08_content_loader_get_names_by_registration",
+        "test_all_c08_content_loader_get_names_by_input_evidence_is_exact",
+        "test_content_loader_get_names_by_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_names_by"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetNamesByProof",
+      "rule": "Source-backed ContentLoader.getNamesBy(ContentType) state from ContentLoader.java."
     }
   },
   "policy": {

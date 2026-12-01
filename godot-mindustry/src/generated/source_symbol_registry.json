@@ -193368,6 +193368,54 @@
         "test_reference_graph_and_actual_c08_content_loader_block_int"
       ],
       "runtime_proof": "/root/C08ContentLoaderBlockIntProof"
+    },
+    "source_content_loader_get_names_by_state_input.type_ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_get_names_by_state",
+      "godot_symbol": "source_content_loader_get_names_by_state_input.type_ordinal",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.getNamesBy(ContentType)",
+      "java_expr": "        return (ObjectMap<String, T>)contentNameMap[type.ordinal()];",
+      "rule": "The ContentType ordinal selecting the content name map (ContentLoader.java:266, `type.ordinal()` indexes contentNameMap; ordinals follow the ContentType declaration order in ctype/ContentType.java -- item=0, block=1, bullet=3, liquid=4, unit=6, team=15 -- and are passed here as a plain int, never inferred).",
+      "tests": [
+        "test_c08_content_loader_get_names_by_registration",
+        "test_all_c08_content_loader_get_names_by_input_evidence_is_exact",
+        "test_content_loader_get_names_by_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_names_by"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetNamesByProof"
+    },
+    "source_content_loader_get_names_by_state_input.content_name_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_get_names_by_state",
+      "godot_symbol": "source_content_loader_get_names_by_state_input.content_name_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.getNamesBy(ContentType)",
+      "java_expr": "    private ObjectMap<String, MappableContent>[] contentNameMap = new ObjectMap[ContentType.all.length];",
+      "rule": "The full contentNameMap (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()); each entry is a Dictionary name -> content identifier (strings) for that type, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot.",
+      "tests": [
+        "test_c08_content_loader_get_names_by_registration",
+        "test_all_c08_content_loader_get_names_by_input_evidence_is_exact",
+        "test_content_loader_get_names_by_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_names_by"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetNamesByProof"
+    },
+    "source_content_loader_get_names_by_state_result.names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_get_names_by_state",
+      "godot_symbol": "source_content_loader_get_names_by_state_result.names",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.getNamesBy(ContentType)",
+      "java_expr": "        return (ObjectMap<String, T>)contentNameMap[type.ordinal()];",
+      "rule": "The name map for the selected type (ContentLoader.java:265-267, the whole method: the Dictionary of content names for that type, or null when the per-type slot is absent -- the ObjectMap itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_get_names_by_registration",
+        "test_all_c08_content_loader_get_names_by_input_evidence_is_exact",
+        "test_content_loader_get_names_by_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_names_by"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetNamesByProof"
     }
   },
   "version": 1

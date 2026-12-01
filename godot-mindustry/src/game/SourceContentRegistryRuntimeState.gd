@@ -233,6 +233,35 @@ static func source_content_loader_get_by_id_state(type_ordinal: int, id: int, co
 static func source_content_loader_get_by_state(type_ordinal: int, content_map: Array) -> Dictionary:
 	return {"contents": content_map[type_ordinal]}
 
+# ContentLoader.getNamesBy(ContentType) (N2560, ContentLoader.java:265-267):
+#     public <T extends Content> ObjectMap<String, T> getNamesBy(ContentType type){
+#         return (ObjectMap<String, T>)contentNameMap[type.ordinal()];
+#     }
+# A pure passthrough on the frame: content_name_map
+# is the full contentNameMap (ContentLoader.java:28,
+# ObjectMap<String, MappableContent>[] indexed by
+# ContentType.ordinal()), each entry a Dictionary
+# name -> content identifier (strings) for that
+# type, or null when the per-type map is absent.
+# The returned ObjectMap is the element itself
+# (passthrough -- Java returns the reference, not
+# a copy), so the frame returns the input Dictionary
+# as-is. TRAP (no bounds-check): an ordinal outside
+# the array is a Java ArrayIndexOutOfBounds, NOT
+# null -- the GD function keeps no guard. TRAP
+# (alias): the returned Dictionary is the frame
+# entry itself -- mutating it mutates the frame.
+# TRAP (null slot): the ctor allocates the array
+# but a slot stays null until that type is loaded
+# (which is why getByName guards it in N2554);
+# getNamesBy returns the null through. ContentType
+# ordinals follow the declaration order in
+# ctype/ContentType.java (item=0, block=1, bullet=3,
+# liquid=4, unit=6, team=15) and are passed here as
+# a plain int, never inferred.
+static func source_content_loader_get_names_by_state(type_ordinal: int, content_name_map: Array) -> Dictionary:
+	return {"names": content_name_map[type_ordinal]}
+
 # ContentLoader.block(int) (N2559, ContentLoader.java:288-290):
 #     public Block block(int id){
 #         return getByID(ContentType.block, id);
