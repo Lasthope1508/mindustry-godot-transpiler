@@ -123952,6 +123952,37 @@
         "Global map, no type distinction (ContentLoader.java:30): `private ObjectMap<String, MappableContent> nameMap` holds every content type in one map, unlike the per-type contentNameMap (ContentLoader.java:28) indexed by ContentType.ordinal() -- a block name and an item name both resolve through the same lookup. The GD function takes no type ordinal, pinned by the proof (cross-type lookup in one map).",
         "ContentLoader.byName(String) Windows Godot proof -- debt in GOAL.md section 5: the N2555 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2556": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_class": "mindustry.core.World",
+      "java_method": "World.unconv(float)",
+      "godot_owner": "SourceWorldState.source_world_unconv_state",
+      "exact_exprs": [
+        "    public static float unconv(float coord){",
+        "        return coord * tilesize;",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_world_unconv_state_input.coord",
+        "source_world_unconv_state_input.tilesize",
+        "source_world_unconv_state_result.world_coord"
+      ],
+      "tests": [
+        "test_c08_world_unconv_registration",
+        "test_all_c08_world_unconv_input_evidence_is_exact",
+        "test_world_unconv_state",
+        "test_reference_graph_and_actual_c08_world_unconv"
+      ],
+      "runtime_proof": "/root/C08WorldUnconvProof",
+      "deferred_exprs": [
+        "Float32 vs float64 (World.java:171): `return coord * tilesize;` -- Java computes in float32 (coord is float, tilesize is the int constant Vars.tilesize = 8, Vars.java:135) while GDScript float is 64-bit; the pure function adds NO rounding epsilon (the N2293 sense / Radar read-write precedent). The GD function keeps the plain product, pinned by the proof (float32-safe values round-trip exactly, the inexact value 0.1 is checked with is_equal_approx).",
+        "Zero sign (World.java:171, Godot 4.6.2 trap): -0.0 * tilesize stays -0.0 in IEEE, so a negative-zero coord must come back negative-zero -- the proof generates -0.0 by runtime negation, never a -0.0 literal (float zero constants in one script take the sign of the first zero constant in the file), pinned by the proof (a reciprocal check: 1.0 / -0.0 is -inf, 1.0 / +0.0 is +inf).",
+        "tilesize is a precomputed input (World.java:28, Vars.java:135): `import static mindustry.Vars.*;` brings in `public static final int tilesize = 8` -- the GD function takes tilesize as a float input, not a hard-coded 8, pinned by the proof (a tilesize of 16.0 scales 1.5 to 24.0, a tilesize of 4.0 scales 2.0 to 8.0).",
+        "conv is NOT this slice (World.java:165-167): `return coord / tilesize;` -- World.conv(float), the divide direction of the pair, is a twin of N638/N1078/N2284/N2293 (its decl and return are their exact_exprs) and needs a separate twin-register approval; World.toTile(float) (World.java:174-176) is likewise a twin of N918/N1401-N1404. unconv is the multiply direction, a separate method, and neither conv nor toTile is ported here.",
+        "World.unconv(float) Windows Godot proof -- debt in GOAL.md section 5: the N2556 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

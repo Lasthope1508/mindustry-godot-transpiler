@@ -84095,6 +84095,36 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderByNameProof",
       "rule": "Source-backed ContentLoader.byName(String) state from ContentLoader.java."
+    },
+    "SourceWorldState.source_world_unconv_state": {
+      "status": "active",
+      "source_slice": "N2556",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.unconv(float)",
+      "params": [
+        {
+          "name": "coord",
+          "type": "float",
+          "schema": "source_world_unconv_state_input.coord"
+        },
+        {
+          "name": "tilesize",
+          "type": "float",
+          "schema": "source_world_unconv_state_input.tilesize"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "world_coord"
+      ],
+      "tests": [
+        "test_c08_world_unconv_registration",
+        "test_all_c08_world_unconv_input_evidence_is_exact",
+        "test_world_unconv_state",
+        "test_reference_graph_and_actual_c08_world_unconv"
+      ],
+      "runtime_proof": "/root/C08WorldUnconvProof",
+      "rule": "Source-backed World.unconv(float) state from World.java."
     }
   },
   "policy": {

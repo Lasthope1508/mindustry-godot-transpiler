@@ -266890,6 +266890,54 @@
       },
       "runtime_proof": "/root/C08ContentLoaderByNameProof",
       "rule": "Source-backed ContentLoader.byName(String) state from ContentLoader.java."
+    },
+    "source_world_unconv_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_unconv_state",
+      "source_slice": "N2556",
+      "keys": {
+        "coord": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public static float unconv(float coord){",
+          "rule": "The tile coordinate to convert (World.java:170, the `coord` parameter; a float, converted to world coordinates by multiplying by tilesize).",
+          "used_by": [
+            "SourceWorldState.source_world_unconv_state"
+          ]
+        },
+        "tilesize": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/Vars.java",
+          "java_expr": "    public static final int tilesize = 8;",
+          "rule": "The tile size in world units (Vars.java:135, `public static final int tilesize = 8`, reached via `import static mindustry.Vars.*` in World.java:28): a precomputed float input, not hard-coded -- the frame model of the Vars constant.",
+          "used_by": [
+            "SourceWorldState.source_world_unconv_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldUnconvProof",
+      "rule": "Source-backed World.unconv(float) state from World.java."
+    },
+    "source_world_unconv_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_unconv_state",
+      "source_slice": "N2556",
+      "keys": {
+        "world_coord": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return coord * tilesize;",
+          "rule": "The world coordinate (World.java:171, the whole method: coord * tilesize, a float -- the product, with no rounding epsilon, per the float32/float64 precedent).",
+          "used_by": [
+            "SourceWorldState.source_world_unconv_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldUnconvProof",
+      "rule": "Source-backed World.unconv(float) state from World.java."
     }
   },
   "version": 1
