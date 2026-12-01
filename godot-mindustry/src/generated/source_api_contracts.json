@@ -84160,6 +84160,36 @@
       ],
       "runtime_proof": "/root/C08WorldPackArrayProof",
       "rule": "Source-backed World.packArray(int, int) state from World.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_get_by_state": {
+      "status": "active",
+      "source_slice": "N2558",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.getBy(ContentType)",
+      "params": [
+        {
+          "name": "type_ordinal",
+          "type": "int",
+          "schema": "source_content_loader_get_by_state_input.type_ordinal"
+        },
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_get_by_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_get_by_registration",
+        "test_all_c08_content_loader_get_by_input_evidence_is_exact",
+        "test_content_loader_get_by_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_by"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetByProof",
+      "rule": "Source-backed ContentLoader.getBy(ContentType) state from ContentLoader.java."
     }
   },
   "policy": {

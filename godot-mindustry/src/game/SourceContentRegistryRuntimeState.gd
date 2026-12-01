@@ -210,6 +210,29 @@ static func source_content_loader_get_by_id_state(type_ordinal: int, id: int, co
 		return {"content": null}
 	return {"content": contents[id]}
 
+# ContentLoader.getBy(ContentType) (N2558, ContentLoader.java:261-263):
+#     public <T extends Content> Seq<T> getBy(ContentType type){
+#         return (Seq<T>)contentMap[type.ordinal()];
+#     }
+# A pure passthrough on the frame: content_map is the full
+# contentMap (ContentLoader.java:29, Seq<Content>[]
+# indexed by ContentType.ordinal()), each entry an
+# Array of content identifiers (strings) for that
+# type in id order. The returned Seq is the element
+# itself (passthrough -- Java returns the reference,
+# not a copy), so the frame returns the input Array
+# as-is. TRAP (no bounds-check): an ordinal outside
+# the array is a Java ArrayIndexOutOfBounds, NOT
+# null -- the GD function keeps no guard. TRAP
+# (alias): the returned Array is the frame entry
+# itself -- mutating it mutates the frame.
+# ContentType ordinals follow the declaration order
+# in ctype/ContentType.java (item=0, block=1,
+# bullet=3, liquid=4, unit=6, team=15) and are
+# passed here as a plain int, never inferred.
+static func source_content_loader_get_by_state(type_ordinal: int, content_map: Array) -> Dictionary:
+	return {"contents": content_map[type_ordinal]}
+
 const source_content_registry_source_text_state := preload("res://src/game/SourceContentRegistrySourceTextState.gd")
 const CONTENT_CATALOG_SCRIPT := source_content_registry_source_text_state.CONTENT_CATALOG_SCRIPT
 const CONTENT_REGISTRY := source_content_registry_source_text_state.CONTENT_REGISTRY

@@ -193256,6 +193256,54 @@
         "test_reference_graph_and_actual_c08_world_pack_array"
       ],
       "runtime_proof": "/root/C08WorldPackArrayProof"
+    },
+    "source_content_loader_get_by_state_input.type_ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_get_by_state",
+      "godot_symbol": "source_content_loader_get_by_state_input.type_ordinal",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.getBy(ContentType)",
+      "java_expr": "        return (Seq<T>)contentMap[type.ordinal()];",
+      "rule": "The ContentType ordinal selecting the content list (ContentLoader.java:262, `type.ordinal()` indexes contentMap; ordinals follow the ContentType declaration order in ctype/ContentType.java -- item=0, block=1, bullet=3, liquid=4, unit=6, team=15 -- and are passed here as a plain int, never inferred).",
+      "tests": [
+        "test_c08_content_loader_get_by_registration",
+        "test_all_c08_content_loader_get_by_input_evidence_is_exact",
+        "test_content_loader_get_by_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_by"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetByProof"
+    },
+    "source_content_loader_get_by_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_get_by_state",
+      "godot_symbol": "source_content_loader_get_by_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.getBy(ContentType)",
+      "java_expr": "        return (Seq<T>)contentMap[type.ordinal()];",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq.",
+      "tests": [
+        "test_c08_content_loader_get_by_registration",
+        "test_all_c08_content_loader_get_by_input_evidence_is_exact",
+        "test_content_loader_get_by_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_by"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetByProof"
+    },
+    "source_content_loader_get_by_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_get_by_state",
+      "godot_symbol": "source_content_loader_get_by_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.getBy(ContentType)",
+      "java_expr": "        return (Seq<T>)contentMap[type.ordinal()];",
+      "rule": "The Seq for the selected type (ContentLoader.java:261-263, the whole method: the Array of content identifiers for that type, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_get_by_registration",
+        "test_all_c08_content_loader_get_by_input_evidence_is_exact",
+        "test_content_loader_get_by_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_by"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetByProof"
     }
   },
   "version": 1
