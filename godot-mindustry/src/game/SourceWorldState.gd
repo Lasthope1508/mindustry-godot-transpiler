@@ -23,3 +23,31 @@
 # N638/N1078/N2284/N2293 and is NOT ported here.
 static func source_world_unconv_state(coord: float, tilesize: float) -> Dictionary:
 	return {"world_coord": float(coord * tilesize)}
+
+# World.packArray(int, int) (N2557, World.java:178-180):
+#     public int packArray(int x, int y){
+#         return x + y * tiles.width;
+#     }
+# A single pure row-major index: the flat index of
+# tile (x, y) in a map whose width is tiles.width.
+# tiles.width is the Tiles field (Tiles.java:13,
+# `public final int width, height;`, reached via
+# the World.tiles field at World.java:33), passed
+# in as a precomputed int input, not hard-coded.
+# TRAP (expression order): Java evaluates
+# `y * tiles.width` before adding `x` -- the GD
+# function keeps the plain expression verbatim.
+# TRAP (int32 overflow): Java int arithmetic wraps
+# on overflow while GDScript int is 64-bit -- the
+# function adds NO wrap emulation, and the proof
+# pins only values inside the int32 range. TRAP
+# (no clamp): a negative x or y computes straight
+# through -- Java does no bounds or null check.
+# This is a flat index, the row-major partner of
+# Tiles.geti -- not a coordinate. This slice is
+# CLEAN -- conv (World.java:165-167) is a twin of
+# N638/N1078/N2284/N2293 and toTile
+# (World.java:174-176) is a twin of
+# N918/N1401-N1404; neither is ported here.
+static func source_world_pack_array_state(x: int, y: int, tiles_width: int) -> Dictionary:
+	return {"index": x + y * tiles_width}

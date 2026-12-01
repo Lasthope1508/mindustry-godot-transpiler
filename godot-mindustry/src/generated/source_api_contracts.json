@@ -84125,6 +84125,41 @@
       ],
       "runtime_proof": "/root/C08WorldUnconvProof",
       "rule": "Source-backed World.unconv(float) state from World.java."
+    },
+    "SourceWorldState.source_world_pack_array_state": {
+      "status": "active",
+      "source_slice": "N2557",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.packArray(int, int)",
+      "params": [
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_pack_array_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_pack_array_state_input.y"
+        },
+        {
+          "name": "tiles_width",
+          "type": "int",
+          "schema": "source_world_pack_array_state_input.tiles_width"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "index"
+      ],
+      "tests": [
+        "test_c08_world_pack_array_registration",
+        "test_all_c08_world_pack_array_input_evidence_is_exact",
+        "test_world_pack_array_state",
+        "test_reference_graph_and_actual_c08_world_pack_array"
+      ],
+      "runtime_proof": "/root/C08WorldPackArrayProof",
+      "rule": "Source-backed World.packArray(int, int) state from World.java."
     }
   },
   "policy": {

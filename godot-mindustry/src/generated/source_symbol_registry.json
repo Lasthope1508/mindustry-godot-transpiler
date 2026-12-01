@@ -193192,6 +193192,70 @@
         "test_reference_graph_and_actual_c08_world_unconv"
       ],
       "runtime_proof": "/root/C08WorldUnconvProof"
+    },
+    "source_world_pack_array_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_pack_array_state",
+      "godot_symbol": "source_world_pack_array_state_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.packArray(int, int)",
+      "java_expr": "    public int packArray(int x, int y){",
+      "rule": "The tile x coordinate to index (World.java:178, the `x` parameter; an int, the column of the tile).",
+      "tests": [
+        "test_c08_world_pack_array_registration",
+        "test_all_c08_world_pack_array_input_evidence_is_exact",
+        "test_world_pack_array_state",
+        "test_reference_graph_and_actual_c08_world_pack_array"
+      ],
+      "runtime_proof": "/root/C08WorldPackArrayProof"
+    },
+    "source_world_pack_array_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_pack_array_state",
+      "godot_symbol": "source_world_pack_array_state_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.packArray(int, int)",
+      "java_expr": "    public int packArray(int x, int y){",
+      "rule": "The tile y coordinate to index (World.java:178, the `y` parameter; an int, the row of the tile).",
+      "tests": [
+        "test_c08_world_pack_array_registration",
+        "test_all_c08_world_pack_array_input_evidence_is_exact",
+        "test_world_pack_array_state",
+        "test_reference_graph_and_actual_c08_world_pack_array"
+      ],
+      "runtime_proof": "/root/C08WorldPackArrayProof"
+    },
+    "source_world_pack_array_state_input.tiles_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_pack_array_state",
+      "godot_symbol": "source_world_pack_array_state_input.tiles_width",
+      "java_source": "core/src/mindustry/world/Tiles.java",
+      "java_method": "World.packArray(int, int)",
+      "java_expr": "    public final int width, height;",
+      "rule": "The map width in tiles (Tiles.java:13, `public final int width, height;`, reached via the World.tiles field at World.java:33): a precomputed int input, not hard-coded -- the frame model of the Tiles width.",
+      "tests": [
+        "test_c08_world_pack_array_registration",
+        "test_all_c08_world_pack_array_input_evidence_is_exact",
+        "test_world_pack_array_state",
+        "test_reference_graph_and_actual_c08_world_pack_array"
+      ],
+      "runtime_proof": "/root/C08WorldPackArrayProof"
+    },
+    "source_world_pack_array_state_result.index": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_pack_array_state",
+      "godot_symbol": "source_world_pack_array_state_result.index",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.packArray(int, int)",
+      "java_expr": "        return x + y * tiles.width;",
+      "rule": "The flat row-major index (World.java:179, the whole method: x + y * tiles.width, an int -- the plain expression, with no clamp and no wrap emulation, per the int32 precedent).",
+      "tests": [
+        "test_c08_world_pack_array_registration",
+        "test_all_c08_world_pack_array_input_evidence_is_exact",
+        "test_world_pack_array_state",
+        "test_reference_graph_and_actual_c08_world_pack_array"
+      ],
+      "runtime_proof": "/root/C08WorldPackArrayProof"
     }
   },
   "version": 1

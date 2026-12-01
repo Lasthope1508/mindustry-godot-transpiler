@@ -123983,6 +123983,38 @@
         "conv is NOT this slice (World.java:165-167): `return coord / tilesize;` -- World.conv(float), the divide direction of the pair, is a twin of N638/N1078/N2284/N2293 (its decl and return are their exact_exprs) and needs a separate twin-register approval; World.toTile(float) (World.java:174-176) is likewise a twin of N918/N1401-N1404. unconv is the multiply direction, a separate method, and neither conv nor toTile is ported here.",
         "World.unconv(float) Windows Godot proof -- debt in GOAL.md section 5: the N2556 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2557": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_class": "mindustry.core.World",
+      "java_method": "World.packArray(int, int)",
+      "godot_owner": "SourceWorldState.source_world_pack_array_state",
+      "exact_exprs": [
+        "    public int packArray(int x, int y){",
+        "        return x + y * tiles.width;",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_world_pack_array_state_input.x",
+        "source_world_pack_array_state_input.y",
+        "source_world_pack_array_state_input.tiles_width",
+        "source_world_pack_array_state_result.index"
+      ],
+      "tests": [
+        "test_c08_world_pack_array_registration",
+        "test_all_c08_world_pack_array_input_evidence_is_exact",
+        "test_world_pack_array_state",
+        "test_reference_graph_and_actual_c08_world_pack_array"
+      ],
+      "runtime_proof": "/root/C08WorldPackArrayProof",
+      "deferred_exprs": [
+        "Expression order (World.java:179): `return x + y * tiles.width;` -- Java evaluates `y * tiles.width` before adding `x`; the GD function keeps the plain expression verbatim, pinned by the proof (a case that separates `x + y * width` from `(x + y) * width` and from `x * y + width`).",
+        "int32 overflow (World.java:179): Java int arithmetic wraps on overflow while GDScript int is 64-bit; the pure function adds NO wrap emulation (nothing in the Java source says what happens past the int32 range, and no behavior is invented). The proof pins only values inside the int32 range, including the boundary (0, 214748364, 10) -> 2147483640 and (2147483647, 0, 10) -> 2147483647.",
+        "No clamp (World.java:179): a negative x or y computes straight through -- Java does no bounds or null check, so the proof pins (-1, -1, 10) -> -11 and (-5, 2, 10) -> 15.",
+        "tiles.width is a precomputed input (World.java:33, Tiles.java:13): the World.tiles field is `public Tiles tiles = new Tiles(0, 0);` and Tiles.width is `public final int width, height;` -- the GD function takes tiles_width as an int input, not a hard-coded width, pinned by the proof (the same (x, y) indexes differently at width 5 and width 10).",
+        "World.packArray(int, int) Windows Godot proof -- debt in GOAL.md section 5: the N2557 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

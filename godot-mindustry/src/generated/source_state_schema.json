@@ -266938,6 +266938,64 @@
       },
       "runtime_proof": "/root/C08WorldUnconvProof",
       "rule": "Source-backed World.unconv(float) state from World.java."
+    },
+    "source_world_pack_array_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_pack_array_state",
+      "source_slice": "N2557",
+      "keys": {
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public int packArray(int x, int y){",
+          "rule": "The tile x coordinate to index (World.java:178, the `x` parameter; an int, the column of the tile).",
+          "used_by": [
+            "SourceWorldState.source_world_pack_array_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public int packArray(int x, int y){",
+          "rule": "The tile y coordinate to index (World.java:178, the `y` parameter; an int, the row of the tile).",
+          "used_by": [
+            "SourceWorldState.source_world_pack_array_state"
+          ]
+        },
+        "tiles_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/Tiles.java",
+          "java_expr": "    public final int width, height;",
+          "rule": "The map width in tiles (Tiles.java:13, `public final int width, height;`, reached via the World.tiles field at World.java:33): a precomputed int input, not hard-coded -- the frame model of the Tiles width.",
+          "used_by": [
+            "SourceWorldState.source_world_pack_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldPackArrayProof",
+      "rule": "Source-backed World.packArray(int, int) state from World.java."
+    },
+    "source_world_pack_array_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_pack_array_state",
+      "source_slice": "N2557",
+      "keys": {
+        "index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return x + y * tiles.width;",
+          "rule": "The flat row-major index (World.java:179, the whole method: x + y * tiles.width, an int -- the plain expression, with no clamp and no wrap emulation, per the int32 precedent).",
+          "used_by": [
+            "SourceWorldState.source_world_pack_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldPackArrayProof",
+      "rule": "Source-backed World.packArray(int, int) state from World.java."
     }
   },
   "version": 1
