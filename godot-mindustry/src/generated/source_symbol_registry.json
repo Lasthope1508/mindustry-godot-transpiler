@@ -193416,6 +193416,54 @@
         "test_reference_graph_and_actual_c08_content_loader_get_names_by"
       ],
       "runtime_proof": "/root/C08ContentLoaderGetNamesByProof"
+    },
+    "source_save_file_reader_map_fallback_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveFileReaderState.source_save_file_reader_map_fallback_state",
+      "godot_symbol": "source_save_file_reader_map_fallback_state_input.name",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.mapFallback(String)",
+      "java_expr": "        return fallback.get(name, name);",
+      "rule": "The legacy content name to map (SaveFileReader.java:84, `fallback.get(name, name)` -- the lookup key; a name absent from the table is returned unchanged, never null).",
+      "tests": [
+        "test_c08_save_file_reader_map_fallback_registration",
+        "test_all_c08_save_file_reader_map_fallback_input_evidence_is_exact",
+        "test_save_file_reader_map_fallback_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_map_fallback"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderMapFallbackProof"
+    },
+    "source_save_file_reader_map_fallback_state_input.fallback": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveFileReaderState.source_save_file_reader_map_fallback_state",
+      "godot_symbol": "source_save_file_reader_map_fallback_state_input.fallback",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.mapFallback(String)",
+      "java_expr": "    public static final ObjectMap<String, String> fallback = ObjectMap.of(",
+      "rule": "The full fallback table (SaveFileReader.java:11, `public static final ObjectMap<String, String> fallback = ObjectMap.of(...)`, the legacy unit-factory / mech-pad renames, NOT SaveVersion.modContentNameMap); the frame model of the static constant, passed in as a precomputed Dictionary.",
+      "tests": [
+        "test_c08_save_file_reader_map_fallback_registration",
+        "test_all_c08_save_file_reader_map_fallback_input_evidence_is_exact",
+        "test_save_file_reader_map_fallback_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_map_fallback"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderMapFallbackProof"
+    },
+    "source_save_file_reader_map_fallback_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveFileReaderState.source_save_file_reader_map_fallback_state",
+      "godot_symbol": "source_save_file_reader_map_fallback_state_result.name",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.mapFallback(String)",
+      "java_expr": "        return fallback.get(name, name);",
+      "rule": "The mapped name (SaveFileReader.java:83-85, the whole method: the renamed content name from the fallback table, or the input name itself when absent from the table).",
+      "tests": [
+        "test_c08_save_file_reader_map_fallback_registration",
+        "test_all_c08_save_file_reader_map_fallback_input_evidence_is_exact",
+        "test_save_file_reader_map_fallback_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_map_fallback"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderMapFallbackProof"
     }
   },
   "version": 1

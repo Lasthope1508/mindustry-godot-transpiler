@@ -124109,6 +124109,37 @@
         "Ordinal order is the ContentType declaration order (ctype/ContentType.java: item=0, block=1, bullet=3, liquid=4, unit=6, team=15 -- with mech_UNUSED=2, status=5, weather=7, sector=9, planet=13, unitCommand=16, unitStance=17) -- ordinals are passed here as a plain int, never inferred. The GD function keeps the ordinal as the index, pinned by the proof (item/block/liquid/unit ordinals each return their own name map).",
         "ContentLoader.getNamesBy(ContentType) Windows Godot proof -- debt in GOAL.md section 5: the N2560 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2561": {
+      "status": "done",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_class": "mindustry.io.SaveFileReader",
+      "java_method": "SaveFileReader.mapFallback(String)",
+      "godot_owner": "SourceSaveFileReaderState.source_save_file_reader_map_fallback_state",
+      "exact_exprs": [
+        "    public static String mapFallback(String name){",
+        "        return fallback.get(name, name);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_save_file_reader_map_fallback_state_input.name",
+        "source_save_file_reader_map_fallback_state_input.fallback",
+        "source_save_file_reader_map_fallback_state_result.name"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_map_fallback_registration",
+        "test_all_c08_save_file_reader_map_fallback_input_evidence_is_exact",
+        "test_save_file_reader_map_fallback_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_map_fallback"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderMapFallbackProof",
+      "deferred_exprs": [
+        "Absent name keeps its own name (SaveFileReader.java:84): `return fallback.get(name, name);` -- the default IS the name itself, so a name absent from the table is returned unchanged, never null, and there is no second fallback; pinned by the proof (unknown names and the empty name come back unchanged).",
+        "The fallback table is the legacy unit-factory / mech-pad table (SaveFileReader.java:11): `public static final ObjectMap<String, String> fallback = ObjectMap.of(` -- NOT SaveVersion.modContentNameMap (SaveFileReader.java:70, the block renames getByName uses in N2554); the two tables overlap on a few block names (\"water\" -> \"shallow-water\") but are different constants, pinned by the proof (legacy factory/pad pairs come from this table).",
+        "Static, no IOException (SaveFileReader.java:83): `public static String mapFallback(String name){` -- no instance state and no `throws IOException`, unlike every other SaveFileReader/SaveVersion method, which is stream IO; this is the only pure slot of the io cluster, and the cluster closes after it (draft C8-12 \u00a77.1).",
+        "name == null is NOT pinned by the proof (SaveFileReader.java:84): `return fallback.get(name, name);` -- Java `fallback.get(null, null)` returns null per ObjectMap semantics, and the limit is recorded here instead of driving a null through the GD function.",
+        "SaveFileReader.mapFallback(String) Windows Godot proof -- debt in GOAL.md section 5: the N2561 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

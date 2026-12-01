@@ -84255,6 +84255,36 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderGetNamesByProof",
       "rule": "Source-backed ContentLoader.getNamesBy(ContentType) state from ContentLoader.java."
+    },
+    "SourceSaveFileReaderState.source_save_file_reader_map_fallback_state": {
+      "status": "active",
+      "source_slice": "N2561",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.mapFallback(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_save_file_reader_map_fallback_state_input.name"
+        },
+        {
+          "name": "fallback",
+          "type": "Dictionary",
+          "schema": "source_save_file_reader_map_fallback_state_input.fallback"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "name"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_map_fallback_registration",
+        "test_all_c08_save_file_reader_map_fallback_input_evidence_is_exact",
+        "test_save_file_reader_map_fallback_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_map_fallback"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderMapFallbackProof",
+      "rule": "Source-backed SaveFileReader.mapFallback(String) state from SaveFileReader.java."
     }
   },
   "policy": {

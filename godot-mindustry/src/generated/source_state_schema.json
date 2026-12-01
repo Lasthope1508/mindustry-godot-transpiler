@@ -267150,6 +267150,54 @@
       },
       "runtime_proof": "/root/C08ContentLoaderGetNamesByProof",
       "rule": "Source-backed ContentLoader.getNamesBy(ContentType) state from ContentLoader.java."
+    },
+    "source_save_file_reader_map_fallback_state_input": {
+      "status": "active",
+      "owner": "SourceSaveFileReaderState.source_save_file_reader_map_fallback_state",
+      "source_slice": "N2561",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        return fallback.get(name, name);",
+          "rule": "The legacy content name to map (SaveFileReader.java:84, `fallback.get(name, name)` -- the lookup key; a name absent from the table is returned unchanged, never null).",
+          "used_by": [
+            "SourceSaveFileReaderState.source_save_file_reader_map_fallback_state"
+          ]
+        },
+        "fallback": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public static final ObjectMap<String, String> fallback = ObjectMap.of(",
+          "rule": "The full fallback table (SaveFileReader.java:11, `public static final ObjectMap<String, String> fallback = ObjectMap.of(...)`, the legacy unit-factory / mech-pad renames, NOT SaveVersion.modContentNameMap); the frame model of the static constant, passed in as a precomputed Dictionary.",
+          "used_by": [
+            "SourceSaveFileReaderState.source_save_file_reader_map_fallback_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderMapFallbackProof",
+      "rule": "Source-backed SaveFileReader.mapFallback(String) state from SaveFileReader.java."
+    },
+    "source_save_file_reader_map_fallback_state_result": {
+      "status": "active",
+      "owner": "SourceSaveFileReaderState.source_save_file_reader_map_fallback_state",
+      "source_slice": "N2561",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        return fallback.get(name, name);",
+          "rule": "The mapped name (SaveFileReader.java:83-85, the whole method: the renamed content name from the fallback table, or the input name itself when absent from the table).",
+          "used_by": [
+            "SourceSaveFileReaderState.source_save_file_reader_map_fallback_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderMapFallbackProof",
+      "rule": "Source-backed SaveFileReader.mapFallback(String) state from SaveFileReader.java."
     }
   },
   "version": 1
