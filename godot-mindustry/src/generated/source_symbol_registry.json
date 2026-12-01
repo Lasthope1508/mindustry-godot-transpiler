@@ -193528,6 +193528,70 @@
         "test_reference_graph_and_actual_c08_content_loader_liquid_int"
       ],
       "runtime_proof": "/root/C08ContentLoaderLiquidIntProof"
+    },
+    "source_content_loader_unit_int_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_int_state",
+      "godot_symbol": "source_content_loader_unit_int_state_input.id",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unit(int)",
+      "java_expr": "    public UnitType unit(int id){",
+      "rule": "The unit id to look up (ContentLoader.java:348, the parameter `id` of unit(int), passed through untouched to the callee N2551 as its `id` argument; the callee returns null for id < 0 or id >= size in the normal branch).",
+      "tests": [
+        "test_c08_content_loader_unit_int_registration",
+        "test_all_c08_content_loader_unit_int_input_evidence_is_exact",
+        "test_content_loader_unit_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitIntProof"
+    },
+    "source_content_loader_unit_int_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_int_state",
+      "godot_symbol": "source_content_loader_unit_int_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unit(int)",
+      "java_expr": "        return getByID(ContentType.unit, id);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); the callee N2551 reads contentMap[6] (the unit Seq, each entry an Array of unit identifiers in id order) and its element [0] as the default -- passed through untouched by this delegate.",
+      "tests": [
+        "test_c08_content_loader_unit_int_registration",
+        "test_all_c08_content_loader_unit_int_input_evidence_is_exact",
+        "test_content_loader_unit_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitIntProof"
+    },
+    "source_content_loader_unit_int_state_input.temporary_mapper": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_int_state",
+      "godot_symbol": "source_content_loader_unit_int_state_input.temporary_mapper",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unit(int)",
+      "java_expr": "        return getByID(ContentType.unit, id);",
+      "rule": "The temporaryMapper (ContentLoader.java:31, `private MappableContent[][] temporaryMapper`, held only while a data patcher maps ids); the callee N2551 reads temporaryMapper[6] when the triple condition holds -- null, a null per-type entry, or an empty per-type entry all fall through to the normal branch -- passed through untouched by this delegate.",
+      "tests": [
+        "test_c08_content_loader_unit_int_registration",
+        "test_all_c08_content_loader_unit_int_input_evidence_is_exact",
+        "test_content_loader_unit_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitIntProof"
+    },
+    "source_content_loader_unit_int_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_int_state",
+      "godot_symbol": "source_content_loader_unit_int_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unit(int)",
+      "java_expr": "        return getByID(ContentType.unit, id);",
+      "rule": "The UnitType for the id (ContentLoader.java:349, the UnitType returned by the delegate call to getByID(ContentType.unit, id); the callee returns the element itself (passthrough) in the normal and mapper branches, contentMap[6][0] on a mapper fallback, or null for an invalid id).",
+      "tests": [
+        "test_c08_content_loader_unit_int_registration",
+        "test_all_c08_content_loader_unit_int_input_evidence_is_exact",
+        "test_content_loader_unit_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitIntProof"
     }
   },
   "version": 1

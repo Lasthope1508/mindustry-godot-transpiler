@@ -758,6 +758,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
   - [ ] N2561 `C08SaveFileReaderMapFallbackProof` — Linux GREEN 2026-12-01 (8 key). First commit: 333c68c8.
     Scene tới Windows theo slice commit ``. Chưa chạy trên Windows Godot.
   - [ ] N2562 `C08ContentLoaderLiquidIntProof` — Linux GREEN 2026-12-01 (8 key). First commit: 86ed3d48.
+  - [ ] N2563 `C08ContentLoaderUnitIntProof` — Linux GREEN 2026-12-01 (8 key). First commit: 4236893e.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).
