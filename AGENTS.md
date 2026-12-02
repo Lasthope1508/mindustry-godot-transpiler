@@ -102,7 +102,7 @@ divergences #11/#13.)
 ## Standing hourly Godot validation duty (user-authorized 2026-11-15)
 
 - At every scheduled validation run or context recovery, read `docs/superpowers/tasks/hourly-godot-validation.md` before acting. This is the persistent scope and recovery contract for the validation agent, not an instruction for migration agents to change their slices.
-- Audit new main revisions hourly. A passing actual Godot Linux proof already satisfies this duty; Windows is also acceptable. Never repeat tests solely because Windows evidence is absent.
+- Audit new main revisions hourly. A passing actual Godot Linux proof already satisfies this duty; Windows is also acceptable. Never repeat tests solely because Windows evidence is absent. User reaffirmed 2026-12-02: Linux OR Windows PASS is sufficient; neither OS owes a duplicate run on the other. Historical GOAL Windows checkboxes are not a required second-platform queue.
 - Validate only slices without credible passing Godot evidence for their current implementation. Missing-engine full-gate failures alone do not imply missing proof when a separate real engine run passed.
 - Do not implement or modify unrelated slices, gameplay, SSOT, migration totals, or another agent's in-progress work. Do not weaken assertions to obtain a pass.
 - Publish and merge only this agent's narrowly scoped passing validation reports/evidence and necessary isolated proof-fixture repairs, following the task contract. Unresolved failures must be reported, never merged as GREEN.
