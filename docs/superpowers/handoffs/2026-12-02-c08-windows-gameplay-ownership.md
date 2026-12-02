@@ -41,3 +41,17 @@ branch hay PR của agent khác. Lịch tự động vẫn PAUSED cho tới khi 
 Base main `bac3bdd6d7b81211d997ad1e1fc4ca36bc7250fd`. Đang rà class độc lập
 và kiểm số N trước slice đầu. Ownership này không tuyên bố 3.481 method đã
 được port hoặc mọi class của gameplay đã trống owner.
+
+## Increment N3000
+
+BuildPlan.samePos + copy pure state semantics implemented and validated on Windows.
+Final targeted 4/4 and wiring 32/32 pass; full gate 7313 tests, two confirmed
+pre-existing failures (C05 and Windows audit ordering), zero errors and zero new failures. Generated/live
+dispatch is deferred; this is not complete BuildPlan or gameplay parity.
+See `../reports/2026-12-02-c08-build-plan-copy.md`. Next independent research
+is ColorMapper.get/load, not yet allocated or implemented.
+
+Integration refresh preserves main N2569-N2571. Affected rerun 4464 tests
+retains only the two base REDs; final delta targeted+wiring 40/40 and complete
+SSOT linkage pass. See the report for tested main SHAs; no full-gate claim
+is transferred from the original snapshot to the final integration tree.

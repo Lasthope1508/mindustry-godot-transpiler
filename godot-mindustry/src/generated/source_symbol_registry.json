@@ -194008,6 +194008,454 @@
         "test_reference_graph_and_actual_c08_content_loader_unit_command_int"
       ],
       "runtime_proof": "/root/C08ContentLoaderUnitCommandIntProof"
+    },
+    "source_build_plan_frame.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_frame.x",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public int x, y, rotation;",
+      "rule": "Own tile x coordinate, assigned unchanged into copy.x.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_frame.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_frame.y",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public int x, y, rotation;",
+      "rule": "Own tile y coordinate, assigned unchanged into copy.y.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_frame.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_frame.rotation",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public int x, y, rotation;",
+      "rule": "Rotation value copied unchanged; samePos ignores it.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_frame.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_frame.block",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public @Nullable Block block;",
+      "rule": "Nullable Block identity; shared reference in the copy, never cloned.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_frame.breaking": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_frame.breaking",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public boolean breaking;",
+      "rule": "Break-plan flag copied unchanged, including false.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_frame.config": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_frame.config",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public Object config;",
+      "rule": "Nullable configuration identity; shared reference in the copy, never deep-cloned.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_frame.progress": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_frame.progress",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public float progress;",
+      "rule": "Last construction progress copied unchanged; no clamp.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_frame.initialized": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_frame.initialized",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public boolean initialized, stuck, cachedValid;",
+      "rule": "Initialized flag is explicitly copied.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_frame.stuck": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_frame.stuck",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public boolean initialized, stuck, cachedValid;",
+      "rule": "Not assigned by copy(); fresh Java boolean field remains false, independent of source.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_frame.cachedValid": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_frame.cachedValid",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public boolean initialized, stuck, cachedValid;",
+      "rule": "Not assigned by copy(); fresh Java boolean field remains false, independent of source.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_frame.worldContext": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_frame.worldContext",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public boolean worldContext = true;",
+      "rule": "Not assigned by copy(); explicit new-instance initializer remains true, independent of source.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_frame.animScale": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_frame.animScale",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public float animScale = 0f;",
+      "rule": "Visual scale is explicitly copied, including zero; no extra rendering behavior.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_same_pos_state_input.frame": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_same_pos_state",
+      "godot_symbol": "source_build_plan_same_pos_state_input.frame",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.samePos(BuildPlan other)",
+      "java_expr": "public boolean samePos(BuildPlan other){",
+      "rule": "Current BuildPlan coordinate projection; exactly required x/y, no implicit defaults.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_same_pos_state_input.other": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_same_pos_state",
+      "godot_symbol": "source_build_plan_same_pos_state_input.other",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.samePos(BuildPlan other)",
+      "java_expr": "public boolean samePos(BuildPlan other){",
+      "rule": "Other non-null BuildPlan coordinate projection; exactly x/y are read.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_same_pos_state_result.same_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_same_pos_state",
+      "godot_symbol": "source_build_plan_same_pos_state_result.same_pos",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.samePos(BuildPlan other)",
+      "java_expr": "return x == other.x && y == other.y;",
+      "rule": "True exactly when both tile coordinates match; ignores all other fields.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_copy_state_input.frame": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_copy_state_input.frame",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public BuildPlan copy(){",
+      "rule": "Current BuildPlan projection containing the nine assigned fields. Omitted source-only keys are never read; block/config are reference values.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_copy_state_result.copy": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_copy_state_result.copy",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "BuildPlan copy = new BuildPlan();",
+      "rule": "New top-level frame with nine assigned values plus new-instance stuck=false, cachedValid=false, worldContext=true. Shares block/config references.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_coordinates.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_same_pos_state",
+      "godot_symbol": "source_build_plan_coordinates.x",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.samePos(BuildPlan other)",
+      "java_expr": "public int x, y, rotation;",
+      "rule": "Own tile x coordinate, assigned unchanged into copy.x.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_coordinates.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_same_pos_state",
+      "godot_symbol": "source_build_plan_coordinates.y",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.samePos(BuildPlan other)",
+      "java_expr": "public int x, y, rotation;",
+      "rule": "Own tile y coordinate, assigned unchanged into copy.y.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_copy_input_frame.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_copy_input_frame.x",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public int x, y, rotation;",
+      "rule": "Own tile x coordinate, assigned unchanged into copy.x.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_copy_input_frame.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_copy_input_frame.y",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public int x, y, rotation;",
+      "rule": "Own tile y coordinate, assigned unchanged into copy.y.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_copy_input_frame.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_copy_input_frame.rotation",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public int x, y, rotation;",
+      "rule": "Rotation value copied unchanged; samePos ignores it.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_copy_input_frame.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_copy_input_frame.block",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public @Nullable Block block;",
+      "rule": "Nullable Block identity; shared reference in the copy, never cloned.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_copy_input_frame.breaking": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_copy_input_frame.breaking",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public boolean breaking;",
+      "rule": "Break-plan flag copied unchanged, including false.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_copy_input_frame.config": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_copy_input_frame.config",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public Object config;",
+      "rule": "Nullable configuration identity; shared reference in the copy, never deep-cloned.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_copy_input_frame.progress": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_copy_input_frame.progress",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public float progress;",
+      "rule": "Last construction progress copied unchanged; no clamp.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_copy_input_frame.initialized": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_copy_input_frame.initialized",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public boolean initialized, stuck, cachedValid;",
+      "rule": "Initialized flag is explicitly copied.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_build_plan_copy_input_frame.animScale": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "godot_symbol": "source_build_plan_copy_input_frame.animScale",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.copy()",
+      "java_expr": "public float animScale = 0f;",
+      "rule": "Visual scale is explicitly copied, including zero; no extra rendering behavior.",
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof"
     }
   },
   "version": 1

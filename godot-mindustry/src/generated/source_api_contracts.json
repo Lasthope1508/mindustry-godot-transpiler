@@ -84605,6 +84605,61 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderUnitCommandIntProof",
       "rule": "Source-backed ContentLoader.unitCommand(int) state from ContentLoader.java."
+    },
+    "SourceBuildPlanState.source_build_plan_same_pos_state": {
+      "status": "active",
+      "source_slice": "N3000",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "source_method": "BuildPlan.samePos(BuildPlan other)",
+      "params": [
+        {
+          "name": "frame",
+          "type": "Dictionary",
+          "schema": "source_build_plan_same_pos_state_input.frame"
+        },
+        {
+          "name": "other",
+          "type": "Dictionary",
+          "schema": "source_build_plan_same_pos_state_input.other"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "same_pos"
+      ],
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof",
+      "rule": "Pure BuildPlan state helper; source-valid frame required. Generated and live-world dispatch are deferred."
+    },
+    "SourceBuildPlanState.source_build_plan_copy_state": {
+      "status": "active",
+      "source_slice": "N3000",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "source_method": "BuildPlan.copy()",
+      "params": [
+        {
+          "name": "frame",
+          "type": "Dictionary",
+          "schema": "source_build_plan_copy_state_input.frame"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy"
+      ],
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof",
+      "rule": "Pure BuildPlan state helper; source-valid frame required. Generated and live-world dispatch are deferred."
     }
   },
   "policy": {

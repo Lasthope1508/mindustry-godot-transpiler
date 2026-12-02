@@ -245,8 +245,9 @@ trong cụm vẫn theo §3 giai đoạn 2 (phụ thuộc trước, trình diễn
 - Range line VM còn **444 số** tại thời điểm chốt (N2556–N2999; N2556
   đang chạy gate). KHÔNG lấy N3000+, KHÔNG thêm dải số phụ, KHÔNG đổi
   format key `N####` của ledger — ledger là SSOT chung của hai line, đổi
-  format là ảnh hưởng toàn cục thật sự. Số vẫn cấp tuần tự từ max ledger
-  như hiện tại.
+  format là ảnh hưởng toàn cục thật sự. Số cấp tuần tự từ max ledger/reservation **trong range của chính line**,
+  không từ max toàn ledger: khi Windows có N3000+, VM vẫn tiếp tục trong
+  N2449–N2999, không lấy N3001.
 - **Gộp là điều kiện bắt buộc:** delegate/accessor gộp cả họ của một
   class vào một slice (tiền lệ N1999 gộp `liquids()` + `liquid(String)`;
   riêng ContentLoader còn ~20 delegate ≈ 2–3 slice thay vì ~20 số);

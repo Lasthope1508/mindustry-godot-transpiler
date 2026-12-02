@@ -14,12 +14,14 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 1654 |
-| Done | 1923 |
+| Canonical slice ledger entries | 2008 |
+| Done | 2008 |
 | Not done | 0 |
 | Blocked | 0 |
 
 ## Migration Checklist
+
+- [x] N3000: C08 Windows gameplay — BuildPlan.samePos + copy pure state helpers; selective shallow copy and fresh-instance defaults, generated/live dispatch deferred. See `../reports/2026-12-02-c08-build-plan-copy.md` for validation and scope.
 
 - [x] D1-D2: Upstream clone and source inventory recorded.
 - [x] N1-N12: Godot project, transpiler skeleton, scanner, parser, mapper, class emitter, runtime stubs, content model, initial content, asset bridge, unsupported report, and regression fixtures.

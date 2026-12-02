@@ -79,8 +79,9 @@ each stays inside its own range — the merge of 94 divergence rounds
 (#1–#94, 2026-11-23) was mostly number collisions + dedup decisions:
 - This VM line: N2449–N2999 only (next_free_n 2449 at merge time).
 - Windows/other line: N3000 and up only.
-The gap N2545–N2999 stays empty by design (remote ledger max N2544 at
-merge time). Never take a number outside your line's range; if your
+- Allocate from the maximum/reservations within your own permitted range, never the global ledger maximum. Once Windows publishes N3000+, the VM continues within N2449–N2999; it must not derive N3001 from the global max.
+The historical gap N2545–N2999 was empty at the merge snapshot (remote
+ledger max N2544 then); it is not a reservation against later VM allocations. Never take a number outside your line's range; if your
 next_free_n would pass your range cap, STOP and report instead of
 taking the other line's numbers. Research drafts carry NO N numbers at
 all — slot labels only (slot 1/2/3); the real N is assigned at spawn

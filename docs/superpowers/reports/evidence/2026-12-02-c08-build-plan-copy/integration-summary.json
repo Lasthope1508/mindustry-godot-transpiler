@@ -1,0 +1,68 @@
+{
+  "latest_tested_main": "ef48b9dbb7d37fba502c606965c7b7ce746dc878",
+  "original_full_gate": {
+    "main": "1e5650efbc7a5b3435b2ad7600014f9b5ac6dab4",
+    "tests": 7313,
+    "failures": [
+      "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+      "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+    ],
+    "errors": 0,
+    "new_failures": 0
+  },
+  "first_integration": {
+    "main": "d0b35fff3d8ce9e71dbee33bc285780d7bc14d96",
+    "tests": 4464,
+    "suite_census": 7321,
+    "failures": [
+      "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+      "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+    ],
+    "errors": 0,
+    "new_failures": 0
+  },
+  "final_delta": {
+    "main": "ef48b9dbb7d37fba502c606965c7b7ce746dc878",
+    "tests": 40,
+    "failures": [],
+    "errors": [],
+    "skipped": [],
+    "catalog_errors": 0,
+    "json_module_errors": 0,
+    "seconds": 211.93039870262146,
+    "modules": [
+      "test_c08_build_plan_copy",
+      "test_c08_content_loader_unit_command_int",
+      "test_power_graph_live_update_binding",
+      "test_battery_power_status_binding",
+      "test_battery_placement_binding",
+      "test_adjacent_factory_live_loop",
+      "test_unit_factory_live_loop",
+      "test_turret_live_loop",
+      "test_continuous_liquid_turret_live_loop",
+      "test_power_graph_consumer_cheating",
+      "test_factory_live_loop"
+    ]
+  },
+  "additive_review": {
+    "source_slice_ledger.json": {
+      "main_entries_unchanged": 2007,
+      "owned_additions": 1
+    },
+    "source_api_contracts.json": {
+      "main_entries_unchanged": 1992,
+      "owned_additions": 2
+    },
+    "source_state_schema.json": {
+      "main_entries_unchanged": 3768,
+      "owned_additions": 7
+    },
+    "source_symbol_registry.json": {
+      "main_entries_unchanged": 12695,
+      "owned_additions": 28
+    }
+  },
+  "ledger_total": 2008,
+  "timestamp": "2026-12-02T16:17:44.566998+00:00",
+  "limits": "C05 and Windows audit-ordering baseline failures remain RED and pending. Final delta is targeted regression, not a claim that the full suite was rerun on latest main."
+}

@@ -267718,6 +267718,353 @@
       },
       "runtime_proof": "/root/C08ContentLoaderUnitCommandIntProof",
       "rule": "Source-backed ContentLoader.unitCommand(int) state from ContentLoader.java."
+    },
+    "source_build_plan_frame": {
+      "status": "active",
+      "owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "source_slice": "N3000",
+      "keys": {
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public int x, y, rotation;",
+          "rule": "Own tile x coordinate, assigned unchanged into copy.x.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public int x, y, rotation;",
+          "rule": "Own tile y coordinate, assigned unchanged into copy.y.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "rotation": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public int x, y, rotation;",
+          "rule": "Rotation value copied unchanged; samePos ignores it.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public @Nullable Block block;",
+          "rule": "Nullable Block identity; shared reference in the copy, never cloned.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "breaking": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public boolean breaking;",
+          "rule": "Break-plan flag copied unchanged, including false.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "config": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public Object config;",
+          "rule": "Nullable configuration identity; shared reference in the copy, never deep-cloned.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "progress": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public float progress;",
+          "rule": "Last construction progress copied unchanged; no clamp.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "initialized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public boolean initialized, stuck, cachedValid;",
+          "rule": "Initialized flag is explicitly copied.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "stuck": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public boolean initialized, stuck, cachedValid;",
+          "rule": "Not assigned by copy(); fresh Java boolean field remains false, independent of source.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "cachedValid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public boolean initialized, stuck, cachedValid;",
+          "rule": "Not assigned by copy(); fresh Java boolean field remains false, independent of source.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "worldContext": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public boolean worldContext = true;",
+          "rule": "Not assigned by copy(); explicit new-instance initializer remains true, independent of source.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "animScale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public float animScale = 0f;",
+          "rule": "Visual scale is explicitly copied, including zero; no extra rendering behavior.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildPlanCopyProof",
+      "rule": "Source-backed BuildPlan field frame and selective shallow-copy semantics."
+    },
+    "source_build_plan_same_pos_state_input": {
+      "status": "active",
+      "owner": "SourceBuildPlanState.source_build_plan_same_pos_state",
+      "source_slice": "N3000",
+      "keys": {
+        "frame": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public boolean samePos(BuildPlan other){",
+          "rule": "Current BuildPlan coordinate projection; exactly required x/y, no implicit defaults.",
+          "schema": "source_build_plan_coordinates",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_same_pos_state"
+          ]
+        },
+        "other": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public boolean samePos(BuildPlan other){",
+          "rule": "Other non-null BuildPlan coordinate projection; exactly x/y are read.",
+          "schema": "source_build_plan_coordinates",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_same_pos_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildPlanCopyProof",
+      "rule": "Source-backed BuildPlan field frame and selective shallow-copy semantics."
+    },
+    "source_build_plan_same_pos_state_result": {
+      "status": "active",
+      "owner": "SourceBuildPlanState.source_build_plan_same_pos_state",
+      "source_slice": "N3000",
+      "keys": {
+        "same_pos": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "return x == other.x && y == other.y;",
+          "rule": "True exactly when both tile coordinates match; ignores all other fields.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_same_pos_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildPlanCopyProof",
+      "rule": "Source-backed BuildPlan field frame and selective shallow-copy semantics."
+    },
+    "source_build_plan_copy_state_input": {
+      "status": "active",
+      "owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "source_slice": "N3000",
+      "keys": {
+        "frame": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public BuildPlan copy(){",
+          "rule": "Current BuildPlan projection containing the nine assigned fields. Omitted source-only keys are never read; block/config are reference values.",
+          "schema": "source_build_plan_copy_input_frame",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildPlanCopyProof",
+      "rule": "Source-backed BuildPlan field frame and selective shallow-copy semantics."
+    },
+    "source_build_plan_copy_state_result": {
+      "status": "active",
+      "owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "source_slice": "N3000",
+      "keys": {
+        "copy": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "BuildPlan copy = new BuildPlan();",
+          "rule": "New top-level frame with nine assigned values plus new-instance stuck=false, cachedValid=false, worldContext=true. Shares block/config references.",
+          "schema": "source_build_plan_frame",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildPlanCopyProof",
+      "rule": "Source-backed BuildPlan field frame and selective shallow-copy semantics."
+    },
+    "source_build_plan_coordinates": {
+      "status": "active",
+      "owner": "SourceBuildPlanState.source_build_plan_same_pos_state",
+      "source_slice": "N3000",
+      "keys": {
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public int x, y, rotation;",
+          "rule": "Own tile x coordinate, assigned unchanged into copy.x.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_same_pos_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public int x, y, rotation;",
+          "rule": "Own tile y coordinate, assigned unchanged into copy.y.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_same_pos_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildPlanCopyProof",
+      "rule": "Source-backed BuildPlan field frame and selective shallow-copy semantics."
+    },
+    "source_build_plan_copy_input_frame": {
+      "status": "active",
+      "owner": "SourceBuildPlanState.source_build_plan_copy_state",
+      "source_slice": "N3000",
+      "keys": {
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public int x, y, rotation;",
+          "rule": "Own tile x coordinate, assigned unchanged into copy.x.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public int x, y, rotation;",
+          "rule": "Own tile y coordinate, assigned unchanged into copy.y.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "rotation": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public int x, y, rotation;",
+          "rule": "Rotation value copied unchanged; samePos ignores it.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public @Nullable Block block;",
+          "rule": "Nullable Block identity; shared reference in the copy, never cloned.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "breaking": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public boolean breaking;",
+          "rule": "Break-plan flag copied unchanged, including false.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "config": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public Object config;",
+          "rule": "Nullable configuration identity; shared reference in the copy, never deep-cloned.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "progress": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public float progress;",
+          "rule": "Last construction progress copied unchanged; no clamp.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "initialized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public boolean initialized, stuck, cachedValid;",
+          "rule": "Initialized flag is explicitly copied.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        },
+        "animScale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+          "java_expr": "public float animScale = 0f;",
+          "rule": "Visual scale is explicitly copied, including zero; no extra rendering behavior.",
+          "used_by": [
+            "SourceBuildPlanState.source_build_plan_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildPlanCopyProof",
+      "rule": "Source-backed BuildPlan field frame and selective shallow-copy semantics."
     }
   },
   "version": 1
