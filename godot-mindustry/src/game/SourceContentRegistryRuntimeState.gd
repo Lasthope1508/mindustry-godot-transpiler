@@ -376,6 +376,39 @@ static func source_content_loader_item_string_state(name, name_map, fallback_map
 static func source_content_loader_liquid_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(4, id, content_map, temporary_mapper)
 
+# ContentLoader.statusEffect(String) (N2567, ContentLoader.java:332-334):
+#     public StatusEffect statusEffect(String name){
+#         return getByName(ContentType.status, name);
+#     }
+# A pure delegate into source_content_loader_get_by_name_state
+# (N2554) with the type ordinal fixed to 5 (status --
+# ContentType.java:16 declares status as the sixth
+# constant: item=0, block=1, mech_UNUSED=2, bullet=3,
+# liquid=4, status=5). NO logic is copied: the
+# null-name guard, the null-map guard, the block-only
+# fallback and the map lookup all live in the callee.
+# If the callee changes, this delegate follows it with
+# no edit of its own -- the N2552 precedent
+# (Version.isAtLeast(String) delegating into N2548).
+# TRAP (inherited name semantics): name == null
+# returns null before anything else; a null per-type
+# map returns null; the legacy-name fallback applies
+# ONLY when type == ContentType.block -- here the type
+# is always status, so the fallback NEVER applies
+# (unlike block(String), where it always applies); a
+# name absent from the fallback keeps itself, and a
+# name absent from the per-type map returns null.
+# TRAP (no overload): statusEffect has NO int
+# overload -- only one `statusEffect(` appears in
+# ContentLoader.java -- so NO `_string` suffix is
+# needed, unlike item/unit/block/liquid. TRAP (one
+# content, not a Seq): statusEffect(String) returns a
+# single StatusEffect (a MappableContent), unlike
+# statusEffects() (ContentLoader.java:328-330) which
+# returns the whole Seq<StatusEffect>.
+static func source_content_loader_status_effect_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
+	return source_content_loader_get_by_name_state(5, name, name_map, fallback_map)
+
 # ContentLoader.unit(int) (N2563, ContentLoader.java:348-350):
 #     public UnitType unit(int id){
 #         return getByID(ContentType.unit, id);

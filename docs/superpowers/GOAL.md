@@ -762,6 +762,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
   - [ ] N2564 `C08ContentLoaderItemStringProof` — Linux GREEN 2026-12-02 (8 key). First commit: 543edcd8.
   - [ ] N2565 `C08WorldWidthProof` — Linux GREEN 2026-12-02 (8 key). First commit: 31de3bed.
   - [ ] N2566 `C08ContentLoaderBlocksProof` — Linux GREEN 2026-12-02 (8 key). First commit: ff55aeb3.
+  - [ ] N2567 `C08ContentLoaderStatusEffectProof` — Linux GREEN 2026-12-02 (8 key). First commit: fdb56bde.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

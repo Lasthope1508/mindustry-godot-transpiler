@@ -124296,6 +124296,38 @@
         "blocks() returns a Seq<Block>, not a single Block (ContentLoader.java:284-286): `public Seq<Block> blocks(){ return getBy(ContentType.block); }` -- unlike block(int) (N2559) and block(String), which return one Block; the proof pins the result is an Array with more than one element.",
         "ContentLoader.blocks() Windows Godot proof -- debt in GOAL.md section 5: the N2566 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2567": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_class": "mindustry.core.ContentLoader",
+      "java_method": "ContentLoader.statusEffect(String)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_status_effect_state",
+      "exact_exprs": [
+        "    public StatusEffect statusEffect(String name){",
+        "        return getByName(ContentType.status, name);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_content_loader_status_effect_state_input.name",
+        "source_content_loader_status_effect_state_input.name_map",
+        "source_content_loader_status_effect_state_input.fallback_map",
+        "source_content_loader_status_effect_state_result.content"
+      ],
+      "tests": [
+        "test_c08_content_loader_status_effect_registration",
+        "test_all_c08_content_loader_status_effect_input_evidence_is_exact",
+        "test_content_loader_status_effect_state",
+        "test_reference_graph_and_actual_c08_content_loader_status_effect"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectProof",
+      "deferred_exprs": [
+        "Pure delegate into N2554 (ContentLoader.java:333): `return getByName(ContentType.status, name);` -- NO logic is copied into this slice. The null-name guard, the null-map guard, the block-only fallback and the map lookup all live in source_content_loader_get_by_name_state (N2554, SourceContentRegistryRuntimeState.gd). If the callee changes, this delegate follows it with no edit of its own.",
+        "Type fixed to ContentType.status, ordinal 5 (ContentLoader.java:333, `getByName(ContentType.status, name)`; ctype/ContentType.java:16 declares status as the sixth constant: item=0, block=1, mech_UNUSED=2, bullet=3, liquid=4, status=5): the GD function passes the literal 5 to the callee, never a type parameter. The proof pins that \"burning\" resolves to the first STATUS (\"burning\"), not the first item (\"copper\") or the first block (\"stone-wall\").",
+        "Name semantics are inherited whole from the callee N2554 (ContentLoader.java:228-240): name == null returns null before anything else; a null per-type map returns null in its own branch after the name check; a name absent from the per-type map returns null (ObjectMap.get default). This slice adds no branch of its own; the proof drives the delegate through every callee branch.",
+        "No block fallback for status (ContentLoader.java:235-237): the legacy-name fallback `if(type == ContentType.block){ name = SaveVersion.modContentNameMap.get(name, name); }` applies ONLY when type == ContentType.block (ordinal 1) -- here the type is always status, so the fallback NEVER applies (unlike block(String), where it always applies). A name absent from the fallback table keeps itself (get(name, name) never returns null) and is looked up unchanged. The proof pins that \"water\" stays \"water\" and resolves through the status map, never remapped to \"shallow-water\".",
+        "ContentLoader.statusEffect(String) Windows Godot proof -- debt in GOAL.md section 5: the N2567 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

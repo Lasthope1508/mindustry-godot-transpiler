@@ -193720,6 +193720,70 @@
         "test_reference_graph_and_actual_c08_content_loader_blocks"
       ],
       "runtime_proof": "/root/C08ContentLoaderBlocksProof"
+    },
+    "source_content_loader_status_effect_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_status_effect_state",
+      "godot_symbol": "source_content_loader_status_effect_state_input.name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.statusEffect(String)",
+      "java_expr": "    public StatusEffect statusEffect(String name){",
+      "rule": "The status effect name to look up (ContentLoader.java:332, the parameter `name` of statusEffect(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+      "tests": [
+        "test_c08_content_loader_status_effect_registration",
+        "test_all_c08_content_loader_status_effect_input_evidence_is_exact",
+        "test_content_loader_status_effect_state",
+        "test_reference_graph_and_actual_c08_content_loader_status_effect"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectProof"
+    },
+    "source_content_loader_status_effect_state_input.name_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_status_effect_state",
+      "godot_symbol": "source_content_loader_status_effect_state_input.name_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.statusEffect(String)",
+      "java_expr": "        var map = contentNameMap[type.ordinal()];",
+      "rule": "The per-type contentNameMap entry for status (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for status effects, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+      "tests": [
+        "test_c08_content_loader_status_effect_registration",
+        "test_all_c08_content_loader_status_effect_input_evidence_is_exact",
+        "test_content_loader_status_effect_state",
+        "test_reference_graph_and_actual_c08_content_loader_status_effect"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectProof"
+    },
+    "source_content_loader_status_effect_state_input.fallback_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_status_effect_state",
+      "godot_symbol": "source_content_loader_status_effect_state_input.fallback_map",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "ContentLoader.statusEffect(String)",
+      "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+      "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for status, since this delegate fixes the type to ordinal 5.",
+      "tests": [
+        "test_c08_content_loader_status_effect_registration",
+        "test_all_c08_content_loader_status_effect_input_evidence_is_exact",
+        "test_content_loader_status_effect_state",
+        "test_reference_graph_and_actual_c08_content_loader_status_effect"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectProof"
+    },
+    "source_content_loader_status_effect_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_status_effect_state",
+      "godot_symbol": "source_content_loader_status_effect_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.statusEffect(String)",
+      "java_expr": "        return getByName(ContentType.status, name);",
+      "rule": "The StatusEffect for the name (ContentLoader.java:333, the StatusEffect returned by the delegate call to getByName(ContentType.status, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+      "tests": [
+        "test_c08_content_loader_status_effect_registration",
+        "test_all_c08_content_loader_status_effect_input_evidence_is_exact",
+        "test_content_loader_status_effect_state",
+        "test_reference_graph_and_actual_c08_content_loader_status_effect"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectProof"
     }
   },
   "version": 1

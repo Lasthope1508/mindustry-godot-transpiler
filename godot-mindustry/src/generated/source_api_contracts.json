@@ -84440,6 +84440,41 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderBlocksProof",
       "rule": "Source-backed ContentLoader.blocks() state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_status_effect_state": {
+      "status": "active",
+      "source_slice": "N2567",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.statusEffect(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_content_loader_status_effect_state_input.name"
+        },
+        {
+          "name": "name_map",
+          "type": "Variant",
+          "schema": "source_content_loader_status_effect_state_input.name_map"
+        },
+        {
+          "name": "fallback_map",
+          "type": "Dictionary",
+          "schema": "source_content_loader_status_effect_state_input.fallback_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content"
+      ],
+      "tests": [
+        "test_c08_content_loader_status_effect_registration",
+        "test_all_c08_content_loader_status_effect_input_evidence_is_exact",
+        "test_content_loader_status_effect_state",
+        "test_reference_graph_and_actual_c08_content_loader_status_effect"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectProof",
+      "rule": "Source-backed ContentLoader.statusEffect(String) state from ContentLoader.java."
     }
   },
   "policy": {
