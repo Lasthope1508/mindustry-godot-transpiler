@@ -193784,6 +193784,70 @@
         "test_reference_graph_and_actual_c08_content_loader_status_effect"
       ],
       "runtime_proof": "/root/C08ContentLoaderStatusEffectProof"
+    },
+    "source_content_loader_unit_stance_int_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_int_state",
+      "godot_symbol": "source_content_loader_unit_stance_int_state_input.id",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStance(int)",
+      "java_expr": "    public UnitStance unitStance(int id){",
+      "rule": "The unit stance id to look up (ContentLoader.java:376, the parameter `id` of unitStance(int), passed through untouched to the callee N2551 as its `id` argument; the callee returns null for id < 0 or id >= size in the normal branch).",
+      "tests": [
+        "test_c08_content_loader_unit_stance_int_registration",
+        "test_all_c08_content_loader_unit_stance_int_input_evidence_is_exact",
+        "test_content_loader_unit_stance_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stance_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceIntProof"
+    },
+    "source_content_loader_unit_stance_int_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_int_state",
+      "godot_symbol": "source_content_loader_unit_stance_int_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStance(int)",
+      "java_expr": "        return getByID(ContentType.unitStance, id);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); the callee N2551 reads contentMap[17] (the unit stance Seq, each entry an Array of unit stance identifiers in id order) and its element [0] as the default -- passed through untouched by this delegate.",
+      "tests": [
+        "test_c08_content_loader_unit_stance_int_registration",
+        "test_all_c08_content_loader_unit_stance_int_input_evidence_is_exact",
+        "test_content_loader_unit_stance_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stance_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceIntProof"
+    },
+    "source_content_loader_unit_stance_int_state_input.temporary_mapper": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_int_state",
+      "godot_symbol": "source_content_loader_unit_stance_int_state_input.temporary_mapper",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStance(int)",
+      "java_expr": "        return getByID(ContentType.unitStance, id);",
+      "rule": "The temporaryMapper (ContentLoader.java:31, `private MappableContent[][] temporaryMapper`, held only while a data patcher maps ids); the callee N2551 reads temporaryMapper[17] when the triple condition holds -- null, a null per-type entry, or an empty per-type entry all fall through to the normal branch -- passed through untouched by this delegate.",
+      "tests": [
+        "test_c08_content_loader_unit_stance_int_registration",
+        "test_all_c08_content_loader_unit_stance_int_input_evidence_is_exact",
+        "test_content_loader_unit_stance_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stance_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceIntProof"
+    },
+    "source_content_loader_unit_stance_int_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_int_state",
+      "godot_symbol": "source_content_loader_unit_stance_int_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStance(int)",
+      "java_expr": "        return getByID(ContentType.unitStance, id);",
+      "rule": "The UnitStance for the id (ContentLoader.java:377, the UnitStance returned by the delegate call to getByID(ContentType.unitStance, id); the callee returns the element itself (passthrough) in the normal and mapper branches, contentMap[17][0] on a mapper fallback, or null for an invalid id).",
+      "tests": [
+        "test_c08_content_loader_unit_stance_int_registration",
+        "test_all_c08_content_loader_unit_stance_int_input_evidence_is_exact",
+        "test_content_loader_unit_stance_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stance_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceIntProof"
     }
   },
   "version": 1
