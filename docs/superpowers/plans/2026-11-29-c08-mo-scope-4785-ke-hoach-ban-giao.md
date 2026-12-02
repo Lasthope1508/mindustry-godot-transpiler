@@ -6,6 +6,17 @@ Tài liệu này ghi: số liệu gốc đã kiểm chứng, trạng thái hiệ
 làm theo giai đoạn, những điểm phải quyết khi bàn giao, và phần còn sót của
 toàn dự án ngoài C08.
 
+## Quy tắc proof hiện hành (user xác nhận 2026-12-02)
+
+Một proof PASS Godot thật trên **Linux hoặc Windows** cho đúng implementation
+là đủ; không yêu cầu cả hai hệ điều hành. Các số "260 proof Windows" và
+checkbox Windows trong bản bàn giao cũ là số liệu lịch sử, không phải nợ phải
+chạy lại khi Linux đã PASS. Chỉ lập queue sau khi đối chiếu bằng chứng thực
+và thay đổi implementation; xem GOAL §5 và `../tasks/hourly-godot-validation.md`.
+Phân công port method tại §7.2 là việc implementation, tách khỏi kiểm định
+proof; đề xuất gameplay cho Windows vẫn chờ xác nhận, không tự giao cho agent
+kiểm định và không có nghĩa chỉ Windows mới port được gameplay.
+
 ## 1. Số liệu gốc (inventory C08, kiểm chứng 2026-11-27)
 
 Quét cây GD generated (`src/generated/classes`, 845 file) + index Java
@@ -79,9 +90,10 @@ phải % parity.
   (TeamEntries.load — loại).
 - **Windows line:** 12 method top-level là của line Windows — line VM không
   đụng, không kết luận thay.
-- **Nợ proof Windows:** §5 của GOAL.md hiện có **260 entry chưa check**
-  (Linux GREEN, mỗi entry ghi hash commit đầu của slice) chờ chạy Godot
-  phía Windows; con số tăng thêm theo mỗi slice mới.
+- **Lịch sử coverage Windows tại thời điểm mở scope:** §5 của GOAL.md ghi
+  **260 entry chưa check**, đã ghi Linux GREEN. Theo quy tắc 2026-12-02,
+  đây không phải 260 proof phải chạy lại trên Windows; bằng chứng Linux
+  thật còn phù hợp implementation đã đáp ứng yêu cầu Godot.
 - Hạ tầng gate đã ổn định: gate chia chunk mịn ≤100 test qua
   `fine_gate.py` + **gate watchdog** tự hồi phục sau VM restart
   (`gate_watchdog.sh` + cron `mindustry-gate-watchdog` 5 phút/lần, xem
@@ -157,8 +169,10 @@ khi là flake port-7777 đã chứng minh bằng proof payload + chạy lại mo
    (chỉ dựng UI/vẽ). Cần quyết: port hết dạng state slice, hay đánh dấu
    "presentation — C11" và loại khỏi C08. Đề xuất: loại khỏi C08 những
    method không sinh state kiểm chứng được bằng proof, ghi rõ danh sách.
-4. **Thứ tự với line Windows:** 12 method top-level của họ và 260 proof §5
-   vẫn là việc của line Windows; kế hoạch này không thay đổi phần đó.
+4. **Thứ tự với line Windows:** 12 method top-level là phân công
+   implementation lịch sử của line Windows. Danh sách 260 entry §5 không
+   phải queue Windows bắt buộc: proof đã PASS thật trên Linux hoặc Windows
+   cho đúng implementation thì không chạy lại chỉ để đủ hai hệ điều hành.
 
 ## 5. Còn sót ngoài C08 (toàn dự án, theo GOAL.md §3)
 

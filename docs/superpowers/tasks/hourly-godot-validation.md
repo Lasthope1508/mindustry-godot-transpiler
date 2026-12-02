@@ -2,6 +2,18 @@
 
 Authorized directly by the user on 2026-11-15 (Asia/Bangkok): check once per hour, validate slices lacking Godot evidence, push and merge only the validation agent's own passing work, and preserve this duty across context loss. The user explicitly excludes slices already verified on Godot Linux from repeat validation.
 
+## Single-platform acceptance (user reaffirmed 2026-12-02)
+
+An actual passing Godot proof on **Linux OR Windows** is sufficient for the
+relevant implementation. Both operating systems are not required. Do not
+schedule a duplicate Windows run after an accepted Linux PASS, or a duplicate
+Linux run after an accepted Windows PASS. Rerun only when relevant behavior
+changed or credible matching passing evidence is missing. Historical Windows
+checkboxes in GOAL and Windows-track counts in handoff plans are historical
+coverage records, not a mandatory second-platform backlog. This clarification
+supersedes earlier dual-platform wording; it does not turn a missing-engine
+gate or an unsupported GREEN label into runtime evidence.
+
 ## Scope
 
 Repository: https://github.com/Lasthope1508/mindustry-godot-transpiler.git

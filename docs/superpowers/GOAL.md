@@ -72,14 +72,25 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
   (`origin` = fork, `upstream` = `duynguyen16689/mindustry-godot-transpiler`).
   Local worktree: `~/workspace/mindustry-godot-transpiler`.
 
-## 5. Nợ test Godot (Windows) — agent khác test, báo hoàn công sau
+## 5. Bằng chứng Godot — Linux hoặc Windows là đủ
 
-- **Nguyên tắc:** proof Godot của mỗi slice chạy trên Linux headless ở VM này
-  là đủ điều kiện để push (Godot 4.6.2-stable Linux, build 71f334935, giống
-  hệt build Windows 4.6.2). Chạy proof trên **Windows Godot là một track
-  kiểm chứng riêng**, do agent khác đảm nhiệm (máy Windows admin-pc) — không
-  chặn push, nhưng phải được ghi nợ ở đây và báo hoàn công sau.
-- **Nợ đang mở (2026-11-13 ~12:11 +07):**
+- **Quyết định user, xác nhận lại 2026-12-02:** mỗi proof chỉ cần PASS trên
+  **một trong hai hệ điều hành Linux hoặc Windows**, cho đúng implementation
+  đang xét. Không bắt buộc chạy cả hai; không tạo nợ Windows khi Linux đã đạt,
+  và không tạo nợ Linux khi Windows đã đạt. Quy tắc này thay thế yêu cầu
+  Windows-track riêng trước đây trong mục này và các kế hoạch bàn giao cũ.
+- Phải có bằng chứng Godot thật: định danh scene/test và implementation/SHA,
+  phiên bản engine, assertions/matches đạt và kết quả lỗi runtime. Gate thiếu
+  engine, test tĩnh hoặc dòng ghi GREEN không đủ chi tiết không tự thay thế
+  bằng chứng đó. Hợp đồng kiểm định: `tasks/hourly-godot-validation.md`.
+- Chỉ đưa vào queue khi chưa có proof đạt phù hợp hoặc implementation liên
+  quan đã thay đổi khiến bằng chứng cũ không còn áp dụng. Chỉ thiếu kết quả
+  ở hệ điều hành thứ hai không phải lý do chạy lại.
+- **Danh sách lịch sử bên dưới:** checkbox và câu "Chưa chạy trên Windows
+  Godot" ghi trạng thái Windows tại thời điểm bàn giao, không phải backlog
+  kiểm định bắt buộc hiện tại. Không cộng số checkbox trống thành nợ Godot;
+  đối chiếu reports/evidence đúng implementation trước khi kết luận. Không
+  đổi checkbox sang PASS Windows nếu chưa thực sự chạy Windows.
   - [x] N2148 `C07TurretPowerStatusProof` — Linux GREEN 09:35 (10 key).
     Scene tới Windows theo commit `9917082`. Đã chạy trên Windows Godot 2026-11-13 (PR #2, commit `b0a989c`): 48/48 test đạt, 10/10 scene matches=true — xem `docs/superpowers/reports/2026-11-13-windows-godot-n2146-n2155.md`.
   - [x] N2149 `C07BurstDrillPowerStatusProof` — Linux GREEN 10:50 (9 key).
