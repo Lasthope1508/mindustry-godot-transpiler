@@ -14,8 +14,9 @@ checkbox Windows trong bản bàn giao cũ là số liệu lịch sử, không p
 chạy lại khi Linux đã PASS. Chỉ lập queue sau khi đối chiếu bằng chứng thực
 và thay đổi implementation; xem GOAL §5 và `../tasks/hourly-godot-validation.md`.
 Phân công port method tại §7.2 là việc implementation, tách khỏi kiểm định
-proof; đề xuất gameplay cho Windows vẫn chờ xác nhận, không tự giao cho agent
-kiểm định và không có nghĩa chỉ Windows mới port được gameplay.
+proof; user đã giao và line Windows nhận gameplay ngày 2026-12-02 (handoff
+2026-12-02). Đây là mở scope implementation tường minh, không có nghĩa chỉ
+Windows mới port được gameplay.
 
 ## 1. Số liệu gốc (inventory C08, kiểm chứng 2026-11-27)
 
@@ -155,8 +156,8 @@ khi là flake port-7777 đã chứng minh bằng proof payload + chạy lại mo
    nào thuộc line nào TRƯỚC khi bắt đầu giai đoạn 2 — đề xuất mặc định của
    line VM: line VM nhận cụm lõi runtime + dữ liệu/hệ thống (giai đoạn 2.1
    và 2.2) trước, cụm gameplay/trình diễn phân tiếp sau khi hai line chốt.
-   → **Đã có phương án tại §7 (2026-12-01); phần thuộc line Windows chờ
-   line Windows xác nhận.**
+   → **Đã có phương án tại §7 (2026-12-01); user giao và line Windows
+   nhận cụm gameplay ngày 2026-12-02, xem handoff 2026-12-02.**
 2. **Số N.** Range của line VM là N2449–N2999 (AGENTS.md), đã dùng tới
    N2500 → còn ~499 số. 4.785 method không thể 1 method = 1 slice trong
    range này. Cần quyết một trong hai: (a) bundle nhiều method cùng class
@@ -227,8 +228,9 @@ trong cụm vẫn theo §3 giai đoạn 2 (phụ thuộc trước, trình diễn
   số thì thôi. Đây là hai cụm line VM đã bắt đầu làm trên thực tế
   (Version, ContentLoader, World thuộc `core`; SaveFileReader thuộc `io`).
 - **Line Windows: gameplay (3.481)** — cụm lớn nhất; range N3000+ của line
-  Windows không có trần trên nên chứa được. Đây là ĐỀ XUẤT của line VM,
-  chờ line Windows xác nhận bằng văn bản mới coi là chốt.
+  Windows không có trần trên nên chứa được. **Đã được user giao và line
+  Windows nhận ngày 2026-12-02**; ranh giới class cũ và quy trình tránh
+  xung đột theo handoff `../handoffs/2026-12-02-c08-windows-gameplay-ownership.md`.
 - **Presentation (1.095): gác C11** theo quyết định user 2026-11-30
   (§4.3): method thuần trình diễn không có runtime state kiểm chứng được
   thì loại khỏi C08, ghi danh sách rõ ràng.
