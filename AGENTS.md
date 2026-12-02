@@ -125,3 +125,14 @@ registry/Godot-dependent, not a module-list change. Reference-graph
 tests in this set fail transiently on port-7777 contention with a
 sibling worker's Godot proof; re-run the failed module alone before
 calling it a real failure.
+
+## C08 gameplay acceptance (user-authorized 2026-12-02)
+
+The Windows line accepted the gameplay cluster proposed in the C08 plan
+(world/entities/ai/logic/game/input; inventory baseline 3481 methods).
+See `docs/superpowers/handoffs/2026-12-02-c08-windows-gameplay-ownership.md`.
+Existing VM class/family ownership takes precedence; this acceptance does
+not transfer Turret/BurstDrill/Radar/Game/BuildTurret or VM core/data files.
+Use N3000+, independent unclaimed classes, sequential slices and verified
+integration of shared SSOT on refreshed main. The user explicitly expands
+this chat from validation-only to this gameplay implementation scope.

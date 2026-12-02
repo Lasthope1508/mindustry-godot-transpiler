@@ -52,6 +52,11 @@ N2239–N2247 của line Windows) + **Weapon** (Isabella 2026-11-23 ~12:56 +07,
 remote đã làm 11 slice Weapon liên tiếp N2534–N2544)
 (chi tiết + lý do xem AGENTS.md). Không làm slice thuộc family của line kia.
 
+**C08 gameplay — Windows đã nhận (user 2026-12-02):** nhận cụm gameplay
+baseline 3.481 method theo kế hoạch C08 §7, giữ nguyên ownership class/family
+cũ của VM. Chi tiết tại `handoffs/2026-12-02-c08-windows-gameplay-ownership.md`.
+Đây là phân công implementation, không phải yêu cầu test lặp hai hệ điều hành.
+
 **Chia số N theo line (Isabella 2026-11-23 ~12:56 +07):** VM line chỉ lấy
 N2449–N2999; line Windows chỉ lấy N3000 trở lên (khoảng 2545–2999 để trống
 cố tình, remote max N2544 lúc merge). Không lấy số ngoài range của line

@@ -1,0 +1,43 @@
+# C08 gameplay — Windows nhận việc (2026-12-02)
+
+User trực tiếp giao line Windows nhận cụm gameplay và yêu cầu hoàn tất tới đâu
+publish tới đó, tránh dẫm chân agent khác. Line Windows xác nhận nhận việc.
+Đây là mở scope implementation của chat kiểm định Windows; hợp đồng kiểm định
+vẫn áp dụng cho các lượt audit, không cấm phần implementation mới user đã giao.
+
+## Ranh giới
+
+- Nhận backlog gameplay trong §7 của kế hoạch C08: `world`, `entities`, `ai`,
+  `logic`, `game`, `input`; inventory baseline 3.481 method = 2.433 real-work
+  + 1.048 accessor. Đây không phải số slice hay số còn lại đã kiểm lại hôm nay.
+- Giữ nguyên ownership class/family đã có: Turret, BurstDrill, Radar, Game,
+  BuildTurret và các file lớp đang thuộc VM không tự chuyển sang Windows.
+  Ưu tiên class gameplay độc lập, chưa có owner/slice hiện hành; việc trùng
+  class cũ phải có bàn giao cụ thể trước khi làm. Core/data thuộc VM.
+- N3000+ cho Windows; kiểm ledger, registry, exact_exprs, deferred, log,
+  branch remote, draft và process local trước khi cấp số. Draft không có số N.
+- Một slice implementation tại một thời điểm trên line Windows. Chỉ research
+  read-only được song song; không cho agent research chạy Godot/gate.
+- Shared SSOT được sửa trong checkout riêng, không đụng checkout/tiến trình
+  agent khác. Chỉ publish trên codex branch. Refresh main trước tích hợp;
+  nếu main đã đổi SSOT thì áp dụng lại đăng ký của mình lên main mới và rerun
+  checks ảnh hưởng; không ghi đè snapshot SSOT cũ lên thay đổi của line khác.
+  Xung đột không phân giải chắc chắn được thì giữ pending, không overwrite.
+
+## Tiêu chuẩn từng slice
+
+Đọc Java pin + design/GOAL + SSOT và shards; RED trước; minimal GREEN;
+verify đăng ký, targeted, proof Godot thật trên Linux HOẶC Windows, wiring,
+full JSON/Python gate theo shard; ghi rõ baseline và lỗi mới. Không hạ assertion.
+Sửa đúng class và stage allowlist, giữ noise/import/UID/upstream. Chỉ commit,
+push và merge slice đạt; không báo GREEN khi gate/proof còn lỗi chưa giải thích.
+Mỗi slice hoàn tất có report/evidence và cập nhật checkpoint để tiếp nối.
+
+Chưa nhận phần presentation/platform đang gác C11, không tự nhập migration
+branch hay PR của agent khác. Lịch tự động vẫn PAUSED cho tới khi user đổi lịch.
+
+## Trạng thái khởi động
+
+Base main `bac3bdd6d7b81211d997ad1e1fc4ca36bc7250fd`. Đang rà class độc lập
+và kiểm số N trước slice đầu. Ownership này không tuyên bố 3.481 method đã
+được port hoặc mọi class của gameplay đã trống owner.
