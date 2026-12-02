@@ -193848,6 +193848,38 @@
         "test_reference_graph_and_actual_c08_content_loader_unit_stance_int"
       ],
       "runtime_proof": "/root/C08ContentLoaderUnitStanceIntProof"
+    },
+    "source_content_loader_status_effects_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_status_effects_state",
+      "godot_symbol": "source_content_loader_status_effects_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.statusEffects()",
+      "java_expr": "        return getBy(ContentType.status);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the status entry (ordinal 5).",
+      "tests": [
+        "test_c08_content_loader_status_effects_registration",
+        "test_all_c08_content_loader_status_effects_input_evidence_is_exact",
+        "test_content_loader_status_effects_state",
+        "test_reference_graph_and_actual_c08_content_loader_status_effects"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectsProof"
+    },
+    "source_content_loader_status_effects_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_status_effects_state",
+      "godot_symbol": "source_content_loader_status_effects_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.statusEffects()",
+      "java_expr": "        return getBy(ContentType.status);",
+      "rule": "The Seq of status effects (ContentLoader.java:328-330, the whole method: the Array of status-effect identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_status_effects_registration",
+        "test_all_c08_content_loader_status_effects_input_evidence_is_exact",
+        "test_content_loader_status_effects_state",
+        "test_reference_graph_and_actual_c08_content_loader_status_effects"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectsProof"
     }
   },
   "version": 1

@@ -124360,6 +124360,36 @@
         "No modContentNameMap fallback (unlike getByName, N2554): unitStance(int) goes through getByID, which never consults the legacy-name table -- a legacy name has no meaning here, only the numeric id matters. The proof drives ids only, never names.",
         "ContentLoader.unitStance(int) Windows Godot proof -- debt in GOAL.md section 5: the N2568 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2569": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_class": "mindustry.core.ContentLoader",
+      "java_method": "ContentLoader.statusEffects()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_status_effects_state",
+      "exact_exprs": [
+        "    public Seq<StatusEffect> statusEffects(){",
+        "        return getBy(ContentType.status);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_content_loader_status_effects_state_input.content_map",
+        "source_content_loader_status_effects_state_result.contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_status_effects_registration",
+        "test_all_c08_content_loader_status_effects_input_evidence_is_exact",
+        "test_content_loader_status_effects_state",
+        "test_reference_graph_and_actual_c08_content_loader_status_effects"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectsProof",
+      "deferred_exprs": [
+        "No bounds-check on the ordinal (ContentLoader.java:329): `return getBy(ContentType.status);` -- getBy returns contentMap[type.ordinal()] with no guard (an ordinal outside the array is a Java ArrayIndexOutOfBounds, NOT null); the delegate fixes the ordinal to 5 (status), so only the status Seq is ever read, pinned by the proof (the result equals getBy(5, map) and differs from getBy(6, map)).",
+        "Passthrough of the Seq reference (ContentLoader.java:329): `return getBy(ContentType.status);` -- Java returns the Seq itself, not a copy; the frame returns the input Array as-is, pinned by the proof (appending to the returned Array grows the frame entry too -- the alias, not a duplicate).",
+        "Element order is id order (ContentLoader.java:329): the Seq is indexed by content id, so the first element of the Seq is the id-0 status effect; the proof pins contents[0] and the full element order against a synthetic frame.",
+        "statusEffects() returns a Seq<StatusEffect>, not a single StatusEffect (ContentLoader.java:328-330): `public Seq<StatusEffect> statusEffects(){ return getBy(ContentType.status); }` -- unlike statusEffect(String) (N2567), which returns one StatusEffect; the proof pins the result is an Array with more than one element.",
+        "ContentLoader.statusEffects() Windows Godot proof -- debt in GOAL.md section 5: the N2569 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

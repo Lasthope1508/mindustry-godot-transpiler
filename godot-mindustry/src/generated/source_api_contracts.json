@@ -84510,6 +84510,31 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderUnitStanceIntProof",
       "rule": "Source-backed ContentLoader.unitStance(int) state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_status_effects_state": {
+      "status": "active",
+      "source_slice": "N2569",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.statusEffects()",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_status_effects_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_status_effects_registration",
+        "test_all_c08_content_loader_status_effects_input_evidence_is_exact",
+        "test_content_loader_status_effects_state",
+        "test_reference_graph_and_actual_c08_content_loader_status_effects"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectsProof",
+      "rule": "Source-backed ContentLoader.statusEffects() state from ContentLoader.java."
     }
   },
   "policy": {

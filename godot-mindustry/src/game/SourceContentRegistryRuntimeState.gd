@@ -376,6 +376,36 @@ static func source_content_loader_item_string_state(name, name_map, fallback_map
 static func source_content_loader_liquid_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(4, id, content_map, temporary_mapper)
 
+# ContentLoader.statusEffects() (N2569, ContentLoader.java:328-330):
+#     public Seq<StatusEffect> statusEffects(){
+#         return getBy(ContentType.status);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 5 (status --
+# ContentType.java:16 declares status as the sixth
+# constant: item=0, block=1, mech_UNUSED=2, bullet=3,
+# liquid=4, status=5). NO logic is copied: the
+# passthrough of the Seq reference, the lack of a
+# bounds-check on the ordinal and the id order of the
+# elements all live in the callee. If the callee
+# changes, this delegate follows it with no edit of
+# its own -- the N2552 precedent
+# (Version.isAtLeast(String) delegating into N2548).
+# TRAP (fixed ordinal): the delegate fixes the
+# ordinal to 5 -- statusEffects() always returns the
+# status Seq, never another type's Seq. TRAP (id
+# order): the Seq is indexed by content id, so the
+# first element is the id-0 status effect. TRAP
+# (alias): the returned Seq IS the frame entry --
+# mutating it mutates the frame. TRAP (Seq, not a
+# StatusEffect): statusEffects() returns the whole
+# Seq<StatusEffect>, unlike statusEffect(String)
+# (N2567) which returns one StatusEffect. No
+# overload exists, so no `_int`/`_string` suffix is
+# needed.
+static func source_content_loader_status_effects_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(5, content_map)
+
 # ContentLoader.statusEffect(String) (N2567, ContentLoader.java:332-334):
 #     public StatusEffect statusEffect(String name){
 #         return getByName(ContentType.status, name);

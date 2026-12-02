@@ -267564,6 +267564,44 @@
       },
       "runtime_proof": "/root/C08ContentLoaderUnitStanceIntProof",
       "rule": "Source-backed ContentLoader.unitStance(int) state from ContentLoader.java."
+    },
+    "source_content_loader_status_effects_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_status_effects_state",
+      "source_slice": "N2569",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.status);",
+          "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the status entry (ordinal 5).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_status_effects_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectsProof",
+      "rule": "Source-backed ContentLoader.statusEffects() state from ContentLoader.java."
+    },
+    "source_content_loader_status_effects_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_status_effects_state",
+      "source_slice": "N2569",
+      "keys": {
+        "contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.status);",
+          "rule": "The Seq of status effects (ContentLoader.java:328-330, the whole method: the Array of status-effect identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_status_effects_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectsProof",
+      "rule": "Source-backed ContentLoader.statusEffects() state from ContentLoader.java."
     }
   },
   "version": 1
