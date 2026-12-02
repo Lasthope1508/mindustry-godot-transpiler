@@ -124360,6 +124360,73 @@
         "No modContentNameMap fallback (unlike getByName, N2554): unitStance(int) goes through getByID, which never consults the legacy-name table -- a legacy name has no meaning here, only the numeric id matters. The proof drives ids only, never names.",
         "ContentLoader.unitStance(int) Windows Godot proof -- debt in GOAL.md section 5: the N2568 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N3000": {
+      "status": "done",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_class": "mindustry.entities.units.BuildPlan",
+      "java_method": "BuildPlan.samePos(BuildPlan other)/BuildPlan.copy()",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_same_pos_state",
+      "exact_exprs": [
+        "    public boolean samePos(BuildPlan other){",
+        "        return x == other.x && y == other.y;",
+        "    public BuildPlan copy(){",
+        "        BuildPlan copy = new BuildPlan();",
+        "        copy.x = x;",
+        "        copy.y = y;",
+        "        copy.rotation = rotation;",
+        "        copy.block = block;",
+        "        copy.breaking = breaking;",
+        "        copy.config = config;",
+        "        copy.progress = progress;",
+        "        copy.initialized = initialized;",
+        "        copy.animScale = animScale;",
+        "        return copy;"
+      ],
+      "source_symbols": [
+        "source_build_plan_frame.x",
+        "source_build_plan_frame.y",
+        "source_build_plan_frame.rotation",
+        "source_build_plan_frame.block",
+        "source_build_plan_frame.breaking",
+        "source_build_plan_frame.config",
+        "source_build_plan_frame.progress",
+        "source_build_plan_frame.initialized",
+        "source_build_plan_frame.stuck",
+        "source_build_plan_frame.cachedValid",
+        "source_build_plan_frame.worldContext",
+        "source_build_plan_frame.animScale",
+        "source_build_plan_coordinates.x",
+        "source_build_plan_coordinates.y",
+        "source_build_plan_copy_input_frame.x",
+        "source_build_plan_copy_input_frame.y",
+        "source_build_plan_copy_input_frame.rotation",
+        "source_build_plan_copy_input_frame.block",
+        "source_build_plan_copy_input_frame.breaking",
+        "source_build_plan_copy_input_frame.config",
+        "source_build_plan_copy_input_frame.progress",
+        "source_build_plan_copy_input_frame.initialized",
+        "source_build_plan_copy_input_frame.animScale",
+        "source_build_plan_same_pos_state_input.frame",
+        "source_build_plan_same_pos_state_input.other",
+        "source_build_plan_same_pos_state_result.same_pos",
+        "source_build_plan_copy_state_input.frame",
+        "source_build_plan_copy_state_result.copy"
+      ],
+      "tests": [
+        "test_c08_build_plan_copy_registration",
+        "test_all_c08_build_plan_copy_evidence_is_exact",
+        "test_build_plan_copy_contracts_register_shallow_shape",
+        "test_reference_graph_and_actual_c08_build_plan_copy"
+      ],
+      "runtime_proof": "/root/C08BuildPlanCopyProof",
+      "deferred_exprs": [
+        "Pure Dictionary frame helpers only. Generated BuildPlan.java_method_samePos_3 and java_method_copy_6 remain null; generated dispatch and live-world BuildPlan integration require later source-backed slices.",
+        "BuildPlan.set, constructors with parameters, pointConfig, bounds, drawx/drawy, isDone, tile/build, hitbox, getX/getY and toString are outside this bundle. No World, Block or VM-family GD owner is changed.",
+        "copy() is selective and shallow: no config/block deep clone, no copying source stuck/cachedValid/worldContext or unrelated keys. Java28 boolean declaration supplies false defaults, Java30 supplies worldContext=true.",
+        "samePos requires non-null source-valid coordinate frames; Java83-85 defines no null other guard. No fabricated null success, coordinate defaults, clamps or distance checks.",
+        "Actual Godot PASS on Linux OR Windows for this implementation is sufficient; no second-platform debt is created."
+      ]
     }
   },
   "version": 1

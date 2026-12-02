@@ -35,7 +35,7 @@ fidelity để lấy reusability.
 | C05 | Consumer initialization, rules và reload | Direct single-liquid subset đã nối; mixed/inherited/dynamic chưa đóng |
 | C06 | Vòng factory → core → defense chạy hoàn chỉnh | **ĐÓNG** (N2139) |
 | C07 | Units, waves, world và campaign | **ĐANG LÀM** — power.status live read, family by family |
-| C08 | Generated semantics / unsupported ledger | Chưa bắt đầu (5.390 hàm null-body chưa phân loại — xem §7) |
+| C08 | Generated semantics / unsupported ledger | ĐANG LÀM — inventory đã phân loại; VM nhận core/data, Windows đã nhận gameplay; xem kế hoạch C08 2026-11-29 |
 | C09 | Facade / bridge và SSOT quality | Chưa bắt đầu |
 | C10 | Save / load / network | Chưa bắt đầu |
 | C11 | Presentation, ổn định và hiệu năng | Chưa bắt đầu (có playable shell) |
@@ -58,8 +58,8 @@ cũ của VM. Chi tiết tại `handoffs/2026-12-02-c08-windows-gameplay-ownersh
 Đây là phân công implementation, không phải yêu cầu test lặp hai hệ điều hành.
 
 **Chia số N theo line (Isabella 2026-11-23 ~12:56 +07):** VM line chỉ lấy
-N2449–N2999; line Windows chỉ lấy N3000 trở lên (khoảng 2545–2999 để trống
-cố tình, remote max N2544 lúc merge). Không lấy số ngoài range của line
+N2449–N2999; line Windows chỉ lấy N3000 trở lên (khoảng 2545–2999 trống
+ở snapshot merge cũ, không phải reservation cấm VM dùng về sau). Không lấy số ngoài range của line
 mình; sắp vượt range thì DỪNG và báo. Draft scope không ghi số N tạm, chỉ
 nhãn slot — số thật cấp lúc spawn từ allocations.json.
 
@@ -91,6 +91,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - Chỉ đưa vào queue khi chưa có proof đạt phù hợp hoặc implementation liên
   quan đã thay đổi khiến bằng chứng cũ không còn áp dụng. Chỉ thiếu kết quả
   ở hệ điều hành thứ hai không phải lý do chạy lại.
+- [x] N3000 `C08BuildPlanCopyProof` — Windows Godot 4.6.2: 13 behavioral checks, registry checks and matches=true, runtime errors empty. BuildPlan.samePos + copy pure helpers; generated/live dispatch deferred. See `reports/2026-12-02-c08-build-plan-copy.md`. No mandatory Linux rerun.
 - **Danh sách lịch sử bên dưới:** checkbox và câu "Chưa chạy trên Windows
   Godot" ghi trạng thái Windows tại thời điểm bàn giao, không phải backlog
   kiểm định bắt buộc hiện tại. Không cộng số checkbox trống thành nợ Godot;

@@ -1,0 +1,18 @@
+{
+  "slice": "N3000",
+  "base_main": "1e5650efbc7a5b3435b2ad7600014f9b5ac6dab4",
+  "gate_tests": 7313,
+  "gate_failures": [
+    "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+    "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+  ],
+  "gate_errors": 0,
+  "gate_skipped": 0,
+  "new_module_pass": 4,
+  "wiring_pass": 32,
+  "extra_pytest_functions_pass": 3,
+  "new_failures_vs_confirmed_base": 0,
+  "full_gate_seconds": 12139.70161986351,
+  "timestamp": "2026-12-02T12:57:54.923517+00:00",
+  "limits": "Two pre-existing REDs (C05 and Windows audit ordering); not an all-green gate. Pure helpers only; generated/live dispatch deferred."
+}
