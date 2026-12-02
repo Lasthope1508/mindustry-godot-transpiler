@@ -84570,6 +84570,41 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderSectorProof",
       "rule": "Source-backed ContentLoader.sector(String) state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_unit_command_int_state": {
+      "status": "active",
+      "source_slice": "N2571",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.unitCommand(int)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_content_loader_unit_command_int_state_input.id"
+        },
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_unit_command_int_state_input.content_map"
+        },
+        {
+          "name": "temporary_mapper",
+          "type": "Array",
+          "schema": "source_content_loader_unit_command_int_state_input.temporary_mapper"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content"
+      ],
+      "tests": [
+        "test_c08_content_loader_unit_command_int_registration",
+        "test_all_c08_content_loader_unit_command_int_input_evidence_is_exact",
+        "test_content_loader_unit_command_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_command_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandIntProof",
+      "rule": "Source-backed ContentLoader.unitCommand(int) state from ContentLoader.java."
     }
   },
   "policy": {
