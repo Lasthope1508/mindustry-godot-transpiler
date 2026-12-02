@@ -84415,6 +84415,31 @@
       ],
       "runtime_proof": "/root/C08WorldWidthProof",
       "rule": "Source-backed World.width() state from World.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_blocks_state": {
+      "status": "active",
+      "source_slice": "N2566",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.blocks()",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_blocks_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_blocks_registration",
+        "test_all_c08_content_loader_blocks_input_evidence_is_exact",
+        "test_content_loader_blocks_state",
+        "test_reference_graph_and_actual_c08_content_loader_blocks"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBlocksProof",
+      "rule": "Source-backed ContentLoader.blocks() state from ContentLoader.java."
     }
   },
   "policy": {

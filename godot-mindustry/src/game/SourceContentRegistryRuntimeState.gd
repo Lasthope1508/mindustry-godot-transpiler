@@ -262,6 +262,33 @@ static func source_content_loader_get_by_state(type_ordinal: int, content_map: A
 static func source_content_loader_get_names_by_state(type_ordinal: int, content_name_map: Array) -> Dictionary:
 	return {"names": content_name_map[type_ordinal]}
 
+# ContentLoader.blocks() (N2566, ContentLoader.java:284-286):
+#     public Seq<Block> blocks(){
+#         return getBy(ContentType.block);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 1 (block --
+# ContentType.java declares item=0, block=1, the
+# second declared constant). NO logic is copied: the
+# passthrough of the Seq reference, the lack of a
+# bounds-check on the ordinal and the id order of the
+# elements all live in the callee. If the callee
+# changes, this delegate follows it with no edit of
+# its own -- the N2552 precedent
+# (Version.isAtLeast(String) delegating into N2548).
+# TRAP (id order): loadColors()
+# (ContentLoader.java:143, `if(blocks().size > i){`)
+# indexes blocks() by block id to assign mapColor,
+# so the first element is the id-0 block. TRAP
+# (alias): the returned Seq IS the frame entry --
+# mutating it mutates the frame. TRAP (Seq, not a
+# Block): blocks() returns the whole Seq<Block>,
+# unlike block(int)/block(String) which return one
+# Block. No overload exists, so no `_int`/`_string`
+# suffix is needed.
+static func source_content_loader_blocks_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(1, content_map)
+
 # ContentLoader.block(int) (N2559, ContentLoader.java:288-290):
 #     public Block block(int id){
 #         return getByID(ContentType.block, id);

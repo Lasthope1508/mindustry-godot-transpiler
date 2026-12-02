@@ -124266,6 +124266,36 @@
         "int32 range (World.java:91): Java int is 32-bit while GDScript int is 64-bit; the pure function adds NO wrap emulation (nothing in the Java source says what happens past the int32 range, and no behavior is invented). The proof pins only values inside the int32 range, including the boundary 2147483647.",
         "World.width() Windows Godot proof -- debt in GOAL.md section 5: the N2565 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2566": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_class": "mindustry.core.ContentLoader",
+      "java_method": "ContentLoader.blocks()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_blocks_state",
+      "exact_exprs": [
+        "    public Seq<Block> blocks(){",
+        "        return getBy(ContentType.block);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_content_loader_blocks_state_input.content_map",
+        "source_content_loader_blocks_state_result.contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_blocks_registration",
+        "test_all_c08_content_loader_blocks_input_evidence_is_exact",
+        "test_content_loader_blocks_state",
+        "test_reference_graph_and_actual_c08_content_loader_blocks"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBlocksProof",
+      "deferred_exprs": [
+        "No bounds-check on the ordinal (ContentLoader.java:285): `return getBy(ContentType.block);` -- getBy returns contentMap[type.ordinal()] with no guard (an ordinal outside the array is a Java ArrayIndexOutOfBounds, NOT null); the delegate fixes the ordinal to 1 (block), so only the block Seq is ever read, pinned by the proof (the result equals getBy(1, map) and differs from getBy(0, map)).",
+        "Passthrough of the Seq reference (ContentLoader.java:285): `return getBy(ContentType.block);` -- Java returns the Seq itself, not a copy; the frame returns the input Array as-is, pinned by the proof (appending to the returned Array grows the frame entry too -- the alias, not a duplicate).",
+        "Element order is id order (ContentLoader.java:143, 285): loadColors() indexes `blocks()` by block id (`if(blocks().size > i){ ... Block block = block(i);`) to assign mapColor, so the first element of the Seq is the id-0 block; the proof pins contents[0] and the full element order against a synthetic frame.",
+        "blocks() returns a Seq<Block>, not a single Block (ContentLoader.java:284-286): `public Seq<Block> blocks(){ return getBy(ContentType.block); }` -- unlike block(int) (N2559) and block(String), which return one Block; the proof pins the result is an Array with more than one element.",
+        "ContentLoader.blocks() Windows Godot proof -- debt in GOAL.md section 5: the N2566 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

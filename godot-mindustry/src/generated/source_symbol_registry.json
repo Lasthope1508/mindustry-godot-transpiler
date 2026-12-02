@@ -193688,6 +193688,38 @@
         "test_reference_graph_and_actual_c08_world_width"
       ],
       "runtime_proof": "/root/C08WorldWidthProof"
+    },
+    "source_content_loader_blocks_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_blocks_state",
+      "godot_symbol": "source_content_loader_blocks_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.blocks()",
+      "java_expr": "        return getBy(ContentType.block);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the block entry (ordinal 1).",
+      "tests": [
+        "test_c08_content_loader_blocks_registration",
+        "test_all_c08_content_loader_blocks_input_evidence_is_exact",
+        "test_content_loader_blocks_state",
+        "test_reference_graph_and_actual_c08_content_loader_blocks"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBlocksProof"
+    },
+    "source_content_loader_blocks_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_blocks_state",
+      "godot_symbol": "source_content_loader_blocks_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.blocks()",
+      "java_expr": "        return getBy(ContentType.block);",
+      "rule": "The Seq of blocks (ContentLoader.java:284-286, the whole method: the Array of block identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_blocks_registration",
+        "test_all_c08_content_loader_blocks_input_evidence_is_exact",
+        "test_content_loader_blocks_state",
+        "test_reference_graph_and_actual_c08_content_loader_blocks"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBlocksProof"
     }
   },
   "version": 1
