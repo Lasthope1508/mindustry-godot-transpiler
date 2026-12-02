@@ -267565,6 +267565,102 @@
       "runtime_proof": "/root/C08ContentLoaderUnitStanceIntProof",
       "rule": "Source-backed ContentLoader.unitStance(int) state from ContentLoader.java."
     },
+    "source_content_loader_status_effects_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_status_effects_state",
+      "source_slice": "N2569",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.status);",
+          "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the status entry (ordinal 5).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_status_effects_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectsProof",
+      "rule": "Source-backed ContentLoader.statusEffects() state from ContentLoader.java."
+    },
+    "source_content_loader_status_effects_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_status_effects_state",
+      "source_slice": "N2569",
+      "keys": {
+        "contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.status);",
+          "rule": "The Seq of status effects (ContentLoader.java:328-330, the whole method: the Array of status-effect identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_status_effects_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectsProof",
+      "rule": "Source-backed ContentLoader.statusEffects() state from ContentLoader.java."
+    },
+    "source_content_loader_sector_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_sector_state",
+      "source_slice": "N2570",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public SectorPreset sector(String name){",
+          "rule": "The sector preset name to look up (ContentLoader.java:340, the parameter `name` of sector(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_sector_state"
+          ]
+        },
+        "name_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        var map = contentNameMap[type.ordinal()];",
+          "rule": "The per-type contentNameMap entry for sector (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for sector presets, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_sector_state"
+          ]
+        },
+        "fallback_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+          "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for sector, since this delegate fixes the type to ordinal 9.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderSectorProof",
+      "rule": "Source-backed ContentLoader.sector(String) state from ContentLoader.java."
+    },
+    "source_content_loader_sector_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_sector_state",
+      "source_slice": "N2570",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getByName(ContentType.sector, name);",
+          "rule": "The SectorPreset for the name (ContentLoader.java:341, the SectorPreset returned by the delegate call to getByName(ContentType.sector, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderSectorProof",
+      "rule": "Source-backed ContentLoader.sector(String) state from ContentLoader.java."
+    },
     "source_build_plan_frame": {
       "status": "active",
       "owner": "SourceBuildPlanState.source_build_plan_copy_state",

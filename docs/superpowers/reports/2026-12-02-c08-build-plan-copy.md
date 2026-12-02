@@ -23,8 +23,8 @@ fields; copied-result shape has twelve keys. All fields/nested references are
 registered in canonical SSOT. Delta: ledger +1, API +2, schemas +7, symbols +28.
 No existing SSOT entries, extension manifest/shards, PortGame, gameplay family
 files, project settings, imported assets, UID or upstream checkouts are staged.
-The checklist totals are refreshed from the actual canonical ledger (2005 done
-records), not from the highest N number or a parity percentage.
+The original gate snapshot has 2005 done records; after preserving main N2569/N2570,
+the checklist totals reflect the integrated canonical ledger (2007 done records), not from the highest N number or a parity percentage.
 
 ## Validation and failures retained
 

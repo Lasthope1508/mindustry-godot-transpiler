@@ -124361,6 +124361,68 @@
         "ContentLoader.unitStance(int) Windows Godot proof -- debt in GOAL.md section 5: the N2568 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
     },
+    "N2569": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_class": "mindustry.core.ContentLoader",
+      "java_method": "ContentLoader.statusEffects()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_status_effects_state",
+      "exact_exprs": [
+        "    public Seq<StatusEffect> statusEffects(){",
+        "        return getBy(ContentType.status);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_content_loader_status_effects_state_input.content_map",
+        "source_content_loader_status_effects_state_result.contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_status_effects_registration",
+        "test_all_c08_content_loader_status_effects_input_evidence_is_exact",
+        "test_content_loader_status_effects_state",
+        "test_reference_graph_and_actual_c08_content_loader_status_effects"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderStatusEffectsProof",
+      "deferred_exprs": [
+        "No bounds-check on the ordinal (ContentLoader.java:329): `return getBy(ContentType.status);` -- getBy returns contentMap[type.ordinal()] with no guard (an ordinal outside the array is a Java ArrayIndexOutOfBounds, NOT null); the delegate fixes the ordinal to 5 (status), so only the status Seq is ever read, pinned by the proof (the result equals getBy(5, map) and differs from getBy(6, map)).",
+        "Passthrough of the Seq reference (ContentLoader.java:329): `return getBy(ContentType.status);` -- Java returns the Seq itself, not a copy; the frame returns the input Array as-is, pinned by the proof (appending to the returned Array grows the frame entry too -- the alias, not a duplicate).",
+        "Element order is id order (ContentLoader.java:329): the Seq is indexed by content id, so the first element of the Seq is the id-0 status effect; the proof pins contents[0] and the full element order against a synthetic frame.",
+        "statusEffects() returns a Seq<StatusEffect>, not a single StatusEffect (ContentLoader.java:328-330): `public Seq<StatusEffect> statusEffects(){ return getBy(ContentType.status); }` -- unlike statusEffect(String) (N2567), which returns one StatusEffect; the proof pins the result is an Array with more than one element.",
+        "ContentLoader.statusEffects() Windows Godot proof -- debt in GOAL.md section 5: the N2569 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
+    },
+    "N2570": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_class": "mindustry.core.ContentLoader",
+      "java_method": "ContentLoader.sector(String)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_sector_state",
+      "exact_exprs": [
+        "    public SectorPreset sector(String name){",
+        "        return getByName(ContentType.sector, name);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_content_loader_sector_state_input.name",
+        "source_content_loader_sector_state_input.name_map",
+        "source_content_loader_sector_state_input.fallback_map",
+        "source_content_loader_sector_state_result.content"
+      ],
+      "tests": [
+        "test_c08_content_loader_sector_registration",
+        "test_all_c08_content_loader_sector_input_evidence_is_exact",
+        "test_content_loader_sector_state",
+        "test_reference_graph_and_actual_c08_content_loader_sector"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderSectorProof",
+      "deferred_exprs": [
+        "Pure delegate into N2554 (ContentLoader.java:341): `return getByName(ContentType.sector, name);` -- NO logic is copied into this slice. The null-name guard, the null-map guard, the block-only fallback and the map lookup all live in source_content_loader_get_by_name_state (N2554, SourceContentRegistryRuntimeState.gd). If the callee changes, this delegate follows it with no edit of its own.",
+        "Type fixed to ContentType.sector, ordinal 9 (ContentLoader.java:341, `getByName(ContentType.sector, name)`; ctype/ContentType.java declares sector as the tenth constant: item=0, block=1, mech_UNUSED=2, bullet=3, liquid=4, status=5, unit=6, weather=7, effect_UNUSED=8, sector=9): the GD function passes the literal 9 to the callee, never a type parameter. The proof pins that \"groundZero\" resolves to the first SECTOR (\"groundZero\"), not the first item (\"copper\") or the first block (\"stone-wall\").",
+        "Name semantics are inherited whole from the callee N2554 (ContentLoader.java:228-240): name == null returns null before anything else; a null per-type map returns null in its own branch after the name check; a name absent from the per-type map returns null (ObjectMap.get default). This slice adds no branch of its own; the proof drives the delegate through every callee branch.",
+        "No block fallback for sector (ContentLoader.java:235-237): the legacy-name fallback `if(type == ContentType.block){ name = SaveVersion.modContentNameMap.get(name, name); }` applies ONLY when type == ContentType.block (ordinal 1) -- here the type is always sector, so the fallback NEVER applies (unlike block(String), where it always applies). A name absent from the fallback table keeps itself (get(name, name) never returns null) and is looked up unchanged. The proof pins that \"water\" stays \"water\" and resolves through the sector map, never remapped to \"shallow-water\".",
+        "ContentLoader.sector(String) Windows Godot proof -- debt in GOAL.md section 5: the N2570 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
+    },
     "N3000": {
       "status": "done",
       "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
