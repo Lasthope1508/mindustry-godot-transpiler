@@ -124423,6 +124423,38 @@
         "ContentLoader.sector(String) Windows Godot proof -- debt in GOAL.md section 5: the N2570 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
     },
+    "N2571": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_class": "mindustry.core.ContentLoader",
+      "java_method": "ContentLoader.unitCommand(int)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_command_int_state",
+      "exact_exprs": [
+        "    public UnitCommand unitCommand(int id){",
+        "        return getByID(ContentType.unitCommand, id);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_content_loader_unit_command_int_state_input.id",
+        "source_content_loader_unit_command_int_state_input.content_map",
+        "source_content_loader_unit_command_int_state_input.temporary_mapper",
+        "source_content_loader_unit_command_int_state_result.content"
+      ],
+      "tests": [
+        "test_c08_content_loader_unit_command_int_registration",
+        "test_all_c08_content_loader_unit_command_int_input_evidence_is_exact",
+        "test_content_loader_unit_command_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_command_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandIntProof",
+      "deferred_exprs": [
+        "Pure delegate into N2551 (ContentLoader.java:389): `return getByID(ContentType.unitCommand, id);` -- NO logic is copied into this slice. The mapper activation triple-condition, the fallback to contentMap[16][0] (default ID 0) and the negative-id null all live in source_content_loader_get_by_id_state (N2551, SourceContentRegistryRuntimeState.gd). If the callee changes, this delegate follows it with no edit of its own.",
+        "Type fixed to ContentType.unitCommand, ordinal 16 (ContentLoader.java:389, `getByID(ContentType.unitCommand, id)`; ctype/ContentType.java declares item=0, block=1, mech_UNUSED=2, bullet=3, liquid=4, status=5, unit=6, weather=7, effect_UNUSED=8, sector=9, loadout_UNUSED=10, typeid_UNUSED=11, error=12, planet=13, ammo_UNUSED=14, team=15, unitCommand=16, unitStance=17 -- the seventeenth declared constant): the GD function passes the literal 16 to the callee, never a type parameter. The proof pins that id 0 resolves to the first UNIT COMMAND (\"move\"), not the first item (\"copper\"), the first block (\"stone-wall\"), the first liquid (\"water\") or the first unit (\"dagger\").",
+        "Id semantics are inherited whole from the callee N2551 (ContentLoader.java:242-259): normal branch -- id < 0 or id >= size returns null; mapper branch (temporaryMapper != null AND its per-type entry != null AND length != 0) -- id < 0 returns null, an id past the mapped length OR a null mapped element returns contentMap[unitCommand][0] (default ID 0), NOT null. This slice adds no branch of its own; the proof drives the delegate through every callee branch.",
+        "No modContentNameMap fallback (unlike getByName, N2554): unitCommand(int) goes through getByID, which never consults the legacy-name table -- a legacy name has no meaning here, only the numeric id matters. The proof drives ids only, never names.",
+        "ContentLoader.unitCommand(int) Windows Godot proof -- debt in GOAL.md section 5: the N2571 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
+    },
     "N3000": {
       "status": "done",
       "java_source": "core/src/mindustry/entities/units/BuildPlan.java",

@@ -541,6 +541,46 @@ static func source_content_loader_unit_int_state(id: int, content_map: Array, te
 static func source_content_loader_unit_stance_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(17, id, content_map, temporary_mapper)
 
+# ContentLoader.unitCommand(int) (N2571, ContentLoader.java:388-390):
+#     public UnitCommand unitCommand(int id){
+#         return getByID(ContentType.unitCommand, id);
+#     }
+# A pure delegate into source_content_loader_get_by_id_state
+# (N2551) with the type ordinal fixed to 16
+# (unitCommand -- ContentType.java declares item=0,
+# block=1, mech_UNUSED=2, bullet=3, liquid=4,
+# status=5, unit=6, weather=7, effect_UNUSED=8,
+# sector=9, loadout_UNUSED=10, typeid_UNUSED=11,
+# error=12, planet=13, ammo_UNUSED=14, team=15,
+# unitCommand=16, unitStance=17, the seventeenth
+# declared constant). NO logic is copied: the
+# mapper activation triple-condition, the fallback
+# to contentMap[16][0] (default ID 0) and the
+# negative-id null all live in the callee. If the
+# callee changes, this delegate follows it with no
+# edit of its own -- the N2552 precedent
+# (Version.isAtLeast(String) delegating into
+# N2548). TRAP (inherited id semantics): normal
+# branch -- id < 0 or id >= size returns null;
+# mapper branch -- id < 0 returns null, an id past
+# the mapped length OR a null mapped element returns
+# contentMap[16][0], NOT null. TRAP (no name
+# fallback): unitCommand(int) goes through getByID,
+# which never consults the legacy-name
+# modContentNameMap that getByName (N2554) uses --
+# only the numeric id matters. TRAP (one command,
+# not a Seq): unitCommand(int) returns a single
+# UnitCommand (a MappableContent), unlike
+# unitCommands() (ContentLoader.java:384-386) which
+# returns the whole Seq<UnitCommand>. The `_int`
+# suffix is mandatory: unitCommand(String)
+# (ContentLoader.java:392-394) delegates into
+# getByName and is a spare of batch C8-15 §7. This
+# is the LAST remaining int-getByID utility
+# delegate.
+static func source_content_loader_unit_command_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
+	return source_content_loader_get_by_id_state(16, id, content_map, temporary_mapper)
+
 const source_content_registry_source_text_state := preload("res://src/game/SourceContentRegistrySourceTextState.gd")
 const CONTENT_CATALOG_SCRIPT := source_content_registry_source_text_state.CONTENT_CATALOG_SCRIPT
 const CONTENT_REGISTRY := source_content_registry_source_text_state.CONTENT_REGISTRY

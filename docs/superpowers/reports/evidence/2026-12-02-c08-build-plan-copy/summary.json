@@ -14,5 +14,7 @@
   "new_failures_vs_confirmed_base": 0,
   "full_gate_seconds": 12139.70161986351,
   "timestamp": "2026-12-02T12:57:54.923517+00:00",
-  "limits": "Two pre-existing REDs (C05 and Windows audit ordering); not an all-green gate. Pure helpers only; generated/live dispatch deferred."
+  "limits": "Two pre-existing REDs (C05 and Windows audit ordering); not an all-green gate. Pure helpers only; generated/live dispatch deferred.",
+  "latest_tested_main": "ef48b9dbb7d37fba502c606965c7b7ce746dc878",
+  "integration_summary": "integration-summary.json"
 }

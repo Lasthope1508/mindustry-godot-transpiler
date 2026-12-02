@@ -23,8 +23,8 @@ fields; copied-result shape has twelve keys. All fields/nested references are
 registered in canonical SSOT. Delta: ledger +1, API +2, schemas +7, symbols +28.
 No existing SSOT entries, extension manifest/shards, PortGame, gameplay family
 files, project settings, imported assets, UID or upstream checkouts are staged.
-The original gate snapshot has 2005 done records; after preserving main N2569/N2570,
-the checklist totals reflect the integrated canonical ledger (2007 done records), not from the highest N number or a parity percentage.
+The original gate snapshot has 2005 done records; after preserving main N2569/N2570/N2571,
+the checklist totals reflect the integrated canonical ledger (2008 done records), not from the highest N number or a parity percentage.
 
 ## Validation and failures retained
 
@@ -77,6 +77,26 @@ committed Linux report uses Linux path order. This pre-existing tooling issue
 is retained as RED; N3000 changes neither shared tooling nor that assertion.
 Thus the independently reproduced Windows baseline is C05 plus audit ordering,
 while the historical UnitFactory failure now passes. Both REDs remain pending.
+
+## Main integration checks
+
+Preserved N2569/N2570 from main `d0b35fff3d8ce9e71dbee33bc285780d7bc14d96`.
+The affected 33-module rerun completed 4,464 tests out of a 7,321-case census,
+with exactly the same two baseline failures, zero errors and zero new failures.
+Then main advanced to N2571 (`ef48b9dbb7d37fba502c606965c7b7ce746dc878`). Its entries and runtime
+were preserved too. A final 40-test rerun (N3000, the new ContentLoader method,
+and all 32 wiring tests) passed with zero failures/errors/skips. The four
+canonical validators, full source-catalog linkage and JSON module validation
+also pass. These are affected checks after integration; the 7,313-test full
+gate above remains evidence for its original frozen snapshot.
+
+Every existing entry on final main is unchanged; owned additions remain ledger
++1, API +2, schema +7, symbols +28. Runtime/proof/register/test Git blobs are
+identical to the original full-gate context. No migration branch from another
+agent is adopted; only already-published main ancestry is integrated.
+See [integration summary](evidence/2026-12-02-c08-build-plan-copy/integration-summary.json)
+for exact context, counts and remaining baseline REDs. Full source hashes and
+raw logs for both integration rounds are in the evidence ZIP.
 
 ## Evidence and publication
 

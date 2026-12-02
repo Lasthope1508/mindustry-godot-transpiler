@@ -50,3 +50,8 @@ pre-existing failures (C05 and Windows audit ordering), zero errors and zero new
 dispatch is deferred; this is not complete BuildPlan or gameplay parity.
 See `../reports/2026-12-02-c08-build-plan-copy.md`. Next independent research
 is ColorMapper.get/load, not yet allocated or implemented.
+
+Integration refresh preserves main N2569-N2571. Affected rerun 4464 tests
+retains only the two base REDs; final delta targeted+wiring 40/40 and complete
+SSOT linkage pass. See the report for tested main SHAs; no full-gate claim
+is transferred from the original snapshot to the final integration tree.
