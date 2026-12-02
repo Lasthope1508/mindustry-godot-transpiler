@@ -193656,6 +193656,38 @@
         "test_reference_graph_and_actual_c08_content_loader_item_string"
       ],
       "runtime_proof": "/root/C08ContentLoaderItemStringProof"
+    },
+    "source_world_width_state_input.tiles_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_width_state",
+      "godot_symbol": "source_world_width_state_input.tiles_width",
+      "java_source": "core/src/mindustry/world/Tiles.java",
+      "java_method": "World.width()",
+      "java_expr": "    public final int width, height;",
+      "rule": "The map width in tiles (Tiles.java:13, `public final int width, height;`, reached via the World.tiles field at World.java:33): a precomputed int input, not hard-coded -- the frame model of the Tiles width.",
+      "tests": [
+        "test_c08_world_width_registration",
+        "test_all_c08_world_width_input_evidence_is_exact",
+        "test_world_width_state",
+        "test_reference_graph_and_actual_c08_world_width"
+      ],
+      "runtime_proof": "/root/C08WorldWidthProof"
+    },
+    "source_world_width_state_result.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_width_state",
+      "godot_symbol": "source_world_width_state_result.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.width()",
+      "java_expr": "        return tiles.width;",
+      "rule": "The map width in tiles (World.java:91, the whole method: tiles.width, an int -- the tile count, not pixels, with no clamp and no wrap emulation, per the int32 precedent).",
+      "tests": [
+        "test_c08_world_width_registration",
+        "test_all_c08_world_width_input_evidence_is_exact",
+        "test_world_width_state",
+        "test_reference_graph_and_actual_c08_world_width"
+      ],
+      "runtime_proof": "/root/C08WorldWidthProof"
     }
   },
   "version": 1

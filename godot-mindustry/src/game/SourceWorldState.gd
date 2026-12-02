@@ -1,3 +1,35 @@
+# World.width() (N2565, World.java:90-92):
+#     public int width(){
+#         return tiles.width;
+#     }
+# A single pure accessor: the map width in
+# tiles, not pixels. tiles.width is the Tiles
+# field (Tiles.java:13, `public final int
+# width, height;`, reached via the World.tiles
+# field at World.java:33), passed in as a
+# precomputed int input, not hard-coded.
+# TRAP (tile count, not pixels): the return is
+# the number of tiles horizontally, NOT
+# width() * tilesize -- that product is
+# unitWidth(), a separate later slice that
+# delegates into width(). TRAP (no clamp):
+# Java does no null or bounds check -- a
+# negative tiles_width passes straight
+# through. TRAP (int32 range): Java int is
+# 32-bit while GDScript int is 64-bit -- the
+# function adds NO wrap emulation, and the
+# proof pins only values inside the int32
+# range. This slice is CLEAN -- conv
+# (World.java:165-167) is a twin of
+# N638/N1078/N2284/N2293 and toTile
+# (World.java:174-176) is a twin of
+# N918/N1401-N1404; neither is ported here.
+# World.height() (World.java:94-96) is the
+# pair of this method and is a separate
+# later slice.
+static func source_world_width_state(tiles_width: int) -> Dictionary:
+	return {"width": tiles_width}
+
 # World.unconv(float) (N2556, World.java:170-172):
 #     /** Convert from tile to world coordinates. */
 #     public static float unconv(float coord){

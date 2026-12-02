@@ -267372,6 +267372,44 @@
       },
       "runtime_proof": "/root/C08ContentLoaderItemStringProof",
       "rule": "Source-backed ContentLoader.item(String) state from ContentLoader.java."
+    },
+    "source_world_width_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_width_state",
+      "source_slice": "N2565",
+      "keys": {
+        "tiles_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/Tiles.java",
+          "java_expr": "    public final int width, height;",
+          "rule": "The map width in tiles (Tiles.java:13, `public final int width, height;`, reached via the World.tiles field at World.java:33): a precomputed int input, not hard-coded -- the frame model of the Tiles width.",
+          "used_by": [
+            "SourceWorldState.source_world_width_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldWidthProof",
+      "rule": "Source-backed World.width() state from World.java."
+    },
+    "source_world_width_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_width_state",
+      "source_slice": "N2565",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tiles.width;",
+          "rule": "The map width in tiles (World.java:91, the whole method: tiles.width, an int -- the tile count, not pixels, with no clamp and no wrap emulation, per the int32 precedent).",
+          "used_by": [
+            "SourceWorldState.source_world_width_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldWidthProof",
+      "rule": "Source-backed World.width() state from World.java."
     }
   },
   "version": 1
