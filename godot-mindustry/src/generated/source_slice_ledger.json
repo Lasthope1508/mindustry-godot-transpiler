@@ -124688,6 +124688,50 @@
         "units() returns a Seq<UnitType>, not a single UnitType (ContentLoader.java:344-346): `public Seq<UnitType> units(){ return getBy(ContentType.unit); }` -- unlike unit(int) (N2563), which returns one UnitType by id; the proof pins the result is an Array with more than one element.",
         "ContentLoader.units() Windows Godot proof -- debt in GOAL.md section 5: the N2575 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N3002": {
+      "status": "done",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_class": "mindustry.entities.units.StatusEntry",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "exact_exprs": [
+        "    public StatusEntry set(StatusEffect effect, float time){",
+        "        this.effect = effect;",
+        "        this.time = time;",
+        "        return this;"
+      ],
+      "source_symbols": [
+        "source_status_entry_frame.effect",
+        "source_status_entry_frame.time",
+        "source_status_entry_frame.damageTime",
+        "source_status_entry_frame.damageMultiplier",
+        "source_status_entry_frame.healthMultiplier",
+        "source_status_entry_frame.speedMultiplier",
+        "source_status_entry_frame.reloadMultiplier",
+        "source_status_entry_frame.buildSpeedMultiplier",
+        "source_status_entry_frame.dragMultiplier",
+        "source_status_entry_frame.armorOverride",
+        "source_status_entry_set_state_input.frame",
+        "source_status_entry_set_state_input.effect",
+        "source_status_entry_set_state_input.time",
+        "source_status_entry_set_state_result.entry"
+      ],
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof",
+      "deferred_exprs": [
+        "Pure source-method state helper only. StatusEntry.java_method_set_0 remains null; generated dispatch, object allocation and real unit/status lifecycle wiring are deferred.",
+        "StatusEffect is an opaque nullable existing reference. This setter does not implement StatusEffect constructors, behavior, catalog lookup, pooling, StatusComp apply/tick/expiry or VM/data family code.",
+        "Receiver contract is a full source-valid ten-field StatusEntry frame, not a two-field projection. The helper updates only effect/time, preserves all eight other source fields and extension keys, and returns the exact same receiver through entry transport.",
+        "Field initializers are not setter resets: damageTime, six multipliers and armorOverride are unchanged. Time is assigned with no clamp, conversion, decrement or arithmetic; proof values are Java-float-representable.",
+        "Generic return-this syntax has unrelated ledger owners, but StatusEntry setter signature and distinctive effect/time assignments were unowned; no twin-register is needed.",
+        "Actual Godot PASS on Linux OR Windows for this implementation suffices; no duplicate operating-system proof debt."
+      ]
     }
   },
   "version": 1

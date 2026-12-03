@@ -14,12 +14,14 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 2011 |
-| Done | 2011 |
+| Canonical slice ledger entries | 2014 |
+| Done | 2014 |
 | Not done | 0 |
 | Blocked | 0 |
 
 ## Migration Checklist
+
+- [x] N3002: C08 Windows gameplay — StatusEntry.set state helper; same receiver/effect identity, exact effect/time assignment and eight preserved fields/extensions. Generated/live status lifecycle deferred; see `../reports/2026-12-03-c08-status-entry-set.md`.
 
 - [x] N3001: C08 Windows gameplay — ColorMapper.get + load state helpers; same-map ordered reload, reference identity and opaque-black override. Generated dispatch/live bootstrap deferred; see `../reports/2026-12-03-c08-color-mapper.md`.
 

@@ -1,0 +1,58 @@
+{
+  "latest_tested_main": "ee4032845d9f072d27343bdb82cd6ea0bcd06a89",
+  "main_slices_preserved": [
+    {
+      "slice": "N2574",
+      "java_method": "World.unitWidth()"
+    },
+    {
+      "slice": "N2575",
+      "java_method": "ContentLoader.units()"
+    }
+  ],
+  "original_full_gate": {
+    "main": "f2c74b0e7a79e59bce92b27cca2c561fb552ba13",
+    "tests": 7341,
+    "failures": [
+      "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+      "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+    ],
+    "errors": 0,
+    "new_failures": 0
+  },
+  "integration_tests": 4496,
+  "integration_census": 7349,
+  "integration_modules": 41,
+  "failures": [
+    "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+    "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+  ],
+  "errors": 0,
+  "skipped": 0,
+  "new_failures": 0,
+  "additive_review": {
+    "source_slice_ledger": {
+      "main_entries_unchanged": 2013,
+      "candidate_total": 2014,
+      "owned_additions": 1
+    },
+    "source_symbol_registry": {
+      "main_entries_unchanged": 12745,
+      "candidate_total": 12759,
+      "owned_additions": 14
+    },
+    "source_api_contracts": {
+      "main_entries_unchanged": 2000,
+      "candidate_total": 2001,
+      "owned_additions": 1
+    },
+    "source_state_schema": {
+      "main_entries_unchanged": 3789,
+      "candidate_total": 3792,
+      "owned_additions": 3
+    }
+  },
+  "owned_code_blobs_unchanged": true,
+  "timestamp": "2026-12-03T09:54:59.668724+00:00",
+  "limits": "Affected integration rerun; original7341-test full gate remains tied to its frozen snapshot. Both baseline REDs remain pending."
+}

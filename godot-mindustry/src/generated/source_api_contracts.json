@@ -84845,6 +84845,41 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderUnitsProof",
       "rule": "Source-backed ContentLoader.units() state from ContentLoader.java."
+    },
+    "SourceStatusEntryState.source_status_entry_set_state": {
+      "status": "active",
+      "source_slice": "N3002",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "source_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "params": [
+        {
+          "name": "frame",
+          "type": "Dictionary",
+          "schema": "source_status_entry_set_state_input.frame"
+        },
+        {
+          "name": "effect",
+          "type": "Variant",
+          "schema": "source_status_entry_set_state_input.effect"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_status_entry_set_state_input.time"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entry"
+      ],
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof",
+      "rule": "Full ten-field mutable StatusEntry receiver; set assigns effect/time and returns same this through entry envelope. Eight other fields/extensions stay unchanged. Generated/live status dispatch deferred."
     }
   },
   "policy": {

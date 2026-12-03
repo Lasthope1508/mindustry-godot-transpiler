@@ -268412,6 +268412,175 @@
       },
       "runtime_proof": "/root/C08ContentLoaderUnitsProof",
       "rule": "Source-backed ContentLoader.units() state from ContentLoader.java."
+    },
+    "source_status_entry_frame": {
+      "status": "active",
+      "owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "source_slice": "N3002",
+      "keys": {
+        "effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "public StatusEffect effect;",
+          "rule": "Existing opaque nullable effect reference; replaced by exact supplied effect identity, not cloned or mutated.",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "public float time;",
+          "rule": "Existing duration; replaced by supplied time without clamp, conversion or arithmetic.",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        },
+        "damageTime": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "public float damageTime;",
+          "rule": "Interval damage accumulator preserved verbatim; this setter does not reset it.",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        },
+        "damageMultiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+          "rule": "Current damage multiplier preserved verbatim; the1f field initializer is not a setter reset.",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        },
+        "healthMultiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+          "rule": "Current health multiplier preserved verbatim; no reset to initializer.",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        },
+        "speedMultiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+          "rule": "Current speed multiplier preserved verbatim; no reset to initializer.",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        },
+        "reloadMultiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+          "rule": "Current reload multiplier preserved verbatim; no reset to initializer.",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        },
+        "buildSpeedMultiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+          "rule": "Current build-speed multiplier preserved verbatim; no reset to initializer.",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        },
+        "dragMultiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+          "rule": "Current drag multiplier preserved verbatim; no reset to initializer.",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        },
+        "armorOverride": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+          "rule": "Current armor override preserved verbatim; the-1f initializer is not applied by set.",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEntrySetProof",
+      "rule": "Full StatusEntry receiver frame and exact two-assignment return-this state contract."
+    },
+    "source_status_entry_set_state_input": {
+      "status": "active",
+      "owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "source_slice": "N3002",
+      "keys": {
+        "frame": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "public class StatusEntry{",
+          "rule": "Full source-valid ten-field mutable StatusEntry receiver plus permitted extension keys. Two assignments mutate this receiver; no reconstruction or default initialization.",
+          "schema": "source_status_entry_frame",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        },
+        "effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "this.effect = effect;",
+          "rule": "Supplied opaque nullable StatusEffect reference assigned verbatim; contents and identity are not cloned or modified.",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "this.time = time;",
+          "rule": "Supplied time assigned verbatim, including negative, zero or fractional values; no clamp or expiry logic.",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEntrySetProof",
+      "rule": "Full StatusEntry receiver frame and exact two-assignment return-this state contract."
+    },
+    "source_status_entry_set_state_result": {
+      "status": "active",
+      "owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "source_slice": "N3002",
+      "keys": {
+        "entry": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+          "java_expr": "return this;",
+          "rule": "Transport envelope exposing the exact same mutable receiver identity, not a new StatusEntry allocation; alias references observe effect/time changes.",
+          "schema": "source_status_entry_frame",
+          "used_by": [
+            "SourceStatusEntryState.source_status_entry_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEntrySetProof",
+      "rule": "Full StatusEntry receiver frame and exact two-assignment return-this state contract."
     }
   },
   "version": 1
