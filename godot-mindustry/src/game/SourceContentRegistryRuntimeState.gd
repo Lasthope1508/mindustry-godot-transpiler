@@ -506,6 +506,37 @@ static func source_content_loader_sectors_state(content_map: Array) -> Dictionar
 static func source_content_loader_sector_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
 	return source_content_loader_get_by_name_state(9, name, name_map, fallback_map)
 
+# ContentLoader.units() (N2575, ContentLoader.java:344-346):
+#     public Seq<UnitType> units(){
+#         return getBy(ContentType.unit);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 6 (unit --
+# ContentType.java declares item=0, block=1,
+# mech_UNUSED=2, bullet=3, liquid=4, status=5,
+# unit=6, the seventh declared constant). NO logic
+# is copied: the passthrough, the lack of a
+# bounds-check and the alias all live in the callee.
+# If the callee changes, this delegate follows it
+# with no edit of its own -- the N2552 precedent
+# (Version.isAtLeast(String) delegating into N2548).
+# TRAP (fixed ordinal): the delegate fixes the
+# ordinal to 6 -- units() always returns the unit
+# Seq, never another type's Seq. TRAP (id order):
+# the Seq is indexed by content id, so the first
+# element is the id-0 unit type ("dagger",
+# UnitTypes.java:99, the first UnitType declared in
+# UnitTypes.load()) and the order is the Seq order.
+# TRAP (alias): Java returns the Seq itself, not a
+# copy -- the returned Array IS the frame entry, so
+# mutating it mutates the frame. TRAP (Seq, not a
+# UnitType): units() returns the whole
+# Seq<UnitType>, unlike unit(int) (N2563) which
+# returns one UnitType by id. No overload exists,
+# so no `_int`/`_string` suffix is needed.
+static func source_content_loader_units_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(6, content_map)
+
 # ContentLoader.unit(int) (N2563, ContentLoader.java:348-350):
 #     public UnitType unit(int id){
 #         return getByID(ContentType.unit, id);
