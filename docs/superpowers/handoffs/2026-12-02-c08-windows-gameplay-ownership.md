@@ -83,3 +83,17 @@ EntityGroup accessor research is ready, unallocated here.
 N3002 integration preserves refreshed main `ee4032845d9f072d27343bdb82cd6ea0bcd06a89`.
 Affected rerun: 4496 tests; only the two existing baseline REDs, zero
 errors/skips/new failures. Exact contexts and totals are in the N3002 report.
+
+## Increment N3003
+
+BuildPlan.set state helper implemented: same receiver/selected-block identity,
+nullable rotation retention, reuse of N1360 and seven untouched fields/extensions.
+Targeted own4/4 and N3000 neighbor4/4, Windows MCP16/16/errors empty,
+wiring32/32+250 subtests pass. Full gate 7353 tests retains only
+two confirmed baseline REDs, zero errors/skips/new failures. Generated/live
+plan lifecycle deferred; see `../reports/2026-12-03-c08-build-plan-set.md`.
+EntityGroup accessor research is ready, unallocated here.
+
+N3003 integration preserves refreshed main `51deb793371c32cb7a6d7aab5d18f14b961b3a61`.
+Affected rerun: 4492 tests; only the two existing baseline REDs, zero
+errors/skips/new failures. Exact contexts and totals are in the N3003 report.
