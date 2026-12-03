@@ -194728,6 +194728,230 @@
         "test_reference_graph_and_actual_c08_color_mapper"
       ],
       "runtime_proof": "/root/C08ColorMapperProof"
+    },
+    "source_status_entry_frame.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_frame.effect",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "public StatusEffect effect;",
+      "rule": "Existing opaque nullable effect reference; replaced by exact supplied effect identity, not cloned or mutated.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_status_entry_frame.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_frame.time",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "public float time;",
+      "rule": "Existing duration; replaced by supplied time without clamp, conversion or arithmetic.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_status_entry_frame.damageTime": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_frame.damageTime",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "public float damageTime;",
+      "rule": "Interval damage accumulator preserved verbatim; this setter does not reset it.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_status_entry_frame.damageMultiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_frame.damageMultiplier",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+      "rule": "Current damage multiplier preserved verbatim; the1f field initializer is not a setter reset.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_status_entry_frame.healthMultiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_frame.healthMultiplier",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+      "rule": "Current health multiplier preserved verbatim; no reset to initializer.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_status_entry_frame.speedMultiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_frame.speedMultiplier",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+      "rule": "Current speed multiplier preserved verbatim; no reset to initializer.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_status_entry_frame.reloadMultiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_frame.reloadMultiplier",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+      "rule": "Current reload multiplier preserved verbatim; no reset to initializer.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_status_entry_frame.buildSpeedMultiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_frame.buildSpeedMultiplier",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+      "rule": "Current build-speed multiplier preserved verbatim; no reset to initializer.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_status_entry_frame.dragMultiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_frame.dragMultiplier",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+      "rule": "Current drag multiplier preserved verbatim; no reset to initializer.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_status_entry_frame.armorOverride": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_frame.armorOverride",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+      "rule": "Current armor override preserved verbatim; the-1f initializer is not applied by set.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_status_entry_set_state_input.frame": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_set_state_input.frame",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "public class StatusEntry{",
+      "rule": "Full source-valid ten-field mutable StatusEntry receiver plus permitted extension keys. Two assignments mutate this receiver; no reconstruction or default initialization.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_status_entry_set_state_input.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_set_state_input.effect",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "this.effect = effect;",
+      "rule": "Supplied opaque nullable StatusEffect reference assigned verbatim; contents and identity are not cloned or modified.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_status_entry_set_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_set_state_input.time",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "this.time = time;",
+      "rule": "Supplied time assigned verbatim, including negative, zero or fractional values; no clamp or expiry logic.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_status_entry_set_state_result.entry": {
+      "status": "source-backed",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "godot_symbol": "source_status_entry_set_state_result.entry",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "java_expr": "return this;",
+      "rule": "Transport envelope exposing the exact same mutable receiver identity, not a new StatusEntry allocation; alias references observe effect/time changes.",
+      "tests": [
+        "test_c08_status_entry_set_registration",
+        "test_all_c08_status_entry_set_evidence_is_exact",
+        "test_status_entry_set_full_receiver_and_return_this_contract",
+        "test_reference_graph_and_actual_c08_status_entry_set"
+      ],
+      "runtime_proof": "/root/C08StatusEntrySetProof"
     }
   },
   "version": 1

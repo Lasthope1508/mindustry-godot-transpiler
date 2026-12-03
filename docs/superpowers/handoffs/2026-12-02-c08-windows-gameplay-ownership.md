@@ -69,3 +69,13 @@ for independent ownership checks and allocation; no N assigned by that draft.
 N3001 integration preserves main N2573. Affected 4476-test rerun retains only
 the two confirmed baseline REDs, zero errors/skips/new failures; complete
 SSOT validation passes. Exact tested contexts are in the N3001 report.
+
+## Increment N3002
+
+StatusEntry.set state helper implemented: exact receiver/effect identity, nullable
+effect, unchanged time and eight untouched fields/extensions. Targeted4/4,
+Windows Godot MCP19/19/errors empty and wiring32/32+250 subtests pass.
+Full gate 7341 tests retains only two confirmed baseline REDs, with
+zero errors/skips/new failures. Generated/live status lifecycle is deferred.
+See `../reports/2026-12-03-c08-status-entry-set.md`. BuildPlan.set and
+EntityGroup accessor research is ready, unallocated here.

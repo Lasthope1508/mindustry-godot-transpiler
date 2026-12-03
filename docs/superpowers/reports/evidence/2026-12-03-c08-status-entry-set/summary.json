@@ -1,0 +1,20 @@
+{
+  "slice": "N3002",
+  "base_main": "f2c74b0e7a79e59bce92b27cca2c561fb552ba13",
+  "gate_tests": 7341,
+  "gate_failures": [
+    "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+    "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+  ],
+  "gate_errors": 0,
+  "gate_skipped": 0,
+  "new_failures_vs_confirmed_base": 0,
+  "new_module_pass": 4,
+  "wiring_pass": 32,
+  "wiring_pytest_subtests_pass": 250,
+  "mcp_all_flags_pass": 19,
+  "frozen_context_files": 6099,
+  "full_gate_seconds": 12172.56895828247,
+  "timestamp": "2026-12-03T09:15:30.820992+00:00",
+  "limits": "StatusEntry.set state helper only. Generated dispatch/live status lifecycle deferred; two existing baseline REDs remain pending. Not an all-green full-gate claim."
+}
