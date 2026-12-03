@@ -439,6 +439,39 @@ static func source_content_loader_status_effects_state(content_map: Array) -> Di
 static func source_content_loader_status_effect_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
 	return source_content_loader_get_by_name_state(5, name, name_map, fallback_map)
 
+# ContentLoader.sectors() (N2572, ContentLoader.java:336-338):
+#     public Seq<SectorPreset> sectors(){
+#         return getBy(ContentType.sector);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 9 (sector --
+# ContentType.java declares item=0, block=1,
+# mech_UNUSED=2, bullet=3, liquid=4, status=5,
+# unit=6, weather=7, effect_UNUSED=8, sector=9, the
+# tenth declared constant). NO logic is copied: the
+# passthrough, the lack of a bounds-check and the
+# alias all live in the callee. If the callee
+# changes, this delegate follows it with no edit of
+# its own -- the N2552 precedent
+# (Version.isAtLeast(String) delegating into N2548).
+# TRAP (fixed ordinal): the delegate fixes the
+# ordinal to 9 -- sectors() always returns the
+# sector Seq, never another type's Seq. TRAP (id
+# order): Saves.java:136 matches a sector by
+# `content.sectors().find(s -> s.planet ==
+# sector.planet && s.originalPosition == sector.id)`,
+# so the first element is the id-0 sector preset
+# and the order is the Seq order. TRAP (alias):
+# Java returns the Seq itself, not a copy -- the
+# returned Array IS the frame entry, so mutating it
+# mutates the frame. TRAP (Seq, not a SectorPreset):
+# sectors() returns the whole Seq<SectorPreset>,
+# unlike sector(String) (N2570) which returns one
+# SectorPreset by name. No overload exists, so no
+# `_int`/`_string` suffix is needed.
+static func source_content_loader_sectors_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(9, content_map)
+
 # ContentLoader.sector(String) (N2570, ContentLoader.java:340-342):
 #     public SectorPreset sector(String name){
 #         return getByName(ContentType.sector, name);

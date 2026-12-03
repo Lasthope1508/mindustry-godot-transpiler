@@ -164265,7 +164265,7 @@
       "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
       "java_method": "init()",
       "java_expr": "ammoTypes.get(b.liquids.current())",
-      "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+      "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
       "tests": [
         "test_continuous_liquid_turret_cost_multiplier_registration",
         "test_all_continuous_liquid_turret_cost_multiplier_input_evidence_is_exact",
@@ -188528,7 +188528,7 @@
       "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
       "java_method": "BuildingComp.sense(LAccess)",
       "java_expr": "public double sense(LAccess sensor){",
-      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
       "tests": [
         "test_c07_turret_power_graph_last_values_stamp_registration",
         "test_all_c07_turret_power_graph_last_values_stamp_input_evidence_is_exact",
@@ -194456,6 +194456,38 @@
         "test_reference_graph_and_actual_c08_build_plan_copy"
       ],
       "runtime_proof": "/root/C08BuildPlanCopyProof"
+    },
+    "source_content_loader_sectors_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_sectors_state",
+      "godot_symbol": "source_content_loader_sectors_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.sectors()",
+      "java_expr": "        return getBy(ContentType.sector);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the sector entry (ordinal 9).",
+      "tests": [
+        "test_c08_content_loader_sectors_registration",
+        "test_all_c08_content_loader_sectors_input_evidence_is_exact",
+        "test_content_loader_sectors_state",
+        "test_reference_graph_and_actual_c08_content_loader_sectors"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderSectorsProof"
+    },
+    "source_content_loader_sectors_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_sectors_state",
+      "godot_symbol": "source_content_loader_sectors_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.sectors()",
+      "java_expr": "        return getBy(ContentType.sector);",
+      "rule": "The Seq of sector presets (ContentLoader.java:336-338, the whole method: the Array of sector identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_sectors_registration",
+        "test_all_c08_content_loader_sectors_input_evidence_is_exact",
+        "test_content_loader_sectors_state",
+        "test_reference_graph_and_actual_c08_content_loader_sectors"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderSectorsProof"
     }
   },
   "version": 1
