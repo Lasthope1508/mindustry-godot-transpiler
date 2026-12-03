@@ -164265,7 +164265,7 @@
       "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
       "java_method": "init()",
       "java_expr": "ammoTypes.get(b.liquids.current())",
-      "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+      "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
       "tests": [
         "test_continuous_liquid_turret_cost_multiplier_registration",
         "test_all_continuous_liquid_turret_cost_multiplier_input_evidence_is_exact",
@@ -188528,7 +188528,7 @@
       "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
       "java_method": "BuildingComp.sense(LAccess)",
       "java_expr": "public double sense(LAccess sensor){",
-      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
       "tests": [
         "test_c07_turret_power_graph_last_values_stamp_registration",
         "test_all_c07_turret_power_graph_last_values_stamp_input_evidence_is_exact",
@@ -194728,6 +194728,54 @@
         "test_reference_graph_and_actual_c08_color_mapper"
       ],
       "runtime_proof": "/root/C08ColorMapperProof"
+    },
+    "source_world_unit_width_state_input.tiles_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_unit_width_state",
+      "godot_symbol": "source_world_unit_width_state_input.tiles_width",
+      "java_source": "core/src/mindustry/world/Tiles.java",
+      "java_method": "World.unitWidth()",
+      "java_expr": "    public final int width, height;",
+      "rule": "The map width in tiles (Tiles.java:13, `public final int width, height;`, reached via the World.tiles field at World.java:33): a precomputed int input, not hard-coded -- the frame model of the Tiles width, passed through width() (N2565).",
+      "tests": [
+        "test_c08_world_unit_width_registration",
+        "test_all_c08_world_unit_width_input_evidence_is_exact",
+        "test_world_unit_width_state",
+        "test_reference_graph_and_actual_c08_world_unit_width"
+      ],
+      "runtime_proof": "/root/C08WorldUnitWidthProof"
+    },
+    "source_world_unit_width_state_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_unit_width_state",
+      "godot_symbol": "source_world_unit_width_state_input.tilesize",
+      "java_source": "core/src/mindustry/Vars.java",
+      "java_method": "World.unitWidth()",
+      "java_expr": "    public static final int tilesize = 8;",
+      "rule": "The tile size in world units (Vars.java:135, `public static final int tilesize = 8`, via `import static mindustry.Vars.*` in World.java:28): a precomputed int input, not hard-coded -- the proof pins tilesize 16 and 4 to prove it is not hard-coded.",
+      "tests": [
+        "test_c08_world_unit_width_registration",
+        "test_all_c08_world_unit_width_input_evidence_is_exact",
+        "test_world_unit_width_state",
+        "test_reference_graph_and_actual_c08_world_unit_width"
+      ],
+      "runtime_proof": "/root/C08WorldUnitWidthProof"
+    },
+    "source_world_unit_width_state_result.unit_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_unit_width_state",
+      "godot_symbol": "source_world_unit_width_state_result.unit_width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.unitWidth()",
+      "java_expr": "        return width()*tilesize;",
+      "rule": "The map width in pixels (World.java:99, the whole method: width() * tilesize, an int -- the pixel width, not the tile count, with no clamp and no wrap emulation, per the int32 precedent).",
+      "tests": [
+        "test_c08_world_unit_width_registration",
+        "test_all_c08_world_unit_width_input_evidence_is_exact",
+        "test_world_unit_width_state",
+        "test_reference_graph_and_actual_c08_world_unit_width"
+      ],
+      "runtime_proof": "/root/C08WorldUnitWidthProof"
     }
   },
   "version": 1
