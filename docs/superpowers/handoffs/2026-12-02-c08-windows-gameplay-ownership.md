@@ -65,3 +65,7 @@ Full gate 7333 tests retains the two confirmed baseline REDs, with zero errors
 and zero new failures. Generated dispatch/live bootstrap remain deferred.
 See `../reports/2026-12-03-c08-color-mapper.md`. StatusEntry.set draft is ready
 for independent ownership checks and allocation; no N assigned by that draft.
+
+N3001 integration preserves main N2573. Affected 4476-test rerun retains only
+the two confirmed baseline REDs, zero errors/skips/new failures; complete
+SSOT validation passes. Exact tested contexts are in the N3001 report.

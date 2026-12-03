@@ -51,6 +51,25 @@ pending. No assertion or shared tooling change is used to hide them, and no
 all-green full-gate claim is made. Gate logs/context will be retained with
 explicit census, hashes and sequential port-7777 checks.
 
+## Main integration checks
+
+Preserved main N2573 ContentLoader.planet(String) at `89fda34ed4e55be8d55cb213a5f7a60543ed5a62`.
+All existing entries on that main are unchanged. Only N3001 additions remain:
+ledger +1, symbols +11, contracts +2, schemas +6; candidate totals are 2011,
+12740, 1998 and 3785 respectively. The five owned code/proof/test/register blobs
+are unchanged from the original full-gate snapshot.
+
+Affected regression checks: **4476 tests in 36 modules**, out of a refreshed
+7337-test census. Exactly the same two baseline failures, zero errors/skips,
+zero new failures. Selection includes every test module referencing the changed
+ContentLoader helper, N3001, all wiring modules, generic source-symbol/parity
+and playable checks. Four canonical validators, catalog linkage and registered
+JSON modules also pass. This is an affected rerun; the 7333-test full gate above
+applies to its original frozen snapshot, not this integrated main.
+
+See [integration summary](evidence/2026-12-03-c08-color-mapper/integration-summary.json).
+The ZIP contains exact integrated source hashes, module selection and raw logs.
+
 ## Evidence and ownership
 
 Evidence: [summary](evidence/2026-12-03-c08-color-mapper/summary.json),
