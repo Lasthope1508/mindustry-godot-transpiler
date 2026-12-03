@@ -195032,6 +195032,136 @@
         "test_reference_graph_and_actual_c08_status_entry_set"
       ],
       "runtime_proof": "/root/C08StatusEntrySetProof"
+    },
+    "source_build_plan_set_block_projection.rotate": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_set_state",
+      "godot_symbol": "source_build_plan_set_block_projection.rotate",
+      "java_source": "core/src/mindustry/world/Block.java",
+      "java_method": "Block.planRotation(int rot)",
+      "java_expr": "public boolean rotate;",
+      "rule": "Selected nonnull Block current rotate field, aliased to existing N1360 canonical input; no default inferred.",
+      "tests": [
+        "test_c08_build_plan_set_registration",
+        "test_all_c08_build_plan_set_evidence_is_exact",
+        "test_build_plan_set_nullable_block_and_existing_frame_contract",
+        "test_reference_graph_and_actual_c08_build_plan_set"
+      ],
+      "runtime_proof": "/root/C08BuildPlanSetProof",
+      "alias_of": "block_plan_rotation.rotate"
+    },
+    "source_build_plan_set_block_projection.lockRotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_set_state",
+      "godot_symbol": "source_build_plan_set_block_projection.lockRotation",
+      "java_source": "core/src/mindustry/world/Block.java",
+      "java_method": "Block.planRotation(int rot)",
+      "java_expr": "public boolean lockRotation = true;",
+      "rule": "Selected nonnull Block current lockRotation field, aliased to existing N1360 canonical input; the initializer is not applied as a helper default.",
+      "tests": [
+        "test_c08_build_plan_set_registration",
+        "test_all_c08_build_plan_set_evidence_is_exact",
+        "test_build_plan_set_nullable_block_and_existing_frame_contract",
+        "test_reference_graph_and_actual_c08_build_plan_set"
+      ],
+      "runtime_proof": "/root/C08BuildPlanSetProof",
+      "alias_of": "block_plan_rotation.lock_rotation"
+    },
+    "source_build_plan_set_state_input.frame": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_set_state",
+      "godot_symbol": "source_build_plan_set_state_input.frame",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.set(int x, int y, int rotation, Block block)",
+      "java_expr": "public BuildPlan set(int x, int y, int rotation, Block block){",
+      "rule": "Full existing twelve-field receiver plus preserved extensions; reuse canonical field names/types only. N3000 copy initialization/default rules do not apply; no reconstruction.",
+      "tests": [
+        "test_c08_build_plan_set_registration",
+        "test_all_c08_build_plan_set_evidence_is_exact",
+        "test_build_plan_set_nullable_block_and_existing_frame_contract",
+        "test_reference_graph_and_actual_c08_build_plan_set"
+      ],
+      "runtime_proof": "/root/C08BuildPlanSetProof"
+    },
+    "source_build_plan_set_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_set_state",
+      "godot_symbol": "source_build_plan_set_state_input.x",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.set(int x, int y, int rotation, Block block)",
+      "java_expr": "this.x = x;",
+      "rule": "Required source x parameter assigned unchanged, including signed coordinates.",
+      "tests": [
+        "test_c08_build_plan_set_registration",
+        "test_all_c08_build_plan_set_evidence_is_exact",
+        "test_build_plan_set_nullable_block_and_existing_frame_contract",
+        "test_reference_graph_and_actual_c08_build_plan_set"
+      ],
+      "runtime_proof": "/root/C08BuildPlanSetProof"
+    },
+    "source_build_plan_set_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_set_state",
+      "godot_symbol": "source_build_plan_set_state_input.y",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.set(int x, int y, int rotation, Block block)",
+      "java_expr": "this.y = y;",
+      "rule": "Required source y parameter assigned unchanged, including signed coordinates.",
+      "tests": [
+        "test_c08_build_plan_set_registration",
+        "test_all_c08_build_plan_set_evidence_is_exact",
+        "test_build_plan_set_nullable_block_and_existing_frame_contract",
+        "test_reference_graph_and_actual_c08_build_plan_set"
+      ],
+      "runtime_proof": "/root/C08BuildPlanSetProof"
+    },
+    "source_build_plan_set_state_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_set_state",
+      "godot_symbol": "source_build_plan_set_state_input.rotation",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.set(int x, int y, int rotation, Block block)",
+      "java_expr": "if(block != null) this.rotation = block.planRotation(rotation);",
+      "rule": "Required source rotation argument passed to existing N1360 only for nonnull block; null ignores it and preserves old receiver rotation. No modulo/clamp.",
+      "tests": [
+        "test_c08_build_plan_set_registration",
+        "test_all_c08_build_plan_set_evidence_is_exact",
+        "test_build_plan_set_nullable_block_and_existing_frame_contract",
+        "test_reference_graph_and_actual_c08_build_plan_set"
+      ],
+      "runtime_proof": "/root/C08BuildPlanSetProof"
+    },
+    "source_build_plan_set_state_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_set_state",
+      "godot_symbol": "source_build_plan_set_state_input.block",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.set(int x, int y, int rotation, Block block)",
+      "java_expr": "this.block = block;",
+      "rule": "Required nullable selected Block identity. null OR Dictionary carrying current rotate/lockRotation projection; nested schema applies only when nonnull. Same selected Dictionary assigned into frame.block without mutation.",
+      "tests": [
+        "test_c08_build_plan_set_registration",
+        "test_all_c08_build_plan_set_evidence_is_exact",
+        "test_build_plan_set_nullable_block_and_existing_frame_contract",
+        "test_reference_graph_and_actual_c08_build_plan_set"
+      ],
+      "runtime_proof": "/root/C08BuildPlanSetProof"
+    },
+    "source_build_plan_set_state_result.plan": {
+      "status": "source-backed",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_set_state",
+      "godot_symbol": "source_build_plan_set_state_result.plan",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.set(int x, int y, int rotation, Block block)",
+      "java_expr": "return this;",
+      "rule": "Exact same existing twelve-field mutable receiver identity; five fields are updated conditionally and seven source fields/extensions preserved. N3000 copy defaults are not reapplied.",
+      "tests": [
+        "test_c08_build_plan_set_registration",
+        "test_all_c08_build_plan_set_evidence_is_exact",
+        "test_build_plan_set_nullable_block_and_existing_frame_contract",
+        "test_reference_graph_and_actual_c08_build_plan_set"
+      ],
+      "runtime_proof": "/root/C08BuildPlanSetProof"
     }
   },
   "version": 1

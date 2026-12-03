@@ -28,3 +28,17 @@ static func source_build_plan_copy_state(frame: Dictionary) -> Dictionary:
 		"worldContext": true,
 	}
 	return {"copy": copy}
+
+
+# BuildPlan.set(int x, int y, int rotation, Block block), Java133-140.
+# Reuse N1360's facade; selected Block is null or an explicit Dictionary
+# projection carrying CURRENT rotate/lockRotation fields. No copied formula.
+# Full existing twelve-field receiver: N3000 copy defaults do not apply.
+static func source_build_plan_set_state(frame: Dictionary, x: int, y: int, rotation: int, block: Variant) -> Dictionary:
+	frame["x"] = x
+	frame["y"] = y
+	if block != null:
+		frame["rotation"] = preload("res://src/game/SourceBlockPlanState.gd").plan_rotation_state(block["rotate"], block["lockRotation"], rotation)["plan_rotation"]
+	frame["block"] = block
+	frame["breaking"] = false
+	return {"plan": frame}

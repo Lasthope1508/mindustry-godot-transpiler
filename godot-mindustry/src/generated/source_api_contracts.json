@@ -84880,6 +84880,51 @@
       ],
       "runtime_proof": "/root/C08StatusEntrySetProof",
       "rule": "Full ten-field mutable StatusEntry receiver; set assigns effect/time and returns same this through entry envelope. Eight other fields/extensions stay unchanged. Generated/live status dispatch deferred."
+    },
+    "SourceBuildPlanState.source_build_plan_set_state": {
+      "status": "active",
+      "source_slice": "N3003",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "source_method": "BuildPlan.set(int x, int y, int rotation, Block block)",
+      "params": [
+        {
+          "name": "frame",
+          "type": "Dictionary",
+          "schema": "source_build_plan_set_state_input.frame"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_build_plan_set_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_build_plan_set_state_input.y"
+        },
+        {
+          "name": "rotation",
+          "type": "int",
+          "schema": "source_build_plan_set_state_input.rotation"
+        },
+        {
+          "name": "block",
+          "type": "Variant",
+          "schema": "source_build_plan_set_state_input.block"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "plan"
+      ],
+      "tests": [
+        "test_c08_build_plan_set_registration",
+        "test_all_c08_build_plan_set_evidence_is_exact",
+        "test_build_plan_set_nullable_block_and_existing_frame_contract",
+        "test_reference_graph_and_actual_c08_build_plan_set"
+      ],
+      "runtime_proof": "/root/C08BuildPlanSetProof",
+      "rule": "Full existing BuildPlan receiver, required nullable selected Block Dictionary; call existing N1360 on nonnull only, return exact same receiver as plan envelope. Generated/live integration deferred."
     }
   },
   "policy": {

@@ -14,12 +14,14 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 2014 |
-| Done | 2014 |
+| Canonical slice ledger entries | 2015 |
+| Done | 2015 |
 | Not done | 0 |
 | Blocked | 0 |
 
 ## Migration Checklist
+
+- [x] N3003: C08 Windows gameplay — BuildPlan.set state helper; existing receiver and selected-block identity, null retains rotation, existing N1360 callee and seven untouched fields. Generated/live integration deferred; see `../reports/2026-12-03-c08-build-plan-set.md`.
 
 - [x] N3002: C08 Windows gameplay — StatusEntry.set state helper; same receiver/effect identity, exact effect/time assignment and eight preserved fields/extensions. Generated/live status lifecycle deferred; see `../reports/2026-12-03-c08-status-entry-set.md`.
 

@@ -124732,6 +124732,47 @@
         "Generic return-this syntax has unrelated ledger owners, but StatusEntry setter signature and distinctive effect/time assignments were unowned; no twin-register is needed.",
         "Actual Godot PASS on Linux OR Windows for this implementation suffices; no duplicate operating-system proof debt."
       ]
+    },
+    "N3003": {
+      "status": "done",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_class": "mindustry.entities.units.BuildPlan",
+      "java_method": "BuildPlan.set(int x, int y, int rotation, Block block)",
+      "godot_owner": "SourceBuildPlanState.source_build_plan_set_state",
+      "exact_exprs": [
+        "    public BuildPlan set(int x, int y, int rotation, Block block){",
+        "        this.x = x;",
+        "        this.y = y;",
+        "        if(block != null) this.rotation = block.planRotation(rotation);",
+        "        this.block = block;",
+        "        this.breaking = false;",
+        "        return this;"
+      ],
+      "source_symbols": [
+        "source_build_plan_set_block_projection.rotate",
+        "source_build_plan_set_block_projection.lockRotation",
+        "source_build_plan_set_state_input.frame",
+        "source_build_plan_set_state_input.x",
+        "source_build_plan_set_state_input.y",
+        "source_build_plan_set_state_input.rotation",
+        "source_build_plan_set_state_input.block",
+        "source_build_plan_set_state_result.plan"
+      ],
+      "tests": [
+        "test_c08_build_plan_set_registration",
+        "test_all_c08_build_plan_set_evidence_is_exact",
+        "test_build_plan_set_nullable_block_and_existing_frame_contract",
+        "test_reference_graph_and_actual_c08_build_plan_set"
+      ],
+      "runtime_proof": "/root/C08BuildPlanSetProof",
+      "deferred_exprs": [
+        "Own N3000 BuildPlan family continuation approved by parent preflight. Distinctive set signature, nullable planRotation condition and breaking=false assignment are unowned; generic x/y/block assignments and return-this syntax have unrelated owners and do not require twin registration.",
+        "Pure helper-only boundary. Generated BuildPlan.java_method_set_8 dispatch, parameterized constructors, live-world planning and full lifecycle are deferred. No PortGame, existing callee or VM-family file is changed.",
+        "Existing source_build_plan_frame is reused by name/type only for a full twelve-field receiver. N3000 copy-specific defaults do NOT apply: config/progress/initialized/stuck/cachedValid/worldContext/animScale plus extensions remain unchanged.",
+        "Selected block is required null OR an identity-preserved Dictionary with CURRENT rotate and lockRotation booleans. Nonnull properties alias canonical block_plan_rotation.rotate and block_plan_rotation.lock_rotation; no defaults, coercions, replacement object or general generated Block object model are introduced.",
+        "Reuse SourceBlockPlanState.plan_rotation_state (N1360 facade) only when block is nonnull. Null retains the prior receiver rotation and reads no selected Block properties. The existing Block formula is not copied/re-registered.",
+        "Returns the exact existing receiver via plan transport; no new plan allocation or reset. Actual Godot proof on Linux OR Windows suffices, no duplicate OS debt."
+      ]
     }
   },
   "version": 1
