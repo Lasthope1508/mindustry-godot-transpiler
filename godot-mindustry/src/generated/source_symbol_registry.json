@@ -164265,7 +164265,7 @@
       "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
       "java_method": "init()",
       "java_expr": "ammoTypes.get(b.liquids.current())",
-      "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+      "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
       "tests": [
         "test_continuous_liquid_turret_cost_multiplier_registration",
         "test_all_continuous_liquid_turret_cost_multiplier_input_evidence_is_exact",
@@ -188528,7 +188528,7 @@
       "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
       "java_method": "BuildingComp.sense(LAccess)",
       "java_expr": "public double sense(LAccess sensor){",
-      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
       "tests": [
         "test_c07_turret_power_graph_last_values_stamp_registration",
         "test_all_c07_turret_power_graph_last_values_stamp_input_evidence_is_exact",
@@ -194488,6 +194488,182 @@
         "test_reference_graph_and_actual_c08_content_loader_sectors"
       ],
       "runtime_proof": "/root/C08ContentLoaderSectorsProof"
+    },
+    "source_color_mapper_block_color.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "godot_symbol": "source_color_mapper_block_color.block",
+      "java_source": "core/src/mindustry/world/ColorMapper.java",
+      "java_method": "ColorMapper.load()",
+      "java_expr": "for(Block block : Vars.content.blocks()){",
+      "rule": "Actual Block reference from the ordered content iteration; retain identity, not a fabricated ID or clone.",
+      "tests": [
+        "test_c08_color_mapper_registration",
+        "test_all_c08_color_mapper_evidence_is_exact",
+        "test_color_mapper_contract_projection_and_constant_evidence",
+        "test_reference_graph_and_actual_c08_color_mapper"
+      ],
+      "runtime_proof": "/root/C08ColorMapperProof"
+    },
+    "source_color_mapper_block_color.rgba": {
+      "status": "source-backed",
+      "godot_owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "godot_symbol": "source_color_mapper_block_color.rgba",
+      "java_source": "core/src/mindustry/world/ColorMapper.java",
+      "java_method": "ColorMapper.load()",
+      "java_expr": "color2block.put(block.mapColor.rgba(), block);",
+      "rule": "Source-backed projection of precomputed block.mapColor.rgba() packed int; no channel conversion or normalization in this helper.",
+      "tests": [
+        "test_c08_color_mapper_registration",
+        "test_all_c08_color_mapper_evidence_is_exact",
+        "test_color_mapper_contract_projection_and_constant_evidence",
+        "test_reference_graph_and_actual_c08_color_mapper"
+      ],
+      "runtime_proof": "/root/C08ColorMapperProof"
+    },
+    "source_color_mapper_constants.opaque_black_rgba": {
+      "status": "source-backed",
+      "godot_owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "godot_symbol": "source_color_mapper_constants.opaque_black_rgba",
+      "java_source": "arc-core/src/arc/graphics/Color.java",
+      "java_method": "Color.rgba8888(float r, float g, float b, float a)",
+      "java_expr": "return ((int)(r * 255) << 24) | ((int)(g * 255) << 16) | ((int)(b * 255) << 8) | (int)(a * 255);",
+      "rule": "Arc rgba8888 formula evaluated at ColorMapper.java:22 call (0,0,0,1) gives255 (0x000000ff). Used as SourceColorMapperState.OPAQUE_BLACK_RGBA after block rows, not an invented default.",
+      "tests": [
+        "test_c08_color_mapper_registration",
+        "test_all_c08_color_mapper_evidence_is_exact",
+        "test_color_mapper_contract_projection_and_constant_evidence",
+        "test_reference_graph_and_actual_c08_color_mapper"
+      ],
+      "runtime_proof": "/root/C08ColorMapperProof"
+    },
+    "source_color_mapper_get_state_input.color2block": {
+      "status": "source-backed",
+      "godot_owner": "SourceColorMapperState.source_color_mapper_get_state",
+      "godot_symbol": "source_color_mapper_get_state_input.color2block",
+      "java_source": "core/src/mindustry/world/ColorMapper.java",
+      "java_method": "ColorMapper.get(int color)",
+      "java_expr": "private static final IntMap<Block> color2block = new IntMap<>();",
+      "rule": "Existing static mutable int-to-Block map projected as Dictionary; read-only in get. Present null and zero/signed keys are preserved.",
+      "tests": [
+        "test_c08_color_mapper_registration",
+        "test_all_c08_color_mapper_evidence_is_exact",
+        "test_color_mapper_contract_projection_and_constant_evidence",
+        "test_reference_graph_and_actual_c08_color_mapper"
+      ],
+      "runtime_proof": "/root/C08ColorMapperProof"
+    },
+    "source_color_mapper_get_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceColorMapperState.source_color_mapper_get_state",
+      "godot_symbol": "source_color_mapper_get_state_input.color",
+      "java_source": "core/src/mindustry/world/ColorMapper.java",
+      "java_method": "ColorMapper.get(int color)",
+      "java_expr": "public static Block get(int color){",
+      "rule": "Exact packed int lookup key; no tolerance, clamp or unsigned conversion.",
+      "tests": [
+        "test_c08_color_mapper_registration",
+        "test_all_c08_color_mapper_evidence_is_exact",
+        "test_color_mapper_contract_projection_and_constant_evidence",
+        "test_reference_graph_and_actual_c08_color_mapper"
+      ],
+      "runtime_proof": "/root/C08ColorMapperProof"
+    },
+    "source_color_mapper_get_state_input.air": {
+      "status": "source-backed",
+      "godot_owner": "SourceColorMapperState.source_color_mapper_get_state",
+      "godot_symbol": "source_color_mapper_get_state_input.air",
+      "java_source": "core/src/mindustry/world/ColorMapper.java",
+      "java_method": "ColorMapper.get(int color)",
+      "java_expr": "return color2block.get(color, Blocks.air);",
+      "rule": "Actual Blocks.air reference supplied by caller; used only for an absent key, never to replace stored null.",
+      "tests": [
+        "test_c08_color_mapper_registration",
+        "test_all_c08_color_mapper_evidence_is_exact",
+        "test_color_mapper_contract_projection_and_constant_evidence",
+        "test_reference_graph_and_actual_c08_color_mapper"
+      ],
+      "runtime_proof": "/root/C08ColorMapperProof"
+    },
+    "source_color_mapper_get_state_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceColorMapperState.source_color_mapper_get_state",
+      "godot_symbol": "source_color_mapper_get_state_result.block",
+      "java_source": "core/src/mindustry/world/ColorMapper.java",
+      "java_method": "ColorMapper.get(int color)",
+      "java_expr": "return color2block.get(color, Blocks.air);",
+      "rule": "Present value verbatim (including null), otherwise exact supplied Blocks.air identity; map unchanged.",
+      "tests": [
+        "test_c08_color_mapper_registration",
+        "test_all_c08_color_mapper_evidence_is_exact",
+        "test_color_mapper_contract_projection_and_constant_evidence",
+        "test_reference_graph_and_actual_c08_color_mapper"
+      ],
+      "runtime_proof": "/root/C08ColorMapperProof"
+    },
+    "source_color_mapper_load_state_input.color2block": {
+      "status": "source-backed",
+      "godot_owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "godot_symbol": "source_color_mapper_load_state_input.color2block",
+      "java_source": "core/src/mindustry/world/ColorMapper.java",
+      "java_method": "ColorMapper.load()",
+      "java_expr": "color2block.clear();",
+      "rule": "Existing static map container to clear and refill in place; object identity retained.",
+      "tests": [
+        "test_c08_color_mapper_registration",
+        "test_all_c08_color_mapper_evidence_is_exact",
+        "test_color_mapper_contract_projection_and_constant_evidence",
+        "test_reference_graph_and_actual_c08_color_mapper"
+      ],
+      "runtime_proof": "/root/C08ColorMapperProof"
+    },
+    "source_color_mapper_load_state_input.blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "godot_symbol": "source_color_mapper_load_state_input.blocks",
+      "java_source": "core/src/mindustry/world/ColorMapper.java",
+      "java_method": "ColorMapper.load()",
+      "java_expr": "for(Block block : Vars.content.blocks()){",
+      "rule": "Ordered source content rows with block identity and precomputed packed mapColor.rgba(); last duplicate wins.",
+      "tests": [
+        "test_c08_color_mapper_registration",
+        "test_all_c08_color_mapper_evidence_is_exact",
+        "test_color_mapper_contract_projection_and_constant_evidence",
+        "test_reference_graph_and_actual_c08_color_mapper"
+      ],
+      "runtime_proof": "/root/C08ColorMapperProof"
+    },
+    "source_color_mapper_load_state_input.air": {
+      "status": "source-backed",
+      "godot_owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "godot_symbol": "source_color_mapper_load_state_input.air",
+      "java_source": "core/src/mindustry/world/ColorMapper.java",
+      "java_method": "ColorMapper.load()",
+      "java_expr": "color2block.put(Color.rgba8888(0, 0, 0, 1), Blocks.air);",
+      "rule": "Actual Blocks.air identity assigned to opaque black after every content row.",
+      "tests": [
+        "test_c08_color_mapper_registration",
+        "test_all_c08_color_mapper_evidence_is_exact",
+        "test_color_mapper_contract_projection_and_constant_evidence",
+        "test_reference_graph_and_actual_c08_color_mapper"
+      ],
+      "runtime_proof": "/root/C08ColorMapperProof"
+    },
+    "source_color_mapper_load_state_result.color2block": {
+      "status": "source-backed",
+      "godot_owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "godot_symbol": "source_color_mapper_load_state_result.color2block",
+      "java_source": "core/src/mindustry/world/ColorMapper.java",
+      "java_method": "ColorMapper.load()",
+      "java_expr": "color2block.put(Color.rgba8888(0, 0, 0, 1), Blocks.air);",
+      "rule": "State envelope exposing the original mutated map after clear, ordered puts and final black->air; Java load returns void.",
+      "tests": [
+        "test_c08_color_mapper_registration",
+        "test_all_c08_color_mapper_evidence_is_exact",
+        "test_color_mapper_contract_projection_and_constant_evidence",
+        "test_reference_graph_and_actual_c08_color_mapper"
+      ],
+      "runtime_proof": "/root/C08ColorMapperProof"
     }
   },
   "version": 1

@@ -221042,7 +221042,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
           "java_expr": "ammoTypes.get(b.liquids.current())",
-          "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+          "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
           "used_by": [
             "SourceConsumeState.source_cost_multiplier_for_block_state"
           ]
@@ -243364,7 +243364,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/production/Drill.java",
           "java_expr": "Item item = to == null ? null : to.drop();",
-          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope §2.6) -- this slice never ports it.",
+          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope \u00a72.6) -- this slice never ports it.",
           "used_by": [
             "SourceBurstDrillBuildState.source_drill_draw_place_state"
           ]
@@ -260906,7 +260906,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
           "java_expr": "public double sense(LAccess sensor){",
-          "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+          "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
           "used_by": [
             "SourceTurretBuildState.source_turret_power_graph_last_values_stamp_state"
           ]
@@ -268103,6 +268103,171 @@
       },
       "runtime_proof": "/root/C08ContentLoaderSectorsProof",
       "rule": "Source-backed ContentLoader.sectors() state from ContentLoader.java."
+    },
+    "source_color_mapper_block_color": {
+      "status": "active",
+      "owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "source_slice": "N3001",
+      "keys": {
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "for(Block block : Vars.content.blocks()){",
+          "rule": "Actual Block reference from the ordered content iteration; retain identity, not a fabricated ID or clone.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        },
+        "rgba": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "color2block.put(block.mapColor.rgba(), block);",
+          "rule": "Source-backed projection of precomputed block.mapColor.rgba() packed int; no channel conversion or normalization in this helper.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-backed ColorMapper map state, explicit ordered row projection or derived Arc constant."
+    },
+    "source_color_mapper_constants": {
+      "status": "active",
+      "owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "source_slice": "N3001",
+      "keys": {
+        "opaque_black_rgba": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "arc-core/src/arc/graphics/Color.java",
+          "java_expr": "return ((int)(r * 255) << 24) | ((int)(g * 255) << 16) | ((int)(b * 255) << 8) | (int)(a * 255);",
+          "rule": "Arc rgba8888 formula evaluated at ColorMapper.java:22 call (0,0,0,1) gives255 (0x000000ff). Used as SourceColorMapperState.OPAQUE_BLACK_RGBA after block rows, not an invented default.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-backed ColorMapper map state, explicit ordered row projection or derived Arc constant."
+    },
+    "source_color_mapper_get_state_input": {
+      "status": "active",
+      "owner": "SourceColorMapperState.source_color_mapper_get_state",
+      "source_slice": "N3001",
+      "keys": {
+        "color2block": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "private static final IntMap<Block> color2block = new IntMap<>();",
+          "rule": "Existing static mutable int-to-Block map projected as Dictionary; read-only in get. Present null and zero/signed keys are preserved.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_get_state"
+          ]
+        },
+        "color": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "public static Block get(int color){",
+          "rule": "Exact packed int lookup key; no tolerance, clamp or unsigned conversion.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_get_state"
+          ]
+        },
+        "air": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "return color2block.get(color, Blocks.air);",
+          "rule": "Actual Blocks.air reference supplied by caller; used only for an absent key, never to replace stored null.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-backed ColorMapper map state, explicit ordered row projection or derived Arc constant."
+    },
+    "source_color_mapper_get_state_result": {
+      "status": "active",
+      "owner": "SourceColorMapperState.source_color_mapper_get_state",
+      "source_slice": "N3001",
+      "keys": {
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "return color2block.get(color, Blocks.air);",
+          "rule": "Present value verbatim (including null), otherwise exact supplied Blocks.air identity; map unchanged.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-backed ColorMapper map state, explicit ordered row projection or derived Arc constant."
+    },
+    "source_color_mapper_load_state_input": {
+      "status": "active",
+      "owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "source_slice": "N3001",
+      "keys": {
+        "color2block": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "color2block.clear();",
+          "rule": "Existing static map container to clear and refill in place; object identity retained.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        },
+        "blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "for(Block block : Vars.content.blocks()){",
+          "rule": "Ordered source content rows with block identity and precomputed packed mapColor.rgba(); last duplicate wins.",
+          "schema": "source_color_mapper_block_color",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        },
+        "air": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "color2block.put(Color.rgba8888(0, 0, 0, 1), Blocks.air);",
+          "rule": "Actual Blocks.air identity assigned to opaque black after every content row.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-backed ColorMapper map state, explicit ordered row projection or derived Arc constant."
+    },
+    "source_color_mapper_load_state_result": {
+      "status": "active",
+      "owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "source_slice": "N3001",
+      "keys": {
+        "color2block": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "color2block.put(Color.rgba8888(0, 0, 0, 1), Blocks.air);",
+          "rule": "State envelope exposing the original mutated map after clear, ordered puts and final black->air; Java load returns void.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-backed ColorMapper map state, explicit ordered row projection or derived Arc constant."
     }
   },
   "version": 1
