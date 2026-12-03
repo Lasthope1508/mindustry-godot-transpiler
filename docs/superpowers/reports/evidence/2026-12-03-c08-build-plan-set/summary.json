@@ -16,5 +16,7 @@
   "frozen_context_files": 6111,
   "full_gate_seconds": 12036.96799993515,
   "timestamp": "2026-12-03T14:07:00.186635+00:00",
-  "limits": "BuildPlan.set state helper only. Generated dispatch/live plan lifecycle deferred; two existing baseline REDs remain pending. Not an all-green full-gate claim."
+  "limits": "BuildPlan.set state helper only. Generated dispatch/live plan lifecycle deferred; two existing baseline REDs remain pending. Not an all-green full-gate claim.",
+  "latest_tested_main": "51deb793371c32cb7a6d7aab5d18f14b961b3a61",
+  "integration_summary": "integration-summary.json"
 }

@@ -84881,6 +84881,66 @@
       "runtime_proof": "/root/C08StatusEntrySetProof",
       "rule": "Full ten-field mutable StatusEntry receiver; set assigns effect/time and returns same this through entry envelope. Eight other fields/extensions stay unchanged. Generated/live status dispatch deferred."
     },
+    "SourceContentRegistryRuntimeState.source_content_loader_planets_state": {
+      "status": "active",
+      "source_slice": "N2576",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.planets()",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_planets_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_planets_registration",
+        "test_all_c08_content_loader_planets_input_evidence_is_exact",
+        "test_content_loader_planets_state",
+        "test_reference_graph_and_actual_c08_content_loader_planets"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderPlanetsProof",
+      "rule": "Source-backed ContentLoader.planets() state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_weather_state": {
+      "status": "active",
+      "source_slice": "N2577",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.weather(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_content_loader_weather_state_input.name"
+        },
+        {
+          "name": "name_map",
+          "type": "Variant",
+          "schema": "source_content_loader_weather_state_input.name_map"
+        },
+        {
+          "name": "fallback_map",
+          "type": "Dictionary",
+          "schema": "source_content_loader_weather_state_input.fallback_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content"
+      ],
+      "tests": [
+        "test_c08_content_loader_weather_registration",
+        "test_all_c08_content_loader_weather_input_evidence_is_exact",
+        "test_content_loader_weather_state",
+        "test_reference_graph_and_actual_c08_content_loader_weather"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderWeatherProof",
+      "rule": "Source-backed ContentLoader.weather(String) state from ContentLoader.java."
+    },
     "SourceBuildPlanState.source_build_plan_set_state": {
       "status": "active",
       "source_slice": "N3003",

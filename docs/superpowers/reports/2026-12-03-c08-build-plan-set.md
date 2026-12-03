@@ -61,6 +61,27 @@ The two existing baseline REDs remain pending: C05 separator liquid/efficiency
 and Windows audit source-function path ordering. They are not hidden or repaired
 in this slice. No full-gate all-green claim is made.
 
+## Main integration checks
+
+Preserved main `51deb793371c32cb7a6d7aab5d18f14b961b3a61` and its already-published slices.
+Every existing main entry is unchanged. Owned additions remain ledger+1,
+symbols+8, contracts+1 and schemas+3. Parsed candidate totals are
+2017 ledger, 12773 symbols,
+2004 contracts and
+3799 schemas. All five owned code,
+proof and registration/test blobs match the original full-gate snapshot.
+
+Affected integration checks: **4492 tests across 40
+modules**, from a refreshed 7361-test census. Exactly the same two
+baseline failures, zero errors/skips and zero new failures. Selection covers
+test modules referencing changed main helpers, N3003, all wiring modules and
+generic source-symbol/parity/playable checks. Canonical validators, catalog
+linkage and registered JSON modules also pass. This is an affected rerun; the
+7353-test full gate above retains its original tested context.
+
+See [integration summary](evidence/2026-12-03-c08-build-plan-set/integration-summary.json).
+The ZIP retains exact source hashes, module selection and all raw logs.
+
 ## Evidence and next work
 
 Evidence: [summary](evidence/2026-12-03-c08-build-plan-set/summary.json),

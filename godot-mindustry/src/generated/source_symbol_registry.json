@@ -195033,6 +195033,102 @@
       ],
       "runtime_proof": "/root/C08StatusEntrySetProof"
     },
+    "source_content_loader_planets_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_planets_state",
+      "godot_symbol": "source_content_loader_planets_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.planets()",
+      "java_expr": "        return getBy(ContentType.planet);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the planet entry (ordinal 13).",
+      "tests": [
+        "test_c08_content_loader_planets_registration",
+        "test_all_c08_content_loader_planets_input_evidence_is_exact",
+        "test_content_loader_planets_state",
+        "test_reference_graph_and_actual_c08_content_loader_planets"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderPlanetsProof"
+    },
+    "source_content_loader_planets_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_planets_state",
+      "godot_symbol": "source_content_loader_planets_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.planets()",
+      "java_expr": "        return getBy(ContentType.planet);",
+      "rule": "The Seq of planets (ContentLoader.java:356-358, the whole method: the Array of planet identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_planets_registration",
+        "test_all_c08_content_loader_planets_input_evidence_is_exact",
+        "test_content_loader_planets_state",
+        "test_reference_graph_and_actual_c08_content_loader_planets"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderPlanetsProof"
+    },
+    "source_content_loader_weather_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_weather_state",
+      "godot_symbol": "source_content_loader_weather_state_input.name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.weather(String)",
+      "java_expr": "    public Weather weather(String name){",
+      "rule": "The weather name to look up (ContentLoader.java:368, the parameter `name` of weather(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+      "tests": [
+        "test_c08_content_loader_weather_registration",
+        "test_all_c08_content_loader_weather_input_evidence_is_exact",
+        "test_content_loader_weather_state",
+        "test_reference_graph_and_actual_c08_content_loader_weather"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderWeatherProof"
+    },
+    "source_content_loader_weather_state_input.name_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_weather_state",
+      "godot_symbol": "source_content_loader_weather_state_input.name_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.weather(String)",
+      "java_expr": "        var map = contentNameMap[type.ordinal()];",
+      "rule": "The per-type contentNameMap entry for weather (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for weathers, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+      "tests": [
+        "test_c08_content_loader_weather_registration",
+        "test_all_c08_content_loader_weather_input_evidence_is_exact",
+        "test_content_loader_weather_state",
+        "test_reference_graph_and_actual_c08_content_loader_weather"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderWeatherProof"
+    },
+    "source_content_loader_weather_state_input.fallback_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_weather_state",
+      "godot_symbol": "source_content_loader_weather_state_input.fallback_map",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "ContentLoader.weather(String)",
+      "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+      "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for weather, since this delegate fixes the type to ordinal 7.",
+      "tests": [
+        "test_c08_content_loader_weather_registration",
+        "test_all_c08_content_loader_weather_input_evidence_is_exact",
+        "test_content_loader_weather_state",
+        "test_reference_graph_and_actual_c08_content_loader_weather"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderWeatherProof"
+    },
+    "source_content_loader_weather_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_weather_state",
+      "godot_symbol": "source_content_loader_weather_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.weather(String)",
+      "java_expr": "        return getByName(ContentType.weather, name);",
+      "rule": "The Weather for the name (ContentLoader.java:369, the Weather returned by the delegate call to getByName(ContentType.weather, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+      "tests": [
+        "test_c08_content_loader_weather_registration",
+        "test_all_c08_content_loader_weather_input_evidence_is_exact",
+        "test_content_loader_weather_state",
+        "test_reference_graph_and_actual_c08_content_loader_weather"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderWeatherProof"
+    },
     "source_build_plan_set_block_projection.rotate": {
       "status": "source-backed",
       "godot_owner": "SourceBuildPlanState.source_build_plan_set_state",

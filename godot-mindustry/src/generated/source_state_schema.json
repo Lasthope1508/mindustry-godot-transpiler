@@ -268582,6 +268582,102 @@
       "runtime_proof": "/root/C08StatusEntrySetProof",
       "rule": "Full StatusEntry receiver frame and exact two-assignment return-this state contract."
     },
+    "source_content_loader_planets_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_planets_state",
+      "source_slice": "N2576",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.planet);",
+          "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the planet entry (ordinal 13).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_planets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderPlanetsProof",
+      "rule": "Source-backed ContentLoader.planets() state from ContentLoader.java."
+    },
+    "source_content_loader_planets_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_planets_state",
+      "source_slice": "N2576",
+      "keys": {
+        "contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.planet);",
+          "rule": "The Seq of planets (ContentLoader.java:356-358, the whole method: the Array of planet identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_planets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderPlanetsProof",
+      "rule": "Source-backed ContentLoader.planets() state from ContentLoader.java."
+    },
+    "source_content_loader_weather_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_weather_state",
+      "source_slice": "N2577",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public Weather weather(String name){",
+          "rule": "The weather name to look up (ContentLoader.java:368, the parameter `name` of weather(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_weather_state"
+          ]
+        },
+        "name_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        var map = contentNameMap[type.ordinal()];",
+          "rule": "The per-type contentNameMap entry for weather (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for weathers, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_weather_state"
+          ]
+        },
+        "fallback_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+          "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for weather, since this delegate fixes the type to ordinal 7.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderWeatherProof",
+      "rule": "Source-backed ContentLoader.weather(String) state from ContentLoader.java."
+    },
+    "source_content_loader_weather_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_weather_state",
+      "source_slice": "N2577",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getByName(ContentType.weather, name);",
+          "rule": "The Weather for the name (ContentLoader.java:369, the Weather returned by the delegate call to getByName(ContentType.weather, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderWeatherProof",
+      "rule": "Source-backed ContentLoader.weather(String) state from ContentLoader.java."
+    },
     "source_build_plan_set_block_projection": {
       "status": "active",
       "owner": "SourceBuildPlanState.source_build_plan_set_state",
