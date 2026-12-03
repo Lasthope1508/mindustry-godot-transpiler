@@ -53,6 +53,27 @@ ordering failure remain pending. Both were independently reproduced before this
 work and retained through N3001 main integration. No baseline implementation,
 assertion or shared tooling is changed to hide them.
 
+## Main integration checks
+
+Preserved main `ee4032845d9f072d27343bdb82cd6ea0bcd06a89` and its already-published slices.
+Every existing main entry is unchanged. Owned additions remain ledger+1,
+symbols+14, contracts+1 and schemas+3. Parsed candidate totals are
+2014 ledger, 12759 symbols,
+2001 contracts and
+3792 schemas. All five owned code,
+proof and registration/test blobs match the original full-gate snapshot.
+
+Affected integration checks: **4496 tests across 41
+modules**, from a refreshed 7349-test census. Exactly the same two
+baseline failures, zero errors/skips and zero new failures. Selection covers
+test modules referencing changed main helpers, N3002, all wiring modules and
+generic source-symbol/parity/playable checks. Canonical validators, catalog
+linkage and registered JSON modules also pass. This is an affected rerun; the
+7341-test full gate above retains its original tested context.
+
+See [integration summary](evidence/2026-12-03-c08-status-entry-set/integration-summary.json).
+The ZIP retains exact source hashes, module selection and all raw logs.
+
 ## Evidence and next work
 
 Evidence: [summary](evidence/2026-12-03-c08-status-entry-set/summary.json),

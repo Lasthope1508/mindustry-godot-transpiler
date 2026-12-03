@@ -84791,6 +84791,61 @@
       "runtime_proof": "/root/C08ColorMapperProof",
       "rule": "Source-method state transport helper. get returns the block reference; load is Java void and exposes same mutated map via an envelope. Generated dispatch/live bootstrap and callee internals are deferred."
     },
+    "SourceWorldState.source_world_unit_width_state": {
+      "status": "active",
+      "source_slice": "N2574",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.unitWidth()",
+      "params": [
+        {
+          "name": "tiles_width",
+          "type": "int",
+          "schema": "source_world_unit_width_state_input.tiles_width"
+        },
+        {
+          "name": "tilesize",
+          "type": "int",
+          "schema": "source_world_unit_width_state_input.tilesize"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unit_width"
+      ],
+      "tests": [
+        "test_c08_world_unit_width_registration",
+        "test_all_c08_world_unit_width_input_evidence_is_exact",
+        "test_world_unit_width_state",
+        "test_reference_graph_and_actual_c08_world_unit_width"
+      ],
+      "runtime_proof": "/root/C08WorldUnitWidthProof",
+      "rule": "Source-backed World.unitWidth() state from World.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_units_state": {
+      "status": "active",
+      "source_slice": "N2575",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.units()",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_units_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_units_registration",
+        "test_all_c08_content_loader_units_input_evidence_is_exact",
+        "test_content_loader_units_state",
+        "test_reference_graph_and_actual_c08_content_loader_units"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitsProof",
+      "rule": "Source-backed ContentLoader.units() state from ContentLoader.java."
+    },
     "SourceStatusEntryState.source_status_entry_set_state": {
       "status": "active",
       "source_slice": "N3002",

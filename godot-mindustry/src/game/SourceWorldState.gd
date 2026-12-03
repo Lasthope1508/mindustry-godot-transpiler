@@ -30,6 +30,41 @@
 static func source_world_width_state(tiles_width: int) -> Dictionary:
 	return {"width": tiles_width}
 
+# World.unitWidth() (N2574, World.java:98-100):
+#     public int unitWidth(){
+#         return width()*tilesize;
+#     }
+# A pure delegate into width() (N2565): the map
+# width in pixels, not tiles. width() returns the
+# tile count (Tiles.width, Tiles.java:13) and
+# tilesize is the Vars constant (Vars.java:135,
+# `public static final int tilesize = 8`, via
+# `import static mindustry.Vars.*` in
+# World.java:28); both are precomputed int
+# inputs, not hard-coded, and the multiplication
+# is int * int, returning an int. TRAP (pixel
+# width, not tile count): 100 tiles at tilesize
+# 8 is 800 pixels, not 100 -- that product is
+# this method, not width(). TRAP (tilesize not
+# hard-coded): the proof pins tilesize 16 and 4
+# to prove the function does not hard-code 8.
+# TRAP (no clamp): Java multiplies straight
+# through -- a negative tiles_width passes
+# through. TRAP (int32 range): Java int is
+# 32-bit while GDScript int is 64-bit -- the
+# function adds NO wrap emulation, and the
+# proof pins only products inside the int32
+# range. This slice is CLEAN -- conv
+# (World.java:165-167) is a twin of
+# N638/N1078/N2284/N2293 and toTile
+# (World.java:174-176) is a twin of
+# N918/N1401-N1404; neither is ported here.
+# World.unitHeight() (World.java:102-104) is
+# the pair of this method and delegates into
+# height(), a separate later slice.
+static func source_world_unit_width_state(tiles_width: int, tilesize: int) -> Dictionary:
+	return {"unit_width": source_world_width_state(tiles_width)["width"] * tilesize}
+
 # World.unconv(float) (N2556, World.java:170-172):
 #     /** Convert from tile to world coordinates. */
 #     public static float unconv(float coord){

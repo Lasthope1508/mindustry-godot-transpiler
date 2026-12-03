@@ -14,8 +14,8 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 2012 |
-| Done | 2012 |
+| Canonical slice ledger entries | 2014 |
+| Done | 2014 |
 | Not done | 0 |
 | Blocked | 0 |
 

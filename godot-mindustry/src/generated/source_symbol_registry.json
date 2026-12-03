@@ -194729,6 +194729,86 @@
       ],
       "runtime_proof": "/root/C08ColorMapperProof"
     },
+    "source_world_unit_width_state_input.tiles_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_unit_width_state",
+      "godot_symbol": "source_world_unit_width_state_input.tiles_width",
+      "java_source": "core/src/mindustry/world/Tiles.java",
+      "java_method": "World.unitWidth()",
+      "java_expr": "    public final int width, height;",
+      "rule": "The map width in tiles (Tiles.java:13, `public final int width, height;`, reached via the World.tiles field at World.java:33): a precomputed int input, not hard-coded -- the frame model of the Tiles width, passed through width() (N2565).",
+      "tests": [
+        "test_c08_world_unit_width_registration",
+        "test_all_c08_world_unit_width_input_evidence_is_exact",
+        "test_world_unit_width_state",
+        "test_reference_graph_and_actual_c08_world_unit_width"
+      ],
+      "runtime_proof": "/root/C08WorldUnitWidthProof"
+    },
+    "source_world_unit_width_state_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_unit_width_state",
+      "godot_symbol": "source_world_unit_width_state_input.tilesize",
+      "java_source": "core/src/mindustry/Vars.java",
+      "java_method": "World.unitWidth()",
+      "java_expr": "    public static final int tilesize = 8;",
+      "rule": "The tile size in world units (Vars.java:135, `public static final int tilesize = 8`, via `import static mindustry.Vars.*` in World.java:28): a precomputed int input, not hard-coded -- the proof pins tilesize 16 and 4 to prove it is not hard-coded.",
+      "tests": [
+        "test_c08_world_unit_width_registration",
+        "test_all_c08_world_unit_width_input_evidence_is_exact",
+        "test_world_unit_width_state",
+        "test_reference_graph_and_actual_c08_world_unit_width"
+      ],
+      "runtime_proof": "/root/C08WorldUnitWidthProof"
+    },
+    "source_world_unit_width_state_result.unit_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_unit_width_state",
+      "godot_symbol": "source_world_unit_width_state_result.unit_width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.unitWidth()",
+      "java_expr": "        return width()*tilesize;",
+      "rule": "The map width in pixels (World.java:99, the whole method: width() * tilesize, an int -- the pixel width, not the tile count, with no clamp and no wrap emulation, per the int32 precedent).",
+      "tests": [
+        "test_c08_world_unit_width_registration",
+        "test_all_c08_world_unit_width_input_evidence_is_exact",
+        "test_world_unit_width_state",
+        "test_reference_graph_and_actual_c08_world_unit_width"
+      ],
+      "runtime_proof": "/root/C08WorldUnitWidthProof"
+    },
+    "source_content_loader_units_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_units_state",
+      "godot_symbol": "source_content_loader_units_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.units()",
+      "java_expr": "        return getBy(ContentType.unit);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the unit entry (ordinal 6).",
+      "tests": [
+        "test_c08_content_loader_units_registration",
+        "test_all_c08_content_loader_units_input_evidence_is_exact",
+        "test_content_loader_units_state",
+        "test_reference_graph_and_actual_c08_content_loader_units"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitsProof"
+    },
+    "source_content_loader_units_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_units_state",
+      "godot_symbol": "source_content_loader_units_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.units()",
+      "java_expr": "        return getBy(ContentType.unit);",
+      "rule": "The Seq of unit types (ContentLoader.java:344-346, the whole method: the Array of unit identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_units_registration",
+        "test_all_c08_content_loader_units_input_evidence_is_exact",
+        "test_content_loader_units_state",
+        "test_reference_graph_and_actual_c08_content_loader_units"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitsProof"
+    },
     "source_status_entry_frame.effect": {
       "status": "source-backed",
       "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",

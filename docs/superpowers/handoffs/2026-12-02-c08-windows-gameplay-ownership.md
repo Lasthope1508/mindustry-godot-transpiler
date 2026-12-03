@@ -79,3 +79,7 @@ Full gate 7341 tests retains only two confirmed baseline REDs, with
 zero errors/skips/new failures. Generated/live status lifecycle is deferred.
 See `../reports/2026-12-03-c08-status-entry-set.md`. BuildPlan.set and
 EntityGroup accessor research is ready, unallocated here.
+
+N3002 integration preserves refreshed main `ee4032845d9f072d27343bdb82cd6ea0bcd06a89`.
+Affected rerun: 4496 tests; only the two existing baseline REDs, zero
+errors/skips/new failures. Exact contexts and totals are in the N3002 report.

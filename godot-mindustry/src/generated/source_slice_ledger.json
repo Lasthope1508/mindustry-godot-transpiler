@@ -124628,6 +124628,67 @@
         "Actual Godot PASS on Linux OR Windows for this implementation suffices; no second-platform proof debt."
       ]
     },
+    "N2574": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_class": "mindustry.core.World",
+      "java_method": "World.unitWidth()",
+      "godot_owner": "SourceWorldState.source_world_unit_width_state",
+      "exact_exprs": [
+        "    public int unitWidth(){",
+        "        return width()*tilesize;",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_world_unit_width_state_input.tiles_width",
+        "source_world_unit_width_state_input.tilesize",
+        "source_world_unit_width_state_result.unit_width"
+      ],
+      "tests": [
+        "test_c08_world_unit_width_registration",
+        "test_all_c08_world_unit_width_input_evidence_is_exact",
+        "test_world_unit_width_state",
+        "test_reference_graph_and_actual_c08_world_unit_width"
+      ],
+      "runtime_proof": "/root/C08WorldUnitWidthProof",
+      "deferred_exprs": [
+        "Pixel width, not tile count (World.java:99): `return width()*tilesize;` -- unitWidth() returns the map width in pixels (tile count times tilesize), NOT the tile count that width() returns; the GD function multiplies the width() result by the precomputed int tilesize input, pinned by the proof (100 tiles at tilesize 8 -> 800, not 100).",
+        "tilesize is a precomputed input (World.java:28, Vars.java:135): tilesize resolves via `import static mindustry.Vars.*` to `public static final int tilesize = 8;` -- the GD function takes tilesize as an int input, not a hard-coded 8, pinned by the proof (tilesize 16 -> 1600, tilesize 4 -> 400 for 100 tiles).",
+        "No null-check, no clamp (World.java:99): Java multiplies straight through with no null or bounds check, so a negative tiles_width computes straight through; the GD function takes tiles_width as a precomputed int input and multiplies it unchanged, pinned by the proof (-1 -> -8, -5 -> -40).",
+        "int32 range (World.java:99): Java int is 32-bit while GDScript int is 64-bit; the pure function adds NO wrap emulation (nothing in the Java source says what happens past the int32 range, and no behavior is invented). The proof pins only values whose product stays inside the int32 range, including the boundary 2147483647 at tilesize 1.",
+        "World.unitWidth() Windows Godot proof -- debt in GOAL.md section 5: the N2574 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
+    },
+    "N2575": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_class": "mindustry.core.ContentLoader",
+      "java_method": "ContentLoader.units()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_units_state",
+      "exact_exprs": [
+        "    public Seq<UnitType> units(){",
+        "        return getBy(ContentType.unit);",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_content_loader_units_state_input.content_map",
+        "source_content_loader_units_state_result.contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_units_registration",
+        "test_all_c08_content_loader_units_input_evidence_is_exact",
+        "test_content_loader_units_state",
+        "test_reference_graph_and_actual_c08_content_loader_units"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitsProof",
+      "deferred_exprs": [
+        "No bounds-check on the ordinal (ContentLoader.java:345): `return getBy(ContentType.unit);` -- getBy returns contentMap[type.ordinal()] with no guard (an ordinal outside the array is a Java ArrayIndexOutOfBounds, NOT null); the delegate fixes the ordinal to 6 (unit), so only the unit Seq is ever read, pinned by the proof (the result equals getBy(6, map) and differs from getBy(9, map)).",
+        "Passthrough of the Seq reference (ContentLoader.java:345): `return getBy(ContentType.unit);` -- Java returns the Seq itself, not a copy; the frame returns the input Array as-is, pinned by the proof (appending to the returned Array grows the frame entry too -- the alias, not a duplicate).",
+        "Element order is id order (ContentLoader.java:345, UnitTypes.java:99): the Seq is indexed by content id, so the first element of the Seq is the id-0 unit type \"dagger\" (the first UnitType declared in UnitTypes.load()); the proof pins contents[0] and the full element order against a synthetic frame.",
+        "units() returns a Seq<UnitType>, not a single UnitType (ContentLoader.java:344-346): `public Seq<UnitType> units(){ return getBy(ContentType.unit); }` -- unlike unit(int) (N2563), which returns one UnitType by id; the proof pins the result is an Array with more than one element.",
+        "ContentLoader.units() Windows Godot proof -- debt in GOAL.md section 5: the N2575 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
+    },
     "N3002": {
       "status": "done",
       "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
