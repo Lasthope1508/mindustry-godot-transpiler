@@ -567,6 +567,39 @@ static func source_content_loader_units_state(content_map: Array) -> Dictionary:
 static func source_content_loader_unit_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(6, id, content_map, temporary_mapper)
 
+# ContentLoader.planets() (N2576, ContentLoader.java:356-358):
+#     public Seq<Planet> planets(){
+#         return getBy(ContentType.planet);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 13 (planet --
+# ContentType.java declares item=0, block=1,
+# mech_UNUSED=2, bullet=3, liquid=4, status=5,
+# unit=6, weather=7, effect_UNUSED=8, sector=9,
+# loadout_UNUSED=10, typeid_UNUSED=11, error=12,
+# planet=13, the fourteenth declared constant). NO
+# logic is copied: the passthrough of the Seq, the
+# absence of any bounds-check and the aliasing all
+# live in the callee. If the callee changes, this
+# delegate follows it with no edit of its own -- the
+# N2552 precedent (Version.isAtLeast(String)
+# delegating into N2548). TRAP (fixed ordinal):
+# planets() always returns the planet Seq, never
+# another type's Seq. TRAP (id order): the Seq is
+# indexed by content id, so the first element is
+# the id-0 planet and the order is the Seq order.
+# TRAP (alias): Java returns the Seq itself, not a
+# copy -- the returned Array IS the frame entry, so
+# mutating it mutates the frame. TRAP (a Seq, not
+# one Planet): planets() returns the whole
+# Seq<Planet>, unlike planet(String) (N2573) which
+# returns one Planet by name. TRAP (no overload):
+# planets has NO other overload -- only one
+# `planets(` appears in ContentLoader.java -- so NO
+# suffix is needed.
+static func source_content_loader_planets_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(13, content_map)
+
 # ContentLoader.planet(String) (N2573, ContentLoader.java:360-362):
 #     public Planet planet(String name){
 #         return getByName(ContentType.planet, name);
@@ -602,6 +635,47 @@ static func source_content_loader_unit_int_state(id: int, content_map: Array, te
 # returns the whole Seq<Planet>.
 static func source_content_loader_planet_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
 	return source_content_loader_get_by_name_state(13, name, name_map, fallback_map)
+
+# ContentLoader.weather(String) (N2577, ContentLoader.java:368-370):
+#     public Weather weather(String name){
+#         return getByName(ContentType.weather, name);
+#     }
+# A pure delegate into source_content_loader_get_by_name_state
+# (N2554) with the type ordinal fixed to 7 (weather --
+# ContentType.java declares item=0, block=1,
+# mech_UNUSED=2, bullet=3, liquid=4, status=5,
+# unit=6, weather=7, the eighth declared
+# constant). NO logic is copied: the null-name
+# guard, the null-map guard, the block-only
+# fallback and the map lookup all live in the
+# callee. If the callee changes, this delegate
+# follows it with no edit of its own -- the
+# N2552 precedent (Version.isAtLeast(String)
+# delegating into N2548). TRAP (inherited name
+# semantics): name == null returns null before
+# anything else; a null per-type map returns null;
+# the legacy-name fallback applies ONLY when
+# type == ContentType.block -- here the type is
+# always weather, so the fallback NEVER applies
+# (unlike block(String), where it always applies); a
+# name absent from the fallback keeps itself, and a
+# name absent from the per-type map returns null.
+# TRAP (real content names): the snow weather is
+# named "snowing", NOT "snow" (Weathers.java:22
+# `snow = new ParticleWeather("snowing")`) -- the
+# other real names are "rain", "sandstorm",
+# "sporestorm", "fog" and "suspend-particles"
+# (Weathers.java:34/42/62/84/105). TRAP (no
+# overload): weather has NO other overload -- only
+# one `weather(` appears in ContentLoader.java --
+# so NO `_string` suffix is needed, unlike
+# item/unit/block/liquid. TRAP (one content, not a
+# Seq): weather(String) returns a single Weather (a
+# MappableContent), unlike weathers()
+# (ContentLoader.java:364-366) which returns the
+# whole Seq<Weather>.
+static func source_content_loader_weather_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
+	return source_content_loader_get_by_name_state(7, name, name_map, fallback_map)
 
 # ContentLoader.unitStance(int) (N2568, ContentLoader.java:376-378):
 #     public UnitStance unitStance(int id){
