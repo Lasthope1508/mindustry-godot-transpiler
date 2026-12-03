@@ -221042,7 +221042,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
           "java_expr": "ammoTypes.get(b.liquids.current())",
-          "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+          "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
           "used_by": [
             "SourceConsumeState.source_cost_multiplier_for_block_state"
           ]
@@ -243364,7 +243364,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/production/Drill.java",
           "java_expr": "Item item = to == null ? null : to.drop();",
-          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope §2.6) -- this slice never ports it.",
+          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope \u00a72.6) -- this slice never ports it.",
           "used_by": [
             "SourceBurstDrillBuildState.source_drill_draw_place_state"
           ]
@@ -260906,7 +260906,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
           "java_expr": "public double sense(LAccess sensor){",
-          "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+          "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
           "used_by": [
             "SourceTurretBuildState.source_turret_power_graph_last_values_stamp_state"
           ]
@@ -268103,6 +268103,64 @@
       },
       "runtime_proof": "/root/C08ContentLoaderSectorsProof",
       "rule": "Source-backed ContentLoader.sectors() state from ContentLoader.java."
+    },
+    "source_content_loader_planet_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_planet_state",
+      "source_slice": "N2573",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public Planet planet(String name){",
+          "rule": "The planet name to look up (ContentLoader.java:360, the parameter `name` of planet(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_planet_state"
+          ]
+        },
+        "name_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        var map = contentNameMap[type.ordinal()];",
+          "rule": "The per-type contentNameMap entry for planet (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for planets, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_planet_state"
+          ]
+        },
+        "fallback_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+          "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for planet, since this delegate fixes the type to ordinal 13.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_planet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderPlanetProof",
+      "rule": "Source-backed ContentLoader.planet(String) state from ContentLoader.java."
+    },
+    "source_content_loader_planet_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_planet_state",
+      "source_slice": "N2573",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getByName(ContentType.planet, name);",
+          "rule": "The Planet for the name (ContentLoader.java:361, the Planet returned by the delegate call to getByName(ContentType.planet, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_planet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderPlanetProof",
+      "rule": "Source-backed ContentLoader.planet(String) state from ContentLoader.java."
     }
   },
   "version": 1

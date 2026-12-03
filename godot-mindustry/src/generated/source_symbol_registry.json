@@ -164265,7 +164265,7 @@
       "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
       "java_method": "init()",
       "java_expr": "ammoTypes.get(b.liquids.current())",
-      "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+      "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
       "tests": [
         "test_continuous_liquid_turret_cost_multiplier_registration",
         "test_all_continuous_liquid_turret_cost_multiplier_input_evidence_is_exact",
@@ -188528,7 +188528,7 @@
       "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
       "java_method": "BuildingComp.sense(LAccess)",
       "java_expr": "public double sense(LAccess sensor){",
-      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
       "tests": [
         "test_c07_turret_power_graph_last_values_stamp_registration",
         "test_all_c07_turret_power_graph_last_values_stamp_input_evidence_is_exact",
@@ -194488,6 +194488,70 @@
         "test_reference_graph_and_actual_c08_content_loader_sectors"
       ],
       "runtime_proof": "/root/C08ContentLoaderSectorsProof"
+    },
+    "source_content_loader_planet_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_planet_state",
+      "godot_symbol": "source_content_loader_planet_state_input.name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.planet(String)",
+      "java_expr": "    public Planet planet(String name){",
+      "rule": "The planet name to look up (ContentLoader.java:360, the parameter `name` of planet(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+      "tests": [
+        "test_c08_content_loader_planet_registration",
+        "test_all_c08_content_loader_planet_input_evidence_is_exact",
+        "test_content_loader_planet_state",
+        "test_reference_graph_and_actual_c08_content_loader_planet"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderPlanetProof"
+    },
+    "source_content_loader_planet_state_input.name_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_planet_state",
+      "godot_symbol": "source_content_loader_planet_state_input.name_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.planet(String)",
+      "java_expr": "        var map = contentNameMap[type.ordinal()];",
+      "rule": "The per-type contentNameMap entry for planet (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for planets, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+      "tests": [
+        "test_c08_content_loader_planet_registration",
+        "test_all_c08_content_loader_planet_input_evidence_is_exact",
+        "test_content_loader_planet_state",
+        "test_reference_graph_and_actual_c08_content_loader_planet"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderPlanetProof"
+    },
+    "source_content_loader_planet_state_input.fallback_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_planet_state",
+      "godot_symbol": "source_content_loader_planet_state_input.fallback_map",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "ContentLoader.planet(String)",
+      "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+      "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for planet, since this delegate fixes the type to ordinal 13.",
+      "tests": [
+        "test_c08_content_loader_planet_registration",
+        "test_all_c08_content_loader_planet_input_evidence_is_exact",
+        "test_content_loader_planet_state",
+        "test_reference_graph_and_actual_c08_content_loader_planet"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderPlanetProof"
+    },
+    "source_content_loader_planet_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_planet_state",
+      "godot_symbol": "source_content_loader_planet_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.planet(String)",
+      "java_expr": "        return getByName(ContentType.planet, name);",
+      "rule": "The Planet for the name (ContentLoader.java:361, the Planet returned by the delegate call to getByName(ContentType.planet, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+      "tests": [
+        "test_c08_content_loader_planet_registration",
+        "test_all_c08_content_loader_planet_input_evidence_is_exact",
+        "test_content_loader_planet_state",
+        "test_reference_graph_and_actual_c08_content_loader_planet"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderPlanetProof"
     }
   },
   "version": 1

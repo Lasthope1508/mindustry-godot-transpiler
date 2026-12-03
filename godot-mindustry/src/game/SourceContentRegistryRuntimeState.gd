@@ -536,6 +536,42 @@ static func source_content_loader_sector_state(name, name_map, fallback_map: Dic
 static func source_content_loader_unit_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(6, id, content_map, temporary_mapper)
 
+# ContentLoader.planet(String) (N2573, ContentLoader.java:360-362):
+#     public Planet planet(String name){
+#         return getByName(ContentType.planet, name);
+#     }
+# A pure delegate into source_content_loader_get_by_name_state
+# (N2554) with the type ordinal fixed to 13 (planet --
+# ContentType.java declares item=0, block=1,
+# mech_UNUSED=2, bullet=3, liquid=4, status=5,
+# unit=6, weather=7, effect_UNUSED=8, sector=9,
+# loadout_UNUSED=10, typeid_UNUSED=11, error=12,
+# planet=13, the fourteenth declared constant). NO
+# logic is copied: the null-name guard, the null-map
+# guard, the block-only fallback and the map lookup
+# all live in the callee. If the callee changes, this
+# delegate follows it with no edit of its own -- the
+# N2552 precedent (Version.isAtLeast(String)
+# delegating into N2548). TRAP (inherited name
+# semantics): name == null returns null before
+# anything else; a null per-type map returns null;
+# the legacy-name fallback applies ONLY when
+# type == ContentType.block -- here the type is
+# always planet, so the fallback NEVER applies
+# (unlike block(String), where it always applies); a
+# name absent from the fallback keeps itself, and a
+# name absent from the per-type map returns null.
+# TRAP (no overload): planet has NO other overload
+# -- only one `planet(` appears in
+# ContentLoader.java -- so NO `_string` suffix is
+# needed, unlike item/unit/block/liquid. TRAP (one
+# content, not a Seq): planet(String) returns a
+# single Planet (a MappableContent), unlike
+# planets() (ContentLoader.java:356-358) which
+# returns the whole Seq<Planet>.
+static func source_content_loader_planet_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
+	return source_content_loader_get_by_name_state(13, name, name_map, fallback_map)
+
 # ContentLoader.unitStance(int) (N2568, ContentLoader.java:376-378):
 #     public UnitStance unitStance(int id){
 #         return getByID(ContentType.unitStance, id);
