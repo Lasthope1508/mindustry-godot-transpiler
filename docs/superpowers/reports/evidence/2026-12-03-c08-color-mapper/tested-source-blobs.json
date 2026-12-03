@@ -1,0 +1,38 @@
+{
+  "godot-mindustry/src/game/SourceColorMapperState.gd": {
+    "sha256": "70ce38ad8c2f3514f430ab8092ce6d010c784f723a24880285665c827f5202db",
+    "git_blob": "0609eefbdc058965ac1df5cad1b7fe4ad987d70f"
+  },
+  "godot-mindustry/tools/runtime_proofs/C08ColorMapperProof.gd": {
+    "sha256": "326f5e9f1c64983fa7003d2bc24ef2cda923e6ea9cf9aff9b8653ae45e12cf39",
+    "git_blob": "de9bf1cf823a6a38a407301e5d0159d92afca929"
+  },
+  "godot-mindustry/tools/runtime_proofs/C08ColorMapperProof.tscn": {
+    "sha256": "dbb49b999d8347fadc81dfd1a22cb6c29639d5bffb8fc1f39a37b3c328155a2c",
+    "git_blob": "8ed85126c290664727e1418f20455ac705d78e92"
+  },
+  "tools/mindustry_godot_transpiler/register_c08_color_mapper.py": {
+    "sha256": "323bc6e221669a4b14d039d69b1f8666972fdd1a310135dd0c7894400bcd419c",
+    "git_blob": "b834ac0af92db642f5506c718ea14995a2e8ba76"
+  },
+  "tools/mindustry_godot_transpiler/tests/test_c08_color_mapper.py": {
+    "sha256": "0168a1b5a63ef4d629ae417759e62e4cd6471335a94bbd07212b14a5dac17dfc",
+    "git_blob": "69178a171ba21a7ae0b25b5efd620e3bb384620a"
+  },
+  "godot-mindustry/src/generated/source_slice_ledger.json": {
+    "sha256": "065cdba4672f5eacc1c0a212c3f14af62eb9a5f52457646bf83a1742c98a4e62",
+    "git_blob": "d12e3fc7583fba83aa4f4246ee63ea4a06728473"
+  },
+  "godot-mindustry/src/generated/source_api_contracts.json": {
+    "sha256": "b76610867ff135ec62912f8ef77ac662b8459ab22be7b666642c1542dcd5c51d",
+    "git_blob": "8b9e82444a7a2cf380a43d280f0e9718f8ce5f77"
+  },
+  "godot-mindustry/src/generated/source_state_schema.json": {
+    "sha256": "3f95e0fd4cbffad703f7720613803f7d53882244c34196fd3763c96b5f3b40c2",
+    "git_blob": "314b94d509617adc4e65140641b7965320b5842c"
+  },
+  "godot-mindustry/src/generated/source_symbol_registry.json": {
+    "sha256": "f6dfc26cf38a5a52785407eb2f6c049e55cc3413f59a344d71fbab1604133ed9",
+    "git_blob": "d08c53216723bf8647d00d3ee6fba8c5dcc5dfa9"
+  }
+}

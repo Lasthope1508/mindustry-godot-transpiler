@@ -55,3 +55,17 @@ Integration refresh preserves main N2569-N2571. Affected rerun 4464 tests
 retains only the two base REDs; final delta targeted+wiring 40/40 and complete
 SSOT linkage pass. See the report for tested main SHAs; no full-gate claim
 is transferred from the original snapshot to the final integration tree.
+
+## Increment N3001
+
+ColorMapper.get/load state helpers implemented with source-backed ordered block/color
+rows, retained map/block identity, present-null lookup and final opaque-black override.
+Targeted 4/4, MCP all 19 flags/errors empty and wiring 32/32+250 subtests pass.
+Full gate 7333 tests retains the two confirmed baseline REDs, with zero errors
+and zero new failures. Generated dispatch/live bootstrap remain deferred.
+See `../reports/2026-12-03-c08-color-mapper.md`. StatusEntry.set draft is ready
+for independent ownership checks and allocation; no N assigned by that draft.
+
+N3001 integration preserves main N2573. Affected 4476-test rerun retains only
+the two confirmed baseline REDs, zero errors/skips/new failures; complete
+SSOT validation passes. Exact tested contexts are in the N3001 report.

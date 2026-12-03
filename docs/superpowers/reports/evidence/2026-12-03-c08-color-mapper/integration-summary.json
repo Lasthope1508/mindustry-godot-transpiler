@@ -1,0 +1,39 @@
+{
+  "latest_tested_main": "89fda34ed4e55be8d55cb213a5f7a60543ed5a62",
+  "original_gate_tests": 7333,
+  "integration_tests": 4476,
+  "integration_full_census": 7337,
+  "integration_modules": 36,
+  "failures": [
+    "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+    "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+  ],
+  "errors": 0,
+  "skipped": 0,
+  "new_failures": 0,
+  "additive_review": {
+    "source_slice_ledger": {
+      "main_entries_unchanged": 2010,
+      "candidate_total": 2011,
+      "owned_additions": 1
+    },
+    "source_symbol_registry": {
+      "main_entries_unchanged": 12729,
+      "candidate_total": 12740,
+      "owned_additions": 11
+    },
+    "source_api_contracts": {
+      "main_entries_unchanged": 1996,
+      "candidate_total": 1998,
+      "owned_additions": 2
+    },
+    "source_state_schema": {
+      "main_entries_unchanged": 3779,
+      "candidate_total": 3785,
+      "owned_additions": 6
+    }
+  },
+  "owned_code_blobs_unchanged": true,
+  "timestamp": "2026-12-03T04:48:47.079649+00:00",
+  "limits": "Affected integration checks, not a full 7337-test rerun. Original 7333-test gate retains its original frozen context. Both baseline REDs remain pending."
+}

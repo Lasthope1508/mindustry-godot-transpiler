@@ -14,12 +14,14 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 2008 |
-| Done | 2008 |
+| Canonical slice ledger entries | 2011 |
+| Done | 2011 |
 | Not done | 0 |
 | Blocked | 0 |
 
 ## Migration Checklist
+
+- [x] N3001: C08 Windows gameplay — ColorMapper.get + load state helpers; same-map ordered reload, reference identity and opaque-black override. Generated dispatch/live bootstrap deferred; see `../reports/2026-12-03-c08-color-mapper.md`.
 
 - [x] N3000: C08 Windows gameplay — BuildPlan.samePos + copy pure state helpers; selective shallow copy and fresh-instance defaults, generated/live dispatch deferred. See `../reports/2026-12-02-c08-build-plan-copy.md` for validation and scope.
 

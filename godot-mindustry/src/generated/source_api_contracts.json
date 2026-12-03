@@ -84720,6 +84720,76 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderPlanetProof",
       "rule": "Source-backed ContentLoader.planet(String) state from ContentLoader.java."
+    },
+    "SourceColorMapperState.source_color_mapper_get_state": {
+      "status": "active",
+      "source_slice": "N3001",
+      "java_source": "core/src/mindustry/world/ColorMapper.java",
+      "source_method": "ColorMapper.get(int color)",
+      "params": [
+        {
+          "name": "color2block",
+          "type": "Dictionary",
+          "schema": "source_color_mapper_get_state_input.color2block"
+        },
+        {
+          "name": "color",
+          "type": "int",
+          "schema": "source_color_mapper_get_state_input.color"
+        },
+        {
+          "name": "air",
+          "type": "Variant",
+          "schema": "source_color_mapper_get_state_input.air"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block"
+      ],
+      "tests": [
+        "test_c08_color_mapper_registration",
+        "test_all_c08_color_mapper_evidence_is_exact",
+        "test_color_mapper_contract_projection_and_constant_evidence",
+        "test_reference_graph_and_actual_c08_color_mapper"
+      ],
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-method state transport helper. get returns the block reference; load is Java void and exposes same mutated map via an envelope. Generated dispatch/live bootstrap and callee internals are deferred."
+    },
+    "SourceColorMapperState.source_color_mapper_load_state": {
+      "status": "active",
+      "source_slice": "N3001",
+      "java_source": "core/src/mindustry/world/ColorMapper.java",
+      "source_method": "ColorMapper.load()",
+      "params": [
+        {
+          "name": "color2block",
+          "type": "Dictionary",
+          "schema": "source_color_mapper_load_state_input.color2block"
+        },
+        {
+          "name": "blocks",
+          "type": "Array",
+          "schema": "source_color_mapper_load_state_input.blocks"
+        },
+        {
+          "name": "air",
+          "type": "Variant",
+          "schema": "source_color_mapper_load_state_input.air"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "color2block"
+      ],
+      "tests": [
+        "test_c08_color_mapper_registration",
+        "test_all_c08_color_mapper_evidence_is_exact",
+        "test_color_mapper_contract_projection_and_constant_evidence",
+        "test_reference_graph_and_actual_c08_color_mapper"
+      ],
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-method state transport helper. get returns the block reference; load is Java void and exposes same mutated map via an envelope. Generated dispatch/live bootstrap and callee internals are deferred."
     }
   },
   "policy": {

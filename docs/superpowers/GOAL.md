@@ -92,6 +92,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
   quan đã thay đổi khiến bằng chứng cũ không còn áp dụng. Chỉ thiếu kết quả
   ở hệ điều hành thứ hai không phải lý do chạy lại.
 - [x] N3000 `C08BuildPlanCopyProof` — Windows Godot 4.6.2: 13 behavioral checks, registry checks and matches=true, runtime errors empty. BuildPlan.samePos + copy pure helpers; generated/live dispatch deferred. See `reports/2026-12-02-c08-build-plan-copy.md`. No mandatory Linux rerun.
+- [x] N3001 `C08ColorMapperProof` — Windows Godot 4.6.2/MCP: 16 behavioral checks plus registry checks and matches=true, errors empty. State helpers only; see `reports/2026-12-03-c08-color-mapper.md`. No mandatory Linux rerun.
 - **Danh sách lịch sử bên dưới:** checkbox và câu "Chưa chạy trên Windows
   Godot" ghi trạng thái Windows tại thời điểm bàn giao, không phải backlog
   kiểm định bắt buộc hiện tại. Không cộng số checkbox trống thành nợ Godot;

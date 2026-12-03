@@ -1,0 +1,21 @@
+{
+  "slice": "N3001",
+  "base_main": "8933b140be9721c9043687c2b09d60bb5d62f28f",
+  "gate_tests": 7333,
+  "gate_failures": [
+    "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+    "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+  ],
+  "gate_errors": 0,
+  "gate_skipped": 0,
+  "new_failures_vs_confirmed_base": 0,
+  "new_module_pass": 4,
+  "wiring_pass": 32,
+  "wiring_pytest_subtests_pass": 250,
+  "mcp_all_flags_pass": 19,
+  "full_gate_seconds": 12387.848856449127,
+  "timestamp": "2026-12-03T04:07:16.668432+00:00",
+  "limits": "Two confirmed baseline REDs retained. Pure ColorMapper state helpers only; generated/live bootstrap remains deferred. Not an all-green full gate.",
+  "latest_tested_main": "89fda34ed4e55be8d55cb213a5f7a60543ed5a62",
+  "integration_summary": "integration-summary.json"
+}

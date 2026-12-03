@@ -268161,6 +268161,171 @@
       },
       "runtime_proof": "/root/C08ContentLoaderPlanetProof",
       "rule": "Source-backed ContentLoader.planet(String) state from ContentLoader.java."
+    },
+    "source_color_mapper_block_color": {
+      "status": "active",
+      "owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "source_slice": "N3001",
+      "keys": {
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "for(Block block : Vars.content.blocks()){",
+          "rule": "Actual Block reference from the ordered content iteration; retain identity, not a fabricated ID or clone.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        },
+        "rgba": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "color2block.put(block.mapColor.rgba(), block);",
+          "rule": "Source-backed projection of precomputed block.mapColor.rgba() packed int; no channel conversion or normalization in this helper.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-backed ColorMapper map state, explicit ordered row projection or derived Arc constant."
+    },
+    "source_color_mapper_constants": {
+      "status": "active",
+      "owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "source_slice": "N3001",
+      "keys": {
+        "opaque_black_rgba": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "arc-core/src/arc/graphics/Color.java",
+          "java_expr": "return ((int)(r * 255) << 24) | ((int)(g * 255) << 16) | ((int)(b * 255) << 8) | (int)(a * 255);",
+          "rule": "Arc rgba8888 formula evaluated at ColorMapper.java:22 call (0,0,0,1) gives255 (0x000000ff). Used as SourceColorMapperState.OPAQUE_BLACK_RGBA after block rows, not an invented default.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-backed ColorMapper map state, explicit ordered row projection or derived Arc constant."
+    },
+    "source_color_mapper_get_state_input": {
+      "status": "active",
+      "owner": "SourceColorMapperState.source_color_mapper_get_state",
+      "source_slice": "N3001",
+      "keys": {
+        "color2block": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "private static final IntMap<Block> color2block = new IntMap<>();",
+          "rule": "Existing static mutable int-to-Block map projected as Dictionary; read-only in get. Present null and zero/signed keys are preserved.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_get_state"
+          ]
+        },
+        "color": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "public static Block get(int color){",
+          "rule": "Exact packed int lookup key; no tolerance, clamp or unsigned conversion.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_get_state"
+          ]
+        },
+        "air": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "return color2block.get(color, Blocks.air);",
+          "rule": "Actual Blocks.air reference supplied by caller; used only for an absent key, never to replace stored null.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-backed ColorMapper map state, explicit ordered row projection or derived Arc constant."
+    },
+    "source_color_mapper_get_state_result": {
+      "status": "active",
+      "owner": "SourceColorMapperState.source_color_mapper_get_state",
+      "source_slice": "N3001",
+      "keys": {
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "return color2block.get(color, Blocks.air);",
+          "rule": "Present value verbatim (including null), otherwise exact supplied Blocks.air identity; map unchanged.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-backed ColorMapper map state, explicit ordered row projection or derived Arc constant."
+    },
+    "source_color_mapper_load_state_input": {
+      "status": "active",
+      "owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "source_slice": "N3001",
+      "keys": {
+        "color2block": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "color2block.clear();",
+          "rule": "Existing static map container to clear and refill in place; object identity retained.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        },
+        "blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "for(Block block : Vars.content.blocks()){",
+          "rule": "Ordered source content rows with block identity and precomputed packed mapColor.rgba(); last duplicate wins.",
+          "schema": "source_color_mapper_block_color",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        },
+        "air": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "color2block.put(Color.rgba8888(0, 0, 0, 1), Blocks.air);",
+          "rule": "Actual Blocks.air identity assigned to opaque black after every content row.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-backed ColorMapper map state, explicit ordered row projection or derived Arc constant."
+    },
+    "source_color_mapper_load_state_result": {
+      "status": "active",
+      "owner": "SourceColorMapperState.source_color_mapper_load_state",
+      "source_slice": "N3001",
+      "keys": {
+        "color2block": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/ColorMapper.java",
+          "java_expr": "color2block.put(Color.rgba8888(0, 0, 0, 1), Blocks.air);",
+          "rule": "State envelope exposing the original mutated map after clear, ordered puts and final black->air; Java load returns void.",
+          "used_by": [
+            "SourceColorMapperState.source_color_mapper_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ColorMapperProof",
+      "rule": "Source-backed ColorMapper map state, explicit ordered row projection or derived Arc constant."
     }
   },
   "version": 1
