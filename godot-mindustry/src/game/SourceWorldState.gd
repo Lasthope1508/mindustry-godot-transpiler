@@ -97,6 +97,45 @@ static func source_world_height_state(tiles_height: int) -> Dictionary:
 static func source_world_unit_width_state(tiles_width: int, tilesize: int) -> Dictionary:
 	return {"unit_width": source_world_width_state(tiles_width)["width"] * tilesize}
 
+# World.unitHeight() (N2579, World.java:102-104):
+#     public int unitHeight(){
+#         return height()*tilesize;
+#     }
+# A pure delegate into height() (N2578): the map
+# height in pixels, not tiles. height() returns
+# the tile count (Tiles.height, Tiles.java:13)
+# and tilesize is the Vars constant
+# (Vars.java:135, `public static final int
+# tilesize = 8`, via `import static
+# mindustry.Vars.*` in World.java:28); both are
+# precomputed int inputs, not hard-coded, and
+# the multiplication is int * int, returning
+# an int. TRAP (pixel height, not tile count):
+# 100 tiles at tilesize 8 is 800 pixels, not
+# 100 -- that product is this method, not
+# height(). TRAP (tilesize not hard-coded):
+# the proof pins tilesize 16 and 4 to prove
+# the function does not hard-code 8.
+# TRAP (no clamp): Java multiplies straight
+# through -- a negative tiles_height passes
+# through. TRAP (int32 range): Java int is
+# 32-bit while GDScript int is 64-bit -- the
+# function adds NO wrap emulation, and the
+# proof pins only products inside the int32
+# range. This slice is CLEAN -- conv
+# (World.java:165-167) is a twin of
+# N638/N1078/N2284/N2293 and toTile
+# (World.java:174-176) is a twin of
+# N918/N1401-N1404; neither is ported here.
+# The registry key
+# `unit_update_bounds.world_unit_height` is
+# only a call-site input of
+# `PortGame.source_unit_update_bounds_state`
+# (UnitComp.update() bounds), NOT a port of
+# this method.
+static func source_world_unit_height_state(tiles_height: int, tilesize: int) -> Dictionary:
+	return {"unit_height": source_world_height_state(tiles_height)["height"] * tilesize}
+
 # World.unconv(float) (N2556, World.java:170-172):
 #     /** Convert from tile to world coordinates. */
 #     public static float unconv(float coord){

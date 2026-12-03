@@ -195290,6 +195290,54 @@
         "test_reference_graph_and_actual_c08_world_height"
       ],
       "runtime_proof": "/root/C08WorldHeightProof"
+    },
+    "source_world_unit_height_state_input.tiles_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_unit_height_state",
+      "godot_symbol": "source_world_unit_height_state_input.tiles_height",
+      "java_source": "core/src/mindustry/world/Tiles.java",
+      "java_method": "World.unitHeight()",
+      "java_expr": "    public final int width, height;",
+      "rule": "The map height in tiles (Tiles.java:13, `public final int width, height;`, reached via the World.tiles field at World.java:33): a precomputed int input, not hard-coded -- the frame model of the Tiles height, passed through height() (N2578).",
+      "tests": [
+        "test_c08_world_unit_height_registration",
+        "test_all_c08_world_unit_height_input_evidence_is_exact",
+        "test_world_unit_height_state",
+        "test_reference_graph_and_actual_c08_world_unit_height"
+      ],
+      "runtime_proof": "/root/C08WorldUnitHeightProof"
+    },
+    "source_world_unit_height_state_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_unit_height_state",
+      "godot_symbol": "source_world_unit_height_state_input.tilesize",
+      "java_source": "core/src/mindustry/Vars.java",
+      "java_method": "World.unitHeight()",
+      "java_expr": "    public static final int tilesize = 8;",
+      "rule": "The tile size in world units (Vars.java:135, `public static final int tilesize = 8`, via `import static mindustry.Vars.*` in World.java:28): a precomputed int input, not hard-coded -- the proof pins tilesize 16 and 4 to prove it is not hard-coded.",
+      "tests": [
+        "test_c08_world_unit_height_registration",
+        "test_all_c08_world_unit_height_input_evidence_is_exact",
+        "test_world_unit_height_state",
+        "test_reference_graph_and_actual_c08_world_unit_height"
+      ],
+      "runtime_proof": "/root/C08WorldUnitHeightProof"
+    },
+    "source_world_unit_height_state_result.unit_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_unit_height_state",
+      "godot_symbol": "source_world_unit_height_state_result.unit_height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.unitHeight()",
+      "java_expr": "        return height()*tilesize;",
+      "rule": "The map height in pixels (World.java:103, the whole method: height() * tilesize, an int -- the pixel height, not the tile count, with no clamp and no wrap emulation, per the int32 precedent).",
+      "tests": [
+        "test_c08_world_unit_height_registration",
+        "test_all_c08_world_unit_height_input_evidence_is_exact",
+        "test_world_unit_height_state",
+        "test_reference_graph_and_actual_c08_world_unit_height"
+      ],
+      "runtime_proof": "/root/C08WorldUnitHeightProof"
     }
   },
   "version": 1

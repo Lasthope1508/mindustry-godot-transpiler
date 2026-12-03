@@ -124865,6 +124865,37 @@
         "int32 range (World.java:95): Java int is 32-bit while GDScript int is 64-bit; the pure function adds NO wrap emulation (nothing in the Java source says what happens past the int32 range, and no behavior is invented). The proof pins only values inside the int32 range, including the boundary 2147483647.",
         "World.height() Windows Godot proof -- debt in GOAL.md section 5: the N2578 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2579": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_class": "mindustry.core.World",
+      "java_method": "World.unitHeight()",
+      "godot_owner": "SourceWorldState.source_world_unit_height_state",
+      "exact_exprs": [
+        "    public int unitHeight(){",
+        "        return height()*tilesize;",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_world_unit_height_state_input.tiles_height",
+        "source_world_unit_height_state_input.tilesize",
+        "source_world_unit_height_state_result.unit_height"
+      ],
+      "tests": [
+        "test_c08_world_unit_height_registration",
+        "test_all_c08_world_unit_height_input_evidence_is_exact",
+        "test_world_unit_height_state",
+        "test_reference_graph_and_actual_c08_world_unit_height"
+      ],
+      "runtime_proof": "/root/C08WorldUnitHeightProof",
+      "deferred_exprs": [
+        "Pixel height, not tile count (World.java:103): `return height()*tilesize;` -- unitHeight() returns the map height in pixels (tile count times tilesize), NOT the tile count that height() returns; the GD function multiplies the height() result by the precomputed int tilesize input, pinned by the proof (100 tiles at tilesize 8 -> 800, not 100).",
+        "tilesize is a precomputed input (World.java:28, Vars.java:135): tilesize resolves via `import static mindustry.Vars.*` to `public static final int tilesize = 8;` -- the GD function takes tilesize as an int input, not a hard-coded 8, pinned by the proof (tilesize 16 -> 1600, tilesize 4 -> 400 for 100 tiles).",
+        "No null-check, no clamp (World.java:103): Java multiplies straight through with no null or bounds check, so a negative tiles_height computes straight through; the GD function takes tiles_height as a precomputed int input and multiplies it unchanged, pinned by the proof (-1 -> -8, -5 -> -40).",
+        "int32 range (World.java:103): Java int is 32-bit while GDScript int is 64-bit; the pure function adds NO wrap emulation (nothing in the Java source says what happens past the int32 range, and no behavior is invented). The proof pins only values whose product stays inside the int32 range, including the boundary 2147483647 at tilesize 1.",
+        "World.unitHeight() Windows Godot proof -- debt in GOAL.md section 5: the N2579 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

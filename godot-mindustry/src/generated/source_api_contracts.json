@@ -85010,6 +85010,36 @@
       ],
       "runtime_proof": "/root/C08WorldHeightProof",
       "rule": "Source-backed World.height() state from World.java."
+    },
+    "SourceWorldState.source_world_unit_height_state": {
+      "status": "active",
+      "source_slice": "N2579",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.unitHeight()",
+      "params": [
+        {
+          "name": "tiles_height",
+          "type": "int",
+          "schema": "source_world_unit_height_state_input.tiles_height"
+        },
+        {
+          "name": "tilesize",
+          "type": "int",
+          "schema": "source_world_unit_height_state_input.tilesize"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unit_height"
+      ],
+      "tests": [
+        "test_c08_world_unit_height_registration",
+        "test_all_c08_world_unit_height_input_evidence_is_exact",
+        "test_world_unit_height_state",
+        "test_reference_graph_and_actual_c08_world_unit_height"
+      ],
+      "runtime_proof": "/root/C08WorldUnitHeightProof",
+      "rule": "Source-backed World.unitHeight() state from World.java."
     }
   },
   "policy": {
