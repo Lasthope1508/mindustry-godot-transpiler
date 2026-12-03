@@ -195258,6 +195258,38 @@
         "test_reference_graph_and_actual_c08_build_plan_set"
       ],
       "runtime_proof": "/root/C08BuildPlanSetProof"
+    },
+    "source_world_height_state_input.tiles_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_height_state",
+      "godot_symbol": "source_world_height_state_input.tiles_height",
+      "java_source": "core/src/mindustry/world/Tiles.java",
+      "java_method": "World.height()",
+      "java_expr": "    public final int width, height;",
+      "rule": "The map height in tiles (Tiles.java:13, `public final int width, height;`, reached via the World.tiles field at World.java:33): a precomputed int input, not hard-coded -- the frame model of the Tiles height.",
+      "tests": [
+        "test_c08_world_height_registration",
+        "test_all_c08_world_height_input_evidence_is_exact",
+        "test_world_height_state",
+        "test_reference_graph_and_actual_c08_world_height"
+      ],
+      "runtime_proof": "/root/C08WorldHeightProof"
+    },
+    "source_world_height_state_result.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_height_state",
+      "godot_symbol": "source_world_height_state_result.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.height()",
+      "java_expr": "        return tiles.height;",
+      "rule": "The map height in tiles (World.java:95, the whole method: tiles.height, an int -- the tile count, not pixels, with no clamp and no wrap emulation, per the int32 precedent).",
+      "tests": [
+        "test_c08_world_height_registration",
+        "test_all_c08_world_height_input_evidence_is_exact",
+        "test_world_height_state",
+        "test_reference_graph_and_actual_c08_world_height"
+      ],
+      "runtime_proof": "/root/C08WorldHeightProof"
     }
   },
   "version": 1

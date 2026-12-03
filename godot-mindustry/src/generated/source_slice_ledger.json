@@ -124835,6 +124835,36 @@
         "Reuse SourceBlockPlanState.plan_rotation_state (N1360 facade) only when block is nonnull. Null retains the prior receiver rotation and reads no selected Block properties. The existing Block formula is not copied/re-registered.",
         "Returns the exact existing receiver via plan transport; no new plan allocation or reset. Actual Godot proof on Linux OR Windows suffices, no duplicate OS debt."
       ]
+    },
+    "N2578": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_class": "mindustry.core.World",
+      "java_method": "World.height()",
+      "godot_owner": "SourceWorldState.source_world_height_state",
+      "exact_exprs": [
+        "    public int height(){",
+        "        return tiles.height;",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_world_height_state_input.tiles_height",
+        "source_world_height_state_result.height"
+      ],
+      "tests": [
+        "test_c08_world_height_registration",
+        "test_all_c08_world_height_input_evidence_is_exact",
+        "test_world_height_state",
+        "test_reference_graph_and_actual_c08_world_height"
+      ],
+      "runtime_proof": "/root/C08WorldHeightProof",
+      "deferred_exprs": [
+        "No null-check, no clamp (World.java:95): `return tiles.height;` -- Java does no null check on tiles and no bounds check, so a negative tiles_height computes straight through; the GD function takes tiles_height as a precomputed int input and returns it unchanged, pinned by the proof (-1 -> -1, -5 -> -5).",
+        "Tile count, not pixels (World.java:95): height() returns the number of tiles vertically, NOT height() * tilesize -- that product is unitHeight(), a separate later slice that delegates into height() (draft C8-18 \u00a72). The proof pins 100 -> 100, not 800 (100 tiles at tilesize 8 would be 800 pixels).",
+        "tiles.height is a precomputed input (World.java:33, Tiles.java:13): the World.tiles field is `public Tiles tiles = new Tiles(0, 0);` and Tiles.height is `public final int width, height;` -- the GD function takes tiles_height as an int input, not a hard-coded height, pinned by the proof (different heights return different values: 64 -> 64, 128 -> 128, 256 -> 256).",
+        "int32 range (World.java:95): Java int is 32-bit while GDScript int is 64-bit; the pure function adds NO wrap emulation (nothing in the Java source says what happens past the int32 range, and no behavior is invented). The proof pins only values inside the int32 range, including the boundary 2147483647.",
+        "World.height() Windows Godot proof -- debt in GOAL.md section 5: the N2578 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

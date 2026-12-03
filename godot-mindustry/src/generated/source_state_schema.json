@@ -268791,6 +268791,44 @@
       },
       "runtime_proof": "/root/C08BuildPlanSetProof",
       "rule": "BuildPlan.set boundary reusing full existing frame and exact selected nullable Block projection; no new planRotation owner."
+    },
+    "source_world_height_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_height_state",
+      "source_slice": "N2578",
+      "keys": {
+        "tiles_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/Tiles.java",
+          "java_expr": "    public final int width, height;",
+          "rule": "The map height in tiles (Tiles.java:13, `public final int width, height;`, reached via the World.tiles field at World.java:33): a precomputed int input, not hard-coded -- the frame model of the Tiles height.",
+          "used_by": [
+            "SourceWorldState.source_world_height_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldHeightProof",
+      "rule": "Source-backed World.height() state from World.java."
+    },
+    "source_world_height_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_height_state",
+      "source_slice": "N2578",
+      "keys": {
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tiles.height;",
+          "rule": "The map height in tiles (World.java:95, the whole method: tiles.height, an int -- the tile count, not pixels, with no clamp and no wrap emulation, per the int32 precedent).",
+          "used_by": [
+            "SourceWorldState.source_world_height_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldHeightProof",
+      "rule": "Source-backed World.height() state from World.java."
     }
   },
   "version": 1

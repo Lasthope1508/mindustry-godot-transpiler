@@ -84985,6 +84985,31 @@
       ],
       "runtime_proof": "/root/C08BuildPlanSetProof",
       "rule": "Full existing BuildPlan receiver, required nullable selected Block Dictionary; call existing N1360 on nonnull only, return exact same receiver as plan envelope. Generated/live integration deferred."
+    },
+    "SourceWorldState.source_world_height_state": {
+      "status": "active",
+      "source_slice": "N2578",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.height()",
+      "params": [
+        {
+          "name": "tiles_height",
+          "type": "int",
+          "schema": "source_world_height_state_input.tiles_height"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "height"
+      ],
+      "tests": [
+        "test_c08_world_height_registration",
+        "test_all_c08_world_height_input_evidence_is_exact",
+        "test_world_height_state",
+        "test_reference_graph_and_actual_c08_world_height"
+      ],
+      "runtime_proof": "/root/C08WorldHeightProof",
+      "rule": "Source-backed World.height() state from World.java."
     }
   },
   "policy": {
