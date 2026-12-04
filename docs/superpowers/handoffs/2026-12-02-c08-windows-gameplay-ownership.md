@@ -97,3 +97,11 @@ EntityGroup accessor research is ready, unallocated here.
 N3003 integration preserves refreshed main `51deb793371c32cb7a6d7aab5d18f14b961b3a61`.
 Affected rerun: 4492 tests; only the two existing baseline REDs, zero
 errors/skips/new failures. Exact contexts and totals are in the N3003 report.
+
+## Increment N3004
+
+EntityGroup.mappingEnabled/isEmpty/size projection helpers implemented. Parent targeted and wiring32/32+250 subtests pass; native Windows MCP17/17, errors empty. Full gate7373 retains only the same two baseline failures, no errors/skips/new failures. Generated/live lifecycle deferred. See `../reports/2026-12-04-c08-entity-group-accessors.md`. Following useTree draft ready for independent allocation. Schedule remains paused.
+
+N3004 integration preserves refreshed main `8507099bec8695d3ac8a7130e2b9f9c6b3017900`.
+Affected rerun: 4422 tests; only the two existing baseline REDs, zero
+errors/skips/new failures. Exact contexts and totals are in the N3004 report.

@@ -95,6 +95,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [x] N3001 `C08ColorMapperProof` — Windows Godot 4.6.2/MCP: 16 behavioral checks plus registry checks and matches=true, errors empty. State helpers only; see `reports/2026-12-03-c08-color-mapper.md`. No mandatory Linux rerun.
 - [x] N3002 `C08StatusEntrySetProof` — Windows Godot 4.6.2/MCP: 16 behavioral checks plus registry checks and matches=true, errors empty. Full ten-field receiver identity/set helper; generated/live status lifecycle deferred. See `reports/2026-12-03-c08-status-entry-set.md`. No mandatory Linux rerun.
 - [x] N3003 `C08BuildPlanSetProof` — Windows Godot4.6.2/MCP:13 behavioral flags plus registry checks and matches=true, errors empty. BuildPlan.set helper reuses N1360; generated/live integration deferred. See `reports/2026-12-03-c08-build-plan-set.md`. No mandatory Linux rerun.
+- [x] N3004 `C08EntityGroupAccessorsProof` — Windows Godot4.6.2/MCP:17 flags PASS, errors empty. EntityGroup mappingEnabled/isEmpty/size projection helpers only; generated/live lifecycle deferred. See `reports/2026-12-04-c08-entity-group-accessors.md`. No mandatory Linux rerun.
 - **Danh sách lịch sử bên dưới:** checkbox và câu "Chưa chạy trên Windows
   Godot" ghi trạng thái Windows tại thời điểm bàn giao, không phải backlog
   kiểm định bắt buộc hiện tại. Không cộng số checkbox trống thành nợ Godot;

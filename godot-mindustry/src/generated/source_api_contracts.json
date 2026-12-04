@@ -85065,6 +85065,81 @@
       ],
       "runtime_proof": "/root/C08WorldIsGeneratingProof",
       "rule": "Source-backed World.isGenerating() state from World.java."
+    },
+    "SourceEntityGroupState.source_entity_group_mapping_enabled_state": {
+      "status": "active",
+      "source_slice": "N3004",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "source_method": "EntityGroup.mappingEnabled()",
+      "params": [
+        {
+          "name": "map",
+          "type": "Variant",
+          "schema": "source_entity_group_mapping_enabled_state_input.map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mapping_enabled"
+      ],
+      "tests": [
+        "test_c08_entity_group_accessors_registration",
+        "test_all_c08_entity_group_accessors_evidence_is_exact",
+        "test_entity_group_accessors_explicit_projection_contracts",
+        "test_reference_graph_and_actual_c08_entity_group_accessors"
+      ],
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof",
+      "rule": "Read-only primitive query on existing opaque map or logical Array projection; generated/live EntityGroup integration deferred."
+    },
+    "SourceEntityGroupState.source_entity_group_is_empty_state": {
+      "status": "active",
+      "source_slice": "N3004",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "source_method": "EntityGroup.isEmpty()",
+      "params": [
+        {
+          "name": "array",
+          "type": "Array",
+          "schema": "source_entity_group_is_empty_state_input.array"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_empty"
+      ],
+      "tests": [
+        "test_c08_entity_group_accessors_registration",
+        "test_all_c08_entity_group_accessors_evidence_is_exact",
+        "test_entity_group_accessors_explicit_projection_contracts",
+        "test_reference_graph_and_actual_c08_entity_group_accessors"
+      ],
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof",
+      "rule": "Read-only primitive query on existing opaque map or logical Array projection; generated/live EntityGroup integration deferred."
+    },
+    "SourceEntityGroupState.source_entity_group_size_state": {
+      "status": "active",
+      "source_slice": "N3004",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "source_method": "EntityGroup.size()",
+      "params": [
+        {
+          "name": "array",
+          "type": "Array",
+          "schema": "source_entity_group_size_state_input.array"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "size"
+      ],
+      "tests": [
+        "test_c08_entity_group_accessors_registration",
+        "test_all_c08_entity_group_accessors_evidence_is_exact",
+        "test_entity_group_accessors_explicit_projection_contracts",
+        "test_reference_graph_and_actual_c08_entity_group_accessors"
+      ],
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof",
+      "rule": "Read-only primitive query on existing opaque map or logical Array projection; generated/live EntityGroup integration deferred."
     }
   },
   "policy": {
