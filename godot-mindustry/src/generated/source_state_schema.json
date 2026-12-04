@@ -221042,7 +221042,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
           "java_expr": "ammoTypes.get(b.liquids.current())",
-          "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+          "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
           "used_by": [
             "SourceConsumeState.source_cost_multiplier_for_block_state"
           ]
@@ -243364,7 +243364,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/production/Drill.java",
           "java_expr": "Item item = to == null ? null : to.drop();",
-          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope §2.6) -- this slice never ports it.",
+          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope \u00a72.6) -- this slice never ports it.",
           "used_by": [
             "SourceBurstDrillBuildState.source_drill_draw_place_state"
           ]
@@ -260906,7 +260906,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
           "java_expr": "public double sense(LAccess sensor){",
-          "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+          "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
           "used_by": [
             "SourceTurretBuildState.source_turret_power_graph_last_values_stamp_state"
           ]
@@ -269162,6 +269162,63 @@
       },
       "runtime_proof": "/root/C08WeatherGetContentTypeProof",
       "rule": "Source-backed Weather.getContentType() state from Weather.java."
+    },
+    "source_sector_preset_get_content_type_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state",
+      "source_slice": "N2582",
+      "keys": {
+        "content_type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/SectorPreset.java",
+          "java_expr": "        return ContentType.sector;",
+          "rule": "The content type of the sector preset (SectorPreset.java:128-130, `return ContentType.sector;`): the constant enum ContentType.sector, modeled by its qualified Java name string (the N1319/N2493 precedent for Block.getContentType -> \"ContentType.block\"); ContentType.sector is the enum constant with folderName \"sectors\" and contentClass SectorPreset.class (ContentType.java:20). It must NOT return a sibling value such as ContentType.block (N1319) or ContentType.planet.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorPresetGetContentTypeProof",
+      "rule": "Source-backed SectorPreset.getContentType() state from SectorPreset.java."
+    },
+    "source_error_content_get_content_type_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_error_content_get_content_type_state",
+      "source_slice": "N2582",
+      "keys": {
+        "content_type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ErrorContent.java",
+          "java_expr": "        return ContentType.error;",
+          "rule": "The content type of the error content (ErrorContent.java:8-10, `return ContentType.error;`): the constant enum ContentType.error, modeled by its qualified Java name string (the N1319/N2493 precedent for Block.getContentType -> \"ContentType.block\"); ContentType.error is the enum constant with no folderName/contentClass (ContentType.java:23). It must NOT return a sibling value such as ContentType.block (N1319) or ContentType.sector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_error_content_get_content_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErrorContentGetContentTypeProof",
+      "rule": "Source-backed ErrorContent.getContentType() state from ErrorContent.java."
+    },
+    "source_planet_get_content_type_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_content_type_state",
+      "source_slice": "N2582",
+      "keys": {
+        "content_type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return ContentType.planet;",
+          "rule": "The content type of the planet (Planet.java:525-527, `return ContentType.planet;`): the constant enum ContentType.planet, modeled by its qualified Java name string (the N1319/N2493 precedent for Block.getContentType -> \"ContentType.block\"); ContentType.planet is the enum constant with folderName \"planets\" and contentClass Planet.class (ContentType.java:24). It must NOT return a sibling value such as ContentType.block (N1319) or ContentType.sector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_content_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetContentTypeProof",
+      "rule": "Source-backed Planet.getContentType() state from Planet.java."
     }
   },
   "version": 1
