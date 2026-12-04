@@ -269067,6 +269067,95 @@
       },
       "runtime_proof": "/root/C08EntityGroupUseTreeProof",
       "rule": "Explicit nullable opaque tree reference presence query, no new QuadTree model."
+    },
+    "source_entity_group_static_frame": {
+      "status": "active",
+      "owner": "SourceEntityGroupState.source_entity_group_next_id_state",
+      "source_slice": "N3006",
+      "keys": {
+        "lastId": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/EntityGroup.java",
+          "java_expr": "private static int lastId = 0;",
+          "rule": "Required shared class-static signed int32 counter (-2147483648..2147483647); zero initializer is initial class state, not helper default. Both methods mutate this field and preserve all extensions.",
+          "used_by": [
+            "SourceEntityGroupState.source_entity_group_next_id_state",
+            "SourceEntityGroupState.source_entity_group_check_next_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EntityGroupIdCounterProof",
+      "rule": "Explicit shared static EntityGroup counter with Java signed32 arithmetic and preserved identities."
+    },
+    "source_entity_group_next_id_state_input": {
+      "status": "active",
+      "owner": "SourceEntityGroupState.source_entity_group_next_id_state",
+      "source_slice": "N3006",
+      "keys": {
+        "frame": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/EntityGroup.java",
+          "java_expr": "public static int nextId(){",
+          "rule": "Required SAME shared class-static frame, never a per-instance receiver/copy; no missing lastId default or counter reconstruction.",
+          "schema": "source_entity_group_static_frame",
+          "used_by": [
+            "SourceEntityGroupState.source_entity_group_next_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EntityGroupIdCounterProof",
+      "rule": "Explicit shared static EntityGroup counter with Java signed32 arithmetic and preserved identities."
+    },
+    "source_entity_group_next_id_state_result": {
+      "status": "active",
+      "owner": "SourceEntityGroupState.source_entity_group_next_id_state",
+      "source_slice": "N3006",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/EntityGroup.java",
+          "java_expr": "return lastId++;",
+          "rule": "Java int primitive after any threshold reset and before increment. Transport id/result local is not source state. Counter mutation occurs on the supplied shared frame.",
+          "used_by": [
+            "SourceEntityGroupState.source_entity_group_next_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EntityGroupIdCounterProof",
+      "rule": "Explicit shared static EntityGroup counter with Java signed32 arithmetic and preserved identities."
+    },
+    "source_entity_group_check_next_id_state_input": {
+      "status": "active",
+      "owner": "SourceEntityGroupState.source_entity_group_check_next_id_state",
+      "source_slice": "N3006",
+      "keys": {
+        "frame": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/EntityGroup.java",
+          "java_expr": "public static void checkNextId(int id){",
+          "rule": "Required SAME shared class-static frame used by nextId; mutate lastId only and preserve frame/extension identities.",
+          "schema": "source_entity_group_static_frame",
+          "used_by": [
+            "SourceEntityGroupState.source_entity_group_check_next_id_state"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/EntityGroup.java",
+          "java_expr": "lastId = Math.max(lastId, id + 1);",
+          "rule": "Required source id signed int32. Local semantic adapter _entity_group_java_int32(value), temporary low_bits, wrap id+1 to signed32 BEFORE integer maxi. No float, clamp or precomputed candidate input.",
+          "used_by": [
+            "SourceEntityGroupState.source_entity_group_check_next_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EntityGroupIdCounterProof",
+      "rule": "Explicit shared static EntityGroup counter with Java signed32 arithmetic and preserved identities."
     }
   },
   "version": 1

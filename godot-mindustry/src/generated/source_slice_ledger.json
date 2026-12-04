@@ -124993,6 +124993,42 @@
         "One-key use_tree bool transport envelope represents the Java primitive result, not a group/tree receiver. Input reference identity/content remain untouched.",
         "Actual Godot PASS on Linux OR Windows for this implementation suffices; no duplicate operating-system proof debt."
       ]
+    },
+    "N3006": {
+      "status": "done",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_class": "mindustry.entities.EntityGroup",
+      "java_method": "EntityGroup.nextId()/EntityGroup.checkNextId(int id)",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_next_id_state",
+      "exact_exprs": [
+        "    public static int nextId(){",
+        "        if(lastId >= Integer.MAX_VALUE - 2) lastId = 0;",
+        "        return lastId++;",
+        "    public static void checkNextId(int id){",
+        "        lastId = Math.max(lastId, id + 1);"
+      ],
+      "source_symbols": [
+        "source_entity_group_static_frame.lastId",
+        "source_entity_group_next_id_state_input.frame",
+        "source_entity_group_next_id_state_result.id",
+        "source_entity_group_check_next_id_state_input.frame",
+        "source_entity_group_check_next_id_state_input.id"
+      ],
+      "tests": [
+        "test_c08_entity_group_id_counter_registration",
+        "test_all_c08_entity_group_id_counter_evidence_is_exact",
+        "test_entity_group_id_counter_shared_static_int32_contract",
+        "test_reference_graph_and_actual_c08_entity_group_id_counter"
+      ],
+      "runtime_proof": "/root/C08EntityGroupIdCounterProof",
+      "deferred_exprs": [
+        "Both methods mutate the SAME explicit shared class-static Dictionary frame with required lastId:int32. This is not an instance receiver, per-group allocator, hidden singleton, fresh counter or cloned state. Static initializer zero is source evidence, never a missing-key/default reset.",
+        "nextId resets at Integer.MAX_VALUE-2 (2147483645), returns post-reset preincrement lastId through id transport, then stores lastId+1. Transport local id is not an invented Java field/local. Negative source-valid int32 states are retained and incremented normally.",
+        "checkNextId is actual GDScript void, matching Java void and canonical existing contracts; no result schema or fabricated return envelope. Wrap id+1 to signed32 BEFORE maxi with existing lastId. MAX_INT+1 becomes MIN_INT; no saturation or float conversion.",
+        "Local _entity_group_java_int32(value) and low_bits are explicitly scoped arithmetic semantic-adapter names, not source state or independently ported Java methods. Mask low32 bits then subtract2^32 when bit31 is set; adapter arithmetic is backed by id+1 Java int semantics. Threshold2147483645 derives from exact Integer.MAX_VALUE-2.",
+        "Generated static dispatch, actual class-global wiring, EntityComp initialization/N1899 BuildingComp callbacks, ID-map integration and concurrency guarantees are deferred. N1899 owns invocation scheduling only, not these source bodies; no twin registration required.",
+        "Existing N3004/N3005 methods and schemas are unchanged. Other frame extension keys/identities are untouched. Unsynchronized source can reuse IDs after reset: no global uniqueness/atomicity claim. Actual Godot PASS on Linux OR Windows suffices, no duplicate OS debt."
+      ]
     }
   },
   "version": 1

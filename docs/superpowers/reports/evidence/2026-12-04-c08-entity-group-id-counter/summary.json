@@ -1,0 +1,18 @@
+{
+  "slice": "N3006",
+  "base_main": "51454c1febea9baf25eff878a29f5d160d5dea5d",
+  "gate_tests": 7385,
+  "gate_failures": [
+    "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+    "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+  ],
+  "gate_errors": 0,
+  "gate_skipped": 0,
+  "new_failures": 0,
+  "baseline_tracebacks_identical": true,
+  "mcp_flags": 23,
+  "wiring_tests": 32,
+  "full_gate_seconds": 12537.981112957,
+  "timestamp": "2026-12-04T13:31:17.757407+00:00",
+  "limits": "EntityGroup shared static lastId state projections with exact Java int32 arithmetic; generated/live global dispatch and EntityComp integration deferred. Two existing baseline failures remain pending; not an all-green gate."
+}

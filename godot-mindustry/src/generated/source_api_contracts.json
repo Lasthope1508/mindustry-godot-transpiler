@@ -85165,6 +85165,59 @@
       ],
       "runtime_proof": "/root/C08EntityGroupUseTreeProof",
       "rule": "Read-only existing opaque nullable QuadTree presence; generated/live integration deferred."
+    },
+    "SourceEntityGroupState.source_entity_group_next_id_state": {
+      "status": "active",
+      "source_slice": "N3006",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "source_method": "EntityGroup.nextId()",
+      "params": [
+        {
+          "name": "frame",
+          "type": "Dictionary",
+          "schema": "source_entity_group_next_id_state_input.frame"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "id"
+      ],
+      "tests": [
+        "test_c08_entity_group_id_counter_registration",
+        "test_all_c08_entity_group_id_counter_evidence_is_exact",
+        "test_entity_group_id_counter_shared_static_int32_contract",
+        "test_reference_graph_and_actual_c08_entity_group_id_counter"
+      ],
+      "runtime_proof": "/root/C08EntityGroupIdCounterProof",
+      "rule": "Mutate shared static lastId with threshold reset then postincrement; id transport is the preincrement Java int, not a new state field."
+    },
+    "SourceEntityGroupState.source_entity_group_check_next_id_state": {
+      "status": "active",
+      "source_slice": "N3006",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "source_method": "EntityGroup.checkNextId(int id)",
+      "params": [
+        {
+          "name": "frame",
+          "type": "Dictionary",
+          "schema": "source_entity_group_check_next_id_state_input.frame"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_entity_group_check_next_id_state_input.id"
+        }
+      ],
+      "return_type": "void",
+      "return_keys": [],
+      "tests": [
+        "test_c08_entity_group_id_counter_registration",
+        "test_all_c08_entity_group_id_counter_evidence_is_exact",
+        "test_entity_group_id_counter_shared_static_int32_contract",
+        "test_reference_graph_and_actual_c08_entity_group_id_counter"
+      ],
+      "runtime_proof": "/root/C08EntityGroupIdCounterProof",
+      "rule": "Java void mutation implemented explicitly -> void. Wrap id+1 signed32 in local semantic adapter before integer max; preserve shared static frame and extensions; no result envelope/schema."
     }
   },
   "policy": {
