@@ -164265,7 +164265,7 @@
       "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
       "java_method": "init()",
       "java_expr": "ammoTypes.get(b.liquids.current())",
-      "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+      "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
       "tests": [
         "test_continuous_liquid_turret_cost_multiplier_registration",
         "test_all_continuous_liquid_turret_cost_multiplier_input_evidence_is_exact",
@@ -188528,7 +188528,7 @@
       "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
       "java_method": "BuildingComp.sense(LAccess)",
       "java_expr": "public double sense(LAccess sensor){",
-      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
       "tests": [
         "test_c07_turret_power_graph_last_values_stamp_registration",
         "test_all_c07_turret_power_graph_last_values_stamp_input_evidence_is_exact",
@@ -195498,6 +195498,86 @@
         "test_reference_graph_and_actual_c08_entity_group_use_tree"
       ],
       "runtime_proof": "/root/C08EntityGroupUseTreeProof"
+    },
+    "source_item_get_content_type_state_result.content_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_get_content_type_state",
+      "godot_symbol": "source_item_get_content_type_state_result.content_type",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.getContentType()",
+      "java_expr": "        return ContentType.item;",
+      "rule": "The content type of the item (Item.java:119-121, `return ContentType.item;`): the constant enum ContentType.item, modeled by its qualified Java name string (the N1319/N2493 precedent for Block.getContentType -> \"ContentType.block\"); ContentType.item is the enum constant with folderName \"items\" and contentClass Item.class (ContentType.java:11). It must NOT return a sibling value such as ContentType.block (N1319) or ContentType.liquid.",
+      "tests": [
+        "test_c08_item_get_content_type_registration",
+        "test_all_c08_item_get_content_type_input_evidence_is_exact",
+        "test_item_get_content_type_state",
+        "test_reference_graph_and_actual_c08_item_get_content_type"
+      ],
+      "runtime_proof": "/root/C08ItemGetContentTypeProof"
+    },
+    "source_liquid_get_content_type_state_result.content_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_get_content_type_state",
+      "godot_symbol": "source_liquid_get_content_type_state_result.content_type",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.getContentType()",
+      "java_expr": "        return ContentType.liquid;",
+      "rule": "The content type of the liquid (Liquid.java:189-191, `return ContentType.liquid;`): the constant enum ContentType.liquid, modeled by its qualified Java name string (the N1319/N2493 precedent for Block.getContentType -> \"ContentType.block\"); ContentType.liquid is the enum constant with folderName \"liquids\" and contentClass Liquid.class (ContentType.java:15). It must NOT return a sibling value such as ContentType.block (N1319) or ContentType.item.",
+      "tests": [
+        "test_c08_liquid_get_content_type_registration",
+        "test_all_c08_liquid_get_content_type_input_evidence_is_exact",
+        "test_liquid_get_content_type_state",
+        "test_reference_graph_and_actual_c08_liquid_get_content_type"
+      ],
+      "runtime_proof": "/root/C08LiquidGetContentTypeProof"
+    },
+    "source_status_effect_get_content_type_state_result.content_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_get_content_type_state",
+      "godot_symbol": "source_status_effect_get_content_type_state_result.content_type",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.getContentType()",
+      "java_expr": "        return ContentType.status;",
+      "rule": "The content type of the status effect (StatusEffect.java:249-251, `return ContentType.status;`): the constant enum ContentType.status, modeled by its qualified Java name string (the N1319/N2493 precedent for Block.getContentType -> \"ContentType.block\"); ContentType.status is the enum constant with folderName \"statuses\" and contentClass StatusEffect.class (ContentType.java:16). It must NOT return a sibling value such as ContentType.block (N1319) or ContentType.liquid.",
+      "tests": [
+        "test_c08_status_effect_get_content_type_registration",
+        "test_all_c08_status_effect_get_content_type_input_evidence_is_exact",
+        "test_status_effect_get_content_type_state",
+        "test_reference_graph_and_actual_c08_status_effect_get_content_type"
+      ],
+      "runtime_proof": "/root/C08StatusEffectGetContentTypeProof"
+    },
+    "source_unit_type_get_content_type_state_result.content_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_type_get_content_type_state",
+      "godot_symbol": "source_unit_type_get_content_type_state_result.content_type",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getContentType()",
+      "java_expr": "        return ContentType.unit;",
+      "rule": "The content type of the unit type (UnitType.java:1454-1456, `return ContentType.unit;`): the constant enum ContentType.unit, modeled by its qualified Java name string (the N1319/N2493 precedent for Block.getContentType -> \"ContentType.block\"); ContentType.unit is the enum constant with folderName \"units\" and contentClass UnitType.class (ContentType.java:17). It must NOT return a sibling value such as ContentType.block (N1319) or ContentType.status.",
+      "tests": [
+        "test_c08_unit_type_get_content_type_registration",
+        "test_all_c08_unit_type_get_content_type_input_evidence_is_exact",
+        "test_unit_type_get_content_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_content_type"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetContentTypeProof"
+    },
+    "source_weather_get_content_type_state_result.content_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_get_content_type_state",
+      "godot_symbol": "source_weather_get_content_type_state_result.content_type",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.getContentType()",
+      "java_expr": "        return ContentType.weather;",
+      "rule": "The content type of the weather (Weather.java:273-275, `return ContentType.weather;`): the constant enum ContentType.weather, modeled by its qualified Java name string (the N1319/N2493 precedent for Block.getContentType -> \"ContentType.block\"); ContentType.weather is the enum constant with folderName \"weather\" and contentClass Weather.class (ContentType.java:18). It must NOT return a sibling value such as ContentType.block (N1319) or ContentType.unit.",
+      "tests": [
+        "test_c08_weather_get_content_type_registration",
+        "test_all_c08_weather_get_content_type_input_evidence_is_exact",
+        "test_weather_get_content_type_state",
+        "test_reference_graph_and_actual_c08_weather_get_content_type"
+      ],
+      "runtime_proof": "/root/C08WeatherGetContentTypeProof"
     }
   },
   "version": 1

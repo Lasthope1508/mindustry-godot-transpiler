@@ -43,6 +43,91 @@ static func source_liquid_catalog_state(content_catalog: Object) -> Dictionary:
 static func source_team_entry_get_content_type_state() -> Dictionary:
 	return {"content_type": "ContentType.team"}
 
+# Item.getContentType() (N2581, Item.java:119-121):
+#     @Override
+#     public ContentType getContentType(){
+#         return ContentType.item;
+#     }
+# The constant enum ContentType.item, modeled by its
+# qualified Java name string (the N1319/N2493 precedent:
+# Block.getContentType() returns the block constant,
+# TeamEntry.getContentType() returns "ContentType.team").
+# ContentType.item is the enum constant with folderName
+# "items" and contentClass Item.class
+# (ContentType.java:11). First of the five N2581 bundled
+# getContentType() overrides (ordinal 0), right after the
+# N2493 team_entry function.
+static func source_item_get_content_type_state() -> Dictionary:
+	return {"content_type": "ContentType.item"}
+
+# Liquid.getContentType() (N2581, Liquid.java:189-191):
+#     @Override
+#     public ContentType getContentType(){
+#         return ContentType.liquid;
+#     }
+# The constant enum ContentType.liquid, modeled by its
+# qualified Java name string (the N1319/N2493 precedent).
+# ContentType.liquid is the enum constant with folderName
+# "liquids" and contentClass Liquid.class
+# (ContentType.java:15). Second of the five N2581 bundled
+# getContentType() overrides (ordinal 4), after Item.
+# This function ports ONLY getContentType: it does not
+# touch the hidden/flammability fields or
+# canExtinguish/barColor/getAnimationFrame/willBoil.
+static func source_liquid_get_content_type_state() -> Dictionary:
+	return {"content_type": "ContentType.liquid"}
+
+# StatusEffect.getContentType() (N2581, StatusEffect.java:249-251):
+#     @Override
+#     public ContentType getContentType(){
+#         return ContentType.status;
+#     }
+# The constant enum ContentType.status, modeled by its
+# qualified Java name string (the N1319/N2493 precedent).
+# ContentType.status is the enum constant with folderName
+# "statuses" and contentClass StatusEffect.class
+# (ContentType.java:16). Third of the five N2581 bundled
+# getContentType() overrides (ordinal 5), after Liquid.
+# This function ports ONLY getContentType: it does not
+# touch isHidden()/toString() or the show field.
+static func source_status_effect_get_content_type_state() -> Dictionary:
+	return {"content_type": "ContentType.status"}
+
+# UnitType.getContentType() (N2581, UnitType.java:1454-1456):
+#     @Override
+#     public ContentType getContentType(){
+#         return ContentType.unit;
+#     }
+# The constant enum ContentType.unit, modeled by its
+# qualified Java name string (the N1319/N2493 precedent).
+# ContentType.unit is the enum constant with folderName
+# "units" and contentClass UnitType.class
+# (ContentType.java:17). Fourth of the five N2581 bundled
+# getContentType() overrides (ordinal 6), after
+# StatusEffect. This function ports ONLY getContentType:
+# it does NOT touch UnitType.supportsEnv(int) -- a REAL
+# TWIN of N1631 (Block.supportsEnv), twin-pending and
+# forbidden without separate twin approval.
+static func source_unit_type_get_content_type_state() -> Dictionary:
+	return {"content_type": "ContentType.unit"}
+
+# Weather.getContentType() (N2581, Weather.java:273-275):
+#     @Override
+#     public ContentType getContentType(){
+#         return ContentType.weather;
+#     }
+# The constant enum ContentType.weather, modeled by its
+# qualified Java name string (the N1319/N2493 precedent).
+# ContentType.weather is the enum constant with folderName
+# "weather" and contentClass Weather.class
+# (ContentType.java:18). Fifth of the five N2581 bundled
+# getContentType() overrides (ordinal 7), after UnitType.
+# This function ports ONLY getContentType: it does not
+# touch isHidden() (returns the constant true) or
+# createWeather/create (live-path).
+static func source_weather_get_content_type_state() -> Dictionary:
+	return {"content_type": "ContentType.weather"}
+
 # ContentLoader.transformName(String) (N2553, ContentLoader.java:184-186):
 #     public String transformName(String name){
 #         return currentMod == null ? name : currentMod.name + "-" + name;

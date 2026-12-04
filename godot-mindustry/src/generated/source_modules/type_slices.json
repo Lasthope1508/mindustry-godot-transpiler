@@ -439,6 +439,43 @@
       ],
       "runtime_proof": "/root/C07WeaponInitProof"
     },
+    "N2581": {
+      "canonical_ledger": "source_slice_ledger.N2581",
+      "status": "done",
+      "java_source": "core/src/mindustry/type/Item.java; core/src/mindustry/type/Liquid.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/type/Weather.java",
+      "java_method": "Item.getContentType(); Liquid.getContentType(); StatusEffect.getContentType(); UnitType.getContentType(); Weather.getContentType()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_get_content_type_state; SourceContentRegistryRuntimeState.source_liquid_get_content_type_state; SourceContentRegistryRuntimeState.source_status_effect_get_content_type_state; SourceContentRegistryRuntimeState.source_unit_type_get_content_type_state; SourceContentRegistryRuntimeState.source_weather_get_content_type_state",
+      "source_symbols": [
+        "source_item_get_content_type_state_result.content_type",
+        "source_liquid_get_content_type_state_result.content_type",
+        "source_status_effect_get_content_type_state_result.content_type",
+        "source_unit_type_get_content_type_state_result.content_type",
+        "source_weather_get_content_type_state_result.content_type"
+      ],
+      "tests": [
+        "test_c08_item_get_content_type_registration",
+        "test_all_c08_item_get_content_type_input_evidence_is_exact",
+        "test_item_get_content_type_state",
+        "test_reference_graph_and_actual_c08_item_get_content_type",
+        "test_c08_liquid_get_content_type_registration",
+        "test_all_c08_liquid_get_content_type_input_evidence_is_exact",
+        "test_liquid_get_content_type_state",
+        "test_reference_graph_and_actual_c08_liquid_get_content_type",
+        "test_c08_status_effect_get_content_type_registration",
+        "test_all_c08_status_effect_get_content_type_input_evidence_is_exact",
+        "test_status_effect_get_content_type_state",
+        "test_reference_graph_and_actual_c08_status_effect_get_content_type",
+        "test_c08_unit_type_get_content_type_registration",
+        "test_all_c08_unit_type_get_content_type_input_evidence_is_exact",
+        "test_unit_type_get_content_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_content_type",
+        "test_c08_weather_get_content_type_registration",
+        "test_all_c08_weather_get_content_type_input_evidence_is_exact",
+        "test_weather_get_content_type_state",
+        "test_reference_graph_and_actual_c08_weather_get_content_type"
+      ],
+      "runtime_proof": "/root/C08ItemGetContentTypeProof; /root/C08LiquidGetContentTypeProof; /root/C08StatusEffectGetContentTypeProof; /root/C08UnitTypeGetContentTypeProof; /root/C08WeatherGetContentTypeProof"
+    },
     "N779": {
       "canonical_ledger": "source_slice_ledger.N779",
       "status": "done",

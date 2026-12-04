@@ -374,7 +374,11 @@ def validate_source_catalog(godot_root: Path) -> dict[str, Any]:
 
     for owner, entry in sorted(contract_map.items()):
         canonical_owner = _canonical_godot_owner(owner)
-        if _resolve_canonical_owner(canonical_owner, aliases) not in registered_owners:
+        owner_tokens = _catalog_owner_tokens(owner)
+        if not owner_tokens or any(
+            _resolve_canonical_owner(token, aliases) not in registered_owners
+            for token in owner_tokens
+        ):
             add("owner_registration", f"contract {owner}: owner not registered")
         source_slice = entry.get("source_slice") if isinstance(entry, dict) else None
         if source_slice not in slices:
@@ -406,7 +410,9 @@ def validate_source_catalog(godot_root: Path) -> dict[str, Any]:
                         return_schema_diagnostics["unknown_return_keys"].append(f"{owner}:{key}")
                         add("return_schema_linkage", f"contract {owner}: return key not in {result_schema}: {key}")
 
-        if canonical_owner not in discovered_owners:
+        if not owner_tokens or any(
+            token not in discovered_owners for token in owner_tokens
+        ):
             add("implementation_linkage", f"contract {owner}: facade/module function not discovered")
 
     for symbol, entry in sorted(symbols.items()):
