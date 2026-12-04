@@ -98,6 +98,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [x] N3004 `C08EntityGroupAccessorsProof` — Windows Godot4.6.2/MCP:17 flags PASS, errors empty. EntityGroup mappingEnabled/isEmpty/size projection helpers only; generated/live lifecycle deferred. See `reports/2026-12-04-c08-entity-group-accessors.md`. No mandatory Linux rerun.
 - [x] N3005 `C08EntityGroupUseTreeProof` — Windows Godot4.6.2/MCP:11 flags PASS, errors empty. EntityGroup.useTree nullable-reference helper only; generated/live lifecycle deferred. See `reports/2026-12-04-c08-entity-group-use-tree.md`. No mandatory Linux rerun.
 - [x] N3006 `C08EntityGroupIdCounterProof` — Windows Godot4.6.2/MCP:23 flags PASS, errors empty. EntityGroup shared static ID-counter helpers only; generated/live lifecycle deferred. See `reports/2026-12-04-c08-entity-group-id-counter.md`. No mandatory Linux rerun.
+- [x] N3007 `C08AiContentTypesProof` — Windows Godot4.6.2/MCP:11 flags PASS, errors empty. UnitCommand/UnitStance getContentType helpers; generated/live content dispatch and lifecycle remain open. See `reports/2026-12-04-c08-ai-content-types.md`. No mandatory Linux rerun.
 - **Danh sách lịch sử bên dưới:** checkbox và câu "Chưa chạy trên Windows
   Godot" ghi trạng thái Windows tại thời điểm bàn giao, không phải backlog
   kiểm định bắt buộc hiện tại. Không cộng số checkbox trống thành nợ Godot;

@@ -1,0 +1,42 @@
+{
+  "godot-mindustry/src/game/SourceUnitCommandState.gd": {
+    "sha256": "bb401abe56e531fe672032a20c69d6cb7998fc9e501863946794289c68864a5b",
+    "git_blob": "5d100d0251b7b6545cb898205aeaec926327fea7"
+  },
+  "godot-mindustry/src/game/SourceUnitStanceState.gd": {
+    "sha256": "aac37faa47f96a9cb5053d0f73d1f656e56e91c1d0ce0ce9252d11b9b4591415",
+    "git_blob": "0f8485d3383eeb1c3df955267f32baff395611cc"
+  },
+  "godot-mindustry/tools/runtime_proofs/C08AiContentTypesProof.gd": {
+    "sha256": "86ed9536db1ff0083274c7fe561edbef98ee20a5363999fd36de6b1e51fff311",
+    "git_blob": "dbaefcd4a5ee50d410b893ad2d9cf1499fdcf43a"
+  },
+  "godot-mindustry/tools/runtime_proofs/C08AiContentTypesProof.tscn": {
+    "sha256": "2566c75ed623995a02fae5ce3327194fcbd58aeeebaac52f12c1638b0aa78541",
+    "git_blob": "72a3124af24b720e757f529d5fc8178dadd9d2f4"
+  },
+  "tools/mindustry_godot_transpiler/register_c08_ai_content_types.py": {
+    "sha256": "42120a7199d21b5362c0f02de6a3123ac33d92c5257a5ba8f7c17b3c32218e05",
+    "git_blob": "b6271f20e3522af8423238738374b428810c56ba"
+  },
+  "tools/mindustry_godot_transpiler/tests/test_c08_ai_content_types.py": {
+    "sha256": "5832786ffce80762ea719c9d2cb7d296bc0e72cefb7bd9601706845e311a329a",
+    "git_blob": "5f127d4eb2e30d957e01a4ab8598b607a6fcb5f6"
+  },
+  "godot-mindustry/src/generated/source_slice_ledger.json": {
+    "sha256": "48f2daf5271c485b7b9112a8b23189e6f0b1c9cec112bd8c5480b7f20fa52447",
+    "git_blob": "09e6114213bf6438bbe168c513e87e44f8de56b7"
+  },
+  "godot-mindustry/src/generated/source_api_contracts.json": {
+    "sha256": "df653090c9520167aff41b1a811c0d00c8f5dea3e2997ac5c6496aedd2fa7edd",
+    "git_blob": "90842128192ed1a32f0bb3fdf348a43e6f7bfe51"
+  },
+  "godot-mindustry/src/generated/source_state_schema.json": {
+    "sha256": "75ffab335e0645feabe324ad1b07c044b4065571bbd6064aad3eebed8e48a0a8",
+    "git_blob": "184243be50e789975e875517aaa16f1a0bad86f9"
+  },
+  "godot-mindustry/src/generated/source_symbol_registry.json": {
+    "sha256": "a52f541da12be0651ae0c03d2b9be2a708e6e61971241699b14097e9cadf934e",
+    "git_blob": "24a70e66231396f6a053b4c6377063905df3c71e"
+  }
+}

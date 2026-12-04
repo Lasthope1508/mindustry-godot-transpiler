@@ -121,3 +121,11 @@ errors/skips/new failures. Exact contexts and totals are in the N3006 report.
 N3006 integration preserves refreshed main `c5981934d5e6c9a801d091b178e420a0ef4de259`.
 Affected rerun: 3472 tests; only the two existing baseline REDs, zero
 errors/skips/new failures. Exact contexts and totals are in the N3006 report.
+
+## Increment N3007
+
+UnitCommand/UnitStance.getContentType exact qualified enum-return helpers implemented. Parent targeted and wiring32/32+250 subtests pass; native Windows MCP11/11, errors empty. Full gate7421 retains only the same two baseline REDs, no errors/skips/new failures. Generated/live dispatch, constructors and lifecycle remain open; this is not whole-class or backlog completion. See `../reports/2026-12-04-c08-ai-content-types.md`. Next priority is generated UnitCommand/UnitStance wrapper closure using the N3007 canonical helpers, with explicit return-shape verification and fresh ownership checks; then BuildPlan real fields/defaults/copy research. Schedule remains paused.
+
+N3007 integration preserves refreshed main `582e0b07de07752ca6871871eec33a838e187f82`.
+Affected rerun: 3504 tests; only the two existing baseline REDs, zero
+errors/skips/new failures. Exact contexts and totals are in the N3007 report.

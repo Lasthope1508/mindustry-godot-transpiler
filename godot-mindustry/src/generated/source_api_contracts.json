@@ -85674,6 +85674,44 @@
       ],
       "runtime_proof": "/root/C08ItemIsHiddenProof; /root/C08LiquidIsHiddenProof; /root/C08StatusEffectIsHiddenProof; /root/C08UnitTypeIsHiddenProof; /root/C08WeatherIsHiddenProof; /root/C08SectorPresetIsHiddenProof; /root/C08PlanetIsHiddenProof",
       "rule": "Source-backed Item.isHidden() state from Item.java.; Source-backed Liquid.isHidden() state from Liquid.java.; Source-backed StatusEffect.isHidden() state from StatusEffect.java.; Source-backed UnitType.isHidden() state from UnitType.java.; Source-backed Weather.isHidden() state from Weather.java.; Source-backed SectorPreset.isHidden() state from SectorPreset.java.; Source-backed Planet.isHidden() state from Planet.java."
+    },
+    "SourceUnitCommandState.source_unit_command_get_content_type_state": {
+      "status": "active",
+      "source_slice": "N3007",
+      "java_source": "core/src/mindustry/ai/UnitCommand.java",
+      "source_method": "UnitCommand.getContentType()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content_type"
+      ],
+      "tests": [
+        "test_c08_ai_content_types_registration",
+        "test_all_c08_ai_content_types_evidence_is_exact",
+        "test_ai_content_types_no_input_exact_string_contracts",
+        "test_reference_graph_and_actual_c08_ai_content_types"
+      ],
+      "runtime_proof": "/root/C08AiContentTypesProof",
+      "rule": "No-input stateless source constant getter; qualified Java enum name String in one-key transport. Generated/live class dispatch deferred."
+    },
+    "SourceUnitStanceState.source_unit_stance_get_content_type_state": {
+      "status": "active",
+      "source_slice": "N3007",
+      "java_source": "core/src/mindustry/ai/UnitStance.java",
+      "source_method": "UnitStance.getContentType()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content_type"
+      ],
+      "tests": [
+        "test_c08_ai_content_types_registration",
+        "test_all_c08_ai_content_types_evidence_is_exact",
+        "test_ai_content_types_no_input_exact_string_contracts",
+        "test_reference_graph_and_actual_c08_ai_content_types"
+      ],
+      "runtime_proof": "/root/C08AiContentTypesProof",
+      "rule": "No-input stateless source constant getter; qualified Java enum name String in one-key transport. Generated/live class dispatch deferred."
     }
   },
   "policy": {

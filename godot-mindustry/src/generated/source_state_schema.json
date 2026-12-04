@@ -269546,6 +269546,44 @@
       },
       "runtime_proof": "/root/C08PlanetIsHiddenProof",
       "rule": "Source-backed Planet.isHidden() state from Planet.java."
+    },
+    "source_unit_command_get_content_type_state_result": {
+      "status": "active",
+      "owner": "SourceUnitCommandState.source_unit_command_get_content_type_state",
+      "source_slice": "N3007",
+      "keys": {
+        "content_type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ai/UnitCommand.java",
+          "java_expr": "return ContentType.unitCommand;",
+          "rule": "Exact qualified Java enum constant name String ContentType.unitCommand; representation follows N1319/N2493, not ordinal/folderName/class data. No instance state is required.",
+          "used_by": [
+            "SourceUnitCommandState.source_unit_command_get_content_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AiContentTypesProof",
+      "rule": "No-input source method result, exact qualified Java ContentType constant String."
+    },
+    "source_unit_stance_get_content_type_state_result": {
+      "status": "active",
+      "owner": "SourceUnitStanceState.source_unit_stance_get_content_type_state",
+      "source_slice": "N3007",
+      "keys": {
+        "content_type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ai/UnitStance.java",
+          "java_expr": "return ContentType.unitStance;",
+          "rule": "Exact qualified Java enum constant name String ContentType.unitStance; representation follows N1319/N2493, not ordinal/folderName/class data. No instance state is required.",
+          "used_by": [
+            "SourceUnitStanceState.source_unit_stance_get_content_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AiContentTypesProof",
+      "rule": "No-input source method result, exact qualified Java ContentType constant String."
     }
   },
   "version": 1
