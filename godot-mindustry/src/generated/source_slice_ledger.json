@@ -125071,6 +125071,59 @@
         "The ContentType enum itself (ContentType.java:10-28, `weather(\"weather\", Weather.class)`) is NOT ported here as enum infra: getContentType returns the constant, modeled by its qualified Java name string \"ContentType.weather\" (the N1319/N2493 precedent); the enum table, folderName \"weather\" and contentClass Weather.class belong to later slices."
       ]
     },
+    "N2582": {
+      "status": "done",
+      "java_source": "core/src/mindustry/type/SectorPreset.java; core/src/mindustry/type/ErrorContent.java; core/src/mindustry/type/Planet.java",
+      "java_class": "mindustry.type.SectorPreset; mindustry.type.ErrorContent; mindustry.type.Planet",
+      "java_method": "SectorPreset.getContentType(); ErrorContent.getContentType(); Planet.getContentType()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state; SourceContentRegistryRuntimeState.source_error_content_get_content_type_state; SourceContentRegistryRuntimeState.source_planet_get_content_type_state",
+      "exact_exprs": [
+        "    public ContentType getContentType(){",
+        "        return ContentType.sector;",
+        "public class SectorPreset extends UnlockableContent{",
+        "        return ContentType.error;",
+        "public class ErrorContent extends Content{",
+        "        return ContentType.planet;",
+        "public class Planet extends UnlockableContent{"
+      ],
+      "source_symbols": [
+        "source_sector_preset_get_content_type_state_result.content_type",
+        "source_error_content_get_content_type_state_result.content_type",
+        "source_planet_get_content_type_state_result.content_type"
+      ],
+      "tests": [
+        "test_c08_sector_preset_get_content_type_registration",
+        "test_all_c08_sector_preset_get_content_type_input_evidence_is_exact",
+        "test_sector_preset_get_content_type_state",
+        "test_reference_graph_and_actual_c08_sector_preset_get_content_type",
+        "test_c08_error_content_get_content_type_registration",
+        "test_all_c08_error_content_get_content_type_input_evidence_is_exact",
+        "test_error_content_get_content_type_state",
+        "test_reference_graph_and_actual_c08_error_content_get_content_type",
+        "test_c08_planet_get_content_type_registration",
+        "test_all_c08_planet_get_content_type_input_evidence_is_exact",
+        "test_planet_get_content_type_state",
+        "test_reference_graph_and_actual_c08_planet_get_content_type"
+      ],
+      "runtime_proof": "/root/C08SectorPresetGetContentTypeProof; /root/C08ErrorContentGetContentTypeProof; /root/C08PlanetGetContentTypeProof",
+      "deferred_exprs": [
+        "SectorPreset.getContentType() Windows Godot proof -- debt in GOAL.md section 5: the N2582 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "SectorPreset.getContentType() is CLEAN, verified by the main thread (2026-12-04), no twin-register needed: java_method `SectorPreset.getContentType()` is 0-hit, the body literal `return ContentType.sector;` is 0-hit in ledger exact_exprs, and the registry has 0 `sector_preset_get_content_type` symbols before this slice. The generic signature line `public ContentType getContentType(){` is shared with N1319 Block.getContentType (`return ContentType.block;`) and N2493 TeamEntry.getContentType (`return ContentType.team;`) -- a different class returning a different enum value, a name collision only, not a twin. No GD function computes the SectorPreset override yet.",
+        "The other two getContentType() overrides of the N2582 bundle (ErrorContent, Planet) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the SectorPreset override.",
+        "SectorPreset.isHidden() (SectorPreset.java:123-125, `return description == null;`) is NOT in this slice: it is a clean spare (draft \u00a77) for a later slice; SectorPreset has no other getContentType overload.",
+        "The ContentType enum itself (ContentType.java:10-28, `sector(\"sectors\", SectorPreset.class)`) is NOT ported here as enum infra: getContentType returns the constant, modeled by its qualified Java name string \"ContentType.sector\" (the N1319/N2493 precedent); the enum table, folderName \"sectors\" and contentClass SectorPreset.class belong to later slices.",
+        "ErrorContent.getContentType() Windows Godot proof -- debt in GOAL.md section 5: the N2582 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "ErrorContent.getContentType() is CLEAN, verified by the main thread (2026-12-04), no twin-register needed: java_method `ErrorContent.getContentType()` is 0-hit, the body literal `return ContentType.error;` is 0-hit in ledger exact_exprs, and the registry has 0 `error_content_get_content_type` symbols before this slice. The generic signature line `public ContentType getContentType(){` is shared with N1319 Block.getContentType (`return ContentType.block;`) and N2493 TeamEntry.getContentType (`return ContentType.team;`) -- a different class returning a different enum value, a name collision only, not a twin. No GD function computes the ErrorContent override yet.",
+        "The other two getContentType() overrides of the N2582 bundle (SectorPreset, Planet) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the ErrorContent override.",
+        "ErrorContent is the blank content type that replaces anything that failed to parse (class doc, ErrorContent.java:6) -- this slice ports ONLY getContentType and does NOT model the parse-failure fallback logic; ErrorContent.java has no other method in the file.",
+        "The ContentType enum itself (ContentType.java:10-28, `error,` with no folderName/contentClass) is NOT ported here as enum infra: getContentType returns the constant, modeled by its qualified Java name string \"ContentType.error\" (the N1319/N2493 precedent); the enum table belongs to later slices.",
+        "Planet.getContentType() Windows Godot proof -- debt in GOAL.md section 5: the N2582 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Planet.getContentType() is CLEAN, verified by the main thread (2026-12-04), no twin-register needed: java_method `Planet.getContentType()` is 0-hit, the body literal `return ContentType.planet;` is 0-hit in ledger exact_exprs, and the registry has 0 `planet_get_content_type` symbols before this slice. The generic signature line `public ContentType getContentType(){` is shared with N1319 Block.getContentType (`return ContentType.block;`) and N2493 TeamEntry.getContentType (`return ContentType.team;`) -- a different class returning a different enum value, a name collision only, not a twin. No GD function computes the Planet override yet.",
+        "The other two getContentType() overrides of the N2582 bundle (SectorPreset, ErrorContent) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Planet override.",
+        "Planet.isHidden() (Planet.java:520-522, `return true;`, a trivial-default constant) and Planet.visible() (Planet.java:529-531, `return visible;`) are NOT in this slice: they are clean spares (draft \u00a77) for later slices -- they kiss this method in the file (isHidden right before, visible right after) and must not be touched here; Planet.hasGrid() (328-330) and Planet.isLandable() (333-335) are also clean spares.",
+        "The ContentType enum itself (ContentType.java:10-28, `planet(\"planets\", Planet.class)`) is NOT ported here as enum infra: getContentType returns the constant, modeled by its qualified Java name string \"ContentType.planet\" (the N1319/N2493 precedent); the enum table, folderName \"planets\" and contentClass Planet.class belong to later slices."
+      ]
+    },
     "N3006": {
       "status": "done",
       "java_source": "core/src/mindustry/entities/EntityGroup.java",

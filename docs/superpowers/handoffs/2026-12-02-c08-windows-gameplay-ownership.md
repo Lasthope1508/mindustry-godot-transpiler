@@ -117,3 +117,7 @@ EntityGroup.nextId/checkNextId shared static-state helpers implemented with exac
 N3006 integration preserves refreshed main `04815ef0a2709f12449ecda80bebaec59e9e2064`.
 Affected rerun: 4520 tests; only the two existing baseline REDs, zero
 errors/skips/new failures. Exact contexts and totals are in the N3006 report.
+
+N3006 integration preserves refreshed main `c5981934d5e6c9a801d091b178e420a0ef4de259`.
+Affected rerun: 3472 tests; only the two existing baseline REDs, zero
+errors/skips/new failures. Exact contexts and totals are in the N3006 report.

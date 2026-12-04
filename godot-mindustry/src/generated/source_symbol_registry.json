@@ -195579,6 +195579,54 @@
       ],
       "runtime_proof": "/root/C08WeatherGetContentTypeProof"
     },
+    "source_sector_preset_get_content_type_state_result.content_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state",
+      "godot_symbol": "source_sector_preset_get_content_type_state_result.content_type",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.getContentType()",
+      "java_expr": "        return ContentType.sector;",
+      "rule": "The content type of the sector preset (SectorPreset.java:128-130, `return ContentType.sector;`): the constant enum ContentType.sector, modeled by its qualified Java name string (the N1319/N2493 precedent for Block.getContentType -> \"ContentType.block\"); ContentType.sector is the enum constant with folderName \"sectors\" and contentClass SectorPreset.class (ContentType.java:20). It must NOT return a sibling value such as ContentType.block (N1319) or ContentType.planet.",
+      "tests": [
+        "test_c08_sector_preset_get_content_type_registration",
+        "test_all_c08_sector_preset_get_content_type_input_evidence_is_exact",
+        "test_sector_preset_get_content_type_state",
+        "test_reference_graph_and_actual_c08_sector_preset_get_content_type"
+      ],
+      "runtime_proof": "/root/C08SectorPresetGetContentTypeProof"
+    },
+    "source_error_content_get_content_type_state_result.content_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_error_content_get_content_type_state",
+      "godot_symbol": "source_error_content_get_content_type_state_result.content_type",
+      "java_source": "core/src/mindustry/type/ErrorContent.java",
+      "java_method": "ErrorContent.getContentType()",
+      "java_expr": "        return ContentType.error;",
+      "rule": "The content type of the error content (ErrorContent.java:8-10, `return ContentType.error;`): the constant enum ContentType.error, modeled by its qualified Java name string (the N1319/N2493 precedent for Block.getContentType -> \"ContentType.block\"); ContentType.error is the enum constant with no folderName/contentClass (ContentType.java:23). It must NOT return a sibling value such as ContentType.block (N1319) or ContentType.sector.",
+      "tests": [
+        "test_c08_error_content_get_content_type_registration",
+        "test_all_c08_error_content_get_content_type_input_evidence_is_exact",
+        "test_error_content_get_content_type_state",
+        "test_reference_graph_and_actual_c08_error_content_get_content_type"
+      ],
+      "runtime_proof": "/root/C08ErrorContentGetContentTypeProof"
+    },
+    "source_planet_get_content_type_state_result.content_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_content_type_state",
+      "godot_symbol": "source_planet_get_content_type_state_result.content_type",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getContentType()",
+      "java_expr": "        return ContentType.planet;",
+      "rule": "The content type of the planet (Planet.java:525-527, `return ContentType.planet;`): the constant enum ContentType.planet, modeled by its qualified Java name string (the N1319/N2493 precedent for Block.getContentType -> \"ContentType.block\"); ContentType.planet is the enum constant with folderName \"planets\" and contentClass Planet.class (ContentType.java:24). It must NOT return a sibling value such as ContentType.block (N1319) or ContentType.sector.",
+      "tests": [
+        "test_c08_planet_get_content_type_registration",
+        "test_all_c08_planet_get_content_type_input_evidence_is_exact",
+        "test_planet_get_content_type_state",
+        "test_reference_graph_and_actual_c08_planet_get_content_type"
+      ],
+      "runtime_proof": "/root/C08PlanetGetContentTypeProof"
+    },
     "source_entity_group_static_frame.lastId": {
       "status": "source-backed",
       "godot_owner": "SourceEntityGroupState.source_entity_group_next_id_state",

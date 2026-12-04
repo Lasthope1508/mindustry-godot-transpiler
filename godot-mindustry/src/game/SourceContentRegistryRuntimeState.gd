@@ -128,6 +128,62 @@ static func source_unit_type_get_content_type_state() -> Dictionary:
 static func source_weather_get_content_type_state() -> Dictionary:
 	return {"content_type": "ContentType.weather"}
 
+# SectorPreset.getContentType() (N2582, SectorPreset.java:128-130):
+#     @Override
+#     public ContentType getContentType(){
+#         return ContentType.sector;
+#     }
+# The constant enum ContentType.sector, modeled by its
+# qualified Java name string (the N1319/N2493 precedent:
+# Block.getContentType() returns the block constant,
+# TeamEntry.getContentType() returns the team constant).
+# ContentType.sector is the enum constant with folderName
+# "sectors" and contentClass SectorPreset.class
+# (ContentType.java:20). First of the three N2582 bundled
+# getContentType() overrides (ordinal 9), right after the
+# N2581 weather function -- N2582 closes the family 8/8.
+# This function ports ONLY getContentType: it does not
+# touch isHidden() (returns description == null, a spare).
+static func source_sector_preset_get_content_type_state() -> Dictionary:
+	return {"content_type": "ContentType.sector"}
+
+# ErrorContent.getContentType() (N2582, ErrorContent.java:8-10):
+#     @Override
+#     public ContentType getContentType(){
+#         return ContentType.error;
+#     }
+# The constant enum ContentType.error, modeled by its
+# qualified Java name string (the N1319/N2493 precedent).
+# ContentType.error is the enum constant with no
+# folderName/contentClass (ContentType.java:23).
+# Second of the three N2582 bundled getContentType()
+# overrides (ordinal 12), after SectorPreset.
+# This function ports ONLY getContentType: it does not
+# model the parse-failure fallback logic ErrorContent
+# stands for (class doc: replaces anything that failed
+# to parse). ErrorContent.java has no other method.
+static func source_error_content_get_content_type_state() -> Dictionary:
+	return {"content_type": "ContentType.error"}
+
+# Planet.getContentType() (N2582, Planet.java:525-527):
+#     @Override
+#     public ContentType getContentType(){
+#         return ContentType.planet;
+#     }
+# The constant enum ContentType.planet, modeled by its
+# qualified Java name string (the N1319/N2493 precedent).
+# ContentType.planet is the enum constant with folderName
+# "planets" and contentClass Planet.class
+# (ContentType.java:24). Third of the three N2582 bundled
+# getContentType() overrides (ordinal 13), after
+# ErrorContent -- N2582 closes the family 8/8.
+# This function ports ONLY getContentType: it does NOT
+# touch isHidden() (returns the constant true, a spare)
+# right before it or visible() (a spare) right after
+# it in the file.
+static func source_planet_get_content_type_state() -> Dictionary:
+	return {"content_type": "ContentType.planet"}
+
 # ContentLoader.transformName(String) (N2553, ContentLoader.java:184-186):
 #     public String transformName(String name){
 #         return currentMod == null ? name : currentMod.name + "-" + name;

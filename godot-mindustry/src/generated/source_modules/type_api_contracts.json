@@ -2693,6 +2693,34 @@
       "rule": "Source-backed Item.getContentType() state from Item.java.; Source-backed Liquid.getContentType() state from Liquid.java.; Source-backed StatusEffect.getContentType() state from StatusEffect.java.; Source-backed UnitType.getContentType() state from UnitType.java.; Source-backed Weather.getContentType() state from Weather.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state; SourceContentRegistryRuntimeState.source_error_content_get_content_type_state; SourceContentRegistryRuntimeState.source_planet_get_content_type_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state; SourceContentRegistryRuntimeState.source_error_content_get_content_type_state; SourceContentRegistryRuntimeState.source_planet_get_content_type_state",
+      "status": "active",
+      "source_slice": "N2582",
+      "java_source": "core/src/mindustry/type/SectorPreset.java; core/src/mindustry/type/ErrorContent.java; core/src/mindustry/type/Planet.java",
+      "source_method": "SectorPreset.getContentType(); ErrorContent.getContentType(); Planet.getContentType()",
+      "params": [],
+      "return_keys": [
+        "content_type"
+      ],
+      "tests": [
+        "test_c08_sector_preset_get_content_type_registration",
+        "test_all_c08_sector_preset_get_content_type_input_evidence_is_exact",
+        "test_sector_preset_get_content_type_state",
+        "test_reference_graph_and_actual_c08_sector_preset_get_content_type",
+        "test_c08_error_content_get_content_type_registration",
+        "test_all_c08_error_content_get_content_type_input_evidence_is_exact",
+        "test_error_content_get_content_type_state",
+        "test_reference_graph_and_actual_c08_error_content_get_content_type",
+        "test_c08_planet_get_content_type_registration",
+        "test_all_c08_planet_get_content_type_input_evidence_is_exact",
+        "test_planet_get_content_type_state",
+        "test_reference_graph_and_actual_c08_planet_get_content_type"
+      ],
+      "runtime_proof": "/root/C08SectorPresetGetContentTypeProof; /root/C08ErrorContentGetContentTypeProof; /root/C08PlanetGetContentTypeProof",
+      "rule": "Source-backed SectorPreset.getContentType() state from SectorPreset.java.; Source-backed ErrorContent.getContentType() state from ErrorContent.java.; Source-backed Planet.getContentType() state from Planet.java.",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_team_entry_get_content_type_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_team_entry_get_content_type_state",
       "status": "active",

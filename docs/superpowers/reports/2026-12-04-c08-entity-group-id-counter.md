@@ -34,3 +34,24 @@ linkage and registered JSON modules also pass. This is an affected rerun; the
 
 See [integration summary](evidence/2026-12-04-c08-entity-group-id-counter/integration-summary.json).
 The ZIP retains exact source hashes, module selection and all raw logs.
+
+## Second main integration checks
+
+Implementation commit `4c278ced945a106efd990b079a693118c674ec92`. Preserved main `c5981934d5e6c9a801d091b178e420a0ef4de259` and its already-published slices.
+Every existing main entry is unchanged. Owned additions remain ledger+1,
+symbols+5, contracts+2 and schemas+4. Parsed candidate totals are
+2025 ledger, 12801 symbols,
+2023 contracts and
+3825 schemas. All five owned code,
+proof and registration/test blobs match the original full-gate snapshot.
+
+Affected integration checks: **3472 tests across 50
+modules**, from a refreshed 7417-test census. Exactly the same two
+baseline failures, zero errors/skips and zero new failures. Selection covers
+test modules referencing changed main helpers, N3006, all wiring modules and
+relevant source-symbol/global-contract checks and generic parity/playable checks. Unchanged family-specific symbol tests already passed in the previous integration. Canonical validators, catalog
+linkage and registered JSON modules also pass. This is an affected rerun; the
+7385-test full gate above retains its original tested context.
+
+See [integration summary](evidence/2026-12-04-c08-entity-group-id-counter/integration-summary.json).
+The ZIP retains exact source hashes, module selection and all raw logs.

@@ -15,6 +15,6 @@
   "full_gate_seconds": 12537.981112957,
   "timestamp": "2026-12-04T13:31:17.757407+00:00",
   "limits": "EntityGroup shared static lastId state projections with exact Java int32 arithmetic; generated/live global dispatch and EntityComp integration deferred. Two existing baseline failures remain pending; not an all-green gate.",
-  "latest_tested_main": "04815ef0a2709f12449ecda80bebaec59e9e2064",
+  "latest_tested_main": "c5981934d5e6c9a801d091b178e420a0ef4de259",
   "integration_summary": "integration-summary.json"
 }
