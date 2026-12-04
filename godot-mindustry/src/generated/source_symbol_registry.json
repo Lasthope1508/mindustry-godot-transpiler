@@ -195706,6 +195706,38 @@
         "test_reference_graph_and_actual_c08_entity_group_id_counter"
       ],
       "runtime_proof": "/root/C08EntityGroupIdCounterProof"
+    },
+    "source_unit_command_get_content_type_state_result.content_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitCommandState.source_unit_command_get_content_type_state",
+      "godot_symbol": "source_unit_command_get_content_type_state_result.content_type",
+      "java_source": "core/src/mindustry/ai/UnitCommand.java",
+      "java_method": "UnitCommand.getContentType()",
+      "java_expr": "return ContentType.unitCommand;",
+      "rule": "Exact qualified Java enum constant name String ContentType.unitCommand; representation follows N1319/N2493, not ordinal/folderName/class data. No instance state is required.",
+      "tests": [
+        "test_c08_ai_content_types_registration",
+        "test_all_c08_ai_content_types_evidence_is_exact",
+        "test_ai_content_types_no_input_exact_string_contracts",
+        "test_reference_graph_and_actual_c08_ai_content_types"
+      ],
+      "runtime_proof": "/root/C08AiContentTypesProof"
+    },
+    "source_unit_stance_get_content_type_state_result.content_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitStanceState.source_unit_stance_get_content_type_state",
+      "godot_symbol": "source_unit_stance_get_content_type_state_result.content_type",
+      "java_source": "core/src/mindustry/ai/UnitStance.java",
+      "java_method": "UnitStance.getContentType()",
+      "java_expr": "return ContentType.unitStance;",
+      "rule": "Exact qualified Java enum constant name String ContentType.unitStance; representation follows N1319/N2493, not ordinal/folderName/class data. No instance state is required.",
+      "tests": [
+        "test_c08_ai_content_types_registration",
+        "test_all_c08_ai_content_types_evidence_is_exact",
+        "test_ai_content_types_no_input_exact_string_contracts",
+        "test_reference_graph_and_actual_c08_ai_content_types"
+      ],
+      "runtime_proof": "/root/C08AiContentTypesProof"
     }
   },
   "version": 1

@@ -125159,6 +125159,37 @@
         "Generated static dispatch, actual class-global wiring, EntityComp initialization/N1899 BuildingComp callbacks, ID-map integration and concurrency guarantees are deferred. N1899 owns invocation scheduling only, not these source bodies; no twin registration required.",
         "Existing N3004/N3005 methods and schemas are unchanged. Other frame extension keys/identities are untouched. Unsynchronized source can reuse IDs after reset: no global uniqueness/atomicity claim. Actual Godot PASS on Linux OR Windows suffices, no duplicate OS debt."
       ]
+    },
+    "N3007": {
+      "status": "done",
+      "java_source": "core/src/mindustry/ai/UnitCommand.java; core/src/mindustry/ai/UnitStance.java",
+      "java_class": "mindustry.ai.UnitCommand; mindustry.ai.UnitStance",
+      "java_method": "UnitCommand.getContentType(); UnitStance.getContentType()",
+      "godot_owner": "SourceUnitCommandState.source_unit_command_get_content_type_state; SourceUnitStanceState.source_unit_stance_get_content_type_state",
+      "exact_exprs": [
+        "    public ContentType getContentType(){",
+        "        return ContentType.unitCommand;",
+        "        return ContentType.unitStance;"
+      ],
+      "source_symbols": [
+        "source_unit_command_get_content_type_state_result.content_type",
+        "source_unit_stance_get_content_type_state_result.content_type"
+      ],
+      "tests": [
+        "test_c08_ai_content_types_registration",
+        "test_all_c08_ai_content_types_evidence_is_exact",
+        "test_ai_content_types_no_input_exact_string_contracts",
+        "test_reference_graph_and_actual_c08_ai_content_types"
+      ],
+      "runtime_proof": "/root/C08AiContentTypesProof",
+      "deferred_exprs": [
+        "Two distinct AI class overrides in one allocated cluster. Generic getContentType signature matches other classes, but distinctive unitCommand/unitStance return bodies were unowned; no twin registration required. Cluster metadata follows existing semicolon convention N2581/N2582.",
+        "Java ContentType constants are represented by exact qualified Java name String, per N1319/N2493; not ordinals, folderName, class objects, fabricated enums or bare display names. ContentType infrastructure itself is not re-ported.",
+        "Only no-input getContentType source behavior is implemented in separate Windows SourceUnitCommandState/SourceUnitStanceState families. No VM SourceContentRegistryRuntimeState or another owner/file is modified.",
+        "Constructors, UnitCommand controllers/loadAll/UI, UnitStance compatibility/init/loadAll, inherited content lifecycle and generated/live dispatch are deferred. Stateless helper proof does not claim full AI/gameplay parity.",
+        "content_type is an explicit one-key primitive result transport, not new Java instance state. Caller transport mutations do not alter the qualified source constant.",
+        "Actual Godot PASS on Linux OR Windows for this implementation suffices; no duplicate second-platform proof debt."
+      ]
     }
   },
   "version": 1

@@ -1,0 +1,18 @@
+{
+  "slice": "N3007",
+  "base_main": "4b02da16bcde09b9c7dc7b99bee476ab0e89e1b0",
+  "gate_tests": 7421,
+  "gate_failures": [
+    "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+    "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+  ],
+  "gate_errors": 0,
+  "gate_skipped": 0,
+  "new_failures": 0,
+  "baseline_tracebacks_identical": true,
+  "mcp_flags": 11,
+  "wiring_tests": 32,
+  "full_gate_seconds": 12500.48508477211,
+  "timestamp": "2026-12-04T20:20:17.309775+00:00",
+  "limits": "Two AI getContentType source-return projections only. Generated/live content dispatch, constructors, command/stance lifecycle and whole-class parity remain open. Two unrelated existing baseline REDs remain pending; not an all-green gate."
+}
