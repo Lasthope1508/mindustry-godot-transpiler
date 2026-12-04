@@ -195338,6 +195338,102 @@
         "test_reference_graph_and_actual_c08_world_unit_height"
       ],
       "runtime_proof": "/root/C08WorldUnitHeightProof"
+    },
+    "source_entity_group_mapping_enabled_state_input.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_mapping_enabled_state",
+      "godot_symbol": "source_entity_group_mapping_enabled_state_input.map",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_method": "EntityGroup.mappingEnabled()",
+      "java_expr": "private IntMap<T> map;",
+      "rule": "Existing opaque nullable IntMap reference; presence only (null false, allocated empty true), no lookup, allocation, clone or mutation.",
+      "tests": [
+        "test_c08_entity_group_accessors_registration",
+        "test_all_c08_entity_group_accessors_evidence_is_exact",
+        "test_entity_group_accessors_explicit_projection_contracts",
+        "test_reference_graph_and_actual_c08_entity_group_accessors"
+      ],
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof"
+    },
+    "source_entity_group_mapping_enabled_state_result.mapping_enabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_mapping_enabled_state",
+      "godot_symbol": "source_entity_group_mapping_enabled_state_result.mapping_enabled",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_method": "EntityGroup.mappingEnabled()",
+      "java_expr": "return map != null;",
+      "rule": "Exact Java primitive query result in one-key transport envelope; no receiver reconstruction or mutation.",
+      "tests": [
+        "test_c08_entity_group_accessors_registration",
+        "test_all_c08_entity_group_accessors_evidence_is_exact",
+        "test_entity_group_accessors_explicit_projection_contracts",
+        "test_reference_graph_and_actual_c08_entity_group_accessors"
+      ],
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof"
+    },
+    "source_entity_group_is_empty_state_input.array": {
+      "status": "source-backed",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_is_empty_state",
+      "godot_symbol": "source_entity_group_is_empty_state_input.array",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_method": "EntityGroup.isEmpty()",
+      "java_expr": "private final Seq<T> array;",
+      "rule": "Ordered logical Seq entries represented by Array, not backing items/capacity; required nonnull source-valid collection with nonnull opaque entity identities; no defaults, filtering or mutation.",
+      "tests": [
+        "test_c08_entity_group_accessors_registration",
+        "test_all_c08_entity_group_accessors_evidence_is_exact",
+        "test_entity_group_accessors_explicit_projection_contracts",
+        "test_reference_graph_and_actual_c08_entity_group_accessors"
+      ],
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof"
+    },
+    "source_entity_group_is_empty_state_result.is_empty": {
+      "status": "source-backed",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_is_empty_state",
+      "godot_symbol": "source_entity_group_is_empty_state_result.is_empty",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_method": "EntityGroup.isEmpty()",
+      "java_expr": "return array.size == 0;",
+      "rule": "Exact Java primitive query result in one-key transport envelope; no receiver reconstruction or mutation.",
+      "tests": [
+        "test_c08_entity_group_accessors_registration",
+        "test_all_c08_entity_group_accessors_evidence_is_exact",
+        "test_entity_group_accessors_explicit_projection_contracts",
+        "test_reference_graph_and_actual_c08_entity_group_accessors"
+      ],
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof"
+    },
+    "source_entity_group_size_state_input.array": {
+      "status": "source-backed",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_size_state",
+      "godot_symbol": "source_entity_group_size_state_input.array",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_method": "EntityGroup.size()",
+      "java_expr": "private final Seq<T> array;",
+      "rule": "Ordered logical Seq entries represented by Array, not backing items/capacity; required nonnull source-valid collection with nonnull opaque entity identities; no defaults, filtering or mutation.",
+      "tests": [
+        "test_c08_entity_group_accessors_registration",
+        "test_all_c08_entity_group_accessors_evidence_is_exact",
+        "test_entity_group_accessors_explicit_projection_contracts",
+        "test_reference_graph_and_actual_c08_entity_group_accessors"
+      ],
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof"
+    },
+    "source_entity_group_size_state_result.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_size_state",
+      "godot_symbol": "source_entity_group_size_state_result.size",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_method": "EntityGroup.size()",
+      "java_expr": "return array.size;",
+      "rule": "Exact Java primitive query result in one-key transport envelope; no receiver reconstruction or mutation.",
+      "tests": [
+        "test_c08_entity_group_accessors_registration",
+        "test_all_c08_entity_group_accessors_evidence_is_exact",
+        "test_entity_group_accessors_explicit_projection_contracts",
+        "test_reference_graph_and_actual_c08_entity_group_accessors"
+      ],
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof"
     }
   },
   "version": 1

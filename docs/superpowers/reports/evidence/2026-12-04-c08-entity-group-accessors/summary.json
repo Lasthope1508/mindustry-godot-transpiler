@@ -1,0 +1,18 @@
+{
+  "slice": "N3004",
+  "base_main": "e58f7df33ba75113fd29f813a13487a8ec1b58a2",
+  "gate_tests": 7373,
+  "gate_failures": [
+    "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+    "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+  ],
+  "gate_errors": 0,
+  "gate_skipped": 0,
+  "new_failures": 0,
+  "baseline_tracebacks_identical": true,
+  "mcp_flags": 17,
+  "wiring_tests": 32,
+  "full_gate_seconds": 12746.306828022003,
+  "timestamp": "2026-12-04T03:31:34.490404+00:00",
+  "limits": "Pure EntityGroup queries on explicit existing reference/logical-entry projections. Generated/live dispatch, collection mutation, physics and Groups lifecycle deferred. Two existing baseline failures remain pending; not an all-green gate."
+}

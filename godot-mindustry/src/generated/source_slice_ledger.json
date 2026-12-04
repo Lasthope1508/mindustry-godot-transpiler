@@ -124896,6 +124896,44 @@
         "int32 range (World.java:103): Java int is 32-bit while GDScript int is 64-bit; the pure function adds NO wrap emulation (nothing in the Java source says what happens past the int32 range, and no behavior is invented). The proof pins only values whose product stays inside the int32 range, including the boundary 2147483647 at tilesize 1.",
         "World.unitHeight() Windows Godot proof -- debt in GOAL.md section 5: the N2579 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N3004": {
+      "status": "done",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_class": "mindustry.entities.EntityGroup",
+      "java_method": "EntityGroup.mappingEnabled()/EntityGroup.isEmpty()/EntityGroup.size()",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_mapping_enabled_state",
+      "exact_exprs": [
+        "    public boolean mappingEnabled(){",
+        "        return map != null;",
+        "    public boolean isEmpty(){",
+        "        return array.size == 0;",
+        "    public int size(){",
+        "        return array.size;"
+      ],
+      "source_symbols": [
+        "source_entity_group_mapping_enabled_state_input.map",
+        "source_entity_group_mapping_enabled_state_result.mapping_enabled",
+        "source_entity_group_is_empty_state_input.array",
+        "source_entity_group_is_empty_state_result.is_empty",
+        "source_entity_group_size_state_input.array",
+        "source_entity_group_size_state_result.size"
+      ],
+      "tests": [
+        "test_c08_entity_group_accessors_registration",
+        "test_all_c08_entity_group_accessors_evidence_is_exact",
+        "test_entity_group_accessors_explicit_projection_contracts",
+        "test_reference_graph_and_actual_c08_entity_group_accessors"
+      ],
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof",
+      "deferred_exprs": [
+        "Pure source-method projection queries only. Generated EntityGroup dispatch and real group lifecycle integration are deferred; no VM Game loops, PortGame or another family is changed.",
+        "map is the existing opaque nullable IntMap reference. Only presence is tested: empty allocated maps are enabled. No allocation, contents lookup, mapping mutation or replacement is performed.",
+        "array is an ordered Array projection of current logical Seq entries, not its items backing storage or capacity32. Nonnull opaque entity identities are preserved; no entity properties or element schema are invented.",
+        "No ID allocation, add/remove/clear, indexer callbacks, spatial tree, physics, fixedUpdate, iterator, global Groups or generated wrapper wiring is implemented by these query helpers.",
+        "Input collections and entity references are never changed or reconstructed. One-key result Dictionaries are transport envelopes for Java primitive returns, not new group receiver frames.",
+        "Actual Godot PASS on Linux OR Windows for this implementation suffices; no duplicate OS proof debt."
+      ]
     }
   },
   "version": 1

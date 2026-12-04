@@ -268877,6 +268877,120 @@
       },
       "runtime_proof": "/root/C08WorldUnitHeightProof",
       "rule": "Source-backed World.unitHeight() state from World.java."
+    },
+    "source_entity_group_mapping_enabled_state_input": {
+      "status": "active",
+      "owner": "SourceEntityGroupState.source_entity_group_mapping_enabled_state",
+      "source_slice": "N3004",
+      "keys": {
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/EntityGroup.java",
+          "java_expr": "private IntMap<T> map;",
+          "rule": "Existing opaque nullable IntMap reference; presence only (null false, allocated empty true), no lookup, allocation, clone or mutation.",
+          "used_by": [
+            "SourceEntityGroupState.source_entity_group_mapping_enabled_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof",
+      "rule": "Explicit source projection for a read-only EntityGroup primitive query."
+    },
+    "source_entity_group_mapping_enabled_state_result": {
+      "status": "active",
+      "owner": "SourceEntityGroupState.source_entity_group_mapping_enabled_state",
+      "source_slice": "N3004",
+      "keys": {
+        "mapping_enabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/EntityGroup.java",
+          "java_expr": "return map != null;",
+          "rule": "Exact Java primitive query result in one-key transport envelope; no receiver reconstruction or mutation.",
+          "used_by": [
+            "SourceEntityGroupState.source_entity_group_mapping_enabled_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof",
+      "rule": "Explicit source projection for a read-only EntityGroup primitive query."
+    },
+    "source_entity_group_is_empty_state_input": {
+      "status": "active",
+      "owner": "SourceEntityGroupState.source_entity_group_is_empty_state",
+      "source_slice": "N3004",
+      "keys": {
+        "array": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/EntityGroup.java",
+          "java_expr": "private final Seq<T> array;",
+          "rule": "Ordered logical Seq entries represented by Array, not backing items/capacity; required nonnull source-valid collection with nonnull opaque entity identities; no defaults, filtering or mutation.",
+          "used_by": [
+            "SourceEntityGroupState.source_entity_group_is_empty_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof",
+      "rule": "Explicit source projection for a read-only EntityGroup primitive query."
+    },
+    "source_entity_group_is_empty_state_result": {
+      "status": "active",
+      "owner": "SourceEntityGroupState.source_entity_group_is_empty_state",
+      "source_slice": "N3004",
+      "keys": {
+        "is_empty": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/EntityGroup.java",
+          "java_expr": "return array.size == 0;",
+          "rule": "Exact Java primitive query result in one-key transport envelope; no receiver reconstruction or mutation.",
+          "used_by": [
+            "SourceEntityGroupState.source_entity_group_is_empty_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof",
+      "rule": "Explicit source projection for a read-only EntityGroup primitive query."
+    },
+    "source_entity_group_size_state_input": {
+      "status": "active",
+      "owner": "SourceEntityGroupState.source_entity_group_size_state",
+      "source_slice": "N3004",
+      "keys": {
+        "array": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/EntityGroup.java",
+          "java_expr": "private final Seq<T> array;",
+          "rule": "Ordered logical Seq entries represented by Array, not backing items/capacity; required nonnull source-valid collection with nonnull opaque entity identities; no defaults, filtering or mutation.",
+          "used_by": [
+            "SourceEntityGroupState.source_entity_group_size_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof",
+      "rule": "Explicit source projection for a read-only EntityGroup primitive query."
+    },
+    "source_entity_group_size_state_result": {
+      "status": "active",
+      "owner": "SourceEntityGroupState.source_entity_group_size_state",
+      "source_slice": "N3004",
+      "keys": {
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/EntityGroup.java",
+          "java_expr": "return array.size;",
+          "rule": "Exact Java primitive query result in one-key transport envelope; no receiver reconstruction or mutation.",
+          "used_by": [
+            "SourceEntityGroupState.source_entity_group_size_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EntityGroupAccessorsProof",
+      "rule": "Explicit source projection for a read-only EntityGroup primitive query."
     }
   },
   "version": 1

@@ -14,12 +14,14 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 2017 |
-| Done | 2017 |
+| Canonical slice ledger entries | 2020 |
+| Done | 2020 |
 | Not done | 0 |
 | Blocked | 0 |
 
 ## Migration Checklist
+
+- [x] N3004: EntityGroup.mappingEnabled/isEmpty/size pure state queries; reference presence and logical Seq entry count, unchanged identities. Generated/live integration deferred; see `../reports/2026-12-04-c08-entity-group-accessors.md`.
 
 - [x] N3003: C08 Windows gameplay — BuildPlan.set state helper; existing receiver and selected-block identity, null retains rotation, existing N1360 callee and seven untouched fields. Generated/live integration deferred; see `../reports/2026-12-03-c08-build-plan-set.md`.
 
