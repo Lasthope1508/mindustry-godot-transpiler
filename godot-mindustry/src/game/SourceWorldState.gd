@@ -189,3 +189,42 @@ static func source_world_unconv_state(coord: float, tilesize: float) -> Dictiona
 # N918/N1401-N1404; neither is ported here.
 static func source_world_pack_array_state(x: int, y: int, tiles_width: int) -> Dictionary:
 	return {"index": x + y * tiles_width}
+
+# World.isGenerating() (N2580, World.java:248-250):
+#     public boolean isGenerating(){
+#         return generating;
+#     }
+# A pure field accessor: the private boolean field
+# `generating` (World.java:37, `private boolean
+# generating, invalidMap;`), passed in as a
+# precomputed bool input, returned unchanged in
+# the one-key envelope. TRAP (outer vs inner):
+# the decl `isGenerating()` appears twice --
+# the outer method at 248 (this slot) and the
+# inner `Context` override at 612 (`return
+# World.this.isGenerating();`, a delegate back
+# to the outer method, a different method of
+# the inner class) -- only the outer body is
+# ported here; the proof drives this function
+# directly, never through any Context. TRAP
+# (lifecycle not modelled): `generating` is
+# lifecycle state, set true/false in several
+# places (World.java:209, 236, 245 via
+# setGenerating) -- this slice ports ONLY the
+# accessor, no load/generate is run. TRAP (bool,
+# not int): Dictionary equality in Godot 4 is
+# type-strict -- the value is a real bool, not
+# int 0/1; the proof pins `is bool` / `typeof
+# == TYPE_BOOL`. TRAP (no hidden state): the
+# pure function keeps no state between calls.
+# This slice is CLEAN -- conv
+# (World.java:165-167) is a twin of
+# N638/N1078/N2284/N2293 and toTile
+# (World.java:174-176) is a twin of
+# N918/N1401-N1404; neither is ported here.
+# World.isInvalidMap() (World.java:60-62) is
+# the pair of this method (same field line)
+# and is NOT ported here -- it is a later
+# slice.
+static func source_world_is_generating_state(generating: bool) -> Dictionary:
+	return {"is_generating": generating}

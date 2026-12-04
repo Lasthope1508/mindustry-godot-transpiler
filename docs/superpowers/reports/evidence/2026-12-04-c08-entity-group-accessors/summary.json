@@ -14,5 +14,7 @@
   "wiring_tests": 32,
   "full_gate_seconds": 12746.306828022003,
   "timestamp": "2026-12-04T03:31:34.490404+00:00",
-  "limits": "Pure EntityGroup queries on explicit existing reference/logical-entry projections. Generated/live dispatch, collection mutation, physics and Groups lifecycle deferred. Two existing baseline failures remain pending; not an all-green gate."
+  "limits": "Pure EntityGroup queries on explicit existing reference/logical-entry projections. Generated/live dispatch, collection mutation, physics and Groups lifecycle deferred. Two existing baseline failures remain pending; not an all-green gate.",
+  "latest_tested_main": "8507099bec8695d3ac8a7130e2b9f9c6b3017900",
+  "integration_summary": "integration-summary.json"
 }

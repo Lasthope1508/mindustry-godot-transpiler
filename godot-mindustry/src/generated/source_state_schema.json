@@ -268878,6 +268878,44 @@
       "runtime_proof": "/root/C08WorldUnitHeightProof",
       "rule": "Source-backed World.unitHeight() state from World.java."
     },
+    "source_world_is_generating_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_is_generating_state",
+      "source_slice": "N2580",
+      "keys": {
+        "generating": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    private boolean generating, invalidMap;",
+          "rule": "The generating lifecycle flag (World.java:37, `private boolean generating, invalidMap;`): a precomputed bool input, not hard-coded -- the frame model of the World generating flag, returned unchanged by the accessor.",
+          "used_by": [
+            "SourceWorldState.source_world_is_generating_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldIsGeneratingProof",
+      "rule": "Source-backed World.isGenerating() state from World.java."
+    },
+    "source_world_is_generating_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_is_generating_state",
+      "source_slice": "N2580",
+      "keys": {
+        "is_generating": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return generating;",
+          "rule": "Whether the world is currently generating (World.java:249, the whole method: `return generating;`, a real bool -- not int 0/1, with no clamp and no lifecycle modelled, per the bool field-accessor precedent).",
+          "used_by": [
+            "SourceWorldState.source_world_is_generating_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldIsGeneratingProof",
+      "rule": "Source-backed World.isGenerating() state from World.java."
+    },
     "source_entity_group_mapping_enabled_state_input": {
       "status": "active",
       "owner": "SourceEntityGroupState.source_entity_group_mapping_enabled_state",
