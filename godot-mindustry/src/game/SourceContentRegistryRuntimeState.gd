@@ -184,6 +184,129 @@ static func source_error_content_get_content_type_state() -> Dictionary:
 static func source_planet_get_content_type_state() -> Dictionary:
 	return {"content_type": "ContentType.planet"}
 
+# Item.isHidden() (N2583, Item.java:67-69):
+#     @Override
+#     public boolean isHidden(){
+#         return hidden;
+#     }
+# The `hidden` field (Item.java:49, default false),
+# passed in as a precomputed bool input and returned
+# unchanged. First of the seven N2583 bundled
+# isHidden() overrides (ordinal 0), right after the
+# N2582 planet function -- N2583 ports the 7
+# overrides of UnlockableContent.isHidden().
+# This function ports ONLY isHidden: it does not
+# touch getContentType() (N2581, same file) or
+# toString() (a spare for C8-21 SLOT-B).
+static func source_item_is_hidden_state(hidden: bool) -> Dictionary:
+	return {"is_hidden": hidden}
+
+# Liquid.isHidden() (N2583, Liquid.java:102-104):
+#     @Override
+#     public boolean isHidden(){
+#         return hidden;
+#     }
+# The `hidden` field (Liquid.java:68), passed in as
+# a precomputed bool input and returned unchanged.
+# Second of the seven N2583 bundled isHidden()
+# overrides (ordinal 4), after Item.
+# This function ports ONLY isHidden: it does not
+# touch getContentType() (N2581, same file) or
+# toString() (a spare for C8-21 SLOT-B) or
+# canExtinguish()/barColor() (spares for C8-21
+# BACKUP-E).
+static func source_liquid_is_hidden_state(hidden: bool) -> Dictionary:
+	return {"is_hidden": hidden}
+
+# StatusEffect.isHidden() (N2583, StatusEffect.java:93-95):
+#     @Override
+#     public boolean isHidden(){
+#         return localizedName.equals(name) || !show;
+#     }
+# The equality of localizedName and name is a
+# precomputed bool input (String.equals compares
+# by value; the frame does not carry the two
+# strings) and `show` (StatusEffect.java:53,
+# default true) is a precomputed bool input.
+# Third of the seven N2583 bundled isHidden()
+# overrides (ordinal 5), after Liquid.
+# This function ports ONLY isHidden: it does not
+# touch getContentType() (N2581, same file) or
+# toString() (a spare for C8-21 SLOT-B), and it
+# does NOT model bundle localization.
+static func source_status_effect_is_hidden_state(localized_name_equals_name: bool, show: bool) -> Dictionary:
+	return {"is_hidden": localized_name_equals_name or not show}
+
+# UnitType.isHidden() (N2583, UnitType.java:783-785):
+#     @Override
+#     public boolean isHidden(){
+#         return hidden;
+#     }
+# The `hidden` field (UnitType.java:237, default
+# false in the boolean field list), passed in as
+# a precomputed bool input and returned unchanged.
+# Fourth of the seven N2583 bundled isHidden()
+# overrides (ordinal 6), after StatusEffect.
+# This function ports ONLY isHidden: it does not
+# touch getContentType() (N2581, same file) or
+# supportsEnv(int) (a REAL twin of N1631, twin-
+# pending) or needsBodyOutline() (a spare).
+static func source_unit_type_is_hidden_state(hidden: bool) -> Dictionary:
+	return {"is_hidden": hidden}
+
+# Weather.isHidden() (N2583, Weather.java:268-270):
+#     @Override
+#     public boolean isHidden(){
+#         return true;
+#     }
+# The constant true (a trivial-default: weather is
+# always hidden). The function takes no params.
+# Fifth of the seven N2583 bundled isHidden()
+# overrides (ordinal 7), after UnitType.
+# This function ports ONLY isHidden: it does not
+# touch getContentType() (N2581, same file) or
+# createWeather/create (live-path).
+static func source_weather_is_hidden_state() -> Dictionary:
+	return {"is_hidden": true}
+
+# SectorPreset.isHidden() (N2583, SectorPreset.java:123-125):
+#     @Override
+#     public boolean isHidden(){
+#         return description == null;
+#     }
+# The `description` field is @Nullable, inherited
+# from UnlockableContent (UnlockableContent.java:32);
+# its presence is a precomputed bool input -- the
+# frame models the PRESENCE of the description,
+# not its string content.
+# Sixth of the seven N2583 bundled isHidden()
+# overrides (ordinal 9), after Weather.
+# This function ports ONLY isHidden: it does not
+# touch getContentType() (N2582, same file) or the
+# sector-preset loading path.
+static func source_sector_preset_is_hidden_state(description_present: bool) -> Dictionary:
+	return {"is_hidden": not description_present}
+
+# Planet.isHidden() (N2583, Planet.java:520-522):
+#     @Override
+#     public boolean isHidden(){
+#         return true;
+#     }
+# The constant true (a trivial-default: a planet is
+# always hidden). The function takes no params.
+# Seventh of the seven N2583 bundled isHidden()
+# overrides (ordinal 13), after SectorPreset --
+# N2583 closes the isHidden family (7 overrides;
+# the base default UnlockableContent.isHidden()
+# stays a spare for a later ctype-cluster slice).
+# This function ports ONLY isHidden: it does not
+# touch getContentType() (N2582, same file) or
+# visible() (a spare for C8-21 BACKUP-D) or
+# hasGrid()/isLandable() (spares for C8-21
+# BACKUP-D).
+static func source_planet_is_hidden_state() -> Dictionary:
+	return {"is_hidden": true}
+
 # ContentLoader.transformName(String) (N2553, ContentLoader.java:184-186):
 #     public String transformName(String name){
 #         return currentMod == null ? name : currentMod.name + "-" + name;

@@ -2693,6 +2693,81 @@
       "rule": "Source-backed Item.getContentType() state from Item.java.; Source-backed Liquid.getContentType() state from Liquid.java.; Source-backed StatusEffect.getContentType() state from StatusEffect.java.; Source-backed UnitType.getContentType() state from UnitType.java.; Source-backed Weather.getContentType() state from Weather.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_item_is_hidden_state; SourceContentRegistryRuntimeState.source_liquid_is_hidden_state; SourceContentRegistryRuntimeState.source_status_effect_is_hidden_state; SourceContentRegistryRuntimeState.source_unit_type_is_hidden_state; SourceContentRegistryRuntimeState.source_weather_is_hidden_state; SourceContentRegistryRuntimeState.source_sector_preset_is_hidden_state; SourceContentRegistryRuntimeState.source_planet_is_hidden_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_is_hidden_state; SourceContentRegistryRuntimeState.source_liquid_is_hidden_state; SourceContentRegistryRuntimeState.source_status_effect_is_hidden_state; SourceContentRegistryRuntimeState.source_unit_type_is_hidden_state; SourceContentRegistryRuntimeState.source_weather_is_hidden_state; SourceContentRegistryRuntimeState.source_sector_preset_is_hidden_state; SourceContentRegistryRuntimeState.source_planet_is_hidden_state",
+      "status": "active",
+      "source_slice": "N2583",
+      "java_source": "core/src/mindustry/type/Item.java; core/src/mindustry/type/Liquid.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/type/Weather.java; core/src/mindustry/type/SectorPreset.java; core/src/mindustry/type/Planet.java",
+      "source_method": "Item.isHidden(); Liquid.isHidden(); StatusEffect.isHidden(); UnitType.isHidden(); Weather.isHidden(); SectorPreset.isHidden(); Planet.isHidden()",
+      "params": [
+        {
+          "name": "hidden",
+          "type": "bool",
+          "schema": "source_item_is_hidden_state_input.hidden"
+        },
+        {
+          "name": "hidden",
+          "type": "bool",
+          "schema": "source_liquid_is_hidden_state_input.hidden"
+        },
+        {
+          "name": "localized_name_equals_name",
+          "type": "bool",
+          "schema": "source_status_effect_is_hidden_state_input.localized_name_equals_name"
+        },
+        {
+          "name": "show",
+          "type": "bool",
+          "schema": "source_status_effect_is_hidden_state_input.show"
+        },
+        {
+          "name": "hidden",
+          "type": "bool",
+          "schema": "source_unit_type_is_hidden_state_input.hidden"
+        },
+        {
+          "name": "description_present",
+          "type": "bool",
+          "schema": "source_sector_preset_is_hidden_state_input.description_present"
+        }
+      ],
+      "return_keys": [
+        "is_hidden"
+      ],
+      "tests": [
+        "test_c08_item_is_hidden_registration",
+        "test_all_c08_item_is_hidden_input_evidence_is_exact",
+        "test_item_is_hidden_state",
+        "test_reference_graph_and_actual_c08_item_is_hidden",
+        "test_c08_liquid_is_hidden_registration",
+        "test_all_c08_liquid_is_hidden_input_evidence_is_exact",
+        "test_liquid_is_hidden_state",
+        "test_reference_graph_and_actual_c08_liquid_is_hidden",
+        "test_c08_status_effect_is_hidden_registration",
+        "test_all_c08_status_effect_is_hidden_input_evidence_is_exact",
+        "test_status_effect_is_hidden_state",
+        "test_reference_graph_and_actual_c08_status_effect_is_hidden",
+        "test_c08_unit_type_is_hidden_registration",
+        "test_all_c08_unit_type_is_hidden_input_evidence_is_exact",
+        "test_unit_type_is_hidden_state",
+        "test_reference_graph_and_actual_c08_unit_type_is_hidden",
+        "test_c08_weather_is_hidden_registration",
+        "test_all_c08_weather_is_hidden_input_evidence_is_exact",
+        "test_weather_is_hidden_state",
+        "test_reference_graph_and_actual_c08_weather_is_hidden",
+        "test_c08_sector_preset_is_hidden_registration",
+        "test_all_c08_sector_preset_is_hidden_input_evidence_is_exact",
+        "test_sector_preset_is_hidden_state",
+        "test_reference_graph_and_actual_c08_sector_preset_is_hidden",
+        "test_c08_planet_is_hidden_registration",
+        "test_all_c08_planet_is_hidden_input_evidence_is_exact",
+        "test_planet_is_hidden_state",
+        "test_reference_graph_and_actual_c08_planet_is_hidden"
+      ],
+      "runtime_proof": "/root/C08ItemIsHiddenProof; /root/C08LiquidIsHiddenProof; /root/C08StatusEffectIsHiddenProof; /root/C08UnitTypeIsHiddenProof; /root/C08WeatherIsHiddenProof; /root/C08SectorPresetIsHiddenProof; /root/C08PlanetIsHiddenProof",
+      "rule": "Source-backed Item.isHidden() state from Item.java.; Source-backed Liquid.isHidden() state from Liquid.java.; Source-backed StatusEffect.isHidden() state from StatusEffect.java.; Source-backed UnitType.isHidden() state from UnitType.java.; Source-backed Weather.isHidden() state from Weather.java.; Source-backed SectorPreset.isHidden() state from SectorPreset.java.; Source-backed Planet.isHidden() state from Planet.java.",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state; SourceContentRegistryRuntimeState.source_error_content_get_content_type_state; SourceContentRegistryRuntimeState.source_planet_get_content_type_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state; SourceContentRegistryRuntimeState.source_error_content_get_content_type_state; SourceContentRegistryRuntimeState.source_planet_get_content_type_state",
       "status": "active",

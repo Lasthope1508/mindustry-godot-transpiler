@@ -221042,7 +221042,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
           "java_expr": "ammoTypes.get(b.liquids.current())",
-          "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+          "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
           "used_by": [
             "SourceConsumeState.source_cost_multiplier_for_block_state"
           ]
@@ -243364,7 +243364,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/production/Drill.java",
           "java_expr": "Item item = to == null ? null : to.drop();",
-          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope \u00a72.6) -- this slice never ports it.",
+          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope §2.6) -- this slice never ports it.",
           "used_by": [
             "SourceBurstDrillBuildState.source_drill_draw_place_state"
           ]
@@ -260906,7 +260906,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
           "java_expr": "public double sense(LAccess sensor){",
-          "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+          "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
           "used_by": [
             "SourceTurretBuildState.source_turret_power_graph_last_values_stamp_state"
           ]
@@ -269308,6 +269308,244 @@
       },
       "runtime_proof": "/root/C08EntityGroupIdCounterProof",
       "rule": "Explicit shared static EntityGroup counter with Java signed32 arithmetic and preserved identities."
+    },
+    "source_item_is_hidden_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_is_hidden_state",
+      "source_slice": "N2583",
+      "keys": {
+        "hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "    public boolean hidden = false;",
+          "rule": "The Item hidden flag (Item.java:49, `public boolean hidden = false;`): a precomputed bool input, not hard-coded -- the frame model of whether this item is hidden in most UI.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemIsHiddenProof",
+      "rule": "Source-backed Item.isHidden() state from Item.java."
+    },
+    "source_item_is_hidden_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_is_hidden_state",
+      "source_slice": "N2583",
+      "keys": {
+        "is_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return hidden;",
+          "rule": "Whether the item is hidden (Item.java:67-69, `return hidden;`): the hidden field returned unchanged, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemIsHiddenProof",
+      "rule": "Source-backed Item.isHidden() state from Item.java."
+    },
+    "source_liquid_is_hidden_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_is_hidden_state",
+      "source_slice": "N2583",
+      "keys": {
+        "hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public boolean hidden;",
+          "rule": "The Liquid hidden flag (Liquid.java:68, `public boolean hidden;`): a precomputed bool input, not hard-coded -- the frame model of whether this liquid is hidden in most UI.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidIsHiddenProof",
+      "rule": "Source-backed Liquid.isHidden() state from Liquid.java."
+    },
+    "source_liquid_is_hidden_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_is_hidden_state",
+      "source_slice": "N2583",
+      "keys": {
+        "is_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        return hidden;",
+          "rule": "Whether the liquid is hidden (Liquid.java:102-104, `return hidden;`): the hidden field returned unchanged, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidIsHiddenProof",
+      "rule": "Source-backed Liquid.isHidden() state from Liquid.java."
+    },
+    "source_status_effect_is_hidden_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_is_hidden_state",
+      "source_slice": "N2583",
+      "keys": {
+        "localized_name_equals_name": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "localizedName.equals(name)",
+          "rule": "Whether localizedName equals name (StatusEffect.java:94, the `localizedName.equals(name)` operand of the return): a precomputed bool input -- String.equals compares by value, and the frame does not carry the two strings, only the equality result.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_is_hidden_state"
+          ]
+        },
+        "show": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "    public boolean show = true;",
+          "rule": "Whether to show this effect in the database (StatusEffect.java:53, `public boolean show = true;`): a precomputed bool input, negated by the return expression.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectIsHiddenProof",
+      "rule": "Source-backed StatusEffect.isHidden() state from StatusEffect.java."
+    },
+    "source_status_effect_is_hidden_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_is_hidden_state",
+      "source_slice": "N2583",
+      "keys": {
+        "is_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        return localizedName.equals(name) || !show;",
+          "rule": "Whether the status effect is hidden (StatusEffect.java:93-95, `return localizedName.equals(name) || !show;`): the OR of the precomputed equality and the negated show flag, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectIsHiddenProof",
+      "rule": "Source-backed StatusEffect.isHidden() state from StatusEffect.java."
+    },
+    "source_unit_type_is_hidden_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unit_type_is_hidden_state",
+      "source_slice": "N2583",
+      "keys": {
+        "hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    hidden = false,",
+          "rule": "The UnitType hidden flag (UnitType.java:237, `hidden = false,` in the boolean field list): a precomputed bool input, not hard-coded -- the frame model of whether this unit type shows up in the database or various other UIs.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_type_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeIsHiddenProof",
+      "rule": "Source-backed UnitType.isHidden() state from UnitType.java."
+    },
+    "source_unit_type_is_hidden_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unit_type_is_hidden_state",
+      "source_slice": "N2583",
+      "keys": {
+        "is_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return hidden;",
+          "rule": "Whether the unit type is hidden (UnitType.java:783-785, `return hidden;`): the hidden field returned unchanged, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_type_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeIsHiddenProof",
+      "rule": "Source-backed UnitType.isHidden() state from UnitType.java."
+    },
+    "source_weather_is_hidden_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_is_hidden_state",
+      "source_slice": "N2583",
+      "keys": {
+        "is_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return true;",
+          "rule": "Whether the weather is hidden (Weather.java:268-270, `return true;`): the constant true, a trivial-default (weather is always hidden), a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherIsHiddenProof",
+      "rule": "Source-backed Weather.isHidden() state from Weather.java."
+    },
+    "source_sector_preset_is_hidden_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_preset_is_hidden_state",
+      "source_slice": "N2583",
+      "keys": {
+        "description_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public @Nullable String description, details, credit;",
+          "rule": "Whether a description is present (UnlockableContent.java:32, `public @Nullable String description, details, credit;`, inherited by SectorPreset): a precomputed bool input -- the frame models the PRESENCE of the description, not its string content, because isHidden only tests `description == null`.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_preset_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorPresetIsHiddenProof",
+      "rule": "Source-backed SectorPreset.isHidden() state from SectorPreset.java."
+    },
+    "source_sector_preset_is_hidden_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_preset_is_hidden_state",
+      "source_slice": "N2583",
+      "keys": {
+        "is_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/SectorPreset.java",
+          "java_expr": "        return description == null;",
+          "rule": "Whether the sector preset is hidden (SectorPreset.java:123-125, `return description == null;`): the negation of the precomputed description presence, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_preset_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorPresetIsHiddenProof",
+      "rule": "Source-backed SectorPreset.isHidden() state from SectorPreset.java."
+    },
+    "source_planet_is_hidden_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_is_hidden_state",
+      "source_slice": "N2583",
+      "keys": {
+        "is_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return true;",
+          "rule": "Whether the planet is hidden (Planet.java:520-522, `return true;`): the constant true, a trivial-default (a planet is always hidden), a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetIsHiddenProof",
+      "rule": "Source-backed Planet.isHidden() state from Planet.java."
     }
   },
   "version": 1
