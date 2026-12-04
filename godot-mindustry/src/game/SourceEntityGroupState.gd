@@ -2,6 +2,11 @@
 # Pure source queries only; generated dispatch and live group lifecycle deferred.
 # map is an opaque nullable IntMap reference. array contains logical Seq entries,
 # not backing capacity; neither collection nor its entity identities are changed.
+# EntityGroup.useTree(), Java173-175: nullable opaque QuadTree presence only.
+static func source_entity_group_use_tree_state(tree: Variant) -> Dictionary:
+	return {"use_tree": tree != null}
+
+
 static func source_entity_group_mapping_enabled_state(map: Variant) -> Dictionary:
 	return {"mapping_enabled": map != null}
 

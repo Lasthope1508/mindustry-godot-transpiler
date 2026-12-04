@@ -1,0 +1,18 @@
+{
+  "slice": "N3005",
+  "base_main": "3e6d809801776194267f694150e528ca94221e15",
+  "gate_tests": 7381,
+  "gate_failures": [
+    "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+    "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+  ],
+  "gate_errors": 0,
+  "gate_skipped": 0,
+  "new_failures": 0,
+  "baseline_tracebacks_identical": true,
+  "mcp_flags": 11,
+  "wiring_tests": 32,
+  "full_gate_seconds": 12571.061647176743,
+  "timestamp": "2026-12-04T09:12:39.331810+00:00",
+  "limits": "Pure EntityGroup.useTree nullable-reference query. Generated/live dispatch, allocation, spatial queries, physics and Groups lifecycle deferred. Two existing baseline failures remain pending; not an all-green gate."
+}

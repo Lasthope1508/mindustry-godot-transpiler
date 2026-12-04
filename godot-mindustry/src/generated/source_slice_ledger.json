@@ -124964,6 +124964,35 @@
         "Input collections and entity references are never changed or reconstructed. One-key result Dictionaries are transport envelopes for Java primitive returns, not new group receiver frames.",
         "Actual Godot PASS on Linux OR Windows for this implementation suffices; no duplicate OS proof debt."
       ]
+    },
+    "N3005": {
+      "status": "done",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_class": "mindustry.entities.EntityGroup",
+      "java_method": "EntityGroup.useTree()",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_use_tree_state",
+      "exact_exprs": [
+        "    public boolean useTree(){",
+        "        return tree != null;"
+      ],
+      "source_symbols": [
+        "source_entity_group_use_tree_state_input.tree",
+        "source_entity_group_use_tree_state_result.use_tree"
+      ],
+      "tests": [
+        "test_c08_entity_group_use_tree_registration",
+        "test_all_c08_entity_group_use_tree_evidence_is_exact",
+        "test_entity_group_use_tree_opaque_nullable_contract",
+        "test_reference_graph_and_actual_c08_entity_group_use_tree"
+      ],
+      "runtime_proof": "/root/C08EntityGroupUseTreeProof",
+      "deferred_exprs": [
+        "Pure source-method state query only. Existing EntityGroup helpers and metadata are preserved; generated useTree dispatch and live-world EntityGroup integration remain deferred.",
+        "tree is the existing opaque nullable QuadTree reference. Only reference presence is tested: allocated empty and nonempty tokens both return true. No capacity, bounds, occupancy, map or enabled flag is read.",
+        "No tree allocation, reconstruction, mutation, spatial traversal, physics, indexer or VM-family behavior is implemented. The helper does not construct or claim a complete QuadTree object model.",
+        "One-key use_tree bool transport envelope represents the Java primitive result, not a group/tree receiver. Input reference identity/content remain untouched.",
+        "Actual Godot PASS on Linux OR Windows for this implementation suffices; no duplicate operating-system proof debt."
+      ]
     }
   },
   "version": 1

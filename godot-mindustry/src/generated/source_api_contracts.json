@@ -85140,6 +85140,31 @@
       ],
       "runtime_proof": "/root/C08EntityGroupAccessorsProof",
       "rule": "Read-only primitive query on existing opaque map or logical Array projection; generated/live EntityGroup integration deferred."
+    },
+    "SourceEntityGroupState.source_entity_group_use_tree_state": {
+      "status": "active",
+      "source_slice": "N3005",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "source_method": "EntityGroup.useTree()",
+      "params": [
+        {
+          "name": "tree",
+          "type": "Variant",
+          "schema": "source_entity_group_use_tree_state_input.tree"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "use_tree"
+      ],
+      "tests": [
+        "test_c08_entity_group_use_tree_registration",
+        "test_all_c08_entity_group_use_tree_evidence_is_exact",
+        "test_entity_group_use_tree_opaque_nullable_contract",
+        "test_reference_graph_and_actual_c08_entity_group_use_tree"
+      ],
+      "runtime_proof": "/root/C08EntityGroupUseTreeProof",
+      "rule": "Read-only existing opaque nullable QuadTree presence; generated/live integration deferred."
     }
   },
   "policy": {

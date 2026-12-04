@@ -269029,6 +269029,44 @@
       },
       "runtime_proof": "/root/C08EntityGroupAccessorsProof",
       "rule": "Explicit source projection for a read-only EntityGroup primitive query."
+    },
+    "source_entity_group_use_tree_state_input": {
+      "status": "active",
+      "owner": "SourceEntityGroupState.source_entity_group_use_tree_state",
+      "source_slice": "N3005",
+      "keys": {
+        "tree": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/EntityGroup.java",
+          "java_expr": "private QuadTree tree;",
+          "rule": "Existing opaque nullable QuadTree reference; presence only, including allocated empty references; no contents read, allocation, defaults, clone or mutation.",
+          "used_by": [
+            "SourceEntityGroupState.source_entity_group_use_tree_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EntityGroupUseTreeProof",
+      "rule": "Explicit nullable opaque tree reference presence query, no new QuadTree model."
+    },
+    "source_entity_group_use_tree_state_result": {
+      "status": "active",
+      "owner": "SourceEntityGroupState.source_entity_group_use_tree_state",
+      "source_slice": "N3005",
+      "keys": {
+        "use_tree": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/EntityGroup.java",
+          "java_expr": "return tree != null;",
+          "rule": "True exactly for nonnull existing tree reference; one-key primitive transport envelope, no occupancy test.",
+          "used_by": [
+            "SourceEntityGroupState.source_entity_group_use_tree_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EntityGroupUseTreeProof",
+      "rule": "Explicit nullable opaque tree reference presence query, no new QuadTree model."
     }
   },
   "version": 1

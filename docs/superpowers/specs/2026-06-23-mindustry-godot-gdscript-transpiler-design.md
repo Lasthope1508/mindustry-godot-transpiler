@@ -14,12 +14,14 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 2021 |
-| Done | 2021 |
+| Canonical slice ledger entries | 2022 |
+| Done | 2022 |
 | Not done | 0 |
 | Blocked | 0 |
 
 ## Migration Checklist
+
+- [x] N3005: EntityGroup.useTree pure state query; nullable opaque tree reference presence, unchanged identity and contents. Generated/live integration deferred; see `../reports/2026-12-04-c08-entity-group-use-tree.md`.
 
 - [x] N3004: EntityGroup.mappingEnabled/isEmpty/size pure state queries; reference presence and logical Seq entry count, unchanged identities. Generated/live integration deferred; see `../reports/2026-12-04-c08-entity-group-accessors.md`.
 

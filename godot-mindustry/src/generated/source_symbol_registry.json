@@ -195466,6 +195466,38 @@
         "test_reference_graph_and_actual_c08_entity_group_accessors"
       ],
       "runtime_proof": "/root/C08EntityGroupAccessorsProof"
+    },
+    "source_entity_group_use_tree_state_input.tree": {
+      "status": "source-backed",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_use_tree_state",
+      "godot_symbol": "source_entity_group_use_tree_state_input.tree",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_method": "EntityGroup.useTree()",
+      "java_expr": "private QuadTree tree;",
+      "rule": "Existing opaque nullable QuadTree reference; presence only, including allocated empty references; no contents read, allocation, defaults, clone or mutation.",
+      "tests": [
+        "test_c08_entity_group_use_tree_registration",
+        "test_all_c08_entity_group_use_tree_evidence_is_exact",
+        "test_entity_group_use_tree_opaque_nullable_contract",
+        "test_reference_graph_and_actual_c08_entity_group_use_tree"
+      ],
+      "runtime_proof": "/root/C08EntityGroupUseTreeProof"
+    },
+    "source_entity_group_use_tree_state_result.use_tree": {
+      "status": "source-backed",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_use_tree_state",
+      "godot_symbol": "source_entity_group_use_tree_state_result.use_tree",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_method": "EntityGroup.useTree()",
+      "java_expr": "return tree != null;",
+      "rule": "True exactly for nonnull existing tree reference; one-key primitive transport envelope, no occupancy test.",
+      "tests": [
+        "test_c08_entity_group_use_tree_registration",
+        "test_all_c08_entity_group_use_tree_evidence_is_exact",
+        "test_entity_group_use_tree_opaque_nullable_contract",
+        "test_reference_graph_and_actual_c08_entity_group_use_tree"
+      ],
+      "runtime_proof": "/root/C08EntityGroupUseTreeProof"
     }
   },
   "version": 1
