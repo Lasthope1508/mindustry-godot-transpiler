@@ -124896,6 +124896,36 @@
         "int32 range (World.java:103): Java int is 32-bit while GDScript int is 64-bit; the pure function adds NO wrap emulation (nothing in the Java source says what happens past the int32 range, and no behavior is invented). The proof pins only values whose product stays inside the int32 range, including the boundary 2147483647 at tilesize 1.",
         "World.unitHeight() Windows Godot proof -- debt in GOAL.md section 5: the N2579 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2580": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_class": "mindustry.core.World",
+      "java_method": "World.isGenerating()",
+      "godot_owner": "SourceWorldState.source_world_is_generating_state",
+      "exact_exprs": [
+        "    public boolean isGenerating(){",
+        "        return generating;",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_world_is_generating_state_input.generating",
+        "source_world_is_generating_state_result.is_generating"
+      ],
+      "tests": [
+        "test_c08_world_is_generating_registration",
+        "test_all_c08_world_is_generating_input_evidence_is_exact",
+        "test_world_is_generating_state",
+        "test_reference_graph_and_actual_c08_world_is_generating"
+      ],
+      "runtime_proof": "/root/C08WorldIsGeneratingProof",
+      "deferred_exprs": [
+        "Outer vs inner Context override (World.java:248 vs 612): the decl `isGenerating()` appears twice -- the outer method at 248 (this slot, `return generating;`) and the inner `Context` override at 612 (`return World.this.isGenerating();`, a delegate back to the outer method, a different method of the inner class). Only the outer body is ported; the proof drives the GD function of the outer accessor directly with bool inputs, never through any Context.",
+        "Lifecycle not modelled (World.java:209, 236, 245): `generating` is lifecycle state, set true/false in several places via setGenerating (`this.generating = gen;`); this slice ports ONLY the accessor and does NOT model the load/generate lifecycle. The proof pins bool inputs true/false, not a live generation.",
+        "Bool is a real bool, not int 0/1 (World.java:249): Dictionary equality in Godot 4 is type-strict, so the GD function returns a real bool in the envelope; the proof pins `is bool` / `typeof == TYPE_BOOL` on the returned value.",
+        "No null-check, no clamp (World.java:249): Java returns the field straight through with no null or bounds check, so the GD function returns the precomputed bool input unchanged; the proof pins true -> true and false -> false, and pins that repeated calls keep no hidden state.",
+        "World.isGenerating() Windows Godot proof -- debt in GOAL.md section 5: the N2580 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

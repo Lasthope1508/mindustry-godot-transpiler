@@ -85040,6 +85040,31 @@
       ],
       "runtime_proof": "/root/C08WorldUnitHeightProof",
       "rule": "Source-backed World.unitHeight() state from World.java."
+    },
+    "SourceWorldState.source_world_is_generating_state": {
+      "status": "active",
+      "source_slice": "N2580",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.isGenerating()",
+      "params": [
+        {
+          "name": "generating",
+          "type": "bool",
+          "schema": "source_world_is_generating_state_input.generating"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_generating"
+      ],
+      "tests": [
+        "test_c08_world_is_generating_registration",
+        "test_all_c08_world_is_generating_input_evidence_is_exact",
+        "test_world_is_generating_state",
+        "test_reference_graph_and_actual_c08_world_is_generating"
+      ],
+      "runtime_proof": "/root/C08WorldIsGeneratingProof",
+      "rule": "Source-backed World.isGenerating() state from World.java."
     }
   },
   "policy": {

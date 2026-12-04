@@ -195338,6 +195338,38 @@
         "test_reference_graph_and_actual_c08_world_unit_height"
       ],
       "runtime_proof": "/root/C08WorldUnitHeightProof"
+    },
+    "source_world_is_generating_state_input.generating": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_is_generating_state",
+      "godot_symbol": "source_world_is_generating_state_input.generating",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.isGenerating()",
+      "java_expr": "    private boolean generating, invalidMap;",
+      "rule": "The generating lifecycle flag (World.java:37, `private boolean generating, invalidMap;`): a precomputed bool input, not hard-coded -- the frame model of the World generating flag, returned unchanged by the accessor.",
+      "tests": [
+        "test_c08_world_is_generating_registration",
+        "test_all_c08_world_is_generating_input_evidence_is_exact",
+        "test_world_is_generating_state",
+        "test_reference_graph_and_actual_c08_world_is_generating"
+      ],
+      "runtime_proof": "/root/C08WorldIsGeneratingProof"
+    },
+    "source_world_is_generating_state_result.is_generating": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_is_generating_state",
+      "godot_symbol": "source_world_is_generating_state_result.is_generating",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.isGenerating()",
+      "java_expr": "        return generating;",
+      "rule": "Whether the world is currently generating (World.java:249, the whole method: `return generating;`, a real bool -- not int 0/1, with no clamp and no lifecycle modelled, per the bool field-accessor precedent).",
+      "tests": [
+        "test_c08_world_is_generating_registration",
+        "test_all_c08_world_is_generating_input_evidence_is_exact",
+        "test_world_is_generating_state",
+        "test_reference_graph_and_actual_c08_world_is_generating"
+      ],
+      "runtime_proof": "/root/C08WorldIsGeneratingProof"
     }
   },
   "version": 1
