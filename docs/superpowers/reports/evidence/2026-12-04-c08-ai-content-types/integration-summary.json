@@ -1,0 +1,56 @@
+{
+  "implementation_commit": "360885676f308fce9c6ba74b74945e012fb0e808",
+  "latest_tested_main": "582e0b07de07752ca6871871eec33a838e187f82",
+  "main_slices_preserved": [
+    {
+      "slice": "N2583",
+      "java_method": "Item.isHidden(); Liquid.isHidden(); StatusEffect.isHidden(); UnitType.isHidden(); Weather.isHidden(); SectorPreset.isHidden(); Planet.isHidden()"
+    }
+  ],
+  "original_full_gate_tests": 7421,
+  "original_full_gate": {
+    "main": "4b02da16bcde09b9c7dc7b99bee476ab0e89e1b0",
+    "tests": 7421,
+    "failures": [
+      "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+      "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+    ],
+    "errors": 0,
+    "new_failures": 0
+  },
+  "integration_tests": 3504,
+  "integration_census": 7449,
+  "integration_modules": 58,
+  "failures": [
+    "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+    "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+  ],
+  "errors": 0,
+  "skipped": 0,
+  "new_failures": 0,
+  "additive_review": {
+    "source_slice_ledger": {
+      "main_entries_unchanged": 2026,
+      "candidate_total": 2027,
+      "owned_additions": 1
+    },
+    "source_symbol_registry": {
+      "main_entries_unchanged": 12814,
+      "candidate_total": 12816,
+      "owned_additions": 2
+    },
+    "source_api_contracts": {
+      "main_entries_unchanged": 2031,
+      "candidate_total": 2033,
+      "owned_additions": 2
+    },
+    "source_state_schema": {
+      "main_entries_unchanged": 3837,
+      "candidate_total": 3839,
+      "owned_additions": 2
+    }
+  },
+  "owned_code_blobs_unchanged": true,
+  "timestamp": "2026-12-04T20:45:13.690382+00:00",
+  "limits": "Affected integration rerun; original7421-test full gate remains tied to its frozen snapshot. Both baseline REDs remain pending."
+}

@@ -11,3 +11,24 @@ Three static tests failed as expected before implementation; exact RED is retain
 Frozen full gate: **7421 tests**, exactly two existing baseline failures, zero errors/skips/new failures. Raw baseline tracebacks equal N3006. C05 separator behavior and Windows sourceFunctions audit ordering remain pending; assertions are unchanged. This is not an all-green gate.
 
 Evidence: [summary](evidence/2026-12-04-c08-ai-content-types/summary.json), [tested blobs](evidence/2026-12-04-c08-ai-content-types/tested-source-blobs.json), [raw logs/context/RED](evidence/2026-12-04-c08-ai-content-types/engine-evidence.zip), [manifest](evidence/2026-12-04-c08-ai-content-types/manifest.sha256).
+
+## Main integration checks
+
+Implementation commit `360885676f308fce9c6ba74b74945e012fb0e808`. Preserved main `582e0b07de07752ca6871871eec33a838e187f82` and its already-published slices.
+Every existing main entry is unchanged. Owned additions remain ledger+1,
+symbols+2, contracts+2 and schemas+2. Parsed candidate totals are
+2027 ledger, 12816 symbols,
+2033 contracts and
+3839 schemas. All six owned code,
+proof and registration/test blobs match the original full-gate snapshot.
+
+Affected integration checks: **3504 tests across 58
+modules**, from a refreshed 7449-test census. Exactly the same two
+baseline failures, zero errors/skips and zero new failures. Selection covers
+test modules referencing changed main helpers, N3007, all wiring modules and
+generic source-symbol/parity/playable checks. Canonical validators, catalog
+linkage and registered JSON modules also pass. This is an affected rerun; the
+7421-test full gate above retains its original tested context.
+
+See [integration summary](evidence/2026-12-04-c08-ai-content-types/integration-summary.json).
+The ZIP retains exact source hashes, module selection and all raw logs.

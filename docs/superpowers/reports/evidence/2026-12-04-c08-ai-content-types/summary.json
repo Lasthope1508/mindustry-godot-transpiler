@@ -14,5 +14,7 @@
   "wiring_tests": 32,
   "full_gate_seconds": 12500.48508477211,
   "timestamp": "2026-12-04T20:20:17.309775+00:00",
-  "limits": "Two AI getContentType source-return projections only. Generated/live content dispatch, constructors, command/stance lifecycle and whole-class parity remain open. Two unrelated existing baseline REDs remain pending; not an all-green gate."
+  "limits": "Two AI getContentType source-return projections only. Generated/live content dispatch, constructors, command/stance lifecycle and whole-class parity remain open. Two unrelated existing baseline REDs remain pending; not an all-green gate.",
+  "latest_tested_main": "582e0b07de07752ca6871871eec33a838e187f82",
+  "integration_summary": "integration-summary.json"
 }
