@@ -13,3 +13,24 @@ Three static tests failed as expected before implementation; exact concise RED l
 Frozen full gate: **7385 tests**, exactly two independently confirmed existing baseline failures, zero errors/skips/new failures. Baseline traceback strings equal the previous N3005 full gate. C05 separator behavior and Windows sourceFunctions ordering remain pending; no assertion was weakened. This is not an all-green gate.
 
 Evidence: [summary](evidence/2026-12-04-c08-entity-group-id-counter/summary.json), [tested blobs](evidence/2026-12-04-c08-entity-group-id-counter/tested-source-blobs.json), [raw logs/context/RED](evidence/2026-12-04-c08-entity-group-id-counter/engine-evidence.zip), [manifest](evidence/2026-12-04-c08-entity-group-id-counter/manifest.sha256).
+
+## Main integration checks
+
+Implementation commit `ac4543a11e2c58bb35db1b5ad5f35ac88c9d5159`. Preserved main `04815ef0a2709f12449ecda80bebaec59e9e2064` and its already-published slices.
+Every existing main entry is unchanged. Owned additions remain ledger+1,
+symbols+5, contracts+2 and schemas+4. Parsed candidate totals are
+2024 ledger, 12798 symbols,
+2019 contracts and
+3822 schemas. All five owned code,
+proof and registration/test blobs match the original full-gate snapshot.
+
+Affected integration checks: **4520 tests across 47
+modules**, from a refreshed 7405-test census. Exactly the same two
+baseline failures, zero errors/skips and zero new failures. Selection covers
+test modules referencing changed main helpers, N3006, all wiring modules and
+generic source-symbol/parity/playable checks. Canonical validators, catalog
+linkage and registered JSON modules also pass. This is an affected rerun; the
+7385-test full gate above retains its original tested context.
+
+See [integration summary](evidence/2026-12-04-c08-entity-group-id-counter/integration-summary.json).
+The ZIP retains exact source hashes, module selection and all raw logs.
