@@ -269584,6 +269584,120 @@
       },
       "runtime_proof": "/root/C08AiContentTypesProof",
       "rule": "No-input source method result, exact qualified Java ContentType constant String."
+    },
+    "source_item_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_to_string_state",
+      "source_slice": "N2584",
+      "keys": {
+        "localized_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public String localizedName;",
+          "rule": "The Item localized display name (UnlockableContent.java:30, `public String localizedName;`): a precomputed String input, not hard-coded -- the frame model of the already-localized name. The bundle lookup that fills it (UnlockableContent.java:90) is NOT modeled here.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemToStringProof",
+      "rule": "Source-backed Item.toString() state from Item.java."
+    },
+    "source_item_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_to_string_state",
+      "source_slice": "N2584",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return localizedName;",
+          "rule": "The item display name (Item.java:114-116, `return localizedName;`): the localized name returned unchanged, a real String (TYPE_STRING).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemToStringProof",
+      "rule": "Source-backed Item.toString() state from Item.java."
+    },
+    "source_liquid_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_to_string_state",
+      "source_slice": "N2584",
+      "keys": {
+        "localized_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public String localizedName;",
+          "rule": "The Liquid localized display name (UnlockableContent.java:30, `public String localizedName;`): a precomputed String input, not hard-coded -- the frame model of the already-localized name. The bundle lookup that fills it (UnlockableContent.java:90) is NOT modeled here.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidToStringProof",
+      "rule": "Source-backed Liquid.toString() state from Liquid.java."
+    },
+    "source_liquid_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_to_string_state",
+      "source_slice": "N2584",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        return localizedName;",
+          "rule": "The liquid display name (Liquid.java:184-186, `return localizedName;`): the localized name returned unchanged, a real String (TYPE_STRING).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidToStringProof",
+      "rule": "Source-backed Liquid.toString() state from Liquid.java."
+    },
+    "source_status_effect_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_to_string_state",
+      "source_slice": "N2584",
+      "keys": {
+        "localized_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public String localizedName;",
+          "rule": "The StatusEffect localized display name (UnlockableContent.java:30, `public String localizedName;`): a precomputed String input, not hard-coded -- the frame model of the already-localized name. The bundle lookup that fills it (UnlockableContent.java:90) is NOT modeled here.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectToStringProof",
+      "rule": "Source-backed StatusEffect.toString() state from StatusEffect.java."
+    },
+    "source_status_effect_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_to_string_state",
+      "source_slice": "N2584",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        return localizedName;",
+          "rule": "The status effect display name (StatusEffect.java:244-246, `return localizedName;`): the localized name returned unchanged, a real String (TYPE_STRING).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectToStringProof",
+      "rule": "Source-backed StatusEffect.toString() state from StatusEffect.java."
     }
   },
   "version": 1

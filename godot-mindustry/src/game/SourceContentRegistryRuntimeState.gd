@@ -307,6 +307,71 @@ static func source_sector_preset_is_hidden_state(description_present: bool) -> D
 static func source_planet_is_hidden_state() -> Dictionary:
 	return {"is_hidden": true}
 
+# Item.toString() (N2584, Item.java:114-116):
+#     public String toString(){
+#         return localizedName;
+#     }
+# The localized display name, inherited from
+# UnlockableContent (UnlockableContent.java:30,
+# `public String localizedName;`), passed in as a
+# precomputed String input and returned unchanged
+# in the one-key envelope. The bundle lookup that
+# fills localizedName (UnlockableContent.java:90)
+# is NOT modeled here -- the frame carries the
+# already-localized string.
+# TRAP (name never read): the body never reads
+# the `name` field, so any input -- empty, equal
+# to name, different from name -- is returned
+# unchanged. TRAP (String, not int): Dictionary
+# equality in Godot 4 is type-strict -- the value
+# is a real String, not an int. First of the three
+# N2584 bundled toString() overrides (ordinal 0),
+# after the N2583 isHidden family. This function
+# ports ONLY toString: it does not touch
+# getContentType() (N2581, same file) or
+# isHidden() (N2583, same file).
+static func source_item_to_string_state(localized_name: String) -> Dictionary:
+	return {"to_string": localized_name}
+
+# Liquid.toString() (N2584, Liquid.java:184-186):
+#     public String toString(){
+#         return localizedName;
+#     }
+# The localized display name, inherited from
+# UnlockableContent (UnlockableContent.java:30,
+# `public String localizedName;`), passed in as a
+# precomputed String input and returned unchanged.
+# TRAP (name never read): the body never reads
+# the `name` field, so any input is returned
+# unchanged. Second of the three N2584 bundled
+# toString() overrides (ordinal 4), after Item.
+# This function ports ONLY toString: it does not
+# touch getContentType() (N2581, same file),
+# isHidden() (N2583, same file), canExtinguish()
+# or barColor() (spares for C8-21 BACKUP-E).
+static func source_liquid_to_string_state(localized_name: String) -> Dictionary:
+	return {"to_string": localized_name}
+
+# StatusEffect.toString() (N2584, StatusEffect.java:244-246):
+#     public String toString(){
+#         return localizedName;
+#     }
+# The localized display name, inherited from
+# UnlockableContent (UnlockableContent.java:30,
+# `public String localizedName;`), passed in as a
+# precomputed String input and returned unchanged.
+# TRAP (name never read): the body never reads
+# the `name` field, so any input is returned
+# unchanged. Third of the three N2584 bundled
+# toString() overrides (ordinal 5), after Liquid --
+# N2584 closes the toString family (the three
+# overrides that return localizedName). This
+# function ports ONLY toString: it does not touch
+# getContentType() (N2581, same file) or
+# isHidden() (N2583, same file).
+static func source_status_effect_to_string_state(localized_name: String) -> Dictionary:
+	return {"to_string": localized_name}
+
 # ContentLoader.transformName(String) (N2553, ContentLoader.java:184-186):
 #     public String transformName(String name){
 #         return currentMod == null ? name : currentMod.name + "-" + name;

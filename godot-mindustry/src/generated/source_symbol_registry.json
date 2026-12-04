@@ -195946,6 +195946,102 @@
         "test_reference_graph_and_actual_c08_ai_content_types"
       ],
       "runtime_proof": "/root/C08AiContentTypesProof"
+    },
+    "source_item_to_string_state_input.localized_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_to_string_state",
+      "godot_symbol": "source_item_to_string_state_input.localized_name",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "Item.toString()",
+      "java_expr": "    public String localizedName;",
+      "rule": "The Item localized display name (UnlockableContent.java:30, `public String localizedName;`): a precomputed String input, not hard-coded -- the frame model of the already-localized name. The bundle lookup that fills it (UnlockableContent.java:90) is NOT modeled here.",
+      "tests": [
+        "test_c08_item_to_string_registration",
+        "test_all_c08_item_to_string_input_evidence_is_exact",
+        "test_item_to_string_state",
+        "test_reference_graph_and_actual_c08_item_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemToStringProof"
+    },
+    "source_item_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_to_string_state",
+      "godot_symbol": "source_item_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.toString()",
+      "java_expr": "        return localizedName;",
+      "rule": "The item display name (Item.java:114-116, `return localizedName;`): the localized name returned unchanged, a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_item_to_string_registration",
+        "test_all_c08_item_to_string_input_evidence_is_exact",
+        "test_item_to_string_state",
+        "test_reference_graph_and_actual_c08_item_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemToStringProof"
+    },
+    "source_liquid_to_string_state_input.localized_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_to_string_state",
+      "godot_symbol": "source_liquid_to_string_state_input.localized_name",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "Liquid.toString()",
+      "java_expr": "    public String localizedName;",
+      "rule": "The Liquid localized display name (UnlockableContent.java:30, `public String localizedName;`): a precomputed String input, not hard-coded -- the frame model of the already-localized name. The bundle lookup that fills it (UnlockableContent.java:90) is NOT modeled here.",
+      "tests": [
+        "test_c08_liquid_to_string_registration",
+        "test_all_c08_liquid_to_string_input_evidence_is_exact",
+        "test_liquid_to_string_state",
+        "test_reference_graph_and_actual_c08_liquid_to_string"
+      ],
+      "runtime_proof": "/root/C08LiquidToStringProof"
+    },
+    "source_liquid_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_to_string_state",
+      "godot_symbol": "source_liquid_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.toString()",
+      "java_expr": "        return localizedName;",
+      "rule": "The liquid display name (Liquid.java:184-186, `return localizedName;`): the localized name returned unchanged, a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_liquid_to_string_registration",
+        "test_all_c08_liquid_to_string_input_evidence_is_exact",
+        "test_liquid_to_string_state",
+        "test_reference_graph_and_actual_c08_liquid_to_string"
+      ],
+      "runtime_proof": "/root/C08LiquidToStringProof"
+    },
+    "source_status_effect_to_string_state_input.localized_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_to_string_state",
+      "godot_symbol": "source_status_effect_to_string_state_input.localized_name",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "StatusEffect.toString()",
+      "java_expr": "    public String localizedName;",
+      "rule": "The StatusEffect localized display name (UnlockableContent.java:30, `public String localizedName;`): a precomputed String input, not hard-coded -- the frame model of the already-localized name. The bundle lookup that fills it (UnlockableContent.java:90) is NOT modeled here.",
+      "tests": [
+        "test_c08_status_effect_to_string_registration",
+        "test_all_c08_status_effect_to_string_input_evidence_is_exact",
+        "test_status_effect_to_string_state",
+        "test_reference_graph_and_actual_c08_status_effect_to_string"
+      ],
+      "runtime_proof": "/root/C08StatusEffectToStringProof"
+    },
+    "source_status_effect_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_to_string_state",
+      "godot_symbol": "source_status_effect_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.toString()",
+      "java_expr": "        return localizedName;",
+      "rule": "The status effect display name (StatusEffect.java:244-246, `return localizedName;`): the localized name returned unchanged, a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_status_effect_to_string_registration",
+        "test_all_c08_status_effect_to_string_input_evidence_is_exact",
+        "test_status_effect_to_string_state",
+        "test_reference_graph_and_actual_c08_status_effect_to_string"
+      ],
+      "runtime_proof": "/root/C08StatusEffectToStringProof"
     }
   },
   "version": 1

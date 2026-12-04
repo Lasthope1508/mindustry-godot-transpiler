@@ -125294,6 +125294,60 @@
         "content_type is an explicit one-key primitive result transport, not new Java instance state. Caller transport mutations do not alter the qualified source constant.",
         "Actual Godot PASS on Linux OR Windows for this implementation suffices; no duplicate second-platform proof debt."
       ]
+    },
+    "N2584": {
+      "status": "done",
+      "java_source": "core/src/mindustry/type/Item.java; core/src/mindustry/type/Liquid.java; core/src/mindustry/type/StatusEffect.java",
+      "java_class": "mindustry.type.Item; mindustry.type.Liquid; mindustry.type.StatusEffect",
+      "java_method": "Item.toString(); Liquid.toString(); StatusEffect.toString()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_to_string_state; SourceContentRegistryRuntimeState.source_liquid_to_string_state; SourceContentRegistryRuntimeState.source_status_effect_to_string_state",
+      "exact_exprs": [
+        "    public String toString(){",
+        "        return localizedName;",
+        "public class Item extends UnlockableContent implements Senseable{",
+        "public class Liquid extends UnlockableContent implements Senseable{",
+        "public class StatusEffect extends UnlockableContent{"
+      ],
+      "source_symbols": [
+        "source_item_to_string_state_input.localized_name",
+        "source_item_to_string_state_result.to_string",
+        "source_liquid_to_string_state_input.localized_name",
+        "source_liquid_to_string_state_result.to_string",
+        "source_status_effect_to_string_state_input.localized_name",
+        "source_status_effect_to_string_state_result.to_string"
+      ],
+      "tests": [
+        "test_c08_item_to_string_registration",
+        "test_all_c08_item_to_string_input_evidence_is_exact",
+        "test_item_to_string_state",
+        "test_reference_graph_and_actual_c08_item_to_string",
+        "test_c08_liquid_to_string_registration",
+        "test_all_c08_liquid_to_string_input_evidence_is_exact",
+        "test_liquid_to_string_state",
+        "test_reference_graph_and_actual_c08_liquid_to_string",
+        "test_c08_status_effect_to_string_registration",
+        "test_all_c08_status_effect_to_string_input_evidence_is_exact",
+        "test_status_effect_to_string_state",
+        "test_reference_graph_and_actual_c08_status_effect_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemToStringProof; /root/C08LiquidToStringProof; /root/C08StatusEffectToStringProof",
+      "deferred_exprs": [
+        "Item.toString() Windows Godot proof -- debt in GOAL.md section 5: the N2584 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Item.toString() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `Item.toString()` is 0-hit, the body literal `return localizedName;` is 0-hit in ledger exact_exprs, and the registry has 0 `item_to_string` symbols before this slice. The generic signature line `public String toString(){` is shared with 10 other slices (N653, N908, N1108, N1192, N1615, N1783, N1784, N1814, N1869, N2492) -- a name collision only, not a twin: the decl+return pair is empty (N1784 quotes the decl with a different return, `return name;`). No GD function computes the Item override yet.",
+        "The other two toString() overrides of the N2584 bundle (Liquid, StatusEffect) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Item override.",
+        "Item.isHidden() (Item.java:67-69, `return hidden;`), Item.getContentType() (Item.java:119-121) and Item.isOnPlanet(Planet) (Item.java:60-63, which reads `!hidden`) are NOT in this slice: isHidden is N2583, getContentType is N2581, isOnPlanet is a different method (a planet-membership test, not the display-name accessor). Deferred N2492 notes the bundle-localization part of toString belongs to a later slice -- this bundle ports toString itself with the localized name as a precomputed input; the bundle lookup that fills localizedName is NOT modeled here.",
+        "Item.toString() returns the localizedName field (UnlockableContent.java:30, `public String localizedName;`) -- the GD function takes localized_name as a precomputed String input and returns it unchanged; the body never reads the `name` field, so any input -- empty, equal to name, different from name -- is returned unchanged. The proof pins all three cases as real Strings (TYPE_STRING, not int).",
+        "Liquid.toString() Windows Godot proof -- debt in GOAL.md section 5: the N2584 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Liquid.toString() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `Liquid.toString()` is 0-hit, the body literal `return localizedName;` is 0-hit in ledger exact_exprs, and the registry has 0 `liquid_to_string` symbols before this slice. The generic signature line `public String toString(){` is shared with 10 other slices (N653, N908, N1108, N1192, N1615, N1783, N1784, N1814, N1869, N2492) -- a name collision only, not a twin: the decl+return pair is empty (N1784 quotes the decl with a different return, `return name;`). No GD function computes the Liquid override yet.",
+        "The other two toString() overrides of the N2584 bundle (Item, StatusEffect) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Liquid override.",
+        "Liquid.isHidden() (Liquid.java:102-104, `return hidden;`), Liquid.getContentType() (Liquid.java:189-191), Liquid.canExtinguish() (Liquid.java:115-117) and Liquid.barColor() (Liquid.java:119-121) are NOT in this slice: isHidden is N2583, getContentType is N2581, canExtinguish/barColor are clean spares for C8-21 BACKUP-E. Deferred N2492 notes the bundle-localization part of toString belongs to a later slice -- this bundle ports toString itself with the localized name as a precomputed input; the bundle lookup that fills localizedName is NOT modeled here.",
+        "Liquid.toString() returns the localizedName field (UnlockableContent.java:30, `public String localizedName;`) -- the GD function takes localized_name as a precomputed String input and returns it unchanged; the body never reads the `name` field, so any input -- empty, equal to name, different from name -- is returned unchanged. The proof pins all three cases as real Strings (TYPE_STRING, not int).",
+        "StatusEffect.toString() Windows Godot proof -- debt in GOAL.md section 5: the N2584 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "StatusEffect.toString() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `StatusEffect.toString()` is 0-hit, the body literal `return localizedName;` is 0-hit in ledger exact_exprs, and the registry has 0 `status_effect_to_string` symbols before this slice. The generic signature line `public String toString(){` is shared with 10 other slices (N653, N908, N1108, N1192, N1615, N1783, N1784, N1814, N1869, N2492) -- a name collision only, not a twin: the decl+return pair is empty (N1784 quotes the decl with a different return, `return name;`). No GD function computes the StatusEffect override yet.",
+        "The other two toString() overrides of the N2584 bundle (Item, Liquid) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the StatusEffect override.",
+        "StatusEffect.isHidden() (StatusEffect.java:93-95, `return localizedName.equals(name) || !show;`) and StatusEffect.getContentType() (StatusEffect.java:249-251) are NOT in this slice: isHidden is N2583, getContentType is N2581. Deferred N2492 notes the bundle-localization part of toString belongs to a later slice -- this bundle ports toString itself with the localized name as a precomputed input; the bundle lookup that fills localizedName is NOT modeled here.",
+        "StatusEffect.toString() returns the localizedName field (UnlockableContent.java:30, `public String localizedName;`) -- the GD function takes localized_name as a precomputed String input and returns it unchanged; the body never reads the `name` field, so any input -- empty, equal to name, different from name -- is returned unchanged. The proof pins all three cases as real Strings (TYPE_STRING, not int)."
+      ]
     }
   },
   "version": 1
