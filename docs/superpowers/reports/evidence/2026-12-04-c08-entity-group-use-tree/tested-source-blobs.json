@@ -1,0 +1,38 @@
+{
+  "godot-mindustry/src/game/SourceEntityGroupState.gd": {
+    "sha256": "fcb58c90d35db341f87ab231cdc05817541531d8ac01411cee922c1ee0658512",
+    "git_blob": "3ee31aa30bb774390b12afcd5877665863f3c9b7"
+  },
+  "godot-mindustry/tools/runtime_proofs/C08EntityGroupUseTreeProof.gd": {
+    "sha256": "2763edd3ab06d59e3405ad5cc96f8ece97dc9e12169319a1ae932d3fac168968",
+    "git_blob": "592e0c99d7d332c1f751f6380ed244cb77fa9939"
+  },
+  "godot-mindustry/tools/runtime_proofs/C08EntityGroupUseTreeProof.tscn": {
+    "sha256": "6e496df8cba84ad207bbdc530bf06af92c42fb3096eb38c81b1b617d984ba988",
+    "git_blob": "512d6af06e9959a5ab9c193ee776dcec4aa2cab9"
+  },
+  "tools/mindustry_godot_transpiler/register_c08_entity_group_use_tree.py": {
+    "sha256": "490a85031a0b7a4efebd98cf75fba07b03b029f97e8f9df968dbb6c981124148",
+    "git_blob": "e6ea17b2b42bb256acdcc5d3e821bdbda1e24956"
+  },
+  "tools/mindustry_godot_transpiler/tests/test_c08_entity_group_use_tree.py": {
+    "sha256": "5623cea8ae881d46accc117e43115a3746704788daf466ee8fa24af792b56ff1",
+    "git_blob": "6f08b6a0f9d40cd0b29fefa8cd3e4e414a6d2aed"
+  },
+  "godot-mindustry/src/generated/source_slice_ledger.json": {
+    "sha256": "64e669f0120a4e3d3a714a87208ac91a67349fb9d21addb42ce3c24d9a3e2c4e",
+    "git_blob": "c6ac3f8cd2360a820614d4257d19c4ca1b8e273c"
+  },
+  "godot-mindustry/src/generated/source_api_contracts.json": {
+    "sha256": "135ab272079e4c7d1d85bf01c3497dea4b7a7259ab6d476445d343132bd2ecd5",
+    "git_blob": "3ed3a1d51afb61ab3cfa3a458ba9597aedc2fe18"
+  },
+  "godot-mindustry/src/generated/source_state_schema.json": {
+    "sha256": "42ae2a1c1e27dd7593b9881de69f75f23251a0e9a0d0bab132e48456bc6931da",
+    "git_blob": "1a15388e101d89e8ec7b5c6c71e10ef0856183a4"
+  },
+  "godot-mindustry/src/generated/source_symbol_registry.json": {
+    "sha256": "7b38481a76456c215c009007eed26739a99278c4a5bc65d7d48099cd95fdc6b2",
+    "git_blob": "c5f070fc533179c937d3a89db7858e62142911a4"
+  }
+}
