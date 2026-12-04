@@ -56593,7 +56593,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_current_state": {
       "status": "active",
@@ -56616,7 +56616,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_current_amount_state": {
       "status": "active",
@@ -56639,7 +56639,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_clear_state": {
       "status": "active",
@@ -56664,7 +56664,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_reset_state": {
       "status": "active",
@@ -56699,7 +56699,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_set_state": {
       "status": "active",
@@ -56734,7 +56734,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceContentRegistryRuntimeState.source_liquid_catalog_state": {
       "status": "active",
@@ -61922,7 +61922,7 @@
         "test_turret_live_loop_registration"
       ],
       "runtime_proof": "/root/TurretLiveLoopProof",
-      "rule": "Source-backed turret tick frame wiring; the tick refreshes the frame keys the ammo path reads (block_implementation, team_id, rules_state, cheating from TeamComp.cheating()) and preserves the frame's enabled flag (Building.enabled, BuildingComp.java:77 — what shouldConsume() returns), so a disabled turret stays disabled across ticks and the power graph reads it live."
+      "rule": "Source-backed turret tick frame wiring; the tick refreshes the frame keys the ammo path reads (block_implementation, team_id, rules_state, cheating from TeamComp.cheating()) and preserves the frame's enabled flag (Building.enabled, BuildingComp.java:77 \u2014 what shouldConsume() returns), so a disabled turret stays disabled across ticks and the power graph reads it live."
     },
     "SourceTurretBuildState.source_turret_bind_frame_state": {
       "status": "active",
@@ -64016,7 +64016,7 @@
         "test_stamp_reads_factory_should_consume_and_first_pass_flag"
       ],
       "runtime_proof": "/root/C06PowerShouldConsumeProof",
-      "rule": "Source-backed power-graph consumer live should-consume value; the helper reads a placed building's live frame enabled flag, so the grouped consumer dict carries what ConsumePower.requestedPower() and PowerGraph.getPowerNeeded() read. For a factory-family frame the should_consume value is the family's per-class shouldConsume() body — the GenericCrafter output-full gate (an output item over itemCapacity, or every output liquid full) or the adjacent family's own body — and shouldConsumePower is the frame's live updateConsumption first-pass flag, false when a non-power consumer fails (source exhaustion) and true when cheating or no consumer fails."
+      "rule": "Source-backed power-graph consumer live should-consume value; the helper reads a placed building's live frame enabled flag, so the grouped consumer dict carries what ConsumePower.requestedPower() and PowerGraph.getPowerNeeded() read. For a factory-family frame the should_consume value is the family's per-class shouldConsume() body \u2014 the GenericCrafter output-full gate (an output item over itemCapacity, or every output liquid full) or the adjacent family's own body \u2014 and shouldConsumePower is the frame's live updateConsumption first-pass flag, false when a non-power consumer fails (source exhaustion) and true when cheating or no consumer fails."
     },
     "SourceUnitFactoryBuildState.source_unit_factory_consume_state": {
       "status": "active",
@@ -85379,6 +85379,59 @@
       ],
       "runtime_proof": "/root/C08SectorPresetGetContentTypeProof; /root/C08ErrorContentGetContentTypeProof; /root/C08PlanetGetContentTypeProof",
       "rule": "Source-backed SectorPreset.getContentType() state from SectorPreset.java.; Source-backed ErrorContent.getContentType() state from ErrorContent.java.; Source-backed Planet.getContentType() state from Planet.java."
+    },
+    "SourceEntityGroupState.source_entity_group_next_id_state": {
+      "status": "active",
+      "source_slice": "N3006",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "source_method": "EntityGroup.nextId()",
+      "params": [
+        {
+          "name": "frame",
+          "type": "Dictionary",
+          "schema": "source_entity_group_next_id_state_input.frame"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "id"
+      ],
+      "tests": [
+        "test_c08_entity_group_id_counter_registration",
+        "test_all_c08_entity_group_id_counter_evidence_is_exact",
+        "test_entity_group_id_counter_shared_static_int32_contract",
+        "test_reference_graph_and_actual_c08_entity_group_id_counter"
+      ],
+      "runtime_proof": "/root/C08EntityGroupIdCounterProof",
+      "rule": "Mutate shared static lastId with threshold reset then postincrement; id transport is the preincrement Java int, not a new state field."
+    },
+    "SourceEntityGroupState.source_entity_group_check_next_id_state": {
+      "status": "active",
+      "source_slice": "N3006",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "source_method": "EntityGroup.checkNextId(int id)",
+      "params": [
+        {
+          "name": "frame",
+          "type": "Dictionary",
+          "schema": "source_entity_group_check_next_id_state_input.frame"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_entity_group_check_next_id_state_input.id"
+        }
+      ],
+      "return_type": "void",
+      "return_keys": [],
+      "tests": [
+        "test_c08_entity_group_id_counter_registration",
+        "test_all_c08_entity_group_id_counter_evidence_is_exact",
+        "test_entity_group_id_counter_shared_static_int32_contract",
+        "test_reference_graph_and_actual_c08_entity_group_id_counter"
+      ],
+      "runtime_proof": "/root/C08EntityGroupIdCounterProof",
+      "rule": "Java void mutation implemented explicitly -> void. Wrap id+1 signed32 in local semantic adapter before integer max; preserve shared static frame and extensions; no result envelope/schema."
     }
   },
   "policy": {

@@ -109,3 +109,15 @@ errors/skips/new failures. Exact contexts and totals are in the N3004 report.
 ## Increment N3005
 
 EntityGroup.useTree nullable-reference helper implemented. Parent targeted and wiring32/32+250 subtests pass; native Windows MCP11/11, errors empty. Full gate7381 retains only the same two baseline failures, no errors/skips/new failures. Generated/live lifecycle deferred. See `../reports/2026-12-04-c08-entity-group-use-tree.md`. Following shared static ID-counter and UnitCommand.getContentType drafts ready for independent checks/allocation. Schedule remains paused.
+
+## Increment N3006
+
+EntityGroup.nextId/checkNextId shared static-state helpers implemented with exact int32 arithmetic and native void mutation. Parent targeted and wiring32/32+250 subtests pass; native Windows MCP23/23, errors empty. Full gate7385 retains only the same two baseline failures, no errors/skips/new failures. Generated/live lifecycle deferred. See `../reports/2026-12-04-c08-entity-group-id-counter.md`. Following UnitCommand.getContentType draft ready for independent checks/allocation; further entities/ai research is prepared separately. Schedule remains paused.
+
+N3006 integration preserves refreshed main `04815ef0a2709f12449ecda80bebaec59e9e2064`.
+Affected rerun: 4520 tests; only the two existing baseline REDs, zero
+errors/skips/new failures. Exact contexts and totals are in the N3006 report.
+
+N3006 integration preserves refreshed main `c5981934d5e6c9a801d091b178e420a0ef4de259`.
+Affected rerun: 3472 tests; only the two existing baseline REDs, zero
+errors/skips/new failures. Exact contexts and totals are in the N3006 report.
