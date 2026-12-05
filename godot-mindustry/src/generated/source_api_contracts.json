@@ -86533,6 +86533,170 @@
       ],
       "runtime_proof": "/root/C08MapNameProof; /root/C08MapAuthorProof; /root/C08MapDescriptionProof; /root/C08MapTagProof; /root/C08MapHasTagProof",
       "rule": "Source-backed Map.name() state from Map.java.; Source-backed Map.author() state from Map.java.; Source-backed Map.description() state from Map.java.; Source-backed Map.tag(String) state from Map.java.; Source-backed Map.hasTag(String) state from Map.java."
+    },
+    "SourceMapState.source_map_get_steam_id_state": {
+      "status": "active",
+      "source_slice": "N2590",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.getSteamID()",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_get_steam_id_state_input.tags"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_id"
+      ],
+      "tests": [
+        "test_c08_map_get_steam_id_registration",
+        "test_all_c08_map_get_steam_id_input_evidence_is_exact",
+        "test_map_get_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_get_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapGetSteamIDProof",
+      "rule": "Source-backed Map.getSteamID() state from Map.java."
+    },
+    "SourceMapState.source_map_steam_title_state": {
+      "status": "active",
+      "source_slice": "N2590",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.steamTitle()",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_steam_title_state_input.tags"
+        },
+        {
+          "name": "unknown_text",
+          "type": "String",
+          "schema": "source_map_steam_title_state_input.unknown_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_title"
+      ],
+      "tests": [
+        "test_c08_map_steam_title_registration",
+        "test_all_c08_map_steam_title_input_evidence_is_exact",
+        "test_map_steam_title_state",
+        "test_reference_graph_and_actual_c08_map_steam_title"
+      ],
+      "runtime_proof": "/root/C08MapSteamTitleProof",
+      "rule": "Source-backed Map.steamTitle() state from Map.java."
+    },
+    "SourceMapState.source_map_steam_description_state": {
+      "status": "active",
+      "source_slice": "N2590",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.steamDescription()",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_steam_description_state_input.tags"
+        },
+        {
+          "name": "unknown_text",
+          "type": "String",
+          "schema": "source_map_steam_description_state_input.unknown_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_description"
+      ],
+      "tests": [
+        "test_c08_map_steam_description_registration",
+        "test_all_c08_map_steam_description_input_evidence_is_exact",
+        "test_map_steam_description_state",
+        "test_reference_graph_and_actual_c08_map_steam_description"
+      ],
+      "runtime_proof": "/root/C08MapSteamDescriptionProof",
+      "rule": "Source-backed Map.steamDescription() state from Map.java."
+    },
+    "SourceMapState.source_map_steam_tag_state": {
+      "status": "active",
+      "source_slice": "N2590",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.steamTag()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_tag"
+      ],
+      "tests": [
+        "test_c08_map_steam_tag_registration",
+        "test_all_c08_map_steam_tag_input_evidence_is_exact",
+        "test_map_steam_tag_state",
+        "test_reference_graph_and_actual_c08_map_steam_tag"
+      ],
+      "runtime_proof": "/root/C08MapSteamTagProof",
+      "rule": "Source-backed Map.steamTag() state from Map.java."
+    },
+    "SourceMapState.source_map_get_steam_id_state; SourceMapState.source_map_steam_title_state; SourceMapState.source_map_steam_description_state; SourceMapState.source_map_steam_tag_state": {
+      "status": "active",
+      "source_slice": "N2590",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.getSteamID(); Map.steamTitle(); Map.steamDescription(); Map.steamTag()",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_get_steam_id_state_input.tags"
+        },
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_steam_title_state_input.tags"
+        },
+        {
+          "name": "unknown_text",
+          "type": "String",
+          "schema": "source_map_steam_title_state_input.unknown_text"
+        },
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_steam_description_state_input.tags"
+        },
+        {
+          "name": "unknown_text",
+          "type": "String",
+          "schema": "source_map_steam_description_state_input.unknown_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_id",
+        "steam_title",
+        "steam_description",
+        "steam_tag"
+      ],
+      "tests": [
+        "test_c08_map_get_steam_id_registration",
+        "test_all_c08_map_get_steam_id_input_evidence_is_exact",
+        "test_map_get_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_get_steam_id",
+        "test_c08_map_steam_title_registration",
+        "test_all_c08_map_steam_title_input_evidence_is_exact",
+        "test_map_steam_title_state",
+        "test_reference_graph_and_actual_c08_map_steam_title",
+        "test_c08_map_steam_description_registration",
+        "test_all_c08_map_steam_description_input_evidence_is_exact",
+        "test_map_steam_description_state",
+        "test_reference_graph_and_actual_c08_map_steam_description",
+        "test_c08_map_steam_tag_registration",
+        "test_all_c08_map_steam_tag_input_evidence_is_exact",
+        "test_map_steam_tag_state",
+        "test_reference_graph_and_actual_c08_map_steam_tag"
+      ],
+      "runtime_proof": "/root/C08MapGetSteamIDProof; /root/C08MapSteamTitleProof; /root/C08MapSteamDescriptionProof; /root/C08MapSteamTagProof",
+      "rule": "Source-backed Map.getSteamID() state from Map.java.; Source-backed Map.steamTitle() state from Map.java.; Source-backed Map.steamDescription() state from Map.java.; Source-backed Map.steamTag() state from Map.java."
     }
   },
   "policy": {

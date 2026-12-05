@@ -125774,6 +125774,76 @@
         "Java short-circuits on `&&`, so `.trim()` only runs when the key exists; GD `and` short-circuits the same way, so strip_edges() never runs on a missing key. strip_edges() is the GD spelling of Java .trim() (main-thread decision).",
         "tags is `public final StringMap tags;` (Map.java:24) -- a StringMap of String values; the GD frame carries it as a Dictionary with real String values (Dictionary Godot type-strict)."
       ]
+    },
+    "N2590": {
+      "status": "done",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_class": "mindustry.maps.Map",
+      "java_method": "Map.getSteamID(); Map.steamTitle(); Map.steamDescription(); Map.steamTag()",
+      "godot_owner": "SourceMapState.source_map_get_steam_id_state; SourceMapState.source_map_steam_title_state; SourceMapState.source_map_steam_description_state; SourceMapState.source_map_steam_tag_state",
+      "exact_exprs": [
+        "    public String getSteamID(){",
+        "        return tags.get(\"steamid\");",
+        "public class Map implements Comparable<Map>, Publishable{",
+        "    public String steamTitle(){",
+        "        return name();",
+        "    public String steamDescription(){",
+        "        return description();",
+        "    public String steamTag(){",
+        "        return \"map\";"
+      ],
+      "source_symbols": [
+        "source_map_get_steam_id_state_input.tags",
+        "source_map_get_steam_id_state_result.steam_id",
+        "source_map_steam_title_state_input.tags",
+        "source_map_steam_title_state_input.unknown_text",
+        "source_map_steam_title_state_result.steam_title",
+        "source_map_steam_description_state_input.tags",
+        "source_map_steam_description_state_input.unknown_text",
+        "source_map_steam_description_state_result.steam_description",
+        "source_map_steam_tag_state_result.steam_tag"
+      ],
+      "tests": [
+        "test_c08_map_get_steam_id_registration",
+        "test_all_c08_map_get_steam_id_input_evidence_is_exact",
+        "test_map_get_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_get_steam_id",
+        "test_c08_map_steam_title_registration",
+        "test_all_c08_map_steam_title_input_evidence_is_exact",
+        "test_map_steam_title_state",
+        "test_reference_graph_and_actual_c08_map_steam_title",
+        "test_c08_map_steam_description_registration",
+        "test_all_c08_map_steam_description_input_evidence_is_exact",
+        "test_map_steam_description_state",
+        "test_reference_graph_and_actual_c08_map_steam_description",
+        "test_c08_map_steam_tag_registration",
+        "test_all_c08_map_steam_tag_input_evidence_is_exact",
+        "test_map_steam_tag_state",
+        "test_reference_graph_and_actual_c08_map_steam_tag"
+      ],
+      "runtime_proof": "/root/C08MapGetSteamIDProof; /root/C08MapSteamTitleProof; /root/C08MapSteamDescriptionProof; /root/C08MapSteamTagProof",
+      "deferred_exprs": [
+        "Map.getSteamID() Windows Godot proof -- debt in GOAL.md section 5: the N2590 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Map.getSteamID() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `Map.getSteamID()` is 0-hit, the body literal `return tags.get(\"steamid\");` is 0-hit in ledger exact_exprs, and the registry has 0 `map_get_steam_id` symbols before this slice. No GD function computes the Map steam ID yet.",
+        "The other Map methods of the N2590 bundle (steamTitle(), steamDescription(), steamTag()) are separate GD functions in the same slice, with their own register scripts -- this script ports ONLY the Map steam ID.",
+        "The tags key is the lowercase one word \"steamid\" -- GD uses exactly \"steamid\", never snaked to \"steam_id\" on the tags-key side (draft C8-22 \u00a75 trap 2). Unlike tag(), getSteamID() has NO hasTag guard and NO \"Unknown\" fallback: a missing key returns null (GD Dictionary.get returns null the same way).",
+        "The frame carries the tags Dictionary -- never the live Map. addSteamID()/removeSteamID() (Map.java:166-188) mutate tags + fire events and are NOT in this slice.",
+        "Map.steamTitle() Windows Godot proof -- debt in GOAL.md section 5: the N2590 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Map.steamTitle() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `Map.steamTitle()` is 0-hit, the body literal `return name();` is 0-hit in ledger exact_exprs, and the registry has 0 `map_steam_title` symbols before this slice. No GD function computes the Map steam title yet.",
+        "The other Map methods of the N2590 bundle (getSteamID(), steamDescription(), steamTag()) are separate GD functions in the same slice, with their own register scripts -- this script ports ONLY the Map steam title.",
+        "steamTitle() delegates into name() (Map.java:128-130, N2589) -- this bundle depends on N2589 landing first (draft C8-22 \u00a75 trap 1; N2589 is pushed as 89628c04). The fallback is the PRECOMPUTED unknown_text input, the bundle VALUE \"Unknown\" (bundle.properties:456) -- NEVER the lowercase bundle KEY \"unknown\".",
+        "The frame carries the tags Dictionary and the precomputed unknown_text (\"Unknown\", bundle.properties:456) -- never the live Map. steamTitle() reads the \"name\" key only (via name()); a tags Dictionary with description but no name still falls back.",
+        "Map.steamDescription() Windows Godot proof -- debt in GOAL.md section 5: the N2590 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Map.steamDescription() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `Map.steamDescription()` is 0-hit, the body literal `return description();` is 0-hit in ledger exact_exprs, and the registry has 0 `map_steam_description` symbols before this slice. No GD function computes the Map steam description yet.",
+        "The other Map methods of the N2590 bundle (getSteamID(), steamTitle(), steamTag()) are separate GD functions in the same slice, with their own register scripts -- this script ports ONLY the Map steam description.",
+        "steamDescription() delegates into description() (Map.java:136-138, N2589) -- this bundle depends on N2589 landing first (draft C8-22 \u00a75 trap 1; N2589 is pushed as 89628c04). The fallback is the PRECOMPUTED unknown_text input, the bundle VALUE \"Unknown\" (bundle.properties:456) -- NEVER the lowercase bundle KEY \"unknown\".",
+        "The frame carries the tags Dictionary and the precomputed unknown_text (\"Unknown\", bundle.properties:456) -- never the live Map. steamDescription() reads the \"description\" key only (via description()); a tags Dictionary with name but no description still falls back.",
+        "Map.steamTag() Windows Godot proof -- debt in GOAL.md section 5: the N2590 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Map.steamTag() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `Map.steamTag()` is 0-hit, the body literal `return \"map\";` is 0-hit in ledger exact_exprs, and the registry has 0 `map_steam_tag` symbols before this slice. No GD function computes the Map steam tag yet.",
+        "The other three steam methods of the N2590 bundle (getSteamID(), steamTitle(), steamDescription()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Map steam tag.",
+        "Map.steamTag() is a trivial-default constant (`return \"map\";`) -- the GD function takes no params (the N2486/N2422 zero-param precedent) and the proof pins the constant \"map\" as a real String (TYPE_STRING). Do not invent an input for it.",
+        "The constant \"map\" is the Steam publish tag (Publishable.steamTag, Map.java:202-204) -- not a tags key, not a fallback. It does not read the tags Dictionary at all."
+      ]
     }
   },
   "version": 1
