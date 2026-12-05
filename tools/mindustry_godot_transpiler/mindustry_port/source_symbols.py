@@ -481,7 +481,8 @@ def symbols_for_owner(registry: dict[str, Any], godot_owner: str) -> dict[str, d
 def discover_godot_source_functions(godot_root: Path) -> list[dict[str, Any]]:
     godot_root = Path(godot_root)
     discovered: list[dict[str, Any]] = []
-    for path in sorted(godot_root.rglob("*.gd")):
+    # Keep indexed audit records in canonical POSIX component order on Windows.
+    for path in sorted(godot_root.rglob("*.gd"), key=lambda path: path.relative_to(godot_root).parts):
         relative_path = path.relative_to(godot_root)
         if relative_path.parts[:2] == ("tools", "runtime_proofs"):
             continue

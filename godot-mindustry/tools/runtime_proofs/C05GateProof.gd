@@ -7,6 +7,8 @@ const reinitialize_state := preload("res://src/game/SourceBlockReinitializeConsu
 const placed_state := preload("res://src/game/SourcePlacedBlockState.gd")
 const liquid_module_state := preload("res://src/game/SourceLiquidModuleState.gd")
 const content_registry_state := preload("res://src/game/SourceContentRegistryRuntimeState.gd")
+const placed_power_graph_state := preload("res://src/game/SourcePlacedPowerGraphState.gd")
+const scenario_defaults := preload("res://src/game/SourcePlayableScenarioDefaults.gd")
 const registry := preload("res://src/game/SourceSsotAccessorRuntimeState.gd")
 const proof_state := preload("res://tools/runtime_proofs/RuntimeProofState.gd")
 
@@ -126,6 +128,16 @@ func _ready() -> void:
 	smelter_b_frame = smelter_b.get_meta(factory_build_state.SOURCE_FACTORY_BUILDING_META_KEY, {})
 	proof["gate_both_smelters_efficiency_one"] = is_equal_approx(float(smelter_a_frame.get("efficiency", -1.0)), 1.0) and is_equal_approx(float(smelter_b_frame.get("efficiency", -1.0)), 1.0)
 	proof["gate_smelter_a_items_unchanged_by_ticks"] = Dictionary(smelter_a_frame.get("items", {})).get("coal", -1) == 5 and Dictionary(smelter_a_frame.get("items", {})).get("sand", -1) == 5
+
+	# Full power is a fixture input for these liquid-storage checks. Keep
+	# the bootstrap battery charged so it does not absorb producer surplus
+	# and reduce an inactive separator's estimated power before slag refill
+	# (PowerGraph.java:181,203-209). Consumer power is still computed live.
+	var battery_storage: Dictionary = placed_power_graph_state.source_battery_set_power_status_for_cell_state(game, scenario_defaults.BATTERY_POS, 1.0)
+	assert(bool(battery_storage.get("stored", false)))
+	var reactor := Sprite2D.new()
+	game.add_child(reactor)
+	game.call("record_placed_block", reactor, blocks_by_id["thorium-reactor"], Vector2i(25, 12))
 
 	# --- storage independence, liquids: two separators side by side
 	# with their own LiquidModules — each drains only its own slag
