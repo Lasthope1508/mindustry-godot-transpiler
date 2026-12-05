@@ -86827,6 +86827,159 @@
       ],
       "runtime_proof": "/root/C08GenerateFilterIsBufferedProof; /root/C08BlendFilterIsBufferedProof; /root/C08DistortFilterIsBufferedProof; /root/C08MedianFilterIsBufferedProof; /root/C08OreMedianFilterIsBufferedProof",
       "rule": "Source-backed GenerateFilter.isBuffered() state from GenerateFilter.java.; Source-backed BlendFilter.isBuffered() state from BlendFilter.java.; Source-backed DistortFilter.isBuffered() state from DistortFilter.java.; Source-backed MedianFilter.isBuffered() state from MedianFilter.java.; Source-backed OreMedianFilter.isBuffered() state from OreMedianFilter.java."
+    },
+    "SourceGenerateFilterState.source_generate_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_generate_filter_is_post_registration",
+        "test_all_c08_generate_filter_is_post_input_evidence_is_exact",
+        "test_generate_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_generate_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterIsPostProof",
+      "rule": "Source-backed GenerateFilter.isPost() state from GenerateFilter.java."
+    },
+    "SourceGenerateFilterState.source_core_spawn_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "source_method": "CoreSpawnFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_core_spawn_filter_is_post_registration",
+        "test_all_c08_core_spawn_filter_is_post_input_evidence_is_exact",
+        "test_core_spawn_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterIsPostProof",
+      "rule": "Source-backed CoreSpawnFilter.isPost() state from CoreSpawnFilter.java."
+    },
+    "SourceGenerateFilterState.source_enemy_spawn_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "source_method": "EnemySpawnFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_enemy_spawn_filter_is_post_registration",
+        "test_all_c08_enemy_spawn_filter_is_post_input_evidence_is_exact",
+        "test_enemy_spawn_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterIsPostProof",
+      "rule": "Source-backed EnemySpawnFilter.isPost() state from EnemySpawnFilter.java."
+    },
+    "SourceGenerateFilterState.source_logic_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+      "source_method": "LogicFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_logic_filter_is_post_registration",
+        "test_all_c08_logic_filter_is_post_input_evidence_is_exact",
+        "test_logic_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_logic_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08LogicFilterIsPostProof",
+      "rule": "Source-backed LogicFilter.isPost() state from LogicFilter.java."
+    },
+    "SourceGenerateFilterState.source_random_item_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+      "source_method": "RandomItemFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_random_item_filter_is_post_registration",
+        "test_all_c08_random_item_filter_is_post_input_evidence_is_exact",
+        "test_random_item_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_random_item_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08RandomItemFilterIsPostProof",
+      "rule": "Source-backed RandomItemFilter.isPost() state from RandomItemFilter.java."
+    },
+    "SourceGenerateFilterState.source_spawn_path_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+      "source_method": "SpawnPathFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_spawn_path_filter_is_post_registration",
+        "test_all_c08_spawn_path_filter_is_post_input_evidence_is_exact",
+        "test_spawn_path_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08SpawnPathFilterIsPostProof",
+      "rule": "Source-backed SpawnPathFilter.isPost() state from SpawnPathFilter.java."
+    },
+    "SourceGenerateFilterState.source_generate_filter_is_post_state; SourceGenerateFilterState.source_core_spawn_filter_is_post_state; SourceGenerateFilterState.source_enemy_spawn_filter_is_post_state; SourceGenerateFilterState.source_logic_filter_is_post_state; SourceGenerateFilterState.source_random_item_filter_is_post_state; SourceGenerateFilterState.source_spawn_path_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java; core/src/mindustry/maps/filters/CoreSpawnFilter.java; core/src/mindustry/maps/filters/EnemySpawnFilter.java; core/src/mindustry/maps/filters/LogicFilter.java; core/src/mindustry/maps/filters/RandomItemFilter.java; core/src/mindustry/maps/filters/SpawnPathFilter.java",
+      "source_method": "GenerateFilter.isPost(); CoreSpawnFilter.isPost(); EnemySpawnFilter.isPost(); LogicFilter.isPost(); RandomItemFilter.isPost(); SpawnPathFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_generate_filter_is_post_registration",
+        "test_all_c08_generate_filter_is_post_input_evidence_is_exact",
+        "test_generate_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_generate_filter_is_post",
+        "test_c08_core_spawn_filter_is_post_registration",
+        "test_all_c08_core_spawn_filter_is_post_input_evidence_is_exact",
+        "test_core_spawn_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_is_post",
+        "test_c08_enemy_spawn_filter_is_post_registration",
+        "test_all_c08_enemy_spawn_filter_is_post_input_evidence_is_exact",
+        "test_enemy_spawn_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_is_post",
+        "test_c08_logic_filter_is_post_registration",
+        "test_all_c08_logic_filter_is_post_input_evidence_is_exact",
+        "test_logic_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_logic_filter_is_post",
+        "test_c08_random_item_filter_is_post_registration",
+        "test_all_c08_random_item_filter_is_post_input_evidence_is_exact",
+        "test_random_item_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_random_item_filter_is_post",
+        "test_c08_spawn_path_filter_is_post_registration",
+        "test_all_c08_spawn_path_filter_is_post_input_evidence_is_exact",
+        "test_spawn_path_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterIsPostProof; /root/C08CoreSpawnFilterIsPostProof; /root/C08EnemySpawnFilterIsPostProof; /root/C08LogicFilterIsPostProof; /root/C08RandomItemFilterIsPostProof; /root/C08SpawnPathFilterIsPostProof",
+      "rule": "Source-backed GenerateFilter.isPost() state from GenerateFilter.java.; Source-backed CoreSpawnFilter.isPost() state from CoreSpawnFilter.java.; Source-backed EnemySpawnFilter.isPost() state from EnemySpawnFilter.java.; Source-backed LogicFilter.isPost() state from LogicFilter.java.; Source-backed RandomItemFilter.isPost() state from RandomItemFilter.java.; Source-backed SpawnPathFilter.isPost() state from SpawnPathFilter.java."
     }
   },
   "policy": {

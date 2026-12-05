@@ -76,3 +76,99 @@ static func source_median_filter_is_buffered_state() -> Dictionary:
 static func source_ore_median_filter_is_buffered_state() -> Dictionary:
 	return {"is_buffered": true}
 
+# GenerateFilter.isPost() (N2592, GenerateFilter.java:102-104):
+#     public boolean isPost(){
+#         return false;
+#     }
+# A trivial-default constant: this filter
+# can be used at any generation stage -- it is
+# NOT post-only. The frame carries no state -- the
+# function takes no params (the N2486
+# zero-param precedent). This is the sixth
+# function in this file -- the GenerateFilter
+# isPost home (draft C8-23 §2), after the
+# isBuffered family; later GenerateFilter
+# slices append after isPost in Java order.
+static func source_generate_filter_is_post_state() -> Dictionary:
+	return {"is_post": false}
+
+
+# CoreSpawnFilter.isPost() (N2592, CoreSpawnFilter.java:44-46):
+#     public boolean isPost(){
+#         return true;
+#     }
+# A trivial-default constant: this filter
+# can *only* be used while generating the map
+# (e.g. is not undoable). The frame carries no state -- the
+# function takes no params (the N2486
+# zero-param precedent). This is the seventh
+# function in this file -- the GenerateFilter
+# isPost home (draft C8-23 §2); later
+# GenerateFilter slices append after isPost in Java order.
+static func source_core_spawn_filter_is_post_state() -> Dictionary:
+	return {"is_post": true}
+
+
+# EnemySpawnFilter.isPost() (N2592, EnemySpawnFilter.java:44-46):
+#     public boolean isPost(){
+#         return true;
+#     }
+# A trivial-default constant: this filter
+# can *only* be used while generating the map
+# (e.g. is not undoable). The frame carries no state -- the
+# function takes no params (the N2486
+# zero-param precedent). This is the eighth
+# function in this file -- the GenerateFilter
+# isPost home (draft C8-23 §2); later
+# GenerateFilter slices append after isPost in Java order.
+static func source_enemy_spawn_filter_is_post_state() -> Dictionary:
+	return {"is_post": true}
+
+
+# LogicFilter.isPost() (N2592, LogicFilter.java:48-50):
+#     public boolean isPost(){
+#         return true;
+#     }
+# A trivial-default constant: this filter
+# can *only* be used while generating the map
+# (e.g. is not undoable). The frame carries no state -- the
+# function takes no params (the N2486
+# zero-param precedent). This is the ninth
+# function in this file -- the GenerateFilter
+# isPost home (draft C8-23 §2); later
+# GenerateFilter slices append after isPost in Java order.
+static func source_logic_filter_is_post_state() -> Dictionary:
+	return {"is_post": true}
+
+
+# RandomItemFilter.isPost() (N2592, RandomItemFilter.java:32-34):
+#     public boolean isPost(){
+#         return true;
+#     }
+# A trivial-default constant: this filter
+# can *only* be used while generating the map
+# (e.g. is not undoable). The frame carries no state -- the
+# function takes no params (the N2486
+# zero-param precedent). This is the tenth
+# function in this file -- the GenerateFilter
+# isPost home (draft C8-23 §2); later
+# GenerateFilter slices append after isPost in Java order.
+static func source_random_item_filter_is_post_state() -> Dictionary:
+	return {"is_post": true}
+
+
+# SpawnPathFilter.isPost() (N2592, SpawnPathFilter.java:69-71):
+#     public boolean isPost(){
+#         return true;
+#     }
+# A trivial-default constant: this filter
+# can *only* be used while generating the map
+# (e.g. is not undoable). The frame carries no state -- the
+# function takes no params (the N2486
+# zero-param precedent). This is the eleventh
+# function in this file -- the GenerateFilter
+# isPost home (draft C8-23 §2); later
+# GenerateFilter slices append after isPost in Java order.
+static func source_spawn_path_filter_is_post_state() -> Dictionary:
+	return {"is_post": true}
+

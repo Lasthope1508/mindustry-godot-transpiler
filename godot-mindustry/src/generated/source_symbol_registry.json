@@ -164265,7 +164265,7 @@
       "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
       "java_method": "init()",
       "java_expr": "ammoTypes.get(b.liquids.current())",
-      "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+      "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
       "tests": [
         "test_continuous_liquid_turret_cost_multiplier_registration",
         "test_all_continuous_liquid_turret_cost_multiplier_input_evidence_is_exact",
@@ -188528,7 +188528,7 @@
       "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
       "java_method": "BuildingComp.sense(LAccess)",
       "java_expr": "public double sense(LAccess sensor){",
-      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
       "tests": [
         "test_c07_turret_power_graph_last_values_stamp_registration",
         "test_all_c07_turret_power_graph_last_values_stamp_input_evidence_is_exact",
@@ -197579,6 +197579,102 @@
       ],
       "runtime_proof": "/root/C08StatusEntryGeneratedProof",
       "rule": "Actual generated object snapshots ten fields into N3002 transport, applies only effect/time and returns exact self, including subclasses. Two required ABI arguments, existing nullable opaque effect and Java-float-representable time domain; no narrowing of arbitrary Godot doubles claimed. Zero new source-method credit."
+    },
+    "source_generate_filter_is_post_state_result.is_post": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_is_post_state",
+      "godot_symbol": "source_generate_filter_is_post_state_result.is_post",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.isPost()",
+      "java_expr": "        return false;",
+      "rule": "Whether this filter can *only* be used while generating the map, e.g. is not undoable (GenerateFilter.java:102-104, `return false;`): false exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+      "tests": [
+        "test_c08_generate_filter_is_post_registration",
+        "test_all_c08_generate_filter_is_post_input_evidence_is_exact",
+        "test_generate_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_generate_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterIsPostProof"
+    },
+    "source_core_spawn_filter_is_post_state_result.is_post": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_core_spawn_filter_is_post_state",
+      "godot_symbol": "source_core_spawn_filter_is_post_state_result.is_post",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "java_method": "CoreSpawnFilter.isPost()",
+      "java_expr": "        return true;",
+      "rule": "Whether this filter can *only* be used while generating the map, e.g. is not undoable (CoreSpawnFilter.java:44-46, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+      "tests": [
+        "test_c08_core_spawn_filter_is_post_registration",
+        "test_all_c08_core_spawn_filter_is_post_input_evidence_is_exact",
+        "test_core_spawn_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterIsPostProof"
+    },
+    "source_enemy_spawn_filter_is_post_state_result.is_post": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_enemy_spawn_filter_is_post_state",
+      "godot_symbol": "source_enemy_spawn_filter_is_post_state_result.is_post",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "java_method": "EnemySpawnFilter.isPost()",
+      "java_expr": "        return true;",
+      "rule": "Whether this filter can *only* be used while generating the map, e.g. is not undoable (EnemySpawnFilter.java:44-46, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+      "tests": [
+        "test_c08_enemy_spawn_filter_is_post_registration",
+        "test_all_c08_enemy_spawn_filter_is_post_input_evidence_is_exact",
+        "test_enemy_spawn_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterIsPostProof"
+    },
+    "source_logic_filter_is_post_state_result.is_post": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_logic_filter_is_post_state",
+      "godot_symbol": "source_logic_filter_is_post_state_result.is_post",
+      "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+      "java_method": "LogicFilter.isPost()",
+      "java_expr": "        return true;",
+      "rule": "Whether this filter can *only* be used while generating the map, e.g. is not undoable (LogicFilter.java:48-50, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+      "tests": [
+        "test_c08_logic_filter_is_post_registration",
+        "test_all_c08_logic_filter_is_post_input_evidence_is_exact",
+        "test_logic_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_logic_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08LogicFilterIsPostProof"
+    },
+    "source_random_item_filter_is_post_state_result.is_post": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_random_item_filter_is_post_state",
+      "godot_symbol": "source_random_item_filter_is_post_state_result.is_post",
+      "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+      "java_method": "RandomItemFilter.isPost()",
+      "java_expr": "        return true;",
+      "rule": "Whether this filter can *only* be used while generating the map, e.g. is not undoable (RandomItemFilter.java:32-34, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+      "tests": [
+        "test_c08_random_item_filter_is_post_registration",
+        "test_all_c08_random_item_filter_is_post_input_evidence_is_exact",
+        "test_random_item_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_random_item_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08RandomItemFilterIsPostProof"
+    },
+    "source_spawn_path_filter_is_post_state_result.is_post": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_spawn_path_filter_is_post_state",
+      "godot_symbol": "source_spawn_path_filter_is_post_state_result.is_post",
+      "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+      "java_method": "SpawnPathFilter.isPost()",
+      "java_expr": "        return true;",
+      "rule": "Whether this filter can *only* be used while generating the map, e.g. is not undoable (SpawnPathFilter.java:69-71, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+      "tests": [
+        "test_c08_spawn_path_filter_is_post_registration",
+        "test_all_c08_spawn_path_filter_is_post_input_evidence_is_exact",
+        "test_spawn_path_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08SpawnPathFilterIsPostProof"
     }
   },
   "version": 1

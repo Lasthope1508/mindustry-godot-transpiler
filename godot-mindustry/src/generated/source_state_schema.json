@@ -270646,6 +270646,120 @@
       },
       "runtime_proof": "/root/C08OreMedianFilterIsBufferedProof",
       "rule": "Source-backed OreMedianFilter.isBuffered() state from OreMedianFilter.java."
+    },
+    "source_generate_filter_is_post_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_is_post_state",
+      "source_slice": "N2592",
+      "keys": {
+        "is_post": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return false;",
+          "rule": "Whether this filter can *only* be used while generating the map, e.g. is not undoable (GenerateFilter.java:102-104, `return false;`): false exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_is_post_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterIsPostProof",
+      "rule": "Source-backed GenerateFilter.isPost() state from GenerateFilter.java."
+    },
+    "source_core_spawn_filter_is_post_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_core_spawn_filter_is_post_state",
+      "source_slice": "N2592",
+      "keys": {
+        "is_post": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+          "java_expr": "        return true;",
+          "rule": "Whether this filter can *only* be used while generating the map, e.g. is not undoable (CoreSpawnFilter.java:44-46, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_core_spawn_filter_is_post_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreSpawnFilterIsPostProof",
+      "rule": "Source-backed CoreSpawnFilter.isPost() state from CoreSpawnFilter.java."
+    },
+    "source_enemy_spawn_filter_is_post_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_enemy_spawn_filter_is_post_state",
+      "source_slice": "N2592",
+      "keys": {
+        "is_post": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+          "java_expr": "        return true;",
+          "rule": "Whether this filter can *only* be used while generating the map, e.g. is not undoable (EnemySpawnFilter.java:44-46, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_enemy_spawn_filter_is_post_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EnemySpawnFilterIsPostProof",
+      "rule": "Source-backed EnemySpawnFilter.isPost() state from EnemySpawnFilter.java."
+    },
+    "source_logic_filter_is_post_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_logic_filter_is_post_state",
+      "source_slice": "N2592",
+      "keys": {
+        "is_post": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+          "java_expr": "        return true;",
+          "rule": "Whether this filter can *only* be used while generating the map, e.g. is not undoable (LogicFilter.java:48-50, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_logic_filter_is_post_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicFilterIsPostProof",
+      "rule": "Source-backed LogicFilter.isPost() state from LogicFilter.java."
+    },
+    "source_random_item_filter_is_post_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_random_item_filter_is_post_state",
+      "source_slice": "N2592",
+      "keys": {
+        "is_post": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+          "java_expr": "        return true;",
+          "rule": "Whether this filter can *only* be used while generating the map, e.g. is not undoable (RandomItemFilter.java:32-34, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_random_item_filter_is_post_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RandomItemFilterIsPostProof",
+      "rule": "Source-backed RandomItemFilter.isPost() state from RandomItemFilter.java."
+    },
+    "source_spawn_path_filter_is_post_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_spawn_path_filter_is_post_state",
+      "source_slice": "N2592",
+      "keys": {
+        "is_post": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "        return true;",
+          "rule": "Whether this filter can *only* be used while generating the map, e.g. is not undoable (SpawnPathFilter.java:69-71, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_is_post_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SpawnPathFilterIsPostProof",
+      "rule": "Source-backed SpawnPathFilter.isPost() state from SpawnPathFilter.java."
     }
   },
   "version": 1
