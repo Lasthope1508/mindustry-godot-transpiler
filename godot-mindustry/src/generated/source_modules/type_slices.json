@@ -656,6 +656,33 @@
       ],
       "runtime_proof": "/root/C08PlanetHasGridProof; /root/C08PlanetIsLandableProof; /root/C08PlanetVisibleProof"
     },
+    "N2587": {
+      "canonical_ledger": "source_slice_ledger.N2587",
+      "status": "done",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.canExtinguish(); Liquid.barColor()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_can_extinguish_state; SourceContentRegistryRuntimeState.source_liquid_bar_color_state",
+      "source_symbols": [
+        "source_liquid_can_extinguish_state_input.flammability",
+        "source_liquid_can_extinguish_state_input.temperature",
+        "source_liquid_can_extinguish_state_result.can_extinguish",
+        "source_liquid_bar_color_state_input.bar_color_present",
+        "source_liquid_bar_color_state_input.bar_color",
+        "source_liquid_bar_color_state_input.color",
+        "source_liquid_bar_color_state_result.bar_color"
+      ],
+      "tests": [
+        "test_c08_liquid_can_extinguish_registration",
+        "test_all_c08_liquid_can_extinguish_input_evidence_is_exact",
+        "test_liquid_can_extinguish_state",
+        "test_reference_graph_and_actual_c08_liquid_can_extinguish",
+        "test_c08_liquid_bar_color_registration",
+        "test_all_c08_liquid_bar_color_input_evidence_is_exact",
+        "test_liquid_bar_color_state",
+        "test_reference_graph_and_actual_c08_liquid_bar_color"
+      ],
+      "runtime_proof": "/root/C08LiquidCanExtinguishProof; /root/C08LiquidBarColorProof"
+    },
     "N779": {
       "canonical_ledger": "source_slice_ledger.N779",
       "status": "done",

@@ -86143,6 +86143,121 @@
       ],
       "runtime_proof": "/root/C08PlanetHasGridProof; /root/C08PlanetIsLandableProof; /root/C08PlanetVisibleProof",
       "rule": "Source-backed Planet.hasGrid() state from Planet.java.; Source-backed Planet.isLandable() state from Planet.java.; Source-backed Planet.visible() state from Planet.java."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_can_extinguish_state": {
+      "status": "active",
+      "source_slice": "N2587",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "source_method": "Liquid.canExtinguish()",
+      "params": [
+        {
+          "name": "flammability",
+          "type": "float",
+          "schema": "source_liquid_can_extinguish_state_input.flammability"
+        },
+        {
+          "name": "temperature",
+          "type": "float",
+          "schema": "source_liquid_can_extinguish_state_input.temperature"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "can_extinguish"
+      ],
+      "tests": [
+        "test_c08_liquid_can_extinguish_registration",
+        "test_all_c08_liquid_can_extinguish_input_evidence_is_exact",
+        "test_liquid_can_extinguish_state",
+        "test_reference_graph_and_actual_c08_liquid_can_extinguish"
+      ],
+      "runtime_proof": "/root/C08LiquidCanExtinguishProof",
+      "rule": "Source-backed Liquid.canExtinguish() state from Liquid.java."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_bar_color_state": {
+      "status": "active",
+      "source_slice": "N2587",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "source_method": "Liquid.barColor()",
+      "params": [
+        {
+          "name": "bar_color_present",
+          "type": "bool",
+          "schema": "source_liquid_bar_color_state_input.bar_color_present"
+        },
+        {
+          "name": "bar_color",
+          "type": "Variant",
+          "schema": "source_liquid_bar_color_state_input.bar_color"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_liquid_bar_color_state_input.color"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "bar_color"
+      ],
+      "tests": [
+        "test_c08_liquid_bar_color_registration",
+        "test_all_c08_liquid_bar_color_input_evidence_is_exact",
+        "test_liquid_bar_color_state",
+        "test_reference_graph_and_actual_c08_liquid_bar_color"
+      ],
+      "runtime_proof": "/root/C08LiquidBarColorProof",
+      "rule": "Source-backed Liquid.barColor() state from Liquid.java."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_can_extinguish_state; SourceContentRegistryRuntimeState.source_liquid_bar_color_state": {
+      "status": "active",
+      "source_slice": "N2587",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "source_method": "Liquid.canExtinguish(); Liquid.barColor()",
+      "params": [
+        {
+          "name": "flammability",
+          "type": "float",
+          "schema": "source_liquid_can_extinguish_state_input.flammability"
+        },
+        {
+          "name": "temperature",
+          "type": "float",
+          "schema": "source_liquid_can_extinguish_state_input.temperature"
+        },
+        {
+          "name": "bar_color_present",
+          "type": "bool",
+          "schema": "source_liquid_bar_color_state_input.bar_color_present"
+        },
+        {
+          "name": "bar_color",
+          "type": "Variant",
+          "schema": "source_liquid_bar_color_state_input.bar_color"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_liquid_bar_color_state_input.color"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "can_extinguish",
+        "bar_color"
+      ],
+      "tests": [
+        "test_c08_liquid_can_extinguish_registration",
+        "test_all_c08_liquid_can_extinguish_input_evidence_is_exact",
+        "test_liquid_can_extinguish_state",
+        "test_reference_graph_and_actual_c08_liquid_can_extinguish",
+        "test_c08_liquid_bar_color_registration",
+        "test_all_c08_liquid_bar_color_input_evidence_is_exact",
+        "test_liquid_bar_color_state",
+        "test_reference_graph_and_actual_c08_liquid_bar_color"
+      ],
+      "runtime_proof": "/root/C08LiquidCanExtinguishProof; /root/C08LiquidBarColorProof",
+      "rule": "Source-backed Liquid.canExtinguish() state from Liquid.java.; Source-backed Liquid.barColor() state from Liquid.java."
     }
   },
   "policy": {

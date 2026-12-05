@@ -547,6 +547,53 @@ static func source_planet_is_landable_state(sectors_size: int) -> Dictionary:
 static func source_planet_visible_state(visible: bool) -> Dictionary:
 	return {"visible": visible}
 
+# Liquid.canExtinguish() (N2587, Liquid.java:115-117):
+#     public boolean canExtinguish(){
+#         return flammability < 0.1f && temperature <= 0.5f;
+#     }
+# A pure predicate on two precomputed floats: the
+# liquid can extinguish fire exactly when its
+# flammability is below 0.1 and its temperature is
+# at most 0.5. The frame carries both fields
+# (flammability Liquid.java:38, temperature
+# Liquid.java:40, default 0.5f) as real floats --
+# never the live Liquid. First of the two N2587
+# bundled Liquid methods, in Java order
+# canExtinguish -> barColor.
+# TRAP (two different thresholds): flammability
+# uses strict `< 0.1f` while temperature uses
+# `<= 0.5f` -- at exactly 0.1 flammability the
+# result is false, at exactly 0.5 temperature the
+# result is true. TRAP (float32): Java compares
+# float32 values, GD compares doubles -- the proof
+# pins values away from the ULP gap between the
+# 0.1 double and 0.1f.
+static func source_liquid_can_extinguish_state(flammability: float, temperature: float) -> Dictionary:
+	return {"can_extinguish": flammability < 0.1 and temperature <= 0.5}
+
+# Liquid.barColor() (N2587, Liquid.java:119-121):
+#     public Color barColor(){
+#         return barColor == null ? color : barColor;
+#     }
+# A pure branch on the presence of the @Nullable
+# barColor field: the bar color when set, else the
+# base color. The frame carries the field's
+# presence (barColor Liquid.java:34, @Nullable) as
+# a bool plus both Colors precomputed (color
+# Liquid.java:30) -- never the live Liquid.
+# Second of the two N2587 bundled Liquid methods,
+# after canExtinguish (Java order). TRAP (shared
+# name): the Java field `barColor` and the method
+# `barColor()` share a name -- the GD side has
+# only the function source_liquid_bar_color_state
+# and the result key "bar_color"; the field itself
+# is never read here beyond the precomputed
+# inputs. TRAP (null, not black): an absent
+# barColor is a missing Color, not Color black --
+# the frame signals it with bar_color_present.
+static func source_liquid_bar_color_state(bar_color_present: bool, bar_color: Color, color: Color) -> Dictionary:
+	return {"bar_color": bar_color if bar_color_present else color}
+
 # ContentLoader.transformName(String) (N2553, ContentLoader.java:184-186):
 #     public String transformName(String name){
 #         return currentMod == null ? name : currentMod.name + "-" + name;

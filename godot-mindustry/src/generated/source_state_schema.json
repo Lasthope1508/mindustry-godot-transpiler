@@ -270004,6 +270004,112 @@
       },
       "runtime_proof": "/root/C08PlanetVisibleProof",
       "rule": "Source-backed Planet.visible() state from Planet.java."
+    },
+    "source_liquid_can_extinguish_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_can_extinguish_state",
+      "source_slice": "N2587",
+      "keys": {
+        "flammability": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public float flammability;",
+          "rule": "The liquid flammability (Liquid.java:38, `public float flammability;`): 0-1, 0 is completely not flammable -- the precomputed float the `< 0.1f` threshold compares against.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_can_extinguish_state"
+          ]
+        },
+        "temperature": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public float temperature = 0.5f;",
+          "rule": "The liquid temperature (Liquid.java:40, `public float temperature = 0.5f;`): 0.5 is room temperature -- the precomputed float the `<= 0.5f` threshold compares against.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_can_extinguish_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidCanExtinguishProof",
+      "rule": "Source-backed Liquid.canExtinguish() state from Liquid.java."
+    },
+    "source_liquid_can_extinguish_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_can_extinguish_state",
+      "source_slice": "N2587",
+      "keys": {
+        "can_extinguish": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        return flammability < 0.1f && temperature <= 0.5f;",
+          "rule": "Whether this liquid can extinguish fire (Liquid.java:115-117, `return flammability < 0.1f && temperature <= 0.5f;`): true exactly when flammability is below 0.1 AND temperature is at most 0.5 -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_can_extinguish_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidCanExtinguishProof",
+      "rule": "Source-backed Liquid.canExtinguish() state from Liquid.java."
+    },
+    "source_liquid_bar_color_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_bar_color_state",
+      "source_slice": "N2587",
+      "keys": {
+        "bar_color_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public @Nullable Color barColor;",
+          "rule": "Whether the bar color field is set (Liquid.java:34, `public @Nullable Color barColor;`): the presence of the @Nullable barColor field, precomputed as a bool -- an absent barColor is a missing Color, not Color black.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_bar_color_state"
+          ]
+        },
+        "bar_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public @Nullable Color barColor;",
+          "rule": "The bar color value (Liquid.java:34, `public @Nullable Color barColor;`): the color used in bars when the field is set -- the precomputed Color the present branch returns. Colors are Variant in the schema (no \"Color\" type exists -- the draw_state precedent).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_bar_color_state"
+          ]
+        },
+        "color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public Color color;",
+          "rule": "The base liquid color (Liquid.java:30, `public Color color;`): the color used in pipes and on the ground -- the precomputed Color the absent branch returns. Colors are Variant in the schema (no \"Color\" type exists -- the draw_state precedent).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_bar_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidBarColorProof",
+      "rule": "Source-backed Liquid.barColor() state from Liquid.java."
+    },
+    "source_liquid_bar_color_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_bar_color_state",
+      "source_slice": "N2587",
+      "keys": {
+        "bar_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        return barColor == null ? color : barColor;",
+          "rule": "The bar color of this liquid (Liquid.java:119-121, `return barColor == null ? color : barColor;`): the bar color when set, else the base color -- a Color value (Variant in the schema, no \"Color\" type exists -- the draw_state precedent).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_bar_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidBarColorProof",
+      "rule": "Source-backed Liquid.barColor() state from Liquid.java."
     }
   },
   "version": 1

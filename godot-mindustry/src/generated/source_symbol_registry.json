@@ -196683,6 +196683,118 @@
       ],
       "runtime_proof": "/root/C08BuildPlanGeneratedCopyProof",
       "rule": "Zeroarg generated receiver binding reuses N3000 via a temporary twelve-field snapshot. Explicit base-script allocation models new BuildPlan(), including subclass calls; exactly nine assignments preserve block/config references. No set/planRotation/parameterized constructor invocation; omitted fields retain new defaults. No duplicate source-method credit."
+    },
+    "source_liquid_can_extinguish_state_input.flammability": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_can_extinguish_state",
+      "godot_symbol": "source_liquid_can_extinguish_state_input.flammability",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.canExtinguish()",
+      "java_expr": "    public float flammability;",
+      "rule": "The liquid flammability (Liquid.java:38, `public float flammability;`): 0-1, 0 is completely not flammable -- the precomputed float the `< 0.1f` threshold compares against.",
+      "tests": [
+        "test_c08_liquid_can_extinguish_registration",
+        "test_all_c08_liquid_can_extinguish_input_evidence_is_exact",
+        "test_liquid_can_extinguish_state",
+        "test_reference_graph_and_actual_c08_liquid_can_extinguish"
+      ],
+      "runtime_proof": "/root/C08LiquidCanExtinguishProof"
+    },
+    "source_liquid_can_extinguish_state_input.temperature": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_can_extinguish_state",
+      "godot_symbol": "source_liquid_can_extinguish_state_input.temperature",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.canExtinguish()",
+      "java_expr": "    public float temperature = 0.5f;",
+      "rule": "The liquid temperature (Liquid.java:40, `public float temperature = 0.5f;`): 0.5 is room temperature -- the precomputed float the `<= 0.5f` threshold compares against.",
+      "tests": [
+        "test_c08_liquid_can_extinguish_registration",
+        "test_all_c08_liquid_can_extinguish_input_evidence_is_exact",
+        "test_liquid_can_extinguish_state",
+        "test_reference_graph_and_actual_c08_liquid_can_extinguish"
+      ],
+      "runtime_proof": "/root/C08LiquidCanExtinguishProof"
+    },
+    "source_liquid_can_extinguish_state_result.can_extinguish": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_can_extinguish_state",
+      "godot_symbol": "source_liquid_can_extinguish_state_result.can_extinguish",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.canExtinguish()",
+      "java_expr": "        return flammability < 0.1f && temperature <= 0.5f;",
+      "rule": "Whether this liquid can extinguish fire (Liquid.java:115-117, `return flammability < 0.1f && temperature <= 0.5f;`): true exactly when flammability is below 0.1 AND temperature is at most 0.5 -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_liquid_can_extinguish_registration",
+        "test_all_c08_liquid_can_extinguish_input_evidence_is_exact",
+        "test_liquid_can_extinguish_state",
+        "test_reference_graph_and_actual_c08_liquid_can_extinguish"
+      ],
+      "runtime_proof": "/root/C08LiquidCanExtinguishProof"
+    },
+    "source_liquid_bar_color_state_input.bar_color_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_bar_color_state",
+      "godot_symbol": "source_liquid_bar_color_state_input.bar_color_present",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.barColor()",
+      "java_expr": "    public @Nullable Color barColor;",
+      "rule": "Whether the bar color field is set (Liquid.java:34, `public @Nullable Color barColor;`): the presence of the @Nullable barColor field, precomputed as a bool -- an absent barColor is a missing Color, not Color black.",
+      "tests": [
+        "test_c08_liquid_bar_color_registration",
+        "test_all_c08_liquid_bar_color_input_evidence_is_exact",
+        "test_liquid_bar_color_state",
+        "test_reference_graph_and_actual_c08_liquid_bar_color"
+      ],
+      "runtime_proof": "/root/C08LiquidBarColorProof"
+    },
+    "source_liquid_bar_color_state_input.bar_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_bar_color_state",
+      "godot_symbol": "source_liquid_bar_color_state_input.bar_color",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.barColor()",
+      "java_expr": "    public @Nullable Color barColor;",
+      "rule": "The bar color value (Liquid.java:34, `public @Nullable Color barColor;`): the color used in bars when the field is set -- the precomputed Color the present branch returns. Colors are Variant in the schema (no \"Color\" type exists -- the draw_state precedent).",
+      "tests": [
+        "test_c08_liquid_bar_color_registration",
+        "test_all_c08_liquid_bar_color_input_evidence_is_exact",
+        "test_liquid_bar_color_state",
+        "test_reference_graph_and_actual_c08_liquid_bar_color"
+      ],
+      "runtime_proof": "/root/C08LiquidBarColorProof"
+    },
+    "source_liquid_bar_color_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_bar_color_state",
+      "godot_symbol": "source_liquid_bar_color_state_input.color",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.barColor()",
+      "java_expr": "    public Color color;",
+      "rule": "The base liquid color (Liquid.java:30, `public Color color;`): the color used in pipes and on the ground -- the precomputed Color the absent branch returns. Colors are Variant in the schema (no \"Color\" type exists -- the draw_state precedent).",
+      "tests": [
+        "test_c08_liquid_bar_color_registration",
+        "test_all_c08_liquid_bar_color_input_evidence_is_exact",
+        "test_liquid_bar_color_state",
+        "test_reference_graph_and_actual_c08_liquid_bar_color"
+      ],
+      "runtime_proof": "/root/C08LiquidBarColorProof"
+    },
+    "source_liquid_bar_color_state_result.bar_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_bar_color_state",
+      "godot_symbol": "source_liquid_bar_color_state_result.bar_color",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.barColor()",
+      "java_expr": "        return barColor == null ? color : barColor;",
+      "rule": "The bar color of this liquid (Liquid.java:119-121, `return barColor == null ? color : barColor;`): the bar color when set, else the base color -- a Color value (Variant in the schema, no \"Color\" type exists -- the draw_state precedent).",
+      "tests": [
+        "test_c08_liquid_bar_color_registration",
+        "test_all_c08_liquid_bar_color_input_evidence_is_exact",
+        "test_liquid_bar_color_state",
+        "test_reference_graph_and_actual_c08_liquid_bar_color"
+      ],
+      "runtime_proof": "/root/C08LiquidBarColorProof"
     }
   },
   "version": 1

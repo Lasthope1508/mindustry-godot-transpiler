@@ -125610,6 +125610,52 @@
         "Only the complete pinned BuildPlan class is selectively regenerated. Existing helper API/schema owners remain N3000; generated object boundary is separately registered, without fake Object helper contracts.",
         "Actual Linux OR Windows passing evidence suffices; no mandatory second-platform rerun."
       ]
+    },
+    "N2587": {
+      "status": "done",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_class": "mindustry.type.Liquid",
+      "java_method": "Liquid.canExtinguish(); Liquid.barColor()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_can_extinguish_state; SourceContentRegistryRuntimeState.source_liquid_bar_color_state",
+      "exact_exprs": [
+        "    public boolean canExtinguish(){",
+        "        return flammability < 0.1f && temperature <= 0.5f;",
+        "public class Liquid extends UnlockableContent implements Senseable{",
+        "    public Color barColor(){",
+        "        return barColor == null ? color : barColor;"
+      ],
+      "source_symbols": [
+        "source_liquid_can_extinguish_state_input.flammability",
+        "source_liquid_can_extinguish_state_input.temperature",
+        "source_liquid_can_extinguish_state_result.can_extinguish",
+        "source_liquid_bar_color_state_input.bar_color_present",
+        "source_liquid_bar_color_state_input.bar_color",
+        "source_liquid_bar_color_state_input.color",
+        "source_liquid_bar_color_state_result.bar_color"
+      ],
+      "tests": [
+        "test_c08_liquid_can_extinguish_registration",
+        "test_all_c08_liquid_can_extinguish_input_evidence_is_exact",
+        "test_liquid_can_extinguish_state",
+        "test_reference_graph_and_actual_c08_liquid_can_extinguish",
+        "test_c08_liquid_bar_color_registration",
+        "test_all_c08_liquid_bar_color_input_evidence_is_exact",
+        "test_liquid_bar_color_state",
+        "test_reference_graph_and_actual_c08_liquid_bar_color"
+      ],
+      "runtime_proof": "/root/C08LiquidCanExtinguishProof; /root/C08LiquidBarColorProof",
+      "deferred_exprs": [
+        "Liquid.canExtinguish() Windows Godot proof -- debt in GOAL.md section 5: the N2587 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Liquid.canExtinguish() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `Liquid.canExtinguish()` is 0-hit, the body literal `return flammability < 0.1f && temperature <= 0.5f;` is 0-hit in ledger exact_exprs, and the registry has 0 `liquid_can_extinguish` symbols before this slice. No GD function computes the Liquid extinguish check yet.",
+        "The other Liquid method of the N2587 bundle (Liquid.barColor()) is a separate GD function in the same slice, with its own register script -- this script ports ONLY the Liquid canExtinguish.",
+        "N2581 deferred_exprs call Liquid.canExtinguish() (with barColor()) a \"clean spare (draft §7) for later slices\" -- that is a spare note, NOT a reservation: N2581 ports only getContentType() and holds no claim on this method. Liquid.isHidden() (N2583, same file) is already ported and is a different method (a field read, not the flammability/temperature predicate).",
+        "The frame carries the two precomputed floats (flammability Liquid.java:38, temperature Liquid.java:40, default 0.5f) -- never the live Liquid. The two thresholds differ: flammability uses strict `< 0.1f` while temperature uses `<= 0.5f`. Java compares float32 values, GD compares doubles -- the proof pins values away from the ULP gap between the 0.1 double and 0.1f (0.099 / 0.101, never a value between them).",
+        "Liquid.barColor() Windows Godot proof -- debt in GOAL.md section 5: the N2587 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Liquid.barColor() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `Liquid.barColor()` is 0-hit, the body literal `return barColor == null ? color : barColor;` is 0-hit in ledger exact_exprs, and the registry has 0 `liquid_bar_color` symbols before this slice. No GD function computes the Liquid bar color yet.",
+        "The other Liquid method of the N2587 bundle (Liquid.canExtinguish()) is a separate GD function in the same slice, with its own register script -- this script ports ONLY the Liquid barColor.",
+        "N2581 deferred_exprs call Liquid.barColor() (with canExtinguish()) a \"clean spare (draft §7) for later slices\" -- that is a spare note, NOT a reservation: N2581 ports only getContentType() and holds no claim on this method. Liquid.isHidden() (N2583, same file) is already ported and is a different method (a field read, not the bar-color branch).",
+        "The frame carries the PRESENCE of the @Nullable barColor field (Liquid.java:34) as a bool plus both Colors precomputed (color Liquid.java:30) -- never the live Liquid. An absent barColor is a missing Color, signalled by bar_color_present, NOT Color black -- a black bar color still wins when present. The Java field `barColor` and the method `barColor()` share a name; the GD side has only the function source_liquid_bar_color_state and the result key \"bar_color\". Colors are Variant in the schema (no \"Color\" type exists -- the draw_state precedent)."
+      ]
     }
   },
   "version": 1
