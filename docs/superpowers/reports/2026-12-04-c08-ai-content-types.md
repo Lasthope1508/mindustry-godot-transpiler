@@ -32,3 +32,11 @@ linkage and registered JSON modules also pass. This is an affected rerun; the
 
 See [integration summary](evidence/2026-12-04-c08-ai-content-types/integration-summary.json).
 The ZIP retains exact source hashes, module selection and all raw logs.
+
+## Launch-mode clarification — 2026-12-05
+
+The original editor_run evidence was Windows headless, despite its GUI metadata label. Actual engine PASS remains valid; original archives are unchanged. Fresh visible native GUI/MCP supplementation on the N3008 candidate passes all11 N3007 flags, errors empty. See [mode correction](2026-12-05-windows-native-mode-correction.md) for exact scope and preserved transcripts.
+
+## Generated-entrypoint follow-up — N3008
+
+The two direct generated getContentType entrypoints are now connected by [N3008](2026-12-05-c08-ai-content-types-generated.md), with raw String return values proved. The original N3007 report records its helper-only scope; constructors, lifecycle and live callers remain open. Historical full gates retain their original tested snapshots.

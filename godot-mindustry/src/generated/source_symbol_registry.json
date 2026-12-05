@@ -195946,6 +195946,50 @@
         "test_reference_graph_and_actual_c08_ai_content_types"
       ],
       "runtime_proof": "/root/C08AiContentTypesProof"
+    },
+    "source_unit_command_get_content_type.generated_delegate": {
+      "status": "source-backed",
+      "source_slice": "N3008",
+      "godot_owner": "SourceUnitCommandState.source_unit_command_get_content_type_state",
+      "godot_symbol": "source_unit_command_get_content_type.generated_delegate",
+      "generated_owner": "UnitCommand.java_method_getContentType_3",
+      "generated_return_type": "String",
+      "java_source": "core/src/mindustry/ai/UnitCommand.java",
+      "java_method": "UnitCommand.getContentType()",
+      "java_expr": "return ContentType.unitCommand;",
+      "tests": [
+        "test_checked_in_wrappers_delegate_to_existing_helpers",
+        "test_complete_pinned_regeneration_is_deterministic_and_matches_checked_in",
+        "test_emitter_routes_exact_no_parameter_signatures",
+        "test_exact_route_guards_preserve_other_paths_classes_and_overloads",
+        "test_public_emitter_uses_parsed_index_for_minimal_source",
+        "test_generated_metadata_reuses_n3007_without_new_method_credit",
+        "test_reference_graph_and_actual_generated_ai_content_types"
+      ],
+      "runtime_proof": "/root/C08AiContentTypesGeneratedProof",
+      "rule": "Generated no-parameter entrypoint delegates to the existing N3007 canonical helper and unwraps content_type as the qualified enum-name String. Distinct generated result boundary; no alias to the Dictionary helper API and no new source implementation credit."
+    },
+    "source_unit_stance_get_content_type.generated_delegate": {
+      "status": "source-backed",
+      "source_slice": "N3008",
+      "godot_owner": "SourceUnitStanceState.source_unit_stance_get_content_type_state",
+      "godot_symbol": "source_unit_stance_get_content_type.generated_delegate",
+      "generated_owner": "UnitStance.java_method_getContentType_5",
+      "generated_return_type": "String",
+      "java_source": "core/src/mindustry/ai/UnitStance.java",
+      "java_method": "UnitStance.getContentType()",
+      "java_expr": "return ContentType.unitStance;",
+      "tests": [
+        "test_checked_in_wrappers_delegate_to_existing_helpers",
+        "test_complete_pinned_regeneration_is_deterministic_and_matches_checked_in",
+        "test_emitter_routes_exact_no_parameter_signatures",
+        "test_exact_route_guards_preserve_other_paths_classes_and_overloads",
+        "test_public_emitter_uses_parsed_index_for_minimal_source",
+        "test_generated_metadata_reuses_n3007_without_new_method_credit",
+        "test_reference_graph_and_actual_generated_ai_content_types"
+      ],
+      "runtime_proof": "/root/C08AiContentTypesGeneratedProof",
+      "rule": "Generated no-parameter entrypoint delegates to the existing N3007 canonical helper and unwraps content_type as the qualified enum-name String. Distinct generated result boundary; no alias to the Dictionary helper API and no new source implementation credit."
     }
   },
   "version": 1

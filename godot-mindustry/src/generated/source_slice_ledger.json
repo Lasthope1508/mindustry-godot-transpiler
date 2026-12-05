@@ -125294,6 +125294,43 @@
         "content_type is an explicit one-key primitive result transport, not new Java instance state. Caller transport mutations do not alter the qualified source constant.",
         "Actual Godot PASS on Linux OR Windows for this implementation suffices; no duplicate second-platform proof debt."
       ]
+    },
+    "N3008": {
+      "status": "done",
+      "java_source": "core/src/mindustry/ai/UnitCommand.java; core/src/mindustry/ai/UnitStance.java",
+      "java_class": "mindustry.ai.UnitCommand; mindustry.ai.UnitStance",
+      "java_method": "UnitCommand.getContentType(); UnitStance.getContentType()",
+      "godot_owner": "SourceUnitCommandState.source_unit_command_get_content_type_state; SourceUnitStanceState.source_unit_stance_get_content_type_state",
+      "generated_owner": "UnitCommand.java_method_getContentType_3; UnitStance.java_method_getContentType_5",
+      "generated_return_type": "String",
+      "integration_of": "N3007",
+      "source_method_credit": 0,
+      "exact_exprs": [
+        "public ContentType getContentType(){",
+        "return ContentType.unitCommand;",
+        "return ContentType.unitStance;"
+      ],
+      "source_symbols": [
+        "source_unit_command_get_content_type.generated_delegate",
+        "source_unit_stance_get_content_type.generated_delegate"
+      ],
+      "tests": [
+        "test_checked_in_wrappers_delegate_to_existing_helpers",
+        "test_complete_pinned_regeneration_is_deterministic_and_matches_checked_in",
+        "test_emitter_routes_exact_no_parameter_signatures",
+        "test_exact_route_guards_preserve_other_paths_classes_and_overloads",
+        "test_public_emitter_uses_parsed_index_for_minimal_source",
+        "test_generated_metadata_reuses_n3007_without_new_method_credit",
+        "test_reference_graph_and_actual_generated_ai_content_types"
+      ],
+      "runtime_proof": "/root/C08AiContentTypesGeneratedProof",
+      "rule": "Generated entrypoint integration of the already owned N3007 source methods; no duplicate source-method completion.",
+      "deferred_exprs": [
+        "Constructors, receiver fields/defaults, MappableContent inheritance, command/stance lifecycle, loadAll, controllers and live consuming call graph remain open.",
+        "Generated return value is qualified enum-name String, unwrapped from existing helper content_type transport. Existing Block diagnostic envelope and all canonical Dictionary API contracts/schemas are unchanged; no uniform ContentType dispatch ABI is claimed.",
+        "Only the two complete pinned Java classes are selectively regenerated from the emitter. Other generated methods remain as before. Exact path/class/ContentType return/zero-parameter guards preserve other paths and overloads.",
+        "Native Godot proof calls the actual generated wrapper entrypoints with no arguments; actual Linux OR Windows PASS suffices, no mandatory second-platform debt."
+      ]
     }
   },
   "version": 1
