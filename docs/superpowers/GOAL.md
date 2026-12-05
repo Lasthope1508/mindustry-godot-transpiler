@@ -91,7 +91,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - Chỉ đưa vào queue khi chưa có proof đạt phù hợp hoặc implementation liên
   quan đã thay đổi khiến bằng chứng cũ không còn áp dụng. Chỉ thiếu kết quả
   ở hệ điều hành thứ hai không phải lý do chạy lại.
-- [x] N3000 `C08BuildPlanCopyProof` — Windows Godot 4.6.2: 13 behavioral checks, registry checks and matches=true, runtime errors empty. BuildPlan.samePos + copy pure helpers; generated/live dispatch deferred. See `reports/2026-12-02-c08-build-plan-copy.md`. No mandatory Linux rerun.
+- [x] N3000 `C08BuildPlanCopyProof` — Windows Godot 4.6.2: 13 behavioral checks, registry checks and matches=true, runtime errors empty. N3000 helper scope; actual receiver/default/copy binding is N3009. samePos/set/parameterized constructors and live callers remain open. See `reports/2026-12-02-c08-build-plan-copy.md`. No mandatory Linux rerun.
 - [x] N3001 `C08ColorMapperProof` — Windows Godot 4.6.2/MCP: 16 behavioral checks plus registry checks and matches=true, errors empty. State helpers only; see `reports/2026-12-03-c08-color-mapper.md`. No mandatory Linux rerun.
 - [x] N3002 `C08StatusEntrySetProof` — Windows Godot 4.6.2/MCP: 16 behavioral checks plus registry checks and matches=true, errors empty. Full ten-field receiver identity/set helper; generated/live status lifecycle deferred. See `reports/2026-12-03-c08-status-entry-set.md`. No mandatory Linux rerun.
 - [x] N3003 `C08BuildPlanSetProof` — Windows Godot4.6.2/MCP:13 behavioral flags plus registry checks and matches=true, errors empty. BuildPlan.set helper reuses N1360; generated/live integration deferred. See `reports/2026-12-03-c08-build-plan-set.md`. No mandatory Linux rerun.
@@ -100,6 +100,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [x] N3006 `C08EntityGroupIdCounterProof` — Windows Godot4.6.2/MCP:23 flags PASS, errors empty. EntityGroup shared static ID-counter helpers only; generated/live lifecycle deferred. See `reports/2026-12-04-c08-entity-group-id-counter.md`. No mandatory Linux rerun.
 - [x] N3007 `C08AiContentTypesProof` — Windows Godot4.6.2/MCP:11 flags PASS, errors empty. N3007 helper scope; direct generated entrypoints are connected in N3008. Constructors, live callers and lifecycle remain open. See `reports/2026-12-04-c08-ai-content-types.md`. No mandatory Linux rerun.
 - [x] N3008 `C08AiContentTypesGeneratedProof` — actual Windows Godot 4.6.2 GUI/MCP: 11 flags PASS, errors empty; generated UnitCommand/UnitStance entrypoints reuse N3007, zero extra source-method credits. Constructors/lifecycle/live callers remain open. See `reports/2026-12-05-c08-ai-content-types-generated.md` and mode-correction report.
+- [x] N3009 `C08BuildPlanGeneratedCopyProof` — actual Windows Godot 4.6.2 GUI/MCP: 19 flags PASS, errors empty. Twelve real receiver fields/defaults and base-object copy binding reuse N3000, zero extra source-method credit. samePos/set/parameterized constructors/live callers remain open. See `reports/2026-12-05-c08-build-plan-generated-copy.md`.
 - **Danh sách lịch sử bên dưới:** checkbox và câu "Chưa chạy trên Windows
   Godot" ghi trạng thái Windows tại thời điểm bàn giao, không phải backlog
   kiểm định bắt buộc hiện tại. Không cộng số checkbox trống thành nợ Godot;

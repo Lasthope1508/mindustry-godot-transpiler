@@ -104,3 +104,7 @@ Evidence: [summary](evidence/2026-12-02-c08-build-plan-copy/summary.json), [test
 The standing proof policy accepts actual Godot PASS on Linux OR Windows;
 no second-platform debt is created. The schedule remains paused. Next research
 is a separate ColorMapper bundle draft, unallocated and unimplemented here.
+
+## Generated receiver follow-up — N3009
+
+[N3009](2026-12-05-c08-build-plan-generated-copy.md) supplies actual generated twelve-field/default allocation and the zeroarg copy binding using this N3000 helper; no duplicate source-method credit. The original report remains a record of its helper-only snapshot. samePos/set/parameterized constructors and live callers remain open; historical gate counts retain their original tested snapshots.

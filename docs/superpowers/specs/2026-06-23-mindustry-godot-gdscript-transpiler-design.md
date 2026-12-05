@@ -14,12 +14,14 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 2030 |
-| Done | 2030 |
+| Canonical slice ledger entries | 2031 |
+| Done | 2031 |
 | Not done | 0 |
 | Blocked | 0 |
 
 ## Migration Checklist
+
+- [x] N3009: Real generated BuildPlan twelve-field/default allocation and zeroarg base-object copy binding reusing N3000; actual GUI/MCP 19 flags, zero new source-method credit. samePos/set/parameterized constructors/live callers remain open. See `../reports/2026-12-05-c08-build-plan-generated-copy.md`.
 
 - [x] N3008: Regeneration-safe generated UnitCommand/UnitStance getContentType bindings to N3007; qualified String return proved on actual GUI/MCP, zero new source-method credits; constructors/lifecycle/live callers remain open. See `../reports/2026-12-05-c08-ai-content-types-generated.md`.
 
@@ -37,7 +39,7 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 - [x] N3001: C08 Windows gameplay — ColorMapper.get + load state helpers; same-map ordered reload, reference identity and opaque-black override. Generated dispatch/live bootstrap deferred; see `../reports/2026-12-03-c08-color-mapper.md`.
 
-- [x] N3000: C08 Windows gameplay — BuildPlan.samePos + copy pure state helpers; selective shallow copy and fresh-instance defaults, generated/live dispatch deferred. See `../reports/2026-12-02-c08-build-plan-copy.md` for validation and scope.
+- [x] N3000: C08 Windows gameplay — BuildPlan.samePos + copy pure state helpers; helper scope; generated receiver/default/copy binding is N3009, other dispatch/live lifecycle remains open. See `../reports/2026-12-02-c08-build-plan-copy.md` for validation and scope.
 
 - [x] D1-D2: Upstream clone and source inventory recorded.
 - [x] N1-N12: Godot project, transpiler skeleton, scanner, parser, mapper, class emitter, runtime stubs, content model, initial content, asset bridge, unsupported report, and regression fixtures.

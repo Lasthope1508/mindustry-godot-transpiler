@@ -53,6 +53,22 @@ def _canonicalize_generated_preload_aliases(lines: list[str]) -> list[str]:
 
 def _method_body_lines(java_file: dict, type_entry: dict, method: dict, method_index: int) -> list[str]:
     if (
+        java_file.get("path") == "mindustry/entities/units/BuildPlan.java"
+        and type_entry.get("name") == "BuildPlan"
+        and method.get("name") == "copy"
+        and method.get("return_type") == "BuildPlan"
+        and not method.get("parameters", [])
+    ):
+        fields = ["x", "y", "rotation", "block", "breaking", "config", "progress", "initialized", "stuck", "cachedValid", "worldContext", "animScale"]
+        copied = ["x", "y", "rotation", "block", "breaking", "config", "progress", "initialized", "animScale"]
+        snapshot = "{" + ", ".join('"' + name + '": ' + name for name in fields) + "}"
+        return [
+            '\tvar copy: Variant = load("res://src/generated/classes/mindustry/entities/units/BuildPlan.gd").new()',
+            '\tvar frame: Dictionary = source_build_plan_state.source_build_plan_copy_state(' + snapshot + ')["copy"]',
+            *['\tcopy.' + name + ' = frame["' + name + '"]' for name in copied],
+            '\treturn copy',
+        ]
+    if (
         java_file.get("path") == "mindustry/ai/UnitCommand.java"
         and type_entry.get("name") == "UnitCommand"
         and method.get("name") == "getContentType"
@@ -13342,6 +13358,26 @@ def _extra_method_stub_lines(java_file: dict, type_entry: dict) -> list[str]:
                     ])
     return lines
 
+def _build_plan_receiver_lines(java_file: dict, type_entry: dict) -> list[str]:
+    if java_file.get("path") != "mindustry/entities/units/BuildPlan.java" or type_entry.get("name") != "BuildPlan":
+        return []
+    fields = [("x", "int", "0"), ("y", "int", "0"), ("rotation", "int", "0"), ("block", "Variant", "null"), ("breaking", "bool", "false"), ("config", "Variant", "null"), ("progress", "float", "0.0"), ("initialized", "bool", "false"), ("stuck", "bool", "false"), ("cachedValid", "bool", "false"), ("worldContext", "bool", "true"), ("animScale", "float", "0.0")]
+    expected_types = {"int": "int", "bool": "boolean", "float": "float"}
+    expected = [(name, "Block" if name == "block" else "Object" if name == "config" else expected_types[kind], ["public"]) for name, kind, _ in fields]
+    actual = [(field.get("name"), field.get("type"), field.get("modifiers")) for field in type_entry.get("fields", [])]
+    source = str(java_file.get("_source_text", ""))
+    source = re.sub(r"/\*.*?\*/|//[^\n]*", "", source, flags=re.S)
+    compact = re.sub(r"\s+", "", source)
+    declarations = ["public int x, y, rotation;", "public @Nullable Block block;", "public boolean breaking;", "public Object config;", "public float progress;", "public boolean initialized, stuck, cachedValid;", "public boolean worldContext = true;", "public float animScale = 0f;"]
+    empty_constructor = re.search(r"public\s+BuildPlan\s*\(\s*\)\s*\{([^{}]*)\}", source)
+    copy = re.search(r"public\s+BuildPlan\s+copy\s*\(\s*\)\s*\{([^{}]*)\}", source)
+    copied = ["x", "y", "rotation", "block", "breaking", "config", "progress", "initialized", "animScale"]
+    copy_body = "BuildPlancopy=newBuildPlan();" + "".join("copy." + name + "=" + name + ";" for name in copied) + "returncopy;"
+    if actual != expected or any(re.sub(r"\s+", "", declaration) not in compact for declaration in declarations) or not empty_constructor or empty_constructor.group(1).strip() or not copy or re.sub(r"\s+", "", copy.group(1)) != copy_body:
+        raise ValueError("BuildPlan receiver route requires the pinned twelve field declarations, empty constructor and exact nine-field copy body")
+    return ['const source_build_plan_state := preload("res://src/game/SourceBuildPlanState.gd")', "", *["var " + name + ": " + kind + " = " + value for name, kind, value in fields]]
+
+
 def _script_text(java_file: dict, type_entry: dict) -> str:
     lines = [
         "# Generated from Mindustry upstream.",
@@ -13359,6 +13395,7 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
         f"const JAVA_METHODS := {gdscript_literal(type_entry.get('methods', []))}",
         f"const JAVA_ENUM_CONSTANTS := {gdscript_literal(type_entry.get('enum_constants', []))}",
     ]
+    lines.extend(_build_plan_receiver_lines(java_file, type_entry))
     if java_file.get("path") == "mindustry/ai/UnitCommand.java" and type_entry.get("name") == "UnitCommand":
         lines.append('const source_unit_command_state := preload("res://src/game/SourceUnitCommandState.gd")')
     if java_file.get("path") == "mindustry/ai/UnitStance.java" and type_entry.get("name") == "UnitStance":
