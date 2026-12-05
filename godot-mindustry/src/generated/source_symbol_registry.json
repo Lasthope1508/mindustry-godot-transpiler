@@ -164265,7 +164265,7 @@
       "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
       "java_method": "init()",
       "java_expr": "ammoTypes.get(b.liquids.current())",
-      "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+      "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
       "tests": [
         "test_continuous_liquid_turret_cost_multiplier_registration",
         "test_all_continuous_liquid_turret_cost_multiplier_input_evidence_is_exact",
@@ -188528,7 +188528,7 @@
       "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
       "java_method": "BuildingComp.sense(LAccess)",
       "java_expr": "public double sense(LAccess sensor){",
-      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
       "tests": [
         "test_c07_turret_power_graph_last_values_stamp_registration",
         "test_all_c07_turret_power_graph_last_values_stamp_input_evidence_is_exact",
@@ -196042,6 +196042,166 @@
         "test_reference_graph_and_actual_c08_status_effect_to_string"
       ],
       "runtime_proof": "/root/C08StatusEffectToStringProof"
+    },
+    "source_item_stack_copy_state_input.stack": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_copy_state",
+      "godot_symbol": "source_item_stack_copy_state_input.stack",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.copy()",
+      "java_expr": "public class ItemStack implements Comparable<ItemStack>{",
+      "rule": "The ItemStack being copied (ItemStack.java:7, `public class ItemStack implements Comparable<ItemStack>`): a Dictionary {\"item\": <name>, \"amount\": <int>} (the N2457 Dictionary model -- item is the content name, amount is a real int). Missing keys fall back to \"\" / 0 (the N2457/N2498 missing-key model); the frame carries a valid stack.",
+      "tests": [
+        "test_c08_item_stack_copy_registration",
+        "test_all_c08_item_stack_copy_input_evidence_is_exact",
+        "test_item_stack_copy_state",
+        "test_reference_graph_and_actual_c08_item_stack_copy"
+      ],
+      "runtime_proof": "/root/C08ItemStackCopyProof"
+    },
+    "source_item_stack_copy_state_result.copy": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_copy_state",
+      "godot_symbol": "source_item_stack_copy_state_result.copy",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.copy()",
+      "java_expr": "        return new ItemStack(item, amount);",
+      "rule": "The fresh copy of the stack (ItemStack.java:31-33, `return new ItemStack(item, amount);`): a new top-level Dictionary carrying the same item name and amount -- mutating it does not touch the input, and two calls return two independent dictionaries.",
+      "tests": [
+        "test_c08_item_stack_copy_registration",
+        "test_all_c08_item_stack_copy_input_evidence_is_exact",
+        "test_item_stack_copy_state",
+        "test_reference_graph_and_actual_c08_item_stack_copy"
+      ],
+      "runtime_proof": "/root/C08ItemStackCopyProof"
+    },
+    "source_item_stack_equals_state_input.stack": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_equals_state",
+      "godot_symbol": "source_item_stack_equals_state_input.stack",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.equals(ItemStack)",
+      "java_expr": "public class ItemStack implements Comparable<ItemStack>{",
+      "rule": "The ItemStack being compared (ItemStack.java:7, `public class ItemStack implements Comparable<ItemStack>`): a Dictionary {\"item\": <name>, \"amount\": <int>} (the N2457 Dictionary model -- item is the content name, amount is a real int). Missing keys fall back to \"\" / 0 (the N2457/N2496 missing-key model); the frame carries a valid stack.",
+      "tests": [
+        "test_c08_item_stack_equals_registration",
+        "test_all_c08_item_stack_equals_input_evidence_is_exact",
+        "test_item_stack_equals_state",
+        "test_reference_graph_and_actual_c08_item_stack_equals"
+      ],
+      "runtime_proof": "/root/C08ItemStackEqualsProof"
+    },
+    "source_item_stack_equals_state_input.other": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_equals_state",
+      "godot_symbol": "source_item_stack_equals_state_input.other",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.equals(ItemStack)",
+      "java_expr": "    public boolean equals(ItemStack other){",
+      "rule": "The stack to compare against (ItemStack.java:35, `public boolean equals(ItemStack other){`): a Dictionary for another stack, null, or any other type -- null and non-Dictionary values are never equal.",
+      "tests": [
+        "test_c08_item_stack_equals_registration",
+        "test_all_c08_item_stack_equals_input_evidence_is_exact",
+        "test_item_stack_equals_state",
+        "test_reference_graph_and_actual_c08_item_stack_equals"
+      ],
+      "runtime_proof": "/root/C08ItemStackEqualsProof"
+    },
+    "source_item_stack_equals_state_result.equals": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_equals_state",
+      "godot_symbol": "source_item_stack_equals_state_result.equals",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.equals(ItemStack)",
+      "java_expr": "        return other != null && other.item == item && other.amount == amount;",
+      "rule": "Whether the two stacks are equal (ItemStack.java:35-37): same item (by content name, the data-frame equivalent of Java reference identity) and same amount (int ==).",
+      "tests": [
+        "test_c08_item_stack_equals_registration",
+        "test_all_c08_item_stack_equals_input_evidence_is_exact",
+        "test_item_stack_equals_state",
+        "test_reference_graph_and_actual_c08_item_stack_equals"
+      ],
+      "runtime_proof": "/root/C08ItemStackEqualsProof"
+    },
+    "source_liquid_stack_copy_state_input.stack": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_copy_state",
+      "godot_symbol": "source_liquid_stack_copy_state_input.stack",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.copy()",
+      "java_expr": "public class LiquidStack implements Comparable<LiquidStack>{",
+      "rule": "The LiquidStack being copied (LiquidStack.java:6, `public class LiquidStack implements Comparable<LiquidStack>`): a Dictionary {\"liquid\": <name>, \"amount\": <float>} (the N2457 Dictionary model -- liquid is the content name, amount is a real float). Missing keys fall back to \"\" / 0.0 (the N2457/N2498 missing-key model); the frame carries a valid stack.",
+      "tests": [
+        "test_c08_liquid_stack_copy_registration",
+        "test_all_c08_liquid_stack_copy_input_evidence_is_exact",
+        "test_liquid_stack_copy_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_copy"
+      ],
+      "runtime_proof": "/root/C08LiquidStackCopyProof"
+    },
+    "source_liquid_stack_copy_state_result.copy": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_copy_state",
+      "godot_symbol": "source_liquid_stack_copy_state_result.copy",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.copy()",
+      "java_expr": "        return new LiquidStack(liquid, amount);",
+      "rule": "The fresh copy of the stack (LiquidStack.java:29-31, `return new LiquidStack(liquid, amount);`): a new top-level Dictionary carrying the same liquid name and amount -- mutating it does not touch the input, and two calls return two independent dictionaries.",
+      "tests": [
+        "test_c08_liquid_stack_copy_registration",
+        "test_all_c08_liquid_stack_copy_input_evidence_is_exact",
+        "test_liquid_stack_copy_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_copy"
+      ],
+      "runtime_proof": "/root/C08LiquidStackCopyProof"
+    },
+    "source_liquid_stack_equals_state_input.stack": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_equals_state",
+      "godot_symbol": "source_liquid_stack_equals_state_input.stack",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.equals(LiquidStack)",
+      "java_expr": "public class LiquidStack implements Comparable<LiquidStack>{",
+      "rule": "The LiquidStack being compared (LiquidStack.java:6, `public class LiquidStack implements Comparable<LiquidStack>`): a Dictionary {\"liquid\": <name>, \"amount\": <float>} (the N2457 Dictionary model -- liquid is the content name, amount is a real float). Missing keys fall back to \"\" / 0.0 (the N2457/N2496 missing-key model); the frame carries a valid stack.",
+      "tests": [
+        "test_c08_liquid_stack_equals_registration",
+        "test_all_c08_liquid_stack_equals_input_evidence_is_exact",
+        "test_liquid_stack_equals_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_equals"
+      ],
+      "runtime_proof": "/root/C08LiquidStackEqualsProof"
+    },
+    "source_liquid_stack_equals_state_input.other": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_equals_state",
+      "godot_symbol": "source_liquid_stack_equals_state_input.other",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.equals(LiquidStack)",
+      "java_expr": "    public boolean equals(LiquidStack other){",
+      "rule": "The stack to compare against (LiquidStack.java:33, `public boolean equals(LiquidStack other){`): a Dictionary for another stack, null, or any other type -- null and non-Dictionary values are never equal.",
+      "tests": [
+        "test_c08_liquid_stack_equals_registration",
+        "test_all_c08_liquid_stack_equals_input_evidence_is_exact",
+        "test_liquid_stack_equals_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_equals"
+      ],
+      "runtime_proof": "/root/C08LiquidStackEqualsProof"
+    },
+    "source_liquid_stack_equals_state_result.equals": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_equals_state",
+      "godot_symbol": "source_liquid_stack_equals_state_result.equals",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.equals(LiquidStack)",
+      "java_expr": "        return other != null && other.liquid == liquid && other.amount == amount;",
+      "rule": "Whether the two stacks are equal (LiquidStack.java:33-35): same liquid (by content name, the data-frame equivalent of Java reference identity) and same amount (plain float ==: NaN != NaN, -0.0 == 0.0).",
+      "tests": [
+        "test_c08_liquid_stack_equals_registration",
+        "test_all_c08_liquid_stack_equals_input_evidence_is_exact",
+        "test_liquid_stack_equals_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_equals"
+      ],
+      "runtime_proof": "/root/C08LiquidStackEqualsProof"
     }
   },
   "version": 1

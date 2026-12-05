@@ -372,6 +372,126 @@ static func source_liquid_to_string_state(localized_name: String) -> Dictionary:
 static func source_status_effect_to_string_state(localized_name: String) -> Dictionary:
 	return {"to_string": localized_name}
 
+# ItemStack.copy() (N2585, ItemStack.java:31-33):
+#     public ItemStack copy(){
+#         return new ItemStack(item, amount);
+#     }
+# A pure function that builds a NEW stack from the
+# same item and amount -- in the data frame, a fresh
+# top-level Dictionary {"item": <name>, "amount":
+# <int>} built from the input stack's two fields
+# (the N2457/N2498 Dictionary model: item is the
+# content name, amount is a real int). The item and
+# amount are values, not references, so the fresh
+# Dictionary is a full copy in observable terms (the
+# shared Item reference of Java `new ItemStack(item,
+# amount)` is unobservable: content is unique by
+# name). First of the four N2585 bundled stack
+# methods, after the N2584 toString family.
+# TRAP (ctor guard not modeled): the ItemStack ctor
+# null-guard (ItemStack.java:14, item null ->
+# Items.copper) does NOT fire in the copy frame --
+# the input is a valid stack, so the guard is never
+# modeled here. TRAP (int, not float): Dictionary
+# equality in Godot 4 is type-strict -- the amount
+# is a real int. This function ports ONLY copy: it
+# does not touch equals(Object) (ItemStack.java:
+# 77-79, a different method).
+static func source_item_stack_copy_state(stack: Dictionary) -> Dictionary:
+	var copy: Dictionary = {
+		"item": stack.get("item", ""),
+		"amount": int(stack.get("amount", 0)),
+	}
+	return {"copy": copy}
+
+# ItemStack.equals(ItemStack) (N2585, ItemStack.java:35-37):
+#     public boolean equals(ItemStack other){
+#         return other != null && other.item == item && other.amount == amount;
+#     }
+# A pure predicate: the item compared by identity
+# in Java, by content name in the data frame
+# (content is unique by name), and the amount by
+# int ==. The type guard comes first (the N2457
+# precedent): a null or non-Dictionary other is
+# never equal, because `==` against a
+# non-Dictionary is an invalid operation in
+# GDScript. Second of the four N2585 bundled stack
+# methods, after ItemStack.copy (Java order).
+# TRAP (typed overload only): equals(Object)
+# (ItemStack.java:77-79, with a `this == o`
+# shortcut) is a DIFFERENT method -- it is NOT
+# ported here, and the shortcut is not modeled:
+# GDScript has no reference-identity operator for
+# Dictionary, and the shortcut is unobservable
+# anyway (the field comparison returns true for a
+# stack compared with itself). This function ports
+# ONLY the typed overload.
+static func source_item_stack_equals_state(stack: Dictionary, other: Variant) -> Dictionary:
+	if not (other is Dictionary):
+		return {"equals": false}
+	var other_stack: Dictionary = other
+	return {"equals": stack.get("item", "") == other_stack.get("item", "") and int(stack.get("amount", 0)) == int(other_stack.get("amount", 0))}
+
+# LiquidStack.copy() (N2585, LiquidStack.java:29-31):
+#     public LiquidStack copy(){
+#         return new LiquidStack(liquid, amount);
+#     }
+# A pure function that builds a NEW stack from the
+# same liquid and amount -- in the data frame, a
+# fresh top-level Dictionary {"liquid": <name>,
+# "amount": <float>} built from the input stack's
+# two fields (the N2457/N2498 Dictionary model:
+# liquid is the content name, amount is a real
+# float). The liquid and amount are values, not
+# references, so the fresh Dictionary is a full copy
+# in observable terms (the shared Liquid reference
+# of Java `new LiquidStack(liquid, amount)` is
+# unobservable: content is unique by name). Third
+# of the four N2585 bundled stack methods, after
+# ItemStack.equals (Java order: ItemStack before
+# LiquidStack, item < liquid).
+# TRAP (float, not int): Dictionary equality in
+# Godot 4 is type-strict -- the amount is a real
+# float. This function ports ONLY copy: it does not
+# touch equals(Object) (LiquidStack.java:67-71, a
+# different method).
+static func source_liquid_stack_copy_state(stack: Dictionary) -> Dictionary:
+	var copy: Dictionary = {
+		"liquid": stack.get("liquid", ""),
+		"amount": float(stack.get("amount", 0.0)),
+	}
+	return {"copy": copy}
+
+# LiquidStack.equals(LiquidStack) (N2585, LiquidStack.java:33-35):
+#     public boolean equals(LiquidStack other){
+#         return other != null && other.liquid == liquid && other.amount == amount;
+#     }
+# A pure predicate: the liquid compared by identity
+# in Java, by content name in the data frame
+# (content is unique by name), and the amount by
+# plain float `==`. The type guard comes first (the
+# N2457 precedent): a null or non-Dictionary other
+# is never equal, because `==` against a
+# non-Dictionary is an invalid operation in
+# GDScript. Fourth of the four N2585 bundled stack
+# methods, after LiquidStack.copy (Java order) --
+# N2585 closes the stack family. This function
+# ports ONLY the typed overload.
+# TRAP (plain ==, NOT Float.compare): Java `==` on
+# float gives NaN != NaN and -0.0 == 0.0, and GD
+# `==` on float has exactly those semantics -- the
+# N2457 _float_compare helper (Float.compare
+# semantics) is deliberately NOT used here. TRAP
+# (typed overload only): equals(Object)
+# (LiquidStack.java:67-71, with a `this == o`
+# shortcut) is a DIFFERENT method -- it is NOT
+# ported here, and the shortcut is not modeled.
+static func source_liquid_stack_equals_state(stack: Dictionary, other: Variant) -> Dictionary:
+	if not (other is Dictionary):
+		return {"equals": false}
+	var other_stack: Dictionary = other
+	return {"equals": stack.get("liquid", "") == other_stack.get("liquid", "") and float(stack.get("amount", 0.0)) == float(other_stack.get("amount", 0.0))}
+
 # ContentLoader.transformName(String) (N2553, ContentLoader.java:184-186):
 #     public String transformName(String name){
 #         return currentMod == null ? name : currentMod.name + "-" + name;

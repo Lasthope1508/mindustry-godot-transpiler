@@ -399,16 +399,31 @@ def validate_source_catalog(godot_root: Path) -> dict[str, Any]:
             if return_types.get(canonical_owner) != "void":
                 add("implementation_linkage", f"contract {owner}: void return requires an explicit -> void implementation")
         elif "generated_" not in canonical_owner:
-            result_schema = _contract_result_schema_name(canonical_owner, schemas, entry.get("return_keys", []))
-            if result_schema is None:
+            # A bundled contract joins several owners with
+            # "; " (N2581 precedent): each owner has its
+            # own result schema, so a return key is valid
+            # when ANY owner's schema carries it. Check
+            # the union of the tokens' schemas, not the
+            # single schema the joined string happens to
+            # resolve to (the last token). Single-owner
+            # behavior is unchanged: the union is just
+            # that owner's own schema.
+            result_schemas = []
+            for token in owner_tokens:
+                token_schema = _contract_result_schema_name(token, schemas, entry.get("return_keys", []))
+                if token_schema is not None and token_schema not in result_schemas:
+                    result_schemas.append(token_schema)
+            if not result_schemas:
                 return_schema_diagnostics["missing_result_schema_contracts"].append(owner)
                 add("return_schema_linkage", f"contract {owner}: result schema not registered")
             else:
-                result_keys = schemas[result_schema].get("keys", {})
+                result_keys = set()
+                for schema_name in result_schemas:
+                    result_keys |= set(schemas[schema_name].get("keys", {}))
                 for key in entry.get("return_keys", []):
                     if key not in result_keys:
                         return_schema_diagnostics["unknown_return_keys"].append(f"{owner}:{key}")
-                        add("return_schema_linkage", f"contract {owner}: return key not in {result_schema}: {key}")
+                        add("return_schema_linkage", f"contract {owner}: return key not in {', '.join(result_schemas)}: {key}")
 
         if not owner_tokens or any(
             token not in discovered_owners for token in owner_tokens

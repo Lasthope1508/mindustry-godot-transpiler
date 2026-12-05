@@ -85830,6 +85830,179 @@
       ],
       "runtime_proof": "/root/C08ItemToStringProof; /root/C08LiquidToStringProof; /root/C08StatusEffectToStringProof",
       "rule": "Source-backed Item.toString() state from Item.java.; Source-backed Liquid.toString() state from Liquid.java.; Source-backed StatusEffect.toString() state from StatusEffect.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_stack_copy_state": {
+      "status": "active",
+      "source_slice": "N2585",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "source_method": "ItemStack.copy()",
+      "params": [
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_item_stack_copy_state_input.stack"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy"
+      ],
+      "tests": [
+        "test_c08_item_stack_copy_registration",
+        "test_all_c08_item_stack_copy_input_evidence_is_exact",
+        "test_item_stack_copy_state",
+        "test_reference_graph_and_actual_c08_item_stack_copy"
+      ],
+      "runtime_proof": "/root/C08ItemStackCopyProof",
+      "rule": "Source-backed ItemStack.copy() state from ItemStack.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_stack_equals_state": {
+      "status": "active",
+      "source_slice": "N2585",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "source_method": "ItemStack.equals(ItemStack)",
+      "params": [
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_item_stack_equals_state_input.stack"
+        },
+        {
+          "name": "other",
+          "type": "Variant",
+          "schema": "source_item_stack_equals_state_input.other"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "equals"
+      ],
+      "tests": [
+        "test_c08_item_stack_equals_registration",
+        "test_all_c08_item_stack_equals_input_evidence_is_exact",
+        "test_item_stack_equals_state",
+        "test_reference_graph_and_actual_c08_item_stack_equals"
+      ],
+      "runtime_proof": "/root/C08ItemStackEqualsProof",
+      "rule": "Source-backed ItemStack.equals(ItemStack) state from ItemStack.java."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_stack_copy_state": {
+      "status": "active",
+      "source_slice": "N2585",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "source_method": "LiquidStack.copy()",
+      "params": [
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_liquid_stack_copy_state_input.stack"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy"
+      ],
+      "tests": [
+        "test_c08_liquid_stack_copy_registration",
+        "test_all_c08_liquid_stack_copy_input_evidence_is_exact",
+        "test_liquid_stack_copy_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_copy"
+      ],
+      "runtime_proof": "/root/C08LiquidStackCopyProof",
+      "rule": "Source-backed LiquidStack.copy() state from LiquidStack.java."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_stack_equals_state": {
+      "status": "active",
+      "source_slice": "N2585",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "source_method": "LiquidStack.equals(LiquidStack)",
+      "params": [
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_liquid_stack_equals_state_input.stack"
+        },
+        {
+          "name": "other",
+          "type": "Variant",
+          "schema": "source_liquid_stack_equals_state_input.other"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "equals"
+      ],
+      "tests": [
+        "test_c08_liquid_stack_equals_registration",
+        "test_all_c08_liquid_stack_equals_input_evidence_is_exact",
+        "test_liquid_stack_equals_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_equals"
+      ],
+      "runtime_proof": "/root/C08LiquidStackEqualsProof",
+      "rule": "Source-backed LiquidStack.equals(LiquidStack) state from LiquidStack.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_stack_copy_state; SourceContentRegistryRuntimeState.source_item_stack_equals_state; SourceContentRegistryRuntimeState.source_liquid_stack_copy_state; SourceContentRegistryRuntimeState.source_liquid_stack_equals_state": {
+      "status": "active",
+      "source_slice": "N2585",
+      "java_source": "core/src/mindustry/type/ItemStack.java; core/src/mindustry/type/LiquidStack.java",
+      "source_method": "ItemStack.copy(); ItemStack.equals(ItemStack); LiquidStack.copy(); LiquidStack.equals(LiquidStack)",
+      "params": [
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_item_stack_copy_state_input.stack"
+        },
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_item_stack_equals_state_input.stack"
+        },
+        {
+          "name": "other",
+          "type": "Variant",
+          "schema": "source_item_stack_equals_state_input.other"
+        },
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_liquid_stack_copy_state_input.stack"
+        },
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_liquid_stack_equals_state_input.stack"
+        },
+        {
+          "name": "other",
+          "type": "Variant",
+          "schema": "source_liquid_stack_equals_state_input.other"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy",
+        "equals"
+      ],
+      "tests": [
+        "test_c08_item_stack_copy_registration",
+        "test_all_c08_item_stack_copy_input_evidence_is_exact",
+        "test_item_stack_copy_state",
+        "test_reference_graph_and_actual_c08_item_stack_copy",
+        "test_c08_item_stack_equals_registration",
+        "test_all_c08_item_stack_equals_input_evidence_is_exact",
+        "test_item_stack_equals_state",
+        "test_reference_graph_and_actual_c08_item_stack_equals",
+        "test_c08_liquid_stack_copy_registration",
+        "test_all_c08_liquid_stack_copy_input_evidence_is_exact",
+        "test_liquid_stack_copy_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_copy",
+        "test_c08_liquid_stack_equals_registration",
+        "test_all_c08_liquid_stack_equals_input_evidence_is_exact",
+        "test_liquid_stack_equals_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_equals"
+      ],
+      "runtime_proof": "/root/C08ItemStackCopyProof; /root/C08ItemStackEqualsProof; /root/C08LiquidStackCopyProof; /root/C08LiquidStackEqualsProof",
+      "rule": "Source-backed ItemStack.copy() state from ItemStack.java.; Source-backed ItemStack.equals(ItemStack) state from ItemStack.java.; Source-backed LiquidStack.copy() state from LiquidStack.java.; Source-backed LiquidStack.equals(LiquidStack) state from LiquidStack.java."
     }
   },
   "policy": {
