@@ -27,3 +27,9 @@ Affected integration: **3,377 tests across 17 modules / 34 chunks**, from census
 Latest tested main `89628c04be9c70bc7956a4fa7e2465e8776eab6b` adds only the Map tag-chain and registrations. All five detailed actual Linux PASS records in GOAL are accepted without duplicate Windows proofs. Prior sources and three owned repair blobs are unchanged.
 
 **23 affected tests PASS**, failures/errors/skips0: fifteen new Map static/source/registration checks, path-component ordering, and seven global audit/ledger/API/schema/catalog checks. Full catalog and registered JSON-module validators pass; all 113 canonical JSON blobs equal current main. Census is7,535; this delta is not a full7,535 gate claim. Original full7,511, N2588 affected3,377, and native156 evidence retain their original snapshots. Frozen context, selection, results and drivers are appended to the archive without modifying previous members. No new slice/method credit.
+
+## N2590 delta integration
+
+Latest tested main `c8a0c01dfb1d10f64938ec5ff976c3c9fbe79364` adds only the Map steam family and registrations. All nine detailed actual Linux Map PASS records in GOAL are accepted without duplicate Windows proofs. Prior sources and three owned repair blobs are unchanged.
+
+**35 affected tests PASS**, failures/errors/skips0: twenty-seven Map static/source/registration checks, including the unchanged tag-chain dependencies, path-component ordering, and seven global audit/ledger/API/schema/catalog checks. Full catalog and registered JSON-module validators pass; all 113 canonical JSON blobs equal current main. Census is7,551; this delta is not a full7,551 gate claim. Original full7,511, N2588 affected3,377, and native156 evidence retain their original snapshots. Frozen context, selection, results and drivers are appended to the archive without modifying previous members. No new slice/method credit.

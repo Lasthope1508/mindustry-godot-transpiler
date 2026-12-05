@@ -149,3 +149,5 @@ Canonical audit ordering and C05 fixture setup are repaired without new source-m
 Windows baseline repair integration preserves main `b37c506005b20cbbb1e4d29ce099e3164467cafd`; affected3377/17modules PASS with failures/errors/skips0. Original full7511 and native156 retain their original snapshots. No new method/slice credit; N2588 actual Linux PASS accepted without duplicate Windows proof. See repair report.
 
 Baseline repair now preserves N2589 main `89628c04be9c70bc7956a4fa7e2465e8776eab6b`: delta23 PASS plus catalog/JSON checks; five Linux Map proofs accepted without duplication. Prior full7511/integration3377/native156 keep their original snapshots. See baseline repair report.
+
+Baseline repair now preserves N2590 main `c8a0c01dfb1d10f64938ec5ff976c3c9fbe79364`: delta35 PASS plus catalog/JSON checks; nine Linux Map proofs accepted without duplication. Prior full7511/integration3377/native156 keep their original snapshots. See baseline repair report.

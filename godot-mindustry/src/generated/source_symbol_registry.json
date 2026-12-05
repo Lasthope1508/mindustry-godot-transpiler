@@ -197083,6 +197083,150 @@
         "test_reference_graph_and_actual_c08_map_has_tag"
       ],
       "runtime_proof": "/root/C08MapHasTagProof"
+    },
+    "source_map_get_steam_id_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_get_steam_id_state",
+      "godot_symbol": "source_map_get_steam_id_state_input.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.getSteamID()",
+      "java_expr": "    public final StringMap tags;",
+      "rule": "The map tags (Map.java:24, `public final StringMap tags;`): a StringMap of String values -- the GD frame carries it as a Dictionary with real String values (Dictionary Godot type-strict).",
+      "tests": [
+        "test_c08_map_get_steam_id_registration",
+        "test_all_c08_map_get_steam_id_input_evidence_is_exact",
+        "test_map_get_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_get_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapGetSteamIDProof"
+    },
+    "source_map_get_steam_id_state_result.steam_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_get_steam_id_state",
+      "godot_symbol": "source_map_get_steam_id_state_result.steam_id",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.getSteamID()",
+      "java_expr": "        return tags.get(\"steamid\");",
+      "rule": "The Steam workshop ID (Map.java:161-163, `return tags.get(\"steamid\");`): the raw \"steamid\" tag value, or null when the key is absent (Java StringMap.get returns null; GD Dictionary.get returns null the same way -- no hasTag guard, no \"Unknown\" fallback).",
+      "tests": [
+        "test_c08_map_get_steam_id_registration",
+        "test_all_c08_map_get_steam_id_input_evidence_is_exact",
+        "test_map_get_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_get_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapGetSteamIDProof"
+    },
+    "source_map_steam_title_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_steam_title_state",
+      "godot_symbol": "source_map_steam_title_state_input.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.steamTitle()",
+      "java_expr": "    public final StringMap tags;",
+      "rule": "The map tags (Map.java:24, `public final StringMap tags;`): a StringMap of String values -- the GD frame carries it as a Dictionary with real String values (Dictionary Godot type-strict).",
+      "tests": [
+        "test_c08_map_steam_title_registration",
+        "test_all_c08_map_steam_title_input_evidence_is_exact",
+        "test_map_steam_title_state",
+        "test_reference_graph_and_actual_c08_map_steam_title"
+      ],
+      "runtime_proof": "/root/C08MapSteamTitleProof"
+    },
+    "source_map_steam_title_state_input.unknown_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_steam_title_state",
+      "godot_symbol": "source_map_steam_title_state_input.unknown_text",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.steamTitle()",
+      "java_expr": "        return hasTag(name) ? tags.get(name) : Core.bundle.get(\"unknown\", \"unknown\");",
+      "rule": "The precomputed fallback text (Map.java:153, `Core.bundle.get(\"unknown\", \"unknown\")`): the bundle VALUE \"Unknown\" (bundle.properties:456) -- NEVER the lowercase bundle KEY \"unknown\" (that is the key passed to Core.bundle.get, not the value it returns).",
+      "tests": [
+        "test_c08_map_steam_title_registration",
+        "test_all_c08_map_steam_title_input_evidence_is_exact",
+        "test_map_steam_title_state",
+        "test_reference_graph_and_actual_c08_map_steam_title"
+      ],
+      "runtime_proof": "/root/C08MapSteamTitleProof"
+    },
+    "source_map_steam_title_state_result.steam_title": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_steam_title_state",
+      "godot_symbol": "source_map_steam_title_state_result.steam_title",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.steamTitle()",
+      "java_expr": "        return name();",
+      "rule": "The Steam publish title (Map.java:192-194, `return name();`): the map display name -- the \"name\" tag value, or the precomputed \"Unknown\" when the tag is missing, empty or whitespace-only (via name(), Map.java:128-130, N2589).",
+      "tests": [
+        "test_c08_map_steam_title_registration",
+        "test_all_c08_map_steam_title_input_evidence_is_exact",
+        "test_map_steam_title_state",
+        "test_reference_graph_and_actual_c08_map_steam_title"
+      ],
+      "runtime_proof": "/root/C08MapSteamTitleProof"
+    },
+    "source_map_steam_description_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_steam_description_state",
+      "godot_symbol": "source_map_steam_description_state_input.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.steamDescription()",
+      "java_expr": "    public final StringMap tags;",
+      "rule": "The map tags (Map.java:24, `public final StringMap tags;`): a StringMap of String values -- the GD frame carries it as a Dictionary with real String values (Dictionary Godot type-strict).",
+      "tests": [
+        "test_c08_map_steam_description_registration",
+        "test_all_c08_map_steam_description_input_evidence_is_exact",
+        "test_map_steam_description_state",
+        "test_reference_graph_and_actual_c08_map_steam_description"
+      ],
+      "runtime_proof": "/root/C08MapSteamDescriptionProof"
+    },
+    "source_map_steam_description_state_input.unknown_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_steam_description_state",
+      "godot_symbol": "source_map_steam_description_state_input.unknown_text",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.steamDescription()",
+      "java_expr": "        return hasTag(name) ? tags.get(name) : Core.bundle.get(\"unknown\", \"unknown\");",
+      "rule": "The precomputed fallback text (Map.java:153, `Core.bundle.get(\"unknown\", \"unknown\")`): the bundle VALUE \"Unknown\" (bundle.properties:456) -- NEVER the lowercase bundle KEY \"unknown\" (that is the key passed to Core.bundle.get, not the value it returns).",
+      "tests": [
+        "test_c08_map_steam_description_registration",
+        "test_all_c08_map_steam_description_input_evidence_is_exact",
+        "test_map_steam_description_state",
+        "test_reference_graph_and_actual_c08_map_steam_description"
+      ],
+      "runtime_proof": "/root/C08MapSteamDescriptionProof"
+    },
+    "source_map_steam_description_state_result.steam_description": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_steam_description_state",
+      "godot_symbol": "source_map_steam_description_state_result.steam_description",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.steamDescription()",
+      "java_expr": "        return description();",
+      "rule": "The Steam publish description (Map.java:197-199, `return description();`): the map description -- the \"description\" tag value, or the precomputed \"Unknown\" when the tag is missing, empty or whitespace-only (via description(), Map.java:136-138, N2589).",
+      "tests": [
+        "test_c08_map_steam_description_registration",
+        "test_all_c08_map_steam_description_input_evidence_is_exact",
+        "test_map_steam_description_state",
+        "test_reference_graph_and_actual_c08_map_steam_description"
+      ],
+      "runtime_proof": "/root/C08MapSteamDescriptionProof"
+    },
+    "source_map_steam_tag_state_result.steam_tag": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_steam_tag_state",
+      "godot_symbol": "source_map_steam_tag_state_result.steam_tag",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.steamTag()",
+      "java_expr": "        return \"map\";",
+      "rule": "The Steam publish tag (Map.java:202-204, `return \"map\";`): the constant \"map\", a trivial-default (the Steam publish tag is always \"map\"), a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_map_steam_tag_registration",
+        "test_all_c08_map_steam_tag_input_evidence_is_exact",
+        "test_map_steam_tag_state",
+        "test_reference_graph_and_actual_c08_map_steam_tag"
+      ],
+      "runtime_proof": "/root/C08MapSteamTagProof"
     }
   },
   "version": 1

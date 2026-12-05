@@ -63,5 +63,19 @@
     "full_census": 7535,
     "prior_full_tests": 7511,
     "prior_integration_tests": 3377
+  },
+  "integration_n2590_delta": {
+    "main": "c8a0c01dfb1d10f64938ec5ff976c3c9fbe79364",
+    "tests": 35,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "canonical_json_blobs_equal_main": 113,
+    "frozen_files": 6309,
+    "linux_proofs_accepted": 9,
+    "own_code_blobs_unchanged": true,
+    "full_census": 7551,
+    "prior_full_tests": 7511,
+    "prior_integration_tests": 3377
   }
 }
