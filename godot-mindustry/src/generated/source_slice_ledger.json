@@ -125844,6 +125844,77 @@
         "Map.steamTag() is a trivial-default constant (`return \"map\";`) -- the GD function takes no params (the N2486/N2422 zero-param precedent) and the proof pins the constant \"map\" as a real String (TYPE_STRING). Do not invent an input for it.",
         "The constant \"map\" is the Steam publish tag (Publishable.steamTag, Map.java:202-204) -- not a tags key, not a fallback. It does not read the tags Dictionary at all."
       ]
+    },
+    "N2591": {
+      "status": "done",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java; core/src/mindustry/maps/filters/BlendFilter.java; core/src/mindustry/maps/filters/DistortFilter.java; core/src/mindustry/maps/filters/MedianFilter.java; core/src/mindustry/maps/filters/OreMedianFilter.java",
+      "java_class": "mindustry.maps.filters.GenerateFilter; mindustry.maps.filters.BlendFilter; mindustry.maps.filters.DistortFilter; mindustry.maps.filters.MedianFilter; mindustry.maps.filters.OreMedianFilter",
+      "java_method": "GenerateFilter.isBuffered(); BlendFilter.isBuffered(); DistortFilter.isBuffered(); MedianFilter.isBuffered(); OreMedianFilter.isBuffered()",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_is_buffered_state; SourceGenerateFilterState.source_blend_filter_is_buffered_state; SourceGenerateFilterState.source_distort_filter_is_buffered_state; SourceGenerateFilterState.source_median_filter_is_buffered_state; SourceGenerateFilterState.source_ore_median_filter_is_buffered_state",
+      "exact_exprs": [
+        "    public boolean isBuffered(){",
+        "        return false;",
+        "public abstract class GenerateFilter implements Cloneable, Serializable{",
+        "        return true;",
+        "public class BlendFilter extends GenerateFilter{",
+        "public class DistortFilter extends GenerateFilter{",
+        "public class MedianFilter extends GenerateFilter{",
+        "public class OreMedianFilter extends GenerateFilter{"
+      ],
+      "source_symbols": [
+        "source_generate_filter_is_buffered_state_result.is_buffered",
+        "source_blend_filter_is_buffered_state_result.is_buffered",
+        "source_distort_filter_is_buffered_state_result.is_buffered",
+        "source_median_filter_is_buffered_state_result.is_buffered",
+        "source_ore_median_filter_is_buffered_state_result.is_buffered"
+      ],
+      "tests": [
+        "test_c08_generate_filter_is_buffered_registration",
+        "test_all_c08_generate_filter_is_buffered_input_evidence_is_exact",
+        "test_generate_filter_is_buffered_state",
+        "test_reference_graph_and_actual_c08_generate_filter_is_buffered",
+        "test_c08_blend_filter_is_buffered_registration",
+        "test_all_c08_blend_filter_is_buffered_input_evidence_is_exact",
+        "test_blend_filter_is_buffered_state",
+        "test_reference_graph_and_actual_c08_blend_filter_is_buffered",
+        "test_c08_distort_filter_is_buffered_registration",
+        "test_all_c08_distort_filter_is_buffered_input_evidence_is_exact",
+        "test_distort_filter_is_buffered_state",
+        "test_reference_graph_and_actual_c08_distort_filter_is_buffered",
+        "test_c08_median_filter_is_buffered_registration",
+        "test_all_c08_median_filter_is_buffered_input_evidence_is_exact",
+        "test_median_filter_is_buffered_state",
+        "test_reference_graph_and_actual_c08_median_filter_is_buffered",
+        "test_c08_ore_median_filter_is_buffered_registration",
+        "test_all_c08_ore_median_filter_is_buffered_input_evidence_is_exact",
+        "test_ore_median_filter_is_buffered_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_is_buffered"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterIsBufferedProof; /root/C08BlendFilterIsBufferedProof; /root/C08DistortFilterIsBufferedProof; /root/C08MedianFilterIsBufferedProof; /root/C08OreMedianFilterIsBufferedProof",
+      "deferred_exprs": [
+        "GenerateFilter.isBuffered() Windows Godot proof -- debt in GOAL.md section 5: the N2591 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "GenerateFilter.isBuffered() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `GenerateFilter.isBuffered()` is 0-hit, the decl+return pair is empty (no slice quotes `public boolean isBuffered(){`), the body literal `return false;` is a generic literal shared by many slices, and the registry has 0 `generate_filter_is_buffered` symbols before this slice. No GD function computes the GenerateFilter isBuffered flag yet.",
+        "The other four isBuffered methods of the N2591 bundle (BlendFilter, DistortFilter, MedianFilter, OreMedianFilter) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the GenerateFilter isBuffered flag.",
+        "GenerateFilter.isBuffered() is a trivial-default constant (`return false;`) -- the GD function takes no params (the N2486/N2422 zero-param precedent) and the proof pins the constant false as a real bool (TYPE_BOOL). Do not invent an input for it.",
+        "The base default is false: a filter needs no read/write buffer unless it overrides isBuffered() (GenerateFilter.java:97-99); isBuffered() is read by GenerateFilter.apply() (GenerateFilter.java:22) to choose the buffered path -- a call-site, not a twin; apply() is NOT ported here.",
+        "BlendFilter.isBuffered() Windows Godot proof -- debt in GOAL.md section 5: the N2591 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "BlendFilter.isBuffered() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `BlendFilter.isBuffered()` is 0-hit, the decl+return pair is empty (no slice quotes `public boolean isBuffered(){`), the body literal `return true;` is a generic literal shared by many slices, and the registry has 0 `blend_filter_is_buffered` symbols before this slice. No GD function computes the BlendFilter isBuffered flag yet.",
+        "The other four isBuffered methods of the N2591 bundle (GenerateFilter, DistortFilter, MedianFilter, OreMedianFilter) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the BlendFilter isBuffered flag.",
+        "BlendFilter.isBuffered() is a trivial-default constant (`return true;`) -- the GD function takes no params (the N2486/N2422 zero-param precedent) and the proof pins the constant true as a real bool (TYPE_BOOL). Do not invent an input for it.",
+        "The override returns true: this filter needs a read/write buffer (e.g. not a 1:1 tile mapping) -- see the base doc at GenerateFilter.java:96.",
+        "DistortFilter.isBuffered() Windows Godot proof -- debt in GOAL.md section 5: the N2591 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "DistortFilter.isBuffered() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `DistortFilter.isBuffered()` is 0-hit, the decl+return pair is empty (no slice quotes `public boolean isBuffered(){`), the body literal `return true;` is a generic literal shared by many slices, and the registry has 0 `distort_filter_is_buffered` symbols before this slice. No GD function computes the DistortFilter isBuffered flag yet.",
+        "The other four isBuffered methods of the N2591 bundle (GenerateFilter, BlendFilter, MedianFilter, OreMedianFilter) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the DistortFilter isBuffered flag.",
+        "DistortFilter.isBuffered() is a trivial-default constant (`return true;`) -- the GD function takes no params (the N2486/N2422 zero-param precedent) and the proof pins the constant true as a real bool (TYPE_BOOL). Do not invent an input for it.",
+        "MedianFilter.isBuffered() Windows Godot proof -- debt in GOAL.md section 5: the N2591 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "MedianFilter.isBuffered() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `MedianFilter.isBuffered()` is 0-hit, the decl+return pair is empty (no slice quotes `public boolean isBuffered(){`), the body literal `return true;` is a generic literal shared by many slices, and the registry has 0 `median_filter_is_buffered` symbols before this slice. No GD function computes the MedianFilter isBuffered flag yet.",
+        "The other four isBuffered methods of the N2591 bundle (GenerateFilter, BlendFilter, DistortFilter, OreMedianFilter) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the MedianFilter isBuffered flag.",
+        "MedianFilter.isBuffered() is a trivial-default constant (`return true;`) -- the GD function takes no params (the N2486/N2422 zero-param precedent) and the proof pins the constant true as a real bool (TYPE_BOOL). Do not invent an input for it.",
+        "OreMedianFilter.isBuffered() Windows Godot proof -- debt in GOAL.md section 5: the N2591 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "OreMedianFilter.isBuffered() is CLEAN, verified by the main thread (2026-12-05), no twin-register needed: java_method `OreMedianFilter.isBuffered()` is 0-hit, the decl+return pair is empty (no slice quotes `public boolean isBuffered(){`), the body literal `return true;` is a generic literal shared by many slices, and the registry has 0 `ore_median_filter_is_buffered` symbols before this slice. No GD function computes the OreMedianFilter isBuffered flag yet.",
+        "The other four isBuffered methods of the N2591 bundle (GenerateFilter, BlendFilter, DistortFilter, MedianFilter) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the OreMedianFilter isBuffered flag.",
+        "OreMedianFilter.isBuffered() is a trivial-default constant (`return true;`) -- the GD function takes no params (the N2486/N2422 zero-param precedent) and the proof pins the constant true as a real bool (TYPE_BOOL). Do not invent an input for it."
+      ]
     }
   },
   "version": 1

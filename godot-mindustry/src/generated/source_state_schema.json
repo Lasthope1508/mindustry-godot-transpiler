@@ -270551,6 +270551,101 @@
       },
       "runtime_proof": "/root/C08MapSteamTagProof",
       "rule": "Source-backed Map.steamTag() state from Map.java."
+    },
+    "source_generate_filter_is_buffered_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_is_buffered_state",
+      "source_slice": "N2591",
+      "keys": {
+        "is_buffered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return false;",
+          "rule": "Whether this filter needs a read/write buffer (GenerateFilter.java:97-99, `return false;`): false exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_is_buffered_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterIsBufferedProof",
+      "rule": "Source-backed GenerateFilter.isBuffered() state from GenerateFilter.java."
+    },
+    "source_blend_filter_is_buffered_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_blend_filter_is_buffered_state",
+      "source_slice": "N2591",
+      "keys": {
+        "is_buffered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "        return true;",
+          "rule": "Whether this filter needs a read/write buffer (BlendFilter.java:24-26, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_is_buffered_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlendFilterIsBufferedProof",
+      "rule": "Source-backed BlendFilter.isBuffered() state from BlendFilter.java."
+    },
+    "source_distort_filter_is_buffered_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_distort_filter_is_buffered_state",
+      "source_slice": "N2591",
+      "keys": {
+        "is_buffered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        return true;",
+          "rule": "Whether this filter needs a read/write buffer (DistortFilter.java:19-21, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_is_buffered_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DistortFilterIsBufferedProof",
+      "rule": "Source-backed DistortFilter.isBuffered() state from DistortFilter.java."
+    },
+    "source_median_filter_is_buffered_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_median_filter_is_buffered_state",
+      "source_slice": "N2591",
+      "keys": {
+        "is_buffered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        return true;",
+          "rule": "Whether this filter needs a read/write buffer (MedianFilter.java:26-28, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_is_buffered_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MedianFilterIsBufferedProof",
+      "rule": "Source-backed MedianFilter.isBuffered() state from MedianFilter.java."
+    },
+    "source_ore_median_filter_is_buffered_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_ore_median_filter_is_buffered_state",
+      "source_slice": "N2591",
+      "keys": {
+        "is_buffered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        return true;",
+          "rule": "Whether this filter needs a read/write buffer (OreMedianFilter.java:26-28, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_is_buffered_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08OreMedianFilterIsBufferedProof",
+      "rule": "Source-backed OreMedianFilter.isBuffered() state from OreMedianFilter.java."
     }
   },
   "version": 1
