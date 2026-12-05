@@ -197228,6 +197228,86 @@
       ],
       "runtime_proof": "/root/C08MapSteamTagProof"
     },
+    "source_generate_filter_is_buffered_state_result.is_buffered": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_is_buffered_state",
+      "godot_symbol": "source_generate_filter_is_buffered_state_result.is_buffered",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.isBuffered()",
+      "java_expr": "        return false;",
+      "rule": "Whether this filter needs a read/write buffer (GenerateFilter.java:97-99, `return false;`): false exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+      "tests": [
+        "test_c08_generate_filter_is_buffered_registration",
+        "test_all_c08_generate_filter_is_buffered_input_evidence_is_exact",
+        "test_generate_filter_is_buffered_state",
+        "test_reference_graph_and_actual_c08_generate_filter_is_buffered"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterIsBufferedProof"
+    },
+    "source_blend_filter_is_buffered_state_result.is_buffered": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_blend_filter_is_buffered_state",
+      "godot_symbol": "source_blend_filter_is_buffered_state_result.is_buffered",
+      "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+      "java_method": "BlendFilter.isBuffered()",
+      "java_expr": "        return true;",
+      "rule": "Whether this filter needs a read/write buffer (BlendFilter.java:24-26, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+      "tests": [
+        "test_c08_blend_filter_is_buffered_registration",
+        "test_all_c08_blend_filter_is_buffered_input_evidence_is_exact",
+        "test_blend_filter_is_buffered_state",
+        "test_reference_graph_and_actual_c08_blend_filter_is_buffered"
+      ],
+      "runtime_proof": "/root/C08BlendFilterIsBufferedProof"
+    },
+    "source_distort_filter_is_buffered_state_result.is_buffered": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_is_buffered_state",
+      "godot_symbol": "source_distort_filter_is_buffered_state_result.is_buffered",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.isBuffered()",
+      "java_expr": "        return true;",
+      "rule": "Whether this filter needs a read/write buffer (DistortFilter.java:19-21, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+      "tests": [
+        "test_c08_distort_filter_is_buffered_registration",
+        "test_all_c08_distort_filter_is_buffered_input_evidence_is_exact",
+        "test_distort_filter_is_buffered_state",
+        "test_reference_graph_and_actual_c08_distort_filter_is_buffered"
+      ],
+      "runtime_proof": "/root/C08DistortFilterIsBufferedProof"
+    },
+    "source_median_filter_is_buffered_state_result.is_buffered": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_median_filter_is_buffered_state",
+      "godot_symbol": "source_median_filter_is_buffered_state_result.is_buffered",
+      "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+      "java_method": "MedianFilter.isBuffered()",
+      "java_expr": "        return true;",
+      "rule": "Whether this filter needs a read/write buffer (MedianFilter.java:26-28, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+      "tests": [
+        "test_c08_median_filter_is_buffered_registration",
+        "test_all_c08_median_filter_is_buffered_input_evidence_is_exact",
+        "test_median_filter_is_buffered_state",
+        "test_reference_graph_and_actual_c08_median_filter_is_buffered"
+      ],
+      "runtime_proof": "/root/C08MedianFilterIsBufferedProof"
+    },
+    "source_ore_median_filter_is_buffered_state_result.is_buffered": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_ore_median_filter_is_buffered_state",
+      "godot_symbol": "source_ore_median_filter_is_buffered_state_result.is_buffered",
+      "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+      "java_method": "OreMedianFilter.isBuffered()",
+      "java_expr": "        return true;",
+      "rule": "Whether this filter needs a read/write buffer (OreMedianFilter.java:26-28, `return true;`): true exactly -- a trivial-default, a real bool (TYPE_BOOL), not int 0/1.",
+      "tests": [
+        "test_c08_ore_median_filter_is_buffered_registration",
+        "test_all_c08_ore_median_filter_is_buffered_input_evidence_is_exact",
+        "test_ore_median_filter_is_buffered_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_is_buffered"
+      ],
+      "runtime_proof": "/root/C08OreMedianFilterIsBufferedProof"
+    },
     "source_status_entry_frame.effect.generated_receiver": {
       "status": "source-backed",
       "source_slice": "N3010",

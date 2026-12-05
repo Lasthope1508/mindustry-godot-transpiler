@@ -1,0 +1,16 @@
+{
+  "main": "ba65e3357d9d2fff08d4a26995bbb2c87086de00",
+  "frozen_head": "0b3a97186a0caf03b217c08c35d1a49e3231ecef",
+  "tested_integration_tree": "7bb61cd51e188f4a2f635bfc139aa6fdc177ccf4",
+  "selected_static_tests": 28,
+  "canonical_validators": 6,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "source_unchanged": true,
+  "original_full_gate_base": "832d4b1e9c29688432e0a392bc703790f946ad91",
+  "original_full_gate_tests": 7558,
+  "original_native_gui_flags": 23,
+  "accepted_main_native": "N2591 actual Linux Godot5 scenes /8 keys each; unchanged helpers; no duplicate Windows run",
+  "limit": "Audit/discovery regex excludes static func; explicit fifteen N2591 tests and canonical validators cover the five new helpers. No full7578 or integrated-native execution claim."
+}

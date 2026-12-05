@@ -155,3 +155,5 @@ Baseline repair now preserves N2590 main `c8a0c01dfb1d10f64938ec5ff976c3c9fbe793
 ## Increment N3010
 
 Actual generated StatusEntry ten-field/default allocation and return-self setter binding reuse N3002, zero new method credit. Targeted24, wiring32+250, actual Windows GUI/MCP23 and full7558 PASS, failures/errors/skips0. Existing helper/API/schema remain unchanged. Pools/StatusComp/live status lifecycle is open. See `../reports/2026-12-06-c08-status-entry-generated.md`. Next: generated EntityGroup static-ID binding of N3006 after fresh ownership/source/allocation checks; no N allocated there. Schedule PAUSED; manual gameplay goal remains active.
+
+N3010 integration on main `ba65e3357d9d2fff08d4a26995bbb2c87086de00`: selected28 static +six canonical validators PASS, errors/failures/skips0. Original full7558/native23 evidence remains bound to original base832d4b1e9; accepted N2591 Linux five scenes is unchanged. No full7578/integrated-native claim. Canonical ledger entries2038, zero extra N3010 method credit.
