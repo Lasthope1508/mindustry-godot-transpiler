@@ -556,6 +556,74 @@
       ],
       "runtime_proof": "/root/C08ItemIsHiddenProof; /root/C08LiquidIsHiddenProof; /root/C08StatusEffectIsHiddenProof; /root/C08UnitTypeIsHiddenProof; /root/C08WeatherIsHiddenProof; /root/C08SectorPresetIsHiddenProof; /root/C08PlanetIsHiddenProof"
     },
+    "N2584": {
+      "canonical_ledger": "source_slice_ledger.N2584",
+      "status": "done",
+      "java_source": "core/src/mindustry/type/Item.java; core/src/mindustry/type/Liquid.java; core/src/mindustry/type/StatusEffect.java",
+      "java_method": "Item.toString(); Liquid.toString(); StatusEffect.toString()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_to_string_state; SourceContentRegistryRuntimeState.source_liquid_to_string_state; SourceContentRegistryRuntimeState.source_status_effect_to_string_state",
+      "source_symbols": [
+        "source_item_to_string_state_input.localized_name",
+        "source_item_to_string_state_result.to_string",
+        "source_liquid_to_string_state_input.localized_name",
+        "source_liquid_to_string_state_result.to_string",
+        "source_status_effect_to_string_state_input.localized_name",
+        "source_status_effect_to_string_state_result.to_string"
+      ],
+      "tests": [
+        "test_c08_item_to_string_registration",
+        "test_all_c08_item_to_string_input_evidence_is_exact",
+        "test_item_to_string_state",
+        "test_reference_graph_and_actual_c08_item_to_string",
+        "test_c08_liquid_to_string_registration",
+        "test_all_c08_liquid_to_string_input_evidence_is_exact",
+        "test_liquid_to_string_state",
+        "test_reference_graph_and_actual_c08_liquid_to_string",
+        "test_c08_status_effect_to_string_registration",
+        "test_all_c08_status_effect_to_string_input_evidence_is_exact",
+        "test_status_effect_to_string_state",
+        "test_reference_graph_and_actual_c08_status_effect_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemToStringProof; /root/C08LiquidToStringProof; /root/C08StatusEffectToStringProof"
+    },
+    "N2585": {
+      "canonical_ledger": "source_slice_ledger.N2585",
+      "status": "done",
+      "java_source": "core/src/mindustry/type/ItemStack.java; core/src/mindustry/type/LiquidStack.java",
+      "java_method": "ItemStack.copy(); ItemStack.equals(ItemStack); LiquidStack.copy(); LiquidStack.equals(LiquidStack)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_copy_state; SourceContentRegistryRuntimeState.source_item_stack_equals_state; SourceContentRegistryRuntimeState.source_liquid_stack_copy_state; SourceContentRegistryRuntimeState.source_liquid_stack_equals_state",
+      "source_symbols": [
+        "source_item_stack_copy_state_input.stack",
+        "source_item_stack_copy_state_result.copy",
+        "source_item_stack_equals_state_input.stack",
+        "source_item_stack_equals_state_input.other",
+        "source_item_stack_equals_state_result.equals",
+        "source_liquid_stack_copy_state_input.stack",
+        "source_liquid_stack_copy_state_result.copy",
+        "source_liquid_stack_equals_state_input.stack",
+        "source_liquid_stack_equals_state_input.other",
+        "source_liquid_stack_equals_state_result.equals"
+      ],
+      "tests": [
+        "test_c08_item_stack_copy_registration",
+        "test_all_c08_item_stack_copy_input_evidence_is_exact",
+        "test_item_stack_copy_state",
+        "test_reference_graph_and_actual_c08_item_stack_copy",
+        "test_c08_item_stack_equals_registration",
+        "test_all_c08_item_stack_equals_input_evidence_is_exact",
+        "test_item_stack_equals_state",
+        "test_reference_graph_and_actual_c08_item_stack_equals",
+        "test_c08_liquid_stack_copy_registration",
+        "test_all_c08_liquid_stack_copy_input_evidence_is_exact",
+        "test_liquid_stack_copy_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_copy",
+        "test_c08_liquid_stack_equals_registration",
+        "test_all_c08_liquid_stack_equals_input_evidence_is_exact",
+        "test_liquid_stack_equals_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_equals"
+      ],
+      "runtime_proof": "/root/C08ItemStackCopyProof; /root/C08ItemStackEqualsProof; /root/C08LiquidStackCopyProof; /root/C08LiquidStackEqualsProof"
+    },
     "N779": {
       "canonical_ledger": "source_slice_ledger.N779",
       "status": "done",

@@ -35,7 +35,7 @@ The ZIP retains exact source hashes, module selection and all raw logs.
 
 ## Launch-mode clarification — 2026-12-05
 
-The original editor_run evidence was Windows headless, despite its GUI metadata label. Actual engine PASS remains valid; original archives are unchanged. Fresh visible native GUI/MCP supplementation on the N3008 candidate passes all11 N3007 flags, errors empty. See [mode correction](2026-12-05-windows-native-mode-correction.md) for exact scope and preserved transcripts.
+The original editor_run evidence was Windows headless, despite its GUI metadata label. Actual engine PASS remains valid; original archives are unchanged. Fresh visible native GUI/MCP supplementation on the N3008 candidate passes all 11 N3007 flags, errors empty. See [mode correction](2026-12-05-windows-native-mode-correction.md) for exact scope and preserved transcripts.
 
 ## Generated-entrypoint follow-up — N3008
 

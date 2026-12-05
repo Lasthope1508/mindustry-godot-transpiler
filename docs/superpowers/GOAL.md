@@ -99,7 +99,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [x] N3005 `C08EntityGroupUseTreeProof` — Windows Godot4.6.2/MCP:11 flags PASS, errors empty. EntityGroup.useTree nullable-reference helper only; generated/live lifecycle deferred. See `reports/2026-12-04-c08-entity-group-use-tree.md`. No mandatory Linux rerun.
 - [x] N3006 `C08EntityGroupIdCounterProof` — Windows Godot4.6.2/MCP:23 flags PASS, errors empty. EntityGroup shared static ID-counter helpers only; generated/live lifecycle deferred. See `reports/2026-12-04-c08-entity-group-id-counter.md`. No mandatory Linux rerun.
 - [x] N3007 `C08AiContentTypesProof` — Windows Godot4.6.2/MCP:11 flags PASS, errors empty. N3007 helper scope; direct generated entrypoints are connected in N3008. Constructors, live callers and lifecycle remain open. See `reports/2026-12-04-c08-ai-content-types.md`. No mandatory Linux rerun.
-- [x] N3008 `C08AiContentTypesGeneratedProof` — actual Windows Godot4.6.2 GUI/MCP11 flags PASS, errors empty; generated UnitCommand/UnitStance entrypoints reuse N3007, zero extra source-method credits. Constructors/lifecycle/live callers remain open. See `reports/2026-12-05-c08-ai-content-types-generated.md` and mode-correction report.
+- [x] N3008 `C08AiContentTypesGeneratedProof` — actual Windows Godot 4.6.2 GUI/MCP: 11 flags PASS, errors empty; generated UnitCommand/UnitStance entrypoints reuse N3007, zero extra source-method credits. Constructors/lifecycle/live callers remain open. See `reports/2026-12-05-c08-ai-content-types-generated.md` and mode-correction report.
 - **Danh sách lịch sử bên dưới:** checkbox và câu "Chưa chạy trên Windows
   Godot" ghi trạng thái Windows tại thời điểm bàn giao, không phải backlog
   kiểm định bắt buộc hiện tại. Không cộng số checkbox trống thành nợ Godot;
@@ -804,6 +804,8 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
   - [ ] N2581 `C08ItemGetContentTypeProof` + `C08LiquidGetContentTypeProof` + `C08StatusEffectGetContentTypeProof` + `C08UnitTypeGetContentTypeProof` + `C08WeatherGetContentTypeProof` — Linux GREEN 2026-12-04 (8 key each). First commit: 2e3e154c.
   - [ ] N2582 `C08SectorPresetGetContentTypeProof` + `C08ErrorContentGetContentTypeProof` + `C08PlanetGetContentTypeProof` — Linux GREEN 2026-12-04 (8 key each). First commit: f00f27bf.
   - [ ] N2583 `C08ItemIsHiddenProof` + `C08LiquidIsHiddenProof` + `C08StatusEffectIsHiddenProof` + `C08UnitTypeIsHiddenProof` + `C08WeatherIsHiddenProof` + `C08SectorPresetIsHiddenProof` + `C08PlanetIsHiddenProof` — Linux GREEN 2026-12-04 (8 key each). First commit: 24121785.
+  - [ ] N2584 `C08ItemToStringProof` + `C08LiquidToStringProof` + `C08StatusEffectToStringProof` — Linux GREEN 2026-12-05 (8 key each). First commit: f170de34.
+  - [ ] N2585 `C08ItemStackCopyProof` + `C08ItemStackEqualsProof` + `C08LiquidStackCopyProof` + `C08LiquidStackEqualsProof` — Linux GREEN 2026-12-05 (8 key each). First commit: bb4bbdc0.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

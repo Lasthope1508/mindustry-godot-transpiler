@@ -26,5 +26,7 @@
   "native_gui_flags": 143,
   "native_gui_errors": 0,
   "timestamp": "2026-12-05T01:12:58.781238+00:00",
-  "limits": "Generated AI noarg content-type entrypoints only; constructors, lifecycle and live callers remain open. Full gate has two pre-existing REDs, not all green."
+  "limits": "Generated AI noarg content-type entrypoints only; constructors, lifecycle and live callers remain open. Full gate has two pre-existing REDs, not all green.",
+  "latest_tested_main": "6e2903ca0c64e5692da4e825e20ef193febf2f32",
+  "integration_summary": "integration-summary.json"
 }
