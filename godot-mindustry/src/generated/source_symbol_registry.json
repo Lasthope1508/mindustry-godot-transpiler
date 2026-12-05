@@ -196827,6 +196827,262 @@
         "test_reference_graph_and_actual_c08_maps_get_shuffle_mode"
       ],
       "runtime_proof": "/root/C08MapsGetShuffleModeProof"
+    },
+    "source_map_name_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_name_state",
+      "godot_symbol": "source_map_name_state_input.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.name()",
+      "java_expr": "    public final StringMap tags;",
+      "rule": "The map tags (Map.java:24, `public final StringMap tags;`): a StringMap of String values -- the GD frame carries it as a Dictionary with real String values (Dictionary Godot type-strict).",
+      "tests": [
+        "test_c08_map_name_registration",
+        "test_all_c08_map_name_input_evidence_is_exact",
+        "test_map_name_state",
+        "test_reference_graph_and_actual_c08_map_name"
+      ],
+      "runtime_proof": "/root/C08MapNameProof"
+    },
+    "source_map_name_state_input.unknown_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_name_state",
+      "godot_symbol": "source_map_name_state_input.unknown_text",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.name()",
+      "java_expr": "        return hasTag(name) ? tags.get(name) : Core.bundle.get(\"unknown\", \"unknown\");",
+      "rule": "The precomputed fallback text (Map.java:153, `Core.bundle.get(\"unknown\", \"unknown\")`): the bundle VALUE \"Unknown\" (bundle.properties:456) -- NEVER the lowercase bundle KEY \"unknown\" (that is the key passed to Core.bundle.get, not the value it returns).",
+      "tests": [
+        "test_c08_map_name_registration",
+        "test_all_c08_map_name_input_evidence_is_exact",
+        "test_map_name_state",
+        "test_reference_graph_and_actual_c08_map_name"
+      ],
+      "runtime_proof": "/root/C08MapNameProof"
+    },
+    "source_map_name_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_name_state",
+      "godot_symbol": "source_map_name_state_result.name",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.name()",
+      "java_expr": "        return tag(\"name\");",
+      "rule": "The map display name (Map.java:128-130, `return tag(\"name\");`): the \"name\" tag value, or the precomputed \"Unknown\" when the tag is missing, empty or whitespace-only.",
+      "tests": [
+        "test_c08_map_name_registration",
+        "test_all_c08_map_name_input_evidence_is_exact",
+        "test_map_name_state",
+        "test_reference_graph_and_actual_c08_map_name"
+      ],
+      "runtime_proof": "/root/C08MapNameProof"
+    },
+    "source_map_author_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_author_state",
+      "godot_symbol": "source_map_author_state_input.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.author()",
+      "java_expr": "    public final StringMap tags;",
+      "rule": "The map tags (Map.java:24, `public final StringMap tags;`): a StringMap of String values -- the GD frame carries it as a Dictionary with real String values (Dictionary Godot type-strict).",
+      "tests": [
+        "test_c08_map_author_registration",
+        "test_all_c08_map_author_input_evidence_is_exact",
+        "test_map_author_state",
+        "test_reference_graph_and_actual_c08_map_author"
+      ],
+      "runtime_proof": "/root/C08MapAuthorProof"
+    },
+    "source_map_author_state_input.unknown_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_author_state",
+      "godot_symbol": "source_map_author_state_input.unknown_text",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.author()",
+      "java_expr": "        return hasTag(name) ? tags.get(name) : Core.bundle.get(\"unknown\", \"unknown\");",
+      "rule": "The precomputed fallback text (Map.java:153, `Core.bundle.get(\"unknown\", \"unknown\")`): the bundle VALUE \"Unknown\" (bundle.properties:456) -- NEVER the lowercase bundle KEY \"unknown\" (that is the key passed to Core.bundle.get, not the value it returns).",
+      "tests": [
+        "test_c08_map_author_registration",
+        "test_all_c08_map_author_input_evidence_is_exact",
+        "test_map_author_state",
+        "test_reference_graph_and_actual_c08_map_author"
+      ],
+      "runtime_proof": "/root/C08MapAuthorProof"
+    },
+    "source_map_author_state_result.author": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_author_state",
+      "godot_symbol": "source_map_author_state_result.author",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.author()",
+      "java_expr": "        return tag(\"author\");",
+      "rule": "The map author (Map.java:132-134, `return tag(\"author\");`): the \"author\" tag value, or the precomputed \"Unknown\" when the tag is missing, empty or whitespace-only.",
+      "tests": [
+        "test_c08_map_author_registration",
+        "test_all_c08_map_author_input_evidence_is_exact",
+        "test_map_author_state",
+        "test_reference_graph_and_actual_c08_map_author"
+      ],
+      "runtime_proof": "/root/C08MapAuthorProof"
+    },
+    "source_map_description_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_description_state",
+      "godot_symbol": "source_map_description_state_input.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.description()",
+      "java_expr": "    public final StringMap tags;",
+      "rule": "The map tags (Map.java:24, `public final StringMap tags;`): a StringMap of String values -- the GD frame carries it as a Dictionary with real String values (Dictionary Godot type-strict).",
+      "tests": [
+        "test_c08_map_description_registration",
+        "test_all_c08_map_description_input_evidence_is_exact",
+        "test_map_description_state",
+        "test_reference_graph_and_actual_c08_map_description"
+      ],
+      "runtime_proof": "/root/C08MapDescriptionProof"
+    },
+    "source_map_description_state_input.unknown_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_description_state",
+      "godot_symbol": "source_map_description_state_input.unknown_text",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.description()",
+      "java_expr": "        return hasTag(name) ? tags.get(name) : Core.bundle.get(\"unknown\", \"unknown\");",
+      "rule": "The precomputed fallback text (Map.java:153, `Core.bundle.get(\"unknown\", \"unknown\")`): the bundle VALUE \"Unknown\" (bundle.properties:456) -- NEVER the lowercase bundle KEY \"unknown\" (that is the key passed to Core.bundle.get, not the value it returns).",
+      "tests": [
+        "test_c08_map_description_registration",
+        "test_all_c08_map_description_input_evidence_is_exact",
+        "test_map_description_state",
+        "test_reference_graph_and_actual_c08_map_description"
+      ],
+      "runtime_proof": "/root/C08MapDescriptionProof"
+    },
+    "source_map_description_state_result.description": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_description_state",
+      "godot_symbol": "source_map_description_state_result.description",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.description()",
+      "java_expr": "        return tag(\"description\");",
+      "rule": "The map description (Map.java:136-138, `return tag(\"description\");`): the \"description\" tag value, or the precomputed \"Unknown\" when the tag is missing, empty or whitespace-only.",
+      "tests": [
+        "test_c08_map_description_registration",
+        "test_all_c08_map_description_input_evidence_is_exact",
+        "test_map_description_state",
+        "test_reference_graph_and_actual_c08_map_description"
+      ],
+      "runtime_proof": "/root/C08MapDescriptionProof"
+    },
+    "source_map_tag_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_tag_state",
+      "godot_symbol": "source_map_tag_state_input.name",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.tag(String)",
+      "java_expr": "    public String tag(String name){",
+      "rule": "The tag lookup key (Map.java:152, `public String tag(String name){`): one of \"name\"/\"author\"/\"description\" (from the D1-D3 delegates) or any other tag key -- the frame passes the key, never the live Map.",
+      "tests": [
+        "test_c08_map_tag_registration",
+        "test_all_c08_map_tag_input_evidence_is_exact",
+        "test_map_tag_state",
+        "test_reference_graph_and_actual_c08_map_tag"
+      ],
+      "runtime_proof": "/root/C08MapTagProof"
+    },
+    "source_map_tag_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_tag_state",
+      "godot_symbol": "source_map_tag_state_input.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.tag(String)",
+      "java_expr": "    public final StringMap tags;",
+      "rule": "The map tags (Map.java:24, `public final StringMap tags;`): a StringMap of String values -- the GD frame carries it as a Dictionary with real String values (Dictionary Godot type-strict).",
+      "tests": [
+        "test_c08_map_tag_registration",
+        "test_all_c08_map_tag_input_evidence_is_exact",
+        "test_map_tag_state",
+        "test_reference_graph_and_actual_c08_map_tag"
+      ],
+      "runtime_proof": "/root/C08MapTagProof"
+    },
+    "source_map_tag_state_input.unknown_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_tag_state",
+      "godot_symbol": "source_map_tag_state_input.unknown_text",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.tag(String)",
+      "java_expr": "        return hasTag(name) ? tags.get(name) : Core.bundle.get(\"unknown\", \"unknown\");",
+      "rule": "The precomputed fallback text (Map.java:153, `Core.bundle.get(\"unknown\", \"unknown\")`): the bundle VALUE \"Unknown\" (bundle.properties:456) -- NEVER the lowercase bundle KEY \"unknown\" (that is the key passed to Core.bundle.get, not the value it returns).",
+      "tests": [
+        "test_c08_map_tag_registration",
+        "test_all_c08_map_tag_input_evidence_is_exact",
+        "test_map_tag_state",
+        "test_reference_graph_and_actual_c08_map_tag"
+      ],
+      "runtime_proof": "/root/C08MapTagProof"
+    },
+    "source_map_tag_state_result.tag": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_tag_state",
+      "godot_symbol": "source_map_tag_state_result.tag",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.tag(String)",
+      "java_expr": "        return hasTag(name) ? tags.get(name) : Core.bundle.get(\"unknown\", \"unknown\");",
+      "rule": "The tag value (Map.java:152-154, `return hasTag(name) ? tags.get(name) : Core.bundle.get(\"unknown\", \"unknown\");`): the value of the given key when hasTag(name) is true, else the precomputed \"Unknown\".",
+      "tests": [
+        "test_c08_map_tag_registration",
+        "test_all_c08_map_tag_input_evidence_is_exact",
+        "test_map_tag_state",
+        "test_reference_graph_and_actual_c08_map_tag"
+      ],
+      "runtime_proof": "/root/C08MapTagProof"
+    },
+    "source_map_has_tag_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_has_tag_state",
+      "godot_symbol": "source_map_has_tag_state_input.name",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.hasTag(String)",
+      "java_expr": "    public boolean hasTag(String name){",
+      "rule": "The tag lookup key (Map.java:156, `public boolean hasTag(String name){`): one of \"name\"/\"author\"/\"description\" (from the D1-D3 delegates via tag()) or any other tag key -- the frame passes the key, never the live Map.",
+      "tests": [
+        "test_c08_map_has_tag_registration",
+        "test_all_c08_map_has_tag_input_evidence_is_exact",
+        "test_map_has_tag_state",
+        "test_reference_graph_and_actual_c08_map_has_tag"
+      ],
+      "runtime_proof": "/root/C08MapHasTagProof"
+    },
+    "source_map_has_tag_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_has_tag_state",
+      "godot_symbol": "source_map_has_tag_state_input.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.hasTag(String)",
+      "java_expr": "    public final StringMap tags;",
+      "rule": "The map tags (Map.java:24, `public final StringMap tags;`): a StringMap of String values -- the GD frame carries it as a Dictionary with real String values (Dictionary Godot type-strict).",
+      "tests": [
+        "test_c08_map_has_tag_registration",
+        "test_all_c08_map_has_tag_input_evidence_is_exact",
+        "test_map_has_tag_state",
+        "test_reference_graph_and_actual_c08_map_has_tag"
+      ],
+      "runtime_proof": "/root/C08MapHasTagProof"
+    },
+    "source_map_has_tag_state_result.has_tag": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_has_tag_state",
+      "godot_symbol": "source_map_has_tag_state_result.has_tag",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.hasTag(String)",
+      "java_expr": "        return tags.containsKey(name) && !tags.get(name).trim().isEmpty();",
+      "rule": "Whether the tag is present and non-empty (Map.java:156-158, `return tags.containsKey(name) && !tags.get(name).trim().isEmpty();`): true exactly when the key exists AND its value is not empty after trimming whitespace from both ends -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_map_has_tag_registration",
+        "test_all_c08_map_has_tag_input_evidence_is_exact",
+        "test_map_has_tag_state",
+        "test_reference_graph_and_actual_c08_map_has_tag"
+      ],
+      "runtime_proof": "/root/C08MapHasTagProof"
     }
   },
   "version": 1
