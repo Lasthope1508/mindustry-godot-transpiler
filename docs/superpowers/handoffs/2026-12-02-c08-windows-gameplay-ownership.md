@@ -129,3 +129,9 @@ UnitCommand/UnitStance.getContentType exact qualified enum-return helpers implem
 N3007 integration preserves refreshed main `582e0b07de07752ca6871871eec33a838e187f82`.
 Affected rerun: 3504 tests; only the two existing baseline REDs, zero
 errors/skips/new failures. Exact contexts and totals are in the N3007 report.
+
+## Increment N3008
+
+Two real generated AI entrypoints wired through existing N3007 canonical helpers; zero additional method credit. Targeted 20/20, wiring 32/32 + 250, actual GUI/MCP: 11 flags and full gate 7456 complete with only two unchanged baseline REDs, no errors/skips/new failures. Nine current-candidate GUI scenes pass 143 flags. Original GUI metadata correction is documented without rewriting archives. See `../reports/2026-12-05-c08-ai-content-types-generated.md`. The archived six-class census identifies 14 existing helper methods, 2 generated bindings and 12 null generated stubs on this snapshot; these counts do not describe the entire 3,481-method baseline. Next priority: actual generated BuildPlan receiver fields/defaults and copy integration; samePos null failure boundary remains unresolved. StatusEntry allocation/set and EntityGroup class-static ID bindings follow after fresh source/ownership checks. Schedule paused.
+
+N3008 integration preserves main `6e2903ca0c64e5692da4e825e20ef193febf2f32`; affected3539 tests retain exactly the two baseline REDs, zero errors/skips/new failures. See report for exact scope and contexts.

@@ -1,0 +1,42 @@
+{
+  "implementation_commit": "bee58cdeb7c686be97c607d2771ee1d93d2c374e",
+  "latest_tested_main": "6e2903ca0c64e5692da4e825e20ef193febf2f32",
+  "original_full_gate_tests": 7456,
+  "original_full_gate_base": "e2f72ba1f7bf56074b4bb32068d3c10eeab5e471",
+  "integration_tests": 3539,
+  "integration_census": 7484,
+  "integration_modules": 66,
+  "failures": [
+    "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+    "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source"
+  ],
+  "errors": 0,
+  "skipped": 0,
+  "new_failures": 0,
+  "baseline_tracebacks_identical": true,
+  "additive_review": {
+    "source_slice_ledger": {
+      "main_entries_unchanged": 2029,
+      "candidate_total": 2030,
+      "owned_additions": 1
+    },
+    "source_symbol_registry": {
+      "main_entries_unchanged": 12832,
+      "candidate_total": 12834,
+      "owned_additions": 2
+    },
+    "source_api_contracts": {
+      "main_entries_unchanged": 2042,
+      "candidate_total": 2042,
+      "owned_additions": 0
+    },
+    "source_state_schema": {
+      "main_entries_unchanged": 3853,
+      "candidate_total": 3853,
+      "owned_additions": 0
+    }
+  },
+  "owned_code_blobs_unchanged": true,
+  "timestamp": "2026-12-05T01:34:58.925998+00:00",
+  "limits": "Affected integration rerun; original full gate and native GUI supplementation retain their frozen snapshot identities. Both baseline REDs remain pending."
+}

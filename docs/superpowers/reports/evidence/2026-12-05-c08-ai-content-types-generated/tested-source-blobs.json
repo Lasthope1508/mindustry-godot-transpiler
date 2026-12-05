@@ -1,0 +1,38 @@
+{
+  "tools/mindustry_godot_transpiler/mindustry_port/emitter.py": {
+    "sha256": "a2714859d74d7e11cd14cd6aace6c54112b841622f59a8a02932b7d240654a15",
+    "git_blob": "a00c388ed952294dd641d075a5e7eadab403263f"
+  },
+  "godot-mindustry/src/generated/classes/mindustry/ai/UnitCommand.gd": {
+    "sha256": "7e589f66b622c002d7a2e79b641a37811c584584cb341d748935d391ba1d1ee2",
+    "git_blob": "a37add7eefed925e7a29e8de479a3fb0c87ddaca"
+  },
+  "godot-mindustry/src/generated/classes/mindustry/ai/UnitStance.gd": {
+    "sha256": "80112f94af68f411528ced0a96cf050e0c4b2d366fed7869dda071ec2d826db2",
+    "git_blob": "e255413c1114cfdf8092e050b08e8a5ca95d4983"
+  },
+  "tools/mindustry_godot_transpiler/register_c08_ai_content_types_generated.py": {
+    "sha256": "f489e13767768a1cb86004cf07078224b598a012c32a45ddf3208add8f1bfd4c",
+    "git_blob": "65dac5f3d49607524be1a43823106c9dea2128fe"
+  },
+  "tools/mindustry_godot_transpiler/tests/test_c08_ai_content_types_generated.py": {
+    "sha256": "ee1662b4abacc2be90956f0cee14b8afc65afc178b9337b426270168c31d05e7",
+    "git_blob": "44008be61317470526ce595c6cb583ff11f08b6b"
+  },
+  "godot-mindustry/tools/runtime_proofs/C08AiContentTypesGeneratedProof.gd": {
+    "sha256": "bffe28e97f8b588ab3d1c584c8800a4a439dec698f93eef18de156fb30da5184",
+    "git_blob": "7e075f38e3b9cd174706edc201e572c91287d79d"
+  },
+  "godot-mindustry/tools/runtime_proofs/C08AiContentTypesGeneratedProof.tscn": {
+    "sha256": "78e9fe15288648d9b11281169c2d28257b8e7b3acc7d524564f13f5226cc8ec6",
+    "git_blob": "24f103cb4265770ced90ef6c70c6f19e5e967b4f"
+  },
+  "godot-mindustry/src/generated/source_slice_ledger.json": {
+    "sha256": "0bd2ce511c652400a410f326e49fb1e3e535d9a96aa994350e8afd88d3820917",
+    "git_blob": "e2f380eec39999940fd5e8214d65e341954cd444"
+  },
+  "godot-mindustry/src/generated/source_symbol_registry.json": {
+    "sha256": "19ad34f7ffb116e6519fccf9e865697833e11ced722839208c87501d0e47345e",
+    "git_blob": "3f43b01dca6d0d418e1cc5eb1c72c68c04fba8c1"
+  }
+}

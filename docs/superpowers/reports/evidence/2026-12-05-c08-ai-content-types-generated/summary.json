@@ -1,0 +1,32 @@
+{
+  "slice": "N3008",
+  "base_main": "e2f72ba1f7bf56074b4bb32068d3c10eeab5e471",
+  "source_method_credit": 0,
+  "generated_entrypoints": 2,
+  "targeted_tests": 20,
+  "wiring_tests": 32,
+  "wiring_subtests": 250,
+  "gate_tests": 7456,
+  "gate_failures": [
+    {
+      "test": "test_c05_gate.C05GateTests.test_reference_graph_and_actual_c05_gate",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Admin\\.codex\\worktrees\\godot-proof-policy-20261202\\tools\\mindustry_godot_transpiler\\tests\\test_c05_gate.py\", line 94, in test_reference_graph_and_actual_c05_gate\n    self.assertTrue(proofs[0]['matches'], proofs[0])\nAssertionError: False is not true : {'gate_both_separators_efficiency_one': False, 'gate_both_smelters_efficiency_one': True, 'gate_classify_all_consumers': True, 'gate_classify_cons_power': True, 'gate_classify_has_consumers': True, 'gate_classify_non_optional_three': True, 'gate_classify_optional_one': True, 'gate_classify_update_three': True, 'gate_press_is_generic_crafter': True, 'gate_press_items_not_drained_per_tick': True, 'gate_press_one_coal_efficiency_zero': True, 'gate_press_rows_coal_two': True, 'gate_press_two_coal_efficiency_one': True, 'gate_reactor_cryofluid_update_false': True, 'gate_reactor_thorium_required': True, 'gate_replacement_actor_is_new': True, 'gate_replacement_block_id_meta_updated': True, 'gate_replacement_efficiency_zero_empty': True, 'gate_replacement_items_cleared': True, 'gate_replacement_rebinds_one_actor': True, 'gate_replacement_sprite_keeps_frame': True, 'gate_replacement_stale_items_before_tick': True, 'gate_replacement_stale_stamp_before_tick': True, 'gate_replacement_stamped_press': True, 'gate_separator_a_efficiency_one': False, 'gate_separator_a_slag_drops_eight_ticks': False, 'gate_separator_a_slag_drops_four_ticks': False, 'gate_separator_b_efficiency_zero_empty': True, 'gate_separator_b_slag_drops_four_ticks': False, 'gate_separator_b_slag_stays_zero': True, 'gate_separator_is_separator': True, 'gate_separator_row_updates': True, 'gate_separator_rows_slag': True, 'gate_smelter_a_efficiency_one': True, 'gate_smelter_a_items_unchanged_by_ticks': True, 'gate_smelter_a_no_coal_efficiency_zero': True, 'gate_smelter_b_efficiency_zero_empty': True, 'gate_smelter_b_items_still_empty': True, 'gate_smelter_b_untouched_by_a_drain': True, 'gate_smelter_binds_two_actors': True, 'gate_smelter_efficiency_one': True, 'gate_smelter_is_generic_crafter': True, 'gate_smelter_rows_coal_sand': True, 'gate_smelter_rows_required': True, 'gate_smelter_stamped_smelter': True, 'matches': False, 'one_headquarter_per_ssot': True, 'registry_valid': True}\n"
+    },
+    {
+      "test": "test_source_symbols.SourceSymbolRegistryTests.test_audit_report_file_matches_current_godot_source",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Admin\\.codex\\worktrees\\godot-proof-policy-20261202\\tools\\mindustry_godot_transpiler\\tests\\test_source_symbols.py\", line 31871, in test_audit_report_file_matches_current_godot_source\n    self.assertEqual(actual, expected)\nAssertionError: {'ver[132639 chars]build_payload_block_state', 'function': 'sourc[270358 chars]e'}]} != {'ver[132639 chars]builder_draw_plan_state', 'function': 'source_[270358 chars]e'}]}\nDiff is 577226 characters long. Set self.maxDiff to None to see it.\n"
+    }
+  ],
+  "gate_errors": 0,
+  "gate_skipped": 0,
+  "new_failures": 0,
+  "baseline_tracebacks_identical": true,
+  "full_gate_seconds": 12941.676308631897,
+  "native_gui_scenes": 9,
+  "native_gui_flags": 143,
+  "native_gui_errors": 0,
+  "timestamp": "2026-12-05T01:12:58.781238+00:00",
+  "limits": "Generated AI noarg content-type entrypoints only; constructors, lifecycle and live callers remain open. Full gate has two pre-existing REDs, not all green.",
+  "latest_tested_main": "6e2903ca0c64e5692da4e825e20ef193febf2f32",
+  "integration_summary": "integration-summary.json"
+}

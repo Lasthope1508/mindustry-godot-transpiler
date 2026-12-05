@@ -52,6 +52,22 @@ def _canonicalize_generated_preload_aliases(lines: list[str]) -> list[str]:
 
 
 def _method_body_lines(java_file: dict, type_entry: dict, method: dict, method_index: int) -> list[str]:
+    if (
+        java_file.get("path") == "mindustry/ai/UnitCommand.java"
+        and type_entry.get("name") == "UnitCommand"
+        and method.get("name") == "getContentType"
+        and method.get("return_type") == "ContentType"
+        and not method.get("parameters", [])
+    ):
+        return ['\treturn source_unit_command_state.source_unit_command_get_content_type_state()["content_type"]']
+    if (
+        java_file.get("path") == "mindustry/ai/UnitStance.java"
+        and type_entry.get("name") == "UnitStance"
+        and method.get("name") == "getContentType"
+        and method.get("return_type") == "ContentType"
+        and not method.get("parameters", [])
+    ):
+        return ['\treturn source_unit_stance_state.source_unit_stance_get_content_type_state()["content_type"]']
     if java_file.get("path") == "mindustry/world/modules/LiquidModule.java" and type_entry.get("name") == "LiquidModule":
         storage_methods = {"get": "get", "add": "add", "remove": "remove", "current": "current", "currentAmount": "current_amount", "clear": "clear", "reset": "reset", "set": "set"}
         method_name = method.get("name")
@@ -13343,6 +13359,10 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
         f"const JAVA_METHODS := {gdscript_literal(type_entry.get('methods', []))}",
         f"const JAVA_ENUM_CONSTANTS := {gdscript_literal(type_entry.get('enum_constants', []))}",
     ]
+    if java_file.get("path") == "mindustry/ai/UnitCommand.java" and type_entry.get("name") == "UnitCommand":
+        lines.append('const source_unit_command_state := preload("res://src/game/SourceUnitCommandState.gd")')
+    if java_file.get("path") == "mindustry/ai/UnitStance.java" and type_entry.get("name") == "UnitStance":
+        lines.append('const source_unit_stance_state := preload("res://src/game/SourceUnitStanceState.gd")')
     if (
         java_file.get("path") == "mindustry/entities/pattern/ShootPattern.java"
         and type_entry.get("name") == "ShootPattern"
