@@ -141,3 +141,13 @@ N3008 integration preserves main `6e2903ca0c64e5692da4e825e20ef193febf2f32`; aff
 Actual generated BuildPlan receiver/default allocation and copy binding reuse N3000, zero extra source-method credit. Twelve actual properties, exact nine assignments, base allocation for subclass receivers and shared references are proved. Targeted 22/22, wiring 32/32 + 250 subtests, actual GUI/MCP 19 flags; frozen full gate 7490 retains exactly two unchanged baseline REDs, zero errors/skips/new failures. samePos/set/parameterized constructors and live callers remain open. See `../reports/2026-12-05-c08-build-plan-generated-copy.md`. Next source-backed receiver work: StatusEntry allocation/set reuse N3002 after fresh ownership/source checks, no N allocated here. Schedule paused.
 
 N3009 integration preserves main `0e570fc80560fc1023855055305ecb8f42b244f5`; affected3561 tests retain exactly the two baseline REDs, zero errors/skips/new failures. See report for exact scope and contexts.
+
+## Windows baseline repair follow-up
+
+Canonical audit ordering and C05 fixture setup are repaired without new source-method or slice credit. Full frozen gate 7511 PASS, zero failures/errors/skips; actual Windows GUI/MCP five scenes / 156 flags PASS, runtime errors empty. Original and producer-only RED plus the bridge adapter failure are preserved. Historical N3008/N3009 counts retain their original tested snapshots. See `../reports/2026-12-05-windows-audit-ordering-c05-fixture.md`. StatusEntry / EntityGroup generated receiver work remains next; no number allocated here. Broad gameplay scope remains open; schedule paused.
+
+Windows baseline repair integration preserves main `b37c506005b20cbbb1e4d29ce099e3164467cafd`; affected3377/17modules PASS with failures/errors/skips0. Original full7511 and native156 retain their original snapshots. No new method/slice credit; N2588 actual Linux PASS accepted without duplicate Windows proof. See repair report.
+
+Baseline repair now preserves N2589 main `89628c04be9c70bc7956a4fa7e2465e8776eab6b`: delta23 PASS plus catalog/JSON checks; five Linux Map proofs accepted without duplication. Prior full7511/integration3377/native156 keep their original snapshots. See baseline repair report.
+
+Baseline repair now preserves N2590 main `c8a0c01dfb1d10f64938ec5ff976c3c9fbe79364`: delta35 PASS plus catalog/JSON checks; nine Linux Map proofs accepted without duplication. Prior full7511/integration3377/native156 keep their original snapshots. See baseline repair report.
