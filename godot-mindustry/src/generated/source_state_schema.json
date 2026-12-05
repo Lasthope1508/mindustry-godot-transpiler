@@ -269870,6 +269870,140 @@
       },
       "runtime_proof": "/root/C08LiquidStackEqualsProof",
       "rule": "Source-backed LiquidStack.equals(LiquidStack) state from LiquidStack.java."
+    },
+    "source_planet_has_grid_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_has_grid_state",
+      "source_slice": "N2586",
+      "keys": {
+        "grid_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public @Nullable PlanetGrid grid;",
+          "rule": "Whether the planet grid is present (Planet.java:49, `public @Nullable PlanetGrid grid;`): the presence of the grid field, precomputed as a bool -- the live grid object is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_has_grid_state"
+          ]
+        },
+        "generator_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public @Nullable PlanetGenerator generator;",
+          "rule": "Whether the planet generator is present (Planet.java:51, `public @Nullable PlanetGenerator generator;`): the presence of the generator field, precomputed as a bool -- the live generator object is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_has_grid_state"
+          ]
+        },
+        "sectors_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public Seq<Sector> sectors = new Seq<>();",
+          "rule": "The number of sectors on the planet (Planet.java:53, `public Seq<Sector> sectors = new Seq<>();`): the sector count, precomputed as a real int -- the live sectors Seq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_has_grid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetHasGridProof",
+      "rule": "Source-backed Planet.hasGrid() state from Planet.java."
+    },
+    "source_planet_has_grid_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_has_grid_state",
+      "source_slice": "N2586",
+      "keys": {
+        "has_grid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return grid != null && generator != null && sectors.size > 0;",
+          "rule": "Whether this planet has a sector grid to select (Planet.java:328-330, `return grid != null && generator != null && sectors.size > 0;`): true exactly when the grid is present AND the generator is present AND the sector count is positive -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_has_grid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetHasGridProof",
+      "rule": "Source-backed Planet.hasGrid() state from Planet.java."
+    },
+    "source_planet_is_landable_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_is_landable_state",
+      "source_slice": "N2586",
+      "keys": {
+        "sectors_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public Seq<Sector> sectors = new Seq<>();",
+          "rule": "The number of sectors on the planet (Planet.java:53, `public Seq<Sector> sectors = new Seq<>();`): the sector count, precomputed as a real int -- the live sectors Seq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_is_landable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetIsLandableProof",
+      "rule": "Source-backed Planet.isLandable() state from Planet.java."
+    },
+    "source_planet_is_landable_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_is_landable_state",
+      "source_slice": "N2586",
+      "keys": {
+        "is_landable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return sectors.size > 0;",
+          "rule": "Whether this planet has any sectors to land on (Planet.java:333-335, `return sectors.size > 0;`): true exactly when the sector count is positive -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_is_landable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetIsLandableProof",
+      "rule": "Source-backed Planet.isLandable() state from Planet.java."
+    },
+    "source_planet_visible_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_visible_state",
+      "source_slice": "N2586",
+      "keys": {
+        "visible": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public boolean visible = true;",
+          "rule": "Whether this planet is displayed (Planet.java:103, `public boolean visible = true;`): the field value, precomputed as a bool -- the GD function is the identity on it.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_visible_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetVisibleProof",
+      "rule": "Source-backed Planet.visible() state from Planet.java."
+    },
+    "source_planet_visible_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_visible_state",
+      "source_slice": "N2586",
+      "keys": {
+        "visible": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return visible;",
+          "rule": "Whether this planet is displayed (Planet.java:529-531, `return visible;`): the field value itself -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_visible_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetVisibleProof",
+      "rule": "Source-backed Planet.visible() state from Planet.java."
     }
   },
   "version": 1

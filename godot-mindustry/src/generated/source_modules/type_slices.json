@@ -624,6 +624,38 @@
       ],
       "runtime_proof": "/root/C08ItemStackCopyProof; /root/C08ItemStackEqualsProof; /root/C08LiquidStackCopyProof; /root/C08LiquidStackEqualsProof"
     },
+    "N2586": {
+      "canonical_ledger": "source_slice_ledger.N2586",
+      "status": "done",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.hasGrid(); Planet.isLandable(); Planet.visible()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_has_grid_state; SourceContentRegistryRuntimeState.source_planet_is_landable_state; SourceContentRegistryRuntimeState.source_planet_visible_state",
+      "source_symbols": [
+        "source_planet_has_grid_state_input.grid_present",
+        "source_planet_has_grid_state_input.generator_present",
+        "source_planet_has_grid_state_input.sectors_size",
+        "source_planet_has_grid_state_result.has_grid",
+        "source_planet_is_landable_state_input.sectors_size",
+        "source_planet_is_landable_state_result.is_landable",
+        "source_planet_visible_state_input.visible",
+        "source_planet_visible_state_result.visible"
+      ],
+      "tests": [
+        "test_c08_planet_has_grid_registration",
+        "test_all_c08_planet_has_grid_input_evidence_is_exact",
+        "test_planet_has_grid_state",
+        "test_reference_graph_and_actual_c08_planet_has_grid",
+        "test_c08_planet_is_landable_registration",
+        "test_all_c08_planet_is_landable_input_evidence_is_exact",
+        "test_planet_is_landable_state",
+        "test_reference_graph_and_actual_c08_planet_is_landable",
+        "test_c08_planet_visible_registration",
+        "test_all_c08_planet_visible_input_evidence_is_exact",
+        "test_planet_visible_state",
+        "test_reference_graph_and_actual_c08_planet_visible"
+      ],
+      "runtime_proof": "/root/C08PlanetHasGridProof; /root/C08PlanetIsLandableProof; /root/C08PlanetVisibleProof"
+    },
     "N779": {
       "canonical_ledger": "source_slice_ledger.N779",
       "status": "done",

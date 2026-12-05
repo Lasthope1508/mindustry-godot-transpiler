@@ -164265,7 +164265,7 @@
       "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
       "java_method": "init()",
       "java_expr": "ammoTypes.get(b.liquids.current())",
-      "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+      "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
       "tests": [
         "test_continuous_liquid_turret_cost_multiplier_registration",
         "test_all_continuous_liquid_turret_cost_multiplier_input_evidence_is_exact",
@@ -188528,7 +188528,7 @@
       "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
       "java_method": "BuildingComp.sense(LAccess)",
       "java_expr": "public double sense(LAccess sensor){",
-      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
       "tests": [
         "test_c07_turret_power_graph_last_values_stamp_registration",
         "test_all_c07_turret_power_graph_last_values_stamp_input_evidence_is_exact",
@@ -196246,6 +196246,134 @@
       ],
       "runtime_proof": "/root/C08AiContentTypesGeneratedProof",
       "rule": "Generated no-parameter entrypoint delegates to the existing N3007 canonical helper and unwraps content_type as the qualified enum-name String. Distinct generated result boundary; no alias to the Dictionary helper API and no new source implementation credit."
+    },
+    "source_planet_has_grid_state_input.grid_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_has_grid_state",
+      "godot_symbol": "source_planet_has_grid_state_input.grid_present",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.hasGrid()",
+      "java_expr": "    public @Nullable PlanetGrid grid;",
+      "rule": "Whether the planet grid is present (Planet.java:49, `public @Nullable PlanetGrid grid;`): the presence of the grid field, precomputed as a bool -- the live grid object is never carried into the frame.",
+      "tests": [
+        "test_c08_planet_has_grid_registration",
+        "test_all_c08_planet_has_grid_input_evidence_is_exact",
+        "test_planet_has_grid_state",
+        "test_reference_graph_and_actual_c08_planet_has_grid"
+      ],
+      "runtime_proof": "/root/C08PlanetHasGridProof"
+    },
+    "source_planet_has_grid_state_input.generator_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_has_grid_state",
+      "godot_symbol": "source_planet_has_grid_state_input.generator_present",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.hasGrid()",
+      "java_expr": "    public @Nullable PlanetGenerator generator;",
+      "rule": "Whether the planet generator is present (Planet.java:51, `public @Nullable PlanetGenerator generator;`): the presence of the generator field, precomputed as a bool -- the live generator object is never carried into the frame.",
+      "tests": [
+        "test_c08_planet_has_grid_registration",
+        "test_all_c08_planet_has_grid_input_evidence_is_exact",
+        "test_planet_has_grid_state",
+        "test_reference_graph_and_actual_c08_planet_has_grid"
+      ],
+      "runtime_proof": "/root/C08PlanetHasGridProof"
+    },
+    "source_planet_has_grid_state_input.sectors_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_has_grid_state",
+      "godot_symbol": "source_planet_has_grid_state_input.sectors_size",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.hasGrid()",
+      "java_expr": "    public Seq<Sector> sectors = new Seq<>();",
+      "rule": "The number of sectors on the planet (Planet.java:53, `public Seq<Sector> sectors = new Seq<>();`): the sector count, precomputed as a real int -- the live sectors Seq is never carried into the frame.",
+      "tests": [
+        "test_c08_planet_has_grid_registration",
+        "test_all_c08_planet_has_grid_input_evidence_is_exact",
+        "test_planet_has_grid_state",
+        "test_reference_graph_and_actual_c08_planet_has_grid"
+      ],
+      "runtime_proof": "/root/C08PlanetHasGridProof"
+    },
+    "source_planet_has_grid_state_result.has_grid": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_has_grid_state",
+      "godot_symbol": "source_planet_has_grid_state_result.has_grid",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.hasGrid()",
+      "java_expr": "        return grid != null && generator != null && sectors.size > 0;",
+      "rule": "Whether this planet has a sector grid to select (Planet.java:328-330, `return grid != null && generator != null && sectors.size > 0;`): true exactly when the grid is present AND the generator is present AND the sector count is positive -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_planet_has_grid_registration",
+        "test_all_c08_planet_has_grid_input_evidence_is_exact",
+        "test_planet_has_grid_state",
+        "test_reference_graph_and_actual_c08_planet_has_grid"
+      ],
+      "runtime_proof": "/root/C08PlanetHasGridProof"
+    },
+    "source_planet_is_landable_state_input.sectors_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_is_landable_state",
+      "godot_symbol": "source_planet_is_landable_state_input.sectors_size",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.isLandable()",
+      "java_expr": "    public Seq<Sector> sectors = new Seq<>();",
+      "rule": "The number of sectors on the planet (Planet.java:53, `public Seq<Sector> sectors = new Seq<>();`): the sector count, precomputed as a real int -- the live sectors Seq is never carried into the frame.",
+      "tests": [
+        "test_c08_planet_is_landable_registration",
+        "test_all_c08_planet_is_landable_input_evidence_is_exact",
+        "test_planet_is_landable_state",
+        "test_reference_graph_and_actual_c08_planet_is_landable"
+      ],
+      "runtime_proof": "/root/C08PlanetIsLandableProof"
+    },
+    "source_planet_is_landable_state_result.is_landable": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_is_landable_state",
+      "godot_symbol": "source_planet_is_landable_state_result.is_landable",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.isLandable()",
+      "java_expr": "        return sectors.size > 0;",
+      "rule": "Whether this planet has any sectors to land on (Planet.java:333-335, `return sectors.size > 0;`): true exactly when the sector count is positive -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_planet_is_landable_registration",
+        "test_all_c08_planet_is_landable_input_evidence_is_exact",
+        "test_planet_is_landable_state",
+        "test_reference_graph_and_actual_c08_planet_is_landable"
+      ],
+      "runtime_proof": "/root/C08PlanetIsLandableProof"
+    },
+    "source_planet_visible_state_input.visible": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_visible_state",
+      "godot_symbol": "source_planet_visible_state_input.visible",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.visible()",
+      "java_expr": "    public boolean visible = true;",
+      "rule": "Whether this planet is displayed (Planet.java:103, `public boolean visible = true;`): the field value, precomputed as a bool -- the GD function is the identity on it.",
+      "tests": [
+        "test_c08_planet_visible_registration",
+        "test_all_c08_planet_visible_input_evidence_is_exact",
+        "test_planet_visible_state",
+        "test_reference_graph_and_actual_c08_planet_visible"
+      ],
+      "runtime_proof": "/root/C08PlanetVisibleProof"
+    },
+    "source_planet_visible_state_result.visible": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_visible_state",
+      "godot_symbol": "source_planet_visible_state_result.visible",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.visible()",
+      "java_expr": "        return visible;",
+      "rule": "Whether this planet is displayed (Planet.java:529-531, `return visible;`): the field value itself -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_planet_visible_registration",
+        "test_all_c08_planet_visible_input_evidence_is_exact",
+        "test_planet_visible_state",
+        "test_reference_graph_and_actual_c08_planet_visible"
+      ],
+      "runtime_proof": "/root/C08PlanetVisibleProof"
     }
   },
   "version": 1
