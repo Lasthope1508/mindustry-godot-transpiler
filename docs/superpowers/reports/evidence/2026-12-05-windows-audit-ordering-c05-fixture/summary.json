@@ -26,5 +26,28 @@
   "native_relevant_implementation_unchanged_on_base": true,
   "initial_behavioral_false_flags": 5,
   "producer_only_remaining_behavioral_false_flags": 1,
-  "async_bridge_failure_preserved": true
+  "async_bridge_failure_preserved": true,
+  "integration": {
+    "latest_tested_main": "b37c506005b20cbbb1e4d29ce099e3164467cafd",
+    "original_full_gate_base": "7c822f8bd9dd772bc6afa500edea511cd9c52fbf",
+    "original_full_gate_tests": 7511,
+    "integration_tests": 3377,
+    "integration_census": 7515,
+    "integration_modules": 17,
+    "integration_chunks": 34,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "frozen_integration_files": 6272,
+    "owned_three_code_blobs_unchanged": true,
+    "canonical_json_blobs_equal_main": 113,
+    "source_method_credit": 0,
+    "new_slice_credit": 0,
+    "linux_maps_proof_accepted_without_duplicate": true,
+    "excluded_linux_proof": [
+      "test_c08_maps_get_shuffle_mode.C08MapsGetShuffleModeTests.test_reference_graph_and_actual_c08_maps_get_shuffle_mode"
+    ],
+    "limits": "Affected integration only; original full7511 and native5/156 keep their original snapshot identities.",
+    "timestamp": "2026-12-05T12:15:54.617363+00:00"
+  }
 }

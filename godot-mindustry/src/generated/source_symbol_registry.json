@@ -164265,7 +164265,7 @@
       "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
       "java_method": "init()",
       "java_expr": "ammoTypes.get(b.liquids.current())",
-      "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+      "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
       "tests": [
         "test_continuous_liquid_turret_cost_multiplier_registration",
         "test_all_continuous_liquid_turret_cost_multiplier_input_evidence_is_exact",
@@ -188528,7 +188528,7 @@
       "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
       "java_method": "BuildingComp.sense(LAccess)",
       "java_expr": "public double sense(LAccess sensor){",
-      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
       "tests": [
         "test_c07_turret_power_graph_last_values_stamp_registration",
         "test_all_c07_turret_power_graph_last_values_stamp_input_evidence_is_exact",
@@ -196795,6 +196795,38 @@
         "test_reference_graph_and_actual_c08_liquid_bar_color"
       ],
       "runtime_proof": "/root/C08LiquidBarColorProof"
+    },
+    "source_maps_get_shuffle_mode_state_input.shuffle_mode": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_get_shuffle_mode_state",
+      "godot_symbol": "source_maps_get_shuffle_mode_state_input.shuffle_mode",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.getShuffleMode()",
+      "java_expr": "    private ShuffleMode shuffleMode = ShuffleMode.all;",
+      "rule": "The shuffle mode as a precomputed enum name (Maps.java:48, `private ShuffleMode shuffleMode = ShuffleMode.all;`): one of \"none\"/\"all\"/\"custom\"/\"builtin\" -- the frame passes the name, never the enum value itself; the GD function qualifies it with the \"ShuffleMode.\" prefix.",
+      "tests": [
+        "test_c08_maps_get_shuffle_mode_registration",
+        "test_all_c08_maps_get_shuffle_mode_input_evidence_is_exact",
+        "test_maps_get_shuffle_mode_state",
+        "test_reference_graph_and_actual_c08_maps_get_shuffle_mode"
+      ],
+      "runtime_proof": "/root/C08MapsGetShuffleModeProof"
+    },
+    "source_maps_get_shuffle_mode_state_result.shuffle_mode": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_get_shuffle_mode_state",
+      "godot_symbol": "source_maps_get_shuffle_mode_state_result.shuffle_mode",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.getShuffleMode()",
+      "java_expr": "        return shuffleMode;",
+      "rule": "The shuffle mode as a qualified enum name (Maps.java:56, `return shuffleMode;`): \"ShuffleMode.\" + the precomputed name -- the simple enum name per the ContentType precedent, not \"Maps.ShuffleMode.all\".",
+      "tests": [
+        "test_c08_maps_get_shuffle_mode_registration",
+        "test_all_c08_maps_get_shuffle_mode_input_evidence_is_exact",
+        "test_maps_get_shuffle_mode_state",
+        "test_reference_graph_and_actual_c08_maps_get_shuffle_mode"
+      ],
+      "runtime_proof": "/root/C08MapsGetShuffleModeProof"
     }
   },
   "version": 1

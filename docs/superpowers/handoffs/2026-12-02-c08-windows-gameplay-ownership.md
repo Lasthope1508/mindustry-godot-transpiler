@@ -145,3 +145,5 @@ N3009 integration preserves main `0e570fc80560fc1023855055305ecb8f42b244f5`; aff
 ## Windows baseline repair follow-up
 
 Canonical audit ordering and C05 fixture setup are repaired without new source-method or slice credit. Full frozen gate 7511 PASS, zero failures/errors/skips; actual Windows GUI/MCP five scenes / 156 flags PASS, runtime errors empty. Original and producer-only RED plus the bridge adapter failure are preserved. Historical N3008/N3009 counts retain their original tested snapshots. See `../reports/2026-12-05-windows-audit-ordering-c05-fixture.md`. StatusEntry / EntityGroup generated receiver work remains next; no number allocated here. Broad gameplay scope remains open; schedule paused.
+
+Windows baseline repair integration preserves main `b37c506005b20cbbb1e4d29ce099e3164467cafd`; affected3377/17modules PASS with failures/errors/skips0. Original full7511 and native156 retain their original snapshots. No new method/slice credit; N2588 actual Linux PASS accepted without duplicate Windows proof. See repair report.

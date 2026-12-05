@@ -15,3 +15,9 @@ Full frozen gate: **7,511 tests / 76 chunks PASS**, zero failures/errors/skips. 
 Limits: this proves the selected storage checks with the existing producer model, not full reactor-fuel fidelity, whole-class migration or completion of the Windows gameplay backlog. Linux OR Windows passing runtime evidence suffices; no duplicate second-OS proof is required.
 
 Evidence: [summary](evidence/2026-12-05-windows-audit-ordering-c05-fixture/summary.json), [tested source](evidence/2026-12-05-windows-audit-ordering-c05-fixture/tested-source-blobs.json), [raw RED/gate/native transcripts and drivers](evidence/2026-12-05-windows-audit-ordering-c05-fixture/engine-evidence.zip), [manifest](evidence/2026-12-05-windows-audit-ordering-c05-fixture/manifest.sha256).
+
+## Main integration checks
+
+Preserves main `b37c506005b20cbbb1e4d29ce099e3164467cafd`. All 113 canonical JSON blobs equal that main exactly; three owned source/test/fixture blobs match the original passed candidate. The main delta is additive N2588 Maps registration and its new helper. Its actual Linux PASS is accepted without a dedicated Windows repeat.
+
+Affected integration: **3,377 tests across 17 modules / 34 chunks**, from census7,515; zero failures/errors/skips. Selection covers Maps static registration, C05/ordering, standard wiring and generic playable/parity/catalog/SSOT/indexed audit contracts. Catalog and registered JSON validators pass. This is an affected rerun, not a full7,515 claim. Original full7,511 and native GUI claims retain their original snapshot identities. Selection, frozen context, checks and raw logs are in the evidence archive; the summary records both contexts.

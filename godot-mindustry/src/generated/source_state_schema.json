@@ -270110,6 +270110,44 @@
       },
       "runtime_proof": "/root/C08LiquidBarColorProof",
       "rule": "Source-backed Liquid.barColor() state from Liquid.java."
+    },
+    "source_maps_get_shuffle_mode_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_get_shuffle_mode_state",
+      "source_slice": "N2588",
+      "keys": {
+        "shuffle_mode": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    private ShuffleMode shuffleMode = ShuffleMode.all;",
+          "rule": "The shuffle mode as a precomputed enum name (Maps.java:48, `private ShuffleMode shuffleMode = ShuffleMode.all;`): one of \"none\"/\"all\"/\"custom\"/\"builtin\" -- the frame passes the name, never the enum value itself; the GD function qualifies it with the \"ShuffleMode.\" prefix.",
+          "used_by": [
+            "SourceMapsState.source_maps_get_shuffle_mode_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsGetShuffleModeProof",
+      "rule": "Source-backed Maps.getShuffleMode() state from Maps.java."
+    },
+    "source_maps_get_shuffle_mode_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_get_shuffle_mode_state",
+      "source_slice": "N2588",
+      "keys": {
+        "shuffle_mode": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return shuffleMode;",
+          "rule": "The shuffle mode as a qualified enum name (Maps.java:56, `return shuffleMode;`): \"ShuffleMode.\" + the precomputed name -- the simple enum name per the ContentType precedent, not \"Maps.ShuffleMode.all\".",
+          "used_by": [
+            "SourceMapsState.source_maps_get_shuffle_mode_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsGetShuffleModeProof",
+      "rule": "Source-backed Maps.getShuffleMode() state from Maps.java."
     }
   },
   "version": 1
