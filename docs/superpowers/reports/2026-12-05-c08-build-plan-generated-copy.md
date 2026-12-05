@@ -1,0 +1,23 @@
+# N3009 — Generated BuildPlan receiver and copy
+
+Base `4dc00d64177b7eb95b3869db2ba35b2b07c85fb0`; pinned Mindustry `2bdedfed25932ebf11330d3584092c50e2e26d96`.
+
+BuildPlan now regenerates with twelve actual source-named properties and fresh-instance defaults. These properties are the single persistent receiver authority. The noarg generated `java_method_copy_6` reuses the N3000 helper through temporary transport, allocates the canonical base BuildPlan via an explicit base-script load, assigns exactly the nine Java fields and returns the new object. Block/config references are shared; stuck/cachedValid/worldContext retain fresh defaults. Derived receivers still produce base BuildPlan objects, matching Java's explicit `new BuildPlan()`. Copy does not invoke set, parameterized constructors or block.planRotation. This is **one generated binding and zero additional source-method credits**.
+
+The exact path/class/signature route validates pinned field declarations/order/types/modifiers, explicit initializers, empty constructor and ordered copy body. Only the complete pinned BuildPlan class is selectively regenerated; unrelated methods remain unchanged. Registration adds ledger+1 and symbols+13 (twelve field bindings and one delegate); old values/order/serialization, helper contracts and state schemas are preserved. Existing N3000 frame names are reused; no fake Object helper contract or persistent duplicate frame is introduced.
+
+RED: original six-test run produced eight expected failures and zero errors. The initial test assumed public emission returned source-route errors in failures[]; that channel is for parse failures, while route rejection propagates ValueError. The rejection assertion now requires the exact exception; its four corrected subtest failures were confirmed against the actual base emitter in memory. Original RED, first GREEN errors and corrected RED logs are preserved. Final own six tests and **22/22 targeted**, **32/32 wiring plus 250 subtests**, canonical catalog/module validation and **113 JSON byte-idempotence** pass.
+
+Frozen full gate: **7490 tests**, exactly two failures with byte-identical N3008 baseline tracebacks, zero errors/skips/new failures. C05 separator semantics and Windows sourceFunctions audit ordering remain pending. This is not an all-green gate.
+
+Actual visible native Windows Godot **4.6.2 GUI/MCP: 19 flags PASS**, zero runtime errors. Proof checks actual properties/defaults/types, allocation independence, nine assignments, opaque reference identity, omitted-field resets, scalar independence, shared nested config, repeated/null copies, unchanged source and subclass/base allocation. Owned HWND, command without --headless, GPU output and exact MCP invocation transcripts are archived; the owned process stopped. See [launcher-mode policy clarification](2026-12-05-windows-native-mode-correction.md). Linux OR Windows passing evidence suffices.
+
+Limits: samePos(null) exception/control-flow transport, set and all parameterized constructors remain open; real Block receiver/planRotation and world/tile dependencies stay with their existing owners. Live callers, Position/QuadTreeObject behavior and remaining BuildPlan methods are not closed. Float properties/copy preserve supplied Java-float-domain values; no generic arbitrary Godot-double-to-Java-float adapter is claimed. Opaque references prove identity transport, not Block construction or lifecycle. This is not whole-class/gameplay completion.
+
+Evidence: [summary](evidence/2026-12-05-c08-build-plan-generated-copy/summary.json), [tested source](evidence/2026-12-05-c08-build-plan-generated-copy/tested-source-blobs.json), [raw RED/full census/native transcripts/drivers/review](evidence/2026-12-05-c08-build-plan-generated-copy/engine-evidence.zip), [manifest](evidence/2026-12-05-c08-build-plan-generated-copy/manifest.sha256).
+
+## Main integration checks
+
+Preserves main `0e570fc80560fc1023855055305ecb8f42b244f5`. All prior canonical entries and their order remain unchanged; owned additions are ledger+1, symbols+13, contracts+0 and schemas+0. All six owned code/proof/registration/test blobs match the frozen candidate.
+
+Affected integration: **3561 tests across 71 modules**, from census7502; exactly two byte-identical baseline REDs, zero errors/skips/new failures. Scope includes changed main helpers and referencing modules, generated BuildPlan receiver/copy, wiring and generic catalog/parity/playable checks. Catalog and registered JSON validators pass. This affected rerun does not transfer the original full-gate or historical GUI claims to another snapshot. See [integration summary](evidence/2026-12-05-c08-build-plan-generated-copy/integration-summary.json); raw selection/context/logs are in the archive.
