@@ -14,12 +14,14 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 2032 |
-| Done | 2032 |
+| Canonical slice ledger entries | 2038 |
+| Done | 2038 |
 | Not done | 0 |
 | Blocked | 0 |
 
 ## Migration Checklist
+
+- [x] N3010: Actual generated StatusEntry ten-field/default allocation and return-self setter binding reuse N3002. Native GUI/MCP23, targeted24, wiring32+250 and full7558 PASS, failures/errors/skips0. Zero new method credit; Pools/StatusComp/live status lifecycle remains open. See `../reports/2026-12-06-c08-status-entry-generated.md`.
 
 - [x] N3009: Real generated BuildPlan twelve-field/default allocation and zeroarg base-object copy binding reusing N3000; actual GUI/MCP 19 flags, zero new source-method credit. samePos/set/parameterized constructors/live callers remain open. See `../reports/2026-12-05-c08-build-plan-generated-copy.md`.
 
@@ -35,7 +37,7 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 - [x] N3003: C08 Windows gameplay — BuildPlan.set state helper; existing receiver and selected-block identity, null retains rotation, existing N1360 callee and seven untouched fields. Generated/live integration deferred; see `../reports/2026-12-03-c08-build-plan-set.md`.
 
-- [x] N3002: C08 Windows gameplay — StatusEntry.set state helper; same receiver/effect identity, exact effect/time assignment and eight preserved fields/extensions. Generated/live status lifecycle deferred; see `../reports/2026-12-03-c08-status-entry-set.md`.
+- [x] N3002: C08 Windows gameplay — StatusEntry.set state helper; same receiver/effect identity, exact effect/time assignment and eight preserved fields/extensions. Actual generated allocation/set binding is N3010; Pools/StatusComp/live lifecycle remains open. See `../reports/2026-12-03-c08-status-entry-set.md`.
 
 - [x] N3001: C08 Windows gameplay — ColorMapper.get + load state helpers; same-map ordered reload, reference identity and opaque-black override. Generated dispatch/live bootstrap deferred; see `../reports/2026-12-03-c08-color-mapper.md`.
 
