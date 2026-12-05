@@ -86258,6 +86258,31 @@
       ],
       "runtime_proof": "/root/C08LiquidCanExtinguishProof; /root/C08LiquidBarColorProof",
       "rule": "Source-backed Liquid.canExtinguish() state from Liquid.java.; Source-backed Liquid.barColor() state from Liquid.java."
+    },
+    "SourceMapsState.source_maps_get_shuffle_mode_state": {
+      "status": "active",
+      "source_slice": "N2588",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.getShuffleMode()",
+      "params": [
+        {
+          "name": "shuffle_mode",
+          "type": "String",
+          "schema": "source_maps_get_shuffle_mode_state_input.shuffle_mode"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "shuffle_mode"
+      ],
+      "tests": [
+        "test_c08_maps_get_shuffle_mode_registration",
+        "test_all_c08_maps_get_shuffle_mode_input_evidence_is_exact",
+        "test_maps_get_shuffle_mode_state",
+        "test_reference_graph_and_actual_c08_maps_get_shuffle_mode"
+      ],
+      "runtime_proof": "/root/C08MapsGetShuffleModeProof",
+      "rule": "Source-backed Maps.getShuffleMode() state from Maps.java."
     }
   },
   "policy": {
