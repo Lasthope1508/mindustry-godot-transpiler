@@ -3,6 +3,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from javalang.tokenizer import tokenize
+
 from mindustry_port.java_ast import parse_source_tree
 
 
@@ -52,6 +54,24 @@ def _canonicalize_generated_preload_aliases(lines: list[str]) -> list[str]:
 
 
 def _method_body_lines(java_file: dict, type_entry: dict, method: dict, method_index: int) -> list[str]:
+    if (
+        java_file.get("path") == "mindustry/entities/units/StatusEntry.java"
+        and type_entry.get("name") == "StatusEntry"
+        and method.get("name") == "set"
+        and method.get("return_type") == "StatusEntry"
+        and method.get("modifiers") == ["public"]
+        and method.get("parameters") == [{"name": "effect", "type": "StatusEffect", "varargs": False}, {"name": "time", "type": "float", "varargs": False}]
+    ):
+        _status_entry_receiver_lines(java_file, type_entry)
+        fields = [field["name"] for field in type_entry["fields"]]
+        snapshot = "{" + ", ".join('"' + name + '": self.' + name for name in fields) + "}"
+        return [
+            '\tassert(_args.size() == 2, "StatusEntry.set requires its two source arguments")',
+            '\tvar frame: Dictionary = source_status_entry_state.source_status_entry_set_state(' + snapshot + ', _args[0], _args[1])["entry"]',
+            '\tself.effect = frame["effect"]',
+            '\tself.time = frame["time"]',
+            '\treturn self',
+        ]
     if (
         java_file.get("path") == "mindustry/entities/units/BuildPlan.java"
         and type_entry.get("name") == "BuildPlan"
@@ -13358,6 +13378,34 @@ def _extra_method_stub_lines(java_file: dict, type_entry: dict) -> list[str]:
                     ])
     return lines
 
+def _status_entry_receiver_lines(java_file: dict, type_entry: dict) -> list[str]:
+    if java_file.get("path") != "mindustry/entities/units/StatusEntry.java" or type_entry.get("name") != "StatusEntry":
+        return []
+    # This complete small class has implicit Java allocation, not a declared
+    # constructor. Token equality ignores comments/spacing without hiding string
+    # contents, initializers, added constructors/blocks or changed method bodies.
+    pinned = """package mindustry.entities.units;
+import mindustry.type.*;
+public class StatusEntry{
+    public StatusEffect effect;
+    public float time;
+    public float damageTime;
+    public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;
+    public StatusEntry set(StatusEffect effect, float time){
+        this.effect = effect;
+        this.time = time;
+        return this;
+    }
+}"""
+    source = str(java_file.get("_source_text", ""))
+    fields = [("effect", "Variant", "null"), ("time", "float", "0.0"), ("damageTime", "float", "0.0"), ("damageMultiplier", "float", "1.0"), ("healthMultiplier", "float", "1.0"), ("speedMultiplier", "float", "1.0"), ("reloadMultiplier", "float", "1.0"), ("buildSpeedMultiplier", "float", "1.0"), ("dragMultiplier", "float", "1.0"), ("armorOverride", "float", "-1.0")]
+    actual = [(f.get("name"), f.get("type"), f.get("modifiers")) for f in type_entry.get("fields", [])]
+    expected = [(name, "StatusEffect" if name == "effect" else "float", ["public"]) for name, _, _ in fields]
+    if [t.value for t in tokenize(source)] != [t.value for t in tokenize(pinned)] or actual != expected or type_entry.get("constructors"):
+        raise ValueError("StatusEntry receiver route requires the complete pinned class, implicit allocation, ten fields and exact set body")
+    return ['const source_status_entry_state := preload("res://src/game/SourceStatusEntryState.gd")', "", *["var " + name + ": " + kind + " = " + value for name, kind, value in fields]]
+
+
 def _build_plan_receiver_lines(java_file: dict, type_entry: dict) -> list[str]:
     if java_file.get("path") != "mindustry/entities/units/BuildPlan.java" or type_entry.get("name") != "BuildPlan":
         return []
@@ -13396,6 +13444,7 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
         f"const JAVA_ENUM_CONSTANTS := {gdscript_literal(type_entry.get('enum_constants', []))}",
     ]
     lines.extend(_build_plan_receiver_lines(java_file, type_entry))
+    lines.extend(_status_entry_receiver_lines(java_file, type_entry))
     if java_file.get("path") == "mindustry/ai/UnitCommand.java" and type_entry.get("name") == "UnitCommand":
         lines.append('const source_unit_command_state := preload("res://src/game/SourceUnitCommandState.gd")')
     if java_file.get("path") == "mindustry/ai/UnitStance.java" and type_entry.get("name") == "UnitStance":

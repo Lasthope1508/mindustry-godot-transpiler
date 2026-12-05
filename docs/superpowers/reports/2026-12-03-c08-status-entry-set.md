@@ -83,3 +83,7 @@ Evidence: [summary](evidence/2026-12-03-c08-status-entry-set/summary.json),
 Actual Godot PASS on Linux OR Windows suffices; no duplicate-platform debt.
 The recurring schedule remains paused. BuildPlan.set and EntityGroup accessor
 research is prepared, subject to fresh ownership checks and allocation.
+
+## Generated receiver follow-up — N3010
+
+[N3010](2026-12-06-c08-status-entry-generated.md) supplies actual generated ten-field/default allocation and return-self setter binding using this N3002 helper; zero duplicate source-method credit. This supersedes only the generated-null/allocation deferral. This report remains a record of its original helper-only snapshot; Pools/StatusComp/effect/live status lifecycle remains open.

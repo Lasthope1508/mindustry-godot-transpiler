@@ -125844,6 +125844,83 @@
         "Map.steamTag() is a trivial-default constant (`return \"map\";`) -- the GD function takes no params (the N2486/N2422 zero-param precedent) and the proof pins the constant \"map\" as a real String (TYPE_STRING). Do not invent an input for it.",
         "The constant \"map\" is the Steam publish tag (Publishable.steamTag, Map.java:202-204) -- not a tags key, not a fallback. It does not read the tags Dictionary at all."
       ]
+    },
+    "N3010": {
+      "status": "done",
+      "java_source": "core/src/mindustry/entities/units/StatusEntry.java",
+      "java_class": "mindustry.entities.units.StatusEntry",
+      "java_method": "StatusEntry.set(StatusEffect effect, float time)",
+      "godot_owner": "SourceStatusEntryState.source_status_entry_set_state",
+      "generated_owner": "StatusEntry.java_method_set_0",
+      "generated_return_type": "StatusEntry",
+      "generated_fields": [
+        "effect",
+        "time",
+        "damageTime",
+        "damageMultiplier",
+        "healthMultiplier",
+        "speedMultiplier",
+        "reloadMultiplier",
+        "buildSpeedMultiplier",
+        "dragMultiplier",
+        "armorOverride"
+      ],
+      "generated_defaults": {
+        "effect": null,
+        "time": 0.0,
+        "damageTime": 0.0,
+        "damageMultiplier": 1.0,
+        "healthMultiplier": 1.0,
+        "speedMultiplier": 1.0,
+        "reloadMultiplier": 1.0,
+        "buildSpeedMultiplier": 1.0,
+        "dragMultiplier": 1.0,
+        "armorOverride": -1.0
+      },
+      "canonical_state_schema": "source_status_entry_frame",
+      "integration_of": "N3002",
+      "source_method_credit": 0,
+      "exact_exprs": [
+        "public class StatusEntry{",
+        "public StatusEffect effect;",
+        "public float time;",
+        "public float damageTime;",
+        "public float damageMultiplier = 1f, healthMultiplier = 1f, speedMultiplier = 1f, reloadMultiplier = 1f, buildSpeedMultiplier = 1f, dragMultiplier = 1f, armorOverride = -1f;",
+        "public StatusEntry set(StatusEffect effect, float time){",
+        "this.effect = effect;",
+        "this.time = time;",
+        "return this;"
+      ],
+      "source_symbols": [
+        "source_status_entry_frame.effect.generated_receiver",
+        "source_status_entry_frame.time.generated_receiver",
+        "source_status_entry_frame.damageTime.generated_receiver",
+        "source_status_entry_frame.damageMultiplier.generated_receiver",
+        "source_status_entry_frame.healthMultiplier.generated_receiver",
+        "source_status_entry_frame.speedMultiplier.generated_receiver",
+        "source_status_entry_frame.reloadMultiplier.generated_receiver",
+        "source_status_entry_frame.buildSpeedMultiplier.generated_receiver",
+        "source_status_entry_frame.dragMultiplier.generated_receiver",
+        "source_status_entry_frame.armorOverride.generated_receiver",
+        "source_status_entry_set.generated_delegate"
+      ],
+      "tests": [
+        "test_pinned_regeneration_is_deterministic_and_matches_checked_in",
+        "test_actual_properties_and_implicit_allocation",
+        "test_source_drift_is_rejected_before_emission",
+        "test_comments_and_whitespace_preserve_binding",
+        "test_route_matches_exact_class_and_signature",
+        "test_registration_reuses_n3002_without_new_method_credit",
+        "test_reference_graph_and_actual_generated_status_entry"
+      ],
+      "runtime_proof": "/root/C08StatusEntryGeneratedProof",
+      "rule": "Regeneration-safe actual generated receiver/default allocation and return-self setter binding reusing unchanged N3002. Source declares no constructor: JAVA_CONSTRUCTORS remains empty; no fake constructor wrapper. Zero duplicate method credit.",
+      "deferred_exprs": [
+        "This integration supersedes N3002 historical generated-null/allocation deferral only; its canonical helper/API/schema and historical evidence remain unchanged.",
+        "Full StatusEffect constructors/catalog, StatusComp/Pools obtain/free/reset, transition/apply callbacks, expiry/damage ticking, serialization and live game status collections remain open.",
+        "Effect is an opaque nullable existing reference. Proof does not claim faithful construction of StatusEffect. Input time is in the source-valid Java binary32 domain; NaN/infinities/signed zero are preserved, not normalized.",
+        "No gameplay/VM family or PortGame changes; no full-class lifecycle or gameplay completion claim. Actual Linux OR Windows PASS suffices without second-platform debt."
+      ]
     }
   },
   "version": 1
