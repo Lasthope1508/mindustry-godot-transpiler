@@ -21,3 +21,9 @@ Evidence: [summary](evidence/2026-12-05-windows-audit-ordering-c05-fixture/summa
 Preserves main `b37c506005b20cbbb1e4d29ce099e3164467cafd`. All 113 canonical JSON blobs equal that main exactly; three owned source/test/fixture blobs match the original passed candidate. The main delta is additive N2588 Maps registration and its new helper. Its actual Linux PASS is accepted without a dedicated Windows repeat.
 
 Affected integration: **3,377 tests across 17 modules / 34 chunks**, from census7,515; zero failures/errors/skips. Selection covers Maps static registration, C05/ordering, standard wiring and generic playable/parity/catalog/SSOT/indexed audit contracts. Catalog and registered JSON validators pass. This is an affected rerun, not a full7,515 claim. Original full7,511 and native GUI claims retain their original snapshot identities. Selection, frozen context, checks and raw logs are in the evidence archive; the summary records both contexts.
+
+## N2589 delta integration
+
+Latest tested main `89628c04be9c70bc7956a4fa7e2465e8776eab6b` adds only the Map tag-chain and registrations. All five detailed actual Linux PASS records in GOAL are accepted without duplicate Windows proofs. Prior sources and three owned repair blobs are unchanged.
+
+**23 affected tests PASS**, failures/errors/skips0: fifteen new Map static/source/registration checks, path-component ordering, and seven global audit/ledger/API/schema/catalog checks. Full catalog and registered JSON-module validators pass; all 113 canonical JSON blobs equal current main. Census is7,535; this delta is not a full7,535 gate claim. Original full7,511, N2588 affected3,377, and native156 evidence retain their original snapshots. Frozen context, selection, results and drivers are appended to the archive without modifying previous members. No new slice/method credit.

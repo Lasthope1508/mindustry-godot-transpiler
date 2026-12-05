@@ -49,5 +49,19 @@
     ],
     "limits": "Affected integration only; original full7511 and native5/156 keep their original snapshot identities.",
     "timestamp": "2026-12-05T12:15:54.617363+00:00"
+  },
+  "integration_n2589_delta": {
+    "main": "89628c04be9c70bc7956a4fa7e2465e8776eab6b",
+    "tests": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "canonical_json_blobs_equal_main": 113,
+    "frozen_files": 6293,
+    "linux_proofs_accepted": 5,
+    "own_code_blobs_unchanged": true,
+    "full_census": 7535,
+    "prior_full_tests": 7511,
+    "prior_integration_tests": 3377
   }
 }
