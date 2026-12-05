@@ -807,6 +807,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
   - [ ] N2583 `C08ItemIsHiddenProof` + `C08LiquidIsHiddenProof` + `C08StatusEffectIsHiddenProof` + `C08UnitTypeIsHiddenProof` + `C08WeatherIsHiddenProof` + `C08SectorPresetIsHiddenProof` + `C08PlanetIsHiddenProof` — Linux GREEN 2026-12-04 (8 key each). First commit: 24121785.
   - [ ] N2584 `C08ItemToStringProof` + `C08LiquidToStringProof` + `C08StatusEffectToStringProof` — Linux GREEN 2026-12-05 (8 key each). First commit: f170de34.
   - [ ] N2585 `C08ItemStackCopyProof` + `C08ItemStackEqualsProof` + `C08LiquidStackCopyProof` + `C08LiquidStackEqualsProof` — Linux GREEN 2026-12-05 (8 key each). First commit: bb4bbdc0.
+  - [ ] N2586 `C08PlanetHasGridProof` + `C08PlanetIsLandableProof` + `C08PlanetVisibleProof` — Linux GREEN 2026-12-05 (8 key each). First commit: 718de544
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

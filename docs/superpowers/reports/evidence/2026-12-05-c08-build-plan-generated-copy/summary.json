@@ -28,5 +28,7 @@
   "native_gui_flags": 19,
   "native_gui_errors": 0,
   "timestamp": "2026-12-05T05:30:47.959037+00:00",
-  "limits": "Actual generated BuildPlan defaults and zeroarg copy only. samePos/set/parameterized constructors, real Block behavior and live callers remain open. Full gate retains two pre-existing REDs, not all green."
+  "limits": "Actual generated BuildPlan defaults and zeroarg copy only. samePos/set/parameterized constructors, real Block behavior and live callers remain open. Full gate retains two pre-existing REDs, not all green.",
+  "latest_tested_main": "0e570fc80560fc1023855055305ecb8f42b244f5",
+  "integration_summary": "integration-summary.json"
 }

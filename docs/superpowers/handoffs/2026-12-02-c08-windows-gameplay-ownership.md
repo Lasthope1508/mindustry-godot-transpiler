@@ -139,3 +139,5 @@ N3008 integration preserves main `6e2903ca0c64e5692da4e825e20ef193febf2f32`; aff
 ## Increment N3009
 
 Actual generated BuildPlan receiver/default allocation and copy binding reuse N3000, zero extra source-method credit. Twelve actual properties, exact nine assignments, base allocation for subclass receivers and shared references are proved. Targeted 22/22, wiring 32/32 + 250 subtests, actual GUI/MCP 19 flags; frozen full gate 7490 retains exactly two unchanged baseline REDs, zero errors/skips/new failures. samePos/set/parameterized constructors and live callers remain open. See `../reports/2026-12-05-c08-build-plan-generated-copy.md`. Next source-backed receiver work: StatusEntry allocation/set reuse N3002 after fresh ownership/source checks, no N allocated here. Schedule paused.
+
+N3009 integration preserves main `0e570fc80560fc1023855055305ecb8f42b244f5`; affected3561 tests retain exactly the two baseline REDs, zero errors/skips/new failures. See report for exact scope and contexts.

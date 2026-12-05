@@ -492,6 +492,61 @@ static func source_liquid_stack_equals_state(stack: Dictionary, other: Variant) 
 	var other_stack: Dictionary = other
 	return {"equals": stack.get("liquid", "") == other_stack.get("liquid", "") and float(stack.get("amount", 0.0)) == float(other_stack.get("amount", 0.0))}
 
+# Planet.hasGrid() (N2586, Planet.java:328-330):
+#     public boolean hasGrid(){
+#         return grid != null && generator != null && sectors.size > 0;
+#     }
+# A pure conjunction of three precomputed facts:
+# the grid is present, the generator is present,
+# and the sector count is positive. The frame
+# carries the presence of the two @Nullable
+# fields (grid Planet.java:49, generator
+# Planet.java:51) as bools plus the sector count
+# (sectors Planet.java:53) as a real int -- never
+# the live grid, generator or sectors objects.
+# First of the three N2586 bundled Planet methods,
+# in Java order hasGrid -> isLandable -> visible.
+# TRAP (all three facts precomputed): the frame
+# must not pass the grid, the generator or the
+# sectors Seq -- only their presence/count.
+static func source_planet_has_grid_state(grid_present: bool, generator_present: bool, sectors_size: int) -> Dictionary:
+	return {"has_grid": grid_present and generator_present and sectors_size > 0}
+
+# Planet.isLandable() (N2586, Planet.java:333-335):
+#     public boolean isLandable(){
+#         return sectors.size > 0;
+#     }
+# A pure predicate on the precomputed sector
+# count: the planet has sectors to land on
+# exactly when the count is positive. The frame
+# carries the count (sectors Planet.java:53) as a
+# real int, never the live sectors Seq. Second of
+# the three N2586 bundled Planet methods, after
+# hasGrid (Java order).
+# TRAP (int, not float): sectors.size is an int
+# -- GD compares ints, no float is involved.
+static func source_planet_is_landable_state(sectors_size: int) -> Dictionary:
+	return {"is_landable": sectors_size > 0}
+
+# Planet.visible() (N2586, Planet.java:529-531):
+#     public boolean visible(){
+#         return visible;
+#     }
+# A pure accessor returning the field value
+# directly (field `visible = true`,
+# Planet.java:103): the frame carries the
+# precomputed bool, and the GD function is the
+# identity on it. Third of the three N2586
+# bundled Planet methods, after isLandable (Java
+# order). TRAP (shared name): the Java field
+# `visible` and the method `visible()` share a
+# name -- the GD side has only the function
+# source_planet_visible_state and the result key
+# "visible"; the field itself is never read here
+# beyond the precomputed input.
+static func source_planet_visible_state(visible: bool) -> Dictionary:
+	return {"visible": visible}
+
 # ContentLoader.transformName(String) (N2553, ContentLoader.java:184-186):
 #     public String transformName(String name){
 #         return currentMod == null ? name : currentMod.name + "-" + name;

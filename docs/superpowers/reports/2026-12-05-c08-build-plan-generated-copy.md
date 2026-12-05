@@ -15,3 +15,9 @@ Actual visible native Windows Godot **4.6.2 GUI/MCP: 19 flags PASS**, zero runti
 Limits: samePos(null) exception/control-flow transport, set and all parameterized constructors remain open; real Block receiver/planRotation and world/tile dependencies stay with their existing owners. Live callers, Position/QuadTreeObject behavior and remaining BuildPlan methods are not closed. Float properties/copy preserve supplied Java-float-domain values; no generic arbitrary Godot-double-to-Java-float adapter is claimed. Opaque references prove identity transport, not Block construction or lifecycle. This is not whole-class/gameplay completion.
 
 Evidence: [summary](evidence/2026-12-05-c08-build-plan-generated-copy/summary.json), [tested source](evidence/2026-12-05-c08-build-plan-generated-copy/tested-source-blobs.json), [raw RED/full census/native transcripts/drivers/review](evidence/2026-12-05-c08-build-plan-generated-copy/engine-evidence.zip), [manifest](evidence/2026-12-05-c08-build-plan-generated-copy/manifest.sha256).
+
+## Main integration checks
+
+Preserves main `0e570fc80560fc1023855055305ecb8f42b244f5`. All prior canonical entries and their order remain unchanged; owned additions are ledger+1, symbols+13, contracts+0 and schemas+0. All six owned code/proof/registration/test blobs match the frozen candidate.
+
+Affected integration: **3561 tests across 71 modules**, from census7502; exactly two byte-identical baseline REDs, zero errors/skips/new failures. Scope includes changed main helpers and referencing modules, generated BuildPlan receiver/copy, wiring and generic catalog/parity/playable checks. Catalog and registered JSON validators pass. This affected rerun does not transfer the original full-gate or historical GUI claims to another snapshot. See [integration summary](evidence/2026-12-05-c08-build-plan-generated-copy/integration-summary.json); raw selection/context/logs are in the archive.
