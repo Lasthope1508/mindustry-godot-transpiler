@@ -198532,6 +198532,112 @@
         "test_reference_graph_and_actual_c08_content_loader_unit_command_string"
       ],
       "runtime_proof": "/root/C08ContentLoaderUnitCommandStringProof"
+    },
+    "source_block_offset.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3012",
+      "tests": [
+        "test_selective_regeneration_is_deterministic_and_checked_in",
+        "test_actual_receiver_field_and_typed_zero_source_arg_methods",
+        "test_every_unrelated_generated_byte_is_preserved",
+        "test_source_drift_is_rejected_before_selected_file_is_written",
+        "test_comments_whitespace_and_exact_source_selection",
+        "test_registration_has_two_methods_zero_field_credit_and_explicit_twin",
+        "test_pinned_integer_tile_constant_and_independent_native_oracle_matrix",
+        "test_reference_graph_and_actual_generated_position"
+      ],
+      "runtime_proof": "/root/C08BuildPlanGeneratedPositionProof",
+      "godot_owner": "Block.offset",
+      "godot_symbol": "source_block_offset.generated_receiver",
+      "java_source": "core/src/mindustry/world/Block.java",
+      "java_method": "Block.offset (field initializer)",
+      "java_expr": "public float offset = 0f;",
+      "generated_owner": "Block.offset",
+      "generated_field_type": "float",
+      "generated_initial_value": 0.0,
+      "field_method_credit": 0,
+      "rule": "Actual independent instance property initialized positive zero. Godot binary64 storage supports source-valid binary32 supplied values, not arbitrary-assignment Java narrowing. RefCounted fixture allocation is NOT Java Block(String name), super(name), initBuilding, init or afterPatch execution."
+    },
+    "source_build_plan_drawx.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3012",
+      "tests": [
+        "test_selective_regeneration_is_deterministic_and_checked_in",
+        "test_actual_receiver_field_and_typed_zero_source_arg_methods",
+        "test_every_unrelated_generated_byte_is_preserved",
+        "test_source_drift_is_rejected_before_selected_file_is_written",
+        "test_comments_whitespace_and_exact_source_selection",
+        "test_registration_has_two_methods_zero_field_credit_and_explicit_twin",
+        "test_pinned_integer_tile_constant_and_independent_native_oracle_matrix",
+        "test_reference_graph_and_actual_generated_position"
+      ],
+      "runtime_proof": "/root/C08BuildPlanGeneratedPositionProof",
+      "godot_owner": "BuildPlan.java_method_drawx_9",
+      "godot_symbol": "source_build_plan_drawx.generated_receiver",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.drawx()",
+      "java_expr": "return x*tilesize + (block == null ? 0 : block.offset);",
+      "generated_owner": "BuildPlan.java_method_drawx_9",
+      "generated_return_type": "float",
+      "source_method_credit": 1,
+      "generated_adapter_temporaries": {
+        "_java_int_product": "source int32 coordinate*tilesize, masked and sign-restored before promotion",
+        "_java_float_product": "same source integer product converted separately to binary32 before source float addition"
+      },
+      "rule": "Zero source arguments, actual current receiver coordinate and nullable Block.offset. Java int32 multiplication wraps BEFORE float32 conversion, then float32 addition. No caller frame, cached offset, constructor or live-world claim. Parent-approved N2330 dependency twin; no Drill takeover."
+    },
+    "source_build_plan_drawy.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3012",
+      "tests": [
+        "test_selective_regeneration_is_deterministic_and_checked_in",
+        "test_actual_receiver_field_and_typed_zero_source_arg_methods",
+        "test_every_unrelated_generated_byte_is_preserved",
+        "test_source_drift_is_rejected_before_selected_file_is_written",
+        "test_comments_whitespace_and_exact_source_selection",
+        "test_registration_has_two_methods_zero_field_credit_and_explicit_twin",
+        "test_pinned_integer_tile_constant_and_independent_native_oracle_matrix",
+        "test_reference_graph_and_actual_generated_position"
+      ],
+      "runtime_proof": "/root/C08BuildPlanGeneratedPositionProof",
+      "godot_owner": "BuildPlan.java_method_drawy_10",
+      "godot_symbol": "source_build_plan_drawy.generated_receiver",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.drawy()",
+      "java_expr": "return y*tilesize + (block == null ? 0 : block.offset);",
+      "generated_owner": "BuildPlan.java_method_drawy_10",
+      "generated_return_type": "float",
+      "source_method_credit": 1,
+      "generated_adapter_temporaries": {
+        "_java_int_product": "source int32 coordinate*tilesize, masked and sign-restored before promotion",
+        "_java_float_product": "same source integer product converted separately to binary32 before source float addition"
+      },
+      "rule": "Zero source arguments, actual current receiver coordinate and nullable Block.offset. Java int32 multiplication wraps BEFORE float32 conversion, then float32 addition. No caller frame, cached offset, constructor or live-world claim. Parent-approved N2330 dependency twin; no Drill takeover."
+    },
+    "source_build_plan_position.tilesize_integer_adapter": {
+      "status": "source-backed",
+      "source_slice": "N3012",
+      "tests": [
+        "test_selective_regeneration_is_deterministic_and_checked_in",
+        "test_actual_receiver_field_and_typed_zero_source_arg_methods",
+        "test_every_unrelated_generated_byte_is_preserved",
+        "test_source_drift_is_rejected_before_selected_file_is_written",
+        "test_comments_whitespace_and_exact_source_selection",
+        "test_registration_has_two_methods_zero_field_credit_and_explicit_twin",
+        "test_pinned_integer_tile_constant_and_independent_native_oracle_matrix",
+        "test_reference_graph_and_actual_generated_position"
+      ],
+      "runtime_proof": "/root/C08BuildPlanGeneratedPositionProof",
+      "godot_owner": "BuildPlan.java_method_drawx_9",
+      "godot_symbol": "source_build_plan_position.tilesize_integer_adapter",
+      "java_source": "core/src/mindustry/Vars.java",
+      "java_method": "Vars.tilesize (field declaration)",
+      "java_expr": "public static final int tilesize = 8;",
+      "canonical_symbol": "block_init_clip_size.tilesize_field_expr",
+      "canonical_godot_constant": "SourceWorldDefaults.TILESIZE",
+      "generated_expression": "int(source_world_defaults.TILESIZE)",
+      "source_method_credit": 0,
+      "rule": "Reuse unchanged canonical value8.0 through explicit source-int adaptation BEFORE multiplication; pinned Vars declares final int8. No new gameplay constant or VM/core helper change."
     }
   },
   "version": 1

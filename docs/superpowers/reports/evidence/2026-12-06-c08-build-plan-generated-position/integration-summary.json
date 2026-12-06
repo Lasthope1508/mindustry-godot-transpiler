@@ -1,0 +1,37 @@
+{
+  "main": "d9947463e67673f86d45eb6e69ec9e6362d2d53d",
+  "frozen_base": "c505d149c21377ead8cf86ee1f67f381a59c284b",
+  "frozen_head": "a5cace11253241c856704156c4b7df9ddd9f25fe",
+  "tested_integration_tree": "bf741ff2df84dc4de63f3eedf350b2e0b7fee2f8",
+  "selected_static_tests": 188,
+  "legacy_block_tests": 110,
+  "incoming_static_tests": 48,
+  "own_and_neighbor_static_tests": 30,
+  "selected_ids_sha256": "9a3856dd5ac40e187093d5f8ae86141c6aa1a01c3869eb69384b8e6ccee79fe5",
+  "canonical_validators": 6,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "source_hashes_unchanged": true,
+  "measured_discovery_census": 7693,
+  "measured_source_files": 4729,
+  "original_full_gate_tests": 7629,
+  "original_full_gate_base": "c505d149c21377ead8cf86ee1f67f381a59c284b",
+  "original_native_gui_flags": 56,
+  "native_reuse": "Exact generated Block, BuildPlan and proof hashes unchanged across selector repair and main integration",
+  "accepted_main_native": "N2594 five scenes, N2595 three scenes and N2596 four scenes and N2597 four scenes, Linux GREEN2026-12-06/eight keys each per source-controlled GOAL attestations. No invented raw logs or duplicate OS run.",
+  "canonical_counts": {
+    "registry": 12967,
+    "ledger": 2046,
+    "contracts": 2098,
+    "schemas": 3925
+  },
+  "source_method_credit": 2,
+  "initial_full_red": {
+    "tests": 2400,
+    "errors": 10,
+    "credited_to_fresh_full": 0
+  },
+  "full_integrated_gate_claim": false,
+  "limit": "Full7629 belongs to the frozen repaired base candidate. Integrated7693 is a measured discovery census, not a full7693 PASS. Selected188 and six validators verify scoped additive integration; constructors/getX/getY/live callers remain open. Inherited N2593 source-only numeric finding remains pending VM review; no blanket numeric parity or duplicate OS debt."
+}

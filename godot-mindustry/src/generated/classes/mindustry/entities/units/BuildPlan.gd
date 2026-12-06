@@ -13,6 +13,7 @@ const JAVA_CONSTRUCTORS := [{"modifiers": ["public"], "name": "BuildPlan", "para
 const JAVA_METHODS := [{"modifiers": ["public"], "name": "placeable", "parameters": [{"name": "team", "type": "Team", "varargs": false}], "return_type": "boolean"}, {"modifiers": ["public"], "name": "isRotation", "parameters": [{"name": "team", "type": "Team", "varargs": false}], "return_type": "boolean"}, {"modifiers": ["public"], "name": "isDerelictRepair", "parameters": [], "return_type": "boolean"}, {"modifiers": ["public"], "name": "samePos", "parameters": [{"name": "other", "type": "BuildPlan", "varargs": false}], "return_type": "boolean"}, {"modifiers": ["public", "static"], "name": "pointConfig", "parameters": [{"name": "block", "type": "Block", "varargs": false}, {"name": "config", "type": "Object", "varargs": false}, {"name": "cons", "type": "Cons", "varargs": false}], "return_type": "Object"}, {"modifiers": ["public"], "name": "pointConfig", "parameters": [{"name": "cons", "type": "Cons", "varargs": false}], "return_type": ""}, {"modifiers": ["public"], "name": "copy", "parameters": [], "return_type": "BuildPlan"}, {"modifiers": ["public"], "name": "bounds", "parameters": [{"name": "rect", "type": "Rect", "varargs": false}], "return_type": "Rect"}, {"modifiers": ["public"], "name": "set", "parameters": [{"name": "x", "type": "int", "varargs": false}, {"name": "y", "type": "int", "varargs": false}, {"name": "rotation", "type": "int", "varargs": false}, {"name": "block", "type": "Block", "varargs": false}], "return_type": "BuildPlan"}, {"modifiers": ["public"], "name": "drawx", "parameters": [], "return_type": "float"}, {"modifiers": ["public"], "name": "drawy", "parameters": [], "return_type": "float"}, {"modifiers": ["public"], "name": "isDone", "parameters": [], "return_type": "boolean"}, {"modifiers": ["public"], "name": "tile", "parameters": [], "return_type": "Tile"}, {"modifiers": ["public"], "name": "build", "parameters": [], "return_type": "Building"}, {"modifiers": ["public"], "name": "hitbox", "parameters": [{"name": "out", "type": "Rect", "varargs": false}], "return_type": ""}, {"modifiers": ["public"], "name": "getX", "parameters": [], "return_type": "float"}, {"modifiers": ["public"], "name": "getY", "parameters": [], "return_type": "float"}, {"modifiers": ["public"], "name": "toString", "parameters": [], "return_type": "String"}]
 const JAVA_ENUM_CONSTANTS := []
 const source_build_plan_state := preload("res://src/game/SourceBuildPlanState.gd")
+const source_world_defaults := preload("res://src/game/SourceWorldDefaults.gd")
 
 var x: int = 0
 var y: int = 0
@@ -65,11 +66,21 @@ func java_method_bounds_7(_args: Array = []) -> Variant:
 func java_method_set_8(_args: Array = []) -> Variant:
 	return null
 
-func java_method_drawx_9(_args: Array = []) -> Variant:
-	return null
+func java_method_drawx_9(_args: Array = []) -> float:
+	assert(_args.size() == 0, "BuildPlan position method requires zero source arguments")
+	var _java_int_product: int = (x * int(source_world_defaults.TILESIZE)) & 0xffffffff
+	if _java_int_product >= 0x80000000:
+		_java_int_product -= 0x100000000
+	var _java_float_product: float = PackedFloat32Array([_java_int_product])[0]
+	return PackedFloat32Array([_java_float_product + (0.0 if block == null else block.offset)])[0]
 
-func java_method_drawy_10(_args: Array = []) -> Variant:
-	return null
+func java_method_drawy_10(_args: Array = []) -> float:
+	assert(_args.size() == 0, "BuildPlan position method requires zero source arguments")
+	var _java_int_product: int = (y * int(source_world_defaults.TILESIZE)) & 0xffffffff
+	if _java_int_product >= 0x80000000:
+		_java_int_product -= 0x100000000
+	var _java_float_product: float = PackedFloat32Array([_java_int_product])[0]
+	return PackedFloat32Array([_java_float_product + (0.0 if block == null else block.offset)])[0]
 
 func java_method_isDone_11(_args: Array = []) -> Variant:
 	return null
