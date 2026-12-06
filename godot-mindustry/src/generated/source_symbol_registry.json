@@ -198734,6 +198734,102 @@
         "test_reference_graph_and_actual_c08_content_is_modded"
       ],
       "runtime_proof": "/root/C08ContentIsModdedProof"
+    },
+    "source_category_prev_state_input.ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_category_prev_state",
+      "godot_symbol": "source_category_prev_state_input.ordinal",
+      "java_source": "core/src/mindustry/type/Category.java",
+      "java_method": "Category.prev()",
+      "java_expr": "        return all[(ordinal() - 1 + all.length) % all.length];",
+      "rule": "The receiver ordinal (Category.java:28, `ordinal()` in `return all[(ordinal() - 1 + all.length) % all.length];`): a precomputed int in 0..9 following the Category declaration order (turret=0, production=1, distribution=2, liquid=3, power=4, defense=5, crafting=6, units=7, effect=8, logic=9) -- the frame model of the enum receiver, since Java never passes the enum object itself.",
+      "tests": [
+        "test_c08_category_prev_registration",
+        "test_all_c08_category_prev_input_evidence_is_exact",
+        "test_category_prev_state",
+        "test_reference_graph_and_actual_c08_category_prev"
+      ],
+      "runtime_proof": "/root/C08CategoryPrevProof"
+    },
+    "source_category_prev_state_result.prev": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_category_prev_state",
+      "godot_symbol": "source_category_prev_state_result.prev",
+      "java_source": "core/src/mindustry/type/Category.java",
+      "java_method": "Category.prev()",
+      "java_expr": "        return all[(ordinal() - 1 + all.length) % all.length];",
+      "rule": "The NAME of the previous Category value (Category.java:27-29, `return all[(ordinal() - 1 + all.length) % all.length];`): the enum name as a String (turret/production/distribution/liquid/power/defense/crafting/units/effect/logic), wrapping ordinal 0 -> logic -- the ContentType string precedent, never the ordinal int.",
+      "tests": [
+        "test_c08_category_prev_registration",
+        "test_all_c08_category_prev_input_evidence_is_exact",
+        "test_category_prev_state",
+        "test_reference_graph_and_actual_c08_category_prev"
+      ],
+      "runtime_proof": "/root/C08CategoryPrevProof"
+    },
+    "source_category_next_state_input.ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_category_next_state",
+      "godot_symbol": "source_category_next_state_input.ordinal",
+      "java_source": "core/src/mindustry/type/Category.java",
+      "java_method": "Category.next()",
+      "java_expr": "        return all[(ordinal() + 1) % all.length];",
+      "rule": "The receiver ordinal (Category.java:32, `ordinal()` in `return all[(ordinal() + 1) % all.length];`): a precomputed int in 0..9 following the Category declaration order (turret=0, production=1, distribution=2, liquid=3, power=4, defense=5, crafting=6, units=7, effect=8, logic=9) -- the frame model of the enum receiver, since Java never passes the enum object itself.",
+      "tests": [
+        "test_c08_category_next_registration",
+        "test_all_c08_category_next_input_evidence_is_exact",
+        "test_category_next_state",
+        "test_reference_graph_and_actual_c08_category_next"
+      ],
+      "runtime_proof": "/root/C08CategoryNextProof"
+    },
+    "source_category_next_state_result.next": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_category_next_state",
+      "godot_symbol": "source_category_next_state_result.next",
+      "java_source": "core/src/mindustry/type/Category.java",
+      "java_method": "Category.next()",
+      "java_expr": "        return all[(ordinal() + 1) % all.length];",
+      "rule": "The NAME of the next Category value (Category.java:31-33, `return all[(ordinal() + 1) % all.length];`): the enum name as a String (turret/production/distribution/liquid/power/defense/crafting/units/effect/logic), wrapping ordinal 9 -> turret -- the ContentType string precedent, never the ordinal int.",
+      "tests": [
+        "test_c08_category_next_registration",
+        "test_all_c08_category_next_input_evidence_is_exact",
+        "test_category_next_state",
+        "test_reference_graph_and_actual_c08_category_next"
+      ],
+      "runtime_proof": "/root/C08CategoryNextProof"
+    },
+    "source_status_effect_show_unlock_state_result.show_unlock": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_show_unlock_state",
+      "godot_symbol": "source_status_effect_show_unlock_state_result.show_unlock",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.showUnlock()",
+      "java_expr": "        return false;",
+      "rule": "Whether to show an unlock notification toast for this status effect (StatusEffect.java:140-142, `return false;`): always false -- the override suppresses the toast the base UnlockableContent.showUnlock() (N2599 D4) would show. A real bool (TYPE_BOOL), not int 0.",
+      "tests": [
+        "test_c08_status_effect_show_unlock_registration",
+        "test_all_c08_status_effect_show_unlock_input_evidence_is_exact",
+        "test_status_effect_show_unlock_state",
+        "test_reference_graph_and_actual_c08_status_effect_show_unlock"
+      ],
+      "runtime_proof": "/root/C08StatusEffectShowUnlockProof"
+    },
+    "source_unlockable_content_show_unlock_state_result.show_unlock": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_show_unlock_state",
+      "godot_symbol": "source_unlockable_content_show_unlock_state_result.show_unlock",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.showUnlock()",
+      "java_expr": "        return true;",
+      "rule": "Whether to show an unlock notification toast for this content (UnlockableContent.java:234-236, `return true;` -- the base default, documented at UnlockableContent.java:233 as whether to show a notification toast when this is unlocked): always true unless an override (StatusEffect.showUnlock, N2599 D3) says otherwise. A real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_unlockable_content_show_unlock_registration",
+        "test_all_c08_unlockable_content_show_unlock_input_evidence_is_exact",
+        "test_unlockable_content_show_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_show_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentShowUnlockProof"
     }
   },
   "version": 1

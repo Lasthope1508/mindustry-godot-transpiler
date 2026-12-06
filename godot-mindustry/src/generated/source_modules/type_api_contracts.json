@@ -2657,6 +2657,51 @@
       "runtime_proof": "/root/Main.source_weapon_update_velocity_length_state",
       "rule": "Public runtime contract for Weapon.update velocity length state."
     },
+    "SourceContentRegistryRuntimeState.source_category_prev_state; SourceContentRegistryRuntimeState.source_category_next_state; SourceContentRegistryRuntimeState.source_status_effect_show_unlock_state; SourceContentRegistryRuntimeState.source_unlockable_content_show_unlock_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_category_prev_state; SourceContentRegistryRuntimeState.source_category_next_state; SourceContentRegistryRuntimeState.source_status_effect_show_unlock_state; SourceContentRegistryRuntimeState.source_unlockable_content_show_unlock_state",
+      "status": "active",
+      "source_slice": "N2599",
+      "java_source": "core/src/mindustry/type/Category.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "Category.prev(); Category.next(); StatusEffect.showUnlock(); UnlockableContent.showUnlock()",
+      "params": [
+        {
+          "name": "ordinal",
+          "type": "int",
+          "schema": "source_category_prev_state_input.ordinal"
+        },
+        {
+          "name": "ordinal",
+          "type": "int",
+          "schema": "source_category_next_state_input.ordinal"
+        }
+      ],
+      "return_keys": [
+        "prev",
+        "next",
+        "show_unlock"
+      ],
+      "tests": [
+        "test_c08_category_prev_registration",
+        "test_all_c08_category_prev_input_evidence_is_exact",
+        "test_category_prev_state",
+        "test_reference_graph_and_actual_c08_category_prev",
+        "test_c08_category_next_registration",
+        "test_all_c08_category_next_input_evidence_is_exact",
+        "test_category_next_state",
+        "test_reference_graph_and_actual_c08_category_next",
+        "test_c08_status_effect_show_unlock_registration",
+        "test_all_c08_status_effect_show_unlock_input_evidence_is_exact",
+        "test_status_effect_show_unlock_state",
+        "test_reference_graph_and_actual_c08_status_effect_show_unlock",
+        "test_c08_unlockable_content_show_unlock_registration",
+        "test_all_c08_unlockable_content_show_unlock_input_evidence_is_exact",
+        "test_unlockable_content_show_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_show_unlock"
+      ],
+      "runtime_proof": "/root/C08CategoryPrevProof; /root/C08CategoryNextProof; /root/C08StatusEffectShowUnlockProof; /root/C08UnlockableContentShowUnlockProof",
+      "rule": "Source-backed Category.prev()/next() + StatusEffect.showUnlock()/UnlockableContent.showUnlock() state from Category.java, StatusEffect.java and UnlockableContent.java (N2599 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_item_get_content_type_state; SourceContentRegistryRuntimeState.source_liquid_get_content_type_state; SourceContentRegistryRuntimeState.source_status_effect_get_content_type_state; SourceContentRegistryRuntimeState.source_unit_type_get_content_type_state; SourceContentRegistryRuntimeState.source_weather_get_content_type_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_get_content_type_state; SourceContentRegistryRuntimeState.source_liquid_get_content_type_state; SourceContentRegistryRuntimeState.source_status_effect_get_content_type_state; SourceContentRegistryRuntimeState.source_unit_type_get_content_type_state; SourceContentRegistryRuntimeState.source_weather_get_content_type_state",
       "status": "active",

@@ -126574,6 +126574,74 @@
         "The mod field (Content.java:80, `public @Nullable LoadedMod mod;`) is null when the content is from the base game and non-null when loaded from a mod -- the proof pins both values as real TYPE_BOOL results and pins that isModded agrees with isVanilla (the N2583 lesson: bool != int is a script error in GDScript 4.6, so proofs compare bools with typeof, never `!=`).",
         "Content.isModded() Windows Godot proof -- debt in GOAL.md section 5: the N2598 proof runs headless on Linux here and waits for a Windows Godot run."
       ]
+    },
+    "N2599": {
+      "status": "done",
+      "java_source": "core/src/mindustry/type/Category.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/ctype/UnlockableContent.java",
+      "java_class": "mindustry.type.Category; mindustry.type.StatusEffect; mindustry.ctype.UnlockableContent",
+      "java_method": "Category.prev(); Category.next(); StatusEffect.showUnlock(); UnlockableContent.showUnlock()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_category_prev_state; SourceContentRegistryRuntimeState.source_category_next_state; SourceContentRegistryRuntimeState.source_status_effect_show_unlock_state; SourceContentRegistryRuntimeState.source_unlockable_content_show_unlock_state",
+      "exact_exprs": [
+        "    public Category prev(){",
+        "        return all[(ordinal() - 1 + all.length) % all.length];",
+        "    }",
+        "    public Category next(){",
+        "        return all[(ordinal() + 1) % all.length];",
+        "    public boolean showUnlock(){",
+        "        return false;",
+        "public class StatusEffect extends UnlockableContent{",
+        "        return true;",
+        "public abstract class UnlockableContent extends MappableContent{"
+      ],
+      "source_symbols": [
+        "source_category_prev_state_input.ordinal",
+        "source_category_prev_state_result.prev",
+        "source_category_next_state_input.ordinal",
+        "source_category_next_state_result.next",
+        "source_status_effect_show_unlock_state_result.show_unlock",
+        "source_unlockable_content_show_unlock_state_result.show_unlock"
+      ],
+      "tests": [
+        "test_c08_category_prev_registration",
+        "test_all_c08_category_prev_input_evidence_is_exact",
+        "test_category_prev_state",
+        "test_reference_graph_and_actual_c08_category_prev",
+        "test_c08_category_next_registration",
+        "test_all_c08_category_next_input_evidence_is_exact",
+        "test_category_next_state",
+        "test_reference_graph_and_actual_c08_category_next",
+        "test_c08_status_effect_show_unlock_registration",
+        "test_all_c08_status_effect_show_unlock_input_evidence_is_exact",
+        "test_status_effect_show_unlock_state",
+        "test_reference_graph_and_actual_c08_status_effect_show_unlock",
+        "test_c08_unlockable_content_show_unlock_registration",
+        "test_all_c08_unlockable_content_show_unlock_input_evidence_is_exact",
+        "test_unlockable_content_show_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_show_unlock"
+      ],
+      "runtime_proof": "/root/C08CategoryPrevProof; /root/C08CategoryNextProof; /root/C08StatusEffectShowUnlockProof; /root/C08UnlockableContentShowUnlockProof",
+      "deferred_exprs": [
+        "Category.prev() Windows Godot proof -- debt in GOAL.md section 5: the N2599 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Category.prev() is CLEAN, verified by the main thread (2026-12-06), no twin-register needed: java_method `Category.prev()` is 0-hit, the body literal `return all[(ordinal() - 1 + all.length) % all.length];` is 0-hit in ledger exact_exprs, and the registry has 0 `category_prev` symbols before this slice. The decl `public Category prev(){` is 0-hit. No GD function computes the Category step-back yet.",
+        "The other three N2599 methods (Category.next, StatusEffect.showUnlock, UnlockableContent.showUnlock) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY Category.prev().",
+        "Category has exactly 10 values in declaration order (Category.java:4-22): turret, production, distribution, liquid, power, defense, crafting, units, effect, logic; `all = values()` (Category.java:24). The GD function keeps the 10 names in exact enum order and indexes with (ordinal - 1 + 10) % 10; the proof pins the wrap (ordinal 0 -> logic, ordinal 9 -> effect). The result is the enum NAME (a String), NOT the ordinal int.",
+        "Category.prev() takes the precomputed int ordinal of the receiver as its only input -- the frame never passes a live Category enum. The ordinal input is backed by the return line itself (the only Category.java line mentioning ordinal()).",
+        "Category.next() Windows Godot proof -- debt in GOAL.md section 5: the N2599 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Category.next() is CLEAN, verified by the main thread (2026-12-06), no twin-register needed: java_method `Category.next()` is 0-hit, the body literal `return all[(ordinal() + 1) % all.length];` is 0-hit in ledger exact_exprs, and the registry has 0 `category_next` symbols before this slice. The decl `public Category next(){` is 0-hit. No GD function computes the Category step-forward yet.",
+        "The other three N2599 methods (Category.prev, StatusEffect.showUnlock, UnlockableContent.showUnlock) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY Category.next().",
+        "Category has exactly 10 values in declaration order (Category.java:4-22): turret, production, distribution, liquid, power, defense, crafting, units, effect, logic; `all = values()` (Category.java:24). The GD function keeps the 10 names in exact enum order and indexes with (ordinal + 1) % 10; the proof pins the wrap (ordinal 9 -> turret, ordinal 0 -> production). The result is the enum NAME (a String), NOT the ordinal int.",
+        "Category.next() takes the precomputed int ordinal of the receiver as its only input -- the frame never passes a live Category enum. The ordinal input is backed by the return line itself (the only Category.java line mentioning ordinal()).",
+        "StatusEffect.showUnlock() Windows Godot proof -- debt in GOAL.md section 5: the N2599 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "StatusEffect.showUnlock() is CLEAN, verified by the main thread (2026-12-06), no twin-register needed: java_method `StatusEffect.showUnlock()` is 0-hit, and the decl+return pair is empty -- the decl `public boolean showUnlock(){` is shared with the base UnlockableContent.showUnlock() (N2599 D4, `return true;`), a different class returning a different value, a name collision only, not a twin (the N2493 precedent). The generic literal `return false;` alone is not a twin. No GD function computes the StatusEffect showUnlock override yet.",
+        "The other three N2599 methods (Category.prev, Category.next, UnlockableContent.showUnlock) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY StatusEffect.showUnlock().",
+        "StatusEffect.showUnlock() is a zero-param constant override: it always returns false, so no unlock toast is shown for status effects. The base UnlockableContent.showUnlock() (N2599 D4) returns true -- do NOT confuse the override with the base default.",
+        "StatusEffect.showUnlock() has no inputs (zero params): no input schema is registered (the N2486/N2422 precedent -- an empty keys object fails state-schema validation). The single result symbol is show_unlock, a real bool (TYPE_BOOL), not int 0/1.",
+        "UnlockableContent.showUnlock() Windows Godot proof -- debt in GOAL.md section 5: the N2599 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "UnlockableContent.showUnlock() is CLEAN, verified by the main thread (2026-12-06), no twin-register needed: java_method `UnlockableContent.showUnlock()` is 0-hit, and the decl+return pair is empty -- the decl `public boolean showUnlock(){` is shared with the StatusEffect override (N2599 D3, `return false;`), a different class returning a different value, a name collision only, not a twin (the N2493 precedent). The generic literal `return true;` alone is not a twin. No GD function computes the UnlockableContent showUnlock default yet.",
+        "The other three N2599 methods (Category.prev, Category.next, StatusEffect.showUnlock) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY UnlockableContent.showUnlock().",
+        "UnlockableContent.showUnlock() is a zero-param constant base default: it always returns true, so an unlock toast is shown unless an override says otherwise. Do NOT confuse it with UnlockableContent.isHidden() (a spare, C8-24 section 7 S3 -- a different method) or with logicVisible() (UnlockableContent.java:238-240, `return !isHidden();`).",
+        "UnlockableContent.showUnlock() has no inputs (zero params): no input schema is registered (the N2486/N2422 precedent -- an empty keys object fails state-schema validation). The single result symbol is show_unlock, a real bool (TYPE_BOOL), not int 0/1."
+      ]
     }
   },
   "version": 1

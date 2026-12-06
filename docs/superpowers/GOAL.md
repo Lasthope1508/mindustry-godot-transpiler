@@ -824,6 +824,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
  - [ ] N2596 `C08ContentLoaderBulletsProof` + `C08ContentLoaderWeathersProof` + `C08ContentLoaderUnitStancesProof` + `C08ContentLoaderUnitCommandsProof` — Linux GREEN 2026-12-06 (8 key each). First commit: 9c362b5f.
  - [ ] N2597 `C08ContentLoaderBlockStringProof` + `C08ContentLoaderUnitStringProof` + `C08ContentLoaderUnitStanceStringProof` + `C08ContentLoaderUnitCommandStringProof` — Linux GREEN 2026-12-06 (8 key each). First commit: 880f7391.
  - [ ] N2598 `C08ContentHasErroredProof` + `C08ContentIsVanillaProof` + `C08ContentIsModdedProof` — Linux GREEN 2026-12-06 (8 key each). First commit: ff55eb21.
+ - [ ] N2599 `C08CategoryPrevProof` + `C08CategoryNextProof` + `C08StatusEffectShowUnlockProof` + `C08UnlockableContentShowUnlockProof` — Linux GREEN 2026-12-06 (8 key each). First commit: eea722c1.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

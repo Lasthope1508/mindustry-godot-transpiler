@@ -683,6 +683,40 @@
       ],
       "runtime_proof": "/root/C08LiquidCanExtinguishProof; /root/C08LiquidBarColorProof"
     },
+    "N2599": {
+      "canonical_ledger": "source_slice_ledger.N2599",
+      "status": "done",
+      "java_source": "core/src/mindustry/type/Category.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "Category.prev(); Category.next(); StatusEffect.showUnlock(); UnlockableContent.showUnlock()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_category_prev_state; SourceContentRegistryRuntimeState.source_category_next_state; SourceContentRegistryRuntimeState.source_status_effect_show_unlock_state; SourceContentRegistryRuntimeState.source_unlockable_content_show_unlock_state",
+      "source_symbols": [
+        "source_category_prev_state_input.ordinal",
+        "source_category_prev_state_result.prev",
+        "source_category_next_state_input.ordinal",
+        "source_category_next_state_result.next",
+        "source_status_effect_show_unlock_state_result.show_unlock",
+        "source_unlockable_content_show_unlock_state_result.show_unlock"
+      ],
+      "tests": [
+        "test_c08_category_prev_registration",
+        "test_all_c08_category_prev_input_evidence_is_exact",
+        "test_category_prev_state",
+        "test_reference_graph_and_actual_c08_category_prev",
+        "test_c08_category_next_registration",
+        "test_all_c08_category_next_input_evidence_is_exact",
+        "test_category_next_state",
+        "test_reference_graph_and_actual_c08_category_next",
+        "test_c08_status_effect_show_unlock_registration",
+        "test_all_c08_status_effect_show_unlock_input_evidence_is_exact",
+        "test_status_effect_show_unlock_state",
+        "test_reference_graph_and_actual_c08_status_effect_show_unlock",
+        "test_c08_unlockable_content_show_unlock_registration",
+        "test_all_c08_unlockable_content_show_unlock_input_evidence_is_exact",
+        "test_unlockable_content_show_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_show_unlock"
+      ],
+      "runtime_proof": "/root/C08CategoryPrevProof; /root/C08CategoryNextProof; /root/C08StatusEffectShowUnlockProof; /root/C08UnlockableContentShowUnlockProof"
+    },
     "N779": {
       "canonical_ledger": "source_slice_ledger.N779",
       "status": "done",

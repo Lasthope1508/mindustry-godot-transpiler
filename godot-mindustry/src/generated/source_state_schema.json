@@ -271652,6 +271652,120 @@
       },
       "runtime_proof": "/root/C08ContentIsModdedProof",
       "rule": "Source-backed Content.isModded() state from Content.java."
+    },
+    "source_category_prev_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_category_prev_state",
+      "source_slice": "N2599",
+      "keys": {
+        "ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Category.java",
+          "java_expr": "        return all[(ordinal() - 1 + all.length) % all.length];",
+          "rule": "The receiver ordinal (Category.java:28, `ordinal()` in `return all[(ordinal() - 1 + all.length) % all.length];`): a precomputed int in 0..9 following the Category declaration order (turret=0, production=1, distribution=2, liquid=3, power=4, defense=5, crafting=6, units=7, effect=8, logic=9) -- the frame model of the enum receiver, since Java never passes the enum object itself.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_category_prev_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CategoryPrevProof",
+      "rule": "Source-backed Category.prev() state from Category.java."
+    },
+    "source_category_prev_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_category_prev_state",
+      "source_slice": "N2599",
+      "keys": {
+        "prev": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Category.java",
+          "java_expr": "        return all[(ordinal() - 1 + all.length) % all.length];",
+          "rule": "The NAME of the previous Category value (Category.java:27-29, `return all[(ordinal() - 1 + all.length) % all.length];`): the enum name as a String (turret/production/distribution/liquid/power/defense/crafting/units/effect/logic), wrapping ordinal 0 -> logic -- the ContentType string precedent, never the ordinal int.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_category_prev_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CategoryPrevProof",
+      "rule": "Source-backed Category.prev() state from Category.java."
+    },
+    "source_category_next_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_category_next_state",
+      "source_slice": "N2599",
+      "keys": {
+        "ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Category.java",
+          "java_expr": "        return all[(ordinal() + 1) % all.length];",
+          "rule": "The receiver ordinal (Category.java:32, `ordinal()` in `return all[(ordinal() + 1) % all.length];`): a precomputed int in 0..9 following the Category declaration order (turret=0, production=1, distribution=2, liquid=3, power=4, defense=5, crafting=6, units=7, effect=8, logic=9) -- the frame model of the enum receiver, since Java never passes the enum object itself.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_category_next_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CategoryNextProof",
+      "rule": "Source-backed Category.next() state from Category.java."
+    },
+    "source_category_next_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_category_next_state",
+      "source_slice": "N2599",
+      "keys": {
+        "next": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Category.java",
+          "java_expr": "        return all[(ordinal() + 1) % all.length];",
+          "rule": "The NAME of the next Category value (Category.java:31-33, `return all[(ordinal() + 1) % all.length];`): the enum name as a String (turret/production/distribution/liquid/power/defense/crafting/units/effect/logic), wrapping ordinal 9 -> turret -- the ContentType string precedent, never the ordinal int.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_category_next_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CategoryNextProof",
+      "rule": "Source-backed Category.next() state from Category.java."
+    },
+    "source_status_effect_show_unlock_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_show_unlock_state",
+      "source_slice": "N2599",
+      "keys": {
+        "show_unlock": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        return false;",
+          "rule": "Whether to show an unlock notification toast for this status effect (StatusEffect.java:140-142, `return false;`): always false -- the override suppresses the toast the base UnlockableContent.showUnlock() (N2599 D4) would show. A real bool (TYPE_BOOL), not int 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_show_unlock_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectShowUnlockProof",
+      "rule": "Source-backed StatusEffect.showUnlock() state from StatusEffect.java."
+    },
+    "source_unlockable_content_show_unlock_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_show_unlock_state",
+      "source_slice": "N2599",
+      "keys": {
+        "show_unlock": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return true;",
+          "rule": "Whether to show an unlock notification toast for this content (UnlockableContent.java:234-236, `return true;` -- the base default, documented at UnlockableContent.java:233 as whether to show a notification toast when this is unlocked): always true unless an override (StatusEffect.showUnlock, N2599 D3) says otherwise. A real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_show_unlock_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentShowUnlockProof",
+      "rule": "Source-backed UnlockableContent.showUnlock() state from UnlockableContent.java."
     }
   },
   "version": 1
