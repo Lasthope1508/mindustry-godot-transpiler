@@ -55,3 +55,92 @@ static func source_planet_generator_get_size_scl_state() -> Dictionary:
 static func source_planet_generator_get_sector_size_state(sector_rect_radius: float, size_scl: float) -> Dictionary:
 	var res: int = int(sector_rect_radius * size_scl)
 	return {"sector_size": res if res % 2 == 0 else res + 1}
+
+# AsteroidGenerator.getSectorSize(Sector) (N2594, AsteroidGenerator.java:157-159):
+#     public int getSectorSize(Sector sector){
+#         return 500;
+#     }
+# A trivial-default constant: the sector size
+# of an asteroid is always 500. The function
+# takes no params (the N2486 zero-param
+# precedent). This is the fourth function in
+# this file -- the first of the N2594 subclass
+# generator constants (draft C8-23 §4), placed
+# after the N2593 base trio in alphabetical
+# class order (AsteroidGenerator first).
+# AsteroidGenerator extends BlankPlanetGenerator
+# (AsteroidGenerator.java:16), which itself
+# extends PlanetGenerator
+# (BlankPlanetGenerator.java:8).
+static func source_asteroid_generator_get_sector_size_state() -> Dictionary:
+	return {"sector_size": 500}
+
+# ErekirPlanetGenerator.getSizeScl() (N2594, ErekirPlanetGenerator.java:52-54):
+#     public float getSizeScl(){
+#         return 2000 * 1.07f * 6f / 5f;
+#     }
+# A trivial-default constant: the float32 chain
+# 2000 * 1.07f * 6f / 5f evaluates to exactly
+# 2568.0 (verified with struct.pack -- only the
+# final value is pinned, never the
+# intermediates, draft C8-23 §4 trap (3)). The
+# function takes no params (the N2486 zero-param
+# precedent). This is the fifth function in this
+# file -- the second N2594 constant, after
+# AsteroidGenerator in alphabetical class order.
+static func source_erekir_planet_generator_get_size_scl_state() -> Dictionary:
+	return {"size_scl": 2568.0}
+
+# SerpuloPlanetGenerator.isEmissive() (N2594, SerpuloPlanetGenerator.java:87-89):
+#     public boolean isEmissive(){
+#         return true;
+#     }
+# A trivial-default constant: Serpulo is always
+# emissive. The function takes no params (the
+# N2486 zero-param precedent). This is the sixth
+# function in this file -- the third N2594
+# constant, after ErekirPlanetGenerator in
+# alphabetical class order. The decl is also
+# shared with the HexMesher interface default
+# (false, graphics cluster -> C11, NOT in the
+# C08 inventory, HexMesher.java:21) -- the
+# decl+return pair is empty, so this is not a
+# twin (draft C8-23 §4 trap (1)).
+static func source_serpulo_planet_generator_is_emissive_state() -> Dictionary:
+	return {"is_emissive": true}
+
+# TantrosPlanetGenerator.getHeight(Vec3) (N2594, TantrosPlanetGenerator.java:28-30):
+#     public float getHeight(Vec3 position){
+#         return 0;
+#     }
+# A trivial-default constant: the Java int
+# literal 0 becomes the GD float 0.0. The
+# function takes no params (the N2486 zero-param
+# precedent) -- the Vec3 position is not
+# modeled, the constant needs no frame value.
+# This is the seventh function in this file --
+# the fourth N2594 constant, after
+# SerpuloPlanetGenerator in alphabetical class
+# order, and within Tantros in Java order
+# (getHeight 28 before getSizeScl 39). Do NOT
+# confuse it with ErekirPlanetGenerator.
+# getHeight() (ErekirPlanetGenerator.java:37-39)
+# or SerpuloPlanetGenerator.getHeight()
+# (SerpuloPlanetGenerator.java:127-130) -- both
+# are Simplex noise via rawHeight, not pure
+# (draft C8-23 §4 trap (2)).
+static func source_tantros_planet_generator_get_height_state() -> Dictionary:
+	return {"height": 0.0}
+
+# TantrosPlanetGenerator.getSizeScl() (N2594, TantrosPlanetGenerator.java:39-41):
+#     public float getSizeScl(){
+#         return 2000;
+#     }
+# A trivial-default constant: the Java int
+# literal 2000 becomes the GD float 2000.0. The
+# function takes no params (the N2486 zero-param
+# precedent). This is the eighth function in
+# this file -- the fifth N2594 constant, after
+# Tantros getHeight in Java order.
+static func source_tantros_planet_generator_get_size_scl_state() -> Dictionary:
+	return {"size_scl": 2000.0}

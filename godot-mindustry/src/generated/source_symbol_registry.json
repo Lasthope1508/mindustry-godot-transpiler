@@ -164265,7 +164265,7 @@
       "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
       "java_method": "init()",
       "java_expr": "ammoTypes.get(b.liquids.current())",
-      "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+      "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
       "tests": [
         "test_continuous_liquid_turret_cost_multiplier_registration",
         "test_all_continuous_liquid_turret_cost_multiplier_input_evidence_is_exact",
@@ -188528,7 +188528,7 @@
       "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
       "java_method": "BuildingComp.sense(LAccess)",
       "java_expr": "public double sense(LAccess sensor){",
-      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
       "tests": [
         "test_c07_turret_power_graph_last_values_stamp_registration",
         "test_all_c07_turret_power_graph_last_values_stamp_input_evidence_is_exact",
@@ -197844,6 +197844,86 @@
       ],
       "runtime_proof": "/root/C08EntityGroupGeneratedStaticIdProof",
       "rule": "Typed static entrypoint snapshots actual BASE-script lastId into temporary N3006 transport, calls unchanged canonical helper, writes back to same base class. No caller frame argument, no copied arithmetic or fabricated defaults; zero new source-method credit."
+    },
+    "source_asteroid_generator_get_sector_size_state_result.sector_size": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_get_sector_size_state",
+      "godot_symbol": "source_asteroid_generator_get_sector_size_state_result.sector_size",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.getSectorSize(Sector)",
+      "java_expr": "        return 500;",
+      "rule": "The sector size, in tiles (AsteroidGenerator.java:157-159, `return 500;`): the constant 500 -- a real int (TYPE_INT), not a float.",
+      "tests": [
+        "test_c08_asteroid_generator_get_sector_size_registration",
+        "test_all_c08_asteroid_generator_get_sector_size_input_evidence_is_exact",
+        "test_asteroid_generator_get_sector_size_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_get_sector_size"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGetSectorSizeProof"
+    },
+    "source_erekir_planet_generator_get_size_scl_state_result.size_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_get_size_scl_state",
+      "godot_symbol": "source_erekir_planet_generator_get_size_scl_state_result.size_scl",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.getSizeScl()",
+      "java_expr": "        return 2000 * 1.07f * 6f / 5f;",
+      "rule": "The scaling factor for sector rects (ErekirPlanetGenerator.java:52-54, `return 2000 * 1.07f * 6f / 5f;`): the float32 chain evaluates to exactly 2568.0 (verified with struct.pack) -- a real float (TYPE_FLOAT), not int 2568.",
+      "tests": [
+        "test_c08_erekir_planet_generator_get_size_scl_registration",
+        "test_all_c08_erekir_planet_generator_get_size_scl_input_evidence_is_exact",
+        "test_erekir_planet_generator_get_size_scl_state",
+        "test_reference_graph_and_actual_c08_erekir_planet_generator_get_size_scl"
+      ],
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetSizeSclProof"
+    },
+    "source_serpulo_planet_generator_is_emissive_state_result.is_emissive": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_is_emissive_state",
+      "godot_symbol": "source_serpulo_planet_generator_is_emissive_state_result.is_emissive",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.isEmissive()",
+      "java_expr": "        return true;",
+      "rule": "Whether the planet is emissive (SerpuloPlanetGenerator.java:87-89, `return true;`): the constant true -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_is_emissive_registration",
+        "test_all_c08_serpulo_planet_generator_is_emissive_input_evidence_is_exact",
+        "test_serpulo_planet_generator_is_emissive_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_is_emissive"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorIsEmissiveProof"
+    },
+    "source_tantros_planet_generator_get_height_state_result.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_get_height_state",
+      "godot_symbol": "source_tantros_planet_generator_get_height_state_result.height",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "java_method": "TantrosPlanetGenerator.getHeight(Vec3)",
+      "java_expr": "        return 0;",
+      "rule": "The height at a position (TantrosPlanetGenerator.java:28-30, `return 0;`): the constant 0 as a GD float 0.0 -- a real float (TYPE_FLOAT), not int 0.",
+      "tests": [
+        "test_c08_tantros_planet_generator_get_height_registration",
+        "test_all_c08_tantros_planet_generator_get_height_input_evidence_is_exact",
+        "test_tantros_planet_generator_get_height_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_get_height"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetHeightProof"
+    },
+    "source_tantros_planet_generator_get_size_scl_state_result.size_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_get_size_scl_state",
+      "godot_symbol": "source_tantros_planet_generator_get_size_scl_state_result.size_scl",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "java_method": "TantrosPlanetGenerator.getSizeScl()",
+      "java_expr": "        return 2000;",
+      "rule": "The scaling factor for sector rects (TantrosPlanetGenerator.java:39-41, `return 2000;`): the constant 2000 as a GD float 2000.0 -- a real float (TYPE_FLOAT), not int 2000.",
+      "tests": [
+        "test_c08_tantros_planet_generator_get_size_scl_registration",
+        "test_all_c08_tantros_planet_generator_get_size_scl_input_evidence_is_exact",
+        "test_tantros_planet_generator_get_size_scl_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_get_size_scl"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetSizeSclProof"
     }
   },
   "version": 1

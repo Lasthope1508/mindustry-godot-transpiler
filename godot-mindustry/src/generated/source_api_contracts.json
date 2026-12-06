@@ -87099,6 +87099,139 @@
       ],
       "runtime_proof": "/root/C08PlanetGeneratorAllowAcceleratorLandingProof; /root/C08PlanetGeneratorGetSizeSclProof; /root/C08PlanetGeneratorGetSectorSizeProof",
       "rule": "Source-backed PlanetGenerator.allowAcceleratorLanding(Sector) state from PlanetGenerator.java.; Source-backed PlanetGenerator.getSizeScl() state from PlanetGenerator.java.; Source-backed PlanetGenerator.getSectorSize(Sector) state from PlanetGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_asteroid_generator_get_sector_size_state": {
+      "status": "active",
+      "source_slice": "N2594",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "source_method": "AsteroidGenerator.getSectorSize(Sector)",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "sector_size"
+      ],
+      "tests": [
+        "test_c08_asteroid_generator_get_sector_size_registration",
+        "test_all_c08_asteroid_generator_get_sector_size_input_evidence_is_exact",
+        "test_asteroid_generator_get_sector_size_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_get_sector_size"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGetSectorSizeProof",
+      "rule": "Source-backed AsteroidGenerator.getSectorSize(Sector) state from AsteroidGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_erekir_planet_generator_get_size_scl_state": {
+      "status": "active",
+      "source_slice": "N2594",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "source_method": "ErekirPlanetGenerator.getSizeScl()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "size_scl"
+      ],
+      "tests": [
+        "test_c08_erekir_planet_generator_get_size_scl_registration",
+        "test_all_c08_erekir_planet_generator_get_size_scl_input_evidence_is_exact",
+        "test_erekir_planet_generator_get_size_scl_state",
+        "test_reference_graph_and_actual_c08_erekir_planet_generator_get_size_scl"
+      ],
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetSizeSclProof",
+      "rule": "Source-backed ErekirPlanetGenerator.getSizeScl() state from ErekirPlanetGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_is_emissive_state": {
+      "status": "active",
+      "source_slice": "N2594",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.isEmissive()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_emissive"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_is_emissive_registration",
+        "test_all_c08_serpulo_planet_generator_is_emissive_input_evidence_is_exact",
+        "test_serpulo_planet_generator_is_emissive_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_is_emissive"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorIsEmissiveProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.isEmissive() state from SerpuloPlanetGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_tantros_planet_generator_get_height_state": {
+      "status": "active",
+      "source_slice": "N2594",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "source_method": "TantrosPlanetGenerator.getHeight(Vec3)",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "height"
+      ],
+      "tests": [
+        "test_c08_tantros_planet_generator_get_height_registration",
+        "test_all_c08_tantros_planet_generator_get_height_input_evidence_is_exact",
+        "test_tantros_planet_generator_get_height_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_get_height"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetHeightProof",
+      "rule": "Source-backed TantrosPlanetGenerator.getHeight(Vec3) state from TantrosPlanetGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_tantros_planet_generator_get_size_scl_state": {
+      "status": "active",
+      "source_slice": "N2594",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "source_method": "TantrosPlanetGenerator.getSizeScl()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "size_scl"
+      ],
+      "tests": [
+        "test_c08_tantros_planet_generator_get_size_scl_registration",
+        "test_all_c08_tantros_planet_generator_get_size_scl_input_evidence_is_exact",
+        "test_tantros_planet_generator_get_size_scl_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_get_size_scl"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetSizeSclProof",
+      "rule": "Source-backed TantrosPlanetGenerator.getSizeScl() state from TantrosPlanetGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_asteroid_generator_get_sector_size_state; SourcePlanetGeneratorState.source_erekir_planet_generator_get_size_scl_state; SourcePlanetGeneratorState.source_serpulo_planet_generator_is_emissive_state; SourcePlanetGeneratorState.source_tantros_planet_generator_get_height_state; SourcePlanetGeneratorState.source_tantros_planet_generator_get_size_scl_state": {
+      "status": "active",
+      "source_slice": "N2594",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java; core/src/mindustry/maps/planet/ErekirPlanetGenerator.java; core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java; core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "source_method": "AsteroidGenerator.getSectorSize(Sector); ErekirPlanetGenerator.getSizeScl(); SerpuloPlanetGenerator.isEmissive(); TantrosPlanetGenerator.getHeight(Vec3); TantrosPlanetGenerator.getSizeScl()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "sector_size",
+        "size_scl",
+        "is_emissive",
+        "height"
+      ],
+      "tests": [
+        "test_c08_asteroid_generator_get_sector_size_registration",
+        "test_all_c08_asteroid_generator_get_sector_size_input_evidence_is_exact",
+        "test_asteroid_generator_get_sector_size_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_get_sector_size",
+        "test_c08_erekir_planet_generator_get_size_scl_registration",
+        "test_all_c08_erekir_planet_generator_get_size_scl_input_evidence_is_exact",
+        "test_erekir_planet_generator_get_size_scl_state",
+        "test_reference_graph_and_actual_c08_erekir_planet_generator_get_size_scl",
+        "test_c08_serpulo_planet_generator_is_emissive_registration",
+        "test_all_c08_serpulo_planet_generator_is_emissive_input_evidence_is_exact",
+        "test_serpulo_planet_generator_is_emissive_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_is_emissive",
+        "test_c08_tantros_planet_generator_get_height_registration",
+        "test_all_c08_tantros_planet_generator_get_height_input_evidence_is_exact",
+        "test_tantros_planet_generator_get_height_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_get_height",
+        "test_c08_tantros_planet_generator_get_size_scl_registration",
+        "test_all_c08_tantros_planet_generator_get_size_scl_input_evidence_is_exact",
+        "test_tantros_planet_generator_get_size_scl_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_get_size_scl"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGetSectorSizeProof; /root/C08ErekirPlanetGeneratorGetSizeSclProof; /root/C08SerpuloPlanetGeneratorIsEmissiveProof; /root/C08TantrosPlanetGeneratorGetHeightProof; /root/C08TantrosPlanetGeneratorGetSizeSclProof",
+      "rule": "Source-backed AsteroidGenerator.getSectorSize(Sector) state from AsteroidGenerator.java.; Source-backed ErekirPlanetGenerator.getSizeScl() state from ErekirPlanetGenerator.java.; Source-backed SerpuloPlanetGenerator.isEmissive() state from SerpuloPlanetGenerator.java.; Source-backed TantrosPlanetGenerator.getHeight(Vec3) state from TantrosPlanetGenerator.java.; Source-backed TantrosPlanetGenerator.getSizeScl() state from TantrosPlanetGenerator.java."
     }
   },
   "policy": {

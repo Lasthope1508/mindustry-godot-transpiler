@@ -270865,6 +270865,101 @@
       },
       "runtime_proof": "/root/C08PlanetGeneratorGetSectorSizeProof",
       "rule": "Source-backed PlanetGenerator.getSectorSize(Sector) state from PlanetGenerator.java."
+    },
+    "source_asteroid_generator_get_sector_size_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_asteroid_generator_get_sector_size_state",
+      "source_slice": "N2594",
+      "keys": {
+        "sector_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+          "java_expr": "        return 500;",
+          "rule": "The sector size, in tiles (AsteroidGenerator.java:157-159, `return 500;`): the constant 500 -- a real int (TYPE_INT), not a float.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_asteroid_generator_get_sector_size_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AsteroidGeneratorGetSectorSizeProof",
+      "rule": "Source-backed AsteroidGenerator.getSectorSize(Sector) state from AsteroidGenerator.java."
+    },
+    "source_erekir_planet_generator_get_size_scl_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_get_size_scl_state",
+      "source_slice": "N2594",
+      "keys": {
+        "size_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return 2000 * 1.07f * 6f / 5f;",
+          "rule": "The scaling factor for sector rects (ErekirPlanetGenerator.java:52-54, `return 2000 * 1.07f * 6f / 5f;`): the float32 chain evaluates to exactly 2568.0 (verified with struct.pack) -- a real float (TYPE_FLOAT), not int 2568.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_size_scl_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetSizeSclProof",
+      "rule": "Source-backed ErekirPlanetGenerator.getSizeScl() state from ErekirPlanetGenerator.java."
+    },
+    "source_serpulo_planet_generator_is_emissive_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_is_emissive_state",
+      "source_slice": "N2594",
+      "keys": {
+        "is_emissive": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        return true;",
+          "rule": "Whether the planet is emissive (SerpuloPlanetGenerator.java:87-89, `return true;`): the constant true -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_is_emissive_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorIsEmissiveProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.isEmissive() state from SerpuloPlanetGenerator.java."
+    },
+    "source_tantros_planet_generator_get_height_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_get_height_state",
+      "source_slice": "N2594",
+      "keys": {
+        "height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return 0;",
+          "rule": "The height at a position (TantrosPlanetGenerator.java:28-30, `return 0;`): the constant 0 as a GD float 0.0 -- a real float (TYPE_FLOAT), not int 0.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_height_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetHeightProof",
+      "rule": "Source-backed TantrosPlanetGenerator.getHeight(Vec3) state from TantrosPlanetGenerator.java."
+    },
+    "source_tantros_planet_generator_get_size_scl_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_get_size_scl_state",
+      "source_slice": "N2594",
+      "keys": {
+        "size_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return 2000;",
+          "rule": "The scaling factor for sector rects (TantrosPlanetGenerator.java:39-41, `return 2000;`): the constant 2000 as a GD float 2000.0 -- a real float (TYPE_FLOAT), not int 2000.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_size_scl_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetSizeSclProof",
+      "rule": "Source-backed TantrosPlanetGenerator.getSizeScl() state from TantrosPlanetGenerator.java."
     }
   },
   "version": 1
