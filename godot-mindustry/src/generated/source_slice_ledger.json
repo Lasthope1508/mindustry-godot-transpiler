@@ -126259,6 +126259,70 @@
         "TantrosPlanetGenerator.getSizeScl() is a trivial-default constant (`return 2000;`, a Java int literal -> the GD float 2000.0) -- the GD function takes no params (the N2486/N2422 zero-param precedent) and the proof pins the constant 2000.0 as a real float (TYPE_FLOAT). Do not invent an input for it.",
         "TantrosPlanetGenerator.getColor() (TantrosPlanetGenerator.java:32-36) is Simplex noise -- NOT pure, NOT ported here."
       ]
+    },
+    "N2595": {
+      "status": "done",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_class": "mindustry.maps.Map",
+      "java_method": "Map.previewFile(); Map.cacheFile(); Map.toString()",
+      "godot_owner": "SourceMapState.source_map_preview_file_state; SourceMapState.source_map_cache_file_state; SourceMapState.source_map_to_string_state",
+      "exact_exprs": [
+        "    public Fi previewFile(){",
+        "        return Vars.mapPreviewDirectory.child((workshop ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+        "public class Map implements Comparable<Map>, Publishable{",
+        "    public Fi cacheFile(){",
+        "        return Vars.mapPreviewDirectory.child(workshop ? file.parent().name() + \"-workshop-cache.dat\" : file.nameWithoutExtension() + \"-cache_v2.dat\");",
+        "    public String toString(){",
+        "        return \"Map{\" +"
+      ],
+      "source_symbols": [
+        "source_map_preview_file_state_input.map_preview_directory",
+        "source_map_preview_file_state_input.workshop",
+        "source_map_preview_file_state_input.file_parent_name",
+        "source_map_preview_file_state_input.file_name_without_extension",
+        "source_map_preview_file_state_result.preview_file",
+        "source_map_cache_file_state_input.map_preview_directory",
+        "source_map_cache_file_state_input.workshop",
+        "source_map_cache_file_state_input.file_parent_name",
+        "source_map_cache_file_state_input.file_name_without_extension",
+        "source_map_cache_file_state_result.cache_file",
+        "source_map_to_string_state_input.file_path",
+        "source_map_to_string_state_input.custom",
+        "source_map_to_string_state_input.tags_string",
+        "source_map_to_string_state_result.to_string"
+      ],
+      "tests": [
+        "test_c08_map_preview_file_registration",
+        "test_all_c08_map_preview_file_input_evidence_is_exact",
+        "test_map_preview_file_state",
+        "test_reference_graph_and_actual_c08_map_preview_file",
+        "test_c08_map_cache_file_registration",
+        "test_all_c08_map_cache_file_input_evidence_is_exact",
+        "test_map_cache_file_state",
+        "test_reference_graph_and_actual_c08_map_cache_file",
+        "test_c08_map_to_string_registration",
+        "test_all_c08_map_to_string_input_evidence_is_exact",
+        "test_map_to_string_state",
+        "test_reference_graph_and_actual_c08_map_to_string"
+      ],
+      "runtime_proof": "/root/C08MapPreviewFileProof; /root/C08MapCacheFileProof; /root/C08MapToStringProof",
+      "deferred_exprs": [
+        "Map.previewFile() Windows Godot proof -- debt in GOAL.md section 5: the N2595 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Map.previewFile() is CLEAN, verified by the main thread (2026-12-06), no twin-register needed: java_method `Map.previewFile()` is 0-hit, the body literal is 0-hit in ledger exact_exprs, and the registry has 0 `map_preview_file` symbols before this slice. No GD function computes the Map preview file yet.",
+        "The other two path methods of the N2595 bundle (cacheFile(), toString()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Map preview file.",
+        "Map.previewFile() joins the precomputed preview-directory path with \"/\" (arc Fi.child, Fi.java:732, new File(file, name) -- \"/\" on Linux); the Java File constructor strips a trailing separator, so the frame directory never ends with \"/\". Do not re-derive the directory from Vars at runtime.",
+        "Map.createSteamPreview() (Map.java:214-217) is a DIFFERENT live Steam method with an exists()/extEquals guard on the parent -- it is not ported here and its body is not quoted by this slice.",
+        "Map.cacheFile() Windows Godot proof -- debt in GOAL.md section 5: the N2595 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Map.cacheFile() is CLEAN, verified by the main thread (2026-12-06), no twin-register needed: java_method `Map.cacheFile()` is 0-hit, the body literal is 0-hit in ledger exact_exprs, and the registry has 0 `map_cache_file` symbols before this slice. No GD function computes the Map cache file yet.",
+        "The other two path methods of the N2595 bundle (previewFile(), toString()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Map cache file.",
+        "Map.cacheFile() joins the precomputed preview-directory path with \"/\" (arc Fi.child, Fi.java:732, new File(file, name) -- \"/\" on Linux); the two branches carry DIFFERENT suffixes (\"-workshop-cache.dat\" vs \"-cache_v2.dat\") -- the proof pins both branches, never one suffix for both.",
+        "The \"-cache_v2.dat\" suffix is the current cache format version -- do not \"modernize\" it to another version; the Java body is the only source of the suffix.",
+        "Map.toString() Windows Godot proof -- debt in GOAL.md section 5: the N2595 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Map.toString() is CLEAN, verified by the main thread (2026-12-06), no twin-register needed: java_method `Map.toString()` is 0-hit, the return `return \"Map{\" +` is 0-hit in ledger exact_exprs, and the registry has 0 `map_to_string` symbols before this slice. The shared decl `public String toString(){` (11 slices, incl. N1784 MappableContent.toString with a different return) is decl-share only, not a twin. No GD function renders the Map toString yet.",
+        "The other two path methods of the N2595 bundle (previewFile(), cacheFile()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Map toString.",
+        "Map.toString() takes the tags as a PRECOMPUTED tags_string in arc ObjectMap.toString() format ({k=v, k=v}, hash-table internal order, ObjectMap.java:638-640) -- GD does NOT reproduce hash order, so never pass a Dictionary and join it in GD.",
+        "Java renders the custom bool lowercase (\"true\"/\"false\") via String.valueOf(boolean); GD str(true) is \"true\" and str(false) is \"false\", and .to_lower() pins the lowercase spelling. Do not render it as 1/0 or True/False."
+      ]
     }
   },
   "version": 1

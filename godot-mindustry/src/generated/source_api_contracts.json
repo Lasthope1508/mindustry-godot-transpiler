@@ -87232,6 +87232,206 @@
       ],
       "runtime_proof": "/root/C08AsteroidGeneratorGetSectorSizeProof; /root/C08ErekirPlanetGeneratorGetSizeSclProof; /root/C08SerpuloPlanetGeneratorIsEmissiveProof; /root/C08TantrosPlanetGeneratorGetHeightProof; /root/C08TantrosPlanetGeneratorGetSizeSclProof",
       "rule": "Source-backed AsteroidGenerator.getSectorSize(Sector) state from AsteroidGenerator.java.; Source-backed ErekirPlanetGenerator.getSizeScl() state from ErekirPlanetGenerator.java.; Source-backed SerpuloPlanetGenerator.isEmissive() state from SerpuloPlanetGenerator.java.; Source-backed TantrosPlanetGenerator.getHeight(Vec3) state from TantrosPlanetGenerator.java.; Source-backed TantrosPlanetGenerator.getSizeScl() state from TantrosPlanetGenerator.java."
+    },
+    "SourceMapState.source_map_preview_file_state": {
+      "status": "active",
+      "source_slice": "N2595",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.previewFile()",
+      "params": [
+        {
+          "name": "map_preview_directory",
+          "type": "String",
+          "schema": "source_map_preview_file_state_input.map_preview_directory"
+        },
+        {
+          "name": "workshop",
+          "type": "bool",
+          "schema": "source_map_preview_file_state_input.workshop"
+        },
+        {
+          "name": "file_parent_name",
+          "type": "String",
+          "schema": "source_map_preview_file_state_input.file_parent_name"
+        },
+        {
+          "name": "file_name_without_extension",
+          "type": "String",
+          "schema": "source_map_preview_file_state_input.file_name_without_extension"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "preview_file"
+      ],
+      "tests": [
+        "test_c08_map_preview_file_registration",
+        "test_all_c08_map_preview_file_input_evidence_is_exact",
+        "test_map_preview_file_state",
+        "test_reference_graph_and_actual_c08_map_preview_file"
+      ],
+      "runtime_proof": "/root/C08MapPreviewFileProof",
+      "rule": "Source-backed Map.previewFile() state from Map.java."
+    },
+    "SourceMapState.source_map_cache_file_state": {
+      "status": "active",
+      "source_slice": "N2595",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.cacheFile()",
+      "params": [
+        {
+          "name": "map_preview_directory",
+          "type": "String",
+          "schema": "source_map_cache_file_state_input.map_preview_directory"
+        },
+        {
+          "name": "workshop",
+          "type": "bool",
+          "schema": "source_map_cache_file_state_input.workshop"
+        },
+        {
+          "name": "file_parent_name",
+          "type": "String",
+          "schema": "source_map_cache_file_state_input.file_parent_name"
+        },
+        {
+          "name": "file_name_without_extension",
+          "type": "String",
+          "schema": "source_map_cache_file_state_input.file_name_without_extension"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "cache_file"
+      ],
+      "tests": [
+        "test_c08_map_cache_file_registration",
+        "test_all_c08_map_cache_file_input_evidence_is_exact",
+        "test_map_cache_file_state",
+        "test_reference_graph_and_actual_c08_map_cache_file"
+      ],
+      "runtime_proof": "/root/C08MapCacheFileProof",
+      "rule": "Source-backed Map.cacheFile() state from Map.java."
+    },
+    "SourceMapState.source_map_to_string_state": {
+      "status": "active",
+      "source_slice": "N2595",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.toString()",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_map_to_string_state_input.file_path"
+        },
+        {
+          "name": "custom",
+          "type": "bool",
+          "schema": "source_map_to_string_state_input.custom"
+        },
+        {
+          "name": "tags_string",
+          "type": "String",
+          "schema": "source_map_to_string_state_input.tags_string"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_map_to_string_registration",
+        "test_all_c08_map_to_string_input_evidence_is_exact",
+        "test_map_to_string_state",
+        "test_reference_graph_and_actual_c08_map_to_string"
+      ],
+      "runtime_proof": "/root/C08MapToStringProof",
+      "rule": "Source-backed Map.toString() state from Map.java."
+    },
+    "SourceMapState.source_map_preview_file_state; SourceMapState.source_map_cache_file_state; SourceMapState.source_map_to_string_state": {
+      "status": "active",
+      "source_slice": "N2595",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.previewFile(); Map.cacheFile(); Map.toString()",
+      "params": [
+        {
+          "name": "map_preview_directory",
+          "type": "String",
+          "schema": "source_map_preview_file_state_input.map_preview_directory"
+        },
+        {
+          "name": "workshop",
+          "type": "bool",
+          "schema": "source_map_preview_file_state_input.workshop"
+        },
+        {
+          "name": "file_parent_name",
+          "type": "String",
+          "schema": "source_map_preview_file_state_input.file_parent_name"
+        },
+        {
+          "name": "file_name_without_extension",
+          "type": "String",
+          "schema": "source_map_preview_file_state_input.file_name_without_extension"
+        },
+        {
+          "name": "map_preview_directory",
+          "type": "String",
+          "schema": "source_map_cache_file_state_input.map_preview_directory"
+        },
+        {
+          "name": "workshop",
+          "type": "bool",
+          "schema": "source_map_cache_file_state_input.workshop"
+        },
+        {
+          "name": "file_parent_name",
+          "type": "String",
+          "schema": "source_map_cache_file_state_input.file_parent_name"
+        },
+        {
+          "name": "file_name_without_extension",
+          "type": "String",
+          "schema": "source_map_cache_file_state_input.file_name_without_extension"
+        },
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_map_to_string_state_input.file_path"
+        },
+        {
+          "name": "custom",
+          "type": "bool",
+          "schema": "source_map_to_string_state_input.custom"
+        },
+        {
+          "name": "tags_string",
+          "type": "String",
+          "schema": "source_map_to_string_state_input.tags_string"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "preview_file",
+        "cache_file",
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_map_preview_file_registration",
+        "test_all_c08_map_preview_file_input_evidence_is_exact",
+        "test_map_preview_file_state",
+        "test_reference_graph_and_actual_c08_map_preview_file",
+        "test_c08_map_cache_file_registration",
+        "test_all_c08_map_cache_file_input_evidence_is_exact",
+        "test_map_cache_file_state",
+        "test_reference_graph_and_actual_c08_map_cache_file",
+        "test_c08_map_to_string_registration",
+        "test_all_c08_map_to_string_input_evidence_is_exact",
+        "test_map_to_string_state",
+        "test_reference_graph_and_actual_c08_map_to_string"
+      ],
+      "runtime_proof": "/root/C08MapPreviewFileProof; /root/C08MapCacheFileProof; /root/C08MapToStringProof",
+      "rule": "Source-backed Map.previewFile() state from Map.java.; Source-backed Map.cacheFile() state from Map.java.; Source-backed Map.toString() state from Map.java."
     }
   },
   "policy": {

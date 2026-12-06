@@ -197924,6 +197924,230 @@
         "test_reference_graph_and_actual_c08_tantros_planet_generator_get_size_scl"
       ],
       "runtime_proof": "/root/C08TantrosPlanetGeneratorGetSizeSclProof"
+    },
+    "source_map_preview_file_state_input.map_preview_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_preview_file_state",
+      "godot_symbol": "source_map_preview_file_state_input.map_preview_directory",
+      "java_source": "core/src/mindustry/Vars.java",
+      "java_method": "Map.previewFile()",
+      "java_expr": "    public static Fi mapPreviewDirectory;",
+      "rule": "The precomputed preview directory path (Vars.java:232, `public static Fi mapPreviewDirectory;`, assigned at Vars.java:339 from dataDirectory.child(\"previews/\")): the frame carries its path String -- the live Vars is never carried into the frame.",
+      "tests": [
+        "test_c08_map_preview_file_registration",
+        "test_all_c08_map_preview_file_input_evidence_is_exact",
+        "test_map_preview_file_state",
+        "test_reference_graph_and_actual_c08_map_preview_file"
+      ],
+      "runtime_proof": "/root/C08MapPreviewFileProof"
+    },
+    "source_map_preview_file_state_input.workshop": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_preview_file_state",
+      "godot_symbol": "source_map_preview_file_state_input.workshop",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.previewFile()",
+      "java_expr": "    public boolean workshop;",
+      "rule": "Whether this map is managed, e.g. downloaded from the Steam workshop (Map.java:30, `public boolean workshop;`): the precomputed flag that selects the parent-name branch -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_map_preview_file_registration",
+        "test_all_c08_map_preview_file_input_evidence_is_exact",
+        "test_map_preview_file_state",
+        "test_reference_graph_and_actual_c08_map_preview_file"
+      ],
+      "runtime_proof": "/root/C08MapPreviewFileProof"
+    },
+    "source_map_preview_file_state_input.file_parent_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_preview_file_state",
+      "godot_symbol": "source_map_preview_file_state_input.file_parent_name",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.previewFile()",
+      "java_expr": "file.parent().name()",
+      "rule": "The parent directory name of the map file (Map.java:75, `file.parent().name()` in the workshop branch of the previewFile ternary): a precomputed String -- the live Fi is never carried into the frame.",
+      "tests": [
+        "test_c08_map_preview_file_registration",
+        "test_all_c08_map_preview_file_input_evidence_is_exact",
+        "test_map_preview_file_state",
+        "test_reference_graph_and_actual_c08_map_preview_file"
+      ],
+      "runtime_proof": "/root/C08MapPreviewFileProof"
+    },
+    "source_map_preview_file_state_input.file_name_without_extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_preview_file_state",
+      "godot_symbol": "source_map_preview_file_state_input.file_name_without_extension",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.previewFile()",
+      "java_expr": "file.nameWithoutExtension()",
+      "rule": "The map file name without parent paths or extension (Map.java:75, `file.nameWithoutExtension()` in the non-workshop branch; arc Fi.java:172-177, substring before the last dot): a precomputed String.",
+      "tests": [
+        "test_c08_map_preview_file_registration",
+        "test_all_c08_map_preview_file_input_evidence_is_exact",
+        "test_map_preview_file_state",
+        "test_reference_graph_and_actual_c08_map_preview_file"
+      ],
+      "runtime_proof": "/root/C08MapPreviewFileProof"
+    },
+    "source_map_preview_file_state_result.preview_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_preview_file_state",
+      "godot_symbol": "source_map_preview_file_state_result.preview_file",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.previewFile()",
+      "java_expr": "        return Vars.mapPreviewDirectory.child((workshop ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+      "rule": "The preview PNG path (Map.java:74-76): the precomputed preview directory joined with \"/\" to the branch name plus \"_v2.png\" -- a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_map_preview_file_registration",
+        "test_all_c08_map_preview_file_input_evidence_is_exact",
+        "test_map_preview_file_state",
+        "test_reference_graph_and_actual_c08_map_preview_file"
+      ],
+      "runtime_proof": "/root/C08MapPreviewFileProof"
+    },
+    "source_map_cache_file_state_input.map_preview_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_cache_file_state",
+      "godot_symbol": "source_map_cache_file_state_input.map_preview_directory",
+      "java_source": "core/src/mindustry/Vars.java",
+      "java_method": "Map.cacheFile()",
+      "java_expr": "    public static Fi mapPreviewDirectory;",
+      "rule": "The precomputed preview directory path (Vars.java:232, `public static Fi mapPreviewDirectory;`, assigned at Vars.java:339 from dataDirectory.child(\"previews/\")): the frame carries its path String -- the live Vars is never carried into the frame.",
+      "tests": [
+        "test_c08_map_cache_file_registration",
+        "test_all_c08_map_cache_file_input_evidence_is_exact",
+        "test_map_cache_file_state",
+        "test_reference_graph_and_actual_c08_map_cache_file"
+      ],
+      "runtime_proof": "/root/C08MapCacheFileProof"
+    },
+    "source_map_cache_file_state_input.workshop": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_cache_file_state",
+      "godot_symbol": "source_map_cache_file_state_input.workshop",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.cacheFile()",
+      "java_expr": "    public boolean workshop;",
+      "rule": "Whether this map is managed, e.g. downloaded from the Steam workshop (Map.java:30, `public boolean workshop;`): the precomputed flag that selects the \"-workshop-cache.dat\" branch -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_map_cache_file_registration",
+        "test_all_c08_map_cache_file_input_evidence_is_exact",
+        "test_map_cache_file_state",
+        "test_reference_graph_and_actual_c08_map_cache_file"
+      ],
+      "runtime_proof": "/root/C08MapCacheFileProof"
+    },
+    "source_map_cache_file_state_input.file_parent_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_cache_file_state",
+      "godot_symbol": "source_map_cache_file_state_input.file_parent_name",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.cacheFile()",
+      "java_expr": "file.parent().name()",
+      "rule": "The parent directory name of the map file (Map.java:79, `file.parent().name()` in the workshop branch of the cacheFile ternary): a precomputed String -- the live Fi is never carried into the frame.",
+      "tests": [
+        "test_c08_map_cache_file_registration",
+        "test_all_c08_map_cache_file_input_evidence_is_exact",
+        "test_map_cache_file_state",
+        "test_reference_graph_and_actual_c08_map_cache_file"
+      ],
+      "runtime_proof": "/root/C08MapCacheFileProof"
+    },
+    "source_map_cache_file_state_input.file_name_without_extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_cache_file_state",
+      "godot_symbol": "source_map_cache_file_state_input.file_name_without_extension",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.cacheFile()",
+      "java_expr": "file.nameWithoutExtension()",
+      "rule": "The map file name without parent paths or extension (Map.java:79, `file.nameWithoutExtension()` in the non-workshop branch; arc Fi.java:172-177, substring before the last dot): a precomputed String.",
+      "tests": [
+        "test_c08_map_cache_file_registration",
+        "test_all_c08_map_cache_file_input_evidence_is_exact",
+        "test_map_cache_file_state",
+        "test_reference_graph_and_actual_c08_map_cache_file"
+      ],
+      "runtime_proof": "/root/C08MapCacheFileProof"
+    },
+    "source_map_cache_file_state_result.cache_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_cache_file_state",
+      "godot_symbol": "source_map_cache_file_state_result.cache_file",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.cacheFile()",
+      "java_expr": "        return Vars.mapPreviewDirectory.child(workshop ? file.parent().name() + \"-workshop-cache.dat\" : file.nameWithoutExtension() + \"-cache_v2.dat\");",
+      "rule": "The cache data path (Map.java:78-80): the precomputed preview directory joined with \"/\" to the branch name plus \"-workshop-cache.dat\" (workshop) or \"-cache_v2.dat\" (otherwise) -- a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_map_cache_file_registration",
+        "test_all_c08_map_cache_file_input_evidence_is_exact",
+        "test_map_cache_file_state",
+        "test_reference_graph_and_actual_c08_map_cache_file"
+      ],
+      "runtime_proof": "/root/C08MapCacheFileProof"
+    },
+    "source_map_to_string_state_input.file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_to_string_state",
+      "godot_symbol": "source_map_to_string_state_input.file_path",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.toString()",
+      "java_expr": "    public final Fi file;",
+      "rule": "The map base file path (Map.java:26, `public final Fi file;`): the frame carries the Fi path String -- the live Fi is never carried into the frame.",
+      "tests": [
+        "test_c08_map_to_string_registration",
+        "test_all_c08_map_to_string_input_evidence_is_exact",
+        "test_map_to_string_state",
+        "test_reference_graph_and_actual_c08_map_to_string"
+      ],
+      "runtime_proof": "/root/C08MapToStringProof"
+    },
+    "source_map_to_string_state_input.custom": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_to_string_state",
+      "godot_symbol": "source_map_to_string_state_input.custom",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.toString()",
+      "java_expr": "    public final boolean custom;",
+      "rule": "Whether this is a custom map (Map.java:22, `public final boolean custom;`): the precomputed flag, rendered \"true\"/\"false\" lowercase -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_map_to_string_registration",
+        "test_all_c08_map_to_string_input_evidence_is_exact",
+        "test_map_to_string_state",
+        "test_reference_graph_and_actual_c08_map_to_string"
+      ],
+      "runtime_proof": "/root/C08MapToStringProof"
+    },
+    "source_map_to_string_state_input.tags_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_to_string_state",
+      "godot_symbol": "source_map_to_string_state_input.tags_string",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.toString()",
+      "java_expr": "    public final StringMap tags;",
+      "rule": "The map metadata (Map.java:24, `public final StringMap tags;`): the frame carries the PRECOMPUTED tags_string in arc ObjectMap.toString() format ({k=v, k=v}, hash-table internal order, ObjectMap.java:638-640) -- GD does NOT reproduce hash order.",
+      "tests": [
+        "test_c08_map_to_string_registration",
+        "test_all_c08_map_to_string_input_evidence_is_exact",
+        "test_map_to_string_state",
+        "test_reference_graph_and_actual_c08_map_to_string"
+      ],
+      "runtime_proof": "/root/C08MapToStringProof"
+    },
+    "source_map_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_to_string_state",
+      "godot_symbol": "source_map_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.toString()",
+      "java_expr": "        return \"Map{\" +",
+      "rule": "The Map rendering (Map.java:247-253, `return \"Map{\" + ...`): \"Map{file='<path>', custom=<true|false>, tags=<tags_string>}\" -- a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_map_to_string_registration",
+        "test_all_c08_map_to_string_input_evidence_is_exact",
+        "test_map_to_string_state",
+        "test_reference_graph_and_actual_c08_map_to_string"
+      ],
+      "runtime_proof": "/root/C08MapToStringProof"
     }
   },
   "version": 1

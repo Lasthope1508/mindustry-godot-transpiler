@@ -819,6 +819,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
  - [ ] N2592 `C08GenerateFilterIsPostProof` + `C08CoreSpawnFilterIsPostProof` + `C08EnemySpawnFilterIsPostProof` + `C08LogicFilterIsPostProof` + `C08RandomItemFilterIsPostProof` + `C08SpawnPathFilterIsPostProof` — Linux GREEN 2026-12-06 (8 key each). First commit: 9fc49456.
  - [ ] N2593 `C08PlanetGeneratorAllowAcceleratorLandingProof` + `C08PlanetGeneratorGetSizeSclProof` + `C08PlanetGeneratorGetSectorSizeProof` — Linux GREEN 2026-12-06 (8 key each). First commit: 96efb34d.
  - [ ] N2594 `C08AsteroidGeneratorGetSectorSizeProof` + `C08ErekirPlanetGeneratorGetSizeSclProof` + `C08SerpuloPlanetGeneratorIsEmissiveProof` + `C08TantrosPlanetGeneratorGetHeightProof` + `C08TantrosPlanetGeneratorGetSizeSclProof` — Linux GREEN 2026-12-06 (8 key each). First commit: 8dad15f9.
+ - [ ] N2595 `C08MapPreviewFileProof` + `C08MapCacheFileProof` + `C08MapToStringProof` — Linux GREEN 2026-12-06 (8 key each). First commit: 16ced83d.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).
