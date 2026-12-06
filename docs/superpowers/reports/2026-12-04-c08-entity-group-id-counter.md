@@ -55,3 +55,7 @@ linkage and registered JSON modules also pass. This is an affected rerun; the
 
 See [integration summary](evidence/2026-12-04-c08-entity-group-id-counter/integration-summary.json).
 The ZIP retains exact source hashes, module selection and all raw logs.
+
+## Generated static follow-up — N3011
+
+[N3011](2026-12-06-c08-entity-group-generated-static-id.md) binds the actual base-script static lastId and typed nextId/checkNextId to unchanged N3006; zero duplicate method credit. This supersedes only their historical generated-static deferral. This report retains its original helper-only snapshot and historical gate results. Constructors, instance state, EntityComp/N1899/live callbacks and lifecycle remain open.

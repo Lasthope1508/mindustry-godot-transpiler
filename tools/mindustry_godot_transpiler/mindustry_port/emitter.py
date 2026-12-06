@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -54,6 +55,24 @@ def _canonicalize_generated_preload_aliases(lines: list[str]) -> list[str]:
 
 
 def _method_body_lines(java_file: dict, type_entry: dict, method: dict, method_index: int) -> list[str]:
+    static_return = _entity_group_static_method_return(java_file, type_entry, method)
+    if static_return:
+        _entity_group_static_receiver_lines(java_file, type_entry)
+        lines = [
+            '\tassert(_args.size() == ' + ('0' if static_return == 'int' else '1') + ', "EntityGroup static method requires its source arguments")',
+            '\tvar base_script: Variant = load("res://src/generated/classes/mindustry/entities/EntityGroup.gd")',
+            '\tvar frame: Dictionary = {"lastId": base_script.lastId}',
+        ]
+        if static_return == 'int':
+            return lines + [
+                '\tvar result: Dictionary = source_entity_group_state.source_entity_group_next_id_state(frame)',
+                '\tbase_script.lastId = frame["lastId"]',
+                '\treturn result["id"]',
+            ]
+        return lines + [
+            '\tsource_entity_group_state.source_entity_group_check_next_id_state(frame, _args[0])',
+            '\tbase_script.lastId = frame["lastId"]',
+        ]
     if (
         java_file.get("path") == "mindustry/entities/units/StatusEntry.java"
         and type_entry.get("name") == "StatusEntry"
@@ -11907,9 +11926,12 @@ def _method_stub_lines(java_file: dict, type_entry: dict) -> list[str]:
     lines = []
     for index, method in enumerate(type_entry.get("methods", [])):
         name = _gd_identifier(method.get("name", "method"))
+        static_return = _entity_group_static_method_return(java_file, type_entry, method)
+        if static_return:
+            _entity_group_static_receiver_lines(java_file, type_entry)
         lines.extend([
             "",
-            f"func java_method_{name}_{index}(_args: Array = []) -> Variant:",
+            f"static func java_method_{name}_{index}(_args: Array = []) -> {static_return}:" if static_return else f"func java_method_{name}_{index}(_args: Array = []) -> Variant:",
         ])
         lines.extend(_method_body_lines(java_file, type_entry, method, index))
     return lines
@@ -13378,6 +13400,33 @@ def _extra_method_stub_lines(java_file: dict, type_entry: dict) -> list[str]:
                     ])
     return lines
 
+def _entity_group_static_method_return(java_file: dict, type_entry: dict, method: dict) -> str:
+    if java_file.get("path") != "mindustry/entities/EntityGroup.java" or type_entry.get("name") != "EntityGroup":
+        return ""
+    if method == {"name": "nextId", "return_type": "int", "parameters": [], "modifiers": ["public", "static"]}:
+        return "int"
+    if method == {"name": "checkNextId", "return_type": "", "parameters": [{"name": "id", "type": "int", "varargs": False}], "modifiers": ["public", "static"]}:
+        return "void"
+    return ""
+
+
+def _entity_group_static_receiver_lines(java_file: dict, type_entry: dict) -> list[str]:
+    if java_file.get("path") != "mindustry/entities/EntityGroup.java" or type_entry.get("name") != "EntityGroup":
+        return []
+    # Complete pinned class token values, including static initializers and
+    # method bodies; comments/whitespace do not affect this source guard.
+    # Mindustry 2bdedfed25932ebf11330d3584092c50e2e26d96 EntityGroup.java.
+    tokens = [token.value for token in tokenize(str(java_file.get("_source_text", "")))]
+    digest = hashlib.sha256(json.dumps(tokens, separators=(",", ":")).encode()).hexdigest()
+    valid = type_entry.get("kind") == "class" and type_entry.get("extends") == "" and type_entry.get("implements") == ["Iterable"]
+    valid = valid and type_entry.get("fields", [])[:1] == [{"modifiers": ["private", "static"], "name": "lastId", "type": "int"}]
+    methods = type_entry.get("methods", [])
+    valid = valid and len(methods) >= 2 and [_entity_group_static_method_return(java_file, type_entry, method) for method in methods[:2]] == ["int", "void"]
+    if digest != "75cd81b6282ab21d3815caaec58b76c166b65be590392e27e9a4981cda727433" or not valid:
+        raise ValueError("EntityGroup static receiver route requires the complete pinned class, lastId initializer and exact nextId/checkNextId signatures/bodies")
+    return ['const source_entity_group_state := preload("res://src/game/SourceEntityGroupState.gd")', "", 'static var lastId: int = 0']
+
+
 def _status_entry_receiver_lines(java_file: dict, type_entry: dict) -> list[str]:
     if java_file.get("path") != "mindustry/entities/units/StatusEntry.java" or type_entry.get("name") != "StatusEntry":
         return []
@@ -13445,6 +13494,7 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
     ]
     lines.extend(_build_plan_receiver_lines(java_file, type_entry))
     lines.extend(_status_entry_receiver_lines(java_file, type_entry))
+    lines.extend(_entity_group_static_receiver_lines(java_file, type_entry))
     if java_file.get("path") == "mindustry/ai/UnitCommand.java" and type_entry.get("name") == "UnitCommand":
         lines.append('const source_unit_command_state := preload("res://src/game/SourceUnitCommandState.gd")')
     if java_file.get("path") == "mindustry/ai/UnitStance.java" and type_entry.get("name") == "UnitStance":
