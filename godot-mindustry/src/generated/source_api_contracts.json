@@ -56593,7 +56593,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_current_state": {
       "status": "active",
@@ -56616,7 +56616,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_current_amount_state": {
       "status": "active",
@@ -56639,7 +56639,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_clear_state": {
       "status": "active",
@@ -56664,7 +56664,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_reset_state": {
       "status": "active",
@@ -56699,7 +56699,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_set_state": {
       "status": "active",
@@ -56734,7 +56734,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceContentRegistryRuntimeState.source_liquid_catalog_state": {
       "status": "active",
@@ -61922,7 +61922,7 @@
         "test_turret_live_loop_registration"
       ],
       "runtime_proof": "/root/TurretLiveLoopProof",
-      "rule": "Source-backed turret tick frame wiring; the tick refreshes the frame keys the ammo path reads (block_implementation, team_id, rules_state, cheating from TeamComp.cheating()) and preserves the frame's enabled flag (Building.enabled, BuildingComp.java:77 \u2014 what shouldConsume() returns), so a disabled turret stays disabled across ticks and the power graph reads it live."
+      "rule": "Source-backed turret tick frame wiring; the tick refreshes the frame keys the ammo path reads (block_implementation, team_id, rules_state, cheating from TeamComp.cheating()) and preserves the frame's enabled flag (Building.enabled, BuildingComp.java:77 — what shouldConsume() returns), so a disabled turret stays disabled across ticks and the power graph reads it live."
     },
     "SourceTurretBuildState.source_turret_bind_frame_state": {
       "status": "active",
@@ -64016,7 +64016,7 @@
         "test_stamp_reads_factory_should_consume_and_first_pass_flag"
       ],
       "runtime_proof": "/root/C06PowerShouldConsumeProof",
-      "rule": "Source-backed power-graph consumer live should-consume value; the helper reads a placed building's live frame enabled flag, so the grouped consumer dict carries what ConsumePower.requestedPower() and PowerGraph.getPowerNeeded() read. For a factory-family frame the should_consume value is the family's per-class shouldConsume() body \u2014 the GenericCrafter output-full gate (an output item over itemCapacity, or every output liquid full) or the adjacent family's own body \u2014 and shouldConsumePower is the frame's live updateConsumption first-pass flag, false when a non-power consumer fails (source exhaustion) and true when cheating or no consumer fails."
+      "rule": "Source-backed power-graph consumer live should-consume value; the helper reads a placed building's live frame enabled flag, so the grouped consumer dict carries what ConsumePower.requestedPower() and PowerGraph.getPowerNeeded() read. For a factory-family frame the should_consume value is the family's per-class shouldConsume() body — the GenericCrafter output-full gate (an output item over itemCapacity, or every output liquid full) or the adjacent family's own body — and shouldConsumePower is the frame's live updateConsumption first-pass flag, false when a non-power consumer fails (source exhaustion) and true when cheating or no consumer fails."
     },
     "SourceUnitFactoryBuildState.source_unit_factory_consume_state": {
       "status": "active",
@@ -86827,6 +86827,278 @@
       ],
       "runtime_proof": "/root/C08GenerateFilterIsBufferedProof; /root/C08BlendFilterIsBufferedProof; /root/C08DistortFilterIsBufferedProof; /root/C08MedianFilterIsBufferedProof; /root/C08OreMedianFilterIsBufferedProof",
       "rule": "Source-backed GenerateFilter.isBuffered() state from GenerateFilter.java.; Source-backed BlendFilter.isBuffered() state from BlendFilter.java.; Source-backed DistortFilter.isBuffered() state from DistortFilter.java.; Source-backed MedianFilter.isBuffered() state from MedianFilter.java.; Source-backed OreMedianFilter.isBuffered() state from OreMedianFilter.java."
+    },
+    "SourceGenerateFilterState.source_generate_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_generate_filter_is_post_registration",
+        "test_all_c08_generate_filter_is_post_input_evidence_is_exact",
+        "test_generate_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_generate_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterIsPostProof",
+      "rule": "Source-backed GenerateFilter.isPost() state from GenerateFilter.java."
+    },
+    "SourceGenerateFilterState.source_core_spawn_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "source_method": "CoreSpawnFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_core_spawn_filter_is_post_registration",
+        "test_all_c08_core_spawn_filter_is_post_input_evidence_is_exact",
+        "test_core_spawn_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterIsPostProof",
+      "rule": "Source-backed CoreSpawnFilter.isPost() state from CoreSpawnFilter.java."
+    },
+    "SourceGenerateFilterState.source_enemy_spawn_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "source_method": "EnemySpawnFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_enemy_spawn_filter_is_post_registration",
+        "test_all_c08_enemy_spawn_filter_is_post_input_evidence_is_exact",
+        "test_enemy_spawn_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterIsPostProof",
+      "rule": "Source-backed EnemySpawnFilter.isPost() state from EnemySpawnFilter.java."
+    },
+    "SourceGenerateFilterState.source_logic_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+      "source_method": "LogicFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_logic_filter_is_post_registration",
+        "test_all_c08_logic_filter_is_post_input_evidence_is_exact",
+        "test_logic_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_logic_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08LogicFilterIsPostProof",
+      "rule": "Source-backed LogicFilter.isPost() state from LogicFilter.java."
+    },
+    "SourceGenerateFilterState.source_random_item_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+      "source_method": "RandomItemFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_random_item_filter_is_post_registration",
+        "test_all_c08_random_item_filter_is_post_input_evidence_is_exact",
+        "test_random_item_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_random_item_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08RandomItemFilterIsPostProof",
+      "rule": "Source-backed RandomItemFilter.isPost() state from RandomItemFilter.java."
+    },
+    "SourceGenerateFilterState.source_spawn_path_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+      "source_method": "SpawnPathFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_spawn_path_filter_is_post_registration",
+        "test_all_c08_spawn_path_filter_is_post_input_evidence_is_exact",
+        "test_spawn_path_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08SpawnPathFilterIsPostProof",
+      "rule": "Source-backed SpawnPathFilter.isPost() state from SpawnPathFilter.java."
+    },
+    "SourceGenerateFilterState.source_generate_filter_is_post_state; SourceGenerateFilterState.source_core_spawn_filter_is_post_state; SourceGenerateFilterState.source_enemy_spawn_filter_is_post_state; SourceGenerateFilterState.source_logic_filter_is_post_state; SourceGenerateFilterState.source_random_item_filter_is_post_state; SourceGenerateFilterState.source_spawn_path_filter_is_post_state": {
+      "status": "active",
+      "source_slice": "N2592",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java; core/src/mindustry/maps/filters/CoreSpawnFilter.java; core/src/mindustry/maps/filters/EnemySpawnFilter.java; core/src/mindustry/maps/filters/LogicFilter.java; core/src/mindustry/maps/filters/RandomItemFilter.java; core/src/mindustry/maps/filters/SpawnPathFilter.java",
+      "source_method": "GenerateFilter.isPost(); CoreSpawnFilter.isPost(); EnemySpawnFilter.isPost(); LogicFilter.isPost(); RandomItemFilter.isPost(); SpawnPathFilter.isPost()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_post"
+      ],
+      "tests": [
+        "test_c08_generate_filter_is_post_registration",
+        "test_all_c08_generate_filter_is_post_input_evidence_is_exact",
+        "test_generate_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_generate_filter_is_post",
+        "test_c08_core_spawn_filter_is_post_registration",
+        "test_all_c08_core_spawn_filter_is_post_input_evidence_is_exact",
+        "test_core_spawn_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_is_post",
+        "test_c08_enemy_spawn_filter_is_post_registration",
+        "test_all_c08_enemy_spawn_filter_is_post_input_evidence_is_exact",
+        "test_enemy_spawn_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_is_post",
+        "test_c08_logic_filter_is_post_registration",
+        "test_all_c08_logic_filter_is_post_input_evidence_is_exact",
+        "test_logic_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_logic_filter_is_post",
+        "test_c08_random_item_filter_is_post_registration",
+        "test_all_c08_random_item_filter_is_post_input_evidence_is_exact",
+        "test_random_item_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_random_item_filter_is_post",
+        "test_c08_spawn_path_filter_is_post_registration",
+        "test_all_c08_spawn_path_filter_is_post_input_evidence_is_exact",
+        "test_spawn_path_filter_is_post_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_is_post"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterIsPostProof; /root/C08CoreSpawnFilterIsPostProof; /root/C08EnemySpawnFilterIsPostProof; /root/C08LogicFilterIsPostProof; /root/C08RandomItemFilterIsPostProof; /root/C08SpawnPathFilterIsPostProof",
+      "rule": "Source-backed GenerateFilter.isPost() state from GenerateFilter.java.; Source-backed CoreSpawnFilter.isPost() state from CoreSpawnFilter.java.; Source-backed EnemySpawnFilter.isPost() state from EnemySpawnFilter.java.; Source-backed LogicFilter.isPost() state from LogicFilter.java.; Source-backed RandomItemFilter.isPost() state from RandomItemFilter.java.; Source-backed SpawnPathFilter.isPost() state from SpawnPathFilter.java."
+    },
+    "SourcePlanetGeneratorState.source_planet_generator_allow_accelerator_landing_state": {
+      "status": "active",
+      "source_slice": "N2593",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "source_method": "PlanetGenerator.allowAcceleratorLanding(Sector)",
+      "params": [
+        {
+          "name": "allow_launch_to_numbered",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_accelerator_landing_state_input.allow_launch_to_numbered"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "allow_accelerator_landing"
+      ],
+      "tests": [
+        "test_c08_planet_generator_allow_accelerator_landing_registration",
+        "test_all_c08_planet_generator_allow_accelerator_landing_input_evidence_is_exact",
+        "test_planet_generator_allow_accelerator_landing_state",
+        "test_reference_graph_and_actual_c08_planet_generator_allow_accelerator_landing"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorAllowAcceleratorLandingProof",
+      "rule": "Source-backed PlanetGenerator.allowAcceleratorLanding(Sector) state from PlanetGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_planet_generator_get_size_scl_state": {
+      "status": "active",
+      "source_slice": "N2593",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "source_method": "PlanetGenerator.getSizeScl()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "size_scl"
+      ],
+      "tests": [
+        "test_c08_planet_generator_get_size_scl_registration",
+        "test_all_c08_planet_generator_get_size_scl_input_evidence_is_exact",
+        "test_planet_generator_get_size_scl_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_size_scl"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGetSizeSclProof",
+      "rule": "Source-backed PlanetGenerator.getSizeScl() state from PlanetGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_planet_generator_get_sector_size_state": {
+      "status": "active",
+      "source_slice": "N2593",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "source_method": "PlanetGenerator.getSectorSize(Sector)",
+      "params": [
+        {
+          "name": "sector_rect_radius",
+          "type": "float",
+          "schema": "source_planet_generator_get_sector_size_state_input.sector_rect_radius"
+        },
+        {
+          "name": "size_scl",
+          "type": "float",
+          "schema": "source_planet_generator_get_sector_size_state_input.size_scl"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "sector_size"
+      ],
+      "tests": [
+        "test_c08_planet_generator_get_sector_size_registration",
+        "test_all_c08_planet_generator_get_sector_size_input_evidence_is_exact",
+        "test_planet_generator_get_sector_size_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_sector_size"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGetSectorSizeProof",
+      "rule": "Source-backed PlanetGenerator.getSectorSize(Sector) state from PlanetGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_planet_generator_allow_accelerator_landing_state; SourcePlanetGeneratorState.source_planet_generator_get_size_scl_state; SourcePlanetGeneratorState.source_planet_generator_get_sector_size_state": {
+      "status": "active",
+      "source_slice": "N2593",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "source_method": "PlanetGenerator.allowAcceleratorLanding(Sector); PlanetGenerator.getSizeScl(); PlanetGenerator.getSectorSize(Sector)",
+      "params": [
+        {
+          "name": "allow_launch_to_numbered",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_accelerator_landing_state_input.allow_launch_to_numbered"
+        },
+        {
+          "name": "sector_rect_radius",
+          "type": "float",
+          "schema": "source_planet_generator_get_sector_size_state_input.sector_rect_radius"
+        },
+        {
+          "name": "size_scl",
+          "type": "float",
+          "schema": "source_planet_generator_get_sector_size_state_input.size_scl"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "allow_accelerator_landing",
+        "size_scl",
+        "sector_size"
+      ],
+      "tests": [
+        "test_c08_planet_generator_allow_accelerator_landing_registration",
+        "test_all_c08_planet_generator_allow_accelerator_landing_input_evidence_is_exact",
+        "test_planet_generator_allow_accelerator_landing_state",
+        "test_reference_graph_and_actual_c08_planet_generator_allow_accelerator_landing",
+        "test_c08_planet_generator_get_size_scl_registration",
+        "test_all_c08_planet_generator_get_size_scl_input_evidence_is_exact",
+        "test_planet_generator_get_size_scl_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_size_scl",
+        "test_c08_planet_generator_get_sector_size_registration",
+        "test_all_c08_planet_generator_get_sector_size_input_evidence_is_exact",
+        "test_planet_generator_get_sector_size_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_sector_size"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorAllowAcceleratorLandingProof; /root/C08PlanetGeneratorGetSizeSclProof; /root/C08PlanetGeneratorGetSectorSizeProof",
+      "rule": "Source-backed PlanetGenerator.allowAcceleratorLanding(Sector) state from PlanetGenerator.java.; Source-backed PlanetGenerator.getSizeScl() state from PlanetGenerator.java.; Source-backed PlanetGenerator.getSectorSize(Sector) state from PlanetGenerator.java."
     }
   },
   "policy": {
