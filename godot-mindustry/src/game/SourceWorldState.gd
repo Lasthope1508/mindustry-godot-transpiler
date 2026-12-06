@@ -1,3 +1,21 @@
+# World.isInvalidMap() (N2600, World.java:60-62):
+#     public boolean isInvalidMap(){
+#         return invalidMap;
+#     }
+# A single pure accessor: whether the loaded map is
+# invalid. invalidMap is the field (World.java:37,
+# `private boolean generating, invalidMap;`), passed
+# in as a precomputed bool input, not hard-coded.
+# TRAP: this is a DIFFERENT field from
+# World.isGenerating() (N2580, the `generating`
+# field declared on the same line) -- the two
+# methods must not be confused. TRAP (bool result):
+# the result is a real bool, not int 1/0. This is
+# the FIRST function in this file by Java order
+# (60 < 90); later World slices follow after it.
+static func source_world_is_invalid_map_state(invalid_map: bool) -> Dictionary:
+	return {"is_invalid_map": invalid_map}
+
 # World.width() (N2565, World.java:90-92):
 #     public int width(){
 #         return tiles.width;

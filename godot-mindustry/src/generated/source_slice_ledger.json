@@ -126678,6 +126678,61 @@
         "Typed source-valid float overrides only; arbitrary Variant-returning overrides are outside Java ABI.",
         "Actual Linux OR Windows Godot proof is sufficient; no second-platform duplicate obligation."
       ]
+    },
+    "N2600": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/PerfCounter.java; core/src/mindustry/core/World.java",
+      "java_class": "mindustry.core.PerfCounter; mindustry.core.World",
+      "java_method": "PerfCounter.rawValueMs(); PerfCounter.rawValueNs(); World.isInvalidMap()",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_raw_value_ms_state; SourcePerfCounterState.source_perf_counter_raw_value_ns_state; SourceWorldState.source_world_is_invalid_map_state",
+      "exact_exprs": [
+        "    public float rawValueMs(){",
+        "        return mean.rawMean() / Time.nanosPerMilli;",
+        "    }",
+        "    public long rawValueNs(){",
+        "        return (long)mean.rawMean();",
+        "    public boolean isInvalidMap(){",
+        "        return invalidMap;"
+      ],
+      "source_symbols": [
+        "source_perf_counter_raw_value_ms_state_input.raw_mean_ns",
+        "source_perf_counter_raw_value_ms_state_result.raw_value_ms",
+        "source_perf_counter_raw_value_ns_state_input.raw_mean_ns",
+        "source_perf_counter_raw_value_ns_state_result.raw_value_ns",
+        "source_world_is_invalid_map_state_input.invalid_map",
+        "source_world_is_invalid_map_state_result.is_invalid_map"
+      ],
+      "tests": [
+        "test_c08_perf_counter_raw_value_ms_registration",
+        "test_all_c08_perf_counter_raw_value_ms_input_evidence_is_exact",
+        "test_perf_counter_raw_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_raw_value_ms",
+        "test_c08_perf_counter_raw_value_ns_registration",
+        "test_all_c08_perf_counter_raw_value_ns_input_evidence_is_exact",
+        "test_perf_counter_raw_value_ns_state",
+        "test_reference_graph_and_actual_c08_perf_counter_raw_value_ns",
+        "test_c08_world_is_invalid_map_registration",
+        "test_all_c08_world_is_invalid_map_input_evidence_is_exact",
+        "test_world_is_invalid_map_state",
+        "test_reference_graph_and_actual_c08_world_is_invalid_map"
+      ],
+      "runtime_proof": "/root/C08PerfCounterRawValueMsProof; /root/C08PerfCounterRawValueNsProof; /root/C08WorldIsInvalidMapProof",
+      "deferred_exprs": [
+        "Pure accessor (PerfCounter.java:50): `return mean.rawMean() / Time.nanosPerMilli;` -- NO logic is copied beyond the division. The frame passes only the precomputed float mean; the GD function divides it by 1000000.0.",
+        "mean is a field of the PerfCounter enum (PerfCounter.java:26, `private WindowedMean mean = new WindowedMean(meanWindow);`), NOT a parameter -- no WindowedMean object is ever passed to the GD function. PerfCounter is an enum with 7 values (frame, update, entityUpdate, buildingUpdate, unitUpdate, ui, render; PerfCounter.java:7-13).",
+        "rawMean() returns float (arc-core/src/arc/math/WindowedMean.java:87) and Time.nanosPerMilli = 1000000 (arc-core/src/arc/util/Time.java:19) -- the GD divisor is the float literal 1000000.0 so the result stays TYPE_FLOAT, never an int division.",
+        "PerfCounter.rawValueMs() Windows Godot proof -- debt in GOAL.md section 5: the N2600 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "PerfCounter.valueMs() (PerfCounter.java:42-48, refresh-interval wrapper around rawValueMs()) is a DIFFERENT method with periodic-refresh logic -- NOT ported here (live-path spare).",
+        "Pure accessor (PerfCounter.java:54): `return (long)mean.rawMean();` -- NO logic is copied beyond the cast. The frame passes only the precomputed float mean; the GD function truncates it with int().",
+        "Java (long) TRUNCATES toward zero (it does NOT round and does NOT floor) -- GD int() has the same semantics, so the proof pins truncation on both signs (1500000.9 -> 1500000, -1500000.9 -> -1500000) and never uses round().",
+        "PerfCounter.rawValueNs() Windows Godot proof -- debt in GOAL.md section 5: the N2600 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "PerfCounter.rawValueMs() (PerfCounter.java:49-51, N2600 E1) is the SIBLING of this method -- the same precomputed input, a different computation (divide by 1000000.0 vs cast to long); the proofs pin both on the same input (raw_mean 1500000 -> ms 1.5, ns 1500000).",
+        "Pure field read (World.java:61): `return invalidMap;` -- NO logic is copied beyond the field read. The frame passes only the precomputed bool invalid_map; the GD function is the identity on it.",
+        "invalidMap is a field of World (World.java:37, `private boolean generating, invalidMap;`), NOT a parameter -- no World object is ever passed to the GD function.",
+        "The result is a real bool (TYPE_BOOL), not int 1/0 -- the proof pins it with typeof (the N2583 lesson: bool != int is a script error in GDScript 4.6, so proofs compare bools with typeof, never `!=`).",
+        "World.isInvalidMap() Windows Godot proof -- debt in GOAL.md section 5: the N2600 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "World.isGenerating() (World.java:248-250, N2580) reads the DIFFERENT field `generating` declared on the same line (World.java:37) -- NOT the same method and NOT a twin; isInvalidMap() was never reserved by any slice."
+      ]
     }
   },
   "version": 1

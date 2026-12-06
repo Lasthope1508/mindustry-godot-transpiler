@@ -88068,6 +88068,126 @@
       ],
       "runtime_proof": "/root/C08CategoryPrevProof; /root/C08CategoryNextProof; /root/C08StatusEffectShowUnlockProof; /root/C08UnlockableContentShowUnlockProof",
       "rule": "Source-backed Category.prev()/next() + StatusEffect.showUnlock()/UnlockableContent.showUnlock() state from Category.java, StatusEffect.java and UnlockableContent.java (N2599 bundled)."
+    },
+    "SourcePerfCounterState.source_perf_counter_raw_value_ms_state": {
+      "status": "active",
+      "source_slice": "N2600",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "source_method": "PerfCounter.rawValueMs()",
+      "params": [
+        {
+          "name": "raw_mean_ns",
+          "type": "float",
+          "schema": "source_perf_counter_raw_value_ms_state_input.raw_mean_ns"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "raw_value_ms"
+      ],
+      "tests": [
+        "test_c08_perf_counter_raw_value_ms_registration",
+        "test_all_c08_perf_counter_raw_value_ms_input_evidence_is_exact",
+        "test_perf_counter_raw_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_raw_value_ms"
+      ],
+      "runtime_proof": "/root/C08PerfCounterRawValueMsProof",
+      "rule": "Source-backed PerfCounter.rawValueMs() state from PerfCounter.java."
+    },
+    "SourcePerfCounterState.source_perf_counter_raw_value_ns_state": {
+      "status": "active",
+      "source_slice": "N2600",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "source_method": "PerfCounter.rawValueNs()",
+      "params": [
+        {
+          "name": "raw_mean_ns",
+          "type": "float",
+          "schema": "source_perf_counter_raw_value_ns_state_input.raw_mean_ns"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "raw_value_ns"
+      ],
+      "tests": [
+        "test_c08_perf_counter_raw_value_ns_registration",
+        "test_all_c08_perf_counter_raw_value_ns_input_evidence_is_exact",
+        "test_perf_counter_raw_value_ns_state",
+        "test_reference_graph_and_actual_c08_perf_counter_raw_value_ns"
+      ],
+      "runtime_proof": "/root/C08PerfCounterRawValueNsProof",
+      "rule": "Source-backed PerfCounter.rawValueNs() state from PerfCounter.java."
+    },
+    "SourceWorldState.source_world_is_invalid_map_state": {
+      "status": "active",
+      "source_slice": "N2600",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.isInvalidMap()",
+      "params": [
+        {
+          "name": "invalid_map",
+          "type": "bool",
+          "schema": "source_world_is_invalid_map_state_input.invalid_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_invalid_map"
+      ],
+      "tests": [
+        "test_c08_world_is_invalid_map_registration",
+        "test_all_c08_world_is_invalid_map_input_evidence_is_exact",
+        "test_world_is_invalid_map_state",
+        "test_reference_graph_and_actual_c08_world_is_invalid_map"
+      ],
+      "runtime_proof": "/root/C08WorldIsInvalidMapProof",
+      "rule": "Source-backed World.isInvalidMap() state from World.java."
+    },
+    "SourcePerfCounterState.source_perf_counter_raw_value_ms_state; SourcePerfCounterState.source_perf_counter_raw_value_ns_state; SourceWorldState.source_world_is_invalid_map_state": {
+      "status": "active",
+      "source_slice": "N2600",
+      "java_source": "core/src/mindustry/core/PerfCounter.java; core/src/mindustry/core/World.java",
+      "source_method": "PerfCounter.rawValueMs(); PerfCounter.rawValueNs(); World.isInvalidMap()",
+      "params": [
+        {
+          "name": "raw_mean_ns",
+          "type": "float",
+          "schema": "source_perf_counter_raw_value_ms_state_input.raw_mean_ns"
+        },
+        {
+          "name": "raw_mean_ns",
+          "type": "float",
+          "schema": "source_perf_counter_raw_value_ns_state_input.raw_mean_ns"
+        },
+        {
+          "name": "invalid_map",
+          "type": "bool",
+          "schema": "source_world_is_invalid_map_state_input.invalid_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "raw_value_ms",
+        "raw_value_ns",
+        "is_invalid_map"
+      ],
+      "tests": [
+        "test_c08_perf_counter_raw_value_ms_registration",
+        "test_all_c08_perf_counter_raw_value_ms_input_evidence_is_exact",
+        "test_perf_counter_raw_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_raw_value_ms",
+        "test_c08_perf_counter_raw_value_ns_registration",
+        "test_all_c08_perf_counter_raw_value_ns_input_evidence_is_exact",
+        "test_perf_counter_raw_value_ns_state",
+        "test_reference_graph_and_actual_c08_perf_counter_raw_value_ns",
+        "test_c08_world_is_invalid_map_registration",
+        "test_all_c08_world_is_invalid_map_input_evidence_is_exact",
+        "test_world_is_invalid_map_state",
+        "test_reference_graph_and_actual_c08_world_is_invalid_map"
+      ],
+      "runtime_proof": "/root/C08PerfCounterRawValueMsProof; /root/C08PerfCounterRawValueNsProof; /root/C08WorldIsInvalidMapProof",
+      "rule": "Source-backed PerfCounter + World bundle (N2600) from PerfCounter.java and World.java."
     }
   },
   "policy": {
