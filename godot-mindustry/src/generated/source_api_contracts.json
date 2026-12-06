@@ -87816,6 +87816,126 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderBlockStringProof; /root/C08ContentLoaderUnitStringProof; /root/C08ContentLoaderUnitStanceStringProof; /root/C08ContentLoaderUnitCommandStringProof",
       "rule": "Source-backed ContentLoader getByName String bundle (N2597) from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_has_errored_state": {
+      "status": "active",
+      "source_slice": "N2598",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "source_method": "Content.hasErrored()",
+      "params": [
+        {
+          "name": "error_present",
+          "type": "bool",
+          "schema": "source_content_has_errored_state_input.error_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_errored"
+      ],
+      "tests": [
+        "test_c08_content_has_errored_registration",
+        "test_all_c08_content_has_errored_input_evidence_is_exact",
+        "test_content_has_errored_state",
+        "test_reference_graph_and_actual_c08_content_has_errored"
+      ],
+      "runtime_proof": "/root/C08ContentHasErroredProof",
+      "rule": "Source-backed Content.hasErrored() state from Content.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_is_vanilla_state": {
+      "status": "active",
+      "source_slice": "N2598",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "source_method": "Content.isVanilla()",
+      "params": [
+        {
+          "name": "mod_present",
+          "type": "bool",
+          "schema": "source_content_is_vanilla_state_input.mod_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_vanilla"
+      ],
+      "tests": [
+        "test_c08_content_is_vanilla_registration",
+        "test_all_c08_content_is_vanilla_input_evidence_is_exact",
+        "test_content_is_vanilla_state",
+        "test_reference_graph_and_actual_c08_content_is_vanilla"
+      ],
+      "runtime_proof": "/root/C08ContentIsVanillaProof",
+      "rule": "Source-backed Content.isVanilla() state from Content.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_is_modded_state": {
+      "status": "active",
+      "source_slice": "N2598",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "source_method": "Content.isModded()",
+      "params": [
+        {
+          "name": "mod_present",
+          "type": "bool",
+          "schema": "source_content_is_modded_state_input.mod_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_modded"
+      ],
+      "tests": [
+        "test_c08_content_is_modded_registration",
+        "test_all_c08_content_is_modded_input_evidence_is_exact",
+        "test_content_is_modded_state",
+        "test_reference_graph_and_actual_c08_content_is_modded"
+      ],
+      "runtime_proof": "/root/C08ContentIsModdedProof",
+      "rule": "Source-backed Content.isModded() state from Content.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_has_errored_state; SourceContentRegistryRuntimeState.source_content_is_vanilla_state; SourceContentRegistryRuntimeState.source_content_is_modded_state": {
+      "status": "active",
+      "source_slice": "N2598",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "source_method": "Content.hasErrored(); Content.isVanilla(); Content.isModded()",
+      "params": [
+        {
+          "name": "error_present",
+          "type": "bool",
+          "schema": "source_content_has_errored_state_input.error_present"
+        },
+        {
+          "name": "mod_present",
+          "type": "bool",
+          "schema": "source_content_is_vanilla_state_input.mod_present"
+        },
+        {
+          "name": "mod_present",
+          "type": "bool",
+          "schema": "source_content_is_modded_state_input.mod_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_errored",
+        "is_vanilla",
+        "is_modded"
+      ],
+      "tests": [
+        "test_c08_content_has_errored_registration",
+        "test_all_c08_content_has_errored_input_evidence_is_exact",
+        "test_content_has_errored_state",
+        "test_reference_graph_and_actual_c08_content_has_errored",
+        "test_c08_content_is_vanilla_registration",
+        "test_all_c08_content_is_vanilla_input_evidence_is_exact",
+        "test_content_is_vanilla_state",
+        "test_reference_graph_and_actual_c08_content_is_vanilla",
+        "test_c08_content_is_modded_registration",
+        "test_all_c08_content_is_modded_input_evidence_is_exact",
+        "test_content_is_modded_state",
+        "test_reference_graph_and_actual_c08_content_is_modded"
+      ],
+      "runtime_proof": "/root/C08ContentHasErroredProof; /root/C08ContentIsVanillaProof; /root/C08ContentIsModdedProof",
+      "rule": "Source-backed Content minfo bundle (N2598) from Content.java."
     }
   },
   "policy": {

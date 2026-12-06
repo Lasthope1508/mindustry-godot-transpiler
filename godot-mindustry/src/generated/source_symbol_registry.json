@@ -198638,6 +198638,102 @@
       "generated_expression": "int(source_world_defaults.TILESIZE)",
       "source_method_credit": 0,
       "rule": "Reuse unchanged canonical value8.0 through explicit source-int adaptation BEFORE multiplication; pinned Vars declares final int8. No new gameplay constant or VM/core helper change."
+    },
+    "source_content_has_errored_state_input.error_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_has_errored_state",
+      "godot_symbol": "source_content_has_errored_state_input.error_present",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.hasErrored()",
+      "java_expr": "        public @Nullable String error;",
+      "rule": "Whether a load error occurred (Content.java:83, `public @Nullable String error;`, null when no error occurred during mod loading): the precomputed bool presence of minfo.error -- the frame model of the nullable field, since Java allows a null error; the GD function returns it unchanged.",
+      "tests": [
+        "test_c08_content_has_errored_registration",
+        "test_all_c08_content_has_errored_input_evidence_is_exact",
+        "test_content_has_errored_state",
+        "test_reference_graph_and_actual_c08_content_has_errored"
+      ],
+      "runtime_proof": "/root/C08ContentHasErroredProof"
+    },
+    "source_content_has_errored_state_result.has_errored": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_has_errored_state",
+      "godot_symbol": "source_content_has_errored_state_result.has_errored",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.hasErrored()",
+      "java_expr": "        return minfo.error != null;",
+      "rule": "Whether an error occurred during mod loading (Content.java:54-56, `return minfo.error != null;`): the error_present input itself -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_content_has_errored_registration",
+        "test_all_c08_content_has_errored_input_evidence_is_exact",
+        "test_content_has_errored_state",
+        "test_reference_graph_and_actual_c08_content_has_errored"
+      ],
+      "runtime_proof": "/root/C08ContentHasErroredProof"
+    },
+    "source_content_is_vanilla_state_input.mod_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_is_vanilla_state",
+      "godot_symbol": "source_content_is_vanilla_state_input.mod_present",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.isVanilla()",
+      "java_expr": "        public @Nullable LoadedMod mod;",
+      "rule": "Whether a mod loaded this content (Content.java:80, `public @Nullable LoadedMod mod;`, null when the content is from the base game): the precomputed bool presence of minfo.mod -- the frame model of the nullable field, since Java allows a null mod; the GD function returns its negation.",
+      "tests": [
+        "test_c08_content_is_vanilla_registration",
+        "test_all_c08_content_is_vanilla_input_evidence_is_exact",
+        "test_content_is_vanilla_state",
+        "test_reference_graph_and_actual_c08_content_is_vanilla"
+      ],
+      "runtime_proof": "/root/C08ContentIsVanillaProof"
+    },
+    "source_content_is_vanilla_state_result.is_vanilla": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_is_vanilla_state",
+      "godot_symbol": "source_content_is_vanilla_state_result.is_vanilla",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.isVanilla()",
+      "java_expr": "        return minfo.mod == null;",
+      "rule": "Whether this is content from the base game (Content.java:59-61, `return minfo.mod == null;`): the negation of mod_present -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_content_is_vanilla_registration",
+        "test_all_c08_content_is_vanilla_input_evidence_is_exact",
+        "test_content_is_vanilla_state",
+        "test_reference_graph_and_actual_c08_content_is_vanilla"
+      ],
+      "runtime_proof": "/root/C08ContentIsVanillaProof"
+    },
+    "source_content_is_modded_state_input.mod_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_is_modded_state",
+      "godot_symbol": "source_content_is_modded_state_input.mod_present",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.isModded()",
+      "java_expr": "        public @Nullable LoadedMod mod;",
+      "rule": "Whether a mod loaded this content (Content.java:80, `public @Nullable LoadedMod mod;`, null when the content is from the base game): the precomputed bool presence of minfo.mod -- the frame model of the nullable field, since Java allows a null mod; passed through untouched by this delegate to the callee C2.",
+      "tests": [
+        "test_c08_content_is_modded_registration",
+        "test_all_c08_content_is_modded_input_evidence_is_exact",
+        "test_content_is_modded_state",
+        "test_reference_graph_and_actual_c08_content_is_modded"
+      ],
+      "runtime_proof": "/root/C08ContentIsModdedProof"
+    },
+    "source_content_is_modded_state_result.is_modded": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_is_modded_state",
+      "godot_symbol": "source_content_is_modded_state_result.is_modded",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.isModded()",
+      "java_expr": "        return !isVanilla();",
+      "rule": "Whether this content is from a mod (Content.java:64-66, `return !isVanilla();`): the negation of the callee C2 result -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_content_is_modded_registration",
+        "test_all_c08_content_is_modded_input_evidence_is_exact",
+        "test_content_is_modded_state",
+        "test_reference_graph_and_actual_c08_content_is_modded"
+      ],
+      "runtime_proof": "/root/C08ContentIsModdedProof"
     }
   },
   "version": 1

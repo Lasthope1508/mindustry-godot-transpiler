@@ -126520,6 +126520,60 @@
         "BuildPlan getX/getY/samePos/set, parameterized constructors, world/renderer/interface/live-caller integration remain open. No projection Dictionary, malformed-block zero fallback, context suppression or fake constructor supplied.",
         "Actual Godot Linux OR Windows native PASS suffices; no second-platform duplicate debt."
       ]
+    },
+    "N2598": {
+      "status": "done",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_class": "mindustry.ctype.Content",
+      "java_method": "Content.hasErrored(); Content.isVanilla(); Content.isModded()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_has_errored_state; SourceContentRegistryRuntimeState.source_content_is_vanilla_state; SourceContentRegistryRuntimeState.source_content_is_modded_state",
+      "exact_exprs": [
+        "    public boolean hasErrored(){",
+        "        return minfo.error != null;",
+        "    }",
+        "    public boolean isVanilla(){",
+        "        return minfo.mod == null;",
+        "    public boolean isModded(){",
+        "        return !isVanilla();"
+      ],
+      "source_symbols": [
+        "source_content_has_errored_state_input.error_present",
+        "source_content_has_errored_state_result.has_errored",
+        "source_content_is_vanilla_state_input.mod_present",
+        "source_content_is_vanilla_state_result.is_vanilla",
+        "source_content_is_modded_state_input.mod_present",
+        "source_content_is_modded_state_result.is_modded"
+      ],
+      "tests": [
+        "test_c08_content_has_errored_registration",
+        "test_all_c08_content_has_errored_input_evidence_is_exact",
+        "test_content_has_errored_state",
+        "test_reference_graph_and_actual_c08_content_has_errored",
+        "test_c08_content_is_vanilla_registration",
+        "test_all_c08_content_is_vanilla_input_evidence_is_exact",
+        "test_content_is_vanilla_state",
+        "test_reference_graph_and_actual_c08_content_is_vanilla",
+        "test_c08_content_is_modded_registration",
+        "test_all_c08_content_is_modded_input_evidence_is_exact",
+        "test_content_is_modded_state",
+        "test_reference_graph_and_actual_c08_content_is_modded"
+      ],
+      "runtime_proof": "/root/C08ContentHasErroredProof; /root/C08ContentIsVanillaProof; /root/C08ContentIsModdedProof",
+      "deferred_exprs": [
+        "Pure field-presence read (Content.java:55): `return minfo.error != null;` -- NO logic is copied beyond the null check. The frame passes only the precomputed bool presence of minfo.error; the GD function is the identity on it.",
+        "minfo is a field of Content (Content.java:16, `public ModContentInfo minfo = new ModContentInfo();`), NOT a parameter -- no ModContentInfo object is ever passed to the GD function. ModContentInfo is the nested static class at Content.java:78-89.",
+        "The error field (Content.java:83, `public @Nullable String error;`) is null when no error occurred during mod loading and non-null otherwise -- the proof pins both values as real TYPE_BOOL results (the N2583 lesson: bool != int is a script error in GDScript 4.6, so proofs compare bools with typeof, never `!=`).",
+        "Content.hasErrored() Windows Godot proof -- debt in GOAL.md section 5: the N2598 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Content.toString() (Content.java:73-75, `return getContentType().name() + \"#\" + id;`) is a DIFFERENT method with a different return -- NOT ported here (spare C8-24 section 7 F6).",
+        "Pure field-presence read (Content.java:60): `return minfo.mod == null;` -- NO logic is copied beyond the null check. The frame passes only the precomputed bool presence of minfo.mod; the GD function returns its negation.",
+        "The mod field (Content.java:80, `public @Nullable LoadedMod mod;`) is null when the content is from the base game and non-null when loaded from a mod -- the proof pins both values as real TYPE_BOOL results (the N2583 lesson: bool != int is a script error in GDScript 4.6, so proofs compare bools with typeof, never `!=`).",
+        "Content.isVanilla() Windows Godot proof -- debt in GOAL.md section 5: the N2598 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Content.isModded() (Content.java:64-66, `return !isVanilla();`) is the C3 sibling of this bundle -- it delegates into THIS method in GD (source_content_is_vanilla_state), it does not duplicate the bool logic.",
+        "Pure delegate into isVanilla() on the same object (Content.java:65): `return !isVanilla();` -- NO logic is copied beyond the negation. The GD function delegates into source_content_is_vanilla_state (N2598 C2) and negates its \"is_vanilla\" result; if the callee changes, this delegate follows it with no edit of its own.",
+        "isVanilla() is called on the SAME object (internal virtual dispatch) -- the GD delegate must call C2, not duplicate the bool logic (the N2589 Map tag-chain delegate shape).",
+        "The mod field (Content.java:80, `public @Nullable LoadedMod mod;`) is null when the content is from the base game and non-null when loaded from a mod -- the proof pins both values as real TYPE_BOOL results and pins that isModded agrees with isVanilla (the N2583 lesson: bool != int is a script error in GDScript 4.6, so proofs compare bools with typeof, never `!=`).",
+        "Content.isModded() Windows Godot proof -- debt in GOAL.md section 5: the N2598 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1

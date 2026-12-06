@@ -271538,6 +271538,120 @@
       },
       "runtime_proof": "/root/C08ContentLoaderUnitCommandStringProof",
       "rule": "Source-backed ContentLoader.unitCommand(String) state from ContentLoader.java."
+    },
+    "source_content_has_errored_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_has_errored_state",
+      "source_slice": "N2598",
+      "keys": {
+        "error_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/Content.java",
+          "java_expr": "        public @Nullable String error;",
+          "rule": "Whether a load error occurred (Content.java:83, `public @Nullable String error;`, null when no error occurred during mod loading): the precomputed bool presence of minfo.error -- the frame model of the nullable field, since Java allows a null error; the GD function returns it unchanged.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_has_errored_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentHasErroredProof",
+      "rule": "Source-backed Content.hasErrored() state from Content.java."
+    },
+    "source_content_has_errored_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_has_errored_state",
+      "source_slice": "N2598",
+      "keys": {
+        "has_errored": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/Content.java",
+          "java_expr": "        return minfo.error != null;",
+          "rule": "Whether an error occurred during mod loading (Content.java:54-56, `return minfo.error != null;`): the error_present input itself -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_has_errored_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentHasErroredProof",
+      "rule": "Source-backed Content.hasErrored() state from Content.java."
+    },
+    "source_content_is_vanilla_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_is_vanilla_state",
+      "source_slice": "N2598",
+      "keys": {
+        "mod_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/Content.java",
+          "java_expr": "        public @Nullable LoadedMod mod;",
+          "rule": "Whether a mod loaded this content (Content.java:80, `public @Nullable LoadedMod mod;`, null when the content is from the base game): the precomputed bool presence of minfo.mod -- the frame model of the nullable field, since Java allows a null mod; the GD function returns its negation.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_is_vanilla_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentIsVanillaProof",
+      "rule": "Source-backed Content.isVanilla() state from Content.java."
+    },
+    "source_content_is_vanilla_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_is_vanilla_state",
+      "source_slice": "N2598",
+      "keys": {
+        "is_vanilla": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/Content.java",
+          "java_expr": "        return minfo.mod == null;",
+          "rule": "Whether this is content from the base game (Content.java:59-61, `return minfo.mod == null;`): the negation of mod_present -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_is_vanilla_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentIsVanillaProof",
+      "rule": "Source-backed Content.isVanilla() state from Content.java."
+    },
+    "source_content_is_modded_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_is_modded_state",
+      "source_slice": "N2598",
+      "keys": {
+        "mod_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/Content.java",
+          "java_expr": "        public @Nullable LoadedMod mod;",
+          "rule": "Whether a mod loaded this content (Content.java:80, `public @Nullable LoadedMod mod;`, null when the content is from the base game): the precomputed bool presence of minfo.mod -- the frame model of the nullable field, since Java allows a null mod; passed through untouched by this delegate to the callee C2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_is_modded_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentIsModdedProof",
+      "rule": "Source-backed Content.isModded() state from Content.java."
+    },
+    "source_content_is_modded_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_is_modded_state",
+      "source_slice": "N2598",
+      "keys": {
+        "is_modded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/Content.java",
+          "java_expr": "        return !isVanilla();",
+          "rule": "Whether this content is from a mod (Content.java:64-66, `return !isVanilla();`): the negation of the callee C2 result -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_is_modded_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentIsModdedProof",
+      "rule": "Source-backed Content.isModded() state from Content.java."
     }
   },
   "version": 1
