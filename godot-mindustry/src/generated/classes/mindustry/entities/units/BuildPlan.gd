@@ -94,11 +94,13 @@ func java_method_build_13(_args: Array = []) -> Variant:
 func java_method_hitbox_14(_args: Array = []) -> Variant:
 	return null
 
-func java_method_getX_15(_args: Array = []) -> Variant:
-	return null
+func java_method_getX_15(_args: Array = []) -> float:
+	assert(_args.size() == 0, "BuildPlan getter requires zero source arguments")
+	return self.java_method_drawx_9()
 
-func java_method_getY_16(_args: Array = []) -> Variant:
-	return null
+func java_method_getY_16(_args: Array = []) -> float:
+	assert(_args.size() == 0, "BuildPlan getter requires zero source arguments")
+	return self.java_method_drawy_10()
 
 func java_method_toString_17(_args: Array = []) -> Variant:
 	return null

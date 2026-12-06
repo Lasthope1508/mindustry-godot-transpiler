@@ -198638,6 +198638,46 @@
       "generated_expression": "int(source_world_defaults.TILESIZE)",
       "source_method_credit": 0,
       "rule": "Reuse unchanged canonical value8.0 through explicit source-int adaptation BEFORE multiplication; pinned Vars declares final int8. No new gameplay constant or VM/core helper change."
+    },
+    "source_build_plan_getx.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3013",
+      "godot_owner": "BuildPlan.java_method_getX_15",
+      "godot_symbol": "source_build_plan_getx.generated_receiver",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.getX()",
+      "java_expr": "return drawx();",
+      "generated_owner": "BuildPlan.java_method_getX_15",
+      "generated_return_type": "float",
+      "source_method_credit": 1,
+      "tests": [
+        "test_exact_single_virtual_call_and_float_abi",
+        "test_source_body_and_signature_drift_rejected",
+        "test_regeneration_and_unrelated_bytes_preserved",
+        "test_native_fixtures_override_one_axis_only"
+      ],
+      "runtime_proof": "/root/C08BuildPlanGeneratedGetxyProof",
+      "rule": "Zero source arguments; exactly one virtual self.java_method_drawx_9() call on the current receiver. Preserve inherited one-axis overrides and source float result; no allocation, snapshot helper, formula duplication or new rounding."
+    },
+    "source_build_plan_gety.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3013",
+      "godot_owner": "BuildPlan.java_method_getY_16",
+      "godot_symbol": "source_build_plan_gety.generated_receiver",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_method": "BuildPlan.getY()",
+      "java_expr": "return drawy();",
+      "generated_owner": "BuildPlan.java_method_getY_16",
+      "generated_return_type": "float",
+      "source_method_credit": 1,
+      "tests": [
+        "test_exact_single_virtual_call_and_float_abi",
+        "test_source_body_and_signature_drift_rejected",
+        "test_regeneration_and_unrelated_bytes_preserved",
+        "test_native_fixtures_override_one_axis_only"
+      ],
+      "runtime_proof": "/root/C08BuildPlanGeneratedGetxyProof",
+      "rule": "Zero source arguments; exactly one virtual self.java_method_drawy_10() call on the current receiver. Preserve inherited one-axis overrides and source float result; no allocation, snapshot helper, formula duplication or new rounding."
     }
   },
   "version": 1

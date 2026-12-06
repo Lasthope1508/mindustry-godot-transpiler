@@ -126520,6 +126520,42 @@
         "BuildPlan getX/getY/samePos/set, parameterized constructors, world/renderer/interface/live-caller integration remain open. No projection Dictionary, malformed-block zero fallback, context suppression or fake constructor supplied.",
         "Actual Godot Linux OR Windows native PASS suffices; no second-platform duplicate debt."
       ]
+    },
+    "N3013": {
+      "status": "done",
+      "java_source": "core/src/mindustry/entities/units/BuildPlan.java",
+      "java_class": "mindustry.entities.units.BuildPlan",
+      "java_method": "BuildPlan.getX()/BuildPlan.getY()",
+      "godot_owner": "BuildPlan.java_method_getX_15",
+      "generated_owners": [
+        "BuildPlan.java_method_getX_15",
+        "BuildPlan.java_method_getY_16"
+      ],
+      "source_method_credit": 2,
+      "exact_exprs": [
+        "public float getX(){",
+        "return drawx();",
+        "public float getY(){",
+        "return drawy();"
+      ],
+      "source_symbols": [
+        "source_build_plan_getx.generated_receiver",
+        "source_build_plan_gety.generated_receiver"
+      ],
+      "tests": [
+        "test_exact_single_virtual_call_and_float_abi",
+        "test_source_body_and_signature_drift_rejected",
+        "test_regeneration_and_unrelated_bytes_preserved",
+        "test_native_fixtures_override_one_axis_only"
+      ],
+      "runtime_proof": "/root/C08BuildPlanGeneratedGetxyProof",
+      "rule": "Actual generated getters dispatch virtually once on the same receiver. Complete pinned Java class guard; unchanged N3012 arithmetic and N3009 copy/defaults.",
+      "deferred_exprs": [
+        "No additional credit for N3012 drawx/drawy/Block.offset or N3009 copy/default allocation.",
+        "Generated samePos/set, parameterized constructors, interfaces and live world/rendering callers remain open.",
+        "Typed source-valid float overrides only; arbitrary Variant-returning overrides are outside Java ABI.",
+        "Actual Linux OR Windows Godot proof is sufficient; no second-platform duplicate obligation."
+      ]
     }
   },
   "version": 1

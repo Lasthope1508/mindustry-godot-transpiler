@@ -1,0 +1,52 @@
+{
+  "slice": "N3013",
+  "base": "cf9515d6c408eab916dd99db54fb12575255f1ab",
+  "full_gate": {
+    "started": 1796576256.7825193,
+    "census": 7699,
+    "chunks": 177,
+    "completed": 177,
+    "tests": 7699,
+    "failures": [],
+    "errors": [],
+    "skipped": [],
+    "state": "completed",
+    "seconds": 14788.85298538208
+  },
+  "source_files": 4733,
+  "native_flags": 66,
+  "native_runtime_errors": 0,
+  "targeted": {
+    "tests": 42,
+    "failures": [],
+    "errors": [],
+    "skipped": []
+  },
+  "wiring": {
+    "tests": 32,
+    "subtests": 250,
+    "failures": [],
+    "errors": [],
+    "skipped": []
+  },
+  "canonical_counts": {
+    "source_symbol_registry": 12969,
+    "source_slice_ledger": 2047,
+    "source_api_contracts": 2098,
+    "source_state_schema": 3925
+  },
+  "registration": {
+    "byte_idempotent": true,
+    "previous_canonical_entries_and_order_unchanged": true,
+    "additions": {
+      "source_symbol_registry": 2,
+      "source_slice_ledger": 1,
+      "source_api_contracts": 0,
+      "source_state_schema": 0
+    },
+    "source_method_credit": 2
+  },
+  "single_platform": "Linux OR Windows actual matching PASS",
+  "limits": "samePos/set/constructors/live callers open; inherited N2593 VM finding remains pending",
+  "completed_utc": "2026-12-06T21:04:43.240264+00:00"
+}
