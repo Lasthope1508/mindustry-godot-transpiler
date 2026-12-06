@@ -14,12 +14,14 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 2041 |
-| Done | 2041 |
+| Canonical slice ledger entries | 2042 |
+| Done | 2042 |
 | Not done | 0 |
 | Blocked | 0 |
 
 ## Migration Checklist
+
+- [x] N3012: Actual generated Block.offset field prerequisite0credit and BuildPlan.drawx/drawy2methods; signed32 wrap then binary32 product/add, complete source guards and unrelated bytes preserved. GUI/MCP56, targeted146 (110 legacy Block), wiring32+250/sixvalidators and full7629 zero failures/errors/skips. Constructors/getX/getY/live callers remain open. See `../reports/2026-12-06-c08-build-plan-generated-position.md`.
 
 - [x] N3011: Actual base-script EntityGroup static lastId and typed nextId/checkNextId entrypoints reuse unchanged N3006; GUI/MCP22, targeted24 composed, wiring32+250 and original full7585 PASS, failures/errors/skips0. Zero extra method credit; constructors/instance state/live lifecycle remain open. See `../reports/2026-12-06-c08-entity-group-generated-static-id.md`.
 

@@ -55,6 +55,20 @@ def _canonicalize_generated_preload_aliases(lines: list[str]) -> list[str]:
 
 
 def _method_body_lines(java_file: dict, type_entry: dict, method: dict, method_index: int) -> list[str]:
+    position_axis = _build_plan_position_axis(java_file, type_entry, method)
+    if position_axis:
+        _build_plan_receiver_lines(java_file, type_entry)
+        # Java int multiplication wraps before conversion to binary32; the
+        # source float addition then rounds separately. These are generated
+        # expression temporaries, not extra persistent Java/gameplay state.
+        return [
+            '\tassert(_args.size() == 0, "BuildPlan position method requires zero source arguments")',
+            '\tvar _java_int_product: int = (' + position_axis + ' * int(source_world_defaults.TILESIZE)) & 0xffffffff',
+            '\tif _java_int_product >= 0x80000000:',
+            '\t\t_java_int_product -= 0x100000000',
+            '\tvar _java_float_product: float = PackedFloat32Array([_java_int_product])[0]',
+            '\treturn PackedFloat32Array([_java_float_product + (0.0 if block == null else block.offset)])[0]',
+        ]
     static_return = _entity_group_static_method_return(java_file, type_entry, method)
     if static_return:
         _entity_group_static_receiver_lines(java_file, type_entry)
@@ -11929,9 +11943,10 @@ def _method_stub_lines(java_file: dict, type_entry: dict) -> list[str]:
         static_return = _entity_group_static_method_return(java_file, type_entry, method)
         if static_return:
             _entity_group_static_receiver_lines(java_file, type_entry)
+        return_type = static_return or ('float' if _build_plan_position_axis(java_file, type_entry, method) else 'Variant')
         lines.extend([
             "",
-            f"static func java_method_{name}_{index}(_args: Array = []) -> {static_return}:" if static_return else f"func java_method_{name}_{index}(_args: Array = []) -> Variant:",
+            f"static func java_method_{name}_{index}(_args: Array = []) -> {return_type}:" if static_return else f"func java_method_{name}_{index}(_args: Array = []) -> {return_type}:",
         ])
         lines.extend(_method_body_lines(java_file, type_entry, method, index))
     return lines
@@ -13400,6 +13415,33 @@ def _extra_method_stub_lines(java_file: dict, type_entry: dict) -> list[str]:
                     ])
     return lines
 
+def _build_plan_position_axis(java_file: dict, type_entry: dict, method: dict) -> str:
+    if java_file.get('path') != 'mindustry/entities/units/BuildPlan.java' or type_entry.get('name') != 'BuildPlan':
+        return ''
+    for axis in ('x', 'y'):
+        if method == {'name': 'draw' + axis, 'return_type': 'float', 'parameters': [], 'modifiers': ['public']}:
+            return axis
+    return ''
+
+
+def _block_offset_receiver_lines(java_file: dict, type_entry: dict) -> list[str]:
+    if java_file.get('path') != 'mindustry/world/Block.java' or type_entry.get('name') != 'Block':
+        return []
+    offset = [field for field in type_entry.get('fields', []) if field.get('name') == 'offset']
+    # Historical standalone-method fixtures do not request receiver storage.
+    # A field or any ancestry still selects the full pinned receiver guard;
+    # registration separately requires that this integration actually exists.
+    if not offset and not type_entry.get('extends') and not type_entry.get('implements'):
+        return []
+    tokens = [token.value for token in tokenize(str(java_file.get('_source_text', '')))]
+    digest = hashlib.sha256(json.dumps(tokens, separators=(',', ':')).encode()).hexdigest()
+    valid = type_entry.get('kind') == 'class' and type_entry.get('extends') == 'UnlockableContent' and type_entry.get('implements') == ['Senseable']
+    valid = valid and offset == [{'modifiers': ['public'], 'name': 'offset', 'type': 'float'}]
+    if digest != '040a6adedbb57b90e00db9873e510f2acf5c697d83bce4987dfdf507d44c0e72' or not valid:
+        raise ValueError('Block offset receiver requires complete pinned class and exact field initializer; Java constructor/init remain unimplemented')
+    return ['', 'var offset: float = 0.0']
+
+
 def _entity_group_static_method_return(java_file: dict, type_entry: dict, method: dict) -> str:
     if java_file.get("path") != "mindustry/entities/EntityGroup.java" or type_entry.get("name") != "EntityGroup":
         return ""
@@ -13472,7 +13514,11 @@ def _build_plan_receiver_lines(java_file: dict, type_entry: dict) -> list[str]:
     copy_body = "BuildPlancopy=newBuildPlan();" + "".join("copy." + name + "=" + name + ";" for name in copied) + "returncopy;"
     if actual != expected or any(re.sub(r"\s+", "", declaration) not in compact for declaration in declarations) or not empty_constructor or empty_constructor.group(1).strip() or not copy or re.sub(r"\s+", "", copy.group(1)) != copy_body:
         raise ValueError("BuildPlan receiver route requires the pinned twelve field declarations, empty constructor and exact nine-field copy body")
-    return ['const source_build_plan_state := preload("res://src/game/SourceBuildPlanState.gd")', "", *["var " + name + ": " + kind + " = " + value for name, kind, value in fields]]
+    tokens = [token.value for token in tokenize(str(java_file.get('_source_text', '')))]
+    digest = hashlib.sha256(json.dumps(tokens, separators=(',', ':')).encode()).hexdigest()
+    if digest != '0c5a017692556e02aa7032d156bb32739a31e06a98783efbab56d47a11484cf8':
+        raise ValueError('BuildPlan receiver route requires complete pinned class, fields, constructor/copy and drawx/drawy bodies')
+    return ['const source_build_plan_state := preload("res://src/game/SourceBuildPlanState.gd")', 'const source_world_defaults := preload("res://src/game/SourceWorldDefaults.gd")', "", *["var " + name + ": " + kind + " = " + value for name, kind, value in fields]]
 
 
 def _script_text(java_file: dict, type_entry: dict) -> str:
@@ -13495,6 +13541,7 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
     lines.extend(_build_plan_receiver_lines(java_file, type_entry))
     lines.extend(_status_entry_receiver_lines(java_file, type_entry))
     lines.extend(_entity_group_static_receiver_lines(java_file, type_entry))
+    lines.extend(_block_offset_receiver_lines(java_file, type_entry))
     if java_file.get("path") == "mindustry/ai/UnitCommand.java" and type_entry.get("name") == "UnitCommand":
         lines.append('const source_unit_command_state := preload("res://src/game/SourceUnitCommandState.gd")')
     if java_file.get("path") == "mindustry/ai/UnitStance.java" and type_entry.get("name") == "UnitStance":
