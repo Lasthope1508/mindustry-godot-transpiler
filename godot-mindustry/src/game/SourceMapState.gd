@@ -117,3 +117,71 @@ static func source_map_steam_description_state(tags: Dictionary, unknown_text: S
 # precedent) -- do not invent an input for it.
 static func source_map_steam_tag_state() -> Dictionary:
 	return {"steam_tag": "map"}
+
+# Map.previewFile() (N2595, Map.java:74-76):
+#     public Fi previewFile(){
+#         return Vars.mapPreviewDirectory.child((workshop ? file.parent().name() : file.nameWithoutExtension()) + "_v2.png");
+#     }
+# Vars.mapPreviewDirectory is the precomputed
+# global preview directory (Vars.java:232,
+# assigned at Vars.java:339 from
+# dataDirectory.child("previews/")) -- the frame
+# carries its path String, never the live Vars.
+# Fi.child() joins with the platform separator
+# (arc Fi.java:732, new File(file, name)); on
+# Linux that is "/". The Java File constructor
+# strips a trailing separator, so the frame
+# directory never ends with "/". The ternary
+# picks file.parent().name() for workshop maps
+# and file.nameWithoutExtension() otherwise --
+# both are precomputed String inputs. This is
+# the FIRST of the three path-trio functions in
+# this file, after the N2590 steam family, in
+# Java order previewFile -> cacheFile -> toString.
+static func source_map_preview_file_state(map_preview_directory: String, workshop: bool, file_parent_name: String, file_name_without_extension: String) -> Dictionary:
+	return {"preview_file": map_preview_directory + "/" + (file_parent_name if workshop else file_name_without_extension) + "_v2.png"}
+
+# Map.cacheFile() (N2595, Map.java:78-80):
+#     public Fi cacheFile(){
+#         return Vars.mapPreviewDirectory.child(workshop ? file.parent().name() + "-workshop-cache.dat" : file.nameWithoutExtension() + "-cache_v2.dat");
+#     }
+# Same frame as previewFile(): the precomputed
+# preview-directory path, the workshop flag,
+# and the two precomputed name inputs. The
+# workshop branch appends "-workshop-cache.dat"
+# to the parent name, the non-workshop branch
+# appends "-cache_v2.dat" to the name without
+# extension -- the SUFFIXES differ per branch,
+# so the GD ternary keeps the whole branch
+# expression on each side (lazy evaluation, so
+# only the taken branch is built).
+static func source_map_cache_file_state(map_preview_directory: String, workshop: bool, file_parent_name: String, file_name_without_extension: String) -> Dictionary:
+	return {"cache_file": map_preview_directory + "/" + (file_parent_name + "-workshop-cache.dat" if workshop else file_name_without_extension + "-cache_v2.dat")}
+
+# Map.toString() (N2595, Map.java:247-253):
+#     public String toString(){
+#         return "Map{" +
+#         "file='" + file + '\'' +
+#         ", custom=" + custom +
+#         ", tags=" + tags +
+#         '}';
+#     }
+# `file` is a Fi -- the frame carries its path
+# String. `custom` is a bool, rendered
+# "true"/"false" lowercase by Java
+# String.valueOf(boolean); GD str(true) is
+# "true" and str(false) is "false", and
+# .to_lower() pins the lowercase spelling.
+# `tags` is a StringMap -- the frame carries
+# the PRECOMPUTED tags_string in arc
+# ObjectMap.toString() format ({k=v, k=v},
+# hash-table internal order, verified at
+# arc-core ObjectMap.java:638-640); GD does NOT
+# reproduce hash order, so the tags are never
+# joined from a Dictionary here. This is NOT
+# MappableContent.toString() (ctype, `return
+# name;` -- N1784): a different class, a
+# different return. This is the THIRD (last) of
+# the three path-trio functions in this file.
+static func source_map_to_string_state(file_path: String, custom: bool, tags_string: String) -> Dictionary:
+	return {"to_string": "Map{file='" + file_path + "', custom=" + str(custom).to_lower() + ", tags=" + tags_string + "}"}

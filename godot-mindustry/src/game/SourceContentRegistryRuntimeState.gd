@@ -867,6 +867,36 @@ static func source_content_loader_blocks_state(content_map: Array) -> Dictionary
 static func source_content_loader_block_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(1, id, content_map, temporary_mapper)
 
+# ContentLoader.block(String) (N2597, ContentLoader.java:292-294):
+#     public Block block(String name){
+#         return getByName(ContentType.block, name);
+#     }
+# A pure delegate into source_content_loader_get_by_name_state
+# (N2554) with the type ordinal fixed to 1 (block --
+# ContentType.java declares item=0, block=1, the
+# second declared constant). NO logic is copied: the
+# null-name guard, the null-map guard, the
+# block-only fallback and the map lookup all live in
+# the callee. If the callee changes, this delegate
+# follows it with no edit of its own -- the N2552
+# precedent (Version.isAtLeast(String) delegating
+# into N2548). TRAP (the ONLY delegate the fallback
+# applies to): the callee remaps the name through
+# the legacy-name table BEFORE the lookup when the
+# type is block -- water becomes shallow-water,
+# craters becomes crater-stone, slag becomes
+# molten-slag (SaveFileReader.java:70-76); a name
+# absent from the table keeps itself. TRAP (no
+# fallback for others): every other getByName
+# delegate fixes a non-block type, so the fallback
+# never fires for them -- only block(String) sees
+# the remap. TRAP (sibling): block(int)
+# (ContentLoader.java:288-290) is a DIFFERENT
+# method delegating into getByID (N2551) -- the
+# `_string` suffix is mandatory.
+static func source_content_loader_block_string_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
+	return source_content_loader_get_by_name_state(1, name, name_map, fallback_map)
+
 # ContentLoader.item(String) (N2564, ContentLoader.java:304-306):
 #     public Item item(String name){
 #         return getByName(ContentType.item, name);
@@ -926,6 +956,44 @@ static func source_content_loader_item_string_state(name, name_map, fallback_map
 # bundled, inside N1999 (liquids() + liquid(String)).
 static func source_content_loader_liquid_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(4, id, content_map, temporary_mapper)
+
+# ContentLoader.bullets() (N2596, ContentLoader.java:320-322):
+#     public Seq<BulletType> bullets(){
+#         return getBy(ContentType.bullet);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 3 (bullet --
+# ContentType.java declares item=0, block=1,
+# mech_UNUSED=2, bullet=3, the fourth declared
+# constant). NO logic is copied: the passthrough of
+# the Seq reference, the lack of a bounds-check on
+# the ordinal and the id order of the elements all
+# live in the callee. If the callee changes, this
+# delegate follows it with no edit of its own -- the
+# N2552 precedent (Version.isAtLeast(String)
+# delegating into N2548). TRAP (fixed ordinal): the
+# delegate fixes the ordinal to 3 -- bullets()
+# always returns the bullet Seq, never another
+# type's Seq. TRAP (id order): the Seq is indexed
+# by content id, so the first element is the id-0
+# bullet ("placeholder", Bullets.java:11). TRAP
+# (alias): the returned Seq IS the frame entry --
+# mutating it mutates the frame. TRAP (Seq, not a
+# BulletType): bullets() returns the whole
+# Seq<BulletType>, unlike bullet(int)
+# (ContentLoader.java:324-326) which returns one
+# BulletType. TRAP (unchecked generic): bullets()
+# declares Seq<BulletType> but getBy returns
+# Seq<Content> -- the delegate follows blocks()
+# and does NOT cast. No overload exists, so no
+# `_int`/`_string` suffix is needed. NOTE (the
+# N2580 lesson): draft C8-24 §1 says bullets sits
+# between item_string and liquid_int -- that is
+# WRONG by Java order (320 > 312); the file
+# follows the actual Java lines, so bullets sits
+# between liquid_int and status_effects.
+static func source_content_loader_bullets_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(3, content_map)
 
 # ContentLoader.statusEffects() (N2569, ContentLoader.java:328-330):
 #     public Seq<StatusEffect> statusEffects(){
@@ -1118,6 +1186,39 @@ static func source_content_loader_units_state(content_map: Array) -> Dictionary:
 static func source_content_loader_unit_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(6, id, content_map, temporary_mapper)
 
+# ContentLoader.unit(String) (N2597, ContentLoader.java:352-354):
+#     public UnitType unit(String name){
+#         return getByName(ContentType.unit, name);
+#     }
+# A pure delegate into source_content_loader_get_by_name_state
+# (N2554) with the type ordinal fixed to 6 (unit --
+# ContentType.java declares item=0, block=1,
+# mech_UNUSED=2, bullet=3, liquid=4, status=5,
+# unit=6, the seventh declared constant). NO logic
+# is copied: the null-name guard, the null-map
+# guard, the block-only fallback and the map lookup
+# all live in the callee. If the callee changes,
+# this delegate follows it with no edit of its own
+# -- the N2552 precedent
+# (Version.isAtLeast(String) delegating into
+# N2548). TRAP (inherited name semantics): name ==
+# null returns null before anything else; a null
+# per-type map returns null; the legacy-name
+# fallback applies ONLY when type ==
+# ContentType.block -- here the type is always
+# unit, so the fallback NEVER applies (unlike
+# block(String), where it always applies); a name
+# absent from the fallback keeps itself, and a name
+# absent from the per-type map returns null. TRAP
+# (no fallback): water stays water and resolves
+# through the unit map, never remapped to
+# shallow-water. TRAP (sibling): unit(int)
+# (ContentLoader.java:348-350) is a DIFFERENT
+# method delegating into getByID (N2563) -- the
+# `_string` suffix is mandatory.
+static func source_content_loader_unit_string_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
+	return source_content_loader_get_by_name_state(6, name, name_map, fallback_map)
+
 # ContentLoader.planets() (N2576, ContentLoader.java:356-358):
 #     public Seq<Planet> planets(){
 #         return getBy(ContentType.planet);
@@ -1187,6 +1288,40 @@ static func source_content_loader_planets_state(content_map: Array) -> Dictionar
 static func source_content_loader_planet_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
 	return source_content_loader_get_by_name_state(13, name, name_map, fallback_map)
 
+# ContentLoader.weathers() (N2596, ContentLoader.java:364-366):
+#     public Seq<Weather> weathers(){
+#         return getBy(ContentType.weather);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 7 (weather --
+# ContentType.java declares item=0, block=1,
+# mech_UNUSED=2, bullet=3, liquid=4, status=5,
+# unit=6, weather=7, the eighth declared
+# constant). NO logic is copied: the passthrough of
+# the Seq reference, the lack of a bounds-check on
+# the ordinal and the id order of the elements all
+# live in the callee. If the callee changes, this
+# delegate follows it with no edit of its own -- the
+# N2552 precedent (Version.isAtLeast(String)
+# delegating into N2548). TRAP (fixed ordinal): the
+# delegate fixes the ordinal to 7 -- weathers()
+# always returns the weather Seq, never another
+# type's Seq. TRAP (id order): the Seq is indexed
+# by content id, so the first element is the id-0
+# weather ("rain", Weathers.java:34). TRAP
+# (alias): the returned Seq IS the frame entry --
+# mutating it mutates the frame. TRAP (Seq, not a
+# Weather): weathers() returns the whole
+# Seq<Weather>, unlike weather(String)
+# (ContentLoader.java:368-370) which returns one
+# Weather. TRAP (real content names): the snow
+# weather is named "snowing", NOT "snow"
+# (Weathers.java:22 `snow = new
+# ParticleWeather("snowing")`). No overload exists,
+# so no `_int`/`_string` suffix is needed.
+static func source_content_loader_weathers_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(7, content_map)
+
 # ContentLoader.weather(String) (N2577, ContentLoader.java:368-370):
 #     public Weather weather(String name){
 #         return getByName(ContentType.weather, name);
@@ -1228,6 +1363,40 @@ static func source_content_loader_planet_state(name, name_map, fallback_map: Dic
 static func source_content_loader_weather_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
 	return source_content_loader_get_by_name_state(7, name, name_map, fallback_map)
 
+# ContentLoader.unitStances() (N2596, ContentLoader.java:372-374):
+#     public Seq<UnitStance> unitStances(){
+#         return getBy(ContentType.unitStance);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 17
+# (unitStance -- ContentType.java declares item=0,
+# block=1, mech_UNUSED=2, bullet=3, liquid=4,
+# status=5, unit=6, weather=7, effect_UNUSED=8,
+# sector=9, loadout_UNUSED=10, typeid_UNUSED=11,
+# error=12, planet=13, ammo_UNUSED=14, team=15,
+# unitCommand=16, unitStance=17, the eighteenth
+# declared constant). NO logic is copied: the
+# passthrough of the Seq reference, the lack of a
+# bounds-check on the ordinal and the id order of
+# the elements all live in the callee. If the
+# callee changes, this delegate follows it with no
+# edit of its own -- the N2552 precedent
+# (Version.isAtLeast(String) delegating into
+# N2548). TRAP (fixed ordinal): the delegate fixes
+# the ordinal to 17 -- unitStances() always returns
+# the unit-stance Seq, never another type's Seq.
+# TRAP (id order): the Seq is indexed by content
+# id, so the first element is the id-0 stance
+# ("stop", UnitStance.java:84). TRAP (alias): the
+# returned Seq IS the frame entry -- mutating it
+# mutates the frame. TRAP (Seq, not a UnitStance):
+# unitStances() returns the whole Seq<UnitStance>,
+# unlike unitStance(int) (ContentLoader.java:376-378)
+# which returns one UnitStance. No overload exists,
+# so no `_int`/`_string` suffix is needed.
+static func source_content_loader_unit_stances_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(17, content_map)
+
 # ContentLoader.unitStance(int) (N2568, ContentLoader.java:376-378):
 #     public UnitStance unitStance(int id){
 #         return getByID(ContentType.unitStance, id);
@@ -1265,6 +1434,78 @@ static func source_content_loader_weather_state(name, name_map, fallback_map: Di
 # getByName and is a spare of batch C8-14 §7.
 static func source_content_loader_unit_stance_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(17, id, content_map, temporary_mapper)
+
+# ContentLoader.unitStance(String) (N2597, ContentLoader.java:380-382):
+#     public UnitStance unitStance(String name){
+#         return getByName(ContentType.unitStance, name);
+#     }
+# A pure delegate into source_content_loader_get_by_name_state
+# (N2554) with the type ordinal fixed to 17
+# (unitStance -- ContentType.java declares item=0,
+# block=1, mech_UNUSED=2, bullet=3, liquid=4,
+# status=5, unit=6, weather=7, effect_UNUSED=8,
+# sector=9, error=12, planet=13, team=15,
+# unitCommand=16, unitStance=17, the last declared
+# constant). NO logic is copied: the null-name
+# guard, the null-map guard, the block-only
+# fallback and the map lookup all live in the
+# callee. If the callee changes, this delegate
+# follows it with no edit of its own -- the N2552
+# precedent (Version.isAtLeast(String) delegating
+# into N2548). TRAP (inherited name semantics):
+# name == null returns null before anything else;
+# a null per-type map returns null; the legacy-name
+# fallback applies ONLY when type ==
+# ContentType.block -- here the type is always
+# unitStance, so the fallback NEVER applies (unlike
+# block(String), where it always applies); a name
+# absent from the fallback keeps itself, and a name
+# absent from the per-type map returns null. TRAP
+# (no fallback): water stays water and resolves
+# through the unitStance map, never remapped to
+# shallow-water. TRAP (sibling): unitStance(int)
+# (ContentLoader.java:376-378) is a DIFFERENT
+# method delegating into getByID (N2568) -- the
+# `_string` suffix is mandatory.
+static func source_content_loader_unit_stance_string_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
+	return source_content_loader_get_by_name_state(17, name, name_map, fallback_map)
+
+# ContentLoader.unitCommands() (N2596, ContentLoader.java:384-386):
+#     public Seq<UnitCommand> unitCommands(){
+#         return getBy(ContentType.unitCommand);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 16
+# (unitCommand -- ContentType.java declares item=0,
+# block=1, mech_UNUSED=2, bullet=3, liquid=4,
+# status=5, unit=6, weather=7, effect_UNUSED=8,
+# sector=9, loadout_UNUSED=10, typeid_UNUSED=11,
+# error=12, planet=13, ammo_UNUSED=14, team=15,
+# unitCommand=16, the seventeenth declared
+# constant). NO logic is copied: the passthrough of
+# the Seq reference, the lack of a bounds-check on
+# the ordinal and the id order of the elements all
+# live in the callee. If the callee changes, this
+# delegate follows it with no edit of its own -- the
+# N2552 precedent (Version.isAtLeast(String)
+# delegating into N2548). TRAP (fixed ordinal): the
+# delegate fixes the ordinal to 16 -- unitCommands()
+# always returns the unit-command Seq, never another
+# type's Seq. TRAP (id order): the Seq is indexed
+# by content id, so the first element is the id-0
+# command ("move", UnitCommand.java:76). TRAP
+# (alias): the returned Seq IS the frame entry --
+# mutating it mutates the frame. TRAP (Seq, not a
+# UnitCommand): unitCommands() returns the whole
+# Seq<UnitCommand>, unlike unitCommand(int)
+# (ContentLoader.java:388-390) which returns one
+# UnitCommand. No overload exists, so no
+# `_int`/`_string` suffix is needed. This closes
+# the plural-getBy family: after this slice, the
+# only plural getBy delegate left unported is
+# items() (twin-pending via N1468, NOT a slot).
+static func source_content_loader_unit_commands_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(16, content_map)
 
 # ContentLoader.unitCommand(int) (N2571, ContentLoader.java:388-390):
 #     public UnitCommand unitCommand(int id){
@@ -1305,6 +1546,46 @@ static func source_content_loader_unit_stance_int_state(id: int, content_map: Ar
 # delegate.
 static func source_content_loader_unit_command_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(16, id, content_map, temporary_mapper)
+
+# ContentLoader.unitCommand(String) (N2597, ContentLoader.java:392-394):
+#     public UnitCommand unitCommand(String name){
+#         return getByName(ContentType.unitCommand, name);
+#     }
+# A pure delegate into source_content_loader_get_by_name_state
+# (N2554) with the type ordinal fixed to 16
+# (unitCommand -- ContentType.java declares item=0,
+# block=1, mech_UNUSED=2, bullet=3, liquid=4,
+# status=5, unit=6, weather=7, effect_UNUSED=8,
+# sector=9, error=12, planet=13, team=15,
+# unitCommand=16, unitStance=17, the second-to-last
+# declared constant). NO logic is copied: the
+# null-name guard, the null-map guard, the
+# block-only fallback and the map lookup all live in
+# the callee. If the callee changes, this delegate
+# follows it with no edit of its own -- the N2552
+# precedent (Version.isAtLeast(String) delegating
+# into N2548). TRAP (inherited name semantics):
+# name == null returns null before anything else; a
+# null per-type map returns null; the legacy-name
+# fallback applies ONLY when type ==
+# ContentType.block -- here the type is always
+# unitCommand, so the fallback NEVER applies (unlike
+# block(String), where it always applies); a name
+# absent from the fallback keeps itself, and a name
+# absent from the per-type map returns null. TRAP
+# (no fallback): water stays water and resolves
+# through the unitCommand map, never remapped to
+# shallow-water. TRAP (sibling): unitCommand(int)
+# (ContentLoader.java:388-390) is a DIFFERENT
+# method delegating into getByID (N2571) -- the
+# `_string` suffix is mandatory. This is the LAST
+# ContentLoader state function in the file: the
+# class ends at ContentLoader.java:395, and with
+# this slice the getByName String family is closed
+# (item/planet/sector/statusEffect/weather were
+# already ported; liquid(String) lives in N1999).
+static func source_content_loader_unit_command_string_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
+	return source_content_loader_get_by_name_state(16, name, name_map, fallback_map)
 
 const source_content_registry_source_text_state := preload("res://src/game/SourceContentRegistrySourceTextState.gd")
 const CONTENT_CATALOG_SCRIPT := source_content_registry_source_text_state.CONTENT_CATALOG_SCRIPT

@@ -164265,7 +164265,7 @@
       "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
       "java_method": "init()",
       "java_expr": "ammoTypes.get(b.liquids.current())",
-      "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+      "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
       "tests": [
         "test_continuous_liquid_turret_cost_multiplier_registration",
         "test_all_continuous_liquid_turret_cost_multiplier_input_evidence_is_exact",
@@ -188528,7 +188528,7 @@
       "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
       "java_method": "BuildingComp.sense(LAccess)",
       "java_expr": "public double sense(LAccess sensor){",
-      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
       "tests": [
         "test_c07_turret_power_graph_last_values_stamp_registration",
         "test_all_c07_turret_power_graph_last_values_stamp_input_evidence_is_exact",
@@ -197844,6 +197844,694 @@
       ],
       "runtime_proof": "/root/C08EntityGroupGeneratedStaticIdProof",
       "rule": "Typed static entrypoint snapshots actual BASE-script lastId into temporary N3006 transport, calls unchanged canonical helper, writes back to same base class. No caller frame argument, no copied arithmetic or fabricated defaults; zero new source-method credit."
+    },
+    "source_asteroid_generator_get_sector_size_state_result.sector_size": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_get_sector_size_state",
+      "godot_symbol": "source_asteroid_generator_get_sector_size_state_result.sector_size",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.getSectorSize(Sector)",
+      "java_expr": "        return 500;",
+      "rule": "The sector size, in tiles (AsteroidGenerator.java:157-159, `return 500;`): the constant 500 -- a real int (TYPE_INT), not a float.",
+      "tests": [
+        "test_c08_asteroid_generator_get_sector_size_registration",
+        "test_all_c08_asteroid_generator_get_sector_size_input_evidence_is_exact",
+        "test_asteroid_generator_get_sector_size_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_get_sector_size"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGetSectorSizeProof"
+    },
+    "source_erekir_planet_generator_get_size_scl_state_result.size_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_get_size_scl_state",
+      "godot_symbol": "source_erekir_planet_generator_get_size_scl_state_result.size_scl",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.getSizeScl()",
+      "java_expr": "        return 2000 * 1.07f * 6f / 5f;",
+      "rule": "The scaling factor for sector rects (ErekirPlanetGenerator.java:52-54, `return 2000 * 1.07f * 6f / 5f;`): the float32 chain evaluates to exactly 2568.0 (verified with struct.pack) -- a real float (TYPE_FLOAT), not int 2568.",
+      "tests": [
+        "test_c08_erekir_planet_generator_get_size_scl_registration",
+        "test_all_c08_erekir_planet_generator_get_size_scl_input_evidence_is_exact",
+        "test_erekir_planet_generator_get_size_scl_state",
+        "test_reference_graph_and_actual_c08_erekir_planet_generator_get_size_scl"
+      ],
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetSizeSclProof"
+    },
+    "source_serpulo_planet_generator_is_emissive_state_result.is_emissive": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_is_emissive_state",
+      "godot_symbol": "source_serpulo_planet_generator_is_emissive_state_result.is_emissive",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.isEmissive()",
+      "java_expr": "        return true;",
+      "rule": "Whether the planet is emissive (SerpuloPlanetGenerator.java:87-89, `return true;`): the constant true -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_is_emissive_registration",
+        "test_all_c08_serpulo_planet_generator_is_emissive_input_evidence_is_exact",
+        "test_serpulo_planet_generator_is_emissive_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_is_emissive"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorIsEmissiveProof"
+    },
+    "source_tantros_planet_generator_get_height_state_result.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_get_height_state",
+      "godot_symbol": "source_tantros_planet_generator_get_height_state_result.height",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "java_method": "TantrosPlanetGenerator.getHeight(Vec3)",
+      "java_expr": "        return 0;",
+      "rule": "The height at a position (TantrosPlanetGenerator.java:28-30, `return 0;`): the constant 0 as a GD float 0.0 -- a real float (TYPE_FLOAT), not int 0.",
+      "tests": [
+        "test_c08_tantros_planet_generator_get_height_registration",
+        "test_all_c08_tantros_planet_generator_get_height_input_evidence_is_exact",
+        "test_tantros_planet_generator_get_height_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_get_height"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetHeightProof"
+    },
+    "source_tantros_planet_generator_get_size_scl_state_result.size_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_get_size_scl_state",
+      "godot_symbol": "source_tantros_planet_generator_get_size_scl_state_result.size_scl",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "java_method": "TantrosPlanetGenerator.getSizeScl()",
+      "java_expr": "        return 2000;",
+      "rule": "The scaling factor for sector rects (TantrosPlanetGenerator.java:39-41, `return 2000;`): the constant 2000 as a GD float 2000.0 -- a real float (TYPE_FLOAT), not int 2000.",
+      "tests": [
+        "test_c08_tantros_planet_generator_get_size_scl_registration",
+        "test_all_c08_tantros_planet_generator_get_size_scl_input_evidence_is_exact",
+        "test_tantros_planet_generator_get_size_scl_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_get_size_scl"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetSizeSclProof"
+    },
+    "source_map_preview_file_state_input.map_preview_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_preview_file_state",
+      "godot_symbol": "source_map_preview_file_state_input.map_preview_directory",
+      "java_source": "core/src/mindustry/Vars.java",
+      "java_method": "Map.previewFile()",
+      "java_expr": "    public static Fi mapPreviewDirectory;",
+      "rule": "The precomputed preview directory path (Vars.java:232, `public static Fi mapPreviewDirectory;`, assigned at Vars.java:339 from dataDirectory.child(\"previews/\")): the frame carries its path String -- the live Vars is never carried into the frame.",
+      "tests": [
+        "test_c08_map_preview_file_registration",
+        "test_all_c08_map_preview_file_input_evidence_is_exact",
+        "test_map_preview_file_state",
+        "test_reference_graph_and_actual_c08_map_preview_file"
+      ],
+      "runtime_proof": "/root/C08MapPreviewFileProof"
+    },
+    "source_map_preview_file_state_input.workshop": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_preview_file_state",
+      "godot_symbol": "source_map_preview_file_state_input.workshop",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.previewFile()",
+      "java_expr": "    public boolean workshop;",
+      "rule": "Whether this map is managed, e.g. downloaded from the Steam workshop (Map.java:30, `public boolean workshop;`): the precomputed flag that selects the parent-name branch -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_map_preview_file_registration",
+        "test_all_c08_map_preview_file_input_evidence_is_exact",
+        "test_map_preview_file_state",
+        "test_reference_graph_and_actual_c08_map_preview_file"
+      ],
+      "runtime_proof": "/root/C08MapPreviewFileProof"
+    },
+    "source_map_preview_file_state_input.file_parent_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_preview_file_state",
+      "godot_symbol": "source_map_preview_file_state_input.file_parent_name",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.previewFile()",
+      "java_expr": "file.parent().name()",
+      "rule": "The parent directory name of the map file (Map.java:75, `file.parent().name()` in the workshop branch of the previewFile ternary): a precomputed String -- the live Fi is never carried into the frame.",
+      "tests": [
+        "test_c08_map_preview_file_registration",
+        "test_all_c08_map_preview_file_input_evidence_is_exact",
+        "test_map_preview_file_state",
+        "test_reference_graph_and_actual_c08_map_preview_file"
+      ],
+      "runtime_proof": "/root/C08MapPreviewFileProof"
+    },
+    "source_map_preview_file_state_input.file_name_without_extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_preview_file_state",
+      "godot_symbol": "source_map_preview_file_state_input.file_name_without_extension",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.previewFile()",
+      "java_expr": "file.nameWithoutExtension()",
+      "rule": "The map file name without parent paths or extension (Map.java:75, `file.nameWithoutExtension()` in the non-workshop branch; arc Fi.java:172-177, substring before the last dot): a precomputed String.",
+      "tests": [
+        "test_c08_map_preview_file_registration",
+        "test_all_c08_map_preview_file_input_evidence_is_exact",
+        "test_map_preview_file_state",
+        "test_reference_graph_and_actual_c08_map_preview_file"
+      ],
+      "runtime_proof": "/root/C08MapPreviewFileProof"
+    },
+    "source_map_preview_file_state_result.preview_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_preview_file_state",
+      "godot_symbol": "source_map_preview_file_state_result.preview_file",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.previewFile()",
+      "java_expr": "        return Vars.mapPreviewDirectory.child((workshop ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+      "rule": "The preview PNG path (Map.java:74-76): the precomputed preview directory joined with \"/\" to the branch name plus \"_v2.png\" -- a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_map_preview_file_registration",
+        "test_all_c08_map_preview_file_input_evidence_is_exact",
+        "test_map_preview_file_state",
+        "test_reference_graph_and_actual_c08_map_preview_file"
+      ],
+      "runtime_proof": "/root/C08MapPreviewFileProof"
+    },
+    "source_map_cache_file_state_input.map_preview_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_cache_file_state",
+      "godot_symbol": "source_map_cache_file_state_input.map_preview_directory",
+      "java_source": "core/src/mindustry/Vars.java",
+      "java_method": "Map.cacheFile()",
+      "java_expr": "    public static Fi mapPreviewDirectory;",
+      "rule": "The precomputed preview directory path (Vars.java:232, `public static Fi mapPreviewDirectory;`, assigned at Vars.java:339 from dataDirectory.child(\"previews/\")): the frame carries its path String -- the live Vars is never carried into the frame.",
+      "tests": [
+        "test_c08_map_cache_file_registration",
+        "test_all_c08_map_cache_file_input_evidence_is_exact",
+        "test_map_cache_file_state",
+        "test_reference_graph_and_actual_c08_map_cache_file"
+      ],
+      "runtime_proof": "/root/C08MapCacheFileProof"
+    },
+    "source_map_cache_file_state_input.workshop": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_cache_file_state",
+      "godot_symbol": "source_map_cache_file_state_input.workshop",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.cacheFile()",
+      "java_expr": "    public boolean workshop;",
+      "rule": "Whether this map is managed, e.g. downloaded from the Steam workshop (Map.java:30, `public boolean workshop;`): the precomputed flag that selects the \"-workshop-cache.dat\" branch -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_map_cache_file_registration",
+        "test_all_c08_map_cache_file_input_evidence_is_exact",
+        "test_map_cache_file_state",
+        "test_reference_graph_and_actual_c08_map_cache_file"
+      ],
+      "runtime_proof": "/root/C08MapCacheFileProof"
+    },
+    "source_map_cache_file_state_input.file_parent_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_cache_file_state",
+      "godot_symbol": "source_map_cache_file_state_input.file_parent_name",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.cacheFile()",
+      "java_expr": "file.parent().name()",
+      "rule": "The parent directory name of the map file (Map.java:79, `file.parent().name()` in the workshop branch of the cacheFile ternary): a precomputed String -- the live Fi is never carried into the frame.",
+      "tests": [
+        "test_c08_map_cache_file_registration",
+        "test_all_c08_map_cache_file_input_evidence_is_exact",
+        "test_map_cache_file_state",
+        "test_reference_graph_and_actual_c08_map_cache_file"
+      ],
+      "runtime_proof": "/root/C08MapCacheFileProof"
+    },
+    "source_map_cache_file_state_input.file_name_without_extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_cache_file_state",
+      "godot_symbol": "source_map_cache_file_state_input.file_name_without_extension",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.cacheFile()",
+      "java_expr": "file.nameWithoutExtension()",
+      "rule": "The map file name without parent paths or extension (Map.java:79, `file.nameWithoutExtension()` in the non-workshop branch; arc Fi.java:172-177, substring before the last dot): a precomputed String.",
+      "tests": [
+        "test_c08_map_cache_file_registration",
+        "test_all_c08_map_cache_file_input_evidence_is_exact",
+        "test_map_cache_file_state",
+        "test_reference_graph_and_actual_c08_map_cache_file"
+      ],
+      "runtime_proof": "/root/C08MapCacheFileProof"
+    },
+    "source_map_cache_file_state_result.cache_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_cache_file_state",
+      "godot_symbol": "source_map_cache_file_state_result.cache_file",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.cacheFile()",
+      "java_expr": "        return Vars.mapPreviewDirectory.child(workshop ? file.parent().name() + \"-workshop-cache.dat\" : file.nameWithoutExtension() + \"-cache_v2.dat\");",
+      "rule": "The cache data path (Map.java:78-80): the precomputed preview directory joined with \"/\" to the branch name plus \"-workshop-cache.dat\" (workshop) or \"-cache_v2.dat\" (otherwise) -- a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_map_cache_file_registration",
+        "test_all_c08_map_cache_file_input_evidence_is_exact",
+        "test_map_cache_file_state",
+        "test_reference_graph_and_actual_c08_map_cache_file"
+      ],
+      "runtime_proof": "/root/C08MapCacheFileProof"
+    },
+    "source_map_to_string_state_input.file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_to_string_state",
+      "godot_symbol": "source_map_to_string_state_input.file_path",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.toString()",
+      "java_expr": "    public final Fi file;",
+      "rule": "The map base file path (Map.java:26, `public final Fi file;`): the frame carries the Fi path String -- the live Fi is never carried into the frame.",
+      "tests": [
+        "test_c08_map_to_string_registration",
+        "test_all_c08_map_to_string_input_evidence_is_exact",
+        "test_map_to_string_state",
+        "test_reference_graph_and_actual_c08_map_to_string"
+      ],
+      "runtime_proof": "/root/C08MapToStringProof"
+    },
+    "source_map_to_string_state_input.custom": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_to_string_state",
+      "godot_symbol": "source_map_to_string_state_input.custom",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.toString()",
+      "java_expr": "    public final boolean custom;",
+      "rule": "Whether this is a custom map (Map.java:22, `public final boolean custom;`): the precomputed flag, rendered \"true\"/\"false\" lowercase -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_map_to_string_registration",
+        "test_all_c08_map_to_string_input_evidence_is_exact",
+        "test_map_to_string_state",
+        "test_reference_graph_and_actual_c08_map_to_string"
+      ],
+      "runtime_proof": "/root/C08MapToStringProof"
+    },
+    "source_map_to_string_state_input.tags_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_to_string_state",
+      "godot_symbol": "source_map_to_string_state_input.tags_string",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.toString()",
+      "java_expr": "    public final StringMap tags;",
+      "rule": "The map metadata (Map.java:24, `public final StringMap tags;`): the frame carries the PRECOMPUTED tags_string in arc ObjectMap.toString() format ({k=v, k=v}, hash-table internal order, ObjectMap.java:638-640) -- GD does NOT reproduce hash order.",
+      "tests": [
+        "test_c08_map_to_string_registration",
+        "test_all_c08_map_to_string_input_evidence_is_exact",
+        "test_map_to_string_state",
+        "test_reference_graph_and_actual_c08_map_to_string"
+      ],
+      "runtime_proof": "/root/C08MapToStringProof"
+    },
+    "source_map_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_to_string_state",
+      "godot_symbol": "source_map_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.toString()",
+      "java_expr": "        return \"Map{\" +",
+      "rule": "The Map rendering (Map.java:247-253, `return \"Map{\" + ...`): \"Map{file='<path>', custom=<true|false>, tags=<tags_string>}\" -- a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_map_to_string_registration",
+        "test_all_c08_map_to_string_input_evidence_is_exact",
+        "test_map_to_string_state",
+        "test_reference_graph_and_actual_c08_map_to_string"
+      ],
+      "runtime_proof": "/root/C08MapToStringProof"
+    },
+    "source_content_loader_bullets_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_bullets_state",
+      "godot_symbol": "source_content_loader_bullets_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.bullets()",
+      "java_expr": "        return getBy(ContentType.bullet);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the bullet entry (ordinal 3).",
+      "tests": [
+        "test_c08_content_loader_bullets_registration",
+        "test_all_c08_content_loader_bullets_input_evidence_is_exact",
+        "test_content_loader_bullets_state",
+        "test_reference_graph_and_actual_c08_content_loader_bullets"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBulletsProof"
+    },
+    "source_content_loader_bullets_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_bullets_state",
+      "godot_symbol": "source_content_loader_bullets_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.bullets()",
+      "java_expr": "        return getBy(ContentType.bullet);",
+      "rule": "The Seq of bullets (ContentLoader.java:320-322, the whole method: the Array of bullet identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_bullets_registration",
+        "test_all_c08_content_loader_bullets_input_evidence_is_exact",
+        "test_content_loader_bullets_state",
+        "test_reference_graph_and_actual_c08_content_loader_bullets"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBulletsProof"
+    },
+    "source_content_loader_weathers_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_weathers_state",
+      "godot_symbol": "source_content_loader_weathers_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.weathers()",
+      "java_expr": "        return getBy(ContentType.weather);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the weather entry (ordinal 7).",
+      "tests": [
+        "test_c08_content_loader_weathers_registration",
+        "test_all_c08_content_loader_weathers_input_evidence_is_exact",
+        "test_content_loader_weathers_state",
+        "test_reference_graph_and_actual_c08_content_loader_weathers"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderWeathersProof"
+    },
+    "source_content_loader_weathers_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_weathers_state",
+      "godot_symbol": "source_content_loader_weathers_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.weathers()",
+      "java_expr": "        return getBy(ContentType.weather);",
+      "rule": "The Seq of weathers (ContentLoader.java:364-366, the whole method: the Array of weather identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_weathers_registration",
+        "test_all_c08_content_loader_weathers_input_evidence_is_exact",
+        "test_content_loader_weathers_state",
+        "test_reference_graph_and_actual_c08_content_loader_weathers"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderWeathersProof"
+    },
+    "source_content_loader_unit_stances_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state",
+      "godot_symbol": "source_content_loader_unit_stances_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStances()",
+      "java_expr": "        return getBy(ContentType.unitStance);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the unit-stance entry (ordinal 17).",
+      "tests": [
+        "test_c08_content_loader_unit_stances_registration",
+        "test_all_c08_content_loader_unit_stances_input_evidence_is_exact",
+        "test_content_loader_unit_stances_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stances"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStancesProof"
+    },
+    "source_content_loader_unit_stances_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state",
+      "godot_symbol": "source_content_loader_unit_stances_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStances()",
+      "java_expr": "        return getBy(ContentType.unitStance);",
+      "rule": "The Seq of unit stances (ContentLoader.java:372-374, the whole method: the Array of unit-stance identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_unit_stances_registration",
+        "test_all_c08_content_loader_unit_stances_input_evidence_is_exact",
+        "test_content_loader_unit_stances_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stances"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStancesProof"
+    },
+    "source_content_loader_unit_commands_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state",
+      "godot_symbol": "source_content_loader_unit_commands_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitCommands()",
+      "java_expr": "        return getBy(ContentType.unitCommand);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the unit-command entry (ordinal 16).",
+      "tests": [
+        "test_c08_content_loader_unit_commands_registration",
+        "test_all_c08_content_loader_unit_commands_input_evidence_is_exact",
+        "test_content_loader_unit_commands_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_commands"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandsProof"
+    },
+    "source_content_loader_unit_commands_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state",
+      "godot_symbol": "source_content_loader_unit_commands_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitCommands()",
+      "java_expr": "        return getBy(ContentType.unitCommand);",
+      "rule": "The Seq of unit commands (ContentLoader.java:384-386, the whole method: the Array of unit-command identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_unit_commands_registration",
+        "test_all_c08_content_loader_unit_commands_input_evidence_is_exact",
+        "test_content_loader_unit_commands_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_commands"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandsProof"
+    },
+    "source_content_loader_block_string_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_block_string_state",
+      "godot_symbol": "source_content_loader_block_string_state_input.name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.block(String)",
+      "java_expr": "    public Block block(String name){",
+      "rule": "The block name to look up (ContentLoader.java:292, the parameter `name` of block(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else and remaps legacy names through the block-only fallback table -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+      "tests": [
+        "test_c08_content_loader_block_string_registration",
+        "test_all_c08_content_loader_block_string_input_evidence_is_exact",
+        "test_content_loader_block_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_block_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBlockStringProof"
+    },
+    "source_content_loader_block_string_state_input.name_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_block_string_state",
+      "godot_symbol": "source_content_loader_block_string_state_input.name_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.block(String)",
+      "java_expr": "        var map = contentNameMap[type.ordinal()];",
+      "rule": "The per-type contentNameMap entry for block (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for blocks, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+      "tests": [
+        "test_c08_content_loader_block_string_registration",
+        "test_all_c08_content_loader_block_string_input_evidence_is_exact",
+        "test_content_loader_block_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_block_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBlockStringProof"
+    },
+    "source_content_loader_block_string_state_input.fallback_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_block_string_state",
+      "godot_symbol": "source_content_loader_block_string_state_input.fallback_map",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "ContentLoader.block(String)",
+      "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+      "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted for block -- this delegate fixes the type to ordinal 1, so the fallback ALWAYS applies here.",
+      "tests": [
+        "test_c08_content_loader_block_string_registration",
+        "test_all_c08_content_loader_block_string_input_evidence_is_exact",
+        "test_content_loader_block_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_block_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBlockStringProof"
+    },
+    "source_content_loader_block_string_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_block_string_state",
+      "godot_symbol": "source_content_loader_block_string_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.block(String)",
+      "java_expr": "        return getByName(ContentType.block, name);",
+      "rule": "The Block for the name (ContentLoader.java:293, the Block returned by the delegate call to getByName(ContentType.block, name); the callee returns the element itself (passthrough) when the (possibly remapped) name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+      "tests": [
+        "test_c08_content_loader_block_string_registration",
+        "test_all_c08_content_loader_block_string_input_evidence_is_exact",
+        "test_content_loader_block_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_block_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBlockStringProof"
+    },
+    "source_content_loader_unit_string_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state",
+      "godot_symbol": "source_content_loader_unit_string_state_input.name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unit(String)",
+      "java_expr": "    public UnitType unit(String name){",
+      "rule": "The unit name to look up (ContentLoader.java:352, the parameter `name` of unit(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+      "tests": [
+        "test_c08_content_loader_unit_string_registration",
+        "test_all_c08_content_loader_unit_string_input_evidence_is_exact",
+        "test_content_loader_unit_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStringProof"
+    },
+    "source_content_loader_unit_string_state_input.name_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state",
+      "godot_symbol": "source_content_loader_unit_string_state_input.name_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unit(String)",
+      "java_expr": "        var map = contentNameMap[type.ordinal()];",
+      "rule": "The per-type contentNameMap entry for unit (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for units, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+      "tests": [
+        "test_c08_content_loader_unit_string_registration",
+        "test_all_c08_content_loader_unit_string_input_evidence_is_exact",
+        "test_content_loader_unit_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStringProof"
+    },
+    "source_content_loader_unit_string_state_input.fallback_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state",
+      "godot_symbol": "source_content_loader_unit_string_state_input.fallback_map",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "ContentLoader.unit(String)",
+      "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+      "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for unit, since this delegate fixes the type to ordinal 6.",
+      "tests": [
+        "test_c08_content_loader_unit_string_registration",
+        "test_all_c08_content_loader_unit_string_input_evidence_is_exact",
+        "test_content_loader_unit_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStringProof"
+    },
+    "source_content_loader_unit_string_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state",
+      "godot_symbol": "source_content_loader_unit_string_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unit(String)",
+      "java_expr": "        return getByName(ContentType.unit, name);",
+      "rule": "The UnitType for the name (ContentLoader.java:353, the UnitType returned by the delegate call to getByName(ContentType.unit, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+      "tests": [
+        "test_c08_content_loader_unit_string_registration",
+        "test_all_c08_content_loader_unit_string_input_evidence_is_exact",
+        "test_content_loader_unit_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStringProof"
+    },
+    "source_content_loader_unit_stance_string_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state",
+      "godot_symbol": "source_content_loader_unit_stance_string_state_input.name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStance(String)",
+      "java_expr": "    public UnitStance unitStance(String name){",
+      "rule": "The stance name to look up (ContentLoader.java:380, the parameter `name` of unitStance(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+      "tests": [
+        "test_c08_content_loader_unit_stance_string_registration",
+        "test_all_c08_content_loader_unit_stance_string_input_evidence_is_exact",
+        "test_content_loader_unit_stance_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stance_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceStringProof"
+    },
+    "source_content_loader_unit_stance_string_state_input.name_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state",
+      "godot_symbol": "source_content_loader_unit_stance_string_state_input.name_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStance(String)",
+      "java_expr": "        var map = contentNameMap[type.ordinal()];",
+      "rule": "The per-type contentNameMap entry for unitStance (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for unit stances, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+      "tests": [
+        "test_c08_content_loader_unit_stance_string_registration",
+        "test_all_c08_content_loader_unit_stance_string_input_evidence_is_exact",
+        "test_content_loader_unit_stance_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stance_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceStringProof"
+    },
+    "source_content_loader_unit_stance_string_state_input.fallback_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state",
+      "godot_symbol": "source_content_loader_unit_stance_string_state_input.fallback_map",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "ContentLoader.unitStance(String)",
+      "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+      "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for unitStance, since this delegate fixes the type to ordinal 17.",
+      "tests": [
+        "test_c08_content_loader_unit_stance_string_registration",
+        "test_all_c08_content_loader_unit_stance_string_input_evidence_is_exact",
+        "test_content_loader_unit_stance_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stance_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceStringProof"
+    },
+    "source_content_loader_unit_stance_string_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state",
+      "godot_symbol": "source_content_loader_unit_stance_string_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStance(String)",
+      "java_expr": "        return getByName(ContentType.unitStance, name);",
+      "rule": "The UnitStance for the name (ContentLoader.java:381, the UnitStance returned by the delegate call to getByName(ContentType.unitStance, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+      "tests": [
+        "test_c08_content_loader_unit_stance_string_registration",
+        "test_all_c08_content_loader_unit_stance_string_input_evidence_is_exact",
+        "test_content_loader_unit_stance_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stance_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceStringProof"
+    },
+    "source_content_loader_unit_command_string_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state",
+      "godot_symbol": "source_content_loader_unit_command_string_state_input.name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitCommand(String)",
+      "java_expr": "    public UnitCommand unitCommand(String name){",
+      "rule": "The command name to look up (ContentLoader.java:392, the parameter `name` of unitCommand(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+      "tests": [
+        "test_c08_content_loader_unit_command_string_registration",
+        "test_all_c08_content_loader_unit_command_string_input_evidence_is_exact",
+        "test_content_loader_unit_command_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_command_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandStringProof"
+    },
+    "source_content_loader_unit_command_string_state_input.name_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state",
+      "godot_symbol": "source_content_loader_unit_command_string_state_input.name_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitCommand(String)",
+      "java_expr": "        var map = contentNameMap[type.ordinal()];",
+      "rule": "The per-type contentNameMap entry for unitCommand (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for unit commands, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+      "tests": [
+        "test_c08_content_loader_unit_command_string_registration",
+        "test_all_c08_content_loader_unit_command_string_input_evidence_is_exact",
+        "test_content_loader_unit_command_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_command_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandStringProof"
+    },
+    "source_content_loader_unit_command_string_state_input.fallback_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state",
+      "godot_symbol": "source_content_loader_unit_command_string_state_input.fallback_map",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "ContentLoader.unitCommand(String)",
+      "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+      "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for unitCommand, since this delegate fixes the type to ordinal 16.",
+      "tests": [
+        "test_c08_content_loader_unit_command_string_registration",
+        "test_all_c08_content_loader_unit_command_string_input_evidence_is_exact",
+        "test_content_loader_unit_command_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_command_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandStringProof"
+    },
+    "source_content_loader_unit_command_string_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state",
+      "godot_symbol": "source_content_loader_unit_command_string_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitCommand(String)",
+      "java_expr": "        return getByName(ContentType.unitCommand, name);",
+      "rule": "The UnitCommand for the name (ContentLoader.java:393, the UnitCommand returned by the delegate call to getByName(ContentType.unitCommand, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+      "tests": [
+        "test_c08_content_loader_unit_command_string_registration",
+        "test_all_c08_content_loader_unit_command_string_input_evidence_is_exact",
+        "test_content_loader_unit_command_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_command_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandStringProof"
     },
     "source_block_offset.generated_receiver": {
       "status": "source-backed",

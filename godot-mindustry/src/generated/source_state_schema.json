@@ -270865,6 +270865,679 @@
       },
       "runtime_proof": "/root/C08PlanetGeneratorGetSectorSizeProof",
       "rule": "Source-backed PlanetGenerator.getSectorSize(Sector) state from PlanetGenerator.java."
+    },
+    "source_asteroid_generator_get_sector_size_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_asteroid_generator_get_sector_size_state",
+      "source_slice": "N2594",
+      "keys": {
+        "sector_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+          "java_expr": "        return 500;",
+          "rule": "The sector size, in tiles (AsteroidGenerator.java:157-159, `return 500;`): the constant 500 -- a real int (TYPE_INT), not a float.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_asteroid_generator_get_sector_size_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AsteroidGeneratorGetSectorSizeProof",
+      "rule": "Source-backed AsteroidGenerator.getSectorSize(Sector) state from AsteroidGenerator.java."
+    },
+    "source_erekir_planet_generator_get_size_scl_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_get_size_scl_state",
+      "source_slice": "N2594",
+      "keys": {
+        "size_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return 2000 * 1.07f * 6f / 5f;",
+          "rule": "The scaling factor for sector rects (ErekirPlanetGenerator.java:52-54, `return 2000 * 1.07f * 6f / 5f;`): the float32 chain evaluates to exactly 2568.0 (verified with struct.pack) -- a real float (TYPE_FLOAT), not int 2568.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_size_scl_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetSizeSclProof",
+      "rule": "Source-backed ErekirPlanetGenerator.getSizeScl() state from ErekirPlanetGenerator.java."
+    },
+    "source_serpulo_planet_generator_is_emissive_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_is_emissive_state",
+      "source_slice": "N2594",
+      "keys": {
+        "is_emissive": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        return true;",
+          "rule": "Whether the planet is emissive (SerpuloPlanetGenerator.java:87-89, `return true;`): the constant true -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_is_emissive_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorIsEmissiveProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.isEmissive() state from SerpuloPlanetGenerator.java."
+    },
+    "source_tantros_planet_generator_get_height_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_get_height_state",
+      "source_slice": "N2594",
+      "keys": {
+        "height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return 0;",
+          "rule": "The height at a position (TantrosPlanetGenerator.java:28-30, `return 0;`): the constant 0 as a GD float 0.0 -- a real float (TYPE_FLOAT), not int 0.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_height_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetHeightProof",
+      "rule": "Source-backed TantrosPlanetGenerator.getHeight(Vec3) state from TantrosPlanetGenerator.java."
+    },
+    "source_tantros_planet_generator_get_size_scl_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_get_size_scl_state",
+      "source_slice": "N2594",
+      "keys": {
+        "size_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return 2000;",
+          "rule": "The scaling factor for sector rects (TantrosPlanetGenerator.java:39-41, `return 2000;`): the constant 2000 as a GD float 2000.0 -- a real float (TYPE_FLOAT), not int 2000.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_size_scl_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetSizeSclProof",
+      "rule": "Source-backed TantrosPlanetGenerator.getSizeScl() state from TantrosPlanetGenerator.java."
+    },
+    "source_map_preview_file_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_preview_file_state",
+      "source_slice": "N2595",
+      "keys": {
+        "map_preview_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/Vars.java",
+          "java_expr": "    public static Fi mapPreviewDirectory;",
+          "rule": "The precomputed preview directory path (Vars.java:232, `public static Fi mapPreviewDirectory;`, assigned at Vars.java:339 from dataDirectory.child(\"previews/\")): the frame carries its path String -- the live Vars is never carried into the frame.",
+          "used_by": [
+            "SourceMapState.source_map_preview_file_state"
+          ]
+        },
+        "workshop": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "    public boolean workshop;",
+          "rule": "Whether this map is managed, e.g. downloaded from the Steam workshop (Map.java:30, `public boolean workshop;`): the precomputed flag that selects the parent-name branch -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceMapState.source_map_preview_file_state"
+          ]
+        },
+        "file_parent_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "file.parent().name()",
+          "rule": "The parent directory name of the map file (Map.java:75, `file.parent().name()` in the workshop branch of the previewFile ternary): a precomputed String -- the live Fi is never carried into the frame.",
+          "used_by": [
+            "SourceMapState.source_map_preview_file_state"
+          ]
+        },
+        "file_name_without_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "file.nameWithoutExtension()",
+          "rule": "The map file name without parent paths or extension (Map.java:75, `file.nameWithoutExtension()` in the non-workshop branch; arc Fi.java:172-177, substring before the last dot): a precomputed String.",
+          "used_by": [
+            "SourceMapState.source_map_preview_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPreviewFileProof",
+      "rule": "Source-backed Map.previewFile() state from Map.java."
+    },
+    "source_map_preview_file_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_preview_file_state",
+      "source_slice": "N2595",
+      "keys": {
+        "preview_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Vars.mapPreviewDirectory.child((workshop ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+          "rule": "The preview PNG path (Map.java:74-76): the precomputed preview directory joined with \"/\" to the branch name plus \"_v2.png\" -- a real String (TYPE_STRING).",
+          "used_by": [
+            "SourceMapState.source_map_preview_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPreviewFileProof",
+      "rule": "Source-backed Map.previewFile() state from Map.java."
+    },
+    "source_map_cache_file_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_cache_file_state",
+      "source_slice": "N2595",
+      "keys": {
+        "map_preview_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/Vars.java",
+          "java_expr": "    public static Fi mapPreviewDirectory;",
+          "rule": "The precomputed preview directory path (Vars.java:232, `public static Fi mapPreviewDirectory;`, assigned at Vars.java:339 from dataDirectory.child(\"previews/\")): the frame carries its path String -- the live Vars is never carried into the frame.",
+          "used_by": [
+            "SourceMapState.source_map_cache_file_state"
+          ]
+        },
+        "workshop": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "    public boolean workshop;",
+          "rule": "Whether this map is managed, e.g. downloaded from the Steam workshop (Map.java:30, `public boolean workshop;`): the precomputed flag that selects the \"-workshop-cache.dat\" branch -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceMapState.source_map_cache_file_state"
+          ]
+        },
+        "file_parent_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "file.parent().name()",
+          "rule": "The parent directory name of the map file (Map.java:79, `file.parent().name()` in the workshop branch of the cacheFile ternary): a precomputed String -- the live Fi is never carried into the frame.",
+          "used_by": [
+            "SourceMapState.source_map_cache_file_state"
+          ]
+        },
+        "file_name_without_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "file.nameWithoutExtension()",
+          "rule": "The map file name without parent paths or extension (Map.java:79, `file.nameWithoutExtension()` in the non-workshop branch; arc Fi.java:172-177, substring before the last dot): a precomputed String.",
+          "used_by": [
+            "SourceMapState.source_map_cache_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapCacheFileProof",
+      "rule": "Source-backed Map.cacheFile() state from Map.java."
+    },
+    "source_map_cache_file_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_cache_file_state",
+      "source_slice": "N2595",
+      "keys": {
+        "cache_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Vars.mapPreviewDirectory.child(workshop ? file.parent().name() + \"-workshop-cache.dat\" : file.nameWithoutExtension() + \"-cache_v2.dat\");",
+          "rule": "The cache data path (Map.java:78-80): the precomputed preview directory joined with \"/\" to the branch name plus \"-workshop-cache.dat\" (workshop) or \"-cache_v2.dat\" (otherwise) -- a real String (TYPE_STRING).",
+          "used_by": [
+            "SourceMapState.source_map_cache_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapCacheFileProof",
+      "rule": "Source-backed Map.cacheFile() state from Map.java."
+    },
+    "source_map_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_to_string_state",
+      "source_slice": "N2595",
+      "keys": {
+        "file_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "    public final Fi file;",
+          "rule": "The map base file path (Map.java:26, `public final Fi file;`): the frame carries the Fi path String -- the live Fi is never carried into the frame.",
+          "used_by": [
+            "SourceMapState.source_map_to_string_state"
+          ]
+        },
+        "custom": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "    public final boolean custom;",
+          "rule": "Whether this is a custom map (Map.java:22, `public final boolean custom;`): the precomputed flag, rendered \"true\"/\"false\" lowercase -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceMapState.source_map_to_string_state"
+          ]
+        },
+        "tags_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "    public final StringMap tags;",
+          "rule": "The map metadata (Map.java:24, `public final StringMap tags;`): the frame carries the PRECOMPUTED tags_string in arc ObjectMap.toString() format ({k=v, k=v}, hash-table internal order, ObjectMap.java:638-640) -- GD does NOT reproduce hash order.",
+          "used_by": [
+            "SourceMapState.source_map_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapToStringProof",
+      "rule": "Source-backed Map.toString() state from Map.java."
+    },
+    "source_map_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_to_string_state",
+      "source_slice": "N2595",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return \"Map{\" +",
+          "rule": "The Map rendering (Map.java:247-253, `return \"Map{\" + ...`): \"Map{file='<path>', custom=<true|false>, tags=<tags_string>}\" -- a real String (TYPE_STRING).",
+          "used_by": [
+            "SourceMapState.source_map_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapToStringProof",
+      "rule": "Source-backed Map.toString() state from Map.java."
+    },
+    "source_content_loader_bullets_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_bullets_state",
+      "source_slice": "N2596",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.bullet);",
+          "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the bullet entry (ordinal 3).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_bullets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderBulletsProof",
+      "rule": "Source-backed ContentLoader.bullets() state from ContentLoader.java."
+    },
+    "source_content_loader_bullets_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_bullets_state",
+      "source_slice": "N2596",
+      "keys": {
+        "contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.bullet);",
+          "rule": "The Seq of bullets (ContentLoader.java:320-322, the whole method: the Array of bullet identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_bullets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderBulletsProof",
+      "rule": "Source-backed ContentLoader.bullets() state from ContentLoader.java."
+    },
+    "source_content_loader_weathers_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_weathers_state",
+      "source_slice": "N2596",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.weather);",
+          "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the weather entry (ordinal 7).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_weathers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderWeathersProof",
+      "rule": "Source-backed ContentLoader.weathers() state from ContentLoader.java."
+    },
+    "source_content_loader_weathers_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_weathers_state",
+      "source_slice": "N2596",
+      "keys": {
+        "contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.weather);",
+          "rule": "The Seq of weathers (ContentLoader.java:364-366, the whole method: the Array of weather identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_weathers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderWeathersProof",
+      "rule": "Source-backed ContentLoader.weathers() state from ContentLoader.java."
+    },
+    "source_content_loader_unit_stances_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state",
+      "source_slice": "N2596",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.unitStance);",
+          "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the unit-stance entry (ordinal 17).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitStancesProof",
+      "rule": "Source-backed ContentLoader.unitStances() state from ContentLoader.java."
+    },
+    "source_content_loader_unit_stances_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state",
+      "source_slice": "N2596",
+      "keys": {
+        "contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.unitStance);",
+          "rule": "The Seq of unit stances (ContentLoader.java:372-374, the whole method: the Array of unit-stance identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitStancesProof",
+      "rule": "Source-backed ContentLoader.unitStances() state from ContentLoader.java."
+    },
+    "source_content_loader_unit_commands_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state",
+      "source_slice": "N2596",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.unitCommand);",
+          "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the unit-command entry (ordinal 16).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandsProof",
+      "rule": "Source-backed ContentLoader.unitCommands() state from ContentLoader.java."
+    },
+    "source_content_loader_unit_commands_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state",
+      "source_slice": "N2596",
+      "keys": {
+        "contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.unitCommand);",
+          "rule": "The Seq of unit commands (ContentLoader.java:384-386, the whole method: the Array of unit-command identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandsProof",
+      "rule": "Source-backed ContentLoader.unitCommands() state from ContentLoader.java."
+    },
+    "source_content_loader_block_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_block_string_state",
+      "source_slice": "N2597",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public Block block(String name){",
+          "rule": "The block name to look up (ContentLoader.java:292, the parameter `name` of block(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else and remaps legacy names through the block-only fallback table -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_block_string_state"
+          ]
+        },
+        "name_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        var map = contentNameMap[type.ordinal()];",
+          "rule": "The per-type contentNameMap entry for block (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for blocks, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_block_string_state"
+          ]
+        },
+        "fallback_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+          "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted for block -- this delegate fixes the type to ordinal 1, so the fallback ALWAYS applies here.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_block_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderBlockStringProof",
+      "rule": "Source-backed ContentLoader.block(String) state from ContentLoader.java."
+    },
+    "source_content_loader_block_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_block_string_state",
+      "source_slice": "N2597",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getByName(ContentType.block, name);",
+          "rule": "The Block for the name (ContentLoader.java:293, the Block returned by the delegate call to getByName(ContentType.block, name); the callee returns the element itself (passthrough) when the (possibly remapped) name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_block_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderBlockStringProof",
+      "rule": "Source-backed ContentLoader.block(String) state from ContentLoader.java."
+    },
+    "source_content_loader_unit_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state",
+      "source_slice": "N2597",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public UnitType unit(String name){",
+          "rule": "The unit name to look up (ContentLoader.java:352, the parameter `name` of unit(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state"
+          ]
+        },
+        "name_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        var map = contentNameMap[type.ordinal()];",
+          "rule": "The per-type contentNameMap entry for unit (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for units, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state"
+          ]
+        },
+        "fallback_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+          "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for unit, since this delegate fixes the type to ordinal 6.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitStringProof",
+      "rule": "Source-backed ContentLoader.unit(String) state from ContentLoader.java."
+    },
+    "source_content_loader_unit_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state",
+      "source_slice": "N2597",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getByName(ContentType.unit, name);",
+          "rule": "The UnitType for the name (ContentLoader.java:353, the UnitType returned by the delegate call to getByName(ContentType.unit, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitStringProof",
+      "rule": "Source-backed ContentLoader.unit(String) state from ContentLoader.java."
+    },
+    "source_content_loader_unit_stance_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state",
+      "source_slice": "N2597",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public UnitStance unitStance(String name){",
+          "rule": "The stance name to look up (ContentLoader.java:380, the parameter `name` of unitStance(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state"
+          ]
+        },
+        "name_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        var map = contentNameMap[type.ordinal()];",
+          "rule": "The per-type contentNameMap entry for unitStance (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for unit stances, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state"
+          ]
+        },
+        "fallback_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+          "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for unitStance, since this delegate fixes the type to ordinal 17.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceStringProof",
+      "rule": "Source-backed ContentLoader.unitStance(String) state from ContentLoader.java."
+    },
+    "source_content_loader_unit_stance_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state",
+      "source_slice": "N2597",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getByName(ContentType.unitStance, name);",
+          "rule": "The UnitStance for the name (ContentLoader.java:381, the UnitStance returned by the delegate call to getByName(ContentType.unitStance, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceStringProof",
+      "rule": "Source-backed ContentLoader.unitStance(String) state from ContentLoader.java."
+    },
+    "source_content_loader_unit_command_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state",
+      "source_slice": "N2597",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public UnitCommand unitCommand(String name){",
+          "rule": "The command name to look up (ContentLoader.java:392, the parameter `name` of unitCommand(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state"
+          ]
+        },
+        "name_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        var map = contentNameMap[type.ordinal()];",
+          "rule": "The per-type contentNameMap entry for unitCommand (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for unit commands, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state"
+          ]
+        },
+        "fallback_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+          "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for unitCommand, since this delegate fixes the type to ordinal 16.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandStringProof",
+      "rule": "Source-backed ContentLoader.unitCommand(String) state from ContentLoader.java."
+    },
+    "source_content_loader_unit_command_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state",
+      "source_slice": "N2597",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getByName(ContentType.unitCommand, name);",
+          "rule": "The UnitCommand for the name (ContentLoader.java:393, the UnitCommand returned by the delegate call to getByName(ContentType.unitCommand, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandStringProof",
+      "rule": "Source-backed ContentLoader.unitCommand(String) state from ContentLoader.java."
     }
   },
   "version": 1
