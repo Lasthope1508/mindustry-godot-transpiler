@@ -198276,6 +198276,262 @@
         "test_reference_graph_and_actual_c08_content_loader_unit_commands"
       ],
       "runtime_proof": "/root/C08ContentLoaderUnitCommandsProof"
+    },
+    "source_content_loader_block_string_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_block_string_state",
+      "godot_symbol": "source_content_loader_block_string_state_input.name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.block(String)",
+      "java_expr": "    public Block block(String name){",
+      "rule": "The block name to look up (ContentLoader.java:292, the parameter `name` of block(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else and remaps legacy names through the block-only fallback table -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+      "tests": [
+        "test_c08_content_loader_block_string_registration",
+        "test_all_c08_content_loader_block_string_input_evidence_is_exact",
+        "test_content_loader_block_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_block_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBlockStringProof"
+    },
+    "source_content_loader_block_string_state_input.name_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_block_string_state",
+      "godot_symbol": "source_content_loader_block_string_state_input.name_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.block(String)",
+      "java_expr": "        var map = contentNameMap[type.ordinal()];",
+      "rule": "The per-type contentNameMap entry for block (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for blocks, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+      "tests": [
+        "test_c08_content_loader_block_string_registration",
+        "test_all_c08_content_loader_block_string_input_evidence_is_exact",
+        "test_content_loader_block_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_block_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBlockStringProof"
+    },
+    "source_content_loader_block_string_state_input.fallback_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_block_string_state",
+      "godot_symbol": "source_content_loader_block_string_state_input.fallback_map",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "ContentLoader.block(String)",
+      "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+      "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted for block -- this delegate fixes the type to ordinal 1, so the fallback ALWAYS applies here.",
+      "tests": [
+        "test_c08_content_loader_block_string_registration",
+        "test_all_c08_content_loader_block_string_input_evidence_is_exact",
+        "test_content_loader_block_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_block_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBlockStringProof"
+    },
+    "source_content_loader_block_string_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_block_string_state",
+      "godot_symbol": "source_content_loader_block_string_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.block(String)",
+      "java_expr": "        return getByName(ContentType.block, name);",
+      "rule": "The Block for the name (ContentLoader.java:293, the Block returned by the delegate call to getByName(ContentType.block, name); the callee returns the element itself (passthrough) when the (possibly remapped) name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+      "tests": [
+        "test_c08_content_loader_block_string_registration",
+        "test_all_c08_content_loader_block_string_input_evidence_is_exact",
+        "test_content_loader_block_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_block_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBlockStringProof"
+    },
+    "source_content_loader_unit_string_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state",
+      "godot_symbol": "source_content_loader_unit_string_state_input.name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unit(String)",
+      "java_expr": "    public UnitType unit(String name){",
+      "rule": "The unit name to look up (ContentLoader.java:352, the parameter `name` of unit(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+      "tests": [
+        "test_c08_content_loader_unit_string_registration",
+        "test_all_c08_content_loader_unit_string_input_evidence_is_exact",
+        "test_content_loader_unit_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStringProof"
+    },
+    "source_content_loader_unit_string_state_input.name_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state",
+      "godot_symbol": "source_content_loader_unit_string_state_input.name_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unit(String)",
+      "java_expr": "        var map = contentNameMap[type.ordinal()];",
+      "rule": "The per-type contentNameMap entry for unit (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for units, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+      "tests": [
+        "test_c08_content_loader_unit_string_registration",
+        "test_all_c08_content_loader_unit_string_input_evidence_is_exact",
+        "test_content_loader_unit_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStringProof"
+    },
+    "source_content_loader_unit_string_state_input.fallback_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state",
+      "godot_symbol": "source_content_loader_unit_string_state_input.fallback_map",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "ContentLoader.unit(String)",
+      "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+      "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for unit, since this delegate fixes the type to ordinal 6.",
+      "tests": [
+        "test_c08_content_loader_unit_string_registration",
+        "test_all_c08_content_loader_unit_string_input_evidence_is_exact",
+        "test_content_loader_unit_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStringProof"
+    },
+    "source_content_loader_unit_string_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_string_state",
+      "godot_symbol": "source_content_loader_unit_string_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unit(String)",
+      "java_expr": "        return getByName(ContentType.unit, name);",
+      "rule": "The UnitType for the name (ContentLoader.java:353, the UnitType returned by the delegate call to getByName(ContentType.unit, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+      "tests": [
+        "test_c08_content_loader_unit_string_registration",
+        "test_all_c08_content_loader_unit_string_input_evidence_is_exact",
+        "test_content_loader_unit_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStringProof"
+    },
+    "source_content_loader_unit_stance_string_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state",
+      "godot_symbol": "source_content_loader_unit_stance_string_state_input.name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStance(String)",
+      "java_expr": "    public UnitStance unitStance(String name){",
+      "rule": "The stance name to look up (ContentLoader.java:380, the parameter `name` of unitStance(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+      "tests": [
+        "test_c08_content_loader_unit_stance_string_registration",
+        "test_all_c08_content_loader_unit_stance_string_input_evidence_is_exact",
+        "test_content_loader_unit_stance_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stance_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceStringProof"
+    },
+    "source_content_loader_unit_stance_string_state_input.name_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state",
+      "godot_symbol": "source_content_loader_unit_stance_string_state_input.name_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStance(String)",
+      "java_expr": "        var map = contentNameMap[type.ordinal()];",
+      "rule": "The per-type contentNameMap entry for unitStance (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for unit stances, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+      "tests": [
+        "test_c08_content_loader_unit_stance_string_registration",
+        "test_all_c08_content_loader_unit_stance_string_input_evidence_is_exact",
+        "test_content_loader_unit_stance_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stance_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceStringProof"
+    },
+    "source_content_loader_unit_stance_string_state_input.fallback_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state",
+      "godot_symbol": "source_content_loader_unit_stance_string_state_input.fallback_map",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "ContentLoader.unitStance(String)",
+      "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+      "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for unitStance, since this delegate fixes the type to ordinal 17.",
+      "tests": [
+        "test_c08_content_loader_unit_stance_string_registration",
+        "test_all_c08_content_loader_unit_stance_string_input_evidence_is_exact",
+        "test_content_loader_unit_stance_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stance_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceStringProof"
+    },
+    "source_content_loader_unit_stance_string_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stance_string_state",
+      "godot_symbol": "source_content_loader_unit_stance_string_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStance(String)",
+      "java_expr": "        return getByName(ContentType.unitStance, name);",
+      "rule": "The UnitStance for the name (ContentLoader.java:381, the UnitStance returned by the delegate call to getByName(ContentType.unitStance, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+      "tests": [
+        "test_c08_content_loader_unit_stance_string_registration",
+        "test_all_c08_content_loader_unit_stance_string_input_evidence_is_exact",
+        "test_content_loader_unit_stance_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stance_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStanceStringProof"
+    },
+    "source_content_loader_unit_command_string_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state",
+      "godot_symbol": "source_content_loader_unit_command_string_state_input.name",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitCommand(String)",
+      "java_expr": "    public UnitCommand unitCommand(String name){",
+      "rule": "The command name to look up (ContentLoader.java:392, the parameter `name` of unitCommand(String), passed through untouched to the callee N2554 as its `name` argument; the callee returns null for a null name before anything else -- the frame takes a Variant so null is representable, like the N2548 version_string input).",
+      "tests": [
+        "test_c08_content_loader_unit_command_string_registration",
+        "test_all_c08_content_loader_unit_command_string_input_evidence_is_exact",
+        "test_content_loader_unit_command_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_command_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandStringProof"
+    },
+    "source_content_loader_unit_command_string_state_input.name_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state",
+      "godot_symbol": "source_content_loader_unit_command_string_state_input.name_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitCommand(String)",
+      "java_expr": "        var map = contentNameMap[type.ordinal()];",
+      "rule": "The per-type contentNameMap entry for unitCommand (ContentLoader.java:28, `private ObjectMap<String, MappableContent>[] contentNameMap`, indexed by ContentType.ordinal()): a Dictionary name -> content identifier (strings) for unit commands, or null when the per-type map is absent -- the frame model of the per-type ObjectMap, since Java allows a null slot; passed through untouched by this delegate to the callee N2554.",
+      "tests": [
+        "test_c08_content_loader_unit_command_string_registration",
+        "test_all_c08_content_loader_unit_command_string_input_evidence_is_exact",
+        "test_content_loader_unit_command_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_command_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandStringProof"
+    },
+    "source_content_loader_unit_command_string_state_input.fallback_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state",
+      "godot_symbol": "source_content_loader_unit_command_string_state_input.fallback_map",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "ContentLoader.unitCommand(String)",
+      "java_expr": "    public static final ObjectMap<String, String> modContentNameMap = ObjectMap.of(",
+      "rule": "The legacy-name fallback table (SaveFileReader.java:70, `public static final ObjectMap<String, String> modContentNameMap`, consulted via SaveVersion since SaveVersion extends SaveFileReader): a Dictionary of legacy -> current block names (\"water\" -> \"shallow-water\", \"craters\" -> \"crater-stone\", \"slag\" -> \"molten-slag\"), passed in as a precomputed input and consulted only for ContentType.block -- never for unitCommand, since this delegate fixes the type to ordinal 16.",
+      "tests": [
+        "test_c08_content_loader_unit_command_string_registration",
+        "test_all_c08_content_loader_unit_command_string_input_evidence_is_exact",
+        "test_content_loader_unit_command_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_command_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandStringProof"
+    },
+    "source_content_loader_unit_command_string_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_command_string_state",
+      "godot_symbol": "source_content_loader_unit_command_string_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitCommand(String)",
+      "java_expr": "        return getByName(ContentType.unitCommand, name);",
+      "rule": "The UnitCommand for the name (ContentLoader.java:393, the UnitCommand returned by the delegate call to getByName(ContentType.unitCommand, name); the callee returns the element itself (passthrough) when the name is in the per-type map, or null when the name is null, the per-type map is null, or the name is absent from the map).",
+      "tests": [
+        "test_c08_content_loader_unit_command_string_registration",
+        "test_all_c08_content_loader_unit_command_string_input_evidence_is_exact",
+        "test_content_loader_unit_command_string_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_command_string"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandStringProof"
     }
   },
   "version": 1
