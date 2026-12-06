@@ -927,6 +927,44 @@ static func source_content_loader_item_string_state(name, name_map, fallback_map
 static func source_content_loader_liquid_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(4, id, content_map, temporary_mapper)
 
+# ContentLoader.bullets() (N2596, ContentLoader.java:320-322):
+#     public Seq<BulletType> bullets(){
+#         return getBy(ContentType.bullet);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 3 (bullet --
+# ContentType.java declares item=0, block=1,
+# mech_UNUSED=2, bullet=3, the fourth declared
+# constant). NO logic is copied: the passthrough of
+# the Seq reference, the lack of a bounds-check on
+# the ordinal and the id order of the elements all
+# live in the callee. If the callee changes, this
+# delegate follows it with no edit of its own -- the
+# N2552 precedent (Version.isAtLeast(String)
+# delegating into N2548). TRAP (fixed ordinal): the
+# delegate fixes the ordinal to 3 -- bullets()
+# always returns the bullet Seq, never another
+# type's Seq. TRAP (id order): the Seq is indexed
+# by content id, so the first element is the id-0
+# bullet ("placeholder", Bullets.java:11). TRAP
+# (alias): the returned Seq IS the frame entry --
+# mutating it mutates the frame. TRAP (Seq, not a
+# BulletType): bullets() returns the whole
+# Seq<BulletType>, unlike bullet(int)
+# (ContentLoader.java:324-326) which returns one
+# BulletType. TRAP (unchecked generic): bullets()
+# declares Seq<BulletType> but getBy returns
+# Seq<Content> -- the delegate follows blocks()
+# and does NOT cast. No overload exists, so no
+# `_int`/`_string` suffix is needed. NOTE (the
+# N2580 lesson): draft C8-24 §1 says bullets sits
+# between item_string and liquid_int -- that is
+# WRONG by Java order (320 > 312); the file
+# follows the actual Java lines, so bullets sits
+# between liquid_int and status_effects.
+static func source_content_loader_bullets_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(3, content_map)
+
 # ContentLoader.statusEffects() (N2569, ContentLoader.java:328-330):
 #     public Seq<StatusEffect> statusEffects(){
 #         return getBy(ContentType.status);
@@ -1187,6 +1225,40 @@ static func source_content_loader_planets_state(content_map: Array) -> Dictionar
 static func source_content_loader_planet_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
 	return source_content_loader_get_by_name_state(13, name, name_map, fallback_map)
 
+# ContentLoader.weathers() (N2596, ContentLoader.java:364-366):
+#     public Seq<Weather> weathers(){
+#         return getBy(ContentType.weather);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 7 (weather --
+# ContentType.java declares item=0, block=1,
+# mech_UNUSED=2, bullet=3, liquid=4, status=5,
+# unit=6, weather=7, the eighth declared
+# constant). NO logic is copied: the passthrough of
+# the Seq reference, the lack of a bounds-check on
+# the ordinal and the id order of the elements all
+# live in the callee. If the callee changes, this
+# delegate follows it with no edit of its own -- the
+# N2552 precedent (Version.isAtLeast(String)
+# delegating into N2548). TRAP (fixed ordinal): the
+# delegate fixes the ordinal to 7 -- weathers()
+# always returns the weather Seq, never another
+# type's Seq. TRAP (id order): the Seq is indexed
+# by content id, so the first element is the id-0
+# weather ("rain", Weathers.java:34). TRAP
+# (alias): the returned Seq IS the frame entry --
+# mutating it mutates the frame. TRAP (Seq, not a
+# Weather): weathers() returns the whole
+# Seq<Weather>, unlike weather(String)
+# (ContentLoader.java:368-370) which returns one
+# Weather. TRAP (real content names): the snow
+# weather is named "snowing", NOT "snow"
+# (Weathers.java:22 `snow = new
+# ParticleWeather("snowing")`). No overload exists,
+# so no `_int`/`_string` suffix is needed.
+static func source_content_loader_weathers_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(7, content_map)
+
 # ContentLoader.weather(String) (N2577, ContentLoader.java:368-370):
 #     public Weather weather(String name){
 #         return getByName(ContentType.weather, name);
@@ -1228,6 +1300,40 @@ static func source_content_loader_planet_state(name, name_map, fallback_map: Dic
 static func source_content_loader_weather_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
 	return source_content_loader_get_by_name_state(7, name, name_map, fallback_map)
 
+# ContentLoader.unitStances() (N2596, ContentLoader.java:372-374):
+#     public Seq<UnitStance> unitStances(){
+#         return getBy(ContentType.unitStance);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 17
+# (unitStance -- ContentType.java declares item=0,
+# block=1, mech_UNUSED=2, bullet=3, liquid=4,
+# status=5, unit=6, weather=7, effect_UNUSED=8,
+# sector=9, loadout_UNUSED=10, typeid_UNUSED=11,
+# error=12, planet=13, ammo_UNUSED=14, team=15,
+# unitCommand=16, unitStance=17, the eighteenth
+# declared constant). NO logic is copied: the
+# passthrough of the Seq reference, the lack of a
+# bounds-check on the ordinal and the id order of
+# the elements all live in the callee. If the
+# callee changes, this delegate follows it with no
+# edit of its own -- the N2552 precedent
+# (Version.isAtLeast(String) delegating into
+# N2548). TRAP (fixed ordinal): the delegate fixes
+# the ordinal to 17 -- unitStances() always returns
+# the unit-stance Seq, never another type's Seq.
+# TRAP (id order): the Seq is indexed by content
+# id, so the first element is the id-0 stance
+# ("stop", UnitStance.java:84). TRAP (alias): the
+# returned Seq IS the frame entry -- mutating it
+# mutates the frame. TRAP (Seq, not a UnitStance):
+# unitStances() returns the whole Seq<UnitStance>,
+# unlike unitStance(int) (ContentLoader.java:376-378)
+# which returns one UnitStance. No overload exists,
+# so no `_int`/`_string` suffix is needed.
+static func source_content_loader_unit_stances_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(17, content_map)
+
 # ContentLoader.unitStance(int) (N2568, ContentLoader.java:376-378):
 #     public UnitStance unitStance(int id){
 #         return getByID(ContentType.unitStance, id);
@@ -1265,6 +1371,43 @@ static func source_content_loader_weather_state(name, name_map, fallback_map: Di
 # getByName and is a spare of batch C8-14 §7.
 static func source_content_loader_unit_stance_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
 	return source_content_loader_get_by_id_state(17, id, content_map, temporary_mapper)
+
+# ContentLoader.unitCommands() (N2596, ContentLoader.java:384-386):
+#     public Seq<UnitCommand> unitCommands(){
+#         return getBy(ContentType.unitCommand);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 16
+# (unitCommand -- ContentType.java declares item=0,
+# block=1, mech_UNUSED=2, bullet=3, liquid=4,
+# status=5, unit=6, weather=7, effect_UNUSED=8,
+# sector=9, loadout_UNUSED=10, typeid_UNUSED=11,
+# error=12, planet=13, ammo_UNUSED=14, team=15,
+# unitCommand=16, the seventeenth declared
+# constant). NO logic is copied: the passthrough of
+# the Seq reference, the lack of a bounds-check on
+# the ordinal and the id order of the elements all
+# live in the callee. If the callee changes, this
+# delegate follows it with no edit of its own -- the
+# N2552 precedent (Version.isAtLeast(String)
+# delegating into N2548). TRAP (fixed ordinal): the
+# delegate fixes the ordinal to 16 -- unitCommands()
+# always returns the unit-command Seq, never another
+# type's Seq. TRAP (id order): the Seq is indexed
+# by content id, so the first element is the id-0
+# command ("move", UnitCommand.java:76). TRAP
+# (alias): the returned Seq IS the frame entry --
+# mutating it mutates the frame. TRAP (Seq, not a
+# UnitCommand): unitCommands() returns the whole
+# Seq<UnitCommand>, unlike unitCommand(int)
+# (ContentLoader.java:388-390) which returns one
+# UnitCommand. No overload exists, so no
+# `_int`/`_string` suffix is needed. This closes
+# the plural-getBy family: after this slice, the
+# only plural getBy delegate left unported is
+# items() (twin-pending via N1468, NOT a slot).
+static func source_content_loader_unit_commands_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(16, content_map)
 
 # ContentLoader.unitCommand(int) (N2571, ContentLoader.java:388-390):
 #     public UnitCommand unitCommand(int id){

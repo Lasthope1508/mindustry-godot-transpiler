@@ -198148,6 +198148,134 @@
         "test_reference_graph_and_actual_c08_map_to_string"
       ],
       "runtime_proof": "/root/C08MapToStringProof"
+    },
+    "source_content_loader_bullets_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_bullets_state",
+      "godot_symbol": "source_content_loader_bullets_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.bullets()",
+      "java_expr": "        return getBy(ContentType.bullet);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the bullet entry (ordinal 3).",
+      "tests": [
+        "test_c08_content_loader_bullets_registration",
+        "test_all_c08_content_loader_bullets_input_evidence_is_exact",
+        "test_content_loader_bullets_state",
+        "test_reference_graph_and_actual_c08_content_loader_bullets"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBulletsProof"
+    },
+    "source_content_loader_bullets_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_bullets_state",
+      "godot_symbol": "source_content_loader_bullets_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.bullets()",
+      "java_expr": "        return getBy(ContentType.bullet);",
+      "rule": "The Seq of bullets (ContentLoader.java:320-322, the whole method: the Array of bullet identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_bullets_registration",
+        "test_all_c08_content_loader_bullets_input_evidence_is_exact",
+        "test_content_loader_bullets_state",
+        "test_reference_graph_and_actual_c08_content_loader_bullets"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBulletsProof"
+    },
+    "source_content_loader_weathers_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_weathers_state",
+      "godot_symbol": "source_content_loader_weathers_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.weathers()",
+      "java_expr": "        return getBy(ContentType.weather);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the weather entry (ordinal 7).",
+      "tests": [
+        "test_c08_content_loader_weathers_registration",
+        "test_all_c08_content_loader_weathers_input_evidence_is_exact",
+        "test_content_loader_weathers_state",
+        "test_reference_graph_and_actual_c08_content_loader_weathers"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderWeathersProof"
+    },
+    "source_content_loader_weathers_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_weathers_state",
+      "godot_symbol": "source_content_loader_weathers_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.weathers()",
+      "java_expr": "        return getBy(ContentType.weather);",
+      "rule": "The Seq of weathers (ContentLoader.java:364-366, the whole method: the Array of weather identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_weathers_registration",
+        "test_all_c08_content_loader_weathers_input_evidence_is_exact",
+        "test_content_loader_weathers_state",
+        "test_reference_graph_and_actual_c08_content_loader_weathers"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderWeathersProof"
+    },
+    "source_content_loader_unit_stances_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state",
+      "godot_symbol": "source_content_loader_unit_stances_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStances()",
+      "java_expr": "        return getBy(ContentType.unitStance);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the unit-stance entry (ordinal 17).",
+      "tests": [
+        "test_c08_content_loader_unit_stances_registration",
+        "test_all_c08_content_loader_unit_stances_input_evidence_is_exact",
+        "test_content_loader_unit_stances_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stances"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStancesProof"
+    },
+    "source_content_loader_unit_stances_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state",
+      "godot_symbol": "source_content_loader_unit_stances_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitStances()",
+      "java_expr": "        return getBy(ContentType.unitStance);",
+      "rule": "The Seq of unit stances (ContentLoader.java:372-374, the whole method: the Array of unit-stance identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_unit_stances_registration",
+        "test_all_c08_content_loader_unit_stances_input_evidence_is_exact",
+        "test_content_loader_unit_stances_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stances"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStancesProof"
+    },
+    "source_content_loader_unit_commands_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state",
+      "godot_symbol": "source_content_loader_unit_commands_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitCommands()",
+      "java_expr": "        return getBy(ContentType.unitCommand);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the unit-command entry (ordinal 16).",
+      "tests": [
+        "test_c08_content_loader_unit_commands_registration",
+        "test_all_c08_content_loader_unit_commands_input_evidence_is_exact",
+        "test_content_loader_unit_commands_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_commands"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandsProof"
+    },
+    "source_content_loader_unit_commands_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state",
+      "godot_symbol": "source_content_loader_unit_commands_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.unitCommands()",
+      "java_expr": "        return getBy(ContentType.unitCommand);",
+      "rule": "The Seq of unit commands (ContentLoader.java:384-386, the whole method: the Array of unit-command identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_unit_commands_registration",
+        "test_all_c08_content_loader_unit_commands_input_evidence_is_exact",
+        "test_content_loader_unit_commands_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_commands"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandsProof"
     }
   },
   "version": 1

@@ -271154,6 +271154,158 @@
       },
       "runtime_proof": "/root/C08MapToStringProof",
       "rule": "Source-backed Map.toString() state from Map.java."
+    },
+    "source_content_loader_bullets_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_bullets_state",
+      "source_slice": "N2596",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.bullet);",
+          "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the bullet entry (ordinal 3).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_bullets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderBulletsProof",
+      "rule": "Source-backed ContentLoader.bullets() state from ContentLoader.java."
+    },
+    "source_content_loader_bullets_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_bullets_state",
+      "source_slice": "N2596",
+      "keys": {
+        "contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.bullet);",
+          "rule": "The Seq of bullets (ContentLoader.java:320-322, the whole method: the Array of bullet identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_bullets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderBulletsProof",
+      "rule": "Source-backed ContentLoader.bullets() state from ContentLoader.java."
+    },
+    "source_content_loader_weathers_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_weathers_state",
+      "source_slice": "N2596",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.weather);",
+          "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the weather entry (ordinal 7).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_weathers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderWeathersProof",
+      "rule": "Source-backed ContentLoader.weathers() state from ContentLoader.java."
+    },
+    "source_content_loader_weathers_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_weathers_state",
+      "source_slice": "N2596",
+      "keys": {
+        "contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.weather);",
+          "rule": "The Seq of weathers (ContentLoader.java:364-366, the whole method: the Array of weather identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_weathers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderWeathersProof",
+      "rule": "Source-backed ContentLoader.weathers() state from ContentLoader.java."
+    },
+    "source_content_loader_unit_stances_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state",
+      "source_slice": "N2596",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.unitStance);",
+          "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the unit-stance entry (ordinal 17).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitStancesProof",
+      "rule": "Source-backed ContentLoader.unitStances() state from ContentLoader.java."
+    },
+    "source_content_loader_unit_stances_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state",
+      "source_slice": "N2596",
+      "keys": {
+        "contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.unitStance);",
+          "rule": "The Seq of unit stances (ContentLoader.java:372-374, the whole method: the Array of unit-stance identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitStancesProof",
+      "rule": "Source-backed ContentLoader.unitStances() state from ContentLoader.java."
+    },
+    "source_content_loader_unit_commands_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state",
+      "source_slice": "N2596",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.unitCommand);",
+          "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); each entry is an Array of content identifiers (strings) for that type, in id order -- the frame model of the per-type Seq. The delegate reads only the unit-command entry (ordinal 16).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandsProof",
+      "rule": "Source-backed ContentLoader.unitCommands() state from ContentLoader.java."
+    },
+    "source_content_loader_unit_commands_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state",
+      "source_slice": "N2596",
+      "keys": {
+        "contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.unitCommand);",
+          "rule": "The Seq of unit commands (ContentLoader.java:384-386, the whole method: the Array of unit-command identifiers, in id order -- the Seq itself, returned by reference, not a copy).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandsProof",
+      "rule": "Source-backed ContentLoader.unitCommands() state from ContentLoader.java."
     }
   },
   "version": 1

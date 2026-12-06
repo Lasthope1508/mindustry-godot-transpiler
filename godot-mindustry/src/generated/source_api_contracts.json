@@ -87432,6 +87432,158 @@
       ],
       "runtime_proof": "/root/C08MapPreviewFileProof; /root/C08MapCacheFileProof; /root/C08MapToStringProof",
       "rule": "Source-backed Map.previewFile() state from Map.java.; Source-backed Map.cacheFile() state from Map.java.; Source-backed Map.toString() state from Map.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_bullets_state": {
+      "status": "active",
+      "source_slice": "N2596",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.bullets()",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_bullets_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_bullets_registration",
+        "test_all_c08_content_loader_bullets_input_evidence_is_exact",
+        "test_content_loader_bullets_state",
+        "test_reference_graph_and_actual_c08_content_loader_bullets"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBulletsProof",
+      "rule": "Source-backed ContentLoader.bullets() state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_weathers_state": {
+      "status": "active",
+      "source_slice": "N2596",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.weathers()",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_weathers_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_weathers_registration",
+        "test_all_c08_content_loader_weathers_input_evidence_is_exact",
+        "test_content_loader_weathers_state",
+        "test_reference_graph_and_actual_c08_content_loader_weathers"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderWeathersProof",
+      "rule": "Source-backed ContentLoader.weathers() state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state": {
+      "status": "active",
+      "source_slice": "N2596",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.unitStances()",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_unit_stances_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_unit_stances_registration",
+        "test_all_c08_content_loader_unit_stances_input_evidence_is_exact",
+        "test_content_loader_unit_stances_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stances"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitStancesProof",
+      "rule": "Source-backed ContentLoader.unitStances() state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state": {
+      "status": "active",
+      "source_slice": "N2596",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.unitCommands()",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_unit_commands_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_unit_commands_registration",
+        "test_all_c08_content_loader_unit_commands_input_evidence_is_exact",
+        "test_content_loader_unit_commands_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_commands"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderUnitCommandsProof",
+      "rule": "Source-backed ContentLoader.unitCommands() state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_bullets_state; SourceContentRegistryRuntimeState.source_content_loader_weathers_state; SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state; SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state": {
+      "status": "active",
+      "source_slice": "N2596",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.bullets(); ContentLoader.weathers(); ContentLoader.unitStances(); ContentLoader.unitCommands()",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_bullets_state_input.content_map"
+        },
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_weathers_state_input.content_map"
+        },
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_unit_stances_state_input.content_map"
+        },
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_unit_commands_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_bullets_registration",
+        "test_all_c08_content_loader_bullets_input_evidence_is_exact",
+        "test_content_loader_bullets_state",
+        "test_reference_graph_and_actual_c08_content_loader_bullets",
+        "test_c08_content_loader_weathers_registration",
+        "test_all_c08_content_loader_weathers_input_evidence_is_exact",
+        "test_content_loader_weathers_state",
+        "test_reference_graph_and_actual_c08_content_loader_weathers",
+        "test_c08_content_loader_unit_stances_registration",
+        "test_all_c08_content_loader_unit_stances_input_evidence_is_exact",
+        "test_content_loader_unit_stances_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stances",
+        "test_c08_content_loader_unit_commands_registration",
+        "test_all_c08_content_loader_unit_commands_input_evidence_is_exact",
+        "test_content_loader_unit_commands_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_commands"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBulletsProof; /root/C08ContentLoaderWeathersProof; /root/C08ContentLoaderUnitStancesProof; /root/C08ContentLoaderUnitCommandsProof",
+      "rule": "Source-backed ContentLoader getBy plural bundle (N2596) from ContentLoader.java."
     }
   },
   "policy": {

@@ -126323,6 +126323,75 @@
         "Map.toString() takes the tags as a PRECOMPUTED tags_string in arc ObjectMap.toString() format ({k=v, k=v}, hash-table internal order, ObjectMap.java:638-640) -- GD does NOT reproduce hash order, so never pass a Dictionary and join it in GD.",
         "Java renders the custom bool lowercase (\"true\"/\"false\") via String.valueOf(boolean); GD str(true) is \"true\" and str(false) is \"false\", and .to_lower() pins the lowercase spelling. Do not render it as 1/0 or True/False."
       ]
+    },
+    "N2596": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_class": "mindustry.core.ContentLoader",
+      "java_method": "ContentLoader.bullets(); ContentLoader.weathers(); ContentLoader.unitStances(); ContentLoader.unitCommands()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_bullets_state; SourceContentRegistryRuntimeState.source_content_loader_weathers_state; SourceContentRegistryRuntimeState.source_content_loader_unit_stances_state; SourceContentRegistryRuntimeState.source_content_loader_unit_commands_state",
+      "exact_exprs": [
+        "    public Seq<BulletType> bullets(){",
+        "        return getBy(ContentType.bullet);",
+        "    }",
+        "    public Seq<Weather> weathers(){",
+        "        return getBy(ContentType.weather);",
+        "    public Seq<UnitStance> unitStances(){",
+        "        return getBy(ContentType.unitStance);",
+        "    public Seq<UnitCommand> unitCommands(){",
+        "        return getBy(ContentType.unitCommand);"
+      ],
+      "source_symbols": [
+        "source_content_loader_bullets_state_input.content_map",
+        "source_content_loader_bullets_state_result.contents",
+        "source_content_loader_weathers_state_input.content_map",
+        "source_content_loader_weathers_state_result.contents",
+        "source_content_loader_unit_stances_state_input.content_map",
+        "source_content_loader_unit_stances_state_result.contents",
+        "source_content_loader_unit_commands_state_input.content_map",
+        "source_content_loader_unit_commands_state_result.contents"
+      ],
+      "tests": [
+        "test_c08_content_loader_bullets_registration",
+        "test_all_c08_content_loader_bullets_input_evidence_is_exact",
+        "test_content_loader_bullets_state",
+        "test_reference_graph_and_actual_c08_content_loader_bullets",
+        "test_c08_content_loader_weathers_registration",
+        "test_all_c08_content_loader_weathers_input_evidence_is_exact",
+        "test_content_loader_weathers_state",
+        "test_reference_graph_and_actual_c08_content_loader_weathers",
+        "test_c08_content_loader_unit_stances_registration",
+        "test_all_c08_content_loader_unit_stances_input_evidence_is_exact",
+        "test_content_loader_unit_stances_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_stances",
+        "test_c08_content_loader_unit_commands_registration",
+        "test_all_c08_content_loader_unit_commands_input_evidence_is_exact",
+        "test_content_loader_unit_commands_state",
+        "test_reference_graph_and_actual_c08_content_loader_unit_commands"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBulletsProof; /root/C08ContentLoaderWeathersProof; /root/C08ContentLoaderUnitStancesProof; /root/C08ContentLoaderUnitCommandsProof",
+      "deferred_exprs": [
+        "No bounds-check on the ordinal (ContentLoader.java:321): `return getBy(ContentType.bullet);` -- getBy returns contentMap[type.ordinal()] with no guard (an ordinal outside the array is a Java ArrayIndexOutOfBounds, NOT null); the delegate fixes the ordinal to 3 (bullet), so only the bullet Seq is ever read, pinned by the proof (the result equals getBy(3, map) and differs from getBy(0, map)).",
+        "Passthrough of the Seq reference (ContentLoader.java:321): `return getBy(ContentType.bullet);` -- Java returns the Seq itself, not a copy; the frame returns the input Array as-is, pinned by the proof (appending to the returned Array grows the frame entry too -- the alias, not a duplicate).",
+        "Element order is id order (ContentLoader.java:321, Bullets.java:11-14): the bullet Seq is indexed by content id, so the first element is the id-0 bullet; the proof pins contents[0] and the full element order against a synthetic frame (the bullet entry [\"placeholder\", \"spaceLiquid\", \"damageLightning\"] -- the real field names of Bullets.java).",
+        "bullets() returns a Seq<BulletType>, not a single BulletType (ContentLoader.java:320-322): `public Seq<BulletType> bullets(){ return getBy(ContentType.bullet); }` -- unlike bullet(int) (ContentLoader.java:324-326), which returns one BulletType by id; the proof pins the result is an Array with more than one element.",
+        "ContentLoader.bullets() Windows Godot proof -- debt in GOAL.md section 5: the N2596 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "No bounds-check on the ordinal (ContentLoader.java:365): `return getBy(ContentType.weather);` -- getBy returns contentMap[type.ordinal()] with no guard (an ordinal outside the array is a Java ArrayIndexOutOfBounds, NOT null); the delegate fixes the ordinal to 7 (weather), so only the weather Seq is ever read, pinned by the proof (the result equals getBy(7, map) and differs from getBy(0, map)).",
+        "Passthrough of the Seq reference (ContentLoader.java:365): `return getBy(ContentType.weather);` -- Java returns the Seq itself, not a copy; the frame returns the input Array as-is, pinned by the proof (appending to the returned Array grows the frame entry too -- the alias, not a duplicate).",
+        "Element order is id order (ContentLoader.java:365, Weathers.java:34/42/62): the weather Seq is indexed by content id, so the first element is the id-0 weather; the proof pins contents[0] and the full element order against a synthetic frame (the weather entry [\"rain\", \"sandstorm\", \"sporestorm\"] -- the real names of Weathers.java).",
+        "weathers() returns a Seq<Weather>, not a single Weather (ContentLoader.java:364-366): `public Seq<Weather> weathers(){ return getBy(ContentType.weather); }` -- unlike weather(String) (ContentLoader.java:368-370), which returns one Weather by name; the proof pins the result is an Array with more than one element.",
+        "ContentLoader.weathers() Windows Godot proof -- debt in GOAL.md section 5: the N2596 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "No bounds-check on the ordinal (ContentLoader.java:373): `return getBy(ContentType.unitStance);` -- getBy returns contentMap[type.ordinal()] with no guard (an ordinal outside the array is a Java ArrayIndexOutOfBounds, NOT null); the delegate fixes the ordinal to 17 (unitStance), so only the unit-stance Seq is ever read, pinned by the proof (the result equals getBy(17, map) and differs from getBy(0, map)).",
+        "Passthrough of the Seq reference (ContentLoader.java:373): `return getBy(ContentType.unitStance);` -- Java returns the Seq itself, not a copy; the frame returns the input Array as-is, pinned by the proof (appending to the returned Array grows the frame entry too -- the alias, not a duplicate).",
+        "Element order is id order (ContentLoader.java:373, UnitStance.java:84-86): the unit-stance Seq is indexed by content id, so the first element is the id-0 stance; the proof pins contents[0] and the full element order against a synthetic frame (the unit-stance entry [\"stop\", \"holdfire\", \"pursuetarget\"] -- the real names of UnitStance.java).",
+        "unitStances() returns a Seq<UnitStance>, not a single UnitStance (ContentLoader.java:372-374): `public Seq<UnitStance> unitStances(){ return getBy(ContentType.unitStance); }` -- unlike unitStance(int) (ContentLoader.java:376-378) and unitStance(String) (ContentLoader.java:380-382), which return one UnitStance; the proof pins the result is an Array with more than one element.",
+        "ContentLoader.unitStances() Windows Godot proof -- debt in GOAL.md section 5: the N2596 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "No bounds-check on the ordinal (ContentLoader.java:385): `return getBy(ContentType.unitCommand);` -- getBy returns contentMap[type.ordinal()] with no guard (an ordinal outside the array is a Java ArrayIndexOutOfBounds, NOT null); the delegate fixes the ordinal to 16 (unitCommand), so only the unit-command Seq is ever read, pinned by the proof (the result equals getBy(16, map) and differs from getBy(0, map)).",
+        "Passthrough of the Seq reference (ContentLoader.java:385): `return getBy(ContentType.unitCommand);` -- Java returns the Seq itself, not a copy; the frame returns the input Array as-is, pinned by the proof (appending to the returned Array grows the frame entry too -- the alias, not a duplicate).",
+        "Element order is id order (ContentLoader.java:385, UnitCommand.java:76/80/81): the unit-command Seq is indexed by content id, so the first element is the id-0 command; the proof pins contents[0] and the full element order against a synthetic frame (the unit-command entry [\"move\", \"repair\", \"rebuild\"] -- the real names of UnitCommand.java).",
+        "unitCommands() returns a Seq<UnitCommand>, not a single UnitCommand (ContentLoader.java:384-386): `public Seq<UnitCommand> unitCommands(){ return getBy(ContentType.unitCommand); }` -- unlike unitCommand(int) (ContentLoader.java:388-390) and unitCommand(String) (ContentLoader.java:392-394), which return one UnitCommand; the proof pins the result is an Array with more than one element.",
+        "ContentLoader.unitCommands() Windows Godot proof -- debt in GOAL.md section 5: the N2596 proof runs headless on Linux here and waits for a Windows Godot run."
+      ]
     }
   },
   "version": 1
