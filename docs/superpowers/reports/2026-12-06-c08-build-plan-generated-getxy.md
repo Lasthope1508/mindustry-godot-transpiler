@@ -47,3 +47,25 @@ The inherited VM finding N2593-getSectorSize-float32-before-int remains pending;
 this slice neither repairs it nor claims broad numeric parity.
 
 Evidence: [summary](evidence/2026-12-06-c08-build-plan-generated-getxy/summary.json), [frozen context](evidence/2026-12-06-c08-build-plan-generated-getxy/tested-source-blobs.json), [raw logs and execution tools](evidence/2026-12-06-c08-build-plan-generated-getxy/engine-evidence.zip), [manifest](evidence/2026-12-06-c08-build-plan-generated-getxy/manifest.sha256).
+
+
+## Integration with N2598/N2599
+
+True main advanced to `a961f515fc82e3fc62649bc1b32086966b442830`.
+The checkout fetch refspec tracks only c06-proof: plain fetch-main did not
+refresh origin/main. Pre-push API/ls-remote comparison caught this; main was
+fetched explicitly into refs/remotes/origin/main. No stale-base PR was published.
+
+Incoming implementation bytes and canonical entries/order are preserved;
+only own two symbols and one row are added. Generated BuildPlan/Block, emitter
+and native proof bytes are unchanged, so original native66 still applies.
+Integrated56 selected static tests and six validators PASS, failures/errors/skips0;
+all4761 sources unchanged before/after. Discovery measures7727 unique tests:
+original7699 in order plus28 incoming tests. This is NOT a full7727 PASS claim;
+the original full7699 context is retained. Matching source-controlled Linux
+attestations for N2598 three and N2599 four scenes (eight keys each) are accepted;
+no raw Linux logs or second-platform PASS are invented. Canonical totals
+12981/2049/2107/3937; own method credit remains2.
+
+See [integration summary](evidence/2026-12-06-c08-build-plan-generated-getxy/integration-summary.json)
+and [context, checks and preserved conflict markers](evidence/2026-12-06-c08-build-plan-generated-getxy/integration-evidence.zip).

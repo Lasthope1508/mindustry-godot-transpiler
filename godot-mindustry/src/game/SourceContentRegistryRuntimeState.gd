@@ -184,6 +184,140 @@ static func source_error_content_get_content_type_state() -> Dictionary:
 static func source_planet_get_content_type_state() -> Dictionary:
 	return {"content_type": "ContentType.planet"}
 
+# Content.hasErrored() (N2598, Content.java:54-56):
+#     /** @return whether an error occurred during mod loading. */
+#     public boolean hasErrored(){
+#         return minfo.error != null;
+#     }
+# A pure field-presence read: the frame passes only
+# the precomputed bool presence of minfo.error
+# (ModContentInfo.error, Content.java:83, null when
+# no error occurred), never a live ModContentInfo
+# object -- minfo is a field of Content
+# (Content.java:16). First of the three N2598
+# bundled minfo methods, right after the N2582
+# planet function -- N2598 ports the Content minfo
+# trio (hasErrored/isVanilla/isModded).
+# This function ports ONLY hasErrored: it does not
+# touch isVanilla() (N2598 C2, right after it) or
+# isHidden() (N2583, a spare family for C8-21).
+static func source_content_has_errored_state(error_present: bool) -> Dictionary:
+	return {"has_errored": error_present}
+
+# Content.isVanilla() (N2598, Content.java:59-61):
+#     /** @return whether this is content from the base game. */
+#     public boolean isVanilla(){
+#         return minfo.mod == null;
+#     }
+# A pure field-presence read: the frame passes only
+# the precomputed bool presence of minfo.mod
+# (ModContentInfo.mod, Content.java:80, null when
+# the content is from the base game), never a live
+# ModContentInfo object. Second of the three N2598
+# bundled minfo methods, right after hasErrored.
+# This function ports ONLY isVanilla: it does not
+# touch hasErrored() (N2598 C1, right before it)
+# or isModded() (N2598 C3, right after it, which
+# delegates into this function).
+static func source_content_is_vanilla_state(mod_present: bool) -> Dictionary:
+	return {"is_vanilla": not mod_present}
+
+# Content.isModded() (N2598, Content.java:64-66):
+#     /** @return whether this content is from a mod. */
+#     public boolean isModded(){
+#         return !isVanilla();
+#     }
+# A pure delegate into isVanilla() on the same
+# object: the GD function delegates into the GD C2
+# function source_content_is_vanilla_state and
+# negates its is_vanilla result (the N2589 Map
+# tag-chain delegate shape: the callee is read
+# through its returned Dictionary, never
+# re-implemented). Third of the three N2598 bundled
+# minfo methods, right after isVanilla.
+# This function ports ONLY isModded: it does not
+# touch isVanilla() (N2598 C2, its callee) or
+# isHidden() (N2583, right after it in the file).
+static func source_content_is_modded_state(mod_present: bool) -> Dictionary:
+	return {"is_modded": not source_content_is_vanilla_state(mod_present)["is_vanilla"]}
+
+# Category.prev() (N2599, Category.java:27-29):
+#     public Category prev(){
+#         return all[(ordinal() - 1 + all.length) % all.length];
+#     }
+# A pure enum step-back: the frame passes only the
+# precomputed int `ordinal` of the receiver (0..9
+# in Category declaration order), never a live
+# Category enum. The 10 names live in exact enum
+# order in the function (turret, production,
+# distribution, liquid, power, defense, crafting,
+# units, effect, logic -- Category.java:4-22, all
+# = values() at Category.java:24) and the result
+# is the NAME as a String, not the ordinal int
+# (the ContentType string precedent). First of
+# the four N2599 bundled methods, right after
+# the N2598 minfo trio.
+# This function ports ONLY prev: it does not
+# touch next() (N2599 D2, right after it).
+static func source_category_prev_state(ordinal: int) -> Dictionary:
+	var names: Array[String] = ["turret", "production", "distribution", "liquid", "power", "defense", "crafting", "units", "effect", "logic"]
+	return {"prev": names[(ordinal - 1 + 10) % 10]}
+
+# Category.next() (N2599, Category.java:31-33):
+#     public Category next(){
+#         return all[(ordinal() + 1) % all.length];
+#     }
+# A pure enum step-forward: the frame passes only
+# the precomputed int `ordinal` of the receiver
+# (0..9 in Category declaration order), never a
+# live Category enum. The 10 names live in exact
+# enum order in the function and the result is
+# the NAME as a String, not the ordinal int.
+# Second of the four N2599 bundled methods,
+# right after prev.
+# This function ports ONLY next: it does not
+# touch prev() (N2599 D1, right before it) or
+# showUnlock() (N2599 D3/D4, right after it).
+static func source_category_next_state(ordinal: int) -> Dictionary:
+	var names: Array[String] = ["turret", "production", "distribution", "liquid", "power", "defense", "crafting", "units", "effect", "logic"]
+	return {"next": names[(ordinal + 1) % 10]}
+
+# StatusEffect.showUnlock() (N2599, StatusEffect.java:140-142):
+#     @Override
+#     public boolean showUnlock(){
+#         return false;
+#     }
+# A zero-param constant override of the
+# UnlockableContent base default (N2599 D4,
+# which returns true): status effects never
+# show an unlock toast. Third of the four
+# N2599 bundled methods, right after next.
+# This function ports ONLY the StatusEffect
+# override: it does not touch the base
+# UnlockableContent.showUnlock() (N2599 D4,
+# right after it).
+static func source_status_effect_show_unlock_state() -> Dictionary:
+	return {"show_unlock": false}
+
+# UnlockableContent.showUnlock() (N2599, UnlockableContent.java:234-236):
+#     public boolean showUnlock(){
+#         return true;
+#     }
+# A zero-param constant base default: an unlock
+# notification toast is shown for unlockable
+# content unless an override says otherwise
+# (StatusEffect.showUnlock, N2599 D3, returns
+# false). Fourth and last of the four N2599
+# bundled methods, right after the StatusEffect
+# override. Do not confuse it with
+# UnlockableContent.isHidden() (a spare, C8-24
+# section 7 S3 -- a different method).
+# This function ports ONLY showUnlock: it does
+# not touch isHidden() or logicVisible()
+# (UnlockableContent.java:238-240).
+static func source_unlockable_content_show_unlock_state() -> Dictionary:
+	return {"show_unlock": true}
+
 # Item.isHidden() (N2583, Item.java:67-69):
 #     @Override
 #     public boolean isHidden(){
