@@ -197771,6 +197771,79 @@
         "test_reference_graph_and_actual_c08_planet_generator_get_sector_size"
       ],
       "runtime_proof": "/root/C08PlanetGeneratorGetSectorSizeProof"
+    },
+    "source_entity_group_static_frame.lastId.generated_static": {
+      "status": "source-backed",
+      "source_slice": "N3011",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_next_id_state",
+      "godot_symbol": "source_entity_group_static_frame.lastId.generated_static",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_method": "EntityGroup.nextId()/EntityGroup.checkNextId(int id)",
+      "java_expr": "private static int lastId = 0;",
+      "generated_owner": "EntityGroup.lastId",
+      "generated_static": true,
+      "generated_field_type": "int",
+      "generated_initial_value": 0,
+      "canonical_symbol": "source_entity_group_static_frame.lastId",
+      "tests": [
+        "test_pinned_regeneration_is_deterministic_and_matches_checked_in",
+        "test_actual_class_static_authority_and_typed_entrypoints",
+        "test_unrelated_metadata_and_instance_stubs_are_preserved",
+        "test_source_drift_is_rejected_before_emission",
+        "test_comments_whitespace_and_exact_path_class_selection",
+        "test_generated_registration_reuses_n3006_without_extra_method_credit",
+        "test_reference_graph_and_actual_generated_static_id"
+      ],
+      "runtime_proof": "/root/C08EntityGroupGeneratedStaticIdProof",
+      "rule": "One actual base-script static counter initialized once per loaded class lifetime. Private Java field visibility adaptation, not new public Java API. No per-instance/per-generic/per-derived state or persistent Dictionary authority."
+    },
+    "source_entity_group_next_id.generated_delegate": {
+      "status": "source-backed",
+      "source_slice": "N3011",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_next_id_state",
+      "godot_symbol": "source_entity_group_next_id.generated_delegate",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_method": "EntityGroup.nextId()",
+      "java_expr": "return lastId++;",
+      "generated_owner": "EntityGroup.java_method_nextId_0",
+      "generated_static": true,
+      "generated_return_type": "int",
+      "integration_of": "N3006",
+      "tests": [
+        "test_pinned_regeneration_is_deterministic_and_matches_checked_in",
+        "test_actual_class_static_authority_and_typed_entrypoints",
+        "test_unrelated_metadata_and_instance_stubs_are_preserved",
+        "test_source_drift_is_rejected_before_emission",
+        "test_comments_whitespace_and_exact_path_class_selection",
+        "test_generated_registration_reuses_n3006_without_extra_method_credit",
+        "test_reference_graph_and_actual_generated_static_id"
+      ],
+      "runtime_proof": "/root/C08EntityGroupGeneratedStaticIdProof",
+      "rule": "Typed static entrypoint snapshots actual BASE-script lastId into temporary N3006 transport, calls unchanged canonical helper, writes back to same base class. No caller frame argument, no copied arithmetic or fabricated defaults; zero new source-method credit."
+    },
+    "source_entity_group_check_next_id.generated_delegate": {
+      "status": "source-backed",
+      "source_slice": "N3011",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_check_next_id_state",
+      "godot_symbol": "source_entity_group_check_next_id.generated_delegate",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_method": "EntityGroup.checkNextId(int id)",
+      "java_expr": "lastId = Math.max(lastId, id + 1);",
+      "generated_owner": "EntityGroup.java_method_checkNextId_1",
+      "generated_static": true,
+      "generated_return_type": "void",
+      "integration_of": "N3006",
+      "tests": [
+        "test_pinned_regeneration_is_deterministic_and_matches_checked_in",
+        "test_actual_class_static_authority_and_typed_entrypoints",
+        "test_unrelated_metadata_and_instance_stubs_are_preserved",
+        "test_source_drift_is_rejected_before_emission",
+        "test_comments_whitespace_and_exact_path_class_selection",
+        "test_generated_registration_reuses_n3006_without_extra_method_credit",
+        "test_reference_graph_and_actual_generated_static_id"
+      ],
+      "runtime_proof": "/root/C08EntityGroupGeneratedStaticIdProof",
+      "rule": "Typed static entrypoint snapshots actual BASE-script lastId into temporary N3006 transport, calls unchanged canonical helper, writes back to same base class. No caller frame argument, no copied arithmetic or fabricated defaults; zero new source-method credit."
     }
   },
   "version": 1

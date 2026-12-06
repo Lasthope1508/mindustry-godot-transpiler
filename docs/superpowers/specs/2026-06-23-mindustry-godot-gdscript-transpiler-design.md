@@ -14,12 +14,14 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 2038 |
-| Done | 2038 |
+| Canonical slice ledger entries | 2041 |
+| Done | 2041 |
 | Not done | 0 |
 | Blocked | 0 |
 
 ## Migration Checklist
+
+- [x] N3011: Actual base-script EntityGroup static lastId and typed nextId/checkNextId entrypoints reuse unchanged N3006; GUI/MCP22, targeted24 composed, wiring32+250 and original full7585 PASS, failures/errors/skips0. Zero extra method credit; constructors/instance state/live lifecycle remain open. See `../reports/2026-12-06-c08-entity-group-generated-static-id.md`.
 
 - [x] N3010: Actual generated StatusEntry ten-field/default allocation and return-self setter binding reuse N3002. Native GUI/MCP23, targeted24, wiring32+250 and full7558 PASS, failures/errors/skips0. Zero new method credit; Pools/StatusComp/live status lifecycle remains open. See `../reports/2026-12-06-c08-status-entry-generated.md`.
 
@@ -29,7 +31,7 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 - [x] N3007: UnitCommand/UnitStance.getContentType exact enum-return helpers; direct generated entrypoints are connected in N3008; constructors, live callers and lifecycle remain open; see `../reports/2026-12-04-c08-ai-content-types.md`.
 
-- [x] N3006: EntityGroup.nextId/checkNextId shared class-static lastId projections; exact reset/postincrement and signed32 arithmetic, native void mutation. Generated/live integration deferred; see `../reports/2026-12-04-c08-entity-group-id-counter.md`.
+- [x] N3006: EntityGroup.nextId/checkNextId shared class-static lastId projections; exact reset/postincrement and signed32 arithmetic, native void mutation. Actual generated static binding is N3011; constructors/instance state/EntityComp/live lifecycle remain open. See `../reports/2026-12-04-c08-entity-group-id-counter.md`.
 
 - [x] N3005: EntityGroup.useTree pure state query; nullable opaque tree reference presence, unchanged identity and contents. Generated/live integration deferred; see `../reports/2026-12-04-c08-entity-group-use-tree.md`.
 

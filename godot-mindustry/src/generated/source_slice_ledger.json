@@ -126131,6 +126131,55 @@
         "PlanetGenerator.getSectorSize(Sector) takes the size scale as a PRECOMPUTED input because getSizeScl() is virtual (subclass overrides return other values -- C8-23 BACKUP-D); this function does NOT call the GD getSizeScl function (draft C8-23 \u00a73 trap (2)). The Java `(int)` cast truncates toward zero; GD `int()` has the same semantics for the non-negative radii in frame (SectorRect.radius is never negative in practice). The proof pins radius 0 -> 0, an odd truncated product rounding up, and an even truncated product unchanged.",
         "Sector.getSize() (Sector.java:204) calls PlanetGenerator.getSectorSize(Sector) -- a call-site, not a twin; Sector.getSize() is NOT ported here. The N2583 deferred remark \"PlanetGenerator.getSizeScl/getSectorSize are live-path, not slots\" is a general remark about the generator class, NOT a purity verdict: getSizeScl() returns a constant 3200 and getSectorSize() is int math on precomputed floats (draft C8-23 \u00a70 finding (2))."
       ]
+    },
+    "N3011": {
+      "status": "done",
+      "java_source": "core/src/mindustry/entities/EntityGroup.java",
+      "java_class": "mindustry.entities.EntityGroup",
+      "java_method": "EntityGroup.nextId()/EntityGroup.checkNextId(int id)",
+      "godot_owner": "SourceEntityGroupState.source_entity_group_next_id_state",
+      "generated_owners": [
+        "EntityGroup.java_method_nextId_0",
+        "EntityGroup.java_method_checkNextId_1"
+      ],
+      "generated_fields": [
+        "lastId"
+      ],
+      "generated_static": true,
+      "integration_of": "N3006",
+      "source_method_credit": 0,
+      "exact_exprs": [
+        "private static int lastId = 0;",
+        "public static int nextId(){",
+        "if(lastId >= Integer.MAX_VALUE - 2) lastId = 0;",
+        "return lastId++;",
+        "public static void checkNextId(int id){",
+        "lastId = Math.max(lastId, id + 1);"
+      ],
+      "source_symbols": [
+        "source_entity_group_static_frame.lastId.generated_static",
+        "source_entity_group_next_id.generated_delegate",
+        "source_entity_group_check_next_id.generated_delegate"
+      ],
+      "tests": [
+        "test_pinned_regeneration_is_deterministic_and_matches_checked_in",
+        "test_actual_class_static_authority_and_typed_entrypoints",
+        "test_unrelated_metadata_and_instance_stubs_are_preserved",
+        "test_source_drift_is_rejected_before_emission",
+        "test_comments_whitespace_and_exact_path_class_selection",
+        "test_generated_registration_reuses_n3006_without_extra_method_credit",
+        "test_reference_graph_and_actual_generated_static_id"
+      ],
+      "runtime_proof": "/root/C08EntityGroupGeneratedStaticIdProof",
+      "rule": "Regeneration-safe actual class-static ID counter and typed primitive/void generated binding of existing N3006. Full pinned token guard; no duplicate arithmetic/method credits.",
+      "deferred_exprs": [
+        "N3006 historical generated-static deferral superseded only for lastId/nextId/checkNextId; canonical helpers, contracts and schemas remain unchanged.",
+        "Source private lastId is inspectable in GDScript solely for representation/proof setup, not a new Java public API. No synchronization/global uniqueness guarantee; source counter resets/reuses IDs.",
+        "Source-valid signed32 id/counter inputs. N3006 wraps id+1 before maxi; generated wrapper does not normalize arbitrary out-of-domain int64 inputs.",
+        "EntityGroup 3/4-argument constructors and instance Seq/IntMap/QuadTree/indexer state, N3004/N3005 generated instance accessors, EntityComp/N1899/live callbacks remain open. No .new() constructor proof.",
+        "Actual base-script resource owns lastId even through derived inherited static access; temporary Dictionary frames are transport only. No per-instance/per-generic/per-derived counter and no reload-persistence claim.",
+        "Actual Linux OR Windows passing native proof suffices; no duplicate second-platform debt."
+      ]
     }
   },
   "version": 1
