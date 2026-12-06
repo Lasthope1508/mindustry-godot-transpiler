@@ -55,6 +55,14 @@ def _canonicalize_generated_preload_aliases(lines: list[str]) -> list[str]:
 
 
 def _method_body_lines(java_file: dict, type_entry: dict, method: dict, method_index: int) -> list[str]:
+    getter_axis = _build_plan_getter_axis(java_file, type_entry, method)
+    if getter_axis:
+        _build_plan_receiver_lines(java_file, type_entry)
+        target = 'drawx_9' if getter_axis == 'x' else 'drawy_10'
+        return [
+            '\tassert(_args.size() == 0, "BuildPlan getter requires zero source arguments")',
+            '\treturn self.java_method_' + target + '()',
+        ]
     position_axis = _build_plan_position_axis(java_file, type_entry, method)
     if position_axis:
         _build_plan_receiver_lines(java_file, type_entry)
@@ -11943,7 +11951,7 @@ def _method_stub_lines(java_file: dict, type_entry: dict) -> list[str]:
         static_return = _entity_group_static_method_return(java_file, type_entry, method)
         if static_return:
             _entity_group_static_receiver_lines(java_file, type_entry)
-        return_type = static_return or ('float' if _build_plan_position_axis(java_file, type_entry, method) else 'Variant')
+        return_type = static_return or ('float' if (_build_plan_position_axis(java_file, type_entry, method) or _build_plan_getter_axis(java_file, type_entry, method)) else 'Variant')
         lines.extend([
             "",
             f"static func java_method_{name}_{index}(_args: Array = []) -> {return_type}:" if static_return else f"func java_method_{name}_{index}(_args: Array = []) -> {return_type}:",
@@ -13414,6 +13422,15 @@ def _extra_method_stub_lines(java_file: dict, type_entry: dict) -> list[str]:
                         "\treturn {\"source_owner\": \"port_game.source_item_entry_to_string_state\", \"inner_class\": \"public class ItemEntry extends AmmoEntry{\", \"override_expr\": \"@Override\", \"method\": \"public String toString(){\", \"return_start_expr\": \"return \\\"ItemEntry{\\\" +\", \"item_concat_expr\": \"\\\"item=\\\" + item +\", \"amount_concat_expr\": \"\\\", amount=\\\" + amount +\", \"return_end_expr\": \"'}';\", \"item_string\": item_string, \"amount\": amount, \"to_string\": to_string_value}",
                     ])
     return lines
+
+def _build_plan_getter_axis(java_file: dict, type_entry: dict, method: dict) -> str:
+    if java_file.get('path') != 'mindustry/entities/units/BuildPlan.java' or type_entry.get('name') != 'BuildPlan':
+        return ''
+    for axis in ('x', 'y'):
+        if method == {'name': 'get' + axis.upper(), 'return_type': 'float', 'parameters': [], 'modifiers': ['public']}:
+            return axis
+    return ''
+
 
 def _build_plan_position_axis(java_file: dict, type_entry: dict, method: dict) -> str:
     if java_file.get('path') != 'mindustry/entities/units/BuildPlan.java' or type_entry.get('name') != 'BuildPlan':

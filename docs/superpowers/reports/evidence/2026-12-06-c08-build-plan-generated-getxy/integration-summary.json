@@ -1,0 +1,22 @@
+{
+  "main": "a961f515fc82e3fc62649bc1b32086966b442830",
+  "static_tests": 56,
+  "validators": 6,
+  "source_files": 4761,
+  "measured_census": 7727,
+  "full_7727_claim": false,
+  "full_7699_context": "original frozen context retained",
+  "incoming_additional_tests": 28,
+  "native66_reused_by_unchanged_implementation": true,
+  "linux_attestations": "N2598 three scenes and N2599 four scenes; eight keys each, matching source-controlled GOAL entries",
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "source_unchanged": true,
+  "canonical_counts": {
+    "source_symbol_registry": 12981,
+    "source_slice_ledger": 2049,
+    "source_api_contracts": 2107,
+    "source_state_schema": 3937
+  }
+}

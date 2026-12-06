@@ -14,14 +14,16 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 2046 |
-| Done | 2046 |
+| Canonical slice ledger entries | 2049 |
+| Done | 2049 |
 | Not done | 0 |
 | Blocked | 0 |
 
 ## Migration Checklist
 
-- [x] N3012: Actual generated Block.offset field prerequisite0credit and BuildPlan.drawx/drawy2methods; signed32 wrap then binary32 product/add, complete source guards and unrelated bytes preserved. GUI/MCP56, targeted146 (110 legacy Block), wiring32+250/sixvalidators and full7629 zero failures/errors/skips. Constructors/getX/getY/live callers remain open. See `../reports/2026-12-06-c08-build-plan-generated-position.md`.
+- [x] N3013: Actual generated BuildPlan.getX/getY, two same-receiver virtual calls with typed float ABI and complete source guards. GUI/MCP66, targeted42, wiring32/250/six validators and full7699 PASS; unchanged4733-source freeze. Constructors/samePos/set/live callers remain open. See `../reports/2026-12-06-c08-build-plan-generated-getxy.md`.
+
+- [x] N3012: Actual generated Block.offset field prerequisite0credit and BuildPlan.drawx/drawy2methods; signed32 wrap then binary32 product/add, complete source guards and unrelated bytes preserved. GUI/MCP56, targeted146 (110 legacy Block), wiring32+250/sixvalidators and full7629 zero failures/errors/skips. getX/getY are completed by N3013; constructors/samePos/set/live callers remain open. See `../reports/2026-12-06-c08-build-plan-generated-position.md`.
 
 - [x] N3011: Actual base-script EntityGroup static lastId and typed nextId/checkNextId entrypoints reuse unchanged N3006; GUI/MCP22, targeted24 composed, wiring32+250 and original full7585 PASS, failures/errors/skips0. Zero extra method credit; constructors/instance state/live lifecycle remain open. See `../reports/2026-12-06-c08-entity-group-generated-static-id.md`.
 
