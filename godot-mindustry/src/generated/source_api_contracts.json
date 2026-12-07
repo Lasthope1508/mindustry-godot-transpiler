@@ -88949,6 +88949,156 @@
       ],
       "runtime_proof": "/root/C08UnlockableContentLogicVisibleProof",
       "rule": "Source-backed UnlockableContent.logicVisible() state from UnlockableContent.java."
+    },
+    "SourceSaveIOState.source_save_io_get_save_writer_state": {
+      "status": "active",
+      "source_slice": "N2606",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.getSaveWriter()",
+      "params": [
+        {
+          "name": "save_version",
+          "type": "int",
+          "schema": "source_save_io_get_save_writer_state_input.save_version"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "save_writer"
+      ],
+      "tests": [
+        "test_c08_save_io_get_save_writer_registration",
+        "test_all_c08_save_io_get_save_writer_input_evidence_is_exact",
+        "test_save_io_get_save_writer_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterProof",
+      "rule": "Source-backed SaveIO.getSaveWriter() state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_get_save_writer_int_state": {
+      "status": "active",
+      "source_slice": "N2606",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.getSaveWriter(int)",
+      "params": [
+        {
+          "name": "version_present",
+          "type": "bool",
+          "schema": "source_save_io_get_save_writer_int_state_input.version_present"
+        },
+        {
+          "name": "save_version",
+          "type": "int",
+          "schema": "source_save_io_get_save_writer_int_state_input.save_version"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "save_writer"
+      ],
+      "tests": [
+        "test_c08_save_io_get_save_writer_int_registration",
+        "test_all_c08_save_io_get_save_writer_int_input_evidence_is_exact",
+        "test_save_io_get_save_writer_int_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer_int"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterIntProof",
+      "rule": "Source-backed SaveIO.getSaveWriter(int) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_file_for_state": {
+      "status": "active",
+      "source_slice": "N2606",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.fileFor(int)",
+      "params": [
+        {
+          "name": "save_directory",
+          "type": "String",
+          "schema": "source_save_io_file_for_state_input.save_directory"
+        },
+        {
+          "name": "slot",
+          "type": "int",
+          "schema": "source_save_io_file_for_state_input.slot"
+        },
+        {
+          "name": "save_extension",
+          "type": "String",
+          "schema": "source_save_io_file_for_state_input.save_extension"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file"
+      ],
+      "tests": [
+        "test_c08_save_io_file_for_registration",
+        "test_all_c08_save_io_file_for_input_evidence_is_exact",
+        "test_save_io_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOFileForProof",
+      "rule": "Source-backed SaveIO.fileFor(int) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_backup_file_for_state": {
+      "status": "active",
+      "source_slice": "N2606",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.backupFileFor(Fi)",
+      "params": [
+        {
+          "name": "parent_path",
+          "type": "String",
+          "schema": "source_save_io_backup_file_for_state_input.parent_path"
+        },
+        {
+          "name": "file_name",
+          "type": "String",
+          "schema": "source_save_io_backup_file_for_state_input.file_name"
+        },
+        {
+          "name": "extension",
+          "type": "String",
+          "schema": "source_save_io_backup_file_for_state_input.extension"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "backup_file"
+      ],
+      "tests": [
+        "test_c08_save_io_backup_file_for_registration",
+        "test_all_c08_save_io_backup_file_for_input_evidence_is_exact",
+        "test_save_io_backup_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_backup_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOBackupFileForProof",
+      "rule": "Source-backed SaveIO.backupFileFor(Fi) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_get_version_state": {
+      "status": "active",
+      "source_slice": "N2606",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.getVersion()",
+      "params": [
+        {
+          "name": "save_version",
+          "type": "int",
+          "schema": "source_save_io_get_version_state_input.save_version"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "version"
+      ],
+      "tests": [
+        "test_c08_save_io_get_version_registration",
+        "test_all_c08_save_io_get_version_input_evidence_is_exact",
+        "test_save_io_get_version_state",
+        "test_reference_graph_and_actual_c08_save_io_get_version"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetVersionProof",
+      "rule": "Source-backed SaveIO.getVersion() state from SaveIO.java."
     }
   },
   "policy": {

@@ -272629,6 +272629,246 @@
       },
       "runtime_proof": "/root/C08UnlockableContentLogicVisibleProof",
       "rule": "Source-backed UnlockableContent.logicVisible() state from UnlockableContent.java."
+    },
+    "source_save_io_get_save_writer_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_get_save_writer_state",
+      "source_slice": "N2606",
+      "keys": {
+        "save_version": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "    public final int version;",
+          "rule": "The version number of the peeked SaveVersion (SaveVersion.java:31, `public final int version;`): versionArray.peek() is the latest version (Save13), so the frame carries its version number as a real int.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_save_writer_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterProof",
+      "rule": "Source-backed SaveIO.getSaveWriter() state from SaveIO.java."
+    },
+    "source_save_io_get_save_writer_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_get_save_writer_state",
+      "source_slice": "N2606",
+      "keys": {
+        "save_writer": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        return versionArray.peek();",
+          "rule": "The latest save version number (SaveIO.java:31-33, `return versionArray.peek();`): the peeked SaveVersion represented by its version number -- a real int (TYPE_INT).",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_save_writer_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterProof",
+      "rule": "Source-backed SaveIO.getSaveWriter() state from SaveIO.java."
+    },
+    "source_save_io_get_save_writer_int_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_get_save_writer_int_state",
+      "source_slice": "N2606",
+      "keys": {
+        "version_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static final IntMap<SaveVersion> versions = new IntMap<>();",
+          "rule": "Whether the versions map holds the requested version (SaveIO.java:22, `public static final IntMap<SaveVersion> versions = new IntMap<>();`): the frame carries the key presence precomputed -- ObjectMap.get returns null for an absent key, so presence decides the branch.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_save_writer_int_state"
+          ]
+        },
+        "save_version": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "    public final int version;",
+          "rule": "The version number of the looked-up SaveVersion (SaveVersion.java:31, `public final int version;`): the frame carries it as a real int; it is returned only when version_present is true.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_save_writer_int_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterIntProof",
+      "rule": "Source-backed SaveIO.getSaveWriter(int) state from SaveIO.java."
+    },
+    "source_save_io_get_save_writer_int_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_get_save_writer_int_state",
+      "source_slice": "N2606",
+      "keys": {
+        "save_writer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        return versions.get(version);",
+          "rule": "The save version number for the requested version (SaveIO.java:35-37, `return versions.get(version);`): the looked-up SaveVersion represented by its version number when present, null when absent -- a Variant (int or null), never 0.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_save_writer_int_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterIntProof",
+      "rule": "Source-backed SaveIO.getSaveWriter(int) state from SaveIO.java."
+    },
+    "source_save_io_file_for_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_file_for_state",
+      "source_slice": "N2606",
+      "keys": {
+        "save_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/Vars.java",
+          "java_expr": "    public static Fi saveDirectory;",
+          "rule": "The save directory path (Vars.java:238, `public static Fi saveDirectory;`): the Fi whose child is taken -- the frame carries its path precomputed as a string.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_file_for_state"
+          ]
+        },
+        "slot": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static Fi fileFor(int slot){",
+          "rule": "The save slot number (SaveIO.java:110, the `slot` parameter of fileFor): concatenated as a decimal string -- never zero-padded.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_file_for_state"
+          ]
+        },
+        "save_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/Vars.java",
+          "java_expr": "    public static final String saveExtension = \"msav\";",
+          "rule": "The save file extension (Vars.java:256, `public static final String saveExtension = \"msav\";`): appended after a \".\" -- the frame carries it precomputed.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_file_for_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOFileForProof",
+      "rule": "Source-backed SaveIO.fileFor(int) state from SaveIO.java."
+    },
+    "source_save_io_file_for_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_file_for_state",
+      "source_slice": "N2606",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        return saveDirectory.child(slot + \".\" + Vars.saveExtension);",
+          "rule": "The save file path (SaveIO.java:110-112, `return saveDirectory.child(slot + \".\" + Vars.saveExtension);`): directory + \"/\" + decimal slot + \".\" + extension -- a real string (TYPE_STRING).",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_file_for_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOFileForProof",
+      "rule": "Source-backed SaveIO.fileFor(int) state from SaveIO.java."
+    },
+    "source_save_io_backup_file_for_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_backup_file_for_state",
+      "source_slice": "N2606",
+      "keys": {
+        "parent_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static Fi backupFileFor(Fi file){",
+          "rule": "The parent directory path of the file (SaveIO.java:114, the `Fi file` argument of backupFileFor): Fi.sibling stays in the same parent directory, so the frame carries the parent path precomputed as a string.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_backup_file_for_state"
+          ]
+        },
+        "file_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        return file.sibling(file.name() + \"-backup.\" + file.extension());",
+          "rule": "The file name without its directory (SaveIO.java:115, `file.name()` inside the sibling expression): the base name the \"-backup.\" suffix is appended to -- the frame carries it precomputed.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_backup_file_for_state"
+          ]
+        },
+        "extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        return file.sibling(file.name() + \"-backup.\" + file.extension());",
+          "rule": "The file extension without the dot (SaveIO.java:115, `file.extension()` inside the sibling expression): appended after the \"-backup.\" suffix -- the frame carries it precomputed.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_backup_file_for_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOBackupFileForProof",
+      "rule": "Source-backed SaveIO.backupFileFor(Fi) state from SaveIO.java."
+    },
+    "source_save_io_backup_file_for_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_backup_file_for_state",
+      "source_slice": "N2606",
+      "keys": {
+        "backup_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        return file.sibling(file.name() + \"-backup.\" + file.extension());",
+          "rule": "The backup file path (SaveIO.java:114-116, `return file.sibling(file.name() + \"-backup.\" + file.extension());`): parent path + \"/\" + file name + \"-backup.\" + extension -- a real string (TYPE_STRING).",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_backup_file_for_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOBackupFileForProof",
+      "rule": "Source-backed SaveIO.backupFileFor(Fi) state from SaveIO.java."
+    },
+    "source_save_io_get_version_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_get_version_state",
+      "source_slice": "N2606",
+      "keys": {
+        "save_version": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "    public final int version;",
+          "rule": "The version number of the peeked SaveVersion (SaveVersion.java:31, `public final int version;`): versionArray.peek() is the latest version (Save13), so the frame carries its version number as a real int.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_version_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOGetVersionProof",
+      "rule": "Source-backed SaveIO.getVersion() state from SaveIO.java."
+    },
+    "source_save_io_get_version_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_get_version_state",
+      "source_slice": "N2606",
+      "keys": {
+        "version": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        return versionArray.peek();",
+          "rule": "The latest save version number (SaveIO.java:182-184, `return versionArray.peek();`): the peeked SaveVersion represented by its version number -- a real int (TYPE_INT).",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_version_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOGetVersionProof",
+      "rule": "Source-backed SaveIO.getVersion() state from SaveIO.java."
     }
   },
   "version": 1

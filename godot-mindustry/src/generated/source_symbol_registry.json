@@ -199718,6 +199718,246 @@
         "test_reference_graph_and_actual_c08_unlockable_content_logic_visible"
       ],
       "runtime_proof": "/root/C08UnlockableContentLogicVisibleProof"
+    },
+    "source_save_io_get_save_writer_state_input.save_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_save_writer_state",
+      "godot_symbol": "source_save_io_get_save_writer_state_input.save_version",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveIO.getSaveWriter()",
+      "java_expr": "    public final int version;",
+      "rule": "The version number of the peeked SaveVersion (SaveVersion.java:31, `public final int version;`): versionArray.peek() is the latest version (Save13), so the frame carries its version number as a real int.",
+      "tests": [
+        "test_c08_save_io_get_save_writer_registration",
+        "test_all_c08_save_io_get_save_writer_input_evidence_is_exact",
+        "test_save_io_get_save_writer_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterProof"
+    },
+    "source_save_io_get_save_writer_state_result.save_writer": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_save_writer_state",
+      "godot_symbol": "source_save_io_get_save_writer_state_result.save_writer",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getSaveWriter()",
+      "java_expr": "        return versionArray.peek();",
+      "rule": "The latest save version number (SaveIO.java:31-33, `return versionArray.peek();`): the peeked SaveVersion represented by its version number -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_save_io_get_save_writer_registration",
+        "test_all_c08_save_io_get_save_writer_input_evidence_is_exact",
+        "test_save_io_get_save_writer_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterProof"
+    },
+    "source_save_io_get_save_writer_int_state_input.version_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_save_writer_int_state",
+      "godot_symbol": "source_save_io_get_save_writer_int_state_input.version_present",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getSaveWriter(int)",
+      "java_expr": "    public static final IntMap<SaveVersion> versions = new IntMap<>();",
+      "rule": "Whether the versions map holds the requested version (SaveIO.java:22, `public static final IntMap<SaveVersion> versions = new IntMap<>();`): the frame carries the key presence precomputed -- ObjectMap.get returns null for an absent key, so presence decides the branch.",
+      "tests": [
+        "test_c08_save_io_get_save_writer_int_registration",
+        "test_all_c08_save_io_get_save_writer_int_input_evidence_is_exact",
+        "test_save_io_get_save_writer_int_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer_int"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterIntProof"
+    },
+    "source_save_io_get_save_writer_int_state_input.save_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_save_writer_int_state",
+      "godot_symbol": "source_save_io_get_save_writer_int_state_input.save_version",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveIO.getSaveWriter(int)",
+      "java_expr": "    public final int version;",
+      "rule": "The version number of the looked-up SaveVersion (SaveVersion.java:31, `public final int version;`): the frame carries it as a real int; it is returned only when version_present is true.",
+      "tests": [
+        "test_c08_save_io_get_save_writer_int_registration",
+        "test_all_c08_save_io_get_save_writer_int_input_evidence_is_exact",
+        "test_save_io_get_save_writer_int_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer_int"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterIntProof"
+    },
+    "source_save_io_get_save_writer_int_state_result.save_writer": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_save_writer_int_state",
+      "godot_symbol": "source_save_io_get_save_writer_int_state_result.save_writer",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getSaveWriter(int)",
+      "java_expr": "        return versions.get(version);",
+      "rule": "The save version number for the requested version (SaveIO.java:35-37, `return versions.get(version);`): the looked-up SaveVersion represented by its version number when present, null when absent -- a Variant (int or null), never 0.",
+      "tests": [
+        "test_c08_save_io_get_save_writer_int_registration",
+        "test_all_c08_save_io_get_save_writer_int_input_evidence_is_exact",
+        "test_save_io_get_save_writer_int_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer_int"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterIntProof"
+    },
+    "source_save_io_file_for_state_input.save_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_file_for_state",
+      "godot_symbol": "source_save_io_file_for_state_input.save_directory",
+      "java_source": "core/src/mindustry/Vars.java",
+      "java_method": "SaveIO.fileFor(int)",
+      "java_expr": "    public static Fi saveDirectory;",
+      "rule": "The save directory path (Vars.java:238, `public static Fi saveDirectory;`): the Fi whose child is taken -- the frame carries its path precomputed as a string.",
+      "tests": [
+        "test_c08_save_io_file_for_registration",
+        "test_all_c08_save_io_file_for_input_evidence_is_exact",
+        "test_save_io_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOFileForProof"
+    },
+    "source_save_io_file_for_state_input.slot": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_file_for_state",
+      "godot_symbol": "source_save_io_file_for_state_input.slot",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.fileFor(int)",
+      "java_expr": "    public static Fi fileFor(int slot){",
+      "rule": "The save slot number (SaveIO.java:110, the `slot` parameter of fileFor): concatenated as a decimal string -- never zero-padded.",
+      "tests": [
+        "test_c08_save_io_file_for_registration",
+        "test_all_c08_save_io_file_for_input_evidence_is_exact",
+        "test_save_io_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOFileForProof"
+    },
+    "source_save_io_file_for_state_input.save_extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_file_for_state",
+      "godot_symbol": "source_save_io_file_for_state_input.save_extension",
+      "java_source": "core/src/mindustry/Vars.java",
+      "java_method": "SaveIO.fileFor(int)",
+      "java_expr": "    public static final String saveExtension = \"msav\";",
+      "rule": "The save file extension (Vars.java:256, `public static final String saveExtension = \"msav\";`): appended after a \".\" -- the frame carries it precomputed.",
+      "tests": [
+        "test_c08_save_io_file_for_registration",
+        "test_all_c08_save_io_file_for_input_evidence_is_exact",
+        "test_save_io_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOFileForProof"
+    },
+    "source_save_io_file_for_state_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_file_for_state",
+      "godot_symbol": "source_save_io_file_for_state_result.file",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.fileFor(int)",
+      "java_expr": "        return saveDirectory.child(slot + \".\" + Vars.saveExtension);",
+      "rule": "The save file path (SaveIO.java:110-112, `return saveDirectory.child(slot + \".\" + Vars.saveExtension);`): directory + \"/\" + decimal slot + \".\" + extension -- a real string (TYPE_STRING).",
+      "tests": [
+        "test_c08_save_io_file_for_registration",
+        "test_all_c08_save_io_file_for_input_evidence_is_exact",
+        "test_save_io_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOFileForProof"
+    },
+    "source_save_io_backup_file_for_state_input.parent_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_backup_file_for_state",
+      "godot_symbol": "source_save_io_backup_file_for_state_input.parent_path",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.backupFileFor(Fi)",
+      "java_expr": "    public static Fi backupFileFor(Fi file){",
+      "rule": "The parent directory path of the file (SaveIO.java:114, the `Fi file` argument of backupFileFor): Fi.sibling stays in the same parent directory, so the frame carries the parent path precomputed as a string.",
+      "tests": [
+        "test_c08_save_io_backup_file_for_registration",
+        "test_all_c08_save_io_backup_file_for_input_evidence_is_exact",
+        "test_save_io_backup_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_backup_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOBackupFileForProof"
+    },
+    "source_save_io_backup_file_for_state_input.file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_backup_file_for_state",
+      "godot_symbol": "source_save_io_backup_file_for_state_input.file_name",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.backupFileFor(Fi)",
+      "java_expr": "        return file.sibling(file.name() + \"-backup.\" + file.extension());",
+      "rule": "The file name without its directory (SaveIO.java:115, `file.name()` inside the sibling expression): the base name the \"-backup.\" suffix is appended to -- the frame carries it precomputed.",
+      "tests": [
+        "test_c08_save_io_backup_file_for_registration",
+        "test_all_c08_save_io_backup_file_for_input_evidence_is_exact",
+        "test_save_io_backup_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_backup_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOBackupFileForProof"
+    },
+    "source_save_io_backup_file_for_state_input.extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_backup_file_for_state",
+      "godot_symbol": "source_save_io_backup_file_for_state_input.extension",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.backupFileFor(Fi)",
+      "java_expr": "        return file.sibling(file.name() + \"-backup.\" + file.extension());",
+      "rule": "The file extension without the dot (SaveIO.java:115, `file.extension()` inside the sibling expression): appended after the \"-backup.\" suffix -- the frame carries it precomputed.",
+      "tests": [
+        "test_c08_save_io_backup_file_for_registration",
+        "test_all_c08_save_io_backup_file_for_input_evidence_is_exact",
+        "test_save_io_backup_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_backup_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOBackupFileForProof"
+    },
+    "source_save_io_backup_file_for_state_result.backup_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_backup_file_for_state",
+      "godot_symbol": "source_save_io_backup_file_for_state_result.backup_file",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.backupFileFor(Fi)",
+      "java_expr": "        return file.sibling(file.name() + \"-backup.\" + file.extension());",
+      "rule": "The backup file path (SaveIO.java:114-116, `return file.sibling(file.name() + \"-backup.\" + file.extension());`): parent path + \"/\" + file name + \"-backup.\" + extension -- a real string (TYPE_STRING).",
+      "tests": [
+        "test_c08_save_io_backup_file_for_registration",
+        "test_all_c08_save_io_backup_file_for_input_evidence_is_exact",
+        "test_save_io_backup_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_backup_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOBackupFileForProof"
+    },
+    "source_save_io_get_version_state_input.save_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_version_state",
+      "godot_symbol": "source_save_io_get_version_state_input.save_version",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveIO.getVersion()",
+      "java_expr": "    public final int version;",
+      "rule": "The version number of the peeked SaveVersion (SaveVersion.java:31, `public final int version;`): versionArray.peek() is the latest version (Save13), so the frame carries its version number as a real int.",
+      "tests": [
+        "test_c08_save_io_get_version_registration",
+        "test_all_c08_save_io_get_version_input_evidence_is_exact",
+        "test_save_io_get_version_state",
+        "test_reference_graph_and_actual_c08_save_io_get_version"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetVersionProof"
+    },
+    "source_save_io_get_version_state_result.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_version_state",
+      "godot_symbol": "source_save_io_get_version_state_result.version",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getVersion()",
+      "java_expr": "        return versionArray.peek();",
+      "rule": "The latest save version number (SaveIO.java:182-184, `return versionArray.peek();`): the peeked SaveVersion represented by its version number -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_save_io_get_version_registration",
+        "test_all_c08_save_io_get_version_input_evidence_is_exact",
+        "test_save_io_get_version_state",
+        "test_reference_graph_and_actual_c08_save_io_get_version"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetVersionProof"
     }
   },
   "version": 1
