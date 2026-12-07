@@ -272016,6 +272016,49 @@
       },
       "runtime_proof": "/root/C08LVarGeneratedReceiverProof",
       "rule": "Actual generated constructor-backed receiver. Three constructor overloads require nullable String name, delegate id=-1/constant=false and assign name/id/constant; other fields use Java fresh defaults. Source-valid signed32 id, signed64 syncTime, binary64 numval. Explicit reference-null checks; nonfinite setnum preserves old numval while clearing objval and setting isobj. Constant setters do not mutate; setconst bypasses constant without changing that flag. setbool makes one virtual same-receiver setnum call. invalid is base-lexical static even when a subclass hides it. No source defaults inferred from missing arguments."
+    },
+    "source_damage_collided_receiver": {
+      "status": "active",
+      "owner": "Damage.Collided.java_method_set_0",
+      "source_slice": "N3015",
+      "storage": "actual source-qualified generated instance properties",
+      "keys": {
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/Damage.java",
+          "java_expr": "public float x, y;",
+          "rule": "Actual independent source-qualified static nested receiver; implicit noarg construction, positive binary32 x/y zero, nullable opaque Teamc target. set assigns x/y/target in source order and returns this; reset clears target only. Array transport is not Java parameters. set narrows wider binding numeric inputs to binary32; direct field domain is source-valid binary32. No Teamc implementation, outer Damage initialization, pooling or live collision closure. Reflection/native proof and source linkage jointly establish the selected ABI.",
+          "used_by": [
+            "Damage.Collided.java_method_set_0",
+            "Damage.Collided.java_method_reset_1"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/Damage.java",
+          "java_expr": "public float x, y;",
+          "rule": "Actual independent source-qualified static nested receiver; implicit noarg construction, positive binary32 x/y zero, nullable opaque Teamc target. set assigns x/y/target in source order and returns this; reset clears target only. Array transport is not Java parameters. set narrows wider binding numeric inputs to binary32; direct field domain is source-valid binary32. No Teamc implementation, outer Damage initialization, pooling or live collision closure. Reflection/native proof and source linkage jointly establish the selected ABI.",
+          "used_by": [
+            "Damage.Collided.java_method_set_0",
+            "Damage.Collided.java_method_reset_1"
+          ]
+        },
+        "target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/Damage.java",
+          "java_expr": "public Teamc target;",
+          "rule": "Actual independent source-qualified static nested receiver; implicit noarg construction, positive binary32 x/y zero, nullable opaque Teamc target. set assigns x/y/target in source order and returns this; reset clears target only. Array transport is not Java parameters. set narrows wider binding numeric inputs to binary32; direct field domain is source-valid binary32. No Teamc implementation, outer Damage initialization, pooling or live collision closure. Reflection/native proof and source linkage jointly establish the selected ABI.",
+          "used_by": [
+            "Damage.Collided.java_method_set_0",
+            "Damage.Collided.java_method_reset_1"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DamageCollidedSetProof",
+      "rule": "Actual independent source-qualified static nested receiver; implicit noarg construction, positive binary32 x/y zero, nullable opaque Teamc target. set assigns x/y/target in source order and returns this; reset clears target only. Array transport is not Java parameters. set narrows wider binding numeric inputs to binary32; direct field domain is source-valid binary32. No Teamc implementation, outer Damage initialization, pooling or live collision closure. Reflection/native proof and source linkage jointly establish the selected ABI."
     }
   },
   "version": 1

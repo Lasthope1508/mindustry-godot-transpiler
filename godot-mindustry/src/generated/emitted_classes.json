@@ -1,5 +1,5 @@
 {
-  "emitted_file_count": 801,
+  "emitted_file_count": 802,
   "failures": [],
   "files": [
     "mindustry/ai/Astar.gd",
@@ -192,6 +192,7 @@
     "mindustry/entities/comp/WeaponsComp.gd",
     "mindustry/entities/comp/WorldLabelComp.gd",
     "mindustry/entities/Damage.gd",
+    "mindustry/entities/Damage/Collided.gd",
     "mindustry/entities/effect/ExplosionEffect.gd",
     "mindustry/entities/effect/MultiEffect.gd",
     "mindustry/entities/effect/ParticleEffect.gd",

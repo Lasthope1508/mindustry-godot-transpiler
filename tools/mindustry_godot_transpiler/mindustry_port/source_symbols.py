@@ -458,9 +458,13 @@ def validate_source_catalog(godot_root: Path) -> dict[str, Any]:
             add("duplicate_canonical_ownership", f"slice {slice_id}: duplicate source symbol identity")
 
     json_report = source_ssot.validate_json_modules(godot_root)
+    from .generated_bindings import validate_generated_bindings
+    generated_report = validate_generated_bindings(godot_root, registry)
     errors = [f"{category}: {message}" for category, messages in categories.items() for message in messages]
     errors.extend(f"json_modules: {message}" for message in json_report.get("errors", []))
+    errors.extend(f"generated_binding: {message}" for message in generated_report['errors'])
     return {
+        "generated_bindings": generated_report,
         "errors": errors,
         "categories": categories,
         "counts": {category: len(messages) for category, messages in categories.items()},

@@ -126837,6 +126837,51 @@
         "Direct primitive/void generated ABI is registered here, not fabricated as a legacy Dictionary result contract. Argument arrays are binding transport, not source parameters.",
         "No new PortGame, VM core/data or protected family behavior. Actual Linux OR Windows PASS suffices; no second-platform duplicate debt."
       ]
+    },
+    "N3015": {
+      "status": "done",
+      "java_source": "core/src/mindustry/entities/Damage.java",
+      "java_class": "mindustry.entities.Damage.Collided",
+      "java_method": "Damage.Collided.set(float x, float y, Teamc target)/Damage.Collided.reset()",
+      "godot_owner": "Damage.Collided.java_method_set_0",
+      "generated_owners": [
+        "Damage.Collided.java_method_set_0",
+        "Damage.Collided.java_method_reset_1"
+      ],
+      "source_method_credit": 2,
+      "prerequisite_method_credit": 0,
+      "exact_exprs": [
+        "public static class Collided implements Pool.Poolable{",
+        "public float x, y;",
+        "public Teamc target;",
+        "public Collided set(float x, float y, Teamc target){",
+        "this.x = x;",
+        "this.y = y;",
+        "this.target = target;",
+        "return this;",
+        "public void reset(){",
+        "target = null;"
+      ],
+      "source_symbols": [
+        "source_damage_collided_set.generated_receiver",
+        "source_damage_collided_reset.generated_receiver",
+        "source_damage_collided_receiver.x",
+        "source_damage_collided_receiver.y",
+        "source_damage_collided_receiver.target"
+      ],
+      "tests": [
+        "test_c08_damage_collided_set",
+        "test_c08_damage_collided_reset",
+        "test_generated_receiver_binding_catalog"
+      ],
+      "runtime_proof": "/root/C08DamageCollidedSetProof; /root/C08DamageCollidedResetProof",
+      "rule": "Actual independent source-qualified static nested receiver; implicit noarg construction, positive binary32 x/y zero, nullable opaque Teamc target. set assigns x/y/target in source order and returns this; reset clears target only. Array transport is not Java parameters. set narrows wider binding numeric inputs to binary32; direct field domain is source-valid binary32. No Teamc implementation, outer Damage initialization, pooling or live collision closure. Reflection/native proof and source linkage jointly establish the selected ABI.",
+      "deferred_exprs": [
+        "Outer Damage behavior, Pools/Pool.Poolable integration, Teamc implementation and live collision callers remain open.",
+        "Direct external field assignment is limited to source-valid binary32 values; no NaN payload or Java access-control claim.",
+        "Independent resource avoids loading lexical outer; this does not implement general Java class-init semantics.",
+        "Implicit source constructor and three fields are zero-credit prerequisites. Actual Linux OR Windows proof suffices."
+      ]
     }
   },
   "version": 1

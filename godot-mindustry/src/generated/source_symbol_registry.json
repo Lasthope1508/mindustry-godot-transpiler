@@ -199533,6 +199533,144 @@
       "generated_adapter": "SourceGeneratedClassRuntime._new_inspection_instance",
       "java_expr": "public LVar(String name){",
       "source_method_credit": 0
+    },
+    "source_damage_collided_set.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3015",
+      "java_source": "core/src/mindustry/entities/Damage.java",
+      "java_method": "Damage.Collided.set(float x, float y, Teamc target)",
+      "java_expr": "public Collided set(float x, float y, Teamc target){",
+      "godot_owner": "Damage.Collided.java_method_set_0",
+      "godot_symbol": "source_damage_collided_set.generated_receiver",
+      "generated_owner": "Damage.Collided.java_method_set_0",
+      "source_method_credit": 1,
+      "tests": [
+        "test_c08_damage_collided_set"
+      ],
+      "runtime_proof": "/root/C08DamageCollidedSetProof",
+      "rule": "Actual independent source-qualified static nested receiver; implicit noarg construction, positive binary32 x/y zero, nullable opaque Teamc target. set assigns x/y/target in source order and returns this; reset clears target only. Array transport is not Java parameters. set narrows wider binding numeric inputs to binary32; direct field domain is source-valid binary32. No Teamc implementation, outer Damage initialization, pooling or live collision closure. Reflection/native proof and source linkage jointly establish the selected ABI.",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/entities/Damage/Collided.gd",
+        "java_qualified_name": "mindustry.entities.Damage.Collided",
+        "java_enclosing_type": "mindustry.entities.Damage",
+        "method": "java_method_set_0",
+        "source_method": "set",
+        "source_index": 0,
+        "source_params": [
+          {
+            "name": "x",
+            "type": "float",
+            "varargs": false
+          },
+          {
+            "name": "y",
+            "type": "float",
+            "varargs": false
+          },
+          {
+            "name": "target",
+            "type": "Teamc",
+            "varargs": false
+          }
+        ],
+        "source_return_type": "Collided",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "x": "float",
+          "y": "float",
+          "target": "Variant"
+        },
+        "implicit_noarg_constructor": true
+      }
+    },
+    "source_damage_collided_reset.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3015",
+      "java_source": "core/src/mindustry/entities/Damage.java",
+      "java_method": "Damage.Collided.reset()",
+      "java_expr": "target = null;",
+      "godot_owner": "Damage.Collided.java_method_reset_1",
+      "godot_symbol": "source_damage_collided_reset.generated_receiver",
+      "generated_owner": "Damage.Collided.java_method_reset_1",
+      "source_method_credit": 1,
+      "tests": [
+        "test_c08_damage_collided_reset"
+      ],
+      "runtime_proof": "/root/C08DamageCollidedResetProof",
+      "rule": "Actual independent source-qualified static nested receiver; implicit noarg construction, positive binary32 x/y zero, nullable opaque Teamc target. set assigns x/y/target in source order and returns this; reset clears target only. Array transport is not Java parameters. set narrows wider binding numeric inputs to binary32; direct field domain is source-valid binary32. No Teamc implementation, outer Damage initialization, pooling or live collision closure. Reflection/native proof and source linkage jointly establish the selected ABI.",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/entities/Damage/Collided.gd",
+        "java_qualified_name": "mindustry.entities.Damage.Collided",
+        "java_enclosing_type": "mindustry.entities.Damage",
+        "method": "java_method_reset_1",
+        "source_method": "reset",
+        "source_index": 1,
+        "source_params": [],
+        "source_return_type": "void",
+        "return_type": "void",
+        "static": false,
+        "fields": {
+          "x": "float",
+          "y": "float",
+          "target": "Variant"
+        },
+        "implicit_noarg_constructor": true
+      }
+    },
+    "source_damage_collided_receiver.x": {
+      "status": "source-backed",
+      "source_slice": "N3015",
+      "java_source": "core/src/mindustry/entities/Damage.java",
+      "java_method": "Damage.Collided (implicit construction/field prerequisite)",
+      "java_expr": "public float x, y;",
+      "godot_owner": "Damage.Collided.x",
+      "godot_symbol": "source_damage_collided_receiver.x",
+      "generated_owner": "Damage.Collided.x",
+      "source_method_credit": 0,
+      "fresh_java_default": 0.0,
+      "tests": [
+        "test_c08_damage_collided_set",
+        "test_c08_damage_collided_reset"
+      ],
+      "runtime_proof": "/root/C08DamageCollidedSetProof",
+      "rule": "Actual independent source-qualified static nested receiver; implicit noarg construction, positive binary32 x/y zero, nullable opaque Teamc target. set assigns x/y/target in source order and returns this; reset clears target only. Array transport is not Java parameters. set narrows wider binding numeric inputs to binary32; direct field domain is source-valid binary32. No Teamc implementation, outer Damage initialization, pooling or live collision closure. Reflection/native proof and source linkage jointly establish the selected ABI."
+    },
+    "source_damage_collided_receiver.y": {
+      "status": "source-backed",
+      "source_slice": "N3015",
+      "java_source": "core/src/mindustry/entities/Damage.java",
+      "java_method": "Damage.Collided (implicit construction/field prerequisite)",
+      "java_expr": "public float x, y;",
+      "godot_owner": "Damage.Collided.y",
+      "godot_symbol": "source_damage_collided_receiver.y",
+      "generated_owner": "Damage.Collided.y",
+      "source_method_credit": 0,
+      "fresh_java_default": 0.0,
+      "tests": [
+        "test_c08_damage_collided_set",
+        "test_c08_damage_collided_reset"
+      ],
+      "runtime_proof": "/root/C08DamageCollidedSetProof",
+      "rule": "Actual independent source-qualified static nested receiver; implicit noarg construction, positive binary32 x/y zero, nullable opaque Teamc target. set assigns x/y/target in source order and returns this; reset clears target only. Array transport is not Java parameters. set narrows wider binding numeric inputs to binary32; direct field domain is source-valid binary32. No Teamc implementation, outer Damage initialization, pooling or live collision closure. Reflection/native proof and source linkage jointly establish the selected ABI."
+    },
+    "source_damage_collided_receiver.target": {
+      "status": "source-backed",
+      "source_slice": "N3015",
+      "java_source": "core/src/mindustry/entities/Damage.java",
+      "java_method": "Damage.Collided (implicit construction/field prerequisite)",
+      "java_expr": "public Teamc target;",
+      "godot_owner": "Damage.Collided.target",
+      "godot_symbol": "source_damage_collided_receiver.target",
+      "generated_owner": "Damage.Collided.target",
+      "source_method_credit": 0,
+      "fresh_java_default": null,
+      "tests": [
+        "test_c08_damage_collided_set",
+        "test_c08_damage_collided_reset"
+      ],
+      "runtime_proof": "/root/C08DamageCollidedSetProof",
+      "rule": "Actual independent source-qualified static nested receiver; implicit noarg construction, positive binary32 x/y zero, nullable opaque Teamc target. set assigns x/y/target in source order and returns this; reset clears target only. Array transport is not Java parameters. set narrows wider binding numeric inputs to binary32; direct field domain is source-valid binary32. No Teamc implementation, outer Damage initialization, pooling or live collision closure. Reflection/native proof and source linkage jointly establish the selected ABI."
     }
   },
   "version": 1

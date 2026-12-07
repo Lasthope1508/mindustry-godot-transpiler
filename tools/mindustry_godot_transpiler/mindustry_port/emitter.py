@@ -14164,6 +14164,68 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
     lines = _canonicalize_generated_preload_aliases(lines)
     return "\n".join(lines)
 
+def _selected_static_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
+    """N3015: independent Java static-nested resource, without outer allocation.
+
+    This positive route does not flatten arbitrary inner classes. The complete
+    selected declaration is token-guarded before any selected resource write.
+    """
+    if java_file.get('path') != 'mindustry/entities/Damage.java' or type_entry.get('name') != 'Damage':
+        return []
+    expected = '''public static class Collided implements Pool.Poolable{
+        public float x, y;
+        public Teamc target;
+        public Collided set(float x, float y, Teamc target){
+            this.x = x; this.y = y; this.target = target; return this;
+        }
+        @Override public void reset(){ target = null; }
+    }'''
+    tokens = [token.value for token in tokenize(str(java_file.get('_source_text', '')))]
+    selected = [token.value for token in tokenize(expected)]
+    digest = hashlib.sha256(json.dumps(tokens, separators=(',', ':')).encode()).hexdigest()
+    if digest != '9fecdb1038bd1924d19b4f06a5a1d52da0d714f90e3b91d59e9b30f5dcea33af':
+        raise ValueError('Collided route requires complete pinned package/imports/outer declarations and static nested source')
+    occurrences = [i for i in range(len(tokens) - 1) if tokens[i:i + 2] == ['class', 'Collided']]
+    nested = [entry for entry in type_entry.get('inner_classes', []) if entry.get('name') == 'Collided']
+    if len(occurrences) != 1 or len(nested) != 1:
+        raise ValueError('Collided route requires exactly one selected source static nested class')
+    start = occurrences[0] - 2
+    if start < 0 or tokens[start:start + len(selected)] != selected:
+        raise ValueError('Collided route requires complete pinned fields, implicit construction and exact set/reset bodies')
+    inner = nested[0]
+    relative = Path('mindustry/entities/Damage/Collided.gd')
+    text = _script_text(java_file, inner)
+    # The shared AST currently records only "Pool" for the qualified Java
+    # interface. This source-token-guarded nested route retains the actual
+    # declaration without changing outer metadata or claiming pool lifecycle.
+    interface_line = 'const JAVA_IMPLEMENTS := ' + gdscript_literal(inner.get('implements', []))
+    if text.count(interface_line) != 1:
+        raise ValueError('Collided route requires canonical interface metadata')
+    text = text.replace(interface_line, 'const JAVA_IMPLEMENTS := ["Pool.Poolable"]', 1)
+    # Keep parser-emitted source metadata, including the Java nested leaf name.
+    # Its source-qualified identity is separate from the physical resource count.
+    marker = 'const JAVA_PACKAGE :='
+    position = text.index(marker)
+    text = text[:position] + ('const JAVA_QUALIFIED_NAME := "mindustry.entities.Damage.Collided"\n'
+                              'const JAVA_ENCLOSING_TYPE := "mindustry.entities.Damage"\n') + text[position:]
+    position = text.index('func java_method_set_0')
+    text = text[:position] + ('var x: float = 0.0\nvar y: float = 0.0\nvar target: Variant = null\n\n') + text[position:]
+    for name, index, result, body in [
+        ('set', 0, 'Variant', '\tself.x = PackedFloat32Array([_args[0]])[0]\n\tself.y = PackedFloat32Array([_args[1]])[0]\n\tself.target = _args[2]\n\treturn self\n\n'),
+        ('reset', 1, 'void', '\tself.target = null\n\n'),
+    ]:
+        old = f'func java_method_{name}_{index}(_args: Array = []) -> Variant:\n\treturn null\n'
+        new = f'func java_method_{name}_{index}(_args: Array = []) -> {result}:\n' + body
+        if text.count(old) != 1:
+            raise ValueError('Collided route requires exact generated wrapper transport before implementation')
+        text = text.replace(old, new, 1)
+    entry = _registry_entry(java_file, inner, relative)
+    entry.update(java_name='Damage.Collided', java_leaf_name='Collided',
+                 java_qualified_name='mindustry.entities.Damage.Collided',
+                 java_enclosing_type='mindustry.entities.Damage', java_static_nested=True)
+    return [(relative, text.rstrip() + '\n', entry)]
+
+
 def _registry_entry(java_file: dict, type_entry: dict, relative: Path) -> dict:
     return {
         "gdscript_path": f"res://src/generated/classes/{relative.as_posix()}",
@@ -14212,12 +14274,19 @@ def emit_gdscript_classes(source_root: Path, output_root: Path, limit: int | Non
         for type_entry in java_file.get("types", []):
             if not type_entry.get("name"):
                 continue
+            nested_resources = _selected_static_nested_resources(java_file, type_entry)
             relative = _script_path(java_file, type_entry)
             output = output_root / relative
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(_script_text(java_file, type_entry), encoding="utf-8")
             files.append(relative.as_posix())
             registry_entries.append(_registry_entry(java_file, type_entry, relative))
+            for nested_relative, nested_text, nested_entry in nested_resources:
+                nested_output = output_root / nested_relative
+                nested_output.parent.mkdir(parents=True, exist_ok=True)
+                nested_output.write_text(nested_text, encoding='utf-8')
+                files.append(nested_relative.as_posix())
+                registry_entries.append(nested_entry)
     registry_path = output_root.parent / "GeneratedClassRegistry.gd"
     registry_path.parent.mkdir(parents=True, exist_ok=True)
     registry_path.write_text(_registry_text(registry_entries), encoding="utf-8")
