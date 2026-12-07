@@ -202186,6 +202186,60 @@
         "completion_payload": "constructor payload input"
       },
       "rule": "Explicit per-call transport; no global pending flag, typed fallback, rollback or automatic unwinding. Every participating caller/callback must propagate the same THROW completion before subsequent source statements. Native errors remain unexpected host errors. This ABI alone closes no Java behavior or method debt."
+    },
+    "java_null_reference.generated_compatibility": {
+      "status": "generated",
+      "godot_owner": "JavaReferenceOperations",
+      "godot_symbol": "JavaReferenceOperations.require_receiver",
+      "source_method_credit": 0,
+      "java_expr": "NullPointerException for null instance-field receiver; Java exception ancestry identity only",
+      "tests": [
+        "test_java_null_reference_completion",
+        "test_java_completion_transport"
+      ],
+      "runtime_proof": "tools/runtime_proofs/JavaNullReferenceCompletionProof.gd",
+      "generated_adapter_api": {
+        "JavaReferenceOperations.require_receiver(receiver: Object)": "NORMAL_VALUE(same receiver) or THROW(fresh identity-skeleton NullPointerException); no field access, eager invocation check or host error interception.",
+        "JavaExceptionIdentity.matches_type(throwable: Object, java_type: String)": "Trusted Script resource/base-script identity for the four registered exception skeletons and their Object ancestry; rejects fake JAVA_NAME strings. Not a generic Java instanceof implementation."
+      },
+      "generated_adapter_state": {
+        "JavaExceptionIdentity.CLASS_SCRIPTS": "Immutable adapter mapping source class names to trusted script resources; no source receiver fields or global pending error."
+      },
+      "generated_adapter_temporaries": {
+        "receiver": "exact current receiver reference checked at source dereference point",
+        "throwable": "identity query reference, no mutation",
+        "java_type": "source type query, not a self-reported object marker",
+        "script": "query-local Script/base-script traversal, not source state"
+      },
+      "identity_sources": {
+        "java.lang.Throwable": {
+          "source": "java.base/java/lang/Throwable.java",
+          "line": 114,
+          "sha256": "52cd06b62a1ef85ec8e45a1d30ef6d6fe94339333d38a5704b5883d40eaf54e7",
+          "runtime": "src/runtime/java_lang/Throwable.gd"
+        },
+        "java.lang.Exception": {
+          "source": "java.base/java/lang/Exception.java",
+          "line": 45,
+          "sha256": "d3858121c341cf6b8babc190ac6b369ade54d80a615b7453d420c1ed54fea57f",
+          "runtime": "src/runtime/java_lang/Exception.gd"
+        },
+        "java.lang.RuntimeException": {
+          "source": "java.base/java/lang/RuntimeException.java",
+          "line": 43,
+          "sha256": "4f04cfd6d50341c920fc01917bffe932a0b86f06179fd52ac8eba293a3078e5c",
+          "runtime": "src/runtime/java_lang/RuntimeException.gd"
+        },
+        "java.lang.NullPointerException": {
+          "source": "java.base/java/lang/NullPointerException.java",
+          "line": 51,
+          "sha256": "23ea9df4ac6bc3ae4924b52598e06942deb709e2c4c3fa480b32c832bf0957e1",
+          "runtime": "src/runtime/java_lang/NullPointerException.gd"
+        }
+      },
+      "source_artifact": "Microsoft OpenJDK 17.0.19.10-hotspot lib/src.zip; ancestry facts only, no JDK method bodies copied",
+      "acceptance_scope": "Native headless identity/null fixture graph only. Full Throwable initialization/messages/causes/stack traces/suppression, Java catch/finally, emitter/gameplay lowering, GUI/MCP and batch gate remain pending.",
+      "rule": "Compatibility prerequisites only. Zero methods closed; checked operation must be lowered at exact evaluation point and every caller must propagate THROW. Do not claim these identity skeletons are complete Java Throwable objects or suppress native errors."
     }
   },
   "version": 1
