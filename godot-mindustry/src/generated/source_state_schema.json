@@ -273553,6 +273553,438 @@
       },
       "runtime_proof": "/root/C08UnitTypeShieldColorProof",
       "rule": "Source-backed UnitType.shieldColor(Unit) state from UnitType.java."
+    },
+    "source_payload_seq_is_empty_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state",
+      "source_slice": "N2609",
+      "keys": {
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    private int total;",
+          "rule": "The running total of all payload amounts in the sequence (PayloadSeq.java:12, `private int total;`): the field the frame carries as a real int -- the live PayloadSeq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqIsEmptyProof",
+      "rule": "Source-backed PayloadSeq.isEmpty() state from PayloadSeq.java."
+    },
+    "source_payload_seq_is_empty_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state",
+      "source_slice": "N2609",
+      "keys": {
+        "is_empty": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        return total == 0;",
+          "rule": "Whether the sequence holds nothing (PayloadSeq.java:14-16, `return total == 0;`): true exactly when the precomputed total is 0 -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqIsEmptyProof",
+      "rule": "Source-backed PayloadSeq.isEmpty() state from PayloadSeq.java."
+    },
+    "source_payload_seq_any_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_any_state",
+      "source_slice": "N2609",
+      "keys": {
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    private int total;",
+          "rule": "The running total of all payload amounts in the sequence (PayloadSeq.java:12, `private int total;`): the field the frame carries as a real int -- the live PayloadSeq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_any_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqAnyProof",
+      "rule": "Source-backed PayloadSeq.any() state from PayloadSeq.java."
+    },
+    "source_payload_seq_any_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_any_state",
+      "source_slice": "N2609",
+      "keys": {
+        "any": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        return total > 0;",
+          "rule": "Whether the sequence holds anything (PayloadSeq.java:18-20, `return total > 0;`): true exactly when the precomputed total is positive -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_any_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqAnyProof",
+      "rule": "Source-backed PayloadSeq.any() state from PayloadSeq.java."
+    },
+    "source_payload_seq_get_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_get_state",
+      "source_slice": "N2609",
+      "keys": {
+        "payloads": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+          "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model, name keys like the N2129 assembler frame) -- the live ObjectIntMap is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_get_state"
+          ]
+        },
+        "block_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    public int get(UnlockableContent block){",
+          "rule": "The content whose amount is read (PayloadSeq.java:66, the parameter `block` of get(UnlockableContent)): the content name String, passed through untouched -- the frame model of the UnlockableContent key.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqGetProof",
+      "rule": "Source-backed PayloadSeq.get(UnlockableContent) state from PayloadSeq.java."
+    },
+    "source_payload_seq_get_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_get_state",
+      "source_slice": "N2609",
+      "keys": {
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        return payloads.get(block);",
+          "rule": "The amount held for the content (PayloadSeq.java:66-68, `return payloads.get(block);`): the stored amount, or 0 when the content is absent -- ObjectIntMap.get returns 0 for a missing key, so the absent branch is 0, never null -- a real int (TYPE_INT).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqGetProof",
+      "rule": "Source-backed PayloadSeq.get(UnlockableContent) state from PayloadSeq.java."
+    },
+    "source_payload_seq_contains_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_state",
+      "source_slice": "N2609",
+      "keys": {
+        "payloads": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+          "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model) -- the live ObjectIntMap is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_contains_state"
+          ]
+        },
+        "block_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    public boolean contains(UnlockableContent block, int amount){",
+          "rule": "The content whose amount is checked (PayloadSeq.java:74, the parameter `block` of contains(UnlockableContent, int)): the content name String, passed through untouched to the get callee.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_contains_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    public boolean contains(UnlockableContent block, int amount){",
+          "rule": "The amount that must be held (PayloadSeq.java:74, the parameter `amount` of contains(UnlockableContent, int)): the threshold the stored amount is compared against -- no clamping, the comparison is a plain >=.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_contains_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqContainsProof",
+      "rule": "Source-backed PayloadSeq.contains(UnlockableContent, int) state from PayloadSeq.java."
+    },
+    "source_payload_seq_contains_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_state",
+      "source_slice": "N2609",
+      "keys": {
+        "contains": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        return get(block) >= amount;",
+          "rule": "Whether at least the requested amount is held (PayloadSeq.java:74-76, `return get(block) >= amount;`): the get callee (A4.3) returns 0 for an absent content, so an absent content fails any positive threshold -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_contains_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqContainsProof",
+      "rule": "Source-backed PayloadSeq.contains(UnlockableContent, int) state from PayloadSeq.java."
+    },
+    "source_payload_seq_contains_block_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state",
+      "source_slice": "N2609",
+      "keys": {
+        "payloads": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+          "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model) -- the live ObjectIntMap is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state"
+          ]
+        },
+        "block_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    public boolean contains(UnlockableContent block){",
+          "rule": "The content whose presence is checked (PayloadSeq.java:78, the parameter `block` of contains(UnlockableContent)): the content name String, passed through untouched to the get callee.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqContainsBlockProof",
+      "rule": "Source-backed PayloadSeq.contains(UnlockableContent) state from PayloadSeq.java."
+    },
+    "source_payload_seq_contains_block_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state",
+      "source_slice": "N2609",
+      "keys": {
+        "contains": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        return get(block) >= 1;",
+          "rule": "Whether any of the content is held (PayloadSeq.java:78-80, `return get(block) >= 1;`): the get callee (A4.3) returns 0 for an absent content, so an absent content is false and a present content with amount 0 is false too -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqContainsBlockProof",
+      "rule": "Source-backed PayloadSeq.contains(UnlockableContent) state from PayloadSeq.java."
+    },
+    "source_payload_seq_contains_stack_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state",
+      "source_slice": "N2609",
+      "keys": {
+        "payloads": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+          "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model) -- the live ObjectIntMap is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state"
+          ]
+        },
+        "stack": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    public boolean contains(PayloadStack stack){",
+          "rule": "The required stack (PayloadSeq.java:82, the parameter `stack` of contains(PayloadStack)): a Dictionary with the `item` content name and the `amount` threshold (the N2585 stack model) -- the live PayloadStack is never carried into the frame; a missing item reads as \"\" and a missing amount reads as 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqContainsStackProof",
+      "rule": "Source-backed PayloadSeq.contains(PayloadStack) state from PayloadSeq.java."
+    },
+    "source_payload_seq_contains_stack_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state",
+      "source_slice": "N2609",
+      "keys": {
+        "contains": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        return get(stack.item) >= stack.amount;",
+          "rule": "Whether the stack requirement is met (PayloadSeq.java:82-84, `return get(stack.item) >= stack.amount;`): the stored amount for the stack item -- 0 when absent -- compared with >= against the stack amount -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqContainsStackProof",
+      "rule": "Source-backed PayloadSeq.contains(PayloadStack) state from PayloadSeq.java."
+    },
+    "source_item_seq_has_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_has_state",
+      "source_slice": "N2609",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_has_state"
+          ]
+        },
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public boolean has(Item item){",
+          "rule": "The item id to check (ItemSeq.java:79, the parameter `item` of has(Item), read as item.id): the index into the values array -- the frame takes the precomputed id, never the live Item.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_has_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqHasProof",
+      "rule": "Source-backed ItemSeq.has(Item) state from ItemSeq.java."
+    },
+    "source_item_seq_has_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_has_state",
+      "source_slice": "N2609",
+      "keys": {
+        "has": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        return values[item.id] > 0;",
+          "rule": "Whether any of the item is held (ItemSeq.java:79-81, `return values[item.id] > 0;`): true exactly when the stored amount for the item id is positive -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_has_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqHasProof",
+      "rule": "Source-backed ItemSeq.has(Item) state from ItemSeq.java."
+    },
+    "source_item_seq_has_amount_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state",
+      "source_slice": "N2609",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state"
+          ]
+        },
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public boolean has(Item item, int amount){",
+          "rule": "The item id to check (ItemSeq.java:92, the parameter `item` of has(Item, int), read as item.id): the index into the values array -- the frame takes the precomputed id, never the live Item.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public boolean has(Item item, int amount){",
+          "rule": "The amount that must be held (ItemSeq.java:92, the parameter `amount` of has(Item, int)): the threshold the stored amount is compared against -- no clamping, the comparison is a plain >=.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqHasAmountProof",
+      "rule": "Source-backed ItemSeq.has(Item, int) state from ItemSeq.java."
+    },
+    "source_item_seq_has_amount_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state",
+      "source_slice": "N2609",
+      "keys": {
+        "has": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        return values[item.id] >= amount;",
+          "rule": "Whether at least the requested amount is held (ItemSeq.java:92-94, `return values[item.id] >= amount;`): the stored amount for the item id compared with >= against the threshold -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqHasAmountProof",
+      "rule": "Source-backed ItemSeq.has(Item, int) state from ItemSeq.java."
+    },
+    "source_item_seq_get_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_get_state",
+      "source_slice": "N2609",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_get_state"
+          ]
+        },
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int get(Item item){",
+          "rule": "The item id to read (ItemSeq.java:96, the parameter `item` of get(Item), read as item.id): the index into the values array -- the frame takes the precomputed id, never the live Item.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqGetProof",
+      "rule": "Source-backed ItemSeq.get(Item) state from ItemSeq.java."
+    },
+    "source_item_seq_get_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_get_state",
+      "source_slice": "N2609",
+      "keys": {
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        return values[item.id];",
+          "rule": "The amount held for the item (ItemSeq.java:96-98, `return values[item.id];`): the stored amount for the item id, 0 when nothing is held (the array is zero-filled) -- a real int (TYPE_INT).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqGetProof",
+      "rule": "Source-backed ItemSeq.get(Item) state from ItemSeq.java."
     }
   },
   "version": 1

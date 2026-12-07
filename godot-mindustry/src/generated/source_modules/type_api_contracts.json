@@ -3104,6 +3104,157 @@
       "rule": "Source-backed Liquid.canExtinguish() state from Liquid.java.; Source-backed Liquid.barColor() state from Liquid.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state; SourceContentRegistryRuntimeState.source_payload_seq_any_state; SourceContentRegistryRuntimeState.source_payload_seq_get_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state; SourceContentRegistryRuntimeState.source_item_seq_has_state; SourceContentRegistryRuntimeState.source_item_seq_has_amount_state; SourceContentRegistryRuntimeState.source_item_seq_get_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state; SourceContentRegistryRuntimeState.source_payload_seq_any_state; SourceContentRegistryRuntimeState.source_payload_seq_get_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state; SourceContentRegistryRuntimeState.source_item_seq_has_state; SourceContentRegistryRuntimeState.source_item_seq_has_amount_state; SourceContentRegistryRuntimeState.source_item_seq_get_state",
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java; core/src/mindustry/type/ItemSeq.java",
+      "source_method": "PayloadSeq.isEmpty(); PayloadSeq.any(); PayloadSeq.get(UnlockableContent); PayloadSeq.contains(UnlockableContent, int); PayloadSeq.contains(UnlockableContent); PayloadSeq.contains(PayloadStack); ItemSeq.has(Item); ItemSeq.has(Item, int); ItemSeq.get(Item)",
+      "params": [
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_is_empty_state_input.total"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_any_state_input.total"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_get_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_get_state_input.block_name"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_contains_state_input.block_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_seq_contains_state_input.amount"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_block_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_contains_block_state_input.block_name"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_stack_state_input.payloads"
+        },
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_stack_state_input.stack"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_has_state_input.item_id"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_amount_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_has_amount_state_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_seq_has_amount_state_input.amount"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_get_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_get_state_input.item_id"
+        }
+      ],
+      "return_keys": [
+        "is_empty",
+        "any",
+        "amount",
+        "contains",
+        "contains",
+        "contains",
+        "has",
+        "has",
+        "amount"
+      ],
+      "tests": [
+        "test_c08_payload_seq_is_empty_registration",
+        "test_all_c08_payload_seq_is_empty_input_evidence_is_exact",
+        "test_payload_seq_is_empty_state",
+        "test_reference_graph_and_actual_c08_payload_seq_is_empty",
+        "test_c08_payload_seq_any_registration",
+        "test_all_c08_payload_seq_any_input_evidence_is_exact",
+        "test_payload_seq_any_state",
+        "test_reference_graph_and_actual_c08_payload_seq_any",
+        "test_c08_payload_seq_get_registration",
+        "test_all_c08_payload_seq_get_input_evidence_is_exact",
+        "test_payload_seq_get_state",
+        "test_reference_graph_and_actual_c08_payload_seq_get",
+        "test_c08_payload_seq_contains_registration",
+        "test_all_c08_payload_seq_contains_input_evidence_is_exact",
+        "test_payload_seq_contains_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains",
+        "test_c08_payload_seq_contains_block_registration",
+        "test_all_c08_payload_seq_contains_block_input_evidence_is_exact",
+        "test_payload_seq_contains_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_block",
+        "test_c08_payload_seq_contains_stack_registration",
+        "test_all_c08_payload_seq_contains_stack_input_evidence_is_exact",
+        "test_payload_seq_contains_stack_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_stack",
+        "test_c08_item_seq_has_registration",
+        "test_all_c08_item_seq_has_input_evidence_is_exact",
+        "test_item_seq_has_state",
+        "test_reference_graph_and_actual_c08_item_seq_has",
+        "test_c08_item_seq_has_amount_registration",
+        "test_all_c08_item_seq_has_amount_input_evidence_is_exact",
+        "test_item_seq_has_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_amount",
+        "test_c08_item_seq_get_registration",
+        "test_all_c08_item_seq_get_input_evidence_is_exact",
+        "test_item_seq_get_state",
+        "test_reference_graph_and_actual_c08_item_seq_get"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqIsEmptyProof; /root/C08PayloadSeqAnyProof; /root/C08PayloadSeqGetProof; /root/C08PayloadSeqContainsProof; /root/C08PayloadSeqContainsBlockProof; /root/C08PayloadSeqContainsStackProof; /root/C08ItemSeqHasProof; /root/C08ItemSeqHasAmountProof; /root/C08ItemSeqGetProof",
+      "rule": "Source-backed PayloadSeq.isEmpty()/PayloadSeq.any()/PayloadSeq.get(UnlockableContent)/PayloadSeq.contains(UnlockableContent, int)/PayloadSeq.contains(UnlockableContent)/PayloadSeq.contains(PayloadStack)/ItemSeq.has(Item)/ItemSeq.has(Item, int)/ItemSeq.get(Item) state from PayloadSeq.java/ItemSeq.java (N2609 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_planet_get_start_sector_state; SourceContentRegistryRuntimeState.source_planet_get_light_normal_state; SourceContentRegistryRuntimeState.source_sector_get_light_state; SourceContentRegistryRuntimeState.source_sector_get_size_state; SourceContentRegistryRuntimeState.source_sector_to_string_state; SourceContentRegistryRuntimeState.source_sector_rect_project_state; SourceContentRegistryRuntimeState.source_unit_type_needs_body_outline_state; SourceContentRegistryRuntimeState.source_unit_type_shield_color_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_planet_get_start_sector_state; SourceContentRegistryRuntimeState.source_planet_get_light_normal_state; SourceContentRegistryRuntimeState.source_sector_get_light_state; SourceContentRegistryRuntimeState.source_sector_get_size_state; SourceContentRegistryRuntimeState.source_sector_to_string_state; SourceContentRegistryRuntimeState.source_sector_rect_project_state; SourceContentRegistryRuntimeState.source_unit_type_needs_body_outline_state; SourceContentRegistryRuntimeState.source_unit_type_shield_color_state",
       "status": "active",

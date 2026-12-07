@@ -859,6 +859,119 @@ static func source_liquid_stack_compare_to_state(liquid_id: int, other_liquid_id
 static func source_payload_stack_compare_to_state(item_id: int, other_item_id: int) -> Dictionary:
 	return {"compare_to": source_content_compare_to_state(item_id, other_item_id)["compare_to"]}
 
+# PayloadSeq.isEmpty() (N2609, PayloadSeq.java:14-16):
+#     public boolean isEmpty(){
+#         return total == 0;
+# A pure comparison on the precomputed total: true exactly when the
+# sequence holds no payload amounts. First of the nine N2609
+# bundled PayloadSeq/ItemSeq read methods, in Java order isEmpty (14)
+# -> any (18).
+# TRAP (bool, not int): the result is a real bool (TYPE_BOOL), and
+# the empty branch is total == 0, never a null check.
+static func source_payload_seq_is_empty_state(total: int) -> Dictionary:
+	return {"is_empty": total == 0}
+
+# PayloadSeq.any() (N2609, PayloadSeq.java:18-20):
+#     public boolean any(){
+#         return total > 0;
+# A pure comparison on the precomputed total: the complement of
+# isEmpty -- true exactly when the sequence holds any payload amount.
+# Second of the nine N2609 bundled methods, in Java order any (18)
+# -> get (66).
+# TRAP (bool, not int): the result is a real bool (TYPE_BOOL), and
+# any() is the complement of isEmpty() -- total > 0, never total != 0
+# on a possibly-negative total (the total can only go negative through
+# a short remove, which add() still records).
+static func source_payload_seq_any_state(total: int) -> Dictionary:
+	return {"any": total > 0}
+
+# PayloadSeq.get(UnlockableContent) (N2609, PayloadSeq.java:66-68):
+#     public int get(UnlockableContent block){
+#         return payloads.get(block);
+# A pure Dictionary read: the amount held for the content, 0 when
+# absent (ObjectIntMap.get returns 0 for a missing key). Third of the
+# nine N2609 bundled methods, in Java order get (66) -> contains (74).
+# The callee for the three contains methods below -- the get >= amount
+# logic lives in exactly one place.
+# TRAP (absent reads 0, not null): ObjectIntMap.get returns 0 for a
+# missing key, so the absent branch is the int 0 -- the proof pins it.
+static func source_payload_seq_get_state(payloads: Dictionary, block_name: String) -> Dictionary:
+	return {"amount": payloads.get(block_name, 0)}
+
+# PayloadSeq.contains(UnlockableContent, int) (N2609, PayloadSeq.java:74-76):
+#     public boolean contains(UnlockableContent block, int amount){
+#         return get(block) >= amount;
+# A pure delegate into the get callee above: the stored amount -- 0
+# when absent -- compared with >= against the threshold. Fourth of
+# the nine N2609 bundled methods, in Java order contains (74) ->
+# contains (78). Twin-register: the body literal is an exact_expr of
+# N2129 (evidence only for ConsumePayloadDynamic.efficiency); N2129
+# is the original owner.
+# TRAP (>=, not >): holding exactly the requested amount passes, and
+# the absent branch reads 0 through the get callee -- the proof pins
+# the exact-amount boundary and the absent branch.
+static func source_payload_seq_contains_state(payloads: Dictionary, block_name: String, amount: int) -> Dictionary:
+	return {"contains": source_payload_seq_get_state(payloads, block_name)["amount"] >= amount}
+
+# PayloadSeq.contains(UnlockableContent) (N2609, PayloadSeq.java:78-80):
+#     public boolean contains(UnlockableContent block){
+#         return get(block) >= 1;
+# A pure delegate into the get callee above with the threshold fixed
+# at 1: the one-argument contains is the A4.4 comparison with amount
+# = 1. Fifth of the nine N2609 bundled methods, in Java order
+# contains (78) -> contains (82).
+# TRAP (>= 1, not >= 0): a present content with amount 0 is false --
+# the threshold is 1, so presence means a positive amount.
+static func source_payload_seq_contains_block_state(payloads: Dictionary, block_name: String) -> Dictionary:
+	return {"contains": source_payload_seq_get_state(payloads, block_name)["amount"] >= 1}
+
+# PayloadSeq.contains(PayloadStack) (N2609, PayloadSeq.java:82-84):
+#     public boolean contains(PayloadStack stack){
+#         return get(stack.item) >= stack.amount;
+# A pure delegate into the get callee above with the stack item and
+# amount unpacked from the stack Dictionary (the N2585 stack model:
+# item name + amount int). Sixth of the nine N2609 bundled methods,
+# in Java order contains (82) -> ItemSeq has (79).
+# TRAP (stack Dictionary): the stack is a Dictionary (item name +
+# amount, the N2585 model); a missing item reads as "" and a missing
+# amount reads as 0.
+static func source_payload_seq_contains_stack_state(payloads: Dictionary, stack: Dictionary) -> Dictionary:
+	return {"contains": source_payload_seq_get_state(payloads, str(stack.get("item", "")))["amount"] >= int(stack.get("amount", 0))}
+
+# ItemSeq.has(Item) (N2609, ItemSeq.java:79-81):
+#     public boolean has(Item item){
+#         return values[item.id] > 0;
+# A pure Array read: the stored amount for the item id, compared with
+# > 0. Seventh of the nine N2609 bundled methods, in Java order
+# has (79) -> has (92).
+# TRAP (index by item id): values is indexed by the precomputed item
+# id -- the frame guarantees a valid id, as Java would throw on an
+# out-of-range id too.
+static func source_item_seq_has_state(values: Array, item_id: int) -> Dictionary:
+	return {"has": values[item_id] > 0}
+
+# ItemSeq.has(Item, int) (N2609, ItemSeq.java:92-94):
+#     public boolean has(Item item, int amount){
+#         return values[item.id] >= amount;
+# A pure Array read with a threshold: the stored amount for the item
+# id, compared with >=. Eighth of the nine N2609 bundled methods, in
+# Java order has (92) -> get (96).
+# TRAP (>=, not >): holding exactly the requested amount passes --
+# the proof pins the exact-amount boundary.
+static func source_item_seq_has_amount_state(values: Array, item_id: int, amount: int) -> Dictionary:
+	return {"has": values[item_id] >= amount}
+
+# ItemSeq.get(Item) (N2609, ItemSeq.java:96-98):
+#     public int get(Item item){
+#         return values[item.id];
+# A pure Array read: the stored amount for the item id (0 when nothing
+# is held -- the array is zero-filled). Ninth of the nine N2609
+# bundled methods, in Java order get (96) -> the N2608 Planet family.
+# TRAP (zero-filled): the values array is zero-filled, so an item
+# with nothing held reads 0 -- never null, never an error.
+static func source_item_seq_get_state(values: Array, item_id: int) -> Dictionary:
+	return {"amount": values[item_id]}
+
 # Planet.getStartSector() (N2608, Planet.java:287-289):
 #     public @Nullable Sector getStartSector(){
 #         return sectors.size == 0 ? null : sectors.get(startSector);

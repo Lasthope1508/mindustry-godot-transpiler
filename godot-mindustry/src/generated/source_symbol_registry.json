@@ -200678,6 +200678,438 @@
         "test_reference_graph_and_actual_c08_unit_type_shield_color"
       ],
       "runtime_proof": "/root/C08UnitTypeShieldColorProof"
+    },
+    "source_payload_seq_is_empty_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state",
+      "godot_symbol": "source_payload_seq_is_empty_state_input.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.isEmpty()",
+      "java_expr": "    private int total;",
+      "rule": "The running total of all payload amounts in the sequence (PayloadSeq.java:12, `private int total;`): the field the frame carries as a real int -- the live PayloadSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_is_empty_registration",
+        "test_all_c08_payload_seq_is_empty_input_evidence_is_exact",
+        "test_payload_seq_is_empty_state",
+        "test_reference_graph_and_actual_c08_payload_seq_is_empty"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqIsEmptyProof"
+    },
+    "source_payload_seq_is_empty_state_result.is_empty": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state",
+      "godot_symbol": "source_payload_seq_is_empty_state_result.is_empty",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.isEmpty()",
+      "java_expr": "        return total == 0;",
+      "rule": "Whether the sequence holds nothing (PayloadSeq.java:14-16, `return total == 0;`): true exactly when the precomputed total is 0 -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_payload_seq_is_empty_registration",
+        "test_all_c08_payload_seq_is_empty_input_evidence_is_exact",
+        "test_payload_seq_is_empty_state",
+        "test_reference_graph_and_actual_c08_payload_seq_is_empty"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqIsEmptyProof"
+    },
+    "source_payload_seq_any_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_any_state",
+      "godot_symbol": "source_payload_seq_any_state_input.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.any()",
+      "java_expr": "    private int total;",
+      "rule": "The running total of all payload amounts in the sequence (PayloadSeq.java:12, `private int total;`): the field the frame carries as a real int -- the live PayloadSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_any_registration",
+        "test_all_c08_payload_seq_any_input_evidence_is_exact",
+        "test_payload_seq_any_state",
+        "test_reference_graph_and_actual_c08_payload_seq_any"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAnyProof"
+    },
+    "source_payload_seq_any_state_result.any": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_any_state",
+      "godot_symbol": "source_payload_seq_any_state_result.any",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.any()",
+      "java_expr": "        return total > 0;",
+      "rule": "Whether the sequence holds anything (PayloadSeq.java:18-20, `return total > 0;`): true exactly when the precomputed total is positive -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_payload_seq_any_registration",
+        "test_all_c08_payload_seq_any_input_evidence_is_exact",
+        "test_payload_seq_any_state",
+        "test_reference_graph_and_actual_c08_payload_seq_any"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAnyProof"
+    },
+    "source_payload_seq_get_state_input.payloads": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_get_state",
+      "godot_symbol": "source_payload_seq_get_state_input.payloads",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.get(UnlockableContent)",
+      "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+      "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model, name keys like the N2129 assembler frame) -- the live ObjectIntMap is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_get_registration",
+        "test_all_c08_payload_seq_get_input_evidence_is_exact",
+        "test_payload_seq_get_state",
+        "test_reference_graph_and_actual_c08_payload_seq_get"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqGetProof"
+    },
+    "source_payload_seq_get_state_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_get_state",
+      "godot_symbol": "source_payload_seq_get_state_input.block_name",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.get(UnlockableContent)",
+      "java_expr": "    public int get(UnlockableContent block){",
+      "rule": "The content whose amount is read (PayloadSeq.java:66, the parameter `block` of get(UnlockableContent)): the content name String, passed through untouched -- the frame model of the UnlockableContent key.",
+      "tests": [
+        "test_c08_payload_seq_get_registration",
+        "test_all_c08_payload_seq_get_input_evidence_is_exact",
+        "test_payload_seq_get_state",
+        "test_reference_graph_and_actual_c08_payload_seq_get"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqGetProof"
+    },
+    "source_payload_seq_get_state_result.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_get_state",
+      "godot_symbol": "source_payload_seq_get_state_result.amount",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.get(UnlockableContent)",
+      "java_expr": "        return payloads.get(block);",
+      "rule": "The amount held for the content (PayloadSeq.java:66-68, `return payloads.get(block);`): the stored amount, or 0 when the content is absent -- ObjectIntMap.get returns 0 for a missing key, so the absent branch is 0, never null -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_payload_seq_get_registration",
+        "test_all_c08_payload_seq_get_input_evidence_is_exact",
+        "test_payload_seq_get_state",
+        "test_reference_graph_and_actual_c08_payload_seq_get"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqGetProof"
+    },
+    "source_payload_seq_contains_state_input.payloads": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_state",
+      "godot_symbol": "source_payload_seq_contains_state_input.payloads",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent, int)",
+      "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+      "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model) -- the live ObjectIntMap is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_contains_registration",
+        "test_all_c08_payload_seq_contains_input_evidence_is_exact",
+        "test_payload_seq_contains_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsProof"
+    },
+    "source_payload_seq_contains_state_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_state",
+      "godot_symbol": "source_payload_seq_contains_state_input.block_name",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent, int)",
+      "java_expr": "    public boolean contains(UnlockableContent block, int amount){",
+      "rule": "The content whose amount is checked (PayloadSeq.java:74, the parameter `block` of contains(UnlockableContent, int)): the content name String, passed through untouched to the get callee.",
+      "tests": [
+        "test_c08_payload_seq_contains_registration",
+        "test_all_c08_payload_seq_contains_input_evidence_is_exact",
+        "test_payload_seq_contains_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsProof"
+    },
+    "source_payload_seq_contains_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_state",
+      "godot_symbol": "source_payload_seq_contains_state_input.amount",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent, int)",
+      "java_expr": "    public boolean contains(UnlockableContent block, int amount){",
+      "rule": "The amount that must be held (PayloadSeq.java:74, the parameter `amount` of contains(UnlockableContent, int)): the threshold the stored amount is compared against -- no clamping, the comparison is a plain >=.",
+      "tests": [
+        "test_c08_payload_seq_contains_registration",
+        "test_all_c08_payload_seq_contains_input_evidence_is_exact",
+        "test_payload_seq_contains_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsProof"
+    },
+    "source_payload_seq_contains_state_result.contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_state",
+      "godot_symbol": "source_payload_seq_contains_state_result.contains",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent, int)",
+      "java_expr": "        return get(block) >= amount;",
+      "rule": "Whether at least the requested amount is held (PayloadSeq.java:74-76, `return get(block) >= amount;`): the get callee (A4.3) returns 0 for an absent content, so an absent content fails any positive threshold -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_payload_seq_contains_registration",
+        "test_all_c08_payload_seq_contains_input_evidence_is_exact",
+        "test_payload_seq_contains_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsProof"
+    },
+    "source_payload_seq_contains_block_state_input.payloads": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state",
+      "godot_symbol": "source_payload_seq_contains_block_state_input.payloads",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent)",
+      "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+      "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model) -- the live ObjectIntMap is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_contains_block_registration",
+        "test_all_c08_payload_seq_contains_block_input_evidence_is_exact",
+        "test_payload_seq_contains_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsBlockProof"
+    },
+    "source_payload_seq_contains_block_state_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state",
+      "godot_symbol": "source_payload_seq_contains_block_state_input.block_name",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent)",
+      "java_expr": "    public boolean contains(UnlockableContent block){",
+      "rule": "The content whose presence is checked (PayloadSeq.java:78, the parameter `block` of contains(UnlockableContent)): the content name String, passed through untouched to the get callee.",
+      "tests": [
+        "test_c08_payload_seq_contains_block_registration",
+        "test_all_c08_payload_seq_contains_block_input_evidence_is_exact",
+        "test_payload_seq_contains_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsBlockProof"
+    },
+    "source_payload_seq_contains_block_state_result.contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state",
+      "godot_symbol": "source_payload_seq_contains_block_state_result.contains",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent)",
+      "java_expr": "        return get(block) >= 1;",
+      "rule": "Whether any of the content is held (PayloadSeq.java:78-80, `return get(block) >= 1;`): the get callee (A4.3) returns 0 for an absent content, so an absent content is false and a present content with amount 0 is false too -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_payload_seq_contains_block_registration",
+        "test_all_c08_payload_seq_contains_block_input_evidence_is_exact",
+        "test_payload_seq_contains_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsBlockProof"
+    },
+    "source_payload_seq_contains_stack_state_input.payloads": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state",
+      "godot_symbol": "source_payload_seq_contains_stack_state_input.payloads",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(PayloadStack)",
+      "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+      "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model) -- the live ObjectIntMap is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_contains_stack_registration",
+        "test_all_c08_payload_seq_contains_stack_input_evidence_is_exact",
+        "test_payload_seq_contains_stack_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_stack"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsStackProof"
+    },
+    "source_payload_seq_contains_stack_state_input.stack": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state",
+      "godot_symbol": "source_payload_seq_contains_stack_state_input.stack",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(PayloadStack)",
+      "java_expr": "    public boolean contains(PayloadStack stack){",
+      "rule": "The required stack (PayloadSeq.java:82, the parameter `stack` of contains(PayloadStack)): a Dictionary with the `item` content name and the `amount` threshold (the N2585 stack model) -- the live PayloadStack is never carried into the frame; a missing item reads as \"\" and a missing amount reads as 0.",
+      "tests": [
+        "test_c08_payload_seq_contains_stack_registration",
+        "test_all_c08_payload_seq_contains_stack_input_evidence_is_exact",
+        "test_payload_seq_contains_stack_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_stack"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsStackProof"
+    },
+    "source_payload_seq_contains_stack_state_result.contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state",
+      "godot_symbol": "source_payload_seq_contains_stack_state_result.contains",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(PayloadStack)",
+      "java_expr": "        return get(stack.item) >= stack.amount;",
+      "rule": "Whether the stack requirement is met (PayloadSeq.java:82-84, `return get(stack.item) >= stack.amount;`): the stored amount for the stack item -- 0 when absent -- compared with >= against the stack amount -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_payload_seq_contains_stack_registration",
+        "test_all_c08_payload_seq_contains_stack_input_evidence_is_exact",
+        "test_payload_seq_contains_stack_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_stack"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsStackProof"
+    },
+    "source_item_seq_has_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_state",
+      "godot_symbol": "source_item_seq_has_state_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_has_registration",
+        "test_all_c08_item_seq_has_input_evidence_is_exact",
+        "test_item_seq_has_state",
+        "test_reference_graph_and_actual_c08_item_seq_has"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasProof"
+    },
+    "source_item_seq_has_state_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_state",
+      "godot_symbol": "source_item_seq_has_state_input.item_id",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item)",
+      "java_expr": "    public boolean has(Item item){",
+      "rule": "The item id to check (ItemSeq.java:79, the parameter `item` of has(Item), read as item.id): the index into the values array -- the frame takes the precomputed id, never the live Item.",
+      "tests": [
+        "test_c08_item_seq_has_registration",
+        "test_all_c08_item_seq_has_input_evidence_is_exact",
+        "test_item_seq_has_state",
+        "test_reference_graph_and_actual_c08_item_seq_has"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasProof"
+    },
+    "source_item_seq_has_state_result.has": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_state",
+      "godot_symbol": "source_item_seq_has_state_result.has",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item)",
+      "java_expr": "        return values[item.id] > 0;",
+      "rule": "Whether any of the item is held (ItemSeq.java:79-81, `return values[item.id] > 0;`): true exactly when the stored amount for the item id is positive -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_item_seq_has_registration",
+        "test_all_c08_item_seq_has_input_evidence_is_exact",
+        "test_item_seq_has_state",
+        "test_reference_graph_and_actual_c08_item_seq_has"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasProof"
+    },
+    "source_item_seq_has_amount_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state",
+      "godot_symbol": "source_item_seq_has_amount_state_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item, int)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_has_amount_registration",
+        "test_all_c08_item_seq_has_amount_input_evidence_is_exact",
+        "test_item_seq_has_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasAmountProof"
+    },
+    "source_item_seq_has_amount_state_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state",
+      "godot_symbol": "source_item_seq_has_amount_state_input.item_id",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item, int)",
+      "java_expr": "    public boolean has(Item item, int amount){",
+      "rule": "The item id to check (ItemSeq.java:92, the parameter `item` of has(Item, int), read as item.id): the index into the values array -- the frame takes the precomputed id, never the live Item.",
+      "tests": [
+        "test_c08_item_seq_has_amount_registration",
+        "test_all_c08_item_seq_has_amount_input_evidence_is_exact",
+        "test_item_seq_has_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasAmountProof"
+    },
+    "source_item_seq_has_amount_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state",
+      "godot_symbol": "source_item_seq_has_amount_state_input.amount",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item, int)",
+      "java_expr": "    public boolean has(Item item, int amount){",
+      "rule": "The amount that must be held (ItemSeq.java:92, the parameter `amount` of has(Item, int)): the threshold the stored amount is compared against -- no clamping, the comparison is a plain >=.",
+      "tests": [
+        "test_c08_item_seq_has_amount_registration",
+        "test_all_c08_item_seq_has_amount_input_evidence_is_exact",
+        "test_item_seq_has_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasAmountProof"
+    },
+    "source_item_seq_has_amount_state_result.has": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state",
+      "godot_symbol": "source_item_seq_has_amount_state_result.has",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item, int)",
+      "java_expr": "        return values[item.id] >= amount;",
+      "rule": "Whether at least the requested amount is held (ItemSeq.java:92-94, `return values[item.id] >= amount;`): the stored amount for the item id compared with >= against the threshold -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_item_seq_has_amount_registration",
+        "test_all_c08_item_seq_has_amount_input_evidence_is_exact",
+        "test_item_seq_has_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasAmountProof"
+    },
+    "source_item_seq_get_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_get_state",
+      "godot_symbol": "source_item_seq_get_state_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.get(Item)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_get_registration",
+        "test_all_c08_item_seq_get_input_evidence_is_exact",
+        "test_item_seq_get_state",
+        "test_reference_graph_and_actual_c08_item_seq_get"
+      ],
+      "runtime_proof": "/root/C08ItemSeqGetProof"
+    },
+    "source_item_seq_get_state_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_get_state",
+      "godot_symbol": "source_item_seq_get_state_input.item_id",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.get(Item)",
+      "java_expr": "    public int get(Item item){",
+      "rule": "The item id to read (ItemSeq.java:96, the parameter `item` of get(Item), read as item.id): the index into the values array -- the frame takes the precomputed id, never the live Item.",
+      "tests": [
+        "test_c08_item_seq_get_registration",
+        "test_all_c08_item_seq_get_input_evidence_is_exact",
+        "test_item_seq_get_state",
+        "test_reference_graph_and_actual_c08_item_seq_get"
+      ],
+      "runtime_proof": "/root/C08ItemSeqGetProof"
+    },
+    "source_item_seq_get_state_result.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_get_state",
+      "godot_symbol": "source_item_seq_get_state_result.amount",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.get(Item)",
+      "java_expr": "        return values[item.id];",
+      "rule": "The amount held for the item (ItemSeq.java:96-98, `return values[item.id];`): the stored amount for the item id, 0 when nothing is held (the array is zero-filled) -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_item_seq_get_registration",
+        "test_all_c08_item_seq_get_input_evidence_is_exact",
+        "test_item_seq_get_state",
+        "test_reference_graph_and_actual_c08_item_seq_get"
+      ],
+      "runtime_proof": "/root/C08ItemSeqGetProof"
     }
   },
   "version": 1

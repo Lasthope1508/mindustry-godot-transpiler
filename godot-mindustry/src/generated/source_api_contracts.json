@@ -89684,6 +89684,426 @@
       ],
       "runtime_proof": "/root/C08PlanetGetStartSectorProof; /root/C08PlanetGetLightNormalProof; /root/C08SectorGetLightProof; /root/C08SectorGetSizeProof; /root/C08SectorToStringProof; /root/C08SectorRectProjectProof; /root/C08UnitTypeNeedsBodyOutlineProof; /root/C08UnitTypeShieldColorProof",
       "rule": "Source-backed Planet.getStartSector()/Planet.getLightNormal()/Sector.getLight()/Sector.getSize()/Sector.toString()/SectorRect.project(float, float)/UnitType.needsBodyOutline()/UnitType.shieldColor(Unit) state from Planet.java/Sector.java/UnitType.java (N2608 bundled)."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.isEmpty()",
+      "params": [
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_is_empty_state_input.total"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_empty"
+      ],
+      "tests": [
+        "test_c08_payload_seq_is_empty_registration",
+        "test_all_c08_payload_seq_is_empty_input_evidence_is_exact",
+        "test_payload_seq_is_empty_state",
+        "test_reference_graph_and_actual_c08_payload_seq_is_empty"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqIsEmptyProof",
+      "rule": "Source-backed PayloadSeq.isEmpty() state from PayloadSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_any_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.any()",
+      "params": [
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_any_state_input.total"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "any"
+      ],
+      "tests": [
+        "test_c08_payload_seq_any_registration",
+        "test_all_c08_payload_seq_any_input_evidence_is_exact",
+        "test_payload_seq_any_state",
+        "test_reference_graph_and_actual_c08_payload_seq_any"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAnyProof",
+      "rule": "Source-backed PayloadSeq.any() state from PayloadSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_get_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.get(UnlockableContent)",
+      "params": [
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_get_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_get_state_input.block_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "amount"
+      ],
+      "tests": [
+        "test_c08_payload_seq_get_registration",
+        "test_all_c08_payload_seq_get_input_evidence_is_exact",
+        "test_payload_seq_get_state",
+        "test_reference_graph_and_actual_c08_payload_seq_get"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqGetProof",
+      "rule": "Source-backed PayloadSeq.get(UnlockableContent) state from PayloadSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_contains_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.contains(UnlockableContent, int)",
+      "params": [
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_contains_state_input.block_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_seq_contains_state_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contains"
+      ],
+      "tests": [
+        "test_c08_payload_seq_contains_registration",
+        "test_all_c08_payload_seq_contains_input_evidence_is_exact",
+        "test_payload_seq_contains_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsProof",
+      "rule": "Source-backed PayloadSeq.contains(UnlockableContent, int) state from PayloadSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.contains(UnlockableContent)",
+      "params": [
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_block_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_contains_block_state_input.block_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contains"
+      ],
+      "tests": [
+        "test_c08_payload_seq_contains_block_registration",
+        "test_all_c08_payload_seq_contains_block_input_evidence_is_exact",
+        "test_payload_seq_contains_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsBlockProof",
+      "rule": "Source-backed PayloadSeq.contains(UnlockableContent) state from PayloadSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.contains(PayloadStack)",
+      "params": [
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_stack_state_input.payloads"
+        },
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_stack_state_input.stack"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contains"
+      ],
+      "tests": [
+        "test_c08_payload_seq_contains_stack_registration",
+        "test_all_c08_payload_seq_contains_stack_input_evidence_is_exact",
+        "test_payload_seq_contains_stack_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_stack"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsStackProof",
+      "rule": "Source-backed PayloadSeq.contains(PayloadStack) state from PayloadSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_has_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.has(Item)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_has_state_input.item_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has"
+      ],
+      "tests": [
+        "test_c08_item_seq_has_registration",
+        "test_all_c08_item_seq_has_input_evidence_is_exact",
+        "test_item_seq_has_state",
+        "test_reference_graph_and_actual_c08_item_seq_has"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasProof",
+      "rule": "Source-backed ItemSeq.has(Item) state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.has(Item, int)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_amount_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_has_amount_state_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_seq_has_amount_state_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has"
+      ],
+      "tests": [
+        "test_c08_item_seq_has_amount_registration",
+        "test_all_c08_item_seq_has_amount_input_evidence_is_exact",
+        "test_item_seq_has_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasAmountProof",
+      "rule": "Source-backed ItemSeq.has(Item, int) state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_get_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.get(Item)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_get_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_get_state_input.item_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "amount"
+      ],
+      "tests": [
+        "test_c08_item_seq_get_registration",
+        "test_all_c08_item_seq_get_input_evidence_is_exact",
+        "test_item_seq_get_state",
+        "test_reference_graph_and_actual_c08_item_seq_get"
+      ],
+      "runtime_proof": "/root/C08ItemSeqGetProof",
+      "rule": "Source-backed ItemSeq.get(Item) state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state; SourceContentRegistryRuntimeState.source_payload_seq_any_state; SourceContentRegistryRuntimeState.source_payload_seq_get_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state; SourceContentRegistryRuntimeState.source_item_seq_has_state; SourceContentRegistryRuntimeState.source_item_seq_has_amount_state; SourceContentRegistryRuntimeState.source_item_seq_get_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java; core/src/mindustry/type/ItemSeq.java",
+      "source_method": "PayloadSeq.isEmpty(); PayloadSeq.any(); PayloadSeq.get(UnlockableContent); PayloadSeq.contains(UnlockableContent, int); PayloadSeq.contains(UnlockableContent); PayloadSeq.contains(PayloadStack); ItemSeq.has(Item); ItemSeq.has(Item, int); ItemSeq.get(Item)",
+      "params": [
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_is_empty_state_input.total"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_any_state_input.total"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_get_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_get_state_input.block_name"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_contains_state_input.block_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_seq_contains_state_input.amount"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_block_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_contains_block_state_input.block_name"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_stack_state_input.payloads"
+        },
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_stack_state_input.stack"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_has_state_input.item_id"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_amount_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_has_amount_state_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_seq_has_amount_state_input.amount"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_get_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_get_state_input.item_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_empty",
+        "any",
+        "amount",
+        "contains",
+        "contains",
+        "contains",
+        "has",
+        "has",
+        "amount"
+      ],
+      "tests": [
+        "test_c08_payload_seq_is_empty_registration",
+        "test_all_c08_payload_seq_is_empty_input_evidence_is_exact",
+        "test_payload_seq_is_empty_state",
+        "test_reference_graph_and_actual_c08_payload_seq_is_empty",
+        "test_c08_payload_seq_any_registration",
+        "test_all_c08_payload_seq_any_input_evidence_is_exact",
+        "test_payload_seq_any_state",
+        "test_reference_graph_and_actual_c08_payload_seq_any",
+        "test_c08_payload_seq_get_registration",
+        "test_all_c08_payload_seq_get_input_evidence_is_exact",
+        "test_payload_seq_get_state",
+        "test_reference_graph_and_actual_c08_payload_seq_get",
+        "test_c08_payload_seq_contains_registration",
+        "test_all_c08_payload_seq_contains_input_evidence_is_exact",
+        "test_payload_seq_contains_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains",
+        "test_c08_payload_seq_contains_block_registration",
+        "test_all_c08_payload_seq_contains_block_input_evidence_is_exact",
+        "test_payload_seq_contains_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_block",
+        "test_c08_payload_seq_contains_stack_registration",
+        "test_all_c08_payload_seq_contains_stack_input_evidence_is_exact",
+        "test_payload_seq_contains_stack_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_stack",
+        "test_c08_item_seq_has_registration",
+        "test_all_c08_item_seq_has_input_evidence_is_exact",
+        "test_item_seq_has_state",
+        "test_reference_graph_and_actual_c08_item_seq_has",
+        "test_c08_item_seq_has_amount_registration",
+        "test_all_c08_item_seq_has_amount_input_evidence_is_exact",
+        "test_item_seq_has_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_amount",
+        "test_c08_item_seq_get_registration",
+        "test_all_c08_item_seq_get_input_evidence_is_exact",
+        "test_item_seq_get_state",
+        "test_reference_graph_and_actual_c08_item_seq_get"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqIsEmptyProof; /root/C08PayloadSeqAnyProof; /root/C08PayloadSeqGetProof; /root/C08PayloadSeqContainsProof; /root/C08PayloadSeqContainsBlockProof; /root/C08PayloadSeqContainsStackProof; /root/C08ItemSeqHasProof; /root/C08ItemSeqHasAmountProof; /root/C08ItemSeqGetProof",
+      "rule": "Source-backed PayloadSeq.isEmpty()/PayloadSeq.any()/PayloadSeq.get(UnlockableContent)/PayloadSeq.contains(UnlockableContent, int)/PayloadSeq.contains(UnlockableContent)/PayloadSeq.contains(PayloadStack)/ItemSeq.has(Item)/ItemSeq.has(Item, int)/ItemSeq.get(Item) state from PayloadSeq.java/ItemSeq.java (N2609 bundled)."
     }
   },
   "policy": {
