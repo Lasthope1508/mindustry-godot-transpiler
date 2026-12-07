@@ -198871,6 +198871,102 @@
       "runtime_proof": "/root/C08BuildPlanGeneratedGetxyProof",
       "rule": "Zero source arguments; exactly one virtual self.java_method_drawy_10() call on the current receiver. Preserve inherited one-axis overrides and source float result; no allocation, snapshot helper, formula duplication or new rounding."
     },
+    "source_perf_counter_raw_value_ms_state_input.raw_mean_ns": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_raw_value_ms_state",
+      "godot_symbol": "source_perf_counter_raw_value_ms_state_input.raw_mean_ns",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.rawValueMs()",
+      "java_expr": "        return mean.rawMean() / Time.nanosPerMilli;",
+      "rule": "The precomputed WindowedMean.rawMean() value in nanoseconds (PerfCounter.java:50, `return mean.rawMean() / Time.nanosPerMilli;` -- the only PerfCounter.java line mentioning rawMean()): the frame model of the mean field, since Java passes the live WindowedMean; the GD function divides it by 1000000.0.",
+      "tests": [
+        "test_c08_perf_counter_raw_value_ms_registration",
+        "test_all_c08_perf_counter_raw_value_ms_input_evidence_is_exact",
+        "test_perf_counter_raw_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_raw_value_ms"
+      ],
+      "runtime_proof": "/root/C08PerfCounterRawValueMsProof"
+    },
+    "source_perf_counter_raw_value_ms_state_result.raw_value_ms": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_raw_value_ms_state",
+      "godot_symbol": "source_perf_counter_raw_value_ms_state_result.raw_value_ms",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.rawValueMs()",
+      "java_expr": "        return mean.rawMean() / Time.nanosPerMilli;",
+      "rule": "The raw mean in milliseconds (PerfCounter.java:49-51, `return mean.rawMean() / Time.nanosPerMilli;`): the input divided by 1000000.0 -- a real float (TYPE_FLOAT), not int.",
+      "tests": [
+        "test_c08_perf_counter_raw_value_ms_registration",
+        "test_all_c08_perf_counter_raw_value_ms_input_evidence_is_exact",
+        "test_perf_counter_raw_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_raw_value_ms"
+      ],
+      "runtime_proof": "/root/C08PerfCounterRawValueMsProof"
+    },
+    "source_perf_counter_raw_value_ns_state_input.raw_mean_ns": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_raw_value_ns_state",
+      "godot_symbol": "source_perf_counter_raw_value_ns_state_input.raw_mean_ns",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.rawValueNs()",
+      "java_expr": "        return (long)mean.rawMean();",
+      "rule": "The precomputed WindowedMean.rawMean() value in nanoseconds (PerfCounter.java:54, `return (long)mean.rawMean();` -- the only PerfCounter.java line mentioning rawMean() besides the rawValueMs return): the frame model of the mean field, since Java passes the live WindowedMean; the GD function truncates it with int().",
+      "tests": [
+        "test_c08_perf_counter_raw_value_ns_registration",
+        "test_all_c08_perf_counter_raw_value_ns_input_evidence_is_exact",
+        "test_perf_counter_raw_value_ns_state",
+        "test_reference_graph_and_actual_c08_perf_counter_raw_value_ns"
+      ],
+      "runtime_proof": "/root/C08PerfCounterRawValueNsProof"
+    },
+    "source_perf_counter_raw_value_ns_state_result.raw_value_ns": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_raw_value_ns_state",
+      "godot_symbol": "source_perf_counter_raw_value_ns_state_result.raw_value_ns",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.rawValueNs()",
+      "java_expr": "        return (long)mean.rawMean();",
+      "rule": "The raw mean in nanoseconds, truncated toward zero (PerfCounter.java:53-55, `return (long)mean.rawMean();`): the input truncated with int() -- a real int (TYPE_INT), not float.",
+      "tests": [
+        "test_c08_perf_counter_raw_value_ns_registration",
+        "test_all_c08_perf_counter_raw_value_ns_input_evidence_is_exact",
+        "test_perf_counter_raw_value_ns_state",
+        "test_reference_graph_and_actual_c08_perf_counter_raw_value_ns"
+      ],
+      "runtime_proof": "/root/C08PerfCounterRawValueNsProof"
+    },
+    "source_world_is_invalid_map_state_input.invalid_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_is_invalid_map_state",
+      "godot_symbol": "source_world_is_invalid_map_state_input.invalid_map",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.isInvalidMap()",
+      "java_expr": "    private boolean generating, invalidMap;",
+      "rule": "Whether the loaded map is invalid (World.java:37, `private boolean generating, invalidMap;`): the precomputed bool presence of the invalidMap field -- the frame model of the private field, since Java allows it to be read only through the accessor; the GD function returns it unchanged.",
+      "tests": [
+        "test_c08_world_is_invalid_map_registration",
+        "test_all_c08_world_is_invalid_map_input_evidence_is_exact",
+        "test_world_is_invalid_map_state",
+        "test_reference_graph_and_actual_c08_world_is_invalid_map"
+      ],
+      "runtime_proof": "/root/C08WorldIsInvalidMapProof"
+    },
+    "source_world_is_invalid_map_state_result.is_invalid_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_is_invalid_map_state",
+      "godot_symbol": "source_world_is_invalid_map_state_result.is_invalid_map",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.isInvalidMap()",
+      "java_expr": "        return invalidMap;",
+      "rule": "Whether the loaded map is invalid (World.java:60-62, `return invalidMap;`): the invalid_map input itself -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_world_is_invalid_map_registration",
+        "test_all_c08_world_is_invalid_map_input_evidence_is_exact",
+        "test_world_is_invalid_map_state",
+        "test_reference_graph_and_actual_c08_world_is_invalid_map"
+      ],
+      "runtime_proof": "/root/C08WorldIsInvalidMapProof"
+    },
     "source_l_var_receiver.name": {
       "status": "source-backed",
       "source_slice": "N3014",

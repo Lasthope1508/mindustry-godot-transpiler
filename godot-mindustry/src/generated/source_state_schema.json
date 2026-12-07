@@ -271767,6 +271767,120 @@
       "runtime_proof": "/root/C08UnlockableContentShowUnlockProof",
       "rule": "Source-backed UnlockableContent.showUnlock() state from UnlockableContent.java."
     },
+    "source_perf_counter_raw_value_ms_state_input": {
+      "status": "active",
+      "owner": "SourcePerfCounterState.source_perf_counter_raw_value_ms_state",
+      "source_slice": "N2600",
+      "keys": {
+        "raw_mean_ns": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        return mean.rawMean() / Time.nanosPerMilli;",
+          "rule": "The precomputed WindowedMean.rawMean() value in nanoseconds (PerfCounter.java:50, `return mean.rawMean() / Time.nanosPerMilli;` -- the only PerfCounter.java line mentioning rawMean()): the frame model of the mean field, since Java passes the live WindowedMean; the GD function divides it by 1000000.0.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_raw_value_ms_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PerfCounterRawValueMsProof",
+      "rule": "Source-backed PerfCounter.rawValueMs() state from PerfCounter.java."
+    },
+    "source_perf_counter_raw_value_ms_state_result": {
+      "status": "active",
+      "owner": "SourcePerfCounterState.source_perf_counter_raw_value_ms_state",
+      "source_slice": "N2600",
+      "keys": {
+        "raw_value_ms": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        return mean.rawMean() / Time.nanosPerMilli;",
+          "rule": "The raw mean in milliseconds (PerfCounter.java:49-51, `return mean.rawMean() / Time.nanosPerMilli;`): the input divided by 1000000.0 -- a real float (TYPE_FLOAT), not int.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_raw_value_ms_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PerfCounterRawValueMsProof",
+      "rule": "Source-backed PerfCounter.rawValueMs() state from PerfCounter.java."
+    },
+    "source_perf_counter_raw_value_ns_state_input": {
+      "status": "active",
+      "owner": "SourcePerfCounterState.source_perf_counter_raw_value_ns_state",
+      "source_slice": "N2600",
+      "keys": {
+        "raw_mean_ns": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        return (long)mean.rawMean();",
+          "rule": "The precomputed WindowedMean.rawMean() value in nanoseconds (PerfCounter.java:54, `return (long)mean.rawMean();` -- the only PerfCounter.java line mentioning rawMean() besides the rawValueMs return): the frame model of the mean field, since Java passes the live WindowedMean; the GD function truncates it with int().",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_raw_value_ns_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PerfCounterRawValueNsProof",
+      "rule": "Source-backed PerfCounter.rawValueNs() state from PerfCounter.java."
+    },
+    "source_perf_counter_raw_value_ns_state_result": {
+      "status": "active",
+      "owner": "SourcePerfCounterState.source_perf_counter_raw_value_ns_state",
+      "source_slice": "N2600",
+      "keys": {
+        "raw_value_ns": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        return (long)mean.rawMean();",
+          "rule": "The raw mean in nanoseconds, truncated toward zero (PerfCounter.java:53-55, `return (long)mean.rawMean();`): the input truncated with int() -- a real int (TYPE_INT), not float.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_raw_value_ns_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PerfCounterRawValueNsProof",
+      "rule": "Source-backed PerfCounter.rawValueNs() state from PerfCounter.java."
+    },
+    "source_world_is_invalid_map_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_is_invalid_map_state",
+      "source_slice": "N2600",
+      "keys": {
+        "invalid_map": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    private boolean generating, invalidMap;",
+          "rule": "Whether the loaded map is invalid (World.java:37, `private boolean generating, invalidMap;`): the precomputed bool presence of the invalidMap field -- the frame model of the private field, since Java allows it to be read only through the accessor; the GD function returns it unchanged.",
+          "used_by": [
+            "SourceWorldState.source_world_is_invalid_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldIsInvalidMapProof",
+      "rule": "Source-backed World.isInvalidMap() state from World.java."
+    },
+    "source_world_is_invalid_map_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_is_invalid_map_state",
+      "source_slice": "N2600",
+      "keys": {
+        "is_invalid_map": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return invalidMap;",
+          "rule": "Whether the loaded map is invalid (World.java:60-62, `return invalidMap;`): the invalid_map input itself -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceWorldState.source_world_is_invalid_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldIsInvalidMapProof",
+      "rule": "Source-backed World.isInvalidMap() state from World.java."
+    },
     "source_l_var_receiver": {
       "status": "active",
       "owner": "LVar.java_method_setnum_11",
