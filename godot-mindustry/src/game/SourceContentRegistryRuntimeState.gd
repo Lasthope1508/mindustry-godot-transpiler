@@ -441,6 +441,75 @@ static func source_sector_preset_is_hidden_state(description_present: bool) -> D
 static func source_planet_is_hidden_state() -> Dictionary:
 	return {"is_hidden": true}
 
+# UnlockableContent.isBanned() (N2605, UnlockableContent.java:128-130):
+#     public boolean isBanned(){
+#         return false;
+#     }
+# A zero-param constant base default: unlockable
+# content is not banned unless a subclass
+# override says otherwise (the UnitType override
+# is live and is NOT ported here). First of the
+# four N2605 bundled UnlockableContent methods
+# (Java 128), right after the N2583 isHidden
+# family. This function ports ONLY isBanned: it
+# does not touch getLogicId() (live, same class)
+# or showUnlock() (N2599, same class).
+static func source_unlockable_content_is_banned_state() -> Dictionary:
+	return {"is_banned": false}
+
+# UnlockableContent.isOnPlanet(Planet) (N2605, UnlockableContent.java:132-134):
+#     public boolean isOnPlanet(@Nullable Planet planet){
+#         return planet == null || planet == Planets.sun || shownPlanets.isEmpty() || shownPlanets.contains(planet);
+#     }
+# A pure four-way OR over precomputed bools: the
+# planet presence (the @Nullable parameter), the
+# sun identity test (Planets.sun, the static
+# singleton at Planets.java:29), the emptiness
+# of the shownPlanets set
+# (UnlockableContent.java:57) and the set
+# containing the planet. The frame carries the
+# four tests, never the live Planet or
+# ObjectSet. Second of the four N2605 bundled
+# methods (Java 132), after isBanned.
+# This function ports ONLY isOnPlanet.
+static func source_unlockable_content_is_on_planet_state(planet_present: bool, planet_is_sun: bool, shown_planets_empty: bool, shown_planets_contains_planet: bool) -> Dictionary:
+	return {"is_on_planet": not planet_present or planet_is_sun or shown_planets_empty or shown_planets_contains_planet}
+
+# UnlockableContent.isHidden() (N2605, UnlockableContent.java:229-231):
+#     public boolean isHidden(){
+#         return false;
+#     }
+# A zero-param constant base default (the
+# javadoc at UnlockableContent.java:228: whether
+# this content is always hidden in the content
+# database dialog). This is the BASE of the
+# isHidden family -- the eighth member, after
+# the seven N2583 overrides above; it lives in
+# the ctype cluster, so it is bundled here, not
+# in N2583. Third of the four N2605 bundled
+# methods (Java 229), after isOnPlanet.
+# This function ports ONLY isHidden: it does
+# not touch showUnlock() (N2599, same class).
+static func source_unlockable_content_is_hidden_state() -> Dictionary:
+	return {"is_hidden": false}
+
+# UnlockableContent.logicVisible() (N2605, UnlockableContent.java:238-240):
+#     public boolean logicVisible(){
+#         return !isHidden();
+#     }
+# A zero-param delegate: the Java body negates
+# the virtual isHidden() call, so the GD
+# function delegates into the GD isHidden
+# function of this same slice (the base
+# default, right above) and negates its
+# envelope value -- the constant is NOT
+# duplicated here. Fourth and last of the four
+# N2605 bundled methods (Java 238), before the
+# N2584 toString family. This function ports
+# ONLY logicVisible.
+static func source_unlockable_content_logic_visible_state() -> Dictionary:
+	return {"logic_visible": not source_unlockable_content_is_hidden_state()["is_hidden"]}
+
 # Item.toString() (N2584, Item.java:114-116):
 #     public String toString(){
 #         return localizedName;

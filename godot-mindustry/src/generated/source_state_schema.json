@@ -272504,6 +272504,131 @@
       },
       "runtime_proof": "/root/C08SectorHasSaveProof",
       "rule": "Source-backed Sector.hasSave() state from Sector.java."
+    },
+    "source_unlockable_content_is_banned_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_banned_state",
+      "source_slice": "N2605",
+      "keys": {
+        "is_banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return false;",
+          "rule": "Whether this content is banned (UnlockableContent.java:128-130, `return false;` -- the base default): always false unless a subclass override says otherwise (the UnitType override is live and not ported here). A real bool (TYPE_BOOL), not int 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_is_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentIsBannedProof",
+      "rule": "Source-backed UnlockableContent.isBanned() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_is_on_planet_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state",
+      "source_slice": "N2605",
+      "keys": {
+        "planet_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public boolean isOnPlanet(@Nullable Planet planet){",
+          "rule": "Whether a planet was passed at all (UnlockableContent.java:132, the `@Nullable Planet planet` parameter): the `planet == null` test, precomputed as a presence bool -- the GD body negates it (`not planet_present`) for the first disjunct.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state"
+          ]
+        },
+        "planet_is_sun": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "        sun = new Planet(\"sun\", null, 4f){{",
+          "rule": "Whether the planet is the sun singleton (Planets.java:29, `sun = new Planet(\"sun\", null, 4f)`): the `planet == Planets.sun` identity test, precomputed as a bool.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state"
+          ]
+        },
+        "shown_planets_empty": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public ObjectSet<Planet> shownPlanets = new ObjectSet<>();",
+          "rule": "Whether the shownPlanets set is empty (UnlockableContent.java:57, `public ObjectSet<Planet> shownPlanets = new ObjectSet<>();`): the `shownPlanets.isEmpty()` test, precomputed as a bool.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state"
+          ]
+        },
+        "shown_planets_contains_planet": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public ObjectSet<Planet> shownPlanets = new ObjectSet<>();",
+          "rule": "Whether the shownPlanets set contains the planet (UnlockableContent.java:57, the same `shownPlanets` field): the `shownPlanets.contains(planet)` test, precomputed as a bool.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentIsOnPlanetProof",
+      "rule": "Source-backed UnlockableContent.isOnPlanet(Planet) state from UnlockableContent.java."
+    },
+    "source_unlockable_content_is_on_planet_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state",
+      "source_slice": "N2605",
+      "keys": {
+        "is_on_planet": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return planet == null || planet == Planets.sun || shownPlanets.isEmpty() || shownPlanets.contains(planet);",
+          "rule": "Whether this content belongs on the planet (UnlockableContent.java:132-134): true when the planet is null, is the sun, the shownPlanets set is empty, or the set contains the planet -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentIsOnPlanetProof",
+      "rule": "Source-backed UnlockableContent.isOnPlanet(Planet) state from UnlockableContent.java."
+    },
+    "source_unlockable_content_is_hidden_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_hidden_state",
+      "source_slice": "N2605",
+      "keys": {
+        "is_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return false;",
+          "rule": "Whether this content is always hidden in the content database dialog (UnlockableContent.java:228-231, `return false;` -- the base default): always false unless an override (the seven of N2583) says otherwise. A real bool (TYPE_BOOL), not int 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentIsHiddenProof",
+      "rule": "Source-backed UnlockableContent.isHidden() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_logic_visible_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_logic_visible_state",
+      "source_slice": "N2605",
+      "keys": {
+        "logic_visible": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return !isHidden();",
+          "rule": "Whether this content is visible to logic (UnlockableContent.java:238-240, `return !isHidden();`): the negation of the isHidden() base default (E3 of this slice), delegated in GD -- constantly true for the base. A real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_logic_visible_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentLogicVisibleProof",
+      "rule": "Source-backed UnlockableContent.logicVisible() state from UnlockableContent.java."
     }
   },
   "version": 1

@@ -88852,6 +88852,103 @@
       ],
       "runtime_proof": "/root/C08SectorHasSaveProof",
       "rule": "Source-backed Sector.hasSave() state from Sector.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_is_banned_state": {
+      "status": "active",
+      "source_slice": "N2605",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.isBanned()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_banned"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_is_banned_registration",
+        "test_all_c08_unlockable_content_is_banned_input_evidence_is_exact",
+        "test_unlockable_content_is_banned_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_banned"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsBannedProof",
+      "rule": "Source-backed UnlockableContent.isBanned() state from UnlockableContent.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state": {
+      "status": "active",
+      "source_slice": "N2605",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.isOnPlanet(Planet)",
+      "params": [
+        {
+          "name": "planet_present",
+          "type": "bool",
+          "schema": "source_unlockable_content_is_on_planet_state_input.planet_present"
+        },
+        {
+          "name": "planet_is_sun",
+          "type": "bool",
+          "schema": "source_unlockable_content_is_on_planet_state_input.planet_is_sun"
+        },
+        {
+          "name": "shown_planets_empty",
+          "type": "bool",
+          "schema": "source_unlockable_content_is_on_planet_state_input.shown_planets_empty"
+        },
+        {
+          "name": "shown_planets_contains_planet",
+          "type": "bool",
+          "schema": "source_unlockable_content_is_on_planet_state_input.shown_planets_contains_planet"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_on_planet"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_is_on_planet_registration",
+        "test_all_c08_unlockable_content_is_on_planet_input_evidence_is_exact",
+        "test_unlockable_content_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsOnPlanetProof",
+      "rule": "Source-backed UnlockableContent.isOnPlanet(Planet) state from UnlockableContent.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_is_hidden_state": {
+      "status": "active",
+      "source_slice": "N2605",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.isHidden()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_hidden"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_is_hidden_registration",
+        "test_all_c08_unlockable_content_is_hidden_input_evidence_is_exact",
+        "test_unlockable_content_is_hidden_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_hidden"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsHiddenProof",
+      "rule": "Source-backed UnlockableContent.isHidden() state from UnlockableContent.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_logic_visible_state": {
+      "status": "active",
+      "source_slice": "N2605",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.logicVisible()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "logic_visible"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_logic_visible_registration",
+        "test_all_c08_unlockable_content_logic_visible_input_evidence_is_exact",
+        "test_unlockable_content_logic_visible_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_logic_visible"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentLogicVisibleProof",
+      "rule": "Source-backed UnlockableContent.logicVisible() state from UnlockableContent.java."
     }
   },
   "policy": {

@@ -199590,6 +199590,134 @@
         "test_reference_graph_and_actual_c08_sector_has_save"
       ],
       "runtime_proof": "/root/C08SectorHasSaveProof"
+    },
+    "source_unlockable_content_is_banned_state_result.is_banned": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_banned_state",
+      "godot_symbol": "source_unlockable_content_is_banned_state_result.is_banned",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.isBanned()",
+      "java_expr": "        return false;",
+      "rule": "Whether this content is banned (UnlockableContent.java:128-130, `return false;` -- the base default): always false unless a subclass override says otherwise (the UnitType override is live and not ported here). A real bool (TYPE_BOOL), not int 0.",
+      "tests": [
+        "test_c08_unlockable_content_is_banned_registration",
+        "test_all_c08_unlockable_content_is_banned_input_evidence_is_exact",
+        "test_unlockable_content_is_banned_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_banned"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsBannedProof"
+    },
+    "source_unlockable_content_is_on_planet_state_input.planet_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state",
+      "godot_symbol": "source_unlockable_content_is_on_planet_state_input.planet_present",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.isOnPlanet(Planet)",
+      "java_expr": "    public boolean isOnPlanet(@Nullable Planet planet){",
+      "rule": "Whether a planet was passed at all (UnlockableContent.java:132, the `@Nullable Planet planet` parameter): the `planet == null` test, precomputed as a presence bool -- the GD body negates it (`not planet_present`) for the first disjunct.",
+      "tests": [
+        "test_c08_unlockable_content_is_on_planet_registration",
+        "test_all_c08_unlockable_content_is_on_planet_input_evidence_is_exact",
+        "test_unlockable_content_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsOnPlanetProof"
+    },
+    "source_unlockable_content_is_on_planet_state_input.planet_is_sun": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state",
+      "godot_symbol": "source_unlockable_content_is_on_planet_state_input.planet_is_sun",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "UnlockableContent.isOnPlanet(Planet)",
+      "java_expr": "        sun = new Planet(\"sun\", null, 4f){{",
+      "rule": "Whether the planet is the sun singleton (Planets.java:29, `sun = new Planet(\"sun\", null, 4f)`): the `planet == Planets.sun` identity test, precomputed as a bool.",
+      "tests": [
+        "test_c08_unlockable_content_is_on_planet_registration",
+        "test_all_c08_unlockable_content_is_on_planet_input_evidence_is_exact",
+        "test_unlockable_content_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsOnPlanetProof"
+    },
+    "source_unlockable_content_is_on_planet_state_input.shown_planets_empty": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state",
+      "godot_symbol": "source_unlockable_content_is_on_planet_state_input.shown_planets_empty",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.isOnPlanet(Planet)",
+      "java_expr": "    public ObjectSet<Planet> shownPlanets = new ObjectSet<>();",
+      "rule": "Whether the shownPlanets set is empty (UnlockableContent.java:57, `public ObjectSet<Planet> shownPlanets = new ObjectSet<>();`): the `shownPlanets.isEmpty()` test, precomputed as a bool.",
+      "tests": [
+        "test_c08_unlockable_content_is_on_planet_registration",
+        "test_all_c08_unlockable_content_is_on_planet_input_evidence_is_exact",
+        "test_unlockable_content_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsOnPlanetProof"
+    },
+    "source_unlockable_content_is_on_planet_state_input.shown_planets_contains_planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state",
+      "godot_symbol": "source_unlockable_content_is_on_planet_state_input.shown_planets_contains_planet",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.isOnPlanet(Planet)",
+      "java_expr": "    public ObjectSet<Planet> shownPlanets = new ObjectSet<>();",
+      "rule": "Whether the shownPlanets set contains the planet (UnlockableContent.java:57, the same `shownPlanets` field): the `shownPlanets.contains(planet)` test, precomputed as a bool.",
+      "tests": [
+        "test_c08_unlockable_content_is_on_planet_registration",
+        "test_all_c08_unlockable_content_is_on_planet_input_evidence_is_exact",
+        "test_unlockable_content_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsOnPlanetProof"
+    },
+    "source_unlockable_content_is_on_planet_state_result.is_on_planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state",
+      "godot_symbol": "source_unlockable_content_is_on_planet_state_result.is_on_planet",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.isOnPlanet(Planet)",
+      "java_expr": "        return planet == null || planet == Planets.sun || shownPlanets.isEmpty() || shownPlanets.contains(planet);",
+      "rule": "Whether this content belongs on the planet (UnlockableContent.java:132-134): true when the planet is null, is the sun, the shownPlanets set is empty, or the set contains the planet -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_unlockable_content_is_on_planet_registration",
+        "test_all_c08_unlockable_content_is_on_planet_input_evidence_is_exact",
+        "test_unlockable_content_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsOnPlanetProof"
+    },
+    "source_unlockable_content_is_hidden_state_result.is_hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_hidden_state",
+      "godot_symbol": "source_unlockable_content_is_hidden_state_result.is_hidden",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.isHidden()",
+      "java_expr": "        return false;",
+      "rule": "Whether this content is always hidden in the content database dialog (UnlockableContent.java:228-231, `return false;` -- the base default): always false unless an override (the seven of N2583) says otherwise. A real bool (TYPE_BOOL), not int 0.",
+      "tests": [
+        "test_c08_unlockable_content_is_hidden_registration",
+        "test_all_c08_unlockable_content_is_hidden_input_evidence_is_exact",
+        "test_unlockable_content_is_hidden_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_hidden"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsHiddenProof"
+    },
+    "source_unlockable_content_logic_visible_state_result.logic_visible": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_logic_visible_state",
+      "godot_symbol": "source_unlockable_content_logic_visible_state_result.logic_visible",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.logicVisible()",
+      "java_expr": "        return !isHidden();",
+      "rule": "Whether this content is visible to logic (UnlockableContent.java:238-240, `return !isHidden();`): the negation of the isHidden() base default (E3 of this slice), delegated in GD -- constantly true for the base. A real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_unlockable_content_logic_visible_registration",
+        "test_all_c08_unlockable_content_logic_visible_input_evidence_is_exact",
+        "test_unlockable_content_logic_visible_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_logic_visible"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentLogicVisibleProof"
     }
   },
   "version": 1

@@ -831,6 +831,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2602 `C08PacketAllowProof` + `C08PacketGetPriorityProof` + `C08StreamableGetPriorityProof` + `C08StreamableAllowProof` + `C08StreamableIncrementalProof` — Linux GREEN 2026-12-07 (8 key each). First commit: 7aa77c32.
 - [ ] N2603 `C08ContentCompareToProof` + `C08ItemStackCompareToProof` + `C08LiquidStackCompareToProof` + `C08PayloadStackCompareToProof` — Linux GREEN 2026-12-07 (8 key each). First commit: cd07f486.
 - [ ] N2604 `C08SectorAllowLaunchSchematicsProof` + `C08SectorAllowLaunchLoadoutProof` + `C08SectorHasSaveProof` — Linux GREEN 2026-12-07 (8 key each). First commit: c9167127.
+- [ ] N2605 `C08UnlockableContentIsBannedProof` + `C08UnlockableContentIsOnPlanetProof` + `C08UnlockableContentIsHiddenProof` + `C08UnlockableContentLogicVisibleProof` — Linux GREEN 2026-12-07 (8 key each). First commit: 09fe0c35.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).
