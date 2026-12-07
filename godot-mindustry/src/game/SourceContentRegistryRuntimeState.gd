@@ -626,6 +626,63 @@ static func source_liquid_stack_equals_state(stack: Dictionary, other: Variant) 
 	var other_stack: Dictionary = other
 	return {"equals": stack.get("liquid", "") == other_stack.get("liquid", "") and float(stack.get("amount", 0.0)) == float(other_stack.get("amount", 0.0))}
 
+# ItemStack.toString() (N2601, ItemStack.java:82-84):
+#     public String toString(){
+#         return item + ": " + amount;
+#     }
+# The item prints through Item.toString() =
+# localizedName (Item.java:114-116, ported in
+# N2584), so the frame carries the precomputed
+# localized name plus the int amount -- never the
+# live Item object. First of the three N2601
+# bundled stack toString methods, in bundle order
+# ItemStack -> LiquidStack -> PayloadStack, right
+# after the N2585 stack family. The amount is a
+# real int: Java Integer.toString and GD str(int)
+# agree on plain decimal digits for every int.
+static func source_item_stack_to_string_state(item_name: String, amount: int) -> Dictionary:
+	return {"to_string": item_name + ": " + str(amount)}
+
+# LiquidStack.toString() (N2601, LiquidStack.java:74-78):
+#     public String toString(){
+#         return "LiquidStack{" +
+#         "liquid=" + liquid +
+#         ", amount=" + amount +
+#         '}';
+#     }
+# The liquid prints through Liquid.toString() =
+# localizedName (Liquid.java:184-186, ported in
+# N2584), so the frame carries the precomputed
+# localized name plus the float amount. Second of
+# the three N2601 bundled stack toString methods.
+# TRAP (float rendering): Java Float.toString and
+# GD str(float) diverge at extreme magnitudes
+# (scientific notation), so the proof pins only
+# ordinary values where both agree.
+static func source_liquid_stack_to_string_state(liquid_name: String, amount: float) -> Dictionary:
+	return {"to_string": "LiquidStack{liquid=" + liquid_name + ", amount=" + str(amount) + "}"}
+
+# PayloadStack.toString() (N2601, PayloadStack.java:50-55):
+#     public String toString(){
+#         return "BlockStack{" +
+#         "item=" + item +
+#         ", amount=" + amount +
+#         '}';
+#     }
+# The class was renamed from BlockStack to
+# PayloadStack but the toString keeps the legacy
+# braced literal with the OLD class name -- it is
+# preserved verbatim here, never corrected. The
+# item is an UnlockableContent printed through
+# MappableContent.toString() = name (twin-pending,
+# NOT ported here), so the frame carries the
+# precomputed content name plus the int amount.
+# Third of the three N2601 bundled stack toString
+# methods -- N2601 closes the stack toString
+# family.
+static func source_payload_stack_to_string_state(item_name: String, amount: int) -> Dictionary:
+	return {"to_string": "BlockStack{item=" + item_name + ", amount=" + str(amount) + "}"}
+
 # Planet.hasGrid() (N2586, Planet.java:328-330):
 #     public boolean hasGrid(){
 #         return grid != null && generator != null && sectors.size > 0;

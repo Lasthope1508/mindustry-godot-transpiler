@@ -2877,6 +2877,65 @@
       "rule": "Source-backed ItemStack.copy() state from ItemStack.java.; Source-backed ItemStack.equals(ItemStack) state from ItemStack.java.; Source-backed LiquidStack.copy() state from LiquidStack.java.; Source-backed LiquidStack.equals(LiquidStack) state from LiquidStack.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_item_stack_to_string_state; SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state; SourceContentRegistryRuntimeState.source_payload_stack_to_string_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_stack_to_string_state; SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state; SourceContentRegistryRuntimeState.source_payload_stack_to_string_state",
+      "status": "active",
+      "source_slice": "N2601",
+      "java_source": "core/src/mindustry/type/ItemStack.java; core/src/mindustry/type/LiquidStack.java; core/src/mindustry/type/PayloadStack.java",
+      "source_method": "ItemStack.toString(); LiquidStack.toString(); PayloadStack.toString()",
+      "params": [
+        {
+          "name": "item_name",
+          "type": "String",
+          "schema": "source_item_stack_to_string_state_input.item_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_stack_to_string_state_input.amount"
+        },
+        {
+          "name": "liquid_name",
+          "type": "String",
+          "schema": "source_liquid_stack_to_string_state_input.liquid_name"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "schema": "source_liquid_stack_to_string_state_input.amount"
+        },
+        {
+          "name": "item_name",
+          "type": "String",
+          "schema": "source_payload_stack_to_string_state_input.item_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_stack_to_string_state_input.amount"
+        }
+      ],
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_item_stack_to_string_registration",
+        "test_all_c08_item_stack_to_string_input_evidence_is_exact",
+        "test_item_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_item_stack_to_string",
+        "test_c08_liquid_stack_to_string_registration",
+        "test_all_c08_liquid_stack_to_string_input_evidence_is_exact",
+        "test_liquid_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_to_string",
+        "test_c08_payload_stack_to_string_registration",
+        "test_all_c08_payload_stack_to_string_input_evidence_is_exact",
+        "test_payload_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_payload_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemStackToStringProof; /root/C08LiquidStackToStringProof; /root/C08PayloadStackToStringProof",
+      "rule": "Source-backed ItemStack.toString()/LiquidStack.toString()/PayloadStack.toString() state from ItemStack.java, LiquidStack.java and PayloadStack.java (N2601 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_item_to_string_state; SourceContentRegistryRuntimeState.source_liquid_to_string_state; SourceContentRegistryRuntimeState.source_status_effect_to_string_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_to_string_state; SourceContentRegistryRuntimeState.source_liquid_to_string_state; SourceContentRegistryRuntimeState.source_status_effect_to_string_state",
       "status": "active",

@@ -271880,6 +271880,150 @@
       },
       "runtime_proof": "/root/C08WorldIsInvalidMapProof",
       "rule": "Source-backed World.isInvalidMap() state from World.java."
+    },
+    "source_item_stack_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_to_string_state",
+      "source_slice": "N2601",
+      "keys": {
+        "item_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "    public Item item;",
+          "rule": "The precomputed print form of the stack item (ItemStack.java:10, `public Item item;`): ItemStack.toString() concatenates `item`, which prints through Item.toString() = localizedName (Item.java:114-116, ported in N2584) -- the frame carries that localized name as a real String, never the live Item object.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_to_string_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "    public int amount = 0;",
+          "rule": "The stack amount (ItemStack.java:11, `public int amount = 0;`): a real int, rendered by Java Integer.toString / GD str(int) as plain decimal digits.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackToStringProof",
+      "rule": "Source-backed ItemStack.toString() state from ItemStack.java."
+    },
+    "source_item_stack_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_to_string_state",
+      "source_slice": "N2601",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        return item + \": \" + amount;",
+          "rule": "The rendered stack string (ItemStack.java:82-84, `return item + \": \" + amount;`): the localized item name, the \": \" separator and the decimal amount, a real String (TYPE_STRING).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackToStringProof",
+      "rule": "Source-backed ItemStack.toString() state from ItemStack.java."
+    },
+    "source_liquid_stack_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state",
+      "source_slice": "N2601",
+      "keys": {
+        "liquid_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "    public Liquid liquid;",
+          "rule": "The precomputed print form of the stack liquid (LiquidStack.java:9, `public Liquid liquid;`): LiquidStack.toString() concatenates `liquid`, which prints through Liquid.toString() = localizedName (Liquid.java:184-186, ported in N2584) -- the frame carries that localized name as a real String, never the live Liquid object.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state"
+          ]
+        },
+        "amount": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "    public float amount;",
+          "rule": "The stack amount (LiquidStack.java:10, `public float amount;`): a real float, rendered by Java Float.toString / GD str(float) -- the two agree on ordinary magnitudes only (see the deferred float-rendering trap).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackToStringProof",
+      "rule": "Source-backed LiquidStack.toString() state from LiquidStack.java."
+    },
+    "source_liquid_stack_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state",
+      "source_slice": "N2601",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        return \"LiquidStack{\" +",
+          "rule": "The rendered stack string (LiquidStack.java:74-78): the braced form \"LiquidStack{liquid=<name>, amount=<amount>}\", a real String (TYPE_STRING).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackToStringProof",
+      "rule": "Source-backed LiquidStack.toString() state from LiquidStack.java."
+    },
+    "source_payload_stack_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_stack_to_string_state",
+      "source_slice": "N2601",
+      "keys": {
+        "item_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "    public UnlockableContent item = Blocks.router;",
+          "rule": "The precomputed print form of the stack item (PayloadStack.java:8, `public UnlockableContent item = Blocks.router;`): PayloadStack.toString() concatenates `item`, which prints through MappableContent.toString() = the content name -- the frame carries that name as a real String, never the live UnlockableContent object.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_to_string_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "    public int amount = 1;",
+          "rule": "The stack amount (PayloadStack.java:9, `public int amount = 1;`): a real int, rendered by Java Integer.toString / GD str(int) as plain decimal digits.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadStackToStringProof",
+      "rule": "Source-backed PayloadStack.toString() state from PayloadStack.java."
+    },
+    "source_payload_stack_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_stack_to_string_state",
+      "source_slice": "N2601",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "        return \"BlockStack{\" +",
+          "rule": "The rendered stack string (PayloadStack.java:50-55): the braced form with the legacy literal \"BlockStack{item=<name>, amount=<amount>}\", a real String (TYPE_STRING).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadStackToStringProof",
+      "rule": "Source-backed PayloadStack.toString() state from PayloadStack.java."
     }
   },
   "version": 1

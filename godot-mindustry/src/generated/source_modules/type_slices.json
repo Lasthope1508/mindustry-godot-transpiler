@@ -717,6 +717,39 @@
       ],
       "runtime_proof": "/root/C08CategoryPrevProof; /root/C08CategoryNextProof; /root/C08StatusEffectShowUnlockProof; /root/C08UnlockableContentShowUnlockProof"
     },
+    "N2601": {
+      "canonical_ledger": "source_slice_ledger.N2601",
+      "status": "done",
+      "java_source": "core/src/mindustry/type/ItemStack.java; core/src/mindustry/type/LiquidStack.java; core/src/mindustry/type/PayloadStack.java",
+      "java_method": "ItemStack.toString(); LiquidStack.toString(); PayloadStack.toString()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_to_string_state; SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state; SourceContentRegistryRuntimeState.source_payload_stack_to_string_state",
+      "source_symbols": [
+        "source_item_stack_to_string_state_input.item_name",
+        "source_item_stack_to_string_state_input.amount",
+        "source_item_stack_to_string_state_result.to_string",
+        "source_liquid_stack_to_string_state_input.liquid_name",
+        "source_liquid_stack_to_string_state_input.amount",
+        "source_liquid_stack_to_string_state_result.to_string",
+        "source_payload_stack_to_string_state_input.item_name",
+        "source_payload_stack_to_string_state_input.amount",
+        "source_payload_stack_to_string_state_result.to_string"
+      ],
+      "tests": [
+        "test_c08_item_stack_to_string_registration",
+        "test_all_c08_item_stack_to_string_input_evidence_is_exact",
+        "test_item_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_item_stack_to_string",
+        "test_c08_liquid_stack_to_string_registration",
+        "test_all_c08_liquid_stack_to_string_input_evidence_is_exact",
+        "test_liquid_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_to_string",
+        "test_c08_payload_stack_to_string_registration",
+        "test_all_c08_payload_stack_to_string_input_evidence_is_exact",
+        "test_payload_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_payload_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemStackToStringProof; /root/C08LiquidStackToStringProof; /root/C08PayloadStackToStringProof"
+    },
     "N779": {
       "canonical_ledger": "source_slice_ledger.N779",
       "status": "done",

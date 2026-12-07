@@ -126733,6 +126733,69 @@
         "World.isInvalidMap() Windows Godot proof -- debt in GOAL.md section 5: the N2600 proof runs headless on Linux here and waits for a Windows Godot run.",
         "World.isGenerating() (World.java:248-250, N2580) reads the DIFFERENT field `generating` declared on the same line (World.java:37) -- NOT the same method and NOT a twin; isInvalidMap() was never reserved by any slice."
       ]
+    },
+    "N2601": {
+      "status": "done",
+      "java_source": "core/src/mindustry/type/ItemStack.java; core/src/mindustry/type/LiquidStack.java; core/src/mindustry/type/PayloadStack.java",
+      "java_class": "mindustry.type.ItemStack; mindustry.type.LiquidStack; mindustry.type.PayloadStack",
+      "java_method": "ItemStack.toString(); LiquidStack.toString(); PayloadStack.toString()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_to_string_state; SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state; SourceContentRegistryRuntimeState.source_payload_stack_to_string_state",
+      "exact_exprs": [
+        "    public String toString(){",
+        "        return item + \": \" + amount;",
+        "public class ItemStack implements Comparable<ItemStack>{",
+        "        return \"LiquidStack{\" +",
+        "        \"liquid=\" + liquid +",
+        "        \", amount=\" + amount +",
+        "        '}';",
+        "public class LiquidStack implements Comparable<LiquidStack>{",
+        "        return \"BlockStack{\" +",
+        "        \"item=\" + item +",
+        "public class PayloadStack implements Comparable<PayloadStack>{"
+      ],
+      "source_symbols": [
+        "source_item_stack_to_string_state_input.item_name",
+        "source_item_stack_to_string_state_input.amount",
+        "source_item_stack_to_string_state_result.to_string",
+        "source_liquid_stack_to_string_state_input.liquid_name",
+        "source_liquid_stack_to_string_state_input.amount",
+        "source_liquid_stack_to_string_state_result.to_string",
+        "source_payload_stack_to_string_state_input.item_name",
+        "source_payload_stack_to_string_state_input.amount",
+        "source_payload_stack_to_string_state_result.to_string"
+      ],
+      "tests": [
+        "test_c08_item_stack_to_string_registration",
+        "test_all_c08_item_stack_to_string_input_evidence_is_exact",
+        "test_item_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_item_stack_to_string",
+        "test_c08_liquid_stack_to_string_registration",
+        "test_all_c08_liquid_stack_to_string_input_evidence_is_exact",
+        "test_liquid_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_to_string",
+        "test_c08_payload_stack_to_string_registration",
+        "test_all_c08_payload_stack_to_string_input_evidence_is_exact",
+        "test_payload_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_payload_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemStackToStringProof; /root/C08LiquidStackToStringProof; /root/C08PayloadStackToStringProof",
+      "deferred_exprs": [
+        "ItemStack.toString() Windows Godot proof -- debt in GOAL.md section 5: the N2601 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "ItemStack.toString() is CLEAN, verified by the main thread (2026-12-07), no twin-register needed: java_method `ItemStack.toString()` is 0-hit (whitespace-normalized), the body literal `return item + \": \" + amount;` is 0-hit in ledger exact_exprs, and the registry has 0 `item_stack_to_string` symbols before this slice. No GD function computes the ItemStack toString yet. The shared decl `public String toString(){` is decl-share only (10+ slices quote it with other return lines).",
+        "The other two stack toString methods of the N2601 bundle (LiquidStack.toString(), PayloadStack.toString()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the ItemStack toString.",
+        "The item prints through Item.toString() = localizedName (Item.java:114-116), already ported in N2584 -- this slice does NOT port Item.toString() again; the frame carries the precomputed localized name. ItemStack.equals(Object) (ItemStack.java:77-79, identity trap), ItemStack.compareTo (C8-25 SLOT-C, a separate slice number) and ItemStack.set/mult/with/list/copy(array) are NOT in this slice.",
+        "The amount is a real int: Java Integer.toString and GD str(int) agree on plain decimal digits (with a leading minus for negatives) for every int value, so no float rendering question arises in this frame.",
+        "LiquidStack.toString() Windows Godot proof -- debt in GOAL.md section 5: the N2601 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "LiquidStack.toString() is CLEAN, verified by the main thread (2026-12-07), no twin-register needed: java_method `LiquidStack.toString()` is 0-hit (whitespace-normalized), the body lines are 0-hit in ledger exact_exprs, and the registry has 0 `liquid_stack_to_string` symbols before this slice. No GD function computes the LiquidStack toString yet. The shared decl `public String toString(){` is decl-share only (10+ slices quote it with other return lines).",
+        "The other two stack toString methods of the N2601 bundle (ItemStack.toString(), PayloadStack.toString()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the LiquidStack toString.",
+        "The liquid prints through Liquid.toString() = localizedName (Liquid.java:184-186), already ported in N2584 -- this slice does NOT port Liquid.toString() again; the frame carries the precomputed localized name. LiquidStack.equals(Object) (LiquidStack.java:67-71, identity trap), LiquidStack.compareTo (C8-25 SLOT-C, a separate slice number) and LiquidStack.set/mult/with/list are NOT in this slice.",
+        "FLOAT RENDERING TRAP: the amount is a float -- Java Float.toString and GD str(float) diverge at extreme magnitudes (scientific notation thresholds and format differ), so the proof pins only ordinary values (1.5, 2.0, 0.25, 0.5, 1234.5) where both renderings agree; extreme magnitudes are out of frame for this slice.",
+        "PayloadStack.toString() Windows Godot proof -- debt in GOAL.md section 5: the N2601 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "PayloadStack.toString() is CLEAN, verified by the main thread (2026-12-07), no twin-register needed: java_method `PayloadStack.toString()` is 0-hit (whitespace-normalized), the body lines are 0-hit in ledger exact_exprs, and the registry has 0 `payload_stack_to_string` symbols before this slice. No GD function computes the PayloadStack toString yet. The shared decl `public String toString(){` is decl-share only (10+ slices quote it with other return lines).",
+        "The other two stack toString methods of the N2601 bundle (ItemStack.toString(), LiquidStack.toString()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the PayloadStack toString.",
+        "The \"BlockStack{\" literal is the legacy pre-rename class name kept verbatim upstream -- it is deliberately NOT corrected to \"PayloadStack{\". The item prints through MappableContent.toString() = name; that toString is twin-pending (its body is evidence of N1784) and is NOT ported here -- the frame carries the precomputed content name. PayloadStack.equals(Object) (PayloadStack.java:45-47, identity trap), PayloadStack.compareTo (C8-25 SLOT-C, a separate slice number) and PayloadStack.with/list are NOT in this slice.",
+        "The field defaults (item = Blocks.router, amount = 1, PayloadStack.java:8-9) are declaration defaults, not part of the toString body -- the frame always carries both precomputed inputs, so the defaults are not modeled here. The amount is a real int, rendered as plain decimal digits."
+      ]
     }
   },
   "version": 1

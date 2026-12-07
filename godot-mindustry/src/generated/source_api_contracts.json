@@ -88188,6 +88188,154 @@
       ],
       "runtime_proof": "/root/C08PerfCounterRawValueMsProof; /root/C08PerfCounterRawValueNsProof; /root/C08WorldIsInvalidMapProof",
       "rule": "Source-backed PerfCounter + World bundle (N2600) from PerfCounter.java and World.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_stack_to_string_state": {
+      "status": "active",
+      "source_slice": "N2601",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "source_method": "ItemStack.toString()",
+      "params": [
+        {
+          "name": "item_name",
+          "type": "String",
+          "schema": "source_item_stack_to_string_state_input.item_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_stack_to_string_state_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_item_stack_to_string_registration",
+        "test_all_c08_item_stack_to_string_input_evidence_is_exact",
+        "test_item_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_item_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemStackToStringProof",
+      "rule": "Source-backed ItemStack.toString() state from ItemStack.java."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state": {
+      "status": "active",
+      "source_slice": "N2601",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "source_method": "LiquidStack.toString()",
+      "params": [
+        {
+          "name": "liquid_name",
+          "type": "String",
+          "schema": "source_liquid_stack_to_string_state_input.liquid_name"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "schema": "source_liquid_stack_to_string_state_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_liquid_stack_to_string_registration",
+        "test_all_c08_liquid_stack_to_string_input_evidence_is_exact",
+        "test_liquid_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08LiquidStackToStringProof",
+      "rule": "Source-backed LiquidStack.toString() state from LiquidStack.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_stack_to_string_state": {
+      "status": "active",
+      "source_slice": "N2601",
+      "java_source": "core/src/mindustry/type/PayloadStack.java",
+      "source_method": "PayloadStack.toString()",
+      "params": [
+        {
+          "name": "item_name",
+          "type": "String",
+          "schema": "source_payload_stack_to_string_state_input.item_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_stack_to_string_state_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_payload_stack_to_string_registration",
+        "test_all_c08_payload_stack_to_string_input_evidence_is_exact",
+        "test_payload_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_payload_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08PayloadStackToStringProof",
+      "rule": "Source-backed PayloadStack.toString() state from PayloadStack.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_stack_to_string_state; SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state; SourceContentRegistryRuntimeState.source_payload_stack_to_string_state": {
+      "status": "active",
+      "source_slice": "N2601",
+      "java_source": "core/src/mindustry/type/ItemStack.java; core/src/mindustry/type/LiquidStack.java; core/src/mindustry/type/PayloadStack.java",
+      "source_method": "ItemStack.toString(); LiquidStack.toString(); PayloadStack.toString()",
+      "params": [
+        {
+          "name": "item_name",
+          "type": "String",
+          "schema": "source_item_stack_to_string_state_input.item_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_stack_to_string_state_input.amount"
+        },
+        {
+          "name": "liquid_name",
+          "type": "String",
+          "schema": "source_liquid_stack_to_string_state_input.liquid_name"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "schema": "source_liquid_stack_to_string_state_input.amount"
+        },
+        {
+          "name": "item_name",
+          "type": "String",
+          "schema": "source_payload_stack_to_string_state_input.item_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_stack_to_string_state_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_item_stack_to_string_registration",
+        "test_all_c08_item_stack_to_string_input_evidence_is_exact",
+        "test_item_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_item_stack_to_string",
+        "test_c08_liquid_stack_to_string_registration",
+        "test_all_c08_liquid_stack_to_string_input_evidence_is_exact",
+        "test_liquid_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_to_string",
+        "test_c08_payload_stack_to_string_registration",
+        "test_all_c08_payload_stack_to_string_input_evidence_is_exact",
+        "test_payload_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_payload_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemStackToStringProof; /root/C08LiquidStackToStringProof; /root/C08PayloadStackToStringProof",
+      "rule": "Source-backed ItemStack.toString()/LiquidStack.toString()/PayloadStack.toString() state from ItemStack.java, LiquidStack.java and PayloadStack.java (N2601 bundled)."
     }
   },
   "policy": {
