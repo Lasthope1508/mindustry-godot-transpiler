@@ -441,6 +441,75 @@ static func source_sector_preset_is_hidden_state(description_present: bool) -> D
 static func source_planet_is_hidden_state() -> Dictionary:
 	return {"is_hidden": true}
 
+# UnlockableContent.isBanned() (N2605, UnlockableContent.java:128-130):
+#     public boolean isBanned(){
+#         return false;
+#     }
+# A zero-param constant base default: unlockable
+# content is not banned unless a subclass
+# override says otherwise (the UnitType override
+# is live and is NOT ported here). First of the
+# four N2605 bundled UnlockableContent methods
+# (Java 128), right after the N2583 isHidden
+# family. This function ports ONLY isBanned: it
+# does not touch getLogicId() (live, same class)
+# or showUnlock() (N2599, same class).
+static func source_unlockable_content_is_banned_state() -> Dictionary:
+	return {"is_banned": false}
+
+# UnlockableContent.isOnPlanet(Planet) (N2605, UnlockableContent.java:132-134):
+#     public boolean isOnPlanet(@Nullable Planet planet){
+#         return planet == null || planet == Planets.sun || shownPlanets.isEmpty() || shownPlanets.contains(planet);
+#     }
+# A pure four-way OR over precomputed bools: the
+# planet presence (the @Nullable parameter), the
+# sun identity test (Planets.sun, the static
+# singleton at Planets.java:29), the emptiness
+# of the shownPlanets set
+# (UnlockableContent.java:57) and the set
+# containing the planet. The frame carries the
+# four tests, never the live Planet or
+# ObjectSet. Second of the four N2605 bundled
+# methods (Java 132), after isBanned.
+# This function ports ONLY isOnPlanet.
+static func source_unlockable_content_is_on_planet_state(planet_present: bool, planet_is_sun: bool, shown_planets_empty: bool, shown_planets_contains_planet: bool) -> Dictionary:
+	return {"is_on_planet": not planet_present or planet_is_sun or shown_planets_empty or shown_planets_contains_planet}
+
+# UnlockableContent.isHidden() (N2605, UnlockableContent.java:229-231):
+#     public boolean isHidden(){
+#         return false;
+#     }
+# A zero-param constant base default (the
+# javadoc at UnlockableContent.java:228: whether
+# this content is always hidden in the content
+# database dialog). This is the BASE of the
+# isHidden family -- the eighth member, after
+# the seven N2583 overrides above; it lives in
+# the ctype cluster, so it is bundled here, not
+# in N2583. Third of the four N2605 bundled
+# methods (Java 229), after isOnPlanet.
+# This function ports ONLY isHidden: it does
+# not touch showUnlock() (N2599, same class).
+static func source_unlockable_content_is_hidden_state() -> Dictionary:
+	return {"is_hidden": false}
+
+# UnlockableContent.logicVisible() (N2605, UnlockableContent.java:238-240):
+#     public boolean logicVisible(){
+#         return !isHidden();
+#     }
+# A zero-param delegate: the Java body negates
+# the virtual isHidden() call, so the GD
+# function delegates into the GD isHidden
+# function of this same slice (the base
+# default, right above) and negates its
+# envelope value -- the constant is NOT
+# duplicated here. Fourth and last of the four
+# N2605 bundled methods (Java 238), before the
+# N2584 toString family. This function ports
+# ONLY logicVisible.
+static func source_unlockable_content_logic_visible_state() -> Dictionary:
+	return {"logic_visible": not source_unlockable_content_is_hidden_state()["is_hidden"]}
+
 # Item.toString() (N2584, Item.java:114-116):
 #     public String toString(){
 #         return localizedName;
@@ -626,6 +695,131 @@ static func source_liquid_stack_equals_state(stack: Dictionary, other: Variant) 
 	var other_stack: Dictionary = other
 	return {"equals": stack.get("liquid", "") == other_stack.get("liquid", "") and float(stack.get("amount", 0.0)) == float(other_stack.get("amount", 0.0))}
 
+# ItemStack.toString() (N2601, ItemStack.java:82-84):
+#     public String toString(){
+#         return item + ": " + amount;
+#     }
+# The item prints through Item.toString() =
+# localizedName (Item.java:114-116, ported in
+# N2584), so the frame carries the precomputed
+# localized name plus the int amount -- never the
+# live Item object. First of the three N2601
+# bundled stack toString methods, in bundle order
+# ItemStack -> LiquidStack -> PayloadStack, right
+# after the N2585 stack family. The amount is a
+# real int: Java Integer.toString and GD str(int)
+# agree on plain decimal digits for every int.
+static func source_item_stack_to_string_state(item_name: String, amount: int) -> Dictionary:
+	return {"to_string": item_name + ": " + str(amount)}
+
+# LiquidStack.toString() (N2601, LiquidStack.java:74-78):
+#     public String toString(){
+#         return "LiquidStack{" +
+#         "liquid=" + liquid +
+#         ", amount=" + amount +
+#         '}';
+#     }
+# The liquid prints through Liquid.toString() =
+# localizedName (Liquid.java:184-186, ported in
+# N2584), so the frame carries the precomputed
+# localized name plus the float amount. Second of
+# the three N2601 bundled stack toString methods.
+# TRAP (float rendering): Java Float.toString and
+# GD str(float) diverge at extreme magnitudes
+# (scientific notation), so the proof pins only
+# ordinary values where both agree.
+static func source_liquid_stack_to_string_state(liquid_name: String, amount: float) -> Dictionary:
+	return {"to_string": "LiquidStack{liquid=" + liquid_name + ", amount=" + str(amount) + "}"}
+
+# PayloadStack.toString() (N2601, PayloadStack.java:50-55):
+#     public String toString(){
+#         return "BlockStack{" +
+#         "item=" + item +
+#         ", amount=" + amount +
+#         '}';
+#     }
+# The class was renamed from BlockStack to
+# PayloadStack but the toString keeps the legacy
+# braced literal with the OLD class name -- it is
+# preserved verbatim here, never corrected. The
+# item is an UnlockableContent printed through
+# MappableContent.toString() = name (twin-pending,
+# NOT ported here), so the frame carries the
+# precomputed content name plus the int amount.
+# Third of the three N2601 bundled stack toString
+# methods -- N2601 closes the stack toString
+# family.
+static func source_payload_stack_to_string_state(item_name: String, amount: int) -> Dictionary:
+	return {"to_string": "BlockStack{item=" + item_name + ", amount=" + str(amount) + "}"}
+
+# Content.compareTo(Content) (N2603, Content.java:69-71):
+#     public int compareTo(Content c){
+#         return Integer.compare(id, c.id);
+#     }
+# The sign of the id ordering, exactly -1, 0 or 1.
+# GDScript has no Integer.compare, so the body
+# spells the three cases with the lazy ternary.
+# The id field is a Java short (Content.java:14)
+# promoted to int by Integer.compare -- GD int is
+# 64-bit and never wraps, so plain comparisons
+# reproduce the Java result for every short pair.
+# First of the four N2603 bundled compareTo
+# methods and the callee of the other three, in
+# bundle order Content -> ItemStack -> LiquidStack
+# -> PayloadStack, right after the N2601 stack
+# toString family.
+static func source_content_compare_to_state(id: int, other_id: int) -> Dictionary:
+	return {"compare_to": 1 if id > other_id else -1 if id < other_id else 0}
+
+# ItemStack.compareTo(ItemStack) (N2603, ItemStack.java:72-74):
+#     public int compareTo(ItemStack itemStack){
+#         return item.compareTo(itemStack.item);
+#     }
+# Item does NOT override compareTo, so the call
+# lands on Content.compareTo -- this function
+# delegates into the GD Content.compareTo port
+# above with the precomputed content ids of the
+# two stack items (item field ItemStack.java:10)
+# and returns its result unchanged. The ordering
+# logic lives in exactly one place; the stack
+# amount plays no role. Second of the four N2603
+# bundled compareTo methods.
+static func source_item_stack_compare_to_state(item_id: int, other_item_id: int) -> Dictionary:
+	return {"compare_to": source_content_compare_to_state(item_id, other_item_id)["compare_to"]}
+
+# LiquidStack.compareTo(LiquidStack) (N2603, LiquidStack.java:62-64):
+#     public int compareTo(LiquidStack liquidStack){
+#         return liquid.compareTo(liquidStack.liquid);
+#     }
+# Liquid does NOT override compareTo, so the call
+# lands on Content.compareTo -- this function
+# delegates into the GD Content.compareTo port
+# above with the precomputed content ids of the
+# two stack liquids (liquid field LiquidStack.
+# java:9) and returns its result unchanged. The
+# stack amount is a float but plays no role in
+# the comparison. Third of the four N2603 bundled
+# compareTo methods.
+static func source_liquid_stack_compare_to_state(liquid_id: int, other_liquid_id: int) -> Dictionary:
+	return {"compare_to": source_content_compare_to_state(liquid_id, other_liquid_id)["compare_to"]}
+
+# PayloadStack.compareTo(PayloadStack) (N2603, PayloadStack.java:40-42):
+#     public int compareTo(PayloadStack stack){
+#         return item.compareTo(stack.item);
+#     }
+# The item is an UnlockableContent; neither
+# UnlockableContent nor MappableContent overrides
+# compareTo, so the call lands on
+# Content.compareTo -- this function delegates
+# into the GD Content.compareTo port above with
+# the precomputed content ids of the two stack
+# items (item field PayloadStack.java:8) and
+# returns its result unchanged. Fourth of the
+# four N2603 bundled compareTo methods -- N2603
+# closes the compareTo family.
+static func source_payload_stack_compare_to_state(item_id: int, other_item_id: int) -> Dictionary:
+	return {"compare_to": source_content_compare_to_state(item_id, other_item_id)["compare_to"]}
+
 # Planet.hasGrid() (N2586, Planet.java:328-330):
 #     public boolean hasGrid(){
 #         return grid != null && generator != null && sectors.size > 0;
@@ -680,6 +874,68 @@ static func source_planet_is_landable_state(sectors_size: int) -> Dictionary:
 # beyond the precomputed input.
 static func source_planet_visible_state(visible: bool) -> Dictionary:
 	return {"visible": visible}
+
+# Sector.allowLaunchSchematics() (N2604, Sector.java:93-95):
+#     public boolean allowLaunchSchematics(){
+#         return (preset != null && preset.overrideLaunchDefaults) ? preset.allowLaunchSchematics : planet.allowLaunchSchematics;
+#     }
+# A pure branch on precomputed bools: the preset
+# value (SectorPreset.allowLaunchSchematics,
+# SectorPreset.java:35) applies exactly when a
+# preset is present (field `preset`, @Nullable,
+# Sector.java:33) and the preset overrides launch
+# defaults (SectorPreset.overrideLaunchDefaults,
+# SectorPreset.java:33); otherwise the planet
+# value (Planet.allowLaunchSchematics,
+# Planet.java:115). The frame carries all four
+# bools -- never the live Sector, SectorPreset or
+# Planet. First of the three N2604 bundled Sector
+# methods, in Java order allowLaunchSchematics ->
+# allowLaunchLoadout -> hasSave. TRAP (lazy
+# branch): the Java ternary reads only the chosen
+# side; the GD port uses the lazy GD ternary form
+# (`x if cond else y`), never the C-style form.
+static func source_sector_allow_launch_schematics_state(preset_present: bool, preset_override_launch_defaults: bool, preset_allow_launch_schematics: bool, planet_allow_launch_schematics: bool) -> Dictionary:
+	return {"allow_launch_schematics": preset_allow_launch_schematics if preset_present and preset_override_launch_defaults else planet_allow_launch_schematics}
+
+# Sector.allowLaunchLoadout() (N2604, Sector.java:97-99):
+#     public boolean allowLaunchLoadout(){
+#         return (preset != null && preset.overrideLaunchDefaults) ? preset.allowLaunchLoadout : planet.allowLaunchLoadout;
+#     }
+# A pure branch on precomputed bools, the loadout
+# twin of allowLaunchSchematics: the preset value
+# (SectorPreset.allowLaunchLoadout,
+# SectorPreset.java:37) applies exactly when a
+# preset is present (field `preset`, @Nullable,
+# Sector.java:33) and the preset overrides launch
+# defaults (SectorPreset.overrideLaunchDefaults,
+# SectorPreset.java:33); otherwise the planet
+# value (Planet.allowLaunchLoadout,
+# Planet.java:117). The frame carries all four
+# bools -- never the live Sector, SectorPreset or
+# Planet. Second of the three N2604 bundled
+# Sector methods, after allowLaunchSchematics
+# (Java order). TRAP (lazy branch): the Java
+# ternary reads only the chosen side; the GD port
+# uses the lazy GD ternary form (`x if cond else
+# y`), never the C-style form.
+static func source_sector_allow_launch_loadout_state(preset_present: bool, preset_override_launch_defaults: bool, preset_allow_launch_loadout: bool, planet_allow_launch_loadout: bool) -> Dictionary:
+	return {"allow_launch_loadout": preset_allow_launch_loadout if preset_present and preset_override_launch_defaults else planet_allow_launch_loadout}
+
+# Sector.hasSave() (N2604, Sector.java:186-188):
+#     public boolean hasSave(){
+#         return save != null;
+#     }
+# A pure presence check on the @Nullable save
+# field (Sector.java:32): the frame carries the
+# precomputed presence bool, and the GD function
+# is the identity on it -- the SaveSlot itself is
+# never read here, mirroring how Java only tests
+# `save != null`. Third of the three N2604
+# bundled Sector methods, after
+# allowLaunchLoadout (Java order).
+static func source_sector_has_save_state(save_present: bool) -> Dictionary:
+	return {"has_save": save_present}
 
 # Liquid.canExtinguish() (N2587, Liquid.java:115-117):
 #     public boolean canExtinguish(){

@@ -198967,6 +198967,758 @@
       ],
       "runtime_proof": "/root/C08WorldIsInvalidMapProof"
     },
+    "source_item_stack_to_string_state_input.item_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_to_string_state",
+      "godot_symbol": "source_item_stack_to_string_state_input.item_name",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.toString()",
+      "java_expr": "    public Item item;",
+      "rule": "The precomputed print form of the stack item (ItemStack.java:10, `public Item item;`): ItemStack.toString() concatenates `item`, which prints through Item.toString() = localizedName (Item.java:114-116, ported in N2584) -- the frame carries that localized name as a real String, never the live Item object.",
+      "tests": [
+        "test_c08_item_stack_to_string_registration",
+        "test_all_c08_item_stack_to_string_input_evidence_is_exact",
+        "test_item_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_item_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemStackToStringProof"
+    },
+    "source_item_stack_to_string_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_to_string_state",
+      "godot_symbol": "source_item_stack_to_string_state_input.amount",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.toString()",
+      "java_expr": "    public int amount = 0;",
+      "rule": "The stack amount (ItemStack.java:11, `public int amount = 0;`): a real int, rendered by Java Integer.toString / GD str(int) as plain decimal digits.",
+      "tests": [
+        "test_c08_item_stack_to_string_registration",
+        "test_all_c08_item_stack_to_string_input_evidence_is_exact",
+        "test_item_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_item_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemStackToStringProof"
+    },
+    "source_item_stack_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_to_string_state",
+      "godot_symbol": "source_item_stack_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.toString()",
+      "java_expr": "        return item + \": \" + amount;",
+      "rule": "The rendered stack string (ItemStack.java:82-84, `return item + \": \" + amount;`): the localized item name, the \": \" separator and the decimal amount, a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_item_stack_to_string_registration",
+        "test_all_c08_item_stack_to_string_input_evidence_is_exact",
+        "test_item_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_item_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemStackToStringProof"
+    },
+    "source_liquid_stack_to_string_state_input.liquid_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state",
+      "godot_symbol": "source_liquid_stack_to_string_state_input.liquid_name",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.toString()",
+      "java_expr": "    public Liquid liquid;",
+      "rule": "The precomputed print form of the stack liquid (LiquidStack.java:9, `public Liquid liquid;`): LiquidStack.toString() concatenates `liquid`, which prints through Liquid.toString() = localizedName (Liquid.java:184-186, ported in N2584) -- the frame carries that localized name as a real String, never the live Liquid object.",
+      "tests": [
+        "test_c08_liquid_stack_to_string_registration",
+        "test_all_c08_liquid_stack_to_string_input_evidence_is_exact",
+        "test_liquid_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08LiquidStackToStringProof"
+    },
+    "source_liquid_stack_to_string_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state",
+      "godot_symbol": "source_liquid_stack_to_string_state_input.amount",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.toString()",
+      "java_expr": "    public float amount;",
+      "rule": "The stack amount (LiquidStack.java:10, `public float amount;`): a real float, rendered by Java Float.toString / GD str(float) -- the two agree on ordinary magnitudes only (see the deferred float-rendering trap).",
+      "tests": [
+        "test_c08_liquid_stack_to_string_registration",
+        "test_all_c08_liquid_stack_to_string_input_evidence_is_exact",
+        "test_liquid_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08LiquidStackToStringProof"
+    },
+    "source_liquid_stack_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state",
+      "godot_symbol": "source_liquid_stack_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.toString()",
+      "java_expr": "        return \"LiquidStack{\" +",
+      "rule": "The rendered stack string (LiquidStack.java:74-78): the braced form \"LiquidStack{liquid=<name>, amount=<amount>}\", a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_liquid_stack_to_string_registration",
+        "test_all_c08_liquid_stack_to_string_input_evidence_is_exact",
+        "test_liquid_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08LiquidStackToStringProof"
+    },
+    "source_payload_stack_to_string_state_input.item_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_stack_to_string_state",
+      "godot_symbol": "source_payload_stack_to_string_state_input.item_name",
+      "java_source": "core/src/mindustry/type/PayloadStack.java",
+      "java_method": "PayloadStack.toString()",
+      "java_expr": "    public UnlockableContent item = Blocks.router;",
+      "rule": "The precomputed print form of the stack item (PayloadStack.java:8, `public UnlockableContent item = Blocks.router;`): PayloadStack.toString() concatenates `item`, which prints through MappableContent.toString() = the content name -- the frame carries that name as a real String, never the live UnlockableContent object.",
+      "tests": [
+        "test_c08_payload_stack_to_string_registration",
+        "test_all_c08_payload_stack_to_string_input_evidence_is_exact",
+        "test_payload_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_payload_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08PayloadStackToStringProof"
+    },
+    "source_payload_stack_to_string_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_stack_to_string_state",
+      "godot_symbol": "source_payload_stack_to_string_state_input.amount",
+      "java_source": "core/src/mindustry/type/PayloadStack.java",
+      "java_method": "PayloadStack.toString()",
+      "java_expr": "    public int amount = 1;",
+      "rule": "The stack amount (PayloadStack.java:9, `public int amount = 1;`): a real int, rendered by Java Integer.toString / GD str(int) as plain decimal digits.",
+      "tests": [
+        "test_c08_payload_stack_to_string_registration",
+        "test_all_c08_payload_stack_to_string_input_evidence_is_exact",
+        "test_payload_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_payload_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08PayloadStackToStringProof"
+    },
+    "source_payload_stack_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_stack_to_string_state",
+      "godot_symbol": "source_payload_stack_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/type/PayloadStack.java",
+      "java_method": "PayloadStack.toString()",
+      "java_expr": "        return \"BlockStack{\" +",
+      "rule": "The rendered stack string (PayloadStack.java:50-55): the braced form with the legacy literal \"BlockStack{item=<name>, amount=<amount>}\", a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_payload_stack_to_string_registration",
+        "test_all_c08_payload_stack_to_string_input_evidence_is_exact",
+        "test_payload_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_payload_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08PayloadStackToStringProof"
+    },
+    "source_packet_allow_state_result.allow": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packet_allow_state",
+      "godot_symbol": "source_packet_allow_state_result.allow",
+      "java_source": "core/src/mindustry/net/Packet.java",
+      "java_method": "Packet.allow(boolean)",
+      "java_expr": "        return true;",
+      "rule": "Whether the packet may be handled (Packet.java:25-27, `return true;`): the constant true -- a real bool (TYPE_BOOL), not int 1. The `server` parameter is never read by the body.",
+      "tests": [
+        "test_c08_packet_allow_registration",
+        "test_all_c08_packet_allow_input_evidence_is_exact",
+        "test_packet_allow_state",
+        "test_reference_graph_and_actual_c08_packet_allow"
+      ],
+      "runtime_proof": "/root/C08PacketAllowProof"
+    },
+    "source_packet_get_priority_state_result.priority": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packet_get_priority_state",
+      "godot_symbol": "source_packet_get_priority_state_result.priority",
+      "java_source": "core/src/mindustry/net/Packet.java",
+      "java_method": "Packet.getPriority()",
+      "java_expr": "        return priorityNormal;",
+      "rule": "The packet handling priority (Packet.java:35-37, `return priorityNormal;`): the constant priorityNormal = 1 (Packet.java:18) -- a real int (TYPE_INT), not a float.",
+      "tests": [
+        "test_c08_packet_get_priority_registration",
+        "test_all_c08_packet_get_priority_input_evidence_is_exact",
+        "test_packet_get_priority_state",
+        "test_reference_graph_and_actual_c08_packet_get_priority"
+      ],
+      "runtime_proof": "/root/C08PacketGetPriorityProof"
+    },
+    "source_streamable_get_priority_state_result.priority": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_get_priority_state",
+      "godot_symbol": "source_streamable_get_priority_state_result.priority",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.getPriority()",
+      "java_expr": "        return priorityHigh;",
+      "rule": "The streamable handling priority (Streamable.java:13-15, `return priorityHigh;`): the constant priorityHigh = 2 (Packet.java:20) -- a real int (TYPE_INT), not a float. Overrides the Packet base value priorityNormal = 1.",
+      "tests": [
+        "test_c08_streamable_get_priority_registration",
+        "test_all_c08_streamable_get_priority_input_evidence_is_exact",
+        "test_streamable_get_priority_state",
+        "test_reference_graph_and_actual_c08_streamable_get_priority"
+      ],
+      "runtime_proof": "/root/C08StreamableGetPriorityProof"
+    },
+    "source_streamable_allow_state_input.server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_allow_state",
+      "godot_symbol": "source_streamable_allow_state_input.server",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.allow(boolean)",
+      "java_expr": "    public boolean allow(boolean server){",
+      "rule": "The handler-side flag (Streamable.java:18, the `server` parameter of allow(boolean)): a real bool -- true when the receiving side is the server. The body negates it, so the frame carries the actual value, never a precomputed result.",
+      "tests": [
+        "test_c08_streamable_allow_registration",
+        "test_all_c08_streamable_allow_input_evidence_is_exact",
+        "test_streamable_allow_state",
+        "test_reference_graph_and_actual_c08_streamable_allow"
+      ],
+      "runtime_proof": "/root/C08StreamableAllowProof"
+    },
+    "source_streamable_allow_state_result.allow": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_allow_state",
+      "godot_symbol": "source_streamable_allow_state_result.allow",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.allow(boolean)",
+      "java_expr": "        return !server;",
+      "rule": "Whether the streamable may be handled (Streamable.java:18-20, `return !server;`): the negation of the server flag -- a real bool (TYPE_BOOL), not int 1/0.",
+      "tests": [
+        "test_c08_streamable_allow_registration",
+        "test_all_c08_streamable_allow_input_evidence_is_exact",
+        "test_streamable_allow_state",
+        "test_reference_graph_and_actual_c08_streamable_allow"
+      ],
+      "runtime_proof": "/root/C08StreamableAllowProof"
+    },
+    "source_streamable_incremental_state_result.incremental": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_state",
+      "godot_symbol": "source_streamable_incremental_state_result.incremental",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.incremental()",
+      "java_expr": "        return false;",
+      "rule": "Whether the stream is handled incrementally as it is received (Streamable.java:23-25, `return false;`): the constant false -- a real bool (TYPE_BOOL), not int 0.",
+      "tests": [
+        "test_c08_streamable_incremental_registration",
+        "test_all_c08_streamable_incremental_input_evidence_is_exact",
+        "test_streamable_incremental_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalProof"
+    },
+    "source_content_compare_to_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_compare_to_state",
+      "godot_symbol": "source_content_compare_to_state_input.id",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.compareTo(Content)",
+      "java_expr": "    public short id;",
+      "rule": "The content id of this content (Content.java:14, `public short id;`): a Java short promoted to int by Integer.compare -- the frame carries it as a real int.",
+      "tests": [
+        "test_c08_content_compare_to_registration",
+        "test_all_c08_content_compare_to_input_evidence_is_exact",
+        "test_content_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentCompareToProof"
+    },
+    "source_content_compare_to_state_input.other_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_compare_to_state",
+      "godot_symbol": "source_content_compare_to_state_input.other_id",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.compareTo(Content)",
+      "java_expr": "    public short id;",
+      "rule": "The content id of the other content (the same field, Content.java:14, `public short id;`, read on the argument `c`): a Java short promoted to int by Integer.compare -- the frame carries it as a real int.",
+      "tests": [
+        "test_c08_content_compare_to_registration",
+        "test_all_c08_content_compare_to_input_evidence_is_exact",
+        "test_content_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentCompareToProof"
+    },
+    "source_content_compare_to_state_result.compare_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_compare_to_state",
+      "godot_symbol": "source_content_compare_to_state_result.compare_to",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.compareTo(Content)",
+      "java_expr": "        return Integer.compare(id, c.id);",
+      "rule": "The comparison result (Content.java:69-71, `return Integer.compare(id, c.id);`): exactly -1 when id < other_id, 0 when equal, 1 when greater -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_content_compare_to_registration",
+        "test_all_c08_content_compare_to_input_evidence_is_exact",
+        "test_content_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentCompareToProof"
+    },
+    "source_item_stack_compare_to_state_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_compare_to_state",
+      "godot_symbol": "source_item_stack_compare_to_state_input.item_id",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.compareTo(ItemStack)",
+      "java_expr": "    public Item item;",
+      "rule": "The precomputed content id of this stack item (ItemStack.java:10, `public Item item;`): ItemStack.compareTo calls item.compareTo(...), which is Content.compareTo on the item id (Content.java:14) -- the frame carries that id as a real int, never the live Item object.",
+      "tests": [
+        "test_c08_item_stack_compare_to_registration",
+        "test_all_c08_item_stack_compare_to_input_evidence_is_exact",
+        "test_item_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_item_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08ItemStackCompareToProof"
+    },
+    "source_item_stack_compare_to_state_input.other_item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_compare_to_state",
+      "godot_symbol": "source_item_stack_compare_to_state_input.other_item_id",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.compareTo(ItemStack)",
+      "java_expr": "    public Item item;",
+      "rule": "The precomputed content id of the other stack item (the same field, ItemStack.java:10, `public Item item;`, read on the argument `itemStack`): the frame carries its Content id as a real int, never the live Item object.",
+      "tests": [
+        "test_c08_item_stack_compare_to_registration",
+        "test_all_c08_item_stack_compare_to_input_evidence_is_exact",
+        "test_item_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_item_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08ItemStackCompareToProof"
+    },
+    "source_item_stack_compare_to_state_result.compare_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_compare_to_state",
+      "godot_symbol": "source_item_stack_compare_to_state_result.compare_to",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.compareTo(ItemStack)",
+      "java_expr": "        return item.compareTo(itemStack.item);",
+      "rule": "The comparison result (ItemStack.java:72-74, `return item.compareTo(itemStack.item);`): the Content.compareTo result for the two item ids -- exactly -1, 0 or 1, a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_item_stack_compare_to_registration",
+        "test_all_c08_item_stack_compare_to_input_evidence_is_exact",
+        "test_item_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_item_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08ItemStackCompareToProof"
+    },
+    "source_liquid_stack_compare_to_state_input.liquid_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state",
+      "godot_symbol": "source_liquid_stack_compare_to_state_input.liquid_id",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.compareTo(LiquidStack)",
+      "java_expr": "    public Liquid liquid;",
+      "rule": "The precomputed content id of this stack liquid (LiquidStack.java:9, `public Liquid liquid;`): LiquidStack.compareTo calls liquid.compareTo(...), which is Content.compareTo on the liquid id (Content.java:14) -- the frame carries that id as a real int, never the live Liquid object.",
+      "tests": [
+        "test_c08_liquid_stack_compare_to_registration",
+        "test_all_c08_liquid_stack_compare_to_input_evidence_is_exact",
+        "test_liquid_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08LiquidStackCompareToProof"
+    },
+    "source_liquid_stack_compare_to_state_input.other_liquid_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state",
+      "godot_symbol": "source_liquid_stack_compare_to_state_input.other_liquid_id",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.compareTo(LiquidStack)",
+      "java_expr": "    public Liquid liquid;",
+      "rule": "The precomputed content id of the other stack liquid (the same field, LiquidStack.java:9, `public Liquid liquid;`, read on the argument `liquidStack`): the frame carries its Content id as a real int, never the live Liquid object.",
+      "tests": [
+        "test_c08_liquid_stack_compare_to_registration",
+        "test_all_c08_liquid_stack_compare_to_input_evidence_is_exact",
+        "test_liquid_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08LiquidStackCompareToProof"
+    },
+    "source_liquid_stack_compare_to_state_result.compare_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state",
+      "godot_symbol": "source_liquid_stack_compare_to_state_result.compare_to",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.compareTo(LiquidStack)",
+      "java_expr": "        return liquid.compareTo(liquidStack.liquid);",
+      "rule": "The comparison result (LiquidStack.java:62-64, `return liquid.compareTo(liquidStack.liquid);`): the Content.compareTo result for the two liquid ids -- exactly -1, 0 or 1, a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_liquid_stack_compare_to_registration",
+        "test_all_c08_liquid_stack_compare_to_input_evidence_is_exact",
+        "test_liquid_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08LiquidStackCompareToProof"
+    },
+    "source_payload_stack_compare_to_state_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state",
+      "godot_symbol": "source_payload_stack_compare_to_state_input.item_id",
+      "java_source": "core/src/mindustry/type/PayloadStack.java",
+      "java_method": "PayloadStack.compareTo(PayloadStack)",
+      "java_expr": "    public UnlockableContent item = Blocks.router;",
+      "rule": "The precomputed content id of this stack item (PayloadStack.java:8, `public UnlockableContent item = Blocks.router;`): PayloadStack.compareTo calls item.compareTo(...), which is Content.compareTo on the item id (Content.java:14) -- the frame carries that id as a real int, never the live UnlockableContent object.",
+      "tests": [
+        "test_c08_payload_stack_compare_to_registration",
+        "test_all_c08_payload_stack_compare_to_input_evidence_is_exact",
+        "test_payload_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_payload_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08PayloadStackCompareToProof"
+    },
+    "source_payload_stack_compare_to_state_input.other_item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state",
+      "godot_symbol": "source_payload_stack_compare_to_state_input.other_item_id",
+      "java_source": "core/src/mindustry/type/PayloadStack.java",
+      "java_method": "PayloadStack.compareTo(PayloadStack)",
+      "java_expr": "    public UnlockableContent item = Blocks.router;",
+      "rule": "The precomputed content id of the other stack item (the same field, PayloadStack.java:8, `public UnlockableContent item = Blocks.router;`, read on the argument `stack`): the frame carries its Content id as a real int, never the live UnlockableContent object.",
+      "tests": [
+        "test_c08_payload_stack_compare_to_registration",
+        "test_all_c08_payload_stack_compare_to_input_evidence_is_exact",
+        "test_payload_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_payload_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08PayloadStackCompareToProof"
+    },
+    "source_payload_stack_compare_to_state_result.compare_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state",
+      "godot_symbol": "source_payload_stack_compare_to_state_result.compare_to",
+      "java_source": "core/src/mindustry/type/PayloadStack.java",
+      "java_method": "PayloadStack.compareTo(PayloadStack)",
+      "java_expr": "        return item.compareTo(stack.item);",
+      "rule": "The comparison result (PayloadStack.java:40-42, `return item.compareTo(stack.item);`): the Content.compareTo result for the two item ids -- exactly -1, 0 or 1, a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_payload_stack_compare_to_registration",
+        "test_all_c08_payload_stack_compare_to_input_evidence_is_exact",
+        "test_payload_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_payload_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08PayloadStackCompareToProof"
+    },
+    "source_sector_allow_launch_schematics_state_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state",
+      "godot_symbol": "source_sector_allow_launch_schematics_state_input.preset_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.allowLaunchSchematics()",
+      "java_expr": "    public @Nullable SectorPreset preset;",
+      "rule": "Whether the sector has a preset (Sector.java:33, `public @Nullable SectorPreset preset;`): the `preset != null` half of the Java condition, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_schematics_registration",
+        "test_all_c08_sector_allow_launch_schematics_input_evidence_is_exact",
+        "test_sector_allow_launch_schematics_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_schematics"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchSchematicsProof"
+    },
+    "source_sector_allow_launch_schematics_state_input.preset_override_launch_defaults": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state",
+      "godot_symbol": "source_sector_allow_launch_schematics_state_input.preset_override_launch_defaults",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "Sector.allowLaunchSchematics()",
+      "java_expr": "    public boolean overrideLaunchDefaults = false;",
+      "rule": "Whether the preset overrides launch defaults (SectorPreset.java:33, `public boolean overrideLaunchDefaults = false;`): the second half of the Java condition, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_schematics_registration",
+        "test_all_c08_sector_allow_launch_schematics_input_evidence_is_exact",
+        "test_sector_allow_launch_schematics_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_schematics"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchSchematicsProof"
+    },
+    "source_sector_allow_launch_schematics_state_input.preset_allow_launch_schematics": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state",
+      "godot_symbol": "source_sector_allow_launch_schematics_state_input.preset_allow_launch_schematics",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "Sector.allowLaunchSchematics()",
+      "java_expr": "    public boolean allowLaunchSchematics = false;",
+      "rule": "The preset launch-schematics flag (SectorPreset.java:35, `public boolean allowLaunchSchematics = false;`): the value returned when a present preset overrides launch defaults, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_schematics_registration",
+        "test_all_c08_sector_allow_launch_schematics_input_evidence_is_exact",
+        "test_sector_allow_launch_schematics_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_schematics"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchSchematicsProof"
+    },
+    "source_sector_allow_launch_schematics_state_input.planet_allow_launch_schematics": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state",
+      "godot_symbol": "source_sector_allow_launch_schematics_state_input.planet_allow_launch_schematics",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Sector.allowLaunchSchematics()",
+      "java_expr": "    public boolean allowLaunchSchematics = false;",
+      "rule": "The planet launch-schematics flag (Planet.java:115, `public boolean allowLaunchSchematics = false;`): the value returned when there is no overriding preset, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_schematics_registration",
+        "test_all_c08_sector_allow_launch_schematics_input_evidence_is_exact",
+        "test_sector_allow_launch_schematics_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_schematics"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchSchematicsProof"
+    },
+    "source_sector_allow_launch_schematics_state_result.allow_launch_schematics": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state",
+      "godot_symbol": "source_sector_allow_launch_schematics_state_result.allow_launch_schematics",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.allowLaunchSchematics()",
+      "java_expr": "        return (preset != null && preset.overrideLaunchDefaults) ? preset.allowLaunchSchematics : planet.allowLaunchSchematics;",
+      "rule": "Whether schematics may launch from this sector (Sector.java:93-95): the preset flag when a present preset overrides launch defaults, else the planet flag -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_sector_allow_launch_schematics_registration",
+        "test_all_c08_sector_allow_launch_schematics_input_evidence_is_exact",
+        "test_sector_allow_launch_schematics_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_schematics"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchSchematicsProof"
+    },
+    "source_sector_allow_launch_loadout_state_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state",
+      "godot_symbol": "source_sector_allow_launch_loadout_state_input.preset_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.allowLaunchLoadout()",
+      "java_expr": "    public @Nullable SectorPreset preset;",
+      "rule": "Whether the sector has a preset (Sector.java:33, `public @Nullable SectorPreset preset;`): the `preset != null` half of the Java condition, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_loadout_registration",
+        "test_all_c08_sector_allow_launch_loadout_input_evidence_is_exact",
+        "test_sector_allow_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchLoadoutProof"
+    },
+    "source_sector_allow_launch_loadout_state_input.preset_override_launch_defaults": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state",
+      "godot_symbol": "source_sector_allow_launch_loadout_state_input.preset_override_launch_defaults",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "Sector.allowLaunchLoadout()",
+      "java_expr": "    public boolean overrideLaunchDefaults = false;",
+      "rule": "Whether the preset overrides launch defaults (SectorPreset.java:33, `public boolean overrideLaunchDefaults = false;`): the second half of the Java condition, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_loadout_registration",
+        "test_all_c08_sector_allow_launch_loadout_input_evidence_is_exact",
+        "test_sector_allow_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchLoadoutProof"
+    },
+    "source_sector_allow_launch_loadout_state_input.preset_allow_launch_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state",
+      "godot_symbol": "source_sector_allow_launch_loadout_state_input.preset_allow_launch_loadout",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "Sector.allowLaunchLoadout()",
+      "java_expr": "    public boolean allowLaunchLoadout = false;",
+      "rule": "The preset launch-loadout flag (SectorPreset.java:37, `public boolean allowLaunchLoadout = false;`): the value returned when a present preset overrides launch defaults, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_loadout_registration",
+        "test_all_c08_sector_allow_launch_loadout_input_evidence_is_exact",
+        "test_sector_allow_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchLoadoutProof"
+    },
+    "source_sector_allow_launch_loadout_state_input.planet_allow_launch_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state",
+      "godot_symbol": "source_sector_allow_launch_loadout_state_input.planet_allow_launch_loadout",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Sector.allowLaunchLoadout()",
+      "java_expr": "    public boolean allowLaunchLoadout = false;",
+      "rule": "The planet launch-loadout flag (Planet.java:117, `public boolean allowLaunchLoadout = false;`): the value returned when there is no overriding preset, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_loadout_registration",
+        "test_all_c08_sector_allow_launch_loadout_input_evidence_is_exact",
+        "test_sector_allow_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchLoadoutProof"
+    },
+    "source_sector_allow_launch_loadout_state_result.allow_launch_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state",
+      "godot_symbol": "source_sector_allow_launch_loadout_state_result.allow_launch_loadout",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.allowLaunchLoadout()",
+      "java_expr": "        return (preset != null && preset.overrideLaunchDefaults) ? preset.allowLaunchLoadout : planet.allowLaunchLoadout;",
+      "rule": "Whether a launch loadout is allowed from this sector (Sector.java:97-99): the preset flag when a present preset overrides launch defaults, else the planet flag -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_sector_allow_launch_loadout_registration",
+        "test_all_c08_sector_allow_launch_loadout_input_evidence_is_exact",
+        "test_sector_allow_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchLoadoutProof"
+    },
+    "source_sector_has_save_state_input.save_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_save_state",
+      "godot_symbol": "source_sector_has_save_state_input.save_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasSave()",
+      "java_expr": "    public @Nullable SaveSlot save;",
+      "rule": "Whether the sector has a save slot (Sector.java:32, `public @Nullable SaveSlot save;`): the `save != null` test, precomputed as a bool -- the GD function is the identity on it.",
+      "tests": [
+        "test_c08_sector_has_save_registration",
+        "test_all_c08_sector_has_save_input_evidence_is_exact",
+        "test_sector_has_save_state",
+        "test_reference_graph_and_actual_c08_sector_has_save"
+      ],
+      "runtime_proof": "/root/C08SectorHasSaveProof"
+    },
+    "source_sector_has_save_state_result.has_save": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_save_state",
+      "godot_symbol": "source_sector_has_save_state_result.has_save",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasSave()",
+      "java_expr": "        return save != null;",
+      "rule": "Whether the sector has a save (Sector.java:186-188, `return save != null;`): the presence bool itself -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_sector_has_save_registration",
+        "test_all_c08_sector_has_save_input_evidence_is_exact",
+        "test_sector_has_save_state",
+        "test_reference_graph_and_actual_c08_sector_has_save"
+      ],
+      "runtime_proof": "/root/C08SectorHasSaveProof"
+    },
+    "source_unlockable_content_is_banned_state_result.is_banned": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_banned_state",
+      "godot_symbol": "source_unlockable_content_is_banned_state_result.is_banned",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.isBanned()",
+      "java_expr": "        return false;",
+      "rule": "Whether this content is banned (UnlockableContent.java:128-130, `return false;` -- the base default): always false unless a subclass override says otherwise (the UnitType override is live and not ported here). A real bool (TYPE_BOOL), not int 0.",
+      "tests": [
+        "test_c08_unlockable_content_is_banned_registration",
+        "test_all_c08_unlockable_content_is_banned_input_evidence_is_exact",
+        "test_unlockable_content_is_banned_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_banned"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsBannedProof"
+    },
+    "source_unlockable_content_is_on_planet_state_input.planet_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state",
+      "godot_symbol": "source_unlockable_content_is_on_planet_state_input.planet_present",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.isOnPlanet(Planet)",
+      "java_expr": "    public boolean isOnPlanet(@Nullable Planet planet){",
+      "rule": "Whether a planet was passed at all (UnlockableContent.java:132, the `@Nullable Planet planet` parameter): the `planet == null` test, precomputed as a presence bool -- the GD body negates it (`not planet_present`) for the first disjunct.",
+      "tests": [
+        "test_c08_unlockable_content_is_on_planet_registration",
+        "test_all_c08_unlockable_content_is_on_planet_input_evidence_is_exact",
+        "test_unlockable_content_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsOnPlanetProof"
+    },
+    "source_unlockable_content_is_on_planet_state_input.planet_is_sun": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state",
+      "godot_symbol": "source_unlockable_content_is_on_planet_state_input.planet_is_sun",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "UnlockableContent.isOnPlanet(Planet)",
+      "java_expr": "        sun = new Planet(\"sun\", null, 4f){{",
+      "rule": "Whether the planet is the sun singleton (Planets.java:29, `sun = new Planet(\"sun\", null, 4f)`): the `planet == Planets.sun` identity test, precomputed as a bool.",
+      "tests": [
+        "test_c08_unlockable_content_is_on_planet_registration",
+        "test_all_c08_unlockable_content_is_on_planet_input_evidence_is_exact",
+        "test_unlockable_content_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsOnPlanetProof"
+    },
+    "source_unlockable_content_is_on_planet_state_input.shown_planets_empty": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state",
+      "godot_symbol": "source_unlockable_content_is_on_planet_state_input.shown_planets_empty",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.isOnPlanet(Planet)",
+      "java_expr": "    public ObjectSet<Planet> shownPlanets = new ObjectSet<>();",
+      "rule": "Whether the shownPlanets set is empty (UnlockableContent.java:57, `public ObjectSet<Planet> shownPlanets = new ObjectSet<>();`): the `shownPlanets.isEmpty()` test, precomputed as a bool.",
+      "tests": [
+        "test_c08_unlockable_content_is_on_planet_registration",
+        "test_all_c08_unlockable_content_is_on_planet_input_evidence_is_exact",
+        "test_unlockable_content_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsOnPlanetProof"
+    },
+    "source_unlockable_content_is_on_planet_state_input.shown_planets_contains_planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state",
+      "godot_symbol": "source_unlockable_content_is_on_planet_state_input.shown_planets_contains_planet",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.isOnPlanet(Planet)",
+      "java_expr": "    public ObjectSet<Planet> shownPlanets = new ObjectSet<>();",
+      "rule": "Whether the shownPlanets set contains the planet (UnlockableContent.java:57, the same `shownPlanets` field): the `shownPlanets.contains(planet)` test, precomputed as a bool.",
+      "tests": [
+        "test_c08_unlockable_content_is_on_planet_registration",
+        "test_all_c08_unlockable_content_is_on_planet_input_evidence_is_exact",
+        "test_unlockable_content_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsOnPlanetProof"
+    },
+    "source_unlockable_content_is_on_planet_state_result.is_on_planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_on_planet_state",
+      "godot_symbol": "source_unlockable_content_is_on_planet_state_result.is_on_planet",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.isOnPlanet(Planet)",
+      "java_expr": "        return planet == null || planet == Planets.sun || shownPlanets.isEmpty() || shownPlanets.contains(planet);",
+      "rule": "Whether this content belongs on the planet (UnlockableContent.java:132-134): true when the planet is null, is the sun, the shownPlanets set is empty, or the set contains the planet -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_unlockable_content_is_on_planet_registration",
+        "test_all_c08_unlockable_content_is_on_planet_input_evidence_is_exact",
+        "test_unlockable_content_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsOnPlanetProof"
+    },
+    "source_unlockable_content_is_hidden_state_result.is_hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_is_hidden_state",
+      "godot_symbol": "source_unlockable_content_is_hidden_state_result.is_hidden",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.isHidden()",
+      "java_expr": "        return false;",
+      "rule": "Whether this content is always hidden in the content database dialog (UnlockableContent.java:228-231, `return false;` -- the base default): always false unless an override (the seven of N2583) says otherwise. A real bool (TYPE_BOOL), not int 0.",
+      "tests": [
+        "test_c08_unlockable_content_is_hidden_registration",
+        "test_all_c08_unlockable_content_is_hidden_input_evidence_is_exact",
+        "test_unlockable_content_is_hidden_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_is_hidden"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentIsHiddenProof"
+    },
+    "source_unlockable_content_logic_visible_state_result.logic_visible": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_logic_visible_state",
+      "godot_symbol": "source_unlockable_content_logic_visible_state_result.logic_visible",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.logicVisible()",
+      "java_expr": "        return !isHidden();",
+      "rule": "Whether this content is visible to logic (UnlockableContent.java:238-240, `return !isHidden();`): the negation of the isHidden() base default (E3 of this slice), delegated in GD -- constantly true for the base. A real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_unlockable_content_logic_visible_registration",
+        "test_all_c08_unlockable_content_logic_visible_input_evidence_is_exact",
+        "test_unlockable_content_logic_visible_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_logic_visible"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentLogicVisibleProof"
+    },
     "source_l_var_receiver.name": {
       "status": "source-backed",
       "source_slice": "N3014",

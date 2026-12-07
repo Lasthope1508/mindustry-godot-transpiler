@@ -2702,6 +2702,79 @@
       "rule": "Source-backed Category.prev()/next() + StatusEffect.showUnlock()/UnlockableContent.showUnlock() state from Category.java, StatusEffect.java and UnlockableContent.java (N2599 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_content_compare_to_state; SourceContentRegistryRuntimeState.source_item_stack_compare_to_state; SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state; SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_content_compare_to_state; SourceContentRegistryRuntimeState.source_item_stack_compare_to_state; SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state; SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state",
+      "status": "active",
+      "source_slice": "N2603",
+      "java_source": "core/src/mindustry/ctype/Content.java; core/src/mindustry/type/ItemStack.java; core/src/mindustry/type/LiquidStack.java; core/src/mindustry/type/PayloadStack.java",
+      "source_method": "Content.compareTo(Content); ItemStack.compareTo(ItemStack); LiquidStack.compareTo(LiquidStack); PayloadStack.compareTo(PayloadStack)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_content_compare_to_state_input.id"
+        },
+        {
+          "name": "other_id",
+          "type": "int",
+          "schema": "source_content_compare_to_state_input.other_id"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_stack_compare_to_state_input.item_id"
+        },
+        {
+          "name": "other_item_id",
+          "type": "int",
+          "schema": "source_item_stack_compare_to_state_input.other_item_id"
+        },
+        {
+          "name": "liquid_id",
+          "type": "int",
+          "schema": "source_liquid_stack_compare_to_state_input.liquid_id"
+        },
+        {
+          "name": "other_liquid_id",
+          "type": "int",
+          "schema": "source_liquid_stack_compare_to_state_input.other_liquid_id"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_payload_stack_compare_to_state_input.item_id"
+        },
+        {
+          "name": "other_item_id",
+          "type": "int",
+          "schema": "source_payload_stack_compare_to_state_input.other_item_id"
+        }
+      ],
+      "return_keys": [
+        "compare_to"
+      ],
+      "tests": [
+        "test_c08_content_compare_to_registration",
+        "test_all_c08_content_compare_to_input_evidence_is_exact",
+        "test_content_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_compare_to",
+        "test_c08_item_stack_compare_to_registration",
+        "test_all_c08_item_stack_compare_to_input_evidence_is_exact",
+        "test_item_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_item_stack_compare_to",
+        "test_c08_liquid_stack_compare_to_registration",
+        "test_all_c08_liquid_stack_compare_to_input_evidence_is_exact",
+        "test_liquid_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_compare_to",
+        "test_c08_payload_stack_compare_to_registration",
+        "test_all_c08_payload_stack_compare_to_input_evidence_is_exact",
+        "test_payload_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_payload_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentCompareToProof; /root/C08ItemStackCompareToProof; /root/C08LiquidStackCompareToProof; /root/C08PayloadStackCompareToProof",
+      "rule": "Source-backed Content.compareTo(Content)/ItemStack.compareTo(ItemStack)/LiquidStack.compareTo(LiquidStack)/PayloadStack.compareTo(PayloadStack) state from Content.java, ItemStack.java, LiquidStack.java and PayloadStack.java (N2603 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_item_get_content_type_state; SourceContentRegistryRuntimeState.source_liquid_get_content_type_state; SourceContentRegistryRuntimeState.source_status_effect_get_content_type_state; SourceContentRegistryRuntimeState.source_unit_type_get_content_type_state; SourceContentRegistryRuntimeState.source_weather_get_content_type_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_get_content_type_state; SourceContentRegistryRuntimeState.source_liquid_get_content_type_state; SourceContentRegistryRuntimeState.source_status_effect_get_content_type_state; SourceContentRegistryRuntimeState.source_unit_type_get_content_type_state; SourceContentRegistryRuntimeState.source_weather_get_content_type_state",
       "status": "active",
@@ -2877,6 +2950,65 @@
       "rule": "Source-backed ItemStack.copy() state from ItemStack.java.; Source-backed ItemStack.equals(ItemStack) state from ItemStack.java.; Source-backed LiquidStack.copy() state from LiquidStack.java.; Source-backed LiquidStack.equals(LiquidStack) state from LiquidStack.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_item_stack_to_string_state; SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state; SourceContentRegistryRuntimeState.source_payload_stack_to_string_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_stack_to_string_state; SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state; SourceContentRegistryRuntimeState.source_payload_stack_to_string_state",
+      "status": "active",
+      "source_slice": "N2601",
+      "java_source": "core/src/mindustry/type/ItemStack.java; core/src/mindustry/type/LiquidStack.java; core/src/mindustry/type/PayloadStack.java",
+      "source_method": "ItemStack.toString(); LiquidStack.toString(); PayloadStack.toString()",
+      "params": [
+        {
+          "name": "item_name",
+          "type": "String",
+          "schema": "source_item_stack_to_string_state_input.item_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_stack_to_string_state_input.amount"
+        },
+        {
+          "name": "liquid_name",
+          "type": "String",
+          "schema": "source_liquid_stack_to_string_state_input.liquid_name"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "schema": "source_liquid_stack_to_string_state_input.amount"
+        },
+        {
+          "name": "item_name",
+          "type": "String",
+          "schema": "source_payload_stack_to_string_state_input.item_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_stack_to_string_state_input.amount"
+        }
+      ],
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_item_stack_to_string_registration",
+        "test_all_c08_item_stack_to_string_input_evidence_is_exact",
+        "test_item_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_item_stack_to_string",
+        "test_c08_liquid_stack_to_string_registration",
+        "test_all_c08_liquid_stack_to_string_input_evidence_is_exact",
+        "test_liquid_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_to_string",
+        "test_c08_payload_stack_to_string_registration",
+        "test_all_c08_payload_stack_to_string_input_evidence_is_exact",
+        "test_payload_stack_to_string_state",
+        "test_reference_graph_and_actual_c08_payload_stack_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemStackToStringProof; /root/C08LiquidStackToStringProof; /root/C08PayloadStackToStringProof",
+      "rule": "Source-backed ItemStack.toString()/LiquidStack.toString()/PayloadStack.toString() state from ItemStack.java, LiquidStack.java and PayloadStack.java (N2601 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_item_to_string_state; SourceContentRegistryRuntimeState.source_liquid_to_string_state; SourceContentRegistryRuntimeState.source_status_effect_to_string_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_to_string_state; SourceContentRegistryRuntimeState.source_liquid_to_string_state; SourceContentRegistryRuntimeState.source_status_effect_to_string_state",
       "status": "active",
@@ -3026,6 +3158,82 @@
       ],
       "runtime_proof": "/root/C08PlanetHasGridProof; /root/C08PlanetIsLandableProof; /root/C08PlanetVisibleProof",
       "rule": "Source-backed Planet.hasGrid() state from Planet.java.; Source-backed Planet.isLandable() state from Planet.java.; Source-backed Planet.visible() state from Planet.java.",
+      "return_type": "Dictionary"
+    },
+    "SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state; SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state; SourceContentRegistryRuntimeState.source_sector_has_save_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state; SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state; SourceContentRegistryRuntimeState.source_sector_has_save_state",
+      "status": "active",
+      "source_slice": "N2604",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.allowLaunchSchematics(); Sector.allowLaunchLoadout(); Sector.hasSave()",
+      "params": [
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_schematics_state_input.preset_present"
+        },
+        {
+          "name": "preset_override_launch_defaults",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_schematics_state_input.preset_override_launch_defaults"
+        },
+        {
+          "name": "preset_allow_launch_schematics",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_schematics_state_input.preset_allow_launch_schematics"
+        },
+        {
+          "name": "planet_allow_launch_schematics",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_schematics_state_input.planet_allow_launch_schematics"
+        },
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_loadout_state_input.preset_present"
+        },
+        {
+          "name": "preset_override_launch_defaults",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_loadout_state_input.preset_override_launch_defaults"
+        },
+        {
+          "name": "preset_allow_launch_loadout",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_loadout_state_input.preset_allow_launch_loadout"
+        },
+        {
+          "name": "planet_allow_launch_loadout",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_loadout_state_input.planet_allow_launch_loadout"
+        },
+        {
+          "name": "save_present",
+          "type": "bool",
+          "schema": "source_sector_has_save_state_input.save_present"
+        }
+      ],
+      "return_keys": [
+        "allow_launch_schematics",
+        "allow_launch_loadout",
+        "has_save"
+      ],
+      "tests": [
+        "test_c08_sector_allow_launch_schematics_registration",
+        "test_all_c08_sector_allow_launch_schematics_input_evidence_is_exact",
+        "test_sector_allow_launch_schematics_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_schematics",
+        "test_c08_sector_allow_launch_loadout_registration",
+        "test_all_c08_sector_allow_launch_loadout_input_evidence_is_exact",
+        "test_sector_allow_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_loadout",
+        "test_c08_sector_has_save_registration",
+        "test_all_c08_sector_has_save_input_evidence_is_exact",
+        "test_sector_has_save_state",
+        "test_reference_graph_and_actual_c08_sector_has_save"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchSchematicsProof; /root/C08SectorAllowLaunchLoadoutProof; /root/C08SectorHasSaveProof",
+      "rule": "Source-backed Sector.allowLaunchSchematics()/Sector.allowLaunchLoadout()/Sector.hasSave() state from Sector.java (N2604 bundled).",
       "return_type": "Dictionary"
     },
     "SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state; SourceContentRegistryRuntimeState.source_error_content_get_content_type_state; SourceContentRegistryRuntimeState.source_planet_get_content_type_state": {
