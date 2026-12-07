@@ -206,5 +206,5 @@ func _ready() -> void:
 	proof["one_headquarter_per_ssot"] = state_registry.get("one_headquarter_per_ssot", false)
 	proof["matches"] = proof.values().all(func(value): return value == true)
 	proof_state.write_proof("C06PowerShouldConsumeProof", proof)
-	if "--headless" in OS.get_cmdline_args():
+	if DisplayServer.get_name() == "headless":
 		get_tree().quit(proof_state.exit_code(proof))
