@@ -273109,6 +273109,450 @@
       },
       "runtime_proof": "/root/C08UnlockableContentDisplayDescriptionProof",
       "rule": "Source-backed UnlockableContent.displayDescription() state from UnlockableContent.java."
+    },
+    "source_planet_get_start_sector_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_start_sector_state",
+      "source_slice": "N2608",
+      "keys": {
+        "sectors_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public Seq<Sector> sectors = new Seq<>();",
+          "rule": "The number of sectors on the planet (Planet.java:53, `public Seq<Sector> sectors = new Seq<>();`): the sector count, precomputed as a real int -- the live sectors Seq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_start_sector_state"
+          ]
+        },
+        "start_sector_id": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "sectors.get(startSector)",
+          "rule": "The id of the start sector (Planet.java:287-289, `sectors.get(startSector)`; field `startSector` an index, Planet.java:95): the id of the sector at the start index, precomputed -- a Sector is represented by its id int (the C8-25 F19 design). Variant because the frame may carry null when there is no start sector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_start_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetStartSectorProof",
+      "rule": "Source-backed Planet.getStartSector() state from Planet.java."
+    },
+    "source_planet_get_start_sector_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_start_sector_state",
+      "source_slice": "N2608",
+      "keys": {
+        "start_sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return sectors.size == 0 ? null : sectors.get(startSector);",
+          "rule": "The start sector of this planet (Planet.java:287-289, `return sectors.size == 0 ? null : sectors.get(startSector);`): the precomputed start-sector id when the planet has sectors, else null -- an int id or null (TYPE_NIL), never a live Sector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_start_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetStartSectorProof",
+      "rule": "Source-backed Planet.getStartSector() state from Planet.java."
+    },
+    "source_planet_get_light_normal_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_light_normal_state",
+      "source_slice": "N2608",
+      "keys": {
+        "solar_system_position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "solarSystem.position",
+          "rule": "The solar-system position (Planet.java:345-347, `solarSystem.position` in `Tmp.v31.set(solarSystem.position)`; field `solarSystem`, Planet.java:155): the position of the planet's solar system, precomputed as a Vector3 -- the live Planet is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_light_normal_state"
+          ]
+        },
+        "position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public Vec3 position = new Vec3();",
+          "rule": "The planet position (Planet.java:47, `public Vec3 position = new Vec3();`): the planet's own position, precomputed as a Vector3 -- the live Planet is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_light_normal_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetLightNormalProof",
+      "rule": "Source-backed Planet.getLightNormal() state from Planet.java."
+    },
+    "source_planet_get_light_normal_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_light_normal_state",
+      "source_slice": "N2608",
+      "keys": {
+        "light_normal": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return Tmp.v31.set(solarSystem.position).sub(position).nor();",
+          "rule": "The light normal of this planet (Planet.java:345-347, `return Tmp.v31.set(solarSystem.position).sub(position).nor();`): the normalized direction from the planet position to its solar-system position -- a fresh Vector3 value (Java returns an alias of the static temp Tmp.v31), the zero vector when the two positions coincide.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_light_normal_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetLightNormalProof",
+      "rule": "Source-backed Planet.getLightNormal() state from Planet.java."
+    },
+    "source_sector_get_light_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_get_light_state",
+      "source_slice": "N2608",
+      "keys": {
+        "tile_v": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "    public final Ptile tile;",
+          "rule": "The tile direction (Sector.java:195-199, `tile.v` in `Tmp.v31.set(tile.v)`; field `tile`, Sector.java:29, `public final Ptile tile;`): the sector tile's direction vector, precomputed as a Vector3 -- the live Sector is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_get_light_state"
+          ]
+        },
+        "planet_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "planet.getRotation()",
+          "rule": "The planet rotation in DEGREES (Sector.java:195-199, `planet.getRotation()` in the rotate call; Planet.getRotation() returns degrees, Planet.java:355-362): the rotation, PRECOMPUTED -- getRotation() itself is live universe time and is not ported. GD converts to radians with deg_to_rad because Vector3.rotated takes radians.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_get_light_state"
+          ]
+        },
+        "solar_system_position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "planet.solarSystem.position",
+          "rule": "The solar-system position (Sector.java:195-199, `planet.solarSystem.position` in `Tmp.v32.set(planet.solarSystem.position)`): the position of the planet's solar system, precomputed as a Vector3 -- the live Planet is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_get_light_state"
+          ]
+        },
+        "planet_position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "planet.position",
+          "rule": "The planet position (Sector.java:195-199, `planet.position` in `.sub(planet.position)`): the planet's own position, precomputed as a Vector3 -- the live Planet is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_get_light_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorGetLightProof",
+      "rule": "Source-backed Sector.getLight() state from Sector.java."
+    },
+    "source_sector_get_light_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_get_light_state",
+      "source_slice": "N2608",
+      "keys": {
+        "light": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return (normal.dot(light) + 1f) / 2f;",
+          "rule": "The light dot product of this sector (Sector.java:195-199, `return (normal.dot(light) + 1f) / 2f;`): the rotated tile normal dotted with the light direction, remapped from [-1, 1] to [0, 1] -- a real float (TYPE_FLOAT), 0.5 when both vectors are zero.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_get_light_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorGetLightProof",
+      "rule": "Source-backed Sector.getLight() state from Sector.java."
+    },
+    "source_sector_get_size_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_get_size_state",
+      "source_slice": "N2608",
+      "keys": {
+        "generator_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public @Nullable PlanetGenerator generator;",
+          "rule": "Whether the planet generator is present (Planet.java:51, `public @Nullable PlanetGenerator generator;`): the presence of the planet's generator field, precomputed as a bool -- the live generator object is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_get_size_state"
+          ]
+        },
+        "sector_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "planet.generator.getSectorSize(this)",
+          "rule": "The generator's sector size for this sector (Sector.java:203-205, `planet.generator.getSectorSize(this)`): the size the generator returns for this sector, precomputed -- the virtual dispatch is already resolved by the frame (getSectorSize ported in N2593 base / N2594 subclass).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_get_size_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorGetSizeProof",
+      "rule": "Source-backed Sector.getSize() state from Sector.java."
+    },
+    "source_sector_get_size_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_get_size_state",
+      "source_slice": "N2608",
+      "keys": {
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return planet.generator == null ? 1 : planet.generator.getSectorSize(this);",
+          "rule": "The sector size in tiles (Sector.java:203-205, `return planet.generator == null ? 1 : planet.generator.getSectorSize(this);`): the generator's sector size when the planet has a generator, else 1 -- a real int (TYPE_INT).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_get_size_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorGetSizeProof",
+      "rule": "Source-backed Sector.getSize() state from Sector.java."
+    },
+    "source_sector_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_to_string_state",
+      "source_slice": "N2608",
+      "keys": {
+        "planet_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "planet.name",
+          "rule": "The planet name (Sector.java:249-251, `planet.name` in the return line; field `planet`, Sector.java:28, `public final Planet planet;`): the name of the sector's planet, precomputed as a String.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_to_string_state"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "    public final int id;",
+          "rule": "The sector id (Sector.java:30, `public final int id;`): the sector's id, precomputed as a real int -- rendered decimal with str(id), never hex.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_to_string_state"
+          ]
+        },
+        "sector_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": " (\" + name() + \")\"",
+          "rule": "The sector name (Sector.java:249-251, `name()` in the return line): the name as returned by name(), precomputed as a String -- name() itself is ported separately in B6, this slice only takes its result.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorToStringProof",
+      "rule": "Source-backed Sector.toString() state from Sector.java."
+    },
+    "source_sector_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_to_string_state",
+      "source_slice": "N2608",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return planet.name + \"#\" + id + \" (\" + name() + \")\";",
+          "rule": "The string form of this sector (Sector.java:249-251, `return planet.name + \"#\" + id + \" (\" + name() + \")\";`): \"planetName#id (sectorName)\" -- the exact Java join shape.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorToStringProof",
+      "rule": "Source-backed Sector.toString() state from Sector.java."
+    },
+    "source_sector_rect_project_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_rect_project_state",
+      "source_slice": "N2608",
+      "keys": {
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            float nx = (x - 0.5f) * 2f, ny = (y - 0.5f) * 2f;",
+          "rule": "The normalized x coordinate (Sector.java:299-302, `x` in `float nx = (x - 0.5f) * 2f`): a float in [0, 1], precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_rect_project_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            float nx = (x - 0.5f) * 2f, ny = (y - 0.5f) * 2f;",
+          "rule": "The normalized y coordinate (Sector.java:299-302, `y` in `ny = (y - 0.5f) * 2f`): a float in [0, 1], precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_rect_project_state"
+          ]
+        },
+        "center": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        public final Vec3 center, top, right;",
+          "rule": "The rect center (Sector.java:285, `public final Vec3 center, top, right;`): the center basis vector, precomputed as a Vector3 -- the live SectorRect is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_rect_project_state"
+          ]
+        },
+        "right": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        public final Vec3 center, top, right;",
+          "rule": "The rect right vector (Sector.java:285, `public final Vec3 center, top, right;`): the right basis vector, precomputed as a Vector3 -- the live SectorRect is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_rect_project_state"
+          ]
+        },
+        "top": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        public final Vec3 center, top, right;",
+          "rule": "The rect top vector (Sector.java:285, `public final Vec3 center, top, right;`): the top basis vector, precomputed as a Vector3 -- the live SectorRect is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_rect_project_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorRectProjectProof",
+      "rule": "Source-backed SectorRect.project(float, float) state from Sector.java."
+    },
+    "source_sector_rect_project_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_rect_project_state",
+      "source_slice": "N2608",
+      "keys": {
+        "projected": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            return result.set(center).add(right, nx).add(top, ny);",
+          "rule": "The projected 3D point (Sector.java:299-302, `return result.set(center).add(right, nx).add(top, ny);`): center + right * ((x - 0.5) * 2) + top * ((y - 0.5) * 2) -- a fresh Vector3 value (Java returns an alias of the `result` temp field).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_rect_project_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorRectProjectProof",
+      "rule": "Source-backed SectorRect.project(float, float) state from Sector.java."
+    },
+    "source_unit_type_needs_body_outline_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unit_type_needs_body_outline_state",
+      "source_slice": "N2608",
+      "keys": {
+        "always_create_outline": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    alwaysCreateOutline = false,",
+          "rule": "Whether this unit type always creates a body outline (UnitType.java:256, `alwaysCreateOutline = false,`): the field value, precomputed as a bool -- the live UnitType is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_type_needs_body_outline_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeNeedsBodyOutlineProof",
+      "rule": "Source-backed UnitType.needsBodyOutline() state from UnitType.java."
+    },
+    "source_unit_type_needs_body_outline_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unit_type_needs_body_outline_state",
+      "source_slice": "N2608",
+      "keys": {
+        "needs_body_outline": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return alwaysCreateOutline;",
+          "rule": "Whether this unit type needs a body outline (UnitType.java:1217-1219, `return alwaysCreateOutline;`): the alwaysCreateOutline field itself -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_type_needs_body_outline_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeNeedsBodyOutlineProof",
+      "rule": "Source-backed UnitType.needsBodyOutline() state from UnitType.java."
+    },
+    "source_unit_type_shield_color_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unit_type_shield_color_state",
+      "source_slice": "N2608",
+      "keys": {
+        "shield_color_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public @Nullable Color shieldColor;",
+          "rule": "Whether the shield color field is set (UnitType.java:297, `public @Nullable Color shieldColor;`): the presence of the @Nullable shieldColor field, precomputed as a bool -- an absent shieldColor is a missing Color, not Color black.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_type_shield_color_state"
+          ]
+        },
+        "shield_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public @Nullable Color shieldColor;",
+          "rule": "The shield color value (UnitType.java:297, `public @Nullable Color shieldColor;`): the color used for the unit shield when the field is set -- the precomputed Color the present branch returns. Colors are Variant in the schema (no \"Color\" type exists -- the N2587 barColor precedent).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_type_shield_color_state"
+          ]
+        },
+        "team_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "unit.team.color",
+          "rule": "The unit team color (UnitType.java:1597-1599, `unit.team.color` in the return line): the color of the unit's team, precomputed as a Color -- the precomputed Color the absent branch returns. Colors are Variant in the schema (no \"Color\" type exists -- the N2587 barColor precedent).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_type_shield_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeShieldColorProof",
+      "rule": "Source-backed UnitType.shieldColor(Unit) state from UnitType.java."
+    },
+    "source_unit_type_shield_color_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unit_type_shield_color_state",
+      "source_slice": "N2608",
+      "keys": {
+        "shield_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return shieldColor == null ? unit.team.color : shieldColor;",
+          "rule": "The shield color of this unit type (UnitType.java:1597-1599, `return shieldColor == null ? unit.team.color : shieldColor;`): the shield color when set, else the unit team color -- a Color value (Variant in the schema, no \"Color\" type exists -- the N2587 barColor precedent).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_type_shield_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeShieldColorProof",
+      "rule": "Source-backed UnitType.shieldColor(Unit) state from UnitType.java."
     }
   },
   "version": 1

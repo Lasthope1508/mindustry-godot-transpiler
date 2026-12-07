@@ -859,6 +859,26 @@ static func source_liquid_stack_compare_to_state(liquid_id: int, other_liquid_id
 static func source_payload_stack_compare_to_state(item_id: int, other_item_id: int) -> Dictionary:
 	return {"compare_to": source_content_compare_to_state(item_id, other_item_id)["compare_to"]}
 
+# Planet.getStartSector() (N2608, Planet.java:287-289):
+#     public @Nullable Sector getStartSector(){
+#         return sectors.size == 0 ? null : sectors.get(startSector);
+#     }
+# A pure branch on precomputed values: the start
+# sector (sectors.get(startSector), field
+# `startSector` an index, Planet.java:95) when the
+# planet has sectors, else null. The frame carries
+# the sector count (sectors Planet.java:53) as a
+# real int and the precomputed start-sector id --
+# a Sector is represented by its id int (the C8-25
+# F19 design); the live sectors Seq is never
+# carried into the frame. First of the eight N2608
+# bundled Planet/Sector/UnitType methods, in Java
+# order getStartSector (287) -> hasGrid (328).
+# TRAP (null, not -1): the empty branch returns
+# null (TYPE_NIL), never a sentinel id.
+static func source_planet_get_start_sector_state(sectors_size: int, start_sector_id: Variant) -> Dictionary:
+	return {"start_sector": start_sector_id if sectors_size > 0 else null}
+
 # Planet.hasGrid() (N2586, Planet.java:328-330):
 #     public boolean hasGrid(){
 #         return grid != null && generator != null && sectors.size > 0;
@@ -894,6 +914,26 @@ static func source_planet_has_grid_state(grid_present: bool, generator_present: 
 # -- GD compares ints, no float is involved.
 static func source_planet_is_landable_state(sectors_size: int) -> Dictionary:
 	return {"is_landable": sectors_size > 0}
+
+# Planet.getLightNormal() (N2608, Planet.java:345-347):
+#     public Vec3 getLightNormal(){
+#         return Tmp.v31.set(solarSystem.position).sub(position).nor();
+#     }
+# Pure Vec3 math on two precomputed positions: the
+# normalized direction from the planet position to
+# its solar-system position (field `solarSystem`,
+# Planet.java:155; field `position`,
+# Planet.java:47). The frame carries both positions
+# as Vector3s -- never the live Planet. Second of
+# the eight N2608 bundled methods, in Java order
+# isLandable (333) -> getLightNormal (345) ->
+# visible (529). TRAP (fresh value, not alias):
+# Java returns an alias of the static temp Tmp.v31;
+# GD returns a fresh Vector3 value. TRAP (zero):
+# nor() on a zero vector is zero on both sides, so
+# coincident positions give Vector3.ZERO.
+static func source_planet_get_light_normal_state(solar_system_position: Vector3, position: Vector3) -> Dictionary:
+	return {"light_normal": (solar_system_position - position).normalized()}
 
 # Planet.visible() (N2586, Planet.java:529-531):
 #     public boolean visible(){
@@ -975,6 +1015,132 @@ static func source_sector_allow_launch_loadout_state(preset_present: bool, prese
 # allowLaunchLoadout (Java order).
 static func source_sector_has_save_state(save_present: bool) -> Dictionary:
 	return {"has_save": save_present}
+
+# Sector.getLight() (N2608, Sector.java:195-199):
+#     public float getLight(){
+#         Vec3 normal = Tmp.v31.set(tile.v).rotate(Vec3.Y, -planet.getRotation()).nor();
+#         Vec3 light = Tmp.v32.set(planet.solarSystem.position).sub(planet.position).nor();
+#         //lightness in [0, 1]
+#         return (normal.dot(light) + 1f) / 2f;
+#     }
+# Pure Vec3 math on precomputed values: the tile
+# direction (field `tile`, Sector.java:29) rotated
+# by the planet rotation, dotted with the direction
+# from the planet to its solar system, remapped
+# from [-1, 1] to [0, 1]. The frame carries the
+# tile vector, the precomputed planet rotation and
+# both positions -- never the live Sector or
+# Planet. Third of the eight N2608 bundled methods,
+# in Java order hasSave (186) -> getLight (195) ->
+# getSize (203). TRAP (degrees, not radians): arc
+# Vec3.rotate(Vec3.Y, -r) takes DEGREES
+# (Vec3.java:432-437) and Planet.getRotation()
+# returns degrees (Planet.java:355-362), while
+# GDScript Vector3.rotated takes RADIANS -- the GD
+# port converts with deg_to_rad. TRAP (live call):
+# the body calls planet.getRotation() (universe
+# time); the frame carries the rotation
+# PRECOMPUTED and this slice does NOT port
+# getRotation(). TRAP (zero): nor() on zero is
+# zero on both sides, so zero vectors give the
+# 0.5 midpoint.
+static func source_sector_get_light_state(tile_v: Vector3, planet_rotation: float, solar_system_position: Vector3, planet_position: Vector3) -> Dictionary:
+	return {"light": (tile_v.rotated(Vector3.UP, deg_to_rad(-planet_rotation)).normalized().dot((solar_system_position - planet_position).normalized()) + 1.0) / 2.0}
+
+# Sector.getSize() (N2608, Sector.java:203-205):
+#     public int getSize(){
+#         return planet.generator == null ? 1 : planet.generator.getSectorSize(this);
+#     }
+# A pure branch on precomputed values: the
+# generator's sector size when the planet has a
+# generator, else 1. The frame carries the
+# precomputed generator presence (field
+# `generator`, Planet.java:51) and the precomputed
+# sector size -- the virtual dispatch
+# planet.generator.getSectorSize(this) is already
+# resolved by the frame (getSectorSize ported in
+# N2593 base / N2594 subclass); the live Planet
+# and PlanetGenerator are never carried into the
+# frame. Fourth of the eight N2608 bundled
+# methods, in Java order getLight (195) -> getSize
+# (203) -> toString (249). TRAP (int, not float):
+# the size is a real int (TYPE_INT), and the
+# fallback is the int 1.
+static func source_sector_get_size_state(generator_present: bool, sector_size: int) -> Dictionary:
+	return {"size": sector_size if generator_present else 1}
+
+# Sector.toString() (N2608, Sector.java:249-251):
+#     public String toString(){
+#         return planet.name + "#" + id + " (" + name() + ")";
+#     }
+# A pure string join on three precomputed values:
+# the planet name (field `planet`, Sector.java:28),
+# the sector id (field `id`, Sector.java:30) and
+# the sector name as returned by name() -- name()
+# itself is ported separately in B6, this slice
+# only takes its precomputed result. Fifth of the
+# eight N2608 bundled methods, in Java order
+# getSize (203) -> toString (249) -> project (299).
+# TRAP (decimal id): the id renders with str(id),
+# never hex.
+static func source_sector_to_string_state(planet_name: String, id: int, sector_name: String) -> Dictionary:
+	return {"to_string": planet_name + "#" + str(id) + " (" + sector_name + ")"}
+
+# SectorRect.project(float, float) (N2608, Sector.java:299-302):
+#     public Vec3 project(float x, float y){
+#         float nx = (x - 0.5f) * 2f, ny = (y - 0.5f) * 2f;
+#         return result.set(center).add(right, nx).add(top, ny);
+#     }
+# Pure Vec3 math on precomputed values: a
+# normalized [0, 1] coordinate projected into 3D
+# space as center + right * nx + top * ny, on the
+# three final basis vectors (center, right, top,
+# Sector.java:285). The frame carries the
+# coordinates and the basis vectors -- never the
+# live SectorRect. Sixth of the eight N2608 bundled
+# methods, in Java order toString (249) -> project
+# (299) -> needsBodyOutline (1217). TRAP (fresh
+# value, not alias): Java returns an alias of the
+# `result` temp field (Sector.java:286); GD returns
+# a fresh Vector3 value. TRAP (float32): the 0.5f
+# and 2f constants are float32 in Java and float64
+# in GD -- the proof pins ordinary values only.
+static func source_sector_rect_project_state(x: float, y: float, center: Vector3, right: Vector3, top: Vector3) -> Dictionary:
+	return {"projected": center + right * ((x - 0.5) * 2.0) + top * ((y - 0.5) * 2.0)}
+
+# UnitType.needsBodyOutline() (N2608, UnitType.java:1217-1219):
+#     public boolean needsBodyOutline(){
+#         return alwaysCreateOutline;
+#     }
+# A pure accessor returning the alwaysCreateOutline
+# field directly (UnitType.java:256, default
+# false): the frame carries the precomputed bool,
+# and the GD function is the identity on it.
+# Seventh of the eight N2608 bundled methods, in
+# Java order project (299) -> needsBodyOutline
+# (1217) -> shieldColor (1597). TRAP (bool, not
+# int): the value is a real bool (TYPE_BOOL).
+static func source_unit_type_needs_body_outline_state(always_create_outline: bool) -> Dictionary:
+	return {"needs_body_outline": always_create_outline}
+
+# UnitType.shieldColor(Unit) (N2608, UnitType.java:1597-1599):
+#     public Color shieldColor(Unit unit){
+#         return shieldColor == null ? unit.team.color : shieldColor;
+#     }
+# A pure branch on precomputed Colors: the
+# shieldColor field (UnitType.java:297, @Nullable)
+# when set, else the unit team color. The frame
+# carries the precomputed presence bool and both
+# Colors -- never the live UnitType or Unit.
+# Eighth of the eight N2608 bundled methods, after
+# needsBodyOutline (Java 1217), before the Liquid
+# family. TRAP (lazy branch): the GD ternary reads
+# only the chosen side, mirroring how Java only
+# reads the chosen side -- an absent shield color
+# may carry any dummy value. TRAP (Color, not
+# String): the result is a real Color (TYPE_COLOR).
+static func source_unit_type_shield_color_state(shield_color_present: bool, shield_color: Color, team_color: Color) -> Dictionary:
+	return {"shield_color": shield_color if shield_color_present else team_color}
 
 # Liquid.canExtinguish() (N2587, Liquid.java:115-117):
 #     public boolean canExtinguish(){
