@@ -104,6 +104,30 @@
         "test_port_game_exposes_source_weapon_shoot_default_pattern_dispatch_state"
       ],
       "runtime_proof": "/root/Main.source_shoot_pattern_default_events"
+    },
+    "source_bullet_handler_abstract.shoot_declaration": {
+      "canonical_symbol": "source_symbol_registry.source_bullet_handler_abstract.shoot_declaration",
+      "status": "source-backed",
+      "java_expr": "void shoot(float x, float y, float rotation, float delay, Mover move);",
+      "godot_symbol": "source_bullet_handler_abstract.shoot_declaration",
+      "godot_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float_Mover",
+      "rule": "Actual abstract source interface: default four source float arguments dispatch on the same receiver exactly once to virtual five-argument overload with null Mover. Explicit NORMAL_VOID or identical THROW completion/Throwable, retaining callback effects. Abstract declaration and inspection loading have no allocation or extra method credit. Not ShootPattern/Weapon loop closure.",
+      "tests": [
+        "test_c08_bullet_handler_default"
+      ],
+      "runtime_proof": "/root/C08BulletHandlerDefaultProof.get_proof_state"
+    },
+    "source_bullet_handler_default.generated_receiver": {
+      "canonical_symbol": "source_symbol_registry.source_bullet_handler_default.generated_receiver",
+      "status": "source-backed",
+      "java_expr": "shoot(x, y, rotation, delay, null);",
+      "godot_symbol": "source_bullet_handler_default.generated_receiver",
+      "godot_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float",
+      "rule": "Actual abstract source interface: default four source float arguments dispatch on the same receiver exactly once to virtual five-argument overload with null Mover. Explicit NORMAL_VOID or identical THROW completion/Throwable, retaining callback effects. Abstract declaration and inspection loading have no allocation or extra method credit. Not ShootPattern/Weapon loop closure.",
+      "tests": [
+        "test_c08_bullet_handler_default"
+      ],
+      "runtime_proof": "/root/C08BulletHandlerDefaultProof.get_proof_state"
     }
   }
 }

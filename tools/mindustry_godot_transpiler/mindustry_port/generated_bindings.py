@@ -7,6 +7,7 @@ Historical generated_owner records without generated_binding gain no claim.
 import json
 import re
 from pathlib import Path
+from .java_signatures import selected_virtual_signature
 
 
 def _code_without_strings_or_comments(text: str) -> str:
@@ -68,7 +69,21 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
             if source_return != binding['source_return_type']:
                 raise ValueError('source return signature mismatch')
             method = binding['method']
-            if method != 'java_method_' + source_method['name'] + '_' + str(index):
+            dispatch = binding.get('dispatch_kind', 'indexed_wrapper')
+            if dispatch == 'java_signature_virtual':
+                # Closed source-qualified signatures; a caller cannot choose an
+                # arbitrary wrapper name or reinterpret local AST indices as ABI.
+                signature = selected_virtual_signature(qualified, source_method)
+                signatures = [selected_virtual_signature(qualified, entry) for entry in methods]
+                if (binding.get('resolved_signature') != signature or method != signature['method']
+                    or constant('JAVA_RESOLVED_SIGNATURES') != signatures
+                    or source_method.get('modifiers') != binding.get('source_modifiers')
+                    or source_method.get('modifiers') != ['default']
+                    or constant('JAVA_KIND') != 'interface'):
+                    raise ValueError('source-qualified virtual signature mismatch')
+            elif dispatch != 'indexed_wrapper':
+                raise ValueError('unsupported generated dispatch kind')
+            elif method != 'java_method_' + source_method['name'] + '_' + str(index):
                 raise ValueError('source wrapper identity mismatch')
             owner = qualified.removeprefix(constant('JAVA_PACKAGE') + '.') + '.' + method
             if record.get('godot_owner') != owner or record.get('generated_owner') != owner:
@@ -113,12 +128,32 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
             if set(source_fields) != set(actual_fields) or any(actual_fields[name] != primitive_types.get(kind,references.get(kind,'Variant')) for name,kind in source_fields.items()):
                 raise ValueError('generated fields do not represent source field declarations')
             if binding['implicit_noarg_constructor'] is True:
+                if dispatch == 'java_signature_virtual':
+                    raise ValueError('source interface has no implicit constructor')
                 if constant('JAVA_CONSTRUCTORS') != [] or re.search(r'^func _init\(', code, re.M):
                     raise ValueError('selected implicit source constructor mismatch')
             elif binding['implicit_noarg_constructor'] is False:
                 constructor = binding['constructor']
                 constructors = constant('JAVA_CONSTRUCTORS')
-                if constructor['kind'] == 'source_overloads_array':
+                if constructor['kind'] == 'interface_abstract':
+                    if (dispatch != 'java_signature_virtual' or constant('JAVA_KIND') != 'interface'
+                        or constructors != [] or re.search(r'^func _init\(', code, re.M)
+                        or len(re.findall(r'^@abstract\nextends RefCounted$', code, re.M)) != 1):
+                        raise ValueError('selected abstract source interface allocation mismatch')
+                    abstract_indices = [i for i, entry in enumerate(methods)
+                                        if 'default' not in entry.get('modifiers', [])]
+                    if constructor.get('abstract_source_indices') != abstract_indices or not abstract_indices:
+                        raise ValueError('abstract source method declaration indices mismatch')
+                    for abstract_index in abstract_indices:
+                        entry = methods[abstract_index]
+                        abstract_method = selected_virtual_signature(qualified, entry)['method']
+                        abstract_declaration = '@abstract\nfunc ' + abstract_method + '(_args: Array = []) -> Variant'
+                        if (entry.get('modifiers') != [] or
+                            len(re.findall(r'^' + re.escape(abstract_declaration) + r'$', code, re.M)) != 1):
+                            raise ValueError('missing source abstract virtual declaration')
+                elif dispatch == 'java_signature_virtual':
+                    raise ValueError('source interface requires abstract allocation contract')
+                elif constructor['kind'] == 'source_overloads_array':
                     # Keep the complete source signatures, order and visibility;
                     # do not invent default parameters to emulate overloads.
                     if (len(constructors) < 2 or constructor.get('source_overloads') != constructors

@@ -127913,6 +127913,37 @@
         "NullPointerException identity skeleton only; full Throwable and catch/finally remain open."
       ]
     },
+    "N3020": {
+      "status": "in-progress",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "java_class": "mindustry.entities.pattern.ShootPattern.BulletHandler",
+      "java_method": "ShootPattern.BulletHandler.shoot(float x,float y,float rotation,float delay)",
+      "godot_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float",
+      "source_method_credit": 0,
+      "integration_of": "N734",
+      "exact_exprs": [
+        "public interface BulletHandler{",
+        "default void shoot(float x, float y, float rotation, float delay){",
+        "shoot(x, y, rotation, delay, null);",
+        "void shoot(float x, float y, float rotation, float delay, Mover move);"
+      ],
+      "source_symbols": [
+        "source_bullet_handler_default.generated_receiver",
+        "source_bullet_handler_abstract.shoot_declaration"
+      ],
+      "tests": [
+        "test_c08_bullet_handler_default"
+      ],
+      "runtime_proof": "/root/C08BulletHandlerDefaultProof.get_proof_state",
+      "rule": "Actual abstract source interface: default four source float arguments dispatch on the same receiver exactly once to virtual five-argument overload with null Mover. Explicit NORMAL_VOID or identical THROW completion/Throwable, retaining callback effects. Abstract declaration and inspection loading have no allocation or extra method credit. Not ShootPattern/Weapon loop closure.",
+      "deferred_exprs": [
+        "Root-approved dependency/twin integration of N734 default callback body; preserve original owner and credit.",
+        "Actual native GUI/MCP, Java differential, affected/wiring and final batch gate required before acceptance.",
+        "Abstract five-argument method is a declaration only, not an implemented method credit.",
+        "SourceGeneratedClassRuntime skips abstract inspection allocation; no live implementer selection is claimed.",
+        "Host argument assertions are ABI preconditions; full Throwable/catch/finally and shooting/game loops remain open."
+      ]
+    },
     "N2611": {
       "status": "done",
       "java_source": "core/src/mindustry/io/TypeIO.java",
