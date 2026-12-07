@@ -401,6 +401,10 @@
       "canonical_file": "emitted_classes.files.mindustry/entities/Damage.gd",
       "file": "mindustry/entities/Damage.gd"
     },
+    "mindustry/entities/Damage/Collided.gd": {
+      "canonical_file": "emitted_classes.files.mindustry/entities/Damage/Collided.gd",
+      "file": "mindustry/entities/Damage/Collided.gd"
+    },
     "mindustry/entities/Effect.gd": {
       "canonical_file": "emitted_classes.files.mindustry/entities/Effect.gd",
       "file": "mindustry/entities/Effect.gd"
@@ -2628,6 +2632,10 @@
     "mindustry/world/blocks/logic/LogicBlock.gd": {
       "canonical_file": "emitted_classes.files.mindustry/world/blocks/logic/LogicBlock.gd",
       "file": "mindustry/world/blocks/logic/LogicBlock.gd"
+    },
+    "mindustry/world/blocks/logic/LogicBlock/LogicLink.gd": {
+      "canonical_file": "emitted_classes.files.mindustry/world/blocks/logic/LogicBlock/LogicLink.gd",
+      "file": "mindustry/world/blocks/logic/LogicBlock/LogicLink.gd"
     },
     "mindustry/world/blocks/logic/LogicDisplay.gd": {
       "canonical_file": "emitted_classes.files.mindustry/world/blocks/logic/LogicDisplay.gd",
