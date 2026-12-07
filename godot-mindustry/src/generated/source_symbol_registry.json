@@ -199206,6 +199206,198 @@
         "test_reference_graph_and_actual_c08_streamable_incremental"
       ],
       "runtime_proof": "/root/C08StreamableIncrementalProof"
+    },
+    "source_content_compare_to_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_compare_to_state",
+      "godot_symbol": "source_content_compare_to_state_input.id",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.compareTo(Content)",
+      "java_expr": "    public short id;",
+      "rule": "The content id of this content (Content.java:14, `public short id;`): a Java short promoted to int by Integer.compare -- the frame carries it as a real int.",
+      "tests": [
+        "test_c08_content_compare_to_registration",
+        "test_all_c08_content_compare_to_input_evidence_is_exact",
+        "test_content_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentCompareToProof"
+    },
+    "source_content_compare_to_state_input.other_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_compare_to_state",
+      "godot_symbol": "source_content_compare_to_state_input.other_id",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.compareTo(Content)",
+      "java_expr": "    public short id;",
+      "rule": "The content id of the other content (the same field, Content.java:14, `public short id;`, read on the argument `c`): a Java short promoted to int by Integer.compare -- the frame carries it as a real int.",
+      "tests": [
+        "test_c08_content_compare_to_registration",
+        "test_all_c08_content_compare_to_input_evidence_is_exact",
+        "test_content_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentCompareToProof"
+    },
+    "source_content_compare_to_state_result.compare_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_compare_to_state",
+      "godot_symbol": "source_content_compare_to_state_result.compare_to",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.compareTo(Content)",
+      "java_expr": "        return Integer.compare(id, c.id);",
+      "rule": "The comparison result (Content.java:69-71, `return Integer.compare(id, c.id);`): exactly -1 when id < other_id, 0 when equal, 1 when greater -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_content_compare_to_registration",
+        "test_all_c08_content_compare_to_input_evidence_is_exact",
+        "test_content_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentCompareToProof"
+    },
+    "source_item_stack_compare_to_state_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_compare_to_state",
+      "godot_symbol": "source_item_stack_compare_to_state_input.item_id",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.compareTo(ItemStack)",
+      "java_expr": "    public Item item;",
+      "rule": "The precomputed content id of this stack item (ItemStack.java:10, `public Item item;`): ItemStack.compareTo calls item.compareTo(...), which is Content.compareTo on the item id (Content.java:14) -- the frame carries that id as a real int, never the live Item object.",
+      "tests": [
+        "test_c08_item_stack_compare_to_registration",
+        "test_all_c08_item_stack_compare_to_input_evidence_is_exact",
+        "test_item_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_item_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08ItemStackCompareToProof"
+    },
+    "source_item_stack_compare_to_state_input.other_item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_compare_to_state",
+      "godot_symbol": "source_item_stack_compare_to_state_input.other_item_id",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.compareTo(ItemStack)",
+      "java_expr": "    public Item item;",
+      "rule": "The precomputed content id of the other stack item (the same field, ItemStack.java:10, `public Item item;`, read on the argument `itemStack`): the frame carries its Content id as a real int, never the live Item object.",
+      "tests": [
+        "test_c08_item_stack_compare_to_registration",
+        "test_all_c08_item_stack_compare_to_input_evidence_is_exact",
+        "test_item_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_item_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08ItemStackCompareToProof"
+    },
+    "source_item_stack_compare_to_state_result.compare_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_stack_compare_to_state",
+      "godot_symbol": "source_item_stack_compare_to_state_result.compare_to",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "java_method": "ItemStack.compareTo(ItemStack)",
+      "java_expr": "        return item.compareTo(itemStack.item);",
+      "rule": "The comparison result (ItemStack.java:72-74, `return item.compareTo(itemStack.item);`): the Content.compareTo result for the two item ids -- exactly -1, 0 or 1, a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_item_stack_compare_to_registration",
+        "test_all_c08_item_stack_compare_to_input_evidence_is_exact",
+        "test_item_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_item_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08ItemStackCompareToProof"
+    },
+    "source_liquid_stack_compare_to_state_input.liquid_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state",
+      "godot_symbol": "source_liquid_stack_compare_to_state_input.liquid_id",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.compareTo(LiquidStack)",
+      "java_expr": "    public Liquid liquid;",
+      "rule": "The precomputed content id of this stack liquid (LiquidStack.java:9, `public Liquid liquid;`): LiquidStack.compareTo calls liquid.compareTo(...), which is Content.compareTo on the liquid id (Content.java:14) -- the frame carries that id as a real int, never the live Liquid object.",
+      "tests": [
+        "test_c08_liquid_stack_compare_to_registration",
+        "test_all_c08_liquid_stack_compare_to_input_evidence_is_exact",
+        "test_liquid_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08LiquidStackCompareToProof"
+    },
+    "source_liquid_stack_compare_to_state_input.other_liquid_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state",
+      "godot_symbol": "source_liquid_stack_compare_to_state_input.other_liquid_id",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.compareTo(LiquidStack)",
+      "java_expr": "    public Liquid liquid;",
+      "rule": "The precomputed content id of the other stack liquid (the same field, LiquidStack.java:9, `public Liquid liquid;`, read on the argument `liquidStack`): the frame carries its Content id as a real int, never the live Liquid object.",
+      "tests": [
+        "test_c08_liquid_stack_compare_to_registration",
+        "test_all_c08_liquid_stack_compare_to_input_evidence_is_exact",
+        "test_liquid_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08LiquidStackCompareToProof"
+    },
+    "source_liquid_stack_compare_to_state_result.compare_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state",
+      "godot_symbol": "source_liquid_stack_compare_to_state_result.compare_to",
+      "java_source": "core/src/mindustry/type/LiquidStack.java",
+      "java_method": "LiquidStack.compareTo(LiquidStack)",
+      "java_expr": "        return liquid.compareTo(liquidStack.liquid);",
+      "rule": "The comparison result (LiquidStack.java:62-64, `return liquid.compareTo(liquidStack.liquid);`): the Content.compareTo result for the two liquid ids -- exactly -1, 0 or 1, a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_liquid_stack_compare_to_registration",
+        "test_all_c08_liquid_stack_compare_to_input_evidence_is_exact",
+        "test_liquid_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08LiquidStackCompareToProof"
+    },
+    "source_payload_stack_compare_to_state_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state",
+      "godot_symbol": "source_payload_stack_compare_to_state_input.item_id",
+      "java_source": "core/src/mindustry/type/PayloadStack.java",
+      "java_method": "PayloadStack.compareTo(PayloadStack)",
+      "java_expr": "    public UnlockableContent item = Blocks.router;",
+      "rule": "The precomputed content id of this stack item (PayloadStack.java:8, `public UnlockableContent item = Blocks.router;`): PayloadStack.compareTo calls item.compareTo(...), which is Content.compareTo on the item id (Content.java:14) -- the frame carries that id as a real int, never the live UnlockableContent object.",
+      "tests": [
+        "test_c08_payload_stack_compare_to_registration",
+        "test_all_c08_payload_stack_compare_to_input_evidence_is_exact",
+        "test_payload_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_payload_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08PayloadStackCompareToProof"
+    },
+    "source_payload_stack_compare_to_state_input.other_item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state",
+      "godot_symbol": "source_payload_stack_compare_to_state_input.other_item_id",
+      "java_source": "core/src/mindustry/type/PayloadStack.java",
+      "java_method": "PayloadStack.compareTo(PayloadStack)",
+      "java_expr": "    public UnlockableContent item = Blocks.router;",
+      "rule": "The precomputed content id of the other stack item (the same field, PayloadStack.java:8, `public UnlockableContent item = Blocks.router;`, read on the argument `stack`): the frame carries its Content id as a real int, never the live UnlockableContent object.",
+      "tests": [
+        "test_c08_payload_stack_compare_to_registration",
+        "test_all_c08_payload_stack_compare_to_input_evidence_is_exact",
+        "test_payload_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_payload_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08PayloadStackCompareToProof"
+    },
+    "source_payload_stack_compare_to_state_result.compare_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state",
+      "godot_symbol": "source_payload_stack_compare_to_state_result.compare_to",
+      "java_source": "core/src/mindustry/type/PayloadStack.java",
+      "java_method": "PayloadStack.compareTo(PayloadStack)",
+      "java_expr": "        return item.compareTo(stack.item);",
+      "rule": "The comparison result (PayloadStack.java:40-42, `return item.compareTo(stack.item);`): the Content.compareTo result for the two item ids -- exactly -1, 0 or 1, a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_payload_stack_compare_to_registration",
+        "test_all_c08_payload_stack_compare_to_input_evidence_is_exact",
+        "test_payload_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_payload_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08PayloadStackCompareToProof"
     }
   },
   "version": 1

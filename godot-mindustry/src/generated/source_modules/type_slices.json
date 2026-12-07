@@ -750,6 +750,46 @@
       ],
       "runtime_proof": "/root/C08ItemStackToStringProof; /root/C08LiquidStackToStringProof; /root/C08PayloadStackToStringProof"
     },
+    "N2603": {
+      "canonical_ledger": "source_slice_ledger.N2603",
+      "status": "done",
+      "java_source": "core/src/mindustry/ctype/Content.java; core/src/mindustry/type/ItemStack.java; core/src/mindustry/type/LiquidStack.java; core/src/mindustry/type/PayloadStack.java",
+      "java_method": "Content.compareTo(Content); ItemStack.compareTo(ItemStack); LiquidStack.compareTo(LiquidStack); PayloadStack.compareTo(PayloadStack)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_compare_to_state; SourceContentRegistryRuntimeState.source_item_stack_compare_to_state; SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state; SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state",
+      "source_symbols": [
+        "source_content_compare_to_state_input.id",
+        "source_content_compare_to_state_input.other_id",
+        "source_content_compare_to_state_result.compare_to",
+        "source_item_stack_compare_to_state_input.item_id",
+        "source_item_stack_compare_to_state_input.other_item_id",
+        "source_item_stack_compare_to_state_result.compare_to",
+        "source_liquid_stack_compare_to_state_input.liquid_id",
+        "source_liquid_stack_compare_to_state_input.other_liquid_id",
+        "source_liquid_stack_compare_to_state_result.compare_to",
+        "source_payload_stack_compare_to_state_input.item_id",
+        "source_payload_stack_compare_to_state_input.other_item_id",
+        "source_payload_stack_compare_to_state_result.compare_to"
+      ],
+      "tests": [
+        "test_c08_content_compare_to_registration",
+        "test_all_c08_content_compare_to_input_evidence_is_exact",
+        "test_content_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_compare_to",
+        "test_c08_item_stack_compare_to_registration",
+        "test_all_c08_item_stack_compare_to_input_evidence_is_exact",
+        "test_item_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_item_stack_compare_to",
+        "test_c08_liquid_stack_compare_to_registration",
+        "test_all_c08_liquid_stack_compare_to_input_evidence_is_exact",
+        "test_liquid_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_compare_to",
+        "test_c08_payload_stack_compare_to_registration",
+        "test_all_c08_payload_stack_compare_to_input_evidence_is_exact",
+        "test_payload_stack_compare_to_state",
+        "test_reference_graph_and_actual_c08_payload_stack_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentCompareToProof; /root/C08ItemStackCompareToProof; /root/C08LiquidStackCompareToProof; /root/C08PayloadStackCompareToProof"
+    },
     "N779": {
       "canonical_ledger": "source_slice_ledger.N779",
       "status": "done",

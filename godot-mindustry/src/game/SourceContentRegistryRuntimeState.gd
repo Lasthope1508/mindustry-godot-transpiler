@@ -683,6 +683,74 @@ static func source_liquid_stack_to_string_state(liquid_name: String, amount: flo
 static func source_payload_stack_to_string_state(item_name: String, amount: int) -> Dictionary:
 	return {"to_string": "BlockStack{item=" + item_name + ", amount=" + str(amount) + "}"}
 
+# Content.compareTo(Content) (N2603, Content.java:69-71):
+#     public int compareTo(Content c){
+#         return Integer.compare(id, c.id);
+#     }
+# The sign of the id ordering, exactly -1, 0 or 1.
+# GDScript has no Integer.compare, so the body
+# spells the three cases with the lazy ternary.
+# The id field is a Java short (Content.java:14)
+# promoted to int by Integer.compare -- GD int is
+# 64-bit and never wraps, so plain comparisons
+# reproduce the Java result for every short pair.
+# First of the four N2603 bundled compareTo
+# methods and the callee of the other three, in
+# bundle order Content -> ItemStack -> LiquidStack
+# -> PayloadStack, right after the N2601 stack
+# toString family.
+static func source_content_compare_to_state(id: int, other_id: int) -> Dictionary:
+	return {"compare_to": 1 if id > other_id else -1 if id < other_id else 0}
+
+# ItemStack.compareTo(ItemStack) (N2603, ItemStack.java:72-74):
+#     public int compareTo(ItemStack itemStack){
+#         return item.compareTo(itemStack.item);
+#     }
+# Item does NOT override compareTo, so the call
+# lands on Content.compareTo -- this function
+# delegates into the GD Content.compareTo port
+# above with the precomputed content ids of the
+# two stack items (item field ItemStack.java:10)
+# and returns its result unchanged. The ordering
+# logic lives in exactly one place; the stack
+# amount plays no role. Second of the four N2603
+# bundled compareTo methods.
+static func source_item_stack_compare_to_state(item_id: int, other_item_id: int) -> Dictionary:
+	return {"compare_to": source_content_compare_to_state(item_id, other_item_id)["compare_to"]}
+
+# LiquidStack.compareTo(LiquidStack) (N2603, LiquidStack.java:62-64):
+#     public int compareTo(LiquidStack liquidStack){
+#         return liquid.compareTo(liquidStack.liquid);
+#     }
+# Liquid does NOT override compareTo, so the call
+# lands on Content.compareTo -- this function
+# delegates into the GD Content.compareTo port
+# above with the precomputed content ids of the
+# two stack liquids (liquid field LiquidStack.
+# java:9) and returns its result unchanged. The
+# stack amount is a float but plays no role in
+# the comparison. Third of the four N2603 bundled
+# compareTo methods.
+static func source_liquid_stack_compare_to_state(liquid_id: int, other_liquid_id: int) -> Dictionary:
+	return {"compare_to": source_content_compare_to_state(liquid_id, other_liquid_id)["compare_to"]}
+
+# PayloadStack.compareTo(PayloadStack) (N2603, PayloadStack.java:40-42):
+#     public int compareTo(PayloadStack stack){
+#         return item.compareTo(stack.item);
+#     }
+# The item is an UnlockableContent; neither
+# UnlockableContent nor MappableContent overrides
+# compareTo, so the call lands on
+# Content.compareTo -- this function delegates
+# into the GD Content.compareTo port above with
+# the precomputed content ids of the two stack
+# items (item field PayloadStack.java:8) and
+# returns its result unchanged. Fourth of the
+# four N2603 bundled compareTo methods -- N2603
+# closes the compareTo family.
+static func source_payload_stack_compare_to_state(item_id: int, other_item_id: int) -> Dictionary:
+	return {"compare_to": source_content_compare_to_state(item_id, other_item_id)["compare_to"]}
+
 # Planet.hasGrid() (N2586, Planet.java:328-330):
 #     public boolean hasGrid(){
 #         return grid != null && generator != null && sectors.size > 0;

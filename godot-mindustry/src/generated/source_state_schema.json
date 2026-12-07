@@ -272138,6 +272138,198 @@
       },
       "runtime_proof": "/root/C08StreamableIncrementalProof",
       "rule": "Source-backed Streamable.incremental() state from Streamable.java."
+    },
+    "source_content_compare_to_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_compare_to_state",
+      "source_slice": "N2603",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/Content.java",
+          "java_expr": "    public short id;",
+          "rule": "The content id of this content (Content.java:14, `public short id;`): a Java short promoted to int by Integer.compare -- the frame carries it as a real int.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_compare_to_state"
+          ]
+        },
+        "other_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/Content.java",
+          "java_expr": "    public short id;",
+          "rule": "The content id of the other content (the same field, Content.java:14, `public short id;`, read on the argument `c`): a Java short promoted to int by Integer.compare -- the frame carries it as a real int.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentCompareToProof",
+      "rule": "Source-backed Content.compareTo(Content) state from Content.java."
+    },
+    "source_content_compare_to_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_compare_to_state",
+      "source_slice": "N2603",
+      "keys": {
+        "compare_to": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/Content.java",
+          "java_expr": "        return Integer.compare(id, c.id);",
+          "rule": "The comparison result (Content.java:69-71, `return Integer.compare(id, c.id);`): exactly -1 when id < other_id, 0 when equal, 1 when greater -- a real int (TYPE_INT).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentCompareToProof",
+      "rule": "Source-backed Content.compareTo(Content) state from Content.java."
+    },
+    "source_item_stack_compare_to_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_compare_to_state",
+      "source_slice": "N2603",
+      "keys": {
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "    public Item item;",
+          "rule": "The precomputed content id of this stack item (ItemStack.java:10, `public Item item;`): ItemStack.compareTo calls item.compareTo(...), which is Content.compareTo on the item id (Content.java:14) -- the frame carries that id as a real int, never the live Item object.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_compare_to_state"
+          ]
+        },
+        "other_item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "    public Item item;",
+          "rule": "The precomputed content id of the other stack item (the same field, ItemStack.java:10, `public Item item;`, read on the argument `itemStack`): the frame carries its Content id as a real int, never the live Item object.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackCompareToProof",
+      "rule": "Source-backed ItemStack.compareTo(ItemStack) state from ItemStack.java."
+    },
+    "source_item_stack_compare_to_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_compare_to_state",
+      "source_slice": "N2603",
+      "keys": {
+        "compare_to": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        return item.compareTo(itemStack.item);",
+          "rule": "The comparison result (ItemStack.java:72-74, `return item.compareTo(itemStack.item);`): the Content.compareTo result for the two item ids -- exactly -1, 0 or 1, a real int (TYPE_INT).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackCompareToProof",
+      "rule": "Source-backed ItemStack.compareTo(ItemStack) state from ItemStack.java."
+    },
+    "source_liquid_stack_compare_to_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state",
+      "source_slice": "N2603",
+      "keys": {
+        "liquid_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "    public Liquid liquid;",
+          "rule": "The precomputed content id of this stack liquid (LiquidStack.java:9, `public Liquid liquid;`): LiquidStack.compareTo calls liquid.compareTo(...), which is Content.compareTo on the liquid id (Content.java:14) -- the frame carries that id as a real int, never the live Liquid object.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state"
+          ]
+        },
+        "other_liquid_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "    public Liquid liquid;",
+          "rule": "The precomputed content id of the other stack liquid (the same field, LiquidStack.java:9, `public Liquid liquid;`, read on the argument `liquidStack`): the frame carries its Content id as a real int, never the live Liquid object.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackCompareToProof",
+      "rule": "Source-backed LiquidStack.compareTo(LiquidStack) state from LiquidStack.java."
+    },
+    "source_liquid_stack_compare_to_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state",
+      "source_slice": "N2603",
+      "keys": {
+        "compare_to": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        return liquid.compareTo(liquidStack.liquid);",
+          "rule": "The comparison result (LiquidStack.java:62-64, `return liquid.compareTo(liquidStack.liquid);`): the Content.compareTo result for the two liquid ids -- exactly -1, 0 or 1, a real int (TYPE_INT).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackCompareToProof",
+      "rule": "Source-backed LiquidStack.compareTo(LiquidStack) state from LiquidStack.java."
+    },
+    "source_payload_stack_compare_to_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state",
+      "source_slice": "N2603",
+      "keys": {
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "    public UnlockableContent item = Blocks.router;",
+          "rule": "The precomputed content id of this stack item (PayloadStack.java:8, `public UnlockableContent item = Blocks.router;`): PayloadStack.compareTo calls item.compareTo(...), which is Content.compareTo on the item id (Content.java:14) -- the frame carries that id as a real int, never the live UnlockableContent object.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state"
+          ]
+        },
+        "other_item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "    public UnlockableContent item = Blocks.router;",
+          "rule": "The precomputed content id of the other stack item (the same field, PayloadStack.java:8, `public UnlockableContent item = Blocks.router;`, read on the argument `stack`): the frame carries its Content id as a real int, never the live UnlockableContent object.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadStackCompareToProof",
+      "rule": "Source-backed PayloadStack.compareTo(PayloadStack) state from PayloadStack.java."
+    },
+    "source_payload_stack_compare_to_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state",
+      "source_slice": "N2603",
+      "keys": {
+        "compare_to": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "        return item.compareTo(stack.item);",
+          "rule": "The comparison result (PayloadStack.java:40-42, `return item.compareTo(stack.item);`): the Content.compareTo result for the two item ids -- exactly -1, 0 or 1, a real int (TYPE_INT).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadStackCompareToProof",
+      "rule": "Source-backed PayloadStack.compareTo(PayloadStack) state from PayloadStack.java."
     }
   },
   "version": 1
