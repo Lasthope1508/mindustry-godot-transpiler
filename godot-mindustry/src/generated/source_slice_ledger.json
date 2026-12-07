@@ -127836,6 +127836,36 @@
         "Compiler temporary _java_num_result represents the single Java cast operand, not a Java source variable or a caller-injected parameter.",
         "Actual matching Linux OR Windows PASS suffices; no second-platform duplicate obligation."
       ]
+    },
+    "N3018": {
+      "status": "in-progress",
+      "java_source": "core/src/mindustry/logic/LVar.java",
+      "java_class": "mindustry.logic.LVar",
+      "java_method": "LVar.set(LVar other)",
+      "godot_owner": "LVar.java_method_set_14",
+      "source_method_credit": 0,
+      "planned_source_method_credit": 1,
+      "exact_exprs": [
+        "public void set(LVar other){",
+        "isobj = other.isobj;",
+        "if(isobj){",
+        "objval = other.objval;",
+        "numval = invalid(other.numval) ? 0 : other.numval;"
+      ],
+      "source_symbols": [
+        "source_l_var_set.generated_receiver"
+      ],
+      "tests": [
+        "test_c08_l_var_set"
+      ],
+      "runtime_proof": "/root/C08LVarSetProof.get_proof_state",
+      "rule": "Actual generated seven-field LVar receiver; direct source field reads/writes, no constant guard. Object branch copies same objval and preserves numval bits; numeric branch uses lexical base invalid then +0 or exact binary64, preserving stale objval. Null other produces explicit THROW before any write. Callers must inspect/propagate completion; no typed dummy return or native-error swallowing.",
+      "deferred_exprs": [
+        "Native GUI/MCP, affected/wiring and final batch gate required before acceptance/credit.",
+        "SetI.run/SelectI.run and LExecutor live callers not implemented by this leaf binding.",
+        "Full Throwable messages/causes/stack traces/suppression and Java catch/finally remain open.",
+        "Host malformed argument-array/type assertions are binding preconditions, not source Java exceptions."
+      ]
     }
   },
   "version": 1

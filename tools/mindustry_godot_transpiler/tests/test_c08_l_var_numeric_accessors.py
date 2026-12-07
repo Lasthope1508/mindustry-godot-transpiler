@@ -28,6 +28,12 @@ class C08LVarNumericAccessorsTests(unittest.TestCase):
             current, count = re.subn(r"(?ms)^func java_method_" + name + "_" + str(index) + r"\([^\n]*\n.*?(?=^(?:static )?func |\Z)",
                                     f"func java_method_{name}_{index}(_args: Array = []) -> Variant:\n\treturn null\n\n", current, count=1)
             self.assertEqual(count, 1)
+        # N3018 independently pins all preceding bytes, including these three
+        # numeric bodies. Restore only its newly selected stub for this older hash.
+        current, count = re.subn(r"(?ms)^func java_method_set_14\([^\n]*\n.*?(?=^(?:static )?func |\Z)",
+                                "func java_method_set_14(_args: Array = []) -> Variant:\n\treturn null\n\n",
+                                current, count=1)
+        self.assertEqual(count, 1)
         self.assertEqual(hashlib.sha256(current.encode()).hexdigest(), BASELINE)
 
     def test_regeneration_is_byte_deterministic_and_matches_selected_resource(self):
