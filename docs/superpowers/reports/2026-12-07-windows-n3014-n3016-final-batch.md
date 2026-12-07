@@ -70,3 +70,7 @@ remains active; this batch does not complete the baseline3,481-method scope.
 Archive SHA256: `80fbfcd6b9cfa408eede42b51df1c6106f558dcd7913927bf5d565e59e9a86ff`.
 
 The archive also retains inherited targeted/wiring context with its original SHA; those entries are not relabeled as fresh final-head runs. Subsequent documentation/evidence-only packaging commits do not change the tested implementation. Git publication, required checks and merge state are established separately by the own batch PR.
+
+## Subsequent main integration
+
+Main N2606–N2610 was integrated locally after this snapshot acceptance. Its selected checks pass but its fresh final batch full gate remains pending; see [integration status](2026-12-07-windows-batch-main-dac3-integration.md). The7,841 result above is not relabeled as acceptance of that later source tree.

@@ -88949,6 +88949,1230 @@
       ],
       "runtime_proof": "/root/C08UnlockableContentLogicVisibleProof",
       "rule": "Source-backed UnlockableContent.logicVisible() state from UnlockableContent.java."
+    },
+    "SourceSaveIOState.source_save_io_get_save_writer_state": {
+      "status": "active",
+      "source_slice": "N2606",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.getSaveWriter()",
+      "params": [
+        {
+          "name": "save_version",
+          "type": "int",
+          "schema": "source_save_io_get_save_writer_state_input.save_version"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "save_writer"
+      ],
+      "tests": [
+        "test_c08_save_io_get_save_writer_registration",
+        "test_all_c08_save_io_get_save_writer_input_evidence_is_exact",
+        "test_save_io_get_save_writer_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterProof",
+      "rule": "Source-backed SaveIO.getSaveWriter() state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_get_save_writer_int_state": {
+      "status": "active",
+      "source_slice": "N2606",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.getSaveWriter(int)",
+      "params": [
+        {
+          "name": "version_present",
+          "type": "bool",
+          "schema": "source_save_io_get_save_writer_int_state_input.version_present"
+        },
+        {
+          "name": "save_version",
+          "type": "int",
+          "schema": "source_save_io_get_save_writer_int_state_input.save_version"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "save_writer"
+      ],
+      "tests": [
+        "test_c08_save_io_get_save_writer_int_registration",
+        "test_all_c08_save_io_get_save_writer_int_input_evidence_is_exact",
+        "test_save_io_get_save_writer_int_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer_int"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterIntProof",
+      "rule": "Source-backed SaveIO.getSaveWriter(int) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_file_for_state": {
+      "status": "active",
+      "source_slice": "N2606",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.fileFor(int)",
+      "params": [
+        {
+          "name": "save_directory",
+          "type": "String",
+          "schema": "source_save_io_file_for_state_input.save_directory"
+        },
+        {
+          "name": "slot",
+          "type": "int",
+          "schema": "source_save_io_file_for_state_input.slot"
+        },
+        {
+          "name": "save_extension",
+          "type": "String",
+          "schema": "source_save_io_file_for_state_input.save_extension"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file"
+      ],
+      "tests": [
+        "test_c08_save_io_file_for_registration",
+        "test_all_c08_save_io_file_for_input_evidence_is_exact",
+        "test_save_io_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOFileForProof",
+      "rule": "Source-backed SaveIO.fileFor(int) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_backup_file_for_state": {
+      "status": "active",
+      "source_slice": "N2606",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.backupFileFor(Fi)",
+      "params": [
+        {
+          "name": "parent_path",
+          "type": "String",
+          "schema": "source_save_io_backup_file_for_state_input.parent_path"
+        },
+        {
+          "name": "file_name",
+          "type": "String",
+          "schema": "source_save_io_backup_file_for_state_input.file_name"
+        },
+        {
+          "name": "extension",
+          "type": "String",
+          "schema": "source_save_io_backup_file_for_state_input.extension"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "backup_file"
+      ],
+      "tests": [
+        "test_c08_save_io_backup_file_for_registration",
+        "test_all_c08_save_io_backup_file_for_input_evidence_is_exact",
+        "test_save_io_backup_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_backup_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOBackupFileForProof",
+      "rule": "Source-backed SaveIO.backupFileFor(Fi) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_get_version_state": {
+      "status": "active",
+      "source_slice": "N2606",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.getVersion()",
+      "params": [
+        {
+          "name": "save_version",
+          "type": "int",
+          "schema": "source_save_io_get_version_state_input.save_version"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "version"
+      ],
+      "tests": [
+        "test_c08_save_io_get_version_registration",
+        "test_all_c08_save_io_get_version_input_evidence_is_exact",
+        "test_save_io_get_version_state",
+        "test_reference_graph_and_actual_c08_save_io_get_version"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetVersionProof",
+      "rule": "Source-backed SaveIO.getVersion() state from SaveIO.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_get_last_added_state": {
+      "status": "active",
+      "source_slice": "N2607",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.getLastAdded()",
+      "params": [
+        {
+          "name": "last_added",
+          "type": "Variant",
+          "schema": "source_content_loader_get_last_added_state_input.last_added"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "last_added"
+      ],
+      "tests": [
+        "test_c08_content_loader_get_last_added_registration",
+        "test_all_c08_content_loader_get_last_added_input_evidence_is_exact",
+        "test_content_loader_get_last_added_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_last_added"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetLastAddedProof",
+      "rule": "Source-backed ContentLoader.getLastAdded() state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_get_content_map_state": {
+      "status": "active",
+      "source_slice": "N2607",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.getContentMap()",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_get_content_map_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content_map"
+      ],
+      "tests": [
+        "test_c08_content_loader_get_content_map_registration",
+        "test_all_c08_content_loader_get_content_map_input_evidence_is_exact",
+        "test_content_loader_get_content_map_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_content_map"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetContentMapProof",
+      "rule": "Source-backed ContentLoader.getContentMap() state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_bullet_int_state": {
+      "status": "active",
+      "source_slice": "N2607",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.bullet(int)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_content_loader_bullet_int_state_input.id"
+        },
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_bullet_int_state_input.content_map"
+        },
+        {
+          "name": "temporary_mapper",
+          "type": "Array",
+          "schema": "source_content_loader_bullet_int_state_input.temporary_mapper"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content"
+      ],
+      "tests": [
+        "test_c08_content_loader_bullet_int_registration",
+        "test_all_c08_content_loader_bullet_int_input_evidence_is_exact",
+        "test_content_loader_bullet_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_bullet_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBulletIntProof",
+      "rule": "Source-backed ContentLoader.bullet(int) state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_to_string_state": {
+      "status": "active",
+      "source_slice": "N2607",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "source_method": "Content.toString()",
+      "params": [
+        {
+          "name": "content_type_name",
+          "type": "String",
+          "schema": "source_content_to_string_state_input.content_type_name"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_content_to_string_state_input.id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_content_to_string_registration",
+        "test_all_c08_content_to_string_input_evidence_is_exact",
+        "test_content_to_string_state",
+        "test_reference_graph_and_actual_c08_content_to_string"
+      ],
+      "runtime_proof": "/root/C08ContentToStringProof",
+      "rule": "Source-backed Content.toString() state from Content.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_display_description_state": {
+      "status": "active",
+      "source_slice": "N2607",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.displayDescription()",
+      "params": [
+        {
+          "name": "description",
+          "type": "String",
+          "schema": "source_unlockable_content_display_description_state_input.description"
+        },
+        {
+          "name": "mod_present",
+          "type": "bool",
+          "schema": "source_unlockable_content_display_description_state_input.mod_present"
+        },
+        {
+          "name": "mod_suffix",
+          "type": "String",
+          "schema": "source_unlockable_content_display_description_state_input.mod_suffix"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "display_description"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_display_description_registration",
+        "test_all_c08_unlockable_content_display_description_input_evidence_is_exact",
+        "test_unlockable_content_display_description_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_display_description"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentDisplayDescriptionProof",
+      "rule": "Source-backed UnlockableContent.displayDescription() state from UnlockableContent.java."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_get_start_sector_state": {
+      "status": "active",
+      "source_slice": "N2608",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.getStartSector()",
+      "params": [
+        {
+          "name": "sectors_size",
+          "type": "int",
+          "schema": "source_planet_get_start_sector_state_input.sectors_size"
+        },
+        {
+          "name": "start_sector_id",
+          "type": "Variant",
+          "schema": "source_planet_get_start_sector_state_input.start_sector_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "start_sector"
+      ],
+      "tests": [
+        "test_c08_planet_get_start_sector_registration",
+        "test_all_c08_planet_get_start_sector_input_evidence_is_exact",
+        "test_planet_get_start_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_start_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGetStartSectorProof",
+      "rule": "Source-backed Planet.getStartSector() state from Planet.java."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_get_light_normal_state": {
+      "status": "active",
+      "source_slice": "N2608",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.getLightNormal()",
+      "params": [
+        {
+          "name": "solar_system_position",
+          "type": "Vector3",
+          "schema": "source_planet_get_light_normal_state_input.solar_system_position"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_planet_get_light_normal_state_input.position"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "light_normal"
+      ],
+      "tests": [
+        "test_c08_planet_get_light_normal_registration",
+        "test_all_c08_planet_get_light_normal_input_evidence_is_exact",
+        "test_planet_get_light_normal_state",
+        "test_reference_graph_and_actual_c08_planet_get_light_normal"
+      ],
+      "runtime_proof": "/root/C08PlanetGetLightNormalProof",
+      "rule": "Source-backed Planet.getLightNormal() state from Planet.java."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_get_light_state": {
+      "status": "active",
+      "source_slice": "N2608",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.getLight()",
+      "params": [
+        {
+          "name": "tile_v",
+          "type": "Vector3",
+          "schema": "source_sector_get_light_state_input.tile_v"
+        },
+        {
+          "name": "planet_rotation",
+          "type": "float",
+          "schema": "source_sector_get_light_state_input.planet_rotation"
+        },
+        {
+          "name": "solar_system_position",
+          "type": "Vector3",
+          "schema": "source_sector_get_light_state_input.solar_system_position"
+        },
+        {
+          "name": "planet_position",
+          "type": "Vector3",
+          "schema": "source_sector_get_light_state_input.planet_position"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "light"
+      ],
+      "tests": [
+        "test_c08_sector_get_light_registration",
+        "test_all_c08_sector_get_light_input_evidence_is_exact",
+        "test_sector_get_light_state",
+        "test_reference_graph_and_actual_c08_sector_get_light"
+      ],
+      "runtime_proof": "/root/C08SectorGetLightProof",
+      "rule": "Source-backed Sector.getLight() state from Sector.java."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_get_size_state": {
+      "status": "active",
+      "source_slice": "N2608",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.getSize()",
+      "params": [
+        {
+          "name": "generator_present",
+          "type": "bool",
+          "schema": "source_sector_get_size_state_input.generator_present"
+        },
+        {
+          "name": "sector_size",
+          "type": "int",
+          "schema": "source_sector_get_size_state_input.sector_size"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "size"
+      ],
+      "tests": [
+        "test_c08_sector_get_size_registration",
+        "test_all_c08_sector_get_size_input_evidence_is_exact",
+        "test_sector_get_size_state",
+        "test_reference_graph_and_actual_c08_sector_get_size"
+      ],
+      "runtime_proof": "/root/C08SectorGetSizeProof",
+      "rule": "Source-backed Sector.getSize() state from Sector.java."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_to_string_state": {
+      "status": "active",
+      "source_slice": "N2608",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.toString()",
+      "params": [
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_sector_to_string_state_input.planet_name"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_sector_to_string_state_input.id"
+        },
+        {
+          "name": "sector_name",
+          "type": "String",
+          "schema": "source_sector_to_string_state_input.sector_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_sector_to_string_registration",
+        "test_all_c08_sector_to_string_input_evidence_is_exact",
+        "test_sector_to_string_state",
+        "test_reference_graph_and_actual_c08_sector_to_string"
+      ],
+      "runtime_proof": "/root/C08SectorToStringProof",
+      "rule": "Source-backed Sector.toString() state from Sector.java."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_rect_project_state": {
+      "status": "active",
+      "source_slice": "N2608",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "SectorRect.project(float, float)",
+      "params": [
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_sector_rect_project_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_sector_rect_project_state_input.y"
+        },
+        {
+          "name": "center",
+          "type": "Vector3",
+          "schema": "source_sector_rect_project_state_input.center"
+        },
+        {
+          "name": "right",
+          "type": "Vector3",
+          "schema": "source_sector_rect_project_state_input.right"
+        },
+        {
+          "name": "top",
+          "type": "Vector3",
+          "schema": "source_sector_rect_project_state_input.top"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "projected"
+      ],
+      "tests": [
+        "test_c08_sector_rect_project_registration",
+        "test_all_c08_sector_rect_project_input_evidence_is_exact",
+        "test_sector_rect_project_state",
+        "test_reference_graph_and_actual_c08_sector_rect_project"
+      ],
+      "runtime_proof": "/root/C08SectorRectProjectProof",
+      "rule": "Source-backed SectorRect.project(float, float) state from Sector.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unit_type_needs_body_outline_state": {
+      "status": "active",
+      "source_slice": "N2608",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.needsBodyOutline()",
+      "params": [
+        {
+          "name": "always_create_outline",
+          "type": "bool",
+          "schema": "source_unit_type_needs_body_outline_state_input.always_create_outline"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "needs_body_outline"
+      ],
+      "tests": [
+        "test_c08_unit_type_needs_body_outline_registration",
+        "test_all_c08_unit_type_needs_body_outline_input_evidence_is_exact",
+        "test_unit_type_needs_body_outline_state",
+        "test_reference_graph_and_actual_c08_unit_type_needs_body_outline"
+      ],
+      "runtime_proof": "/root/C08UnitTypeNeedsBodyOutlineProof",
+      "rule": "Source-backed UnitType.needsBodyOutline() state from UnitType.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unit_type_shield_color_state": {
+      "status": "active",
+      "source_slice": "N2608",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.shieldColor(Unit)",
+      "params": [
+        {
+          "name": "shield_color_present",
+          "type": "bool",
+          "schema": "source_unit_type_shield_color_state_input.shield_color_present"
+        },
+        {
+          "name": "shield_color",
+          "type": "Variant",
+          "schema": "source_unit_type_shield_color_state_input.shield_color"
+        },
+        {
+          "name": "team_color",
+          "type": "Variant",
+          "schema": "source_unit_type_shield_color_state_input.team_color"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "shield_color"
+      ],
+      "tests": [
+        "test_c08_unit_type_shield_color_registration",
+        "test_all_c08_unit_type_shield_color_input_evidence_is_exact",
+        "test_unit_type_shield_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_shield_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeShieldColorProof",
+      "rule": "Source-backed UnitType.shieldColor(Unit) state from UnitType.java."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_get_start_sector_state; SourceContentRegistryRuntimeState.source_planet_get_light_normal_state; SourceContentRegistryRuntimeState.source_sector_get_light_state; SourceContentRegistryRuntimeState.source_sector_get_size_state; SourceContentRegistryRuntimeState.source_sector_to_string_state; SourceContentRegistryRuntimeState.source_sector_rect_project_state; SourceContentRegistryRuntimeState.source_unit_type_needs_body_outline_state; SourceContentRegistryRuntimeState.source_unit_type_shield_color_state": {
+      "status": "active",
+      "source_slice": "N2608",
+      "java_source": "core/src/mindustry/type/Planet.java; core/src/mindustry/type/Sector.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "Planet.getStartSector(); Planet.getLightNormal(); Sector.getLight(); Sector.getSize(); Sector.toString(); SectorRect.project(float, float); UnitType.needsBodyOutline(); UnitType.shieldColor(Unit)",
+      "params": [
+        {
+          "name": "sectors_size",
+          "type": "int",
+          "schema": "source_planet_get_start_sector_state_input.sectors_size"
+        },
+        {
+          "name": "start_sector_id",
+          "type": "Variant",
+          "schema": "source_planet_get_start_sector_state_input.start_sector_id"
+        },
+        {
+          "name": "solar_system_position",
+          "type": "Vector3",
+          "schema": "source_planet_get_light_normal_state_input.solar_system_position"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_planet_get_light_normal_state_input.position"
+        },
+        {
+          "name": "tile_v",
+          "type": "Vector3",
+          "schema": "source_sector_get_light_state_input.tile_v"
+        },
+        {
+          "name": "planet_rotation",
+          "type": "float",
+          "schema": "source_sector_get_light_state_input.planet_rotation"
+        },
+        {
+          "name": "solar_system_position",
+          "type": "Vector3",
+          "schema": "source_sector_get_light_state_input.solar_system_position"
+        },
+        {
+          "name": "planet_position",
+          "type": "Vector3",
+          "schema": "source_sector_get_light_state_input.planet_position"
+        },
+        {
+          "name": "generator_present",
+          "type": "bool",
+          "schema": "source_sector_get_size_state_input.generator_present"
+        },
+        {
+          "name": "sector_size",
+          "type": "int",
+          "schema": "source_sector_get_size_state_input.sector_size"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_sector_to_string_state_input.planet_name"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_sector_to_string_state_input.id"
+        },
+        {
+          "name": "sector_name",
+          "type": "String",
+          "schema": "source_sector_to_string_state_input.sector_name"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_sector_rect_project_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_sector_rect_project_state_input.y"
+        },
+        {
+          "name": "center",
+          "type": "Vector3",
+          "schema": "source_sector_rect_project_state_input.center"
+        },
+        {
+          "name": "right",
+          "type": "Vector3",
+          "schema": "source_sector_rect_project_state_input.right"
+        },
+        {
+          "name": "top",
+          "type": "Vector3",
+          "schema": "source_sector_rect_project_state_input.top"
+        },
+        {
+          "name": "always_create_outline",
+          "type": "bool",
+          "schema": "source_unit_type_needs_body_outline_state_input.always_create_outline"
+        },
+        {
+          "name": "shield_color_present",
+          "type": "bool",
+          "schema": "source_unit_type_shield_color_state_input.shield_color_present"
+        },
+        {
+          "name": "shield_color",
+          "type": "Variant",
+          "schema": "source_unit_type_shield_color_state_input.shield_color"
+        },
+        {
+          "name": "team_color",
+          "type": "Variant",
+          "schema": "source_unit_type_shield_color_state_input.team_color"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "start_sector",
+        "light_normal",
+        "light",
+        "size",
+        "to_string",
+        "projected",
+        "needs_body_outline",
+        "shield_color"
+      ],
+      "tests": [
+        "test_c08_planet_get_start_sector_registration",
+        "test_all_c08_planet_get_start_sector_input_evidence_is_exact",
+        "test_planet_get_start_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_start_sector",
+        "test_c08_planet_get_light_normal_registration",
+        "test_all_c08_planet_get_light_normal_input_evidence_is_exact",
+        "test_planet_get_light_normal_state",
+        "test_reference_graph_and_actual_c08_planet_get_light_normal",
+        "test_c08_sector_get_light_registration",
+        "test_all_c08_sector_get_light_input_evidence_is_exact",
+        "test_sector_get_light_state",
+        "test_reference_graph_and_actual_c08_sector_get_light",
+        "test_c08_sector_get_size_registration",
+        "test_all_c08_sector_get_size_input_evidence_is_exact",
+        "test_sector_get_size_state",
+        "test_reference_graph_and_actual_c08_sector_get_size",
+        "test_c08_sector_to_string_registration",
+        "test_all_c08_sector_to_string_input_evidence_is_exact",
+        "test_sector_to_string_state",
+        "test_reference_graph_and_actual_c08_sector_to_string",
+        "test_c08_sector_rect_project_registration",
+        "test_all_c08_sector_rect_project_input_evidence_is_exact",
+        "test_sector_rect_project_state",
+        "test_reference_graph_and_actual_c08_sector_rect_project",
+        "test_c08_unit_type_needs_body_outline_registration",
+        "test_all_c08_unit_type_needs_body_outline_input_evidence_is_exact",
+        "test_unit_type_needs_body_outline_state",
+        "test_reference_graph_and_actual_c08_unit_type_needs_body_outline",
+        "test_c08_unit_type_shield_color_registration",
+        "test_all_c08_unit_type_shield_color_input_evidence_is_exact",
+        "test_unit_type_shield_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_shield_color"
+      ],
+      "runtime_proof": "/root/C08PlanetGetStartSectorProof; /root/C08PlanetGetLightNormalProof; /root/C08SectorGetLightProof; /root/C08SectorGetSizeProof; /root/C08SectorToStringProof; /root/C08SectorRectProjectProof; /root/C08UnitTypeNeedsBodyOutlineProof; /root/C08UnitTypeShieldColorProof",
+      "rule": "Source-backed Planet.getStartSector()/Planet.getLightNormal()/Sector.getLight()/Sector.getSize()/Sector.toString()/SectorRect.project(float, float)/UnitType.needsBodyOutline()/UnitType.shieldColor(Unit) state from Planet.java/Sector.java/UnitType.java (N2608 bundled)."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.isEmpty()",
+      "params": [
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_is_empty_state_input.total"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_empty"
+      ],
+      "tests": [
+        "test_c08_payload_seq_is_empty_registration",
+        "test_all_c08_payload_seq_is_empty_input_evidence_is_exact",
+        "test_payload_seq_is_empty_state",
+        "test_reference_graph_and_actual_c08_payload_seq_is_empty"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqIsEmptyProof",
+      "rule": "Source-backed PayloadSeq.isEmpty() state from PayloadSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_any_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.any()",
+      "params": [
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_any_state_input.total"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "any"
+      ],
+      "tests": [
+        "test_c08_payload_seq_any_registration",
+        "test_all_c08_payload_seq_any_input_evidence_is_exact",
+        "test_payload_seq_any_state",
+        "test_reference_graph_and_actual_c08_payload_seq_any"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAnyProof",
+      "rule": "Source-backed PayloadSeq.any() state from PayloadSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_get_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.get(UnlockableContent)",
+      "params": [
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_get_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_get_state_input.block_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "amount"
+      ],
+      "tests": [
+        "test_c08_payload_seq_get_registration",
+        "test_all_c08_payload_seq_get_input_evidence_is_exact",
+        "test_payload_seq_get_state",
+        "test_reference_graph_and_actual_c08_payload_seq_get"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqGetProof",
+      "rule": "Source-backed PayloadSeq.get(UnlockableContent) state from PayloadSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_contains_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.contains(UnlockableContent, int)",
+      "params": [
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_contains_state_input.block_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_seq_contains_state_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contains"
+      ],
+      "tests": [
+        "test_c08_payload_seq_contains_registration",
+        "test_all_c08_payload_seq_contains_input_evidence_is_exact",
+        "test_payload_seq_contains_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsProof",
+      "rule": "Source-backed PayloadSeq.contains(UnlockableContent, int) state from PayloadSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.contains(UnlockableContent)",
+      "params": [
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_block_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_contains_block_state_input.block_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contains"
+      ],
+      "tests": [
+        "test_c08_payload_seq_contains_block_registration",
+        "test_all_c08_payload_seq_contains_block_input_evidence_is_exact",
+        "test_payload_seq_contains_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsBlockProof",
+      "rule": "Source-backed PayloadSeq.contains(UnlockableContent) state from PayloadSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.contains(PayloadStack)",
+      "params": [
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_stack_state_input.payloads"
+        },
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_stack_state_input.stack"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contains"
+      ],
+      "tests": [
+        "test_c08_payload_seq_contains_stack_registration",
+        "test_all_c08_payload_seq_contains_stack_input_evidence_is_exact",
+        "test_payload_seq_contains_stack_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_stack"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsStackProof",
+      "rule": "Source-backed PayloadSeq.contains(PayloadStack) state from PayloadSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_has_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.has(Item)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_has_state_input.item_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has"
+      ],
+      "tests": [
+        "test_c08_item_seq_has_registration",
+        "test_all_c08_item_seq_has_input_evidence_is_exact",
+        "test_item_seq_has_state",
+        "test_reference_graph_and_actual_c08_item_seq_has"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasProof",
+      "rule": "Source-backed ItemSeq.has(Item) state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.has(Item, int)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_amount_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_has_amount_state_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_seq_has_amount_state_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has"
+      ],
+      "tests": [
+        "test_c08_item_seq_has_amount_registration",
+        "test_all_c08_item_seq_has_amount_input_evidence_is_exact",
+        "test_item_seq_has_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasAmountProof",
+      "rule": "Source-backed ItemSeq.has(Item, int) state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_get_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.get(Item)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_get_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_get_state_input.item_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "amount"
+      ],
+      "tests": [
+        "test_c08_item_seq_get_registration",
+        "test_all_c08_item_seq_get_input_evidence_is_exact",
+        "test_item_seq_get_state",
+        "test_reference_graph_and_actual_c08_item_seq_get"
+      ],
+      "runtime_proof": "/root/C08ItemSeqGetProof",
+      "rule": "Source-backed ItemSeq.get(Item) state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state; SourceContentRegistryRuntimeState.source_payload_seq_any_state; SourceContentRegistryRuntimeState.source_payload_seq_get_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state; SourceContentRegistryRuntimeState.source_item_seq_has_state; SourceContentRegistryRuntimeState.source_item_seq_has_amount_state; SourceContentRegistryRuntimeState.source_item_seq_get_state": {
+      "status": "active",
+      "source_slice": "N2609",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java; core/src/mindustry/type/ItemSeq.java",
+      "source_method": "PayloadSeq.isEmpty(); PayloadSeq.any(); PayloadSeq.get(UnlockableContent); PayloadSeq.contains(UnlockableContent, int); PayloadSeq.contains(UnlockableContent); PayloadSeq.contains(PayloadStack); ItemSeq.has(Item); ItemSeq.has(Item, int); ItemSeq.get(Item)",
+      "params": [
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_is_empty_state_input.total"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_any_state_input.total"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_get_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_get_state_input.block_name"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_contains_state_input.block_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_seq_contains_state_input.amount"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_block_state_input.payloads"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_payload_seq_contains_block_state_input.block_name"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_stack_state_input.payloads"
+        },
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_stack_state_input.stack"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_has_state_input.item_id"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_amount_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_has_amount_state_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_seq_has_amount_state_input.amount"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_get_state_input.values"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_get_state_input.item_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_empty",
+        "any",
+        "amount",
+        "contains",
+        "contains",
+        "contains",
+        "has",
+        "has",
+        "amount"
+      ],
+      "tests": [
+        "test_c08_payload_seq_is_empty_registration",
+        "test_all_c08_payload_seq_is_empty_input_evidence_is_exact",
+        "test_payload_seq_is_empty_state",
+        "test_reference_graph_and_actual_c08_payload_seq_is_empty",
+        "test_c08_payload_seq_any_registration",
+        "test_all_c08_payload_seq_any_input_evidence_is_exact",
+        "test_payload_seq_any_state",
+        "test_reference_graph_and_actual_c08_payload_seq_any",
+        "test_c08_payload_seq_get_registration",
+        "test_all_c08_payload_seq_get_input_evidence_is_exact",
+        "test_payload_seq_get_state",
+        "test_reference_graph_and_actual_c08_payload_seq_get",
+        "test_c08_payload_seq_contains_registration",
+        "test_all_c08_payload_seq_contains_input_evidence_is_exact",
+        "test_payload_seq_contains_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains",
+        "test_c08_payload_seq_contains_block_registration",
+        "test_all_c08_payload_seq_contains_block_input_evidence_is_exact",
+        "test_payload_seq_contains_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_block",
+        "test_c08_payload_seq_contains_stack_registration",
+        "test_all_c08_payload_seq_contains_stack_input_evidence_is_exact",
+        "test_payload_seq_contains_stack_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_stack",
+        "test_c08_item_seq_has_registration",
+        "test_all_c08_item_seq_has_input_evidence_is_exact",
+        "test_item_seq_has_state",
+        "test_reference_graph_and_actual_c08_item_seq_has",
+        "test_c08_item_seq_has_amount_registration",
+        "test_all_c08_item_seq_has_amount_input_evidence_is_exact",
+        "test_item_seq_has_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_amount",
+        "test_c08_item_seq_get_registration",
+        "test_all_c08_item_seq_get_input_evidence_is_exact",
+        "test_item_seq_get_state",
+        "test_reference_graph_and_actual_c08_item_seq_get"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqIsEmptyProof; /root/C08PayloadSeqAnyProof; /root/C08PayloadSeqGetProof; /root/C08PayloadSeqContainsProof; /root/C08PayloadSeqContainsBlockProof; /root/C08PayloadSeqContainsStackProof; /root/C08ItemSeqHasProof; /root/C08ItemSeqHasAmountProof; /root/C08ItemSeqGetProof",
+      "rule": "Source-backed PayloadSeq.isEmpty()/PayloadSeq.any()/PayloadSeq.get(UnlockableContent)/PayloadSeq.contains(UnlockableContent, int)/PayloadSeq.contains(UnlockableContent)/PayloadSeq.contains(PayloadStack)/ItemSeq.has(Item)/ItemSeq.has(Item, int)/ItemSeq.get(Item) state from PayloadSeq.java/ItemSeq.java (N2609 bundled)."
+    },
+    "SourceGameServiceState.source_game_service_enabled_state": {
+      "status": "active",
+      "source_slice": "N2610",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.enabled()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "enabled"
+      ],
+      "tests": [
+        "test_c08_game_service_enabled_registration",
+        "test_all_c08_game_service_enabled_input_evidence_is_exact",
+        "test_game_service_enabled_state",
+        "test_reference_graph_and_actual_c08_game_service_enabled"
+      ],
+      "runtime_proof": "/root/C08GameServiceEnabledProof",
+      "rule": "Source-backed GameService.enabled() state from GameService.java."
+    },
+    "SourceGameHeadlessState.source_control_is_high_score_state": {
+      "status": "active",
+      "source_slice": "N2610",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.isHighScore()",
+      "params": [
+        {
+          "name": "hiscore",
+          "type": "bool",
+          "schema": "source_control_is_high_score_state_input.hiscore"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_high_score"
+      ],
+      "tests": [
+        "test_c08_control_is_high_score_registration",
+        "test_all_c08_control_is_high_score_input_evidence_is_exact",
+        "test_control_is_high_score_state",
+        "test_reference_graph_and_actual_c08_control_is_high_score"
+      ],
+      "runtime_proof": "/root/C08ControlIsHighScoreProof",
+      "rule": "Source-backed Control.isHighScore() state from Control.java."
+    },
+    "SourceScriptsState.source_scripts_has_errored_state": {
+      "status": "active",
+      "source_slice": "N2610",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "source_method": "Scripts.hasErrored()",
+      "params": [
+        {
+          "name": "errored",
+          "type": "bool",
+          "schema": "source_scripts_has_errored_state_input.errored"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_errored"
+      ],
+      "tests": [
+        "test_c08_scripts_has_errored_registration",
+        "test_all_c08_scripts_has_errored_input_evidence_is_exact",
+        "test_scripts_has_errored_state",
+        "test_reference_graph_and_actual_c08_scripts_has_errored"
+      ],
+      "runtime_proof": "/root/C08ScriptsHasErroredProof",
+      "rule": "Source-backed Scripts.hasErrored() state from Scripts.java."
     }
   },
   "policy": {

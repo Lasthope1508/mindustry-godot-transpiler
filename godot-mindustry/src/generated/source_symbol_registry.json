@@ -200613,6 +200613,1478 @@
       "godot_symbol": "source_logic_link_constructor.inspection_binding",
       "source_method_credit": 0,
       "generated_adapter": "SourceGeneratedClassRuntime._new_inspection_instance"
+    },
+    "source_save_io_get_save_writer_state_input.save_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_save_writer_state",
+      "godot_symbol": "source_save_io_get_save_writer_state_input.save_version",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveIO.getSaveWriter()",
+      "java_expr": "    public final int version;",
+      "rule": "The version number of the peeked SaveVersion (SaveVersion.java:31, `public final int version;`): versionArray.peek() is the latest version (Save13), so the frame carries its version number as a real int.",
+      "tests": [
+        "test_c08_save_io_get_save_writer_registration",
+        "test_all_c08_save_io_get_save_writer_input_evidence_is_exact",
+        "test_save_io_get_save_writer_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterProof"
+    },
+    "source_save_io_get_save_writer_state_result.save_writer": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_save_writer_state",
+      "godot_symbol": "source_save_io_get_save_writer_state_result.save_writer",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getSaveWriter()",
+      "java_expr": "        return versionArray.peek();",
+      "rule": "The latest save version number (SaveIO.java:31-33, `return versionArray.peek();`): the peeked SaveVersion represented by its version number -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_save_io_get_save_writer_registration",
+        "test_all_c08_save_io_get_save_writer_input_evidence_is_exact",
+        "test_save_io_get_save_writer_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterProof"
+    },
+    "source_save_io_get_save_writer_int_state_input.version_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_save_writer_int_state",
+      "godot_symbol": "source_save_io_get_save_writer_int_state_input.version_present",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getSaveWriter(int)",
+      "java_expr": "    public static final IntMap<SaveVersion> versions = new IntMap<>();",
+      "rule": "Whether the versions map holds the requested version (SaveIO.java:22, `public static final IntMap<SaveVersion> versions = new IntMap<>();`): the frame carries the key presence precomputed -- ObjectMap.get returns null for an absent key, so presence decides the branch.",
+      "tests": [
+        "test_c08_save_io_get_save_writer_int_registration",
+        "test_all_c08_save_io_get_save_writer_int_input_evidence_is_exact",
+        "test_save_io_get_save_writer_int_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer_int"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterIntProof"
+    },
+    "source_save_io_get_save_writer_int_state_input.save_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_save_writer_int_state",
+      "godot_symbol": "source_save_io_get_save_writer_int_state_input.save_version",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveIO.getSaveWriter(int)",
+      "java_expr": "    public final int version;",
+      "rule": "The version number of the looked-up SaveVersion (SaveVersion.java:31, `public final int version;`): the frame carries it as a real int; it is returned only when version_present is true.",
+      "tests": [
+        "test_c08_save_io_get_save_writer_int_registration",
+        "test_all_c08_save_io_get_save_writer_int_input_evidence_is_exact",
+        "test_save_io_get_save_writer_int_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer_int"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterIntProof"
+    },
+    "source_save_io_get_save_writer_int_state_result.save_writer": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_save_writer_int_state",
+      "godot_symbol": "source_save_io_get_save_writer_int_state_result.save_writer",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getSaveWriter(int)",
+      "java_expr": "        return versions.get(version);",
+      "rule": "The save version number for the requested version (SaveIO.java:35-37, `return versions.get(version);`): the looked-up SaveVersion represented by its version number when present, null when absent -- a Variant (int or null), never 0.",
+      "tests": [
+        "test_c08_save_io_get_save_writer_int_registration",
+        "test_all_c08_save_io_get_save_writer_int_input_evidence_is_exact",
+        "test_save_io_get_save_writer_int_state",
+        "test_reference_graph_and_actual_c08_save_io_get_save_writer_int"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetSaveWriterIntProof"
+    },
+    "source_save_io_file_for_state_input.save_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_file_for_state",
+      "godot_symbol": "source_save_io_file_for_state_input.save_directory",
+      "java_source": "core/src/mindustry/Vars.java",
+      "java_method": "SaveIO.fileFor(int)",
+      "java_expr": "    public static Fi saveDirectory;",
+      "rule": "The save directory path (Vars.java:238, `public static Fi saveDirectory;`): the Fi whose child is taken -- the frame carries its path precomputed as a string.",
+      "tests": [
+        "test_c08_save_io_file_for_registration",
+        "test_all_c08_save_io_file_for_input_evidence_is_exact",
+        "test_save_io_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOFileForProof"
+    },
+    "source_save_io_file_for_state_input.slot": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_file_for_state",
+      "godot_symbol": "source_save_io_file_for_state_input.slot",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.fileFor(int)",
+      "java_expr": "    public static Fi fileFor(int slot){",
+      "rule": "The save slot number (SaveIO.java:110, the `slot` parameter of fileFor): concatenated as a decimal string -- never zero-padded.",
+      "tests": [
+        "test_c08_save_io_file_for_registration",
+        "test_all_c08_save_io_file_for_input_evidence_is_exact",
+        "test_save_io_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOFileForProof"
+    },
+    "source_save_io_file_for_state_input.save_extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_file_for_state",
+      "godot_symbol": "source_save_io_file_for_state_input.save_extension",
+      "java_source": "core/src/mindustry/Vars.java",
+      "java_method": "SaveIO.fileFor(int)",
+      "java_expr": "    public static final String saveExtension = \"msav\";",
+      "rule": "The save file extension (Vars.java:256, `public static final String saveExtension = \"msav\";`): appended after a \".\" -- the frame carries it precomputed.",
+      "tests": [
+        "test_c08_save_io_file_for_registration",
+        "test_all_c08_save_io_file_for_input_evidence_is_exact",
+        "test_save_io_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOFileForProof"
+    },
+    "source_save_io_file_for_state_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_file_for_state",
+      "godot_symbol": "source_save_io_file_for_state_result.file",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.fileFor(int)",
+      "java_expr": "        return saveDirectory.child(slot + \".\" + Vars.saveExtension);",
+      "rule": "The save file path (SaveIO.java:110-112, `return saveDirectory.child(slot + \".\" + Vars.saveExtension);`): directory + \"/\" + decimal slot + \".\" + extension -- a real string (TYPE_STRING).",
+      "tests": [
+        "test_c08_save_io_file_for_registration",
+        "test_all_c08_save_io_file_for_input_evidence_is_exact",
+        "test_save_io_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOFileForProof"
+    },
+    "source_save_io_backup_file_for_state_input.parent_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_backup_file_for_state",
+      "godot_symbol": "source_save_io_backup_file_for_state_input.parent_path",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.backupFileFor(Fi)",
+      "java_expr": "    public static Fi backupFileFor(Fi file){",
+      "rule": "The parent directory path of the file (SaveIO.java:114, the `Fi file` argument of backupFileFor): Fi.sibling stays in the same parent directory, so the frame carries the parent path precomputed as a string.",
+      "tests": [
+        "test_c08_save_io_backup_file_for_registration",
+        "test_all_c08_save_io_backup_file_for_input_evidence_is_exact",
+        "test_save_io_backup_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_backup_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOBackupFileForProof"
+    },
+    "source_save_io_backup_file_for_state_input.file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_backup_file_for_state",
+      "godot_symbol": "source_save_io_backup_file_for_state_input.file_name",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.backupFileFor(Fi)",
+      "java_expr": "        return file.sibling(file.name() + \"-backup.\" + file.extension());",
+      "rule": "The file name without its directory (SaveIO.java:115, `file.name()` inside the sibling expression): the base name the \"-backup.\" suffix is appended to -- the frame carries it precomputed.",
+      "tests": [
+        "test_c08_save_io_backup_file_for_registration",
+        "test_all_c08_save_io_backup_file_for_input_evidence_is_exact",
+        "test_save_io_backup_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_backup_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOBackupFileForProof"
+    },
+    "source_save_io_backup_file_for_state_input.extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_backup_file_for_state",
+      "godot_symbol": "source_save_io_backup_file_for_state_input.extension",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.backupFileFor(Fi)",
+      "java_expr": "        return file.sibling(file.name() + \"-backup.\" + file.extension());",
+      "rule": "The file extension without the dot (SaveIO.java:115, `file.extension()` inside the sibling expression): appended after the \"-backup.\" suffix -- the frame carries it precomputed.",
+      "tests": [
+        "test_c08_save_io_backup_file_for_registration",
+        "test_all_c08_save_io_backup_file_for_input_evidence_is_exact",
+        "test_save_io_backup_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_backup_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOBackupFileForProof"
+    },
+    "source_save_io_backup_file_for_state_result.backup_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_backup_file_for_state",
+      "godot_symbol": "source_save_io_backup_file_for_state_result.backup_file",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.backupFileFor(Fi)",
+      "java_expr": "        return file.sibling(file.name() + \"-backup.\" + file.extension());",
+      "rule": "The backup file path (SaveIO.java:114-116, `return file.sibling(file.name() + \"-backup.\" + file.extension());`): parent path + \"/\" + file name + \"-backup.\" + extension -- a real string (TYPE_STRING).",
+      "tests": [
+        "test_c08_save_io_backup_file_for_registration",
+        "test_all_c08_save_io_backup_file_for_input_evidence_is_exact",
+        "test_save_io_backup_file_for_state",
+        "test_reference_graph_and_actual_c08_save_io_backup_file_for"
+      ],
+      "runtime_proof": "/root/C08SaveIOBackupFileForProof"
+    },
+    "source_save_io_get_version_state_input.save_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_version_state",
+      "godot_symbol": "source_save_io_get_version_state_input.save_version",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveIO.getVersion()",
+      "java_expr": "    public final int version;",
+      "rule": "The version number of the peeked SaveVersion (SaveVersion.java:31, `public final int version;`): versionArray.peek() is the latest version (Save13), so the frame carries its version number as a real int.",
+      "tests": [
+        "test_c08_save_io_get_version_registration",
+        "test_all_c08_save_io_get_version_input_evidence_is_exact",
+        "test_save_io_get_version_state",
+        "test_reference_graph_and_actual_c08_save_io_get_version"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetVersionProof"
+    },
+    "source_save_io_get_version_state_result.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_version_state",
+      "godot_symbol": "source_save_io_get_version_state_result.version",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getVersion()",
+      "java_expr": "        return versionArray.peek();",
+      "rule": "The latest save version number (SaveIO.java:182-184, `return versionArray.peek();`): the peeked SaveVersion represented by its version number -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_save_io_get_version_registration",
+        "test_all_c08_save_io_get_version_input_evidence_is_exact",
+        "test_save_io_get_version_state",
+        "test_reference_graph_and_actual_c08_save_io_get_version"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetVersionProof"
+    },
+    "source_content_loader_get_last_added_state_input.last_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_get_last_added_state",
+      "godot_symbol": "source_content_loader_get_last_added_state_input.last_added",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.getLastAdded()",
+      "java_expr": "    private @Nullable Content lastAdded;",
+      "rule": "The last piece of content created (ContentLoader.java:33, `private @Nullable Content lastAdded;`): the frame carries it as its name String or null (the C8-25 F18 design -- Content is represented by name String or null); null means no content was added yet.",
+      "tests": [
+        "test_c08_content_loader_get_last_added_registration",
+        "test_all_c08_content_loader_get_last_added_input_evidence_is_exact",
+        "test_content_loader_get_last_added_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_last_added"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetLastAddedProof"
+    },
+    "source_content_loader_get_last_added_state_result.last_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_get_last_added_state",
+      "godot_symbol": "source_content_loader_get_last_added_state_result.last_added",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.getLastAdded()",
+      "java_expr": "        return lastAdded;",
+      "rule": "The last-added content (ContentLoader.java:161-163, `return lastAdded;`): the frame name String passed through unchanged, or null when nothing was added yet.",
+      "tests": [
+        "test_c08_content_loader_get_last_added_registration",
+        "test_all_c08_content_loader_get_last_added_input_evidence_is_exact",
+        "test_content_loader_get_last_added_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_last_added"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetLastAddedProof"
+    },
+    "source_content_loader_get_content_map_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_get_content_map_state",
+      "godot_symbol": "source_content_loader_get_content_map_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.getContentMap()",
+      "java_expr": "    private Seq<Content>[] contentMap = new Seq[ContentType.all.length];",
+      "rule": "The whole contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()): the frame carries it as a precomputed flattened Array, one entry per ContentType, each entry an Array of content identifiers in id order.",
+      "tests": [
+        "test_c08_content_loader_get_content_map_registration",
+        "test_all_c08_content_loader_get_content_map_input_evidence_is_exact",
+        "test_content_loader_get_content_map_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_content_map"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetContentMapProof"
+    },
+    "source_content_loader_get_content_map_state_result.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_get_content_map_state",
+      "godot_symbol": "source_content_loader_get_content_map_state_result.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.getContentMap()",
+      "java_expr": "        return contentMap;",
+      "rule": "The whole contentMap (ContentLoader.java:218-220, `return contentMap;`): the frame Array itself (passthrough alias -- Java returns the reference, not a copy).",
+      "tests": [
+        "test_c08_content_loader_get_content_map_registration",
+        "test_all_c08_content_loader_get_content_map_input_evidence_is_exact",
+        "test_content_loader_get_content_map_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_content_map"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetContentMapProof"
+    },
+    "source_content_loader_bullet_int_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_bullet_int_state",
+      "godot_symbol": "source_content_loader_bullet_int_state_input.id",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.bullet(int)",
+      "java_expr": "    public BulletType bullet(int id){",
+      "rule": "The bullet id to look up (ContentLoader.java:324, the parameter `id` of bullet(int), passed through untouched to the callee N2551 as its `id` argument; the callee returns null for id < 0 or id >= size in the normal branch).",
+      "tests": [
+        "test_c08_content_loader_bullet_int_registration",
+        "test_all_c08_content_loader_bullet_int_input_evidence_is_exact",
+        "test_content_loader_bullet_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_bullet_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBulletIntProof"
+    },
+    "source_content_loader_bullet_int_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_bullet_int_state",
+      "godot_symbol": "source_content_loader_bullet_int_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.bullet(int)",
+      "java_expr": "        return getByID(ContentType.bullet, id);",
+      "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); the callee N2551 reads contentMap[3] (the bullet Seq, each entry an Array of bullet identifiers in id order) and its element [0] as the default -- passed through untouched by this delegate.",
+      "tests": [
+        "test_c08_content_loader_bullet_int_registration",
+        "test_all_c08_content_loader_bullet_int_input_evidence_is_exact",
+        "test_content_loader_bullet_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_bullet_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBulletIntProof"
+    },
+    "source_content_loader_bullet_int_state_input.temporary_mapper": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_bullet_int_state",
+      "godot_symbol": "source_content_loader_bullet_int_state_input.temporary_mapper",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.bullet(int)",
+      "java_expr": "        return getByID(ContentType.bullet, id);",
+      "rule": "The temporaryMapper (ContentLoader.java:31, `private MappableContent[][] temporaryMapper`, held only while a data patcher maps ids); the callee N2551 reads temporaryMapper[3] when the triple condition holds -- null, a null per-type entry, or an empty per-type entry all fall through to the normal branch -- passed through untouched by this delegate.",
+      "tests": [
+        "test_c08_content_loader_bullet_int_registration",
+        "test_all_c08_content_loader_bullet_int_input_evidence_is_exact",
+        "test_content_loader_bullet_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_bullet_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBulletIntProof"
+    },
+    "source_content_loader_bullet_int_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_bullet_int_state",
+      "godot_symbol": "source_content_loader_bullet_int_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.bullet(int)",
+      "java_expr": "        return getByID(ContentType.bullet, id);",
+      "rule": "The BulletType for the id (ContentLoader.java:325, the BulletType returned by the delegate call to getByID(ContentType.bullet, id); the callee returns the element itself (passthrough) in the normal and mapper branches, contentMap[3][0] on a mapper fallback, or null for an invalid id).",
+      "tests": [
+        "test_c08_content_loader_bullet_int_registration",
+        "test_all_c08_content_loader_bullet_int_input_evidence_is_exact",
+        "test_content_loader_bullet_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_bullet_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBulletIntProof"
+    },
+    "source_content_to_string_state_input.content_type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_to_string_state",
+      "godot_symbol": "source_content_to_string_state_input.content_type_name",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.toString()",
+      "java_expr": "    public abstract ContentType getContentType();",
+      "rule": "The bare enum constant name (Content.java:29, `public abstract ContentType getContentType();` -- Enum.name() returns the constant name WITHOUT the ContentType. prefix, e.g. \"item\", never \"ContentType.item\").",
+      "tests": [
+        "test_c08_content_to_string_registration",
+        "test_all_c08_content_to_string_input_evidence_is_exact",
+        "test_content_to_string_state",
+        "test_reference_graph_and_actual_c08_content_to_string"
+      ],
+      "runtime_proof": "/root/C08ContentToStringProof"
+    },
+    "source_content_to_string_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_to_string_state",
+      "godot_symbol": "source_content_to_string_state_input.id",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.toString()",
+      "java_expr": "    public short id;",
+      "rule": "The content id (Content.java:14, `public short id;`): Java promotes short to int when concatenating, so the frame carries it as a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_content_to_string_registration",
+        "test_all_c08_content_to_string_input_evidence_is_exact",
+        "test_content_to_string_state",
+        "test_reference_graph_and_actual_c08_content_to_string"
+      ],
+      "runtime_proof": "/root/C08ContentToStringProof"
+    },
+    "source_content_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_to_string_state",
+      "godot_symbol": "source_content_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.toString()",
+      "java_expr": "        return getContentType().name() + \"#\" + id;",
+      "rule": "The \"type#id\" string (Content.java:74-76, `return getContentType().name() + \"#\" + id;`): the bare type name, \"#\", then the plain decimal id.",
+      "tests": [
+        "test_c08_content_to_string_registration",
+        "test_all_c08_content_to_string_input_evidence_is_exact",
+        "test_content_to_string_state",
+        "test_reference_graph_and_actual_c08_content_to_string"
+      ],
+      "runtime_proof": "/root/C08ContentToStringProof"
+    },
+    "source_unlockable_content_display_description_state_input.description": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_display_description_state",
+      "godot_symbol": "source_unlockable_content_display_description_state_input.description",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.displayDescription()",
+      "java_expr": "    public @Nullable String description, details, credit;",
+      "rule": "The localized description (UnlockableContent.java:31, `public @Nullable String description, details, credit;`): the frame carries the description text itself; the proof drives non-null descriptions only.",
+      "tests": [
+        "test_c08_unlockable_content_display_description_registration",
+        "test_all_c08_unlockable_content_display_description_input_evidence_is_exact",
+        "test_unlockable_content_display_description_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_display_description"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentDisplayDescriptionProof"
+    },
+    "source_unlockable_content_display_description_state_input.mod_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_display_description_state",
+      "godot_symbol": "source_unlockable_content_display_description_state_input.mod_present",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.displayDescription()",
+      "java_expr": "        return minfo.mod == null ? description : description + \"\\n\" + Core.bundle.format(\"mod.display\", minfo.mod.meta.displayName);",
+      "rule": "Whether a mod loaded this content (UnlockableContent.java:141, the `minfo.mod == null` test -- minfo is the ModContentInfo at Content.java:15, its `mod` field @Nullable): false means base-game content, true means mod content.",
+      "tests": [
+        "test_c08_unlockable_content_display_description_registration",
+        "test_all_c08_unlockable_content_display_description_input_evidence_is_exact",
+        "test_unlockable_content_display_description_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_display_description"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentDisplayDescriptionProof"
+    },
+    "source_unlockable_content_display_description_state_input.mod_suffix": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_display_description_state",
+      "godot_symbol": "source_unlockable_content_display_description_state_input.mod_suffix",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.displayDescription()",
+      "java_expr": "        return minfo.mod == null ? description : description + \"\\n\" + Core.bundle.format(\"mod.display\", minfo.mod.meta.displayName);",
+      "rule": "The precomputed mod suffix (UnlockableContent.java:141): \"\\n\" + Core.bundle.format(\"mod.display\", minfo.mod.meta.displayName) -- the bundle lookup is NOT modeled, the frame carries the suffix already computed; ignored when mod_present is false.",
+      "tests": [
+        "test_c08_unlockable_content_display_description_registration",
+        "test_all_c08_unlockable_content_display_description_input_evidence_is_exact",
+        "test_unlockable_content_display_description_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_display_description"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentDisplayDescriptionProof"
+    },
+    "source_unlockable_content_display_description_state_result.display_description": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_display_description_state",
+      "godot_symbol": "source_unlockable_content_display_description_state_result.display_description",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.displayDescription()",
+      "java_expr": "        return minfo.mod == null ? description : description + \"\\n\" + Core.bundle.format(\"mod.display\", minfo.mod.meta.displayName);",
+      "rule": "The display description (UnlockableContent.java:140-142): the bare description for base-game content, or description + mod_suffix for mod content.",
+      "tests": [
+        "test_c08_unlockable_content_display_description_registration",
+        "test_all_c08_unlockable_content_display_description_input_evidence_is_exact",
+        "test_unlockable_content_display_description_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_display_description"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentDisplayDescriptionProof"
+    },
+    "source_planet_get_start_sector_state_input.sectors_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_start_sector_state",
+      "godot_symbol": "source_planet_get_start_sector_state_input.sectors_size",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getStartSector()",
+      "java_expr": "    public Seq<Sector> sectors = new Seq<>();",
+      "rule": "The number of sectors on the planet (Planet.java:53, `public Seq<Sector> sectors = new Seq<>();`): the sector count, precomputed as a real int -- the live sectors Seq is never carried into the frame.",
+      "tests": [
+        "test_c08_planet_get_start_sector_registration",
+        "test_all_c08_planet_get_start_sector_input_evidence_is_exact",
+        "test_planet_get_start_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_start_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGetStartSectorProof"
+    },
+    "source_planet_get_start_sector_state_input.start_sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_start_sector_state",
+      "godot_symbol": "source_planet_get_start_sector_state_input.start_sector_id",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getStartSector()",
+      "java_expr": "sectors.get(startSector)",
+      "rule": "The id of the start sector (Planet.java:287-289, `sectors.get(startSector)`; field `startSector` an index, Planet.java:95): the id of the sector at the start index, precomputed -- a Sector is represented by its id int (the C8-25 F19 design). Variant because the frame may carry null when there is no start sector.",
+      "tests": [
+        "test_c08_planet_get_start_sector_registration",
+        "test_all_c08_planet_get_start_sector_input_evidence_is_exact",
+        "test_planet_get_start_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_start_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGetStartSectorProof"
+    },
+    "source_planet_get_start_sector_state_result.start_sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_start_sector_state",
+      "godot_symbol": "source_planet_get_start_sector_state_result.start_sector",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getStartSector()",
+      "java_expr": "        return sectors.size == 0 ? null : sectors.get(startSector);",
+      "rule": "The start sector of this planet (Planet.java:287-289, `return sectors.size == 0 ? null : sectors.get(startSector);`): the precomputed start-sector id when the planet has sectors, else null -- an int id or null (TYPE_NIL), never a live Sector.",
+      "tests": [
+        "test_c08_planet_get_start_sector_registration",
+        "test_all_c08_planet_get_start_sector_input_evidence_is_exact",
+        "test_planet_get_start_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_start_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGetStartSectorProof"
+    },
+    "source_planet_get_light_normal_state_input.solar_system_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_light_normal_state",
+      "godot_symbol": "source_planet_get_light_normal_state_input.solar_system_position",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getLightNormal()",
+      "java_expr": "solarSystem.position",
+      "rule": "The solar-system position (Planet.java:345-347, `solarSystem.position` in `Tmp.v31.set(solarSystem.position)`; field `solarSystem`, Planet.java:155): the position of the planet's solar system, precomputed as a Vector3 -- the live Planet is never carried into the frame.",
+      "tests": [
+        "test_c08_planet_get_light_normal_registration",
+        "test_all_c08_planet_get_light_normal_input_evidence_is_exact",
+        "test_planet_get_light_normal_state",
+        "test_reference_graph_and_actual_c08_planet_get_light_normal"
+      ],
+      "runtime_proof": "/root/C08PlanetGetLightNormalProof"
+    },
+    "source_planet_get_light_normal_state_input.position": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_light_normal_state",
+      "godot_symbol": "source_planet_get_light_normal_state_input.position",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getLightNormal()",
+      "java_expr": "    public Vec3 position = new Vec3();",
+      "rule": "The planet position (Planet.java:47, `public Vec3 position = new Vec3();`): the planet's own position, precomputed as a Vector3 -- the live Planet is never carried into the frame.",
+      "tests": [
+        "test_c08_planet_get_light_normal_registration",
+        "test_all_c08_planet_get_light_normal_input_evidence_is_exact",
+        "test_planet_get_light_normal_state",
+        "test_reference_graph_and_actual_c08_planet_get_light_normal"
+      ],
+      "runtime_proof": "/root/C08PlanetGetLightNormalProof"
+    },
+    "source_planet_get_light_normal_state_result.light_normal": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_light_normal_state",
+      "godot_symbol": "source_planet_get_light_normal_state_result.light_normal",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getLightNormal()",
+      "java_expr": "        return Tmp.v31.set(solarSystem.position).sub(position).nor();",
+      "rule": "The light normal of this planet (Planet.java:345-347, `return Tmp.v31.set(solarSystem.position).sub(position).nor();`): the normalized direction from the planet position to its solar-system position -- a fresh Vector3 value (Java returns an alias of the static temp Tmp.v31), the zero vector when the two positions coincide.",
+      "tests": [
+        "test_c08_planet_get_light_normal_registration",
+        "test_all_c08_planet_get_light_normal_input_evidence_is_exact",
+        "test_planet_get_light_normal_state",
+        "test_reference_graph_and_actual_c08_planet_get_light_normal"
+      ],
+      "runtime_proof": "/root/C08PlanetGetLightNormalProof"
+    },
+    "source_sector_get_light_state_input.tile_v": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_get_light_state",
+      "godot_symbol": "source_sector_get_light_state_input.tile_v",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.getLight()",
+      "java_expr": "    public final Ptile tile;",
+      "rule": "The tile direction (Sector.java:195-199, `tile.v` in `Tmp.v31.set(tile.v)`; field `tile`, Sector.java:29, `public final Ptile tile;`): the sector tile's direction vector, precomputed as a Vector3 -- the live Sector is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_get_light_registration",
+        "test_all_c08_sector_get_light_input_evidence_is_exact",
+        "test_sector_get_light_state",
+        "test_reference_graph_and_actual_c08_sector_get_light"
+      ],
+      "runtime_proof": "/root/C08SectorGetLightProof"
+    },
+    "source_sector_get_light_state_input.planet_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_get_light_state",
+      "godot_symbol": "source_sector_get_light_state_input.planet_rotation",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.getLight()",
+      "java_expr": "planet.getRotation()",
+      "rule": "The planet rotation in DEGREES (Sector.java:195-199, `planet.getRotation()` in the rotate call; Planet.getRotation() returns degrees, Planet.java:355-362): the rotation, PRECOMPUTED -- getRotation() itself is live universe time and is not ported. GD converts to radians with deg_to_rad because Vector3.rotated takes radians.",
+      "tests": [
+        "test_c08_sector_get_light_registration",
+        "test_all_c08_sector_get_light_input_evidence_is_exact",
+        "test_sector_get_light_state",
+        "test_reference_graph_and_actual_c08_sector_get_light"
+      ],
+      "runtime_proof": "/root/C08SectorGetLightProof"
+    },
+    "source_sector_get_light_state_input.solar_system_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_get_light_state",
+      "godot_symbol": "source_sector_get_light_state_input.solar_system_position",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.getLight()",
+      "java_expr": "planet.solarSystem.position",
+      "rule": "The solar-system position (Sector.java:195-199, `planet.solarSystem.position` in `Tmp.v32.set(planet.solarSystem.position)`): the position of the planet's solar system, precomputed as a Vector3 -- the live Planet is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_get_light_registration",
+        "test_all_c08_sector_get_light_input_evidence_is_exact",
+        "test_sector_get_light_state",
+        "test_reference_graph_and_actual_c08_sector_get_light"
+      ],
+      "runtime_proof": "/root/C08SectorGetLightProof"
+    },
+    "source_sector_get_light_state_input.planet_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_get_light_state",
+      "godot_symbol": "source_sector_get_light_state_input.planet_position",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.getLight()",
+      "java_expr": "planet.position",
+      "rule": "The planet position (Sector.java:195-199, `planet.position` in `.sub(planet.position)`): the planet's own position, precomputed as a Vector3 -- the live Planet is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_get_light_registration",
+        "test_all_c08_sector_get_light_input_evidence_is_exact",
+        "test_sector_get_light_state",
+        "test_reference_graph_and_actual_c08_sector_get_light"
+      ],
+      "runtime_proof": "/root/C08SectorGetLightProof"
+    },
+    "source_sector_get_light_state_result.light": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_get_light_state",
+      "godot_symbol": "source_sector_get_light_state_result.light",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.getLight()",
+      "java_expr": "        return (normal.dot(light) + 1f) / 2f;",
+      "rule": "The light dot product of this sector (Sector.java:195-199, `return (normal.dot(light) + 1f) / 2f;`): the rotated tile normal dotted with the light direction, remapped from [-1, 1] to [0, 1] -- a real float (TYPE_FLOAT), 0.5 when both vectors are zero.",
+      "tests": [
+        "test_c08_sector_get_light_registration",
+        "test_all_c08_sector_get_light_input_evidence_is_exact",
+        "test_sector_get_light_state",
+        "test_reference_graph_and_actual_c08_sector_get_light"
+      ],
+      "runtime_proof": "/root/C08SectorGetLightProof"
+    },
+    "source_sector_get_size_state_input.generator_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_get_size_state",
+      "godot_symbol": "source_sector_get_size_state_input.generator_present",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Sector.getSize()",
+      "java_expr": "    public @Nullable PlanetGenerator generator;",
+      "rule": "Whether the planet generator is present (Planet.java:51, `public @Nullable PlanetGenerator generator;`): the presence of the planet's generator field, precomputed as a bool -- the live generator object is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_get_size_registration",
+        "test_all_c08_sector_get_size_input_evidence_is_exact",
+        "test_sector_get_size_state",
+        "test_reference_graph_and_actual_c08_sector_get_size"
+      ],
+      "runtime_proof": "/root/C08SectorGetSizeProof"
+    },
+    "source_sector_get_size_state_input.sector_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_get_size_state",
+      "godot_symbol": "source_sector_get_size_state_input.sector_size",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.getSize()",
+      "java_expr": "planet.generator.getSectorSize(this)",
+      "rule": "The generator's sector size for this sector (Sector.java:203-205, `planet.generator.getSectorSize(this)`): the size the generator returns for this sector, precomputed -- the virtual dispatch is already resolved by the frame (getSectorSize ported in N2593 base / N2594 subclass).",
+      "tests": [
+        "test_c08_sector_get_size_registration",
+        "test_all_c08_sector_get_size_input_evidence_is_exact",
+        "test_sector_get_size_state",
+        "test_reference_graph_and_actual_c08_sector_get_size"
+      ],
+      "runtime_proof": "/root/C08SectorGetSizeProof"
+    },
+    "source_sector_get_size_state_result.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_get_size_state",
+      "godot_symbol": "source_sector_get_size_state_result.size",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.getSize()",
+      "java_expr": "        return planet.generator == null ? 1 : planet.generator.getSectorSize(this);",
+      "rule": "The sector size in tiles (Sector.java:203-205, `return planet.generator == null ? 1 : planet.generator.getSectorSize(this);`): the generator's sector size when the planet has a generator, else 1 -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_sector_get_size_registration",
+        "test_all_c08_sector_get_size_input_evidence_is_exact",
+        "test_sector_get_size_state",
+        "test_reference_graph_and_actual_c08_sector_get_size"
+      ],
+      "runtime_proof": "/root/C08SectorGetSizeProof"
+    },
+    "source_sector_to_string_state_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_to_string_state",
+      "godot_symbol": "source_sector_to_string_state_input.planet_name",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.toString()",
+      "java_expr": "planet.name",
+      "rule": "The planet name (Sector.java:249-251, `planet.name` in the return line; field `planet`, Sector.java:28, `public final Planet planet;`): the name of the sector's planet, precomputed as a String.",
+      "tests": [
+        "test_c08_sector_to_string_registration",
+        "test_all_c08_sector_to_string_input_evidence_is_exact",
+        "test_sector_to_string_state",
+        "test_reference_graph_and_actual_c08_sector_to_string"
+      ],
+      "runtime_proof": "/root/C08SectorToStringProof"
+    },
+    "source_sector_to_string_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_to_string_state",
+      "godot_symbol": "source_sector_to_string_state_input.id",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.toString()",
+      "java_expr": "    public final int id;",
+      "rule": "The sector id (Sector.java:30, `public final int id;`): the sector's id, precomputed as a real int -- rendered decimal with str(id), never hex.",
+      "tests": [
+        "test_c08_sector_to_string_registration",
+        "test_all_c08_sector_to_string_input_evidence_is_exact",
+        "test_sector_to_string_state",
+        "test_reference_graph_and_actual_c08_sector_to_string"
+      ],
+      "runtime_proof": "/root/C08SectorToStringProof"
+    },
+    "source_sector_to_string_state_input.sector_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_to_string_state",
+      "godot_symbol": "source_sector_to_string_state_input.sector_name",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.toString()",
+      "java_expr": " (\" + name() + \")\"",
+      "rule": "The sector name (Sector.java:249-251, `name()` in the return line): the name as returned by name(), precomputed as a String -- name() itself is ported separately in B6, this slice only takes its result.",
+      "tests": [
+        "test_c08_sector_to_string_registration",
+        "test_all_c08_sector_to_string_input_evidence_is_exact",
+        "test_sector_to_string_state",
+        "test_reference_graph_and_actual_c08_sector_to_string"
+      ],
+      "runtime_proof": "/root/C08SectorToStringProof"
+    },
+    "source_sector_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_to_string_state",
+      "godot_symbol": "source_sector_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.toString()",
+      "java_expr": "        return planet.name + \"#\" + id + \" (\" + name() + \")\";",
+      "rule": "The string form of this sector (Sector.java:249-251, `return planet.name + \"#\" + id + \" (\" + name() + \")\";`): \"planetName#id (sectorName)\" -- the exact Java join shape.",
+      "tests": [
+        "test_c08_sector_to_string_registration",
+        "test_all_c08_sector_to_string_input_evidence_is_exact",
+        "test_sector_to_string_state",
+        "test_reference_graph_and_actual_c08_sector_to_string"
+      ],
+      "runtime_proof": "/root/C08SectorToStringProof"
+    },
+    "source_sector_rect_project_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_rect_project_state",
+      "godot_symbol": "source_sector_rect_project_state_input.x",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "SectorRect.project(float, float)",
+      "java_expr": "            float nx = (x - 0.5f) * 2f, ny = (y - 0.5f) * 2f;",
+      "rule": "The normalized x coordinate (Sector.java:299-302, `x` in `float nx = (x - 0.5f) * 2f`): a float in [0, 1], precomputed.",
+      "tests": [
+        "test_c08_sector_rect_project_registration",
+        "test_all_c08_sector_rect_project_input_evidence_is_exact",
+        "test_sector_rect_project_state",
+        "test_reference_graph_and_actual_c08_sector_rect_project"
+      ],
+      "runtime_proof": "/root/C08SectorRectProjectProof"
+    },
+    "source_sector_rect_project_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_rect_project_state",
+      "godot_symbol": "source_sector_rect_project_state_input.y",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "SectorRect.project(float, float)",
+      "java_expr": "            float nx = (x - 0.5f) * 2f, ny = (y - 0.5f) * 2f;",
+      "rule": "The normalized y coordinate (Sector.java:299-302, `y` in `ny = (y - 0.5f) * 2f`): a float in [0, 1], precomputed.",
+      "tests": [
+        "test_c08_sector_rect_project_registration",
+        "test_all_c08_sector_rect_project_input_evidence_is_exact",
+        "test_sector_rect_project_state",
+        "test_reference_graph_and_actual_c08_sector_rect_project"
+      ],
+      "runtime_proof": "/root/C08SectorRectProjectProof"
+    },
+    "source_sector_rect_project_state_input.center": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_rect_project_state",
+      "godot_symbol": "source_sector_rect_project_state_input.center",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "SectorRect.project(float, float)",
+      "java_expr": "        public final Vec3 center, top, right;",
+      "rule": "The rect center (Sector.java:285, `public final Vec3 center, top, right;`): the center basis vector, precomputed as a Vector3 -- the live SectorRect is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_rect_project_registration",
+        "test_all_c08_sector_rect_project_input_evidence_is_exact",
+        "test_sector_rect_project_state",
+        "test_reference_graph_and_actual_c08_sector_rect_project"
+      ],
+      "runtime_proof": "/root/C08SectorRectProjectProof"
+    },
+    "source_sector_rect_project_state_input.right": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_rect_project_state",
+      "godot_symbol": "source_sector_rect_project_state_input.right",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "SectorRect.project(float, float)",
+      "java_expr": "        public final Vec3 center, top, right;",
+      "rule": "The rect right vector (Sector.java:285, `public final Vec3 center, top, right;`): the right basis vector, precomputed as a Vector3 -- the live SectorRect is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_rect_project_registration",
+        "test_all_c08_sector_rect_project_input_evidence_is_exact",
+        "test_sector_rect_project_state",
+        "test_reference_graph_and_actual_c08_sector_rect_project"
+      ],
+      "runtime_proof": "/root/C08SectorRectProjectProof"
+    },
+    "source_sector_rect_project_state_input.top": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_rect_project_state",
+      "godot_symbol": "source_sector_rect_project_state_input.top",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "SectorRect.project(float, float)",
+      "java_expr": "        public final Vec3 center, top, right;",
+      "rule": "The rect top vector (Sector.java:285, `public final Vec3 center, top, right;`): the top basis vector, precomputed as a Vector3 -- the live SectorRect is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_rect_project_registration",
+        "test_all_c08_sector_rect_project_input_evidence_is_exact",
+        "test_sector_rect_project_state",
+        "test_reference_graph_and_actual_c08_sector_rect_project"
+      ],
+      "runtime_proof": "/root/C08SectorRectProjectProof"
+    },
+    "source_sector_rect_project_state_result.projected": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_rect_project_state",
+      "godot_symbol": "source_sector_rect_project_state_result.projected",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "SectorRect.project(float, float)",
+      "java_expr": "            return result.set(center).add(right, nx).add(top, ny);",
+      "rule": "The projected 3D point (Sector.java:299-302, `return result.set(center).add(right, nx).add(top, ny);`): center + right * ((x - 0.5) * 2) + top * ((y - 0.5) * 2) -- a fresh Vector3 value (Java returns an alias of the `result` temp field).",
+      "tests": [
+        "test_c08_sector_rect_project_registration",
+        "test_all_c08_sector_rect_project_input_evidence_is_exact",
+        "test_sector_rect_project_state",
+        "test_reference_graph_and_actual_c08_sector_rect_project"
+      ],
+      "runtime_proof": "/root/C08SectorRectProjectProof"
+    },
+    "source_unit_type_needs_body_outline_state_input.always_create_outline": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_type_needs_body_outline_state",
+      "godot_symbol": "source_unit_type_needs_body_outline_state_input.always_create_outline",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.needsBodyOutline()",
+      "java_expr": "    alwaysCreateOutline = false,",
+      "rule": "Whether this unit type always creates a body outline (UnitType.java:256, `alwaysCreateOutline = false,`): the field value, precomputed as a bool -- the live UnitType is never carried into the frame.",
+      "tests": [
+        "test_c08_unit_type_needs_body_outline_registration",
+        "test_all_c08_unit_type_needs_body_outline_input_evidence_is_exact",
+        "test_unit_type_needs_body_outline_state",
+        "test_reference_graph_and_actual_c08_unit_type_needs_body_outline"
+      ],
+      "runtime_proof": "/root/C08UnitTypeNeedsBodyOutlineProof"
+    },
+    "source_unit_type_needs_body_outline_state_result.needs_body_outline": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_type_needs_body_outline_state",
+      "godot_symbol": "source_unit_type_needs_body_outline_state_result.needs_body_outline",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.needsBodyOutline()",
+      "java_expr": "        return alwaysCreateOutline;",
+      "rule": "Whether this unit type needs a body outline (UnitType.java:1217-1219, `return alwaysCreateOutline;`): the alwaysCreateOutline field itself -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_unit_type_needs_body_outline_registration",
+        "test_all_c08_unit_type_needs_body_outline_input_evidence_is_exact",
+        "test_unit_type_needs_body_outline_state",
+        "test_reference_graph_and_actual_c08_unit_type_needs_body_outline"
+      ],
+      "runtime_proof": "/root/C08UnitTypeNeedsBodyOutlineProof"
+    },
+    "source_unit_type_shield_color_state_input.shield_color_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_type_shield_color_state",
+      "godot_symbol": "source_unit_type_shield_color_state_input.shield_color_present",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.shieldColor(Unit)",
+      "java_expr": "    public @Nullable Color shieldColor;",
+      "rule": "Whether the shield color field is set (UnitType.java:297, `public @Nullable Color shieldColor;`): the presence of the @Nullable shieldColor field, precomputed as a bool -- an absent shieldColor is a missing Color, not Color black.",
+      "tests": [
+        "test_c08_unit_type_shield_color_registration",
+        "test_all_c08_unit_type_shield_color_input_evidence_is_exact",
+        "test_unit_type_shield_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_shield_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeShieldColorProof"
+    },
+    "source_unit_type_shield_color_state_input.shield_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_type_shield_color_state",
+      "godot_symbol": "source_unit_type_shield_color_state_input.shield_color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.shieldColor(Unit)",
+      "java_expr": "    public @Nullable Color shieldColor;",
+      "rule": "The shield color value (UnitType.java:297, `public @Nullable Color shieldColor;`): the color used for the unit shield when the field is set -- the precomputed Color the present branch returns. Colors are Variant in the schema (no \"Color\" type exists -- the N2587 barColor precedent).",
+      "tests": [
+        "test_c08_unit_type_shield_color_registration",
+        "test_all_c08_unit_type_shield_color_input_evidence_is_exact",
+        "test_unit_type_shield_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_shield_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeShieldColorProof"
+    },
+    "source_unit_type_shield_color_state_input.team_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_type_shield_color_state",
+      "godot_symbol": "source_unit_type_shield_color_state_input.team_color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.shieldColor(Unit)",
+      "java_expr": "unit.team.color",
+      "rule": "The unit team color (UnitType.java:1597-1599, `unit.team.color` in the return line): the color of the unit's team, precomputed as a Color -- the precomputed Color the absent branch returns. Colors are Variant in the schema (no \"Color\" type exists -- the N2587 barColor precedent).",
+      "tests": [
+        "test_c08_unit_type_shield_color_registration",
+        "test_all_c08_unit_type_shield_color_input_evidence_is_exact",
+        "test_unit_type_shield_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_shield_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeShieldColorProof"
+    },
+    "source_unit_type_shield_color_state_result.shield_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_type_shield_color_state",
+      "godot_symbol": "source_unit_type_shield_color_state_result.shield_color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.shieldColor(Unit)",
+      "java_expr": "        return shieldColor == null ? unit.team.color : shieldColor;",
+      "rule": "The shield color of this unit type (UnitType.java:1597-1599, `return shieldColor == null ? unit.team.color : shieldColor;`): the shield color when set, else the unit team color -- a Color value (Variant in the schema, no \"Color\" type exists -- the N2587 barColor precedent).",
+      "tests": [
+        "test_c08_unit_type_shield_color_registration",
+        "test_all_c08_unit_type_shield_color_input_evidence_is_exact",
+        "test_unit_type_shield_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_shield_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeShieldColorProof"
+    },
+    "source_payload_seq_is_empty_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state",
+      "godot_symbol": "source_payload_seq_is_empty_state_input.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.isEmpty()",
+      "java_expr": "    private int total;",
+      "rule": "The running total of all payload amounts in the sequence (PayloadSeq.java:12, `private int total;`): the field the frame carries as a real int -- the live PayloadSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_is_empty_registration",
+        "test_all_c08_payload_seq_is_empty_input_evidence_is_exact",
+        "test_payload_seq_is_empty_state",
+        "test_reference_graph_and_actual_c08_payload_seq_is_empty"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqIsEmptyProof"
+    },
+    "source_payload_seq_is_empty_state_result.is_empty": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state",
+      "godot_symbol": "source_payload_seq_is_empty_state_result.is_empty",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.isEmpty()",
+      "java_expr": "        return total == 0;",
+      "rule": "Whether the sequence holds nothing (PayloadSeq.java:14-16, `return total == 0;`): true exactly when the precomputed total is 0 -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_payload_seq_is_empty_registration",
+        "test_all_c08_payload_seq_is_empty_input_evidence_is_exact",
+        "test_payload_seq_is_empty_state",
+        "test_reference_graph_and_actual_c08_payload_seq_is_empty"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqIsEmptyProof"
+    },
+    "source_payload_seq_any_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_any_state",
+      "godot_symbol": "source_payload_seq_any_state_input.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.any()",
+      "java_expr": "    private int total;",
+      "rule": "The running total of all payload amounts in the sequence (PayloadSeq.java:12, `private int total;`): the field the frame carries as a real int -- the live PayloadSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_any_registration",
+        "test_all_c08_payload_seq_any_input_evidence_is_exact",
+        "test_payload_seq_any_state",
+        "test_reference_graph_and_actual_c08_payload_seq_any"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAnyProof"
+    },
+    "source_payload_seq_any_state_result.any": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_any_state",
+      "godot_symbol": "source_payload_seq_any_state_result.any",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.any()",
+      "java_expr": "        return total > 0;",
+      "rule": "Whether the sequence holds anything (PayloadSeq.java:18-20, `return total > 0;`): true exactly when the precomputed total is positive -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_payload_seq_any_registration",
+        "test_all_c08_payload_seq_any_input_evidence_is_exact",
+        "test_payload_seq_any_state",
+        "test_reference_graph_and_actual_c08_payload_seq_any"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAnyProof"
+    },
+    "source_payload_seq_get_state_input.payloads": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_get_state",
+      "godot_symbol": "source_payload_seq_get_state_input.payloads",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.get(UnlockableContent)",
+      "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+      "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model, name keys like the N2129 assembler frame) -- the live ObjectIntMap is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_get_registration",
+        "test_all_c08_payload_seq_get_input_evidence_is_exact",
+        "test_payload_seq_get_state",
+        "test_reference_graph_and_actual_c08_payload_seq_get"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqGetProof"
+    },
+    "source_payload_seq_get_state_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_get_state",
+      "godot_symbol": "source_payload_seq_get_state_input.block_name",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.get(UnlockableContent)",
+      "java_expr": "    public int get(UnlockableContent block){",
+      "rule": "The content whose amount is read (PayloadSeq.java:66, the parameter `block` of get(UnlockableContent)): the content name String, passed through untouched -- the frame model of the UnlockableContent key.",
+      "tests": [
+        "test_c08_payload_seq_get_registration",
+        "test_all_c08_payload_seq_get_input_evidence_is_exact",
+        "test_payload_seq_get_state",
+        "test_reference_graph_and_actual_c08_payload_seq_get"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqGetProof"
+    },
+    "source_payload_seq_get_state_result.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_get_state",
+      "godot_symbol": "source_payload_seq_get_state_result.amount",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.get(UnlockableContent)",
+      "java_expr": "        return payloads.get(block);",
+      "rule": "The amount held for the content (PayloadSeq.java:66-68, `return payloads.get(block);`): the stored amount, or 0 when the content is absent -- ObjectIntMap.get returns 0 for a missing key, so the absent branch is 0, never null -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_payload_seq_get_registration",
+        "test_all_c08_payload_seq_get_input_evidence_is_exact",
+        "test_payload_seq_get_state",
+        "test_reference_graph_and_actual_c08_payload_seq_get"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqGetProof"
+    },
+    "source_payload_seq_contains_state_input.payloads": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_state",
+      "godot_symbol": "source_payload_seq_contains_state_input.payloads",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent, int)",
+      "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+      "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model) -- the live ObjectIntMap is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_contains_registration",
+        "test_all_c08_payload_seq_contains_input_evidence_is_exact",
+        "test_payload_seq_contains_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsProof"
+    },
+    "source_payload_seq_contains_state_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_state",
+      "godot_symbol": "source_payload_seq_contains_state_input.block_name",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent, int)",
+      "java_expr": "    public boolean contains(UnlockableContent block, int amount){",
+      "rule": "The content whose amount is checked (PayloadSeq.java:74, the parameter `block` of contains(UnlockableContent, int)): the content name String, passed through untouched to the get callee.",
+      "tests": [
+        "test_c08_payload_seq_contains_registration",
+        "test_all_c08_payload_seq_contains_input_evidence_is_exact",
+        "test_payload_seq_contains_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsProof"
+    },
+    "source_payload_seq_contains_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_state",
+      "godot_symbol": "source_payload_seq_contains_state_input.amount",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent, int)",
+      "java_expr": "    public boolean contains(UnlockableContent block, int amount){",
+      "rule": "The amount that must be held (PayloadSeq.java:74, the parameter `amount` of contains(UnlockableContent, int)): the threshold the stored amount is compared against -- no clamping, the comparison is a plain >=.",
+      "tests": [
+        "test_c08_payload_seq_contains_registration",
+        "test_all_c08_payload_seq_contains_input_evidence_is_exact",
+        "test_payload_seq_contains_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsProof"
+    },
+    "source_payload_seq_contains_state_result.contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_state",
+      "godot_symbol": "source_payload_seq_contains_state_result.contains",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent, int)",
+      "java_expr": "        return get(block) >= amount;",
+      "rule": "Whether at least the requested amount is held (PayloadSeq.java:74-76, `return get(block) >= amount;`): the get callee (A4.3) returns 0 for an absent content, so an absent content fails any positive threshold -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_payload_seq_contains_registration",
+        "test_all_c08_payload_seq_contains_input_evidence_is_exact",
+        "test_payload_seq_contains_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsProof"
+    },
+    "source_payload_seq_contains_block_state_input.payloads": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state",
+      "godot_symbol": "source_payload_seq_contains_block_state_input.payloads",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent)",
+      "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+      "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model) -- the live ObjectIntMap is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_contains_block_registration",
+        "test_all_c08_payload_seq_contains_block_input_evidence_is_exact",
+        "test_payload_seq_contains_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsBlockProof"
+    },
+    "source_payload_seq_contains_block_state_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state",
+      "godot_symbol": "source_payload_seq_contains_block_state_input.block_name",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent)",
+      "java_expr": "    public boolean contains(UnlockableContent block){",
+      "rule": "The content whose presence is checked (PayloadSeq.java:78, the parameter `block` of contains(UnlockableContent)): the content name String, passed through untouched to the get callee.",
+      "tests": [
+        "test_c08_payload_seq_contains_block_registration",
+        "test_all_c08_payload_seq_contains_block_input_evidence_is_exact",
+        "test_payload_seq_contains_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsBlockProof"
+    },
+    "source_payload_seq_contains_block_state_result.contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state",
+      "godot_symbol": "source_payload_seq_contains_block_state_result.contains",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(UnlockableContent)",
+      "java_expr": "        return get(block) >= 1;",
+      "rule": "Whether any of the content is held (PayloadSeq.java:78-80, `return get(block) >= 1;`): the get callee (A4.3) returns 0 for an absent content, so an absent content is false and a present content with amount 0 is false too -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_payload_seq_contains_block_registration",
+        "test_all_c08_payload_seq_contains_block_input_evidence_is_exact",
+        "test_payload_seq_contains_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsBlockProof"
+    },
+    "source_payload_seq_contains_stack_state_input.payloads": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state",
+      "godot_symbol": "source_payload_seq_contains_stack_state_input.payloads",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(PayloadStack)",
+      "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+      "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model) -- the live ObjectIntMap is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_contains_stack_registration",
+        "test_all_c08_payload_seq_contains_stack_input_evidence_is_exact",
+        "test_payload_seq_contains_stack_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_stack"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsStackProof"
+    },
+    "source_payload_seq_contains_stack_state_input.stack": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state",
+      "godot_symbol": "source_payload_seq_contains_stack_state_input.stack",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(PayloadStack)",
+      "java_expr": "    public boolean contains(PayloadStack stack){",
+      "rule": "The required stack (PayloadSeq.java:82, the parameter `stack` of contains(PayloadStack)): a Dictionary with the `item` content name and the `amount` threshold (the N2585 stack model) -- the live PayloadStack is never carried into the frame; a missing item reads as \"\" and a missing amount reads as 0.",
+      "tests": [
+        "test_c08_payload_seq_contains_stack_registration",
+        "test_all_c08_payload_seq_contains_stack_input_evidence_is_exact",
+        "test_payload_seq_contains_stack_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_stack"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsStackProof"
+    },
+    "source_payload_seq_contains_stack_state_result.contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state",
+      "godot_symbol": "source_payload_seq_contains_stack_state_result.contains",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(PayloadStack)",
+      "java_expr": "        return get(stack.item) >= stack.amount;",
+      "rule": "Whether the stack requirement is met (PayloadSeq.java:82-84, `return get(stack.item) >= stack.amount;`): the stored amount for the stack item -- 0 when absent -- compared with >= against the stack amount -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_payload_seq_contains_stack_registration",
+        "test_all_c08_payload_seq_contains_stack_input_evidence_is_exact",
+        "test_payload_seq_contains_stack_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_stack"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsStackProof"
+    },
+    "source_item_seq_has_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_state",
+      "godot_symbol": "source_item_seq_has_state_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_has_registration",
+        "test_all_c08_item_seq_has_input_evidence_is_exact",
+        "test_item_seq_has_state",
+        "test_reference_graph_and_actual_c08_item_seq_has"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasProof"
+    },
+    "source_item_seq_has_state_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_state",
+      "godot_symbol": "source_item_seq_has_state_input.item_id",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item)",
+      "java_expr": "    public boolean has(Item item){",
+      "rule": "The item id to check (ItemSeq.java:79, the parameter `item` of has(Item), read as item.id): the index into the values array -- the frame takes the precomputed id, never the live Item.",
+      "tests": [
+        "test_c08_item_seq_has_registration",
+        "test_all_c08_item_seq_has_input_evidence_is_exact",
+        "test_item_seq_has_state",
+        "test_reference_graph_and_actual_c08_item_seq_has"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasProof"
+    },
+    "source_item_seq_has_state_result.has": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_state",
+      "godot_symbol": "source_item_seq_has_state_result.has",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item)",
+      "java_expr": "        return values[item.id] > 0;",
+      "rule": "Whether any of the item is held (ItemSeq.java:79-81, `return values[item.id] > 0;`): true exactly when the stored amount for the item id is positive -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_item_seq_has_registration",
+        "test_all_c08_item_seq_has_input_evidence_is_exact",
+        "test_item_seq_has_state",
+        "test_reference_graph_and_actual_c08_item_seq_has"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasProof"
+    },
+    "source_item_seq_has_amount_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state",
+      "godot_symbol": "source_item_seq_has_amount_state_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item, int)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_has_amount_registration",
+        "test_all_c08_item_seq_has_amount_input_evidence_is_exact",
+        "test_item_seq_has_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasAmountProof"
+    },
+    "source_item_seq_has_amount_state_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state",
+      "godot_symbol": "source_item_seq_has_amount_state_input.item_id",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item, int)",
+      "java_expr": "    public boolean has(Item item, int amount){",
+      "rule": "The item id to check (ItemSeq.java:92, the parameter `item` of has(Item, int), read as item.id): the index into the values array -- the frame takes the precomputed id, never the live Item.",
+      "tests": [
+        "test_c08_item_seq_has_amount_registration",
+        "test_all_c08_item_seq_has_amount_input_evidence_is_exact",
+        "test_item_seq_has_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasAmountProof"
+    },
+    "source_item_seq_has_amount_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state",
+      "godot_symbol": "source_item_seq_has_amount_state_input.amount",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item, int)",
+      "java_expr": "    public boolean has(Item item, int amount){",
+      "rule": "The amount that must be held (ItemSeq.java:92, the parameter `amount` of has(Item, int)): the threshold the stored amount is compared against -- no clamping, the comparison is a plain >=.",
+      "tests": [
+        "test_c08_item_seq_has_amount_registration",
+        "test_all_c08_item_seq_has_amount_input_evidence_is_exact",
+        "test_item_seq_has_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasAmountProof"
+    },
+    "source_item_seq_has_amount_state_result.has": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_amount_state",
+      "godot_symbol": "source_item_seq_has_amount_state_result.has",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(Item, int)",
+      "java_expr": "        return values[item.id] >= amount;",
+      "rule": "Whether at least the requested amount is held (ItemSeq.java:92-94, `return values[item.id] >= amount;`): the stored amount for the item id compared with >= against the threshold -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_item_seq_has_amount_registration",
+        "test_all_c08_item_seq_has_amount_input_evidence_is_exact",
+        "test_item_seq_has_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasAmountProof"
+    },
+    "source_item_seq_get_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_get_state",
+      "godot_symbol": "source_item_seq_get_state_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.get(Item)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_get_registration",
+        "test_all_c08_item_seq_get_input_evidence_is_exact",
+        "test_item_seq_get_state",
+        "test_reference_graph_and_actual_c08_item_seq_get"
+      ],
+      "runtime_proof": "/root/C08ItemSeqGetProof"
+    },
+    "source_item_seq_get_state_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_get_state",
+      "godot_symbol": "source_item_seq_get_state_input.item_id",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.get(Item)",
+      "java_expr": "    public int get(Item item){",
+      "rule": "The item id to read (ItemSeq.java:96, the parameter `item` of get(Item), read as item.id): the index into the values array -- the frame takes the precomputed id, never the live Item.",
+      "tests": [
+        "test_c08_item_seq_get_registration",
+        "test_all_c08_item_seq_get_input_evidence_is_exact",
+        "test_item_seq_get_state",
+        "test_reference_graph_and_actual_c08_item_seq_get"
+      ],
+      "runtime_proof": "/root/C08ItemSeqGetProof"
+    },
+    "source_item_seq_get_state_result.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_get_state",
+      "godot_symbol": "source_item_seq_get_state_result.amount",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.get(Item)",
+      "java_expr": "        return values[item.id];",
+      "rule": "The amount held for the item (ItemSeq.java:96-98, `return values[item.id];`): the stored amount for the item id, 0 when nothing is held (the array is zero-filled) -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_item_seq_get_registration",
+        "test_all_c08_item_seq_get_input_evidence_is_exact",
+        "test_item_seq_get_state",
+        "test_reference_graph_and_actual_c08_item_seq_get"
+      ],
+      "runtime_proof": "/root/C08ItemSeqGetProof"
+    },
+    "source_game_service_enabled_state_result.enabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_enabled_state",
+      "godot_symbol": "source_game_service_enabled_state_result.enabled",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.enabled()",
+      "java_expr": "        return false;",
+      "rule": "The base service enabled flag (GameService.java:50-52, `return false;`): the base GameService is never enabled -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_game_service_enabled_registration",
+        "test_all_c08_game_service_enabled_input_evidence_is_exact",
+        "test_game_service_enabled_state",
+        "test_reference_graph_and_actual_c08_game_service_enabled"
+      ],
+      "runtime_proof": "/root/C08GameServiceEnabledProof"
+    },
+    "source_control_is_high_score_state_input.hiscore": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_is_high_score_state",
+      "godot_symbol": "source_control_is_high_score_state_input.hiscore",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.isHighScore()",
+      "java_expr": "    private boolean hiscore = false;",
+      "rule": "The hiscore field (Control.java:58, `private boolean hiscore = false;`): the precomputed frame input for the high-score flag -- a real bool.",
+      "tests": [
+        "test_c08_control_is_high_score_registration",
+        "test_all_c08_control_is_high_score_input_evidence_is_exact",
+        "test_control_is_high_score_state",
+        "test_reference_graph_and_actual_c08_control_is_high_score"
+      ],
+      "runtime_proof": "/root/C08ControlIsHighScoreProof"
+    },
+    "source_control_is_high_score_state_result.is_high_score": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_is_high_score_state",
+      "godot_symbol": "source_control_is_high_score_state_result.is_high_score",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.isHighScore()",
+      "java_expr": "        return hiscore;",
+      "rule": "Whether this run is a high score (Control.java:589-591, `return hiscore;`): the hiscore field returned as-is -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_control_is_high_score_registration",
+        "test_all_c08_control_is_high_score_input_evidence_is_exact",
+        "test_control_is_high_score_state",
+        "test_reference_graph_and_actual_c08_control_is_high_score"
+      ],
+      "runtime_proof": "/root/C08ControlIsHighScoreProof"
+    },
+    "source_scripts_has_errored_state_input.errored": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_has_errored_state",
+      "godot_symbol": "source_scripts_has_errored_state_input.errored",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.hasErrored()",
+      "java_expr": "    private boolean errored;",
+      "rule": "The errored field (Scripts.java:21, `private boolean errored;`): the precomputed frame input for the script error flag -- a real bool.",
+      "tests": [
+        "test_c08_scripts_has_errored_registration",
+        "test_all_c08_scripts_has_errored_input_evidence_is_exact",
+        "test_scripts_has_errored_state",
+        "test_reference_graph_and_actual_c08_scripts_has_errored"
+      ],
+      "runtime_proof": "/root/C08ScriptsHasErroredProof"
+    },
+    "source_scripts_has_errored_state_result.has_errored": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_has_errored_state",
+      "godot_symbol": "source_scripts_has_errored_state_result.has_errored",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.hasErrored()",
+      "java_expr": "        return errored;",
+      "rule": "Whether the scripts have errored (Scripts.java:40-42, `return errored;`): the errored field returned as-is -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_scripts_has_errored_registration",
+        "test_all_c08_scripts_has_errored_input_evidence_is_exact",
+        "test_scripts_has_errored_state",
+        "test_reference_graph_and_actual_c08_scripts_has_errored"
+      ],
+      "runtime_proof": "/root/C08ScriptsHasErroredProof"
     }
   },
   "version": 1

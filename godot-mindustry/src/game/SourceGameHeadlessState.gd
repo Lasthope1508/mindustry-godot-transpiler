@@ -37,3 +37,16 @@ static func source_game_headless_state(game: Object) -> Dictionary:
 	# Java default.
 	result["headless"] = game.get("headless") == true
 	return result
+
+# Control.isHighScore() (Control.java:589-591, N2610):
+#     public boolean isHighScore(){
+#         return hiscore;
+#     }
+# The hiscore field (Control.java:58, `private
+# boolean hiscore = false;`) is the precomputed
+# frame input. The GD function returns it in a
+# one-key envelope. Appended after
+# source_game_headless_state (N2300) -- the only
+# other function in this file.
+static func source_control_is_high_score_state(hiscore: bool) -> Dictionary:
+	return {"is_high_score": hiscore}
