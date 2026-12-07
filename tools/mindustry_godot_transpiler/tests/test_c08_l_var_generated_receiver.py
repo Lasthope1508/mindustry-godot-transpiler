@@ -107,8 +107,15 @@ class C08LVarGeneratedReceiverTests(unittest.TestCase):
             self.assertEqual(result['failures'], again['failures'])
             self.assertEqual((left / RELATIVE).read_bytes(), (right / RELATIVE).read_bytes())
             self.assertEqual((left / RELATIVE).read_text(encoding='utf8'), current)
-        # Strip only this slice's allocation and selected bodies; historical
-        # eight deferred wrappers and ALL metadata must match the old bytes.
+        # Later N3017 wrappers are independently pinned against this slice by
+        # test_c08_l_var_numeric_accessors. Normalize only those later bodies
+        # before this unchanged historical hash/credit assertion.
+        for name, index in {'numf': 6, 'numfOrNan': 8, 'numi': 9}.items():
+            current, count = re.subn(r'(?ms)^func java_method_' + name + '_' + str(index) + r'\([^\n]*\n.*?(?=^(?:static )?func |\Z)',
+                                    f'func java_method_{name}_{index}(_args: Array = []) -> Variant:\n\treturn null\n\n', current, count=1)
+            self.assertEqual(count, 1)
+        # Strip only this slice's allocation and selected bodies; all remaining
+        # deferred wrappers and ALL metadata must match the original bytes.
         current, count = re.subn(r'(?ms)^var name:.*?(?=^func java_method_building_0)', '', current, count=1)
         self.assertEqual(count, 1)
         for name, index in METHODS.items():

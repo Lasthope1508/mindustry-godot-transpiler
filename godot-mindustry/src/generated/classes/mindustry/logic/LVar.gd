@@ -54,17 +54,31 @@ func java_method_numOrNan_5(_args: Array = []) -> float:
 		return 1.0 if objval != null else NAN
 	return 0.0 if load("res://src/generated/classes/mindustry/logic/LVar.gd").java_method_invalid_15([numval]) else numval
 
-func java_method_numf_6(_args: Array = []) -> Variant:
-	return null
+func java_method_numf_6(_args: Array = []) -> float:
+	assert(_args.size() == 0, "LVar.numf requires 0 source arguments")
+	if isobj:
+		return 1.0 if objval != null else 0.0
+	return 0.0 if load("res://src/generated/classes/mindustry/logic/LVar.gd").java_method_invalid_15([numval]) else PackedFloat32Array([numval])[0]
 
 func java_method_numfWorld_7(_args: Array = []) -> Variant:
 	return null
 
-func java_method_numfOrNan_8(_args: Array = []) -> Variant:
-	return null
+func java_method_numfOrNan_8(_args: Array = []) -> float:
+	assert(_args.size() == 0, "LVar.numfOrNan requires 0 source arguments")
+	if isobj:
+		return 1.0 if objval != null else NAN
+	return 0.0 if load("res://src/generated/classes/mindustry/logic/LVar.gd").java_method_invalid_15([numval]) else PackedFloat32Array([numval])[0]
 
-func java_method_numi_9(_args: Array = []) -> Variant:
-	return null
+func java_method_numi_9(_args: Array = []) -> int:
+	assert(_args.size() == 0, "LVar.numi requires 0 source arguments")
+	var _java_num_result: float = self.java_method_num_4()
+	if is_nan(_java_num_result):
+		return 0
+	if _java_num_result >= 2147483647.0:
+		return 2147483647
+	if _java_num_result <= -2147483648.0:
+		return -2147483648
+	return int(_java_num_result)
 
 func java_method_setbool_10(_args: Array = []) -> void:
 	assert(_args.size() == 1, "LVar.setbool requires 1 source arguments")

@@ -202085,6 +202085,75 @@
         "test_reference_graph_and_actual_c08_scripts_has_errored"
       ],
       "runtime_proof": "/root/C08ScriptsHasErroredProof"
+    },
+    "source_l_var_numf.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3017",
+      "java_source": "core/src/mindustry/logic/LVar.java",
+      "java_method": "LVar.numf()",
+      "java_expr": "return isobj ? objval != null ? 1 : 0 : invalid(numval) ? 0 : (float)numval;",
+      "godot_owner": "LVar.java_method_numf_6",
+      "godot_symbol": "source_l_var_numf.generated_receiver",
+      "generated_owner": "LVar.java_method_numf_6",
+      "generated_return_type": "float",
+      "generated_static": false,
+      "source_params": [],
+      "source_method_credit": 1,
+      "receiver_prerequisite_slice": "N3014",
+      "receiver_state_schema": "source_l_var_receiver",
+      "tests": [
+        "test_c08_l_var_numf",
+        "test_c08_l_var_numeric_accessors"
+      ],
+      "runtime_proof": "/root/C08LVarNumfProof",
+      "rule": "Actual N3014 constructor-backed generated LVar receiver, no new fields or defaults. numf and numfOrNan read current source fields directly, ignoring virtual num/numOrNan; object mode tests reference-nullness and ignores stale numeric state. Numeric invalid is tested on ORIGINAL binary64 via canonical base-static invalid before binary32 narrowing. Finite huge inputs may narrow to signed infinity; preserve exact binary32 rounding, subnormals and signed zero. numi evaluates virtual same-receiver num once and then applies Java double-to-int conversion (NaN0, signed32 saturation, finite truncation). All seven source fields remain unchanged except effects of a source override invoked by numi. Array arguments are binding transport, not invented source parameters."
+    },
+    "source_l_var_numfOrNan.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3017",
+      "java_source": "core/src/mindustry/logic/LVar.java",
+      "java_method": "LVar.numfOrNan()",
+      "java_expr": "return isobj ? objval != null ? 1 : Float.NaN : invalid(numval) ? 0 : (float)numval;",
+      "godot_owner": "LVar.java_method_numfOrNan_8",
+      "godot_symbol": "source_l_var_numfOrNan.generated_receiver",
+      "generated_owner": "LVar.java_method_numfOrNan_8",
+      "generated_return_type": "float",
+      "generated_static": false,
+      "source_params": [],
+      "source_method_credit": 1,
+      "receiver_prerequisite_slice": "N3014",
+      "receiver_state_schema": "source_l_var_receiver",
+      "tests": [
+        "test_c08_l_var_numf_or_nan",
+        "test_c08_l_var_numeric_accessors"
+      ],
+      "runtime_proof": "/root/C08LVarNumfOrNanProof",
+      "rule": "Actual N3014 constructor-backed generated LVar receiver, no new fields or defaults. numf and numfOrNan read current source fields directly, ignoring virtual num/numOrNan; object mode tests reference-nullness and ignores stale numeric state. Numeric invalid is tested on ORIGINAL binary64 via canonical base-static invalid before binary32 narrowing. Finite huge inputs may narrow to signed infinity; preserve exact binary32 rounding, subnormals and signed zero. numi evaluates virtual same-receiver num once and then applies Java double-to-int conversion (NaN0, signed32 saturation, finite truncation). All seven source fields remain unchanged except effects of a source override invoked by numi. Array arguments are binding transport, not invented source parameters."
+    },
+    "source_l_var_numi.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3017",
+      "java_source": "core/src/mindustry/logic/LVar.java",
+      "java_method": "LVar.numi()",
+      "java_expr": "return (int)num();",
+      "godot_owner": "LVar.java_method_numi_9",
+      "godot_symbol": "source_l_var_numi.generated_receiver",
+      "generated_owner": "LVar.java_method_numi_9",
+      "generated_return_type": "int",
+      "generated_static": false,
+      "source_params": [],
+      "source_method_credit": 1,
+      "receiver_prerequisite_slice": "N3014",
+      "receiver_state_schema": "source_l_var_receiver",
+      "tests": [
+        "test_c08_l_var_numi",
+        "test_c08_l_var_numeric_accessors"
+      ],
+      "runtime_proof": "/root/C08LVarNumiProof",
+      "rule": "Actual N3014 constructor-backed generated LVar receiver, no new fields or defaults. numf and numfOrNan read current source fields directly, ignoring virtual num/numOrNan; object mode tests reference-nullness and ignores stale numeric state. Numeric invalid is tested on ORIGINAL binary64 via canonical base-static invalid before binary32 narrowing. Finite huge inputs may narrow to signed infinity; preserve exact binary32 rounding, subnormals and signed zero. numi evaluates virtual same-receiver num once and then applies Java double-to-int conversion (NaN0, signed32 saturation, finite truncation). All seven source fields remain unchanged except effects of a source override invoked by numi. Array arguments are binding transport, not invented source parameters.",
+      "generated_adapter_temporaries": {
+        "_java_num_result": "Transient single evaluation of num() operand in source return (int)num(); no new persistent receiver state."
+      }
     }
   },
   "version": 1

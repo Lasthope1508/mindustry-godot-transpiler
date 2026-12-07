@@ -67,6 +67,15 @@ def _method_body_lines(java_file: dict, type_entry: dict, method: dict, method_i
                     f'\treturn 0.0 if {base_invalid}([numval]) else numval'],
             'numOrNan': ['\tif isobj:', '\t\treturn 1.0 if objval != null else NAN',
                          f'\treturn 0.0 if {base_invalid}([numval]) else numval'],
+            'numf': ['\tif isobj:', '\t\treturn 1.0 if objval != null else 0.0',
+                     f'\treturn 0.0 if {base_invalid}([numval]) else PackedFloat32Array([numval])[0]'],
+            'numfOrNan': ['\tif isobj:', '\t\treturn 1.0 if objval != null else NAN',
+                          f'\treturn 0.0 if {base_invalid}([numval]) else PackedFloat32Array([numval])[0]'],
+            'numi': ['\tvar _java_num_result: float = self.java_method_num_4()',
+                     '\tif is_nan(_java_num_result):', '\t\treturn 0',
+                     '\tif _java_num_result >= 2147483647.0:', '\t\treturn 2147483647',
+                     '\tif _java_num_result <= -2147483648.0:', '\t\treturn -2147483648',
+                     '\treturn int(_java_num_result)'],
             'setbool': ['\tassert(typeof(_args[0]) == TYPE_BOOL, "LVar.setbool requires boolean value")',
                         '\tself.java_method_setnum_11([1.0 if _args[0] else 0.0])'],
             'setnum': ['\tif constant:', '\t\treturn',
@@ -13568,6 +13577,7 @@ def _l_var_method_return(java_file: dict, type_entry: dict, method: dict) -> str
     if java_file.get('path') != 'mindustry/logic/LVar.java' or type_entry.get('name') != 'LVar':
         return ''
     return {'obj': 'Variant', 'bool': 'bool', 'num': 'float', 'numOrNan': 'float',
+            'numf': 'float', 'numfOrNan': 'float', 'numi': 'int',
             'setbool': 'void', 'setnum': 'void', 'setobj': 'void', 'setconst': 'void',
             'invalid': 'bool'}.get(method.get('name'), '')
 

@@ -127791,6 +127791,51 @@
         "The errored field (Scripts.java:21, `private boolean errored;`) is a precomputed frame input: the GD function takes the field value as a bool and returns it as the has_errored bool (TYPE_BOOL, never an int). The constructor path that sets errored = true when global.js fails to run (Scripts.java:36-38) is NOT ported here.",
         "Scripts.run(String) / runConsole(String) / the live script execution of Scripts.java are NOT ported here."
       ]
+    },
+    "N3017": {
+      "status": "done",
+      "java_source": "core/src/mindustry/logic/LVar.java",
+      "java_class": "mindustry.logic.LVar",
+      "java_method": "LVar.numf()/LVar.numfOrNan()/LVar.numi()",
+      "godot_owner": "LVar.java_method_numf_6",
+      "generated_owners": [
+        "LVar.java_method_numf_6",
+        "LVar.java_method_numfOrNan_8",
+        "LVar.java_method_numi_9"
+      ],
+      "generated_fields": [],
+      "reuses_receiver_prerequisites_from": "N3014",
+      "source_method_credit": 3,
+      "prerequisite_method_credit": 0,
+      "exact_exprs": [
+        "public float numf(){",
+        "return isobj ? objval != null ? 1 : 0 : invalid(numval) ? 0 : (float)numval;",
+        "public float numfOrNan(){",
+        "return isobj ? objval != null ? 1 : Float.NaN : invalid(numval) ? 0 : (float)numval;",
+        "public int numi(){",
+        "return (int)num();"
+      ],
+      "source_symbols": [
+        "source_l_var_numf.generated_receiver",
+        "source_l_var_numfOrNan.generated_receiver",
+        "source_l_var_numi.generated_receiver"
+      ],
+      "tests": [
+        "test_c08_l_var_numf",
+        "test_c08_l_var_numf_or_nan",
+        "test_c08_l_var_numi",
+        "test_c08_l_var_numeric_accessors"
+      ],
+      "runtime_proof": "/root/C08LVarNumfProof; /root/C08LVarNumfOrNanProof; /root/C08LVarNumiProof",
+      "rule": "Actual N3014 constructor-backed generated LVar receiver, no new fields or defaults. numf and numfOrNan read current source fields directly, ignoring virtual num/numOrNan; object mode tests reference-nullness and ignores stale numeric state. Numeric invalid is tested on ORIGINAL binary64 via canonical base-static invalid before binary32 narrowing. Finite huge inputs may narrow to signed infinity; preserve exact binary32 rounding, subnormals and signed zero. numi evaluates virtual same-receiver num once and then applies Java double-to-int conversion (NaN0, signed32 saturation, finite truncation). All seven source fields remain unchanged except effects of a source override invoked by numi. Array arguments are binding transport, not invented source parameters.",
+      "deferred_exprs": [
+        "numfWorld awaits actual canonical World.unconv; no World/Vars formula copy or VM ownership transfer.",
+        "building/team/set/toString and LAssembler/LExecutor lifecycle remain open.",
+        "Existing N3014 fields/constructors/invalid/num retain their owners and credits; no new persistent state schema.",
+        "Top-level generated ABI metadata plus actual reflection/proofs are explicit. The declared nested-binding scanner is not claimed to validate these records.",
+        "Compiler temporary _java_num_result represents the single Java cast operand, not a Java source variable or a caller-injected parameter.",
+        "Actual matching Linux OR Windows PASS suffices; no second-platform duplicate obligation."
+      ]
     }
   },
   "version": 1
