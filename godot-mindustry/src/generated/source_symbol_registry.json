@@ -199398,6 +199398,198 @@
         "test_reference_graph_and_actual_c08_payload_stack_compare_to"
       ],
       "runtime_proof": "/root/C08PayloadStackCompareToProof"
+    },
+    "source_sector_allow_launch_schematics_state_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state",
+      "godot_symbol": "source_sector_allow_launch_schematics_state_input.preset_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.allowLaunchSchematics()",
+      "java_expr": "    public @Nullable SectorPreset preset;",
+      "rule": "Whether the sector has a preset (Sector.java:33, `public @Nullable SectorPreset preset;`): the `preset != null` half of the Java condition, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_schematics_registration",
+        "test_all_c08_sector_allow_launch_schematics_input_evidence_is_exact",
+        "test_sector_allow_launch_schematics_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_schematics"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchSchematicsProof"
+    },
+    "source_sector_allow_launch_schematics_state_input.preset_override_launch_defaults": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state",
+      "godot_symbol": "source_sector_allow_launch_schematics_state_input.preset_override_launch_defaults",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "Sector.allowLaunchSchematics()",
+      "java_expr": "    public boolean overrideLaunchDefaults = false;",
+      "rule": "Whether the preset overrides launch defaults (SectorPreset.java:33, `public boolean overrideLaunchDefaults = false;`): the second half of the Java condition, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_schematics_registration",
+        "test_all_c08_sector_allow_launch_schematics_input_evidence_is_exact",
+        "test_sector_allow_launch_schematics_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_schematics"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchSchematicsProof"
+    },
+    "source_sector_allow_launch_schematics_state_input.preset_allow_launch_schematics": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state",
+      "godot_symbol": "source_sector_allow_launch_schematics_state_input.preset_allow_launch_schematics",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "Sector.allowLaunchSchematics()",
+      "java_expr": "    public boolean allowLaunchSchematics = false;",
+      "rule": "The preset launch-schematics flag (SectorPreset.java:35, `public boolean allowLaunchSchematics = false;`): the value returned when a present preset overrides launch defaults, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_schematics_registration",
+        "test_all_c08_sector_allow_launch_schematics_input_evidence_is_exact",
+        "test_sector_allow_launch_schematics_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_schematics"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchSchematicsProof"
+    },
+    "source_sector_allow_launch_schematics_state_input.planet_allow_launch_schematics": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state",
+      "godot_symbol": "source_sector_allow_launch_schematics_state_input.planet_allow_launch_schematics",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Sector.allowLaunchSchematics()",
+      "java_expr": "    public boolean allowLaunchSchematics = false;",
+      "rule": "The planet launch-schematics flag (Planet.java:115, `public boolean allowLaunchSchematics = false;`): the value returned when there is no overriding preset, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_schematics_registration",
+        "test_all_c08_sector_allow_launch_schematics_input_evidence_is_exact",
+        "test_sector_allow_launch_schematics_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_schematics"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchSchematicsProof"
+    },
+    "source_sector_allow_launch_schematics_state_result.allow_launch_schematics": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state",
+      "godot_symbol": "source_sector_allow_launch_schematics_state_result.allow_launch_schematics",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.allowLaunchSchematics()",
+      "java_expr": "        return (preset != null && preset.overrideLaunchDefaults) ? preset.allowLaunchSchematics : planet.allowLaunchSchematics;",
+      "rule": "Whether schematics may launch from this sector (Sector.java:93-95): the preset flag when a present preset overrides launch defaults, else the planet flag -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_sector_allow_launch_schematics_registration",
+        "test_all_c08_sector_allow_launch_schematics_input_evidence_is_exact",
+        "test_sector_allow_launch_schematics_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_schematics"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchSchematicsProof"
+    },
+    "source_sector_allow_launch_loadout_state_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state",
+      "godot_symbol": "source_sector_allow_launch_loadout_state_input.preset_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.allowLaunchLoadout()",
+      "java_expr": "    public @Nullable SectorPreset preset;",
+      "rule": "Whether the sector has a preset (Sector.java:33, `public @Nullable SectorPreset preset;`): the `preset != null` half of the Java condition, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_loadout_registration",
+        "test_all_c08_sector_allow_launch_loadout_input_evidence_is_exact",
+        "test_sector_allow_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchLoadoutProof"
+    },
+    "source_sector_allow_launch_loadout_state_input.preset_override_launch_defaults": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state",
+      "godot_symbol": "source_sector_allow_launch_loadout_state_input.preset_override_launch_defaults",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "Sector.allowLaunchLoadout()",
+      "java_expr": "    public boolean overrideLaunchDefaults = false;",
+      "rule": "Whether the preset overrides launch defaults (SectorPreset.java:33, `public boolean overrideLaunchDefaults = false;`): the second half of the Java condition, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_loadout_registration",
+        "test_all_c08_sector_allow_launch_loadout_input_evidence_is_exact",
+        "test_sector_allow_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchLoadoutProof"
+    },
+    "source_sector_allow_launch_loadout_state_input.preset_allow_launch_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state",
+      "godot_symbol": "source_sector_allow_launch_loadout_state_input.preset_allow_launch_loadout",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "Sector.allowLaunchLoadout()",
+      "java_expr": "    public boolean allowLaunchLoadout = false;",
+      "rule": "The preset launch-loadout flag (SectorPreset.java:37, `public boolean allowLaunchLoadout = false;`): the value returned when a present preset overrides launch defaults, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_loadout_registration",
+        "test_all_c08_sector_allow_launch_loadout_input_evidence_is_exact",
+        "test_sector_allow_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchLoadoutProof"
+    },
+    "source_sector_allow_launch_loadout_state_input.planet_allow_launch_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state",
+      "godot_symbol": "source_sector_allow_launch_loadout_state_input.planet_allow_launch_loadout",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Sector.allowLaunchLoadout()",
+      "java_expr": "    public boolean allowLaunchLoadout = false;",
+      "rule": "The planet launch-loadout flag (Planet.java:117, `public boolean allowLaunchLoadout = false;`): the value returned when there is no overriding preset, precomputed as a bool.",
+      "tests": [
+        "test_c08_sector_allow_launch_loadout_registration",
+        "test_all_c08_sector_allow_launch_loadout_input_evidence_is_exact",
+        "test_sector_allow_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchLoadoutProof"
+    },
+    "source_sector_allow_launch_loadout_state_result.allow_launch_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state",
+      "godot_symbol": "source_sector_allow_launch_loadout_state_result.allow_launch_loadout",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.allowLaunchLoadout()",
+      "java_expr": "        return (preset != null && preset.overrideLaunchDefaults) ? preset.allowLaunchLoadout : planet.allowLaunchLoadout;",
+      "rule": "Whether a launch loadout is allowed from this sector (Sector.java:97-99): the preset flag when a present preset overrides launch defaults, else the planet flag -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_sector_allow_launch_loadout_registration",
+        "test_all_c08_sector_allow_launch_loadout_input_evidence_is_exact",
+        "test_sector_allow_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchLoadoutProof"
+    },
+    "source_sector_has_save_state_input.save_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_save_state",
+      "godot_symbol": "source_sector_has_save_state_input.save_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasSave()",
+      "java_expr": "    public @Nullable SaveSlot save;",
+      "rule": "Whether the sector has a save slot (Sector.java:32, `public @Nullable SaveSlot save;`): the `save != null` test, precomputed as a bool -- the GD function is the identity on it.",
+      "tests": [
+        "test_c08_sector_has_save_registration",
+        "test_all_c08_sector_has_save_input_evidence_is_exact",
+        "test_sector_has_save_state",
+        "test_reference_graph_and_actual_c08_sector_has_save"
+      ],
+      "runtime_proof": "/root/C08SectorHasSaveProof"
+    },
+    "source_sector_has_save_state_result.has_save": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_save_state",
+      "godot_symbol": "source_sector_has_save_state_result.has_save",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasSave()",
+      "java_expr": "        return save != null;",
+      "rule": "Whether the sector has a save (Sector.java:186-188, `return save != null;`): the presence bool itself -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_sector_has_save_registration",
+        "test_all_c08_sector_has_save_input_evidence_is_exact",
+        "test_sector_has_save_state",
+        "test_reference_graph_and_actual_c08_sector_has_save"
+      ],
+      "runtime_proof": "/root/C08SectorHasSaveProof"
     }
   },
   "version": 1

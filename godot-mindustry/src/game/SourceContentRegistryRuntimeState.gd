@@ -806,6 +806,68 @@ static func source_planet_is_landable_state(sectors_size: int) -> Dictionary:
 static func source_planet_visible_state(visible: bool) -> Dictionary:
 	return {"visible": visible}
 
+# Sector.allowLaunchSchematics() (N2604, Sector.java:93-95):
+#     public boolean allowLaunchSchematics(){
+#         return (preset != null && preset.overrideLaunchDefaults) ? preset.allowLaunchSchematics : planet.allowLaunchSchematics;
+#     }
+# A pure branch on precomputed bools: the preset
+# value (SectorPreset.allowLaunchSchematics,
+# SectorPreset.java:35) applies exactly when a
+# preset is present (field `preset`, @Nullable,
+# Sector.java:33) and the preset overrides launch
+# defaults (SectorPreset.overrideLaunchDefaults,
+# SectorPreset.java:33); otherwise the planet
+# value (Planet.allowLaunchSchematics,
+# Planet.java:115). The frame carries all four
+# bools -- never the live Sector, SectorPreset or
+# Planet. First of the three N2604 bundled Sector
+# methods, in Java order allowLaunchSchematics ->
+# allowLaunchLoadout -> hasSave. TRAP (lazy
+# branch): the Java ternary reads only the chosen
+# side; the GD port uses the lazy GD ternary form
+# (`x if cond else y`), never the C-style form.
+static func source_sector_allow_launch_schematics_state(preset_present: bool, preset_override_launch_defaults: bool, preset_allow_launch_schematics: bool, planet_allow_launch_schematics: bool) -> Dictionary:
+	return {"allow_launch_schematics": preset_allow_launch_schematics if preset_present and preset_override_launch_defaults else planet_allow_launch_schematics}
+
+# Sector.allowLaunchLoadout() (N2604, Sector.java:97-99):
+#     public boolean allowLaunchLoadout(){
+#         return (preset != null && preset.overrideLaunchDefaults) ? preset.allowLaunchLoadout : planet.allowLaunchLoadout;
+#     }
+# A pure branch on precomputed bools, the loadout
+# twin of allowLaunchSchematics: the preset value
+# (SectorPreset.allowLaunchLoadout,
+# SectorPreset.java:37) applies exactly when a
+# preset is present (field `preset`, @Nullable,
+# Sector.java:33) and the preset overrides launch
+# defaults (SectorPreset.overrideLaunchDefaults,
+# SectorPreset.java:33); otherwise the planet
+# value (Planet.allowLaunchLoadout,
+# Planet.java:117). The frame carries all four
+# bools -- never the live Sector, SectorPreset or
+# Planet. Second of the three N2604 bundled
+# Sector methods, after allowLaunchSchematics
+# (Java order). TRAP (lazy branch): the Java
+# ternary reads only the chosen side; the GD port
+# uses the lazy GD ternary form (`x if cond else
+# y`), never the C-style form.
+static func source_sector_allow_launch_loadout_state(preset_present: bool, preset_override_launch_defaults: bool, preset_allow_launch_loadout: bool, planet_allow_launch_loadout: bool) -> Dictionary:
+	return {"allow_launch_loadout": preset_allow_launch_loadout if preset_present and preset_override_launch_defaults else planet_allow_launch_loadout}
+
+# Sector.hasSave() (N2604, Sector.java:186-188):
+#     public boolean hasSave(){
+#         return save != null;
+#     }
+# A pure presence check on the @Nullable save
+# field (Sector.java:32): the frame carries the
+# precomputed presence bool, and the GD function
+# is the identity on it -- the SaveSlot itself is
+# never read here, mirroring how Java only tests
+# `save != null`. Third of the three N2604
+# bundled Sector methods, after
+# allowLaunchLoadout (Java order).
+static func source_sector_has_save_state(save_present: bool) -> Dictionary:
+	return {"has_save": save_present}
+
 # Liquid.canExtinguish() (N2587, Liquid.java:115-117):
 #     public boolean canExtinguish(){
 #         return flammability < 0.1f && temperature <= 0.5f;

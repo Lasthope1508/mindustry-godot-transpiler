@@ -3160,6 +3160,82 @@
       "rule": "Source-backed Planet.hasGrid() state from Planet.java.; Source-backed Planet.isLandable() state from Planet.java.; Source-backed Planet.visible() state from Planet.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state; SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state; SourceContentRegistryRuntimeState.source_sector_has_save_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state; SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state; SourceContentRegistryRuntimeState.source_sector_has_save_state",
+      "status": "active",
+      "source_slice": "N2604",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.allowLaunchSchematics(); Sector.allowLaunchLoadout(); Sector.hasSave()",
+      "params": [
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_schematics_state_input.preset_present"
+        },
+        {
+          "name": "preset_override_launch_defaults",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_schematics_state_input.preset_override_launch_defaults"
+        },
+        {
+          "name": "preset_allow_launch_schematics",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_schematics_state_input.preset_allow_launch_schematics"
+        },
+        {
+          "name": "planet_allow_launch_schematics",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_schematics_state_input.planet_allow_launch_schematics"
+        },
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_loadout_state_input.preset_present"
+        },
+        {
+          "name": "preset_override_launch_defaults",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_loadout_state_input.preset_override_launch_defaults"
+        },
+        {
+          "name": "preset_allow_launch_loadout",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_loadout_state_input.preset_allow_launch_loadout"
+        },
+        {
+          "name": "planet_allow_launch_loadout",
+          "type": "bool",
+          "schema": "source_sector_allow_launch_loadout_state_input.planet_allow_launch_loadout"
+        },
+        {
+          "name": "save_present",
+          "type": "bool",
+          "schema": "source_sector_has_save_state_input.save_present"
+        }
+      ],
+      "return_keys": [
+        "allow_launch_schematics",
+        "allow_launch_loadout",
+        "has_save"
+      ],
+      "tests": [
+        "test_c08_sector_allow_launch_schematics_registration",
+        "test_all_c08_sector_allow_launch_schematics_input_evidence_is_exact",
+        "test_sector_allow_launch_schematics_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_schematics",
+        "test_c08_sector_allow_launch_loadout_registration",
+        "test_all_c08_sector_allow_launch_loadout_input_evidence_is_exact",
+        "test_sector_allow_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_sector_allow_launch_loadout",
+        "test_c08_sector_has_save_registration",
+        "test_all_c08_sector_has_save_input_evidence_is_exact",
+        "test_sector_has_save_state",
+        "test_reference_graph_and_actual_c08_sector_has_save"
+      ],
+      "runtime_proof": "/root/C08SectorAllowLaunchSchematicsProof; /root/C08SectorAllowLaunchLoadoutProof; /root/C08SectorHasSaveProof",
+      "rule": "Source-backed Sector.allowLaunchSchematics()/Sector.allowLaunchLoadout()/Sector.hasSave() state from Sector.java (N2604 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state; SourceContentRegistryRuntimeState.source_error_content_get_content_type_state; SourceContentRegistryRuntimeState.source_planet_get_content_type_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state; SourceContentRegistryRuntimeState.source_error_content_get_content_type_state; SourceContentRegistryRuntimeState.source_planet_get_content_type_state",
       "status": "active",
