@@ -93,3 +93,19 @@ LExecutor.java, but their generated caller lowering and acceptance remain open.
    registration. Compatibility transport itself remains zero credit. Java
    Throwable hierarchy, catch/finally and complete application lowering remain
    open until separately implemented and verified.
+
+## N3018 local progress (2026-12-08)
+
+The preceding unallocated preflight is historical. Root subsequently reserved
+N3018 after the six checks and implemented actual generated LVar.set, retaining
+all seven fields and preceding accepted bodies. Visible GUI/MCP and an actual
+upstream Java differential agree on 280 matrix cases and 21 flags; unexpected
+engine errors are empty. Final affected/wiring: 55 tests / 270 subtests pass;
+six validators pass, 113 JSON modules, register byte-idempotent. Original REDs
+are retained. See `../reports/2026-12-08-windows-n3018-lvar-set-local.md`.
+
+This remains local/in-progress with zero accepted method credit. Real
+SetI/SelectI/LExecutor integration and final batch mirror/full gate are pending.
+The carrier/null identity skeletons are prerequisites, not complete Throwable
+or Java exception behavior. No existing foundation or gameplay acceptance is
+expanded beyond the exact proof graph by these results.
