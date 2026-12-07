@@ -14283,12 +14283,59 @@ func _init(_args: Array = []):
     return [(relative, text.rstrip() + '\n', entry)]
 
 
+def _bullet_handler_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
+    """N3020 bounded interface emission; N734 default-body dependency, zero credit."""
+    source = str(java_file.get('_source_text', ''))
+    digest = hashlib.sha256(json.dumps([t.value for t in tokenize(source)], separators=(',', ':')).encode()).hexdigest()
+    if digest != '378f2428c4f077f61872c714ecd93c96f74fd2508e86f9a0068c922c40ef9276':
+        raise ValueError('BulletHandler route requires complete pinned outer source and exact nested interface')
+    import javalang
+    from mindustry_port.java_ast import _method_entry
+    from mindustry_port.java_signatures import selected_virtual_signature
+    tree = javalang.parse.parse(source)
+    selected = [node for _, node in tree.filter(javalang.tree.InterfaceDeclaration) if node.name == 'BulletHandler']
+    if len(selected) != 1:
+        raise ValueError('BulletHandler route requires one actual source interface')
+    interface = selected[0]
+    methods = [_method_entry(method) for method in interface.methods]
+    qualified = 'mindustry.entities.pattern.ShootPattern.BulletHandler'
+    signatures = [selected_virtual_signature(qualified, method) for method in methods]
+    if len(methods) != 2 or 'default' not in methods[0]['modifiers'] or interface.methods[1].body is not None:
+        raise ValueError('BulletHandler route requires actual default4 and abstract5 declarations')
+    relative = Path('mindustry/entities/pattern/ShootPattern/BulletHandler.gd')
+    lines = ['# Generated from Mindustry upstream.', '# Source: ' + java_file['path'],
+             '# Do not edit by hand.', '@abstract', 'extends RefCounted', '']
+    metadata = {'JAVA_PACKAGE': java_file['package'], 'JAVA_KIND': 'interface', 'JAVA_NAME': interface.name,
+                'JAVA_QUALIFIED_NAME': qualified, 'JAVA_ENCLOSING_TYPE': 'mindustry.entities.pattern.ShootPattern',
+                'JAVA_EXTENDS': '', 'JAVA_IMPLEMENTS': [], 'JAVA_FIELDS': [], 'JAVA_CONSTRUCTORS': [],
+                'JAVA_METHODS': methods, 'JAVA_ENUM_CONSTANTS': [], 'JAVA_RESOLVED_SIGNATURES': signatures}
+    lines.extend('const ' + key + ' := ' + gdscript_literal(value) for key, value in metadata.items())
+    lines.extend(['', 'func ' + signatures[0]['method'] + '(_args: Array = []) -> Variant:',
+                  '\tassert(_args.size() == 4, "BulletHandler default requires four source float arguments")'])
+    for index, name in enumerate(['x', 'y', 'rotation', 'delay']):
+        lines.extend([f'\tassert(typeof(_args[{index}]) in [TYPE_INT, TYPE_FLOAT], "BulletHandler.{name} requires float")',
+                      f'\tvar {name}: float = PackedFloat32Array([_args[{index}]])[0]'])
+    lines.extend(['\tvar _java_shoot_completion = ' + signatures[1]['method'] + '([x, y, rotation, delay, null])',
+                  '\tif _java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:',
+                  '\t\treturn _java_shoot_completion',
+                  '\tassert(_java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.NORMAL_VOID, "BulletHandler requires a participating source void override")',
+                  '\treturn load("res://src/runtime/JavaCompletion.gd").normal_void()', '',
+                  '@abstract', 'func ' + signatures[1]['method'] + '(_args: Array = []) -> Variant', ''])
+    entry = _registry_entry(java_file, {'name': 'BulletHandler', 'kind': 'interface'}, relative)
+    entry.update(java_name='ShootPattern.BulletHandler', java_leaf_name='BulletHandler',
+                 java_qualified_name=qualified, java_enclosing_type='mindustry.entities.pattern.ShootPattern',
+                 java_static_nested=True, java_abstract=True)
+    return [(relative, '\n'.join(lines), entry)]
+
+
 def _selected_static_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
     """N3015: independent Java static-nested resource, without outer allocation.
 
     This positive route does not flatten arbitrary inner classes. The complete
     selected declaration is token-guarded before any selected resource write.
     """
+    if java_file.get('path') == 'mindustry/entities/pattern/ShootPattern.java' and type_entry.get('name') == 'ShootPattern':
+        return _bullet_handler_nested_resources(java_file, type_entry)
     if java_file.get('path') == 'mindustry/logic/LExecutor.java' and type_entry.get('name') == 'LExecutor':
         return _set_i_nested_resources(java_file, type_entry)
     if java_file.get('path') == 'mindustry/world/blocks/logic/LogicBlock.java' and type_entry.get('name') == 'LogicBlock':
