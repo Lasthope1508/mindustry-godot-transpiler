@@ -1,0 +1,65 @@
+# Windows Java completion foundation — implementation in progress
+
+Owner: Windows gameplay line. Zero source-method credits; no N allocated to
+the compatibility carrier. Existing VM families and N3014–N3017 ABI remain intact.
+
+## Why this is required
+
+[Native diagnostic](../reports/2026-12-08-windows-native-abrupt-diagnostic.md)
+shows leaf failure does not stop its callers on the tested engine. A typed
+default return cannot represent Java abrupt completion faithfully. The design
+specification allows handwritten compatibility runtime separate from generated
+gameplay; JLS 14.1 supplies the normal/abrupt completion distinction.
+
+## Carrier ABI and current evidence
+
+`src/runtime/JavaCompletion.gd` carries NORMAL_VALUE(value), NORMAL_VOID, or
+THROW(the same Throwable Object). Normal null differs from void. Every source
+caller/callback participating in future lowering must inspect the tag and
+return the same THROW completion before its next source statement. There is no
+singleton pending flag, rollback, automatic native-error interception, or
+typed fallback entrypoint. `throwing` requires a non-null source Throwable;
+the carrier does not construct or certify its Java class identity.
+
+`register_java_completion_transport.py` records the generated adapter state,
+constructor inputs and API in the canonical symbol registry with zero credit.
+It appends one key without changing existing owners. It creates no fake Java
+method, source ledger row or Dictionary-return contract for this object ABI.
+The source catalog and schema/registry/ledger/contract validators remain strict.
+Current validation: registry/ledger/contracts/schemas each zero errors; source
+catalog zero errors; all 113 JSON modules loaded. Carrier native test plus the
+nine standard wiring modules: 33 tests and 250 subtests passed. No full gate
+has run on this changed source yet, so these results permit local progress only.
+
+The original behavioral RED is missing runtime implementation. Registration
+RED is missing generated ABI entry. A first native attempt also exposed a
+missing global class cache in a fresh project; factory calls now use local
+`new(...)` rather than depending on a pre-imported global class name. Original
+failure evidence remains outside the repo in the validation task-state folder.
+
+Headless Godot 4.6.2 proof currently passes 16 conditions: distinct value/null/
+void outcomes, same Throwable and completion identity through two caller
+frames, preserved prethrow mutations, caller noncontinuation, callback order,
+handler/incrementer failure ordering and reentrant invocation isolation. The
+selected graph is explicitly a fixture, not an emitted Mindustry call graph.
+Its Throwable is opaque, without claimed Java ancestry. The reentrant fixture
+consumes an inner result at a host test boundary; this is not Java catch/finally.
+
+## Required next steps before gameplay acceptance
+
+1. Add source-backed Throwable identity and checked operation lowering at the
+   exact null/array/remainder source evaluation points. No eager validation,
+   native negative indexing, swallowed host error or mutation rollback.
+2. Lower the entire selected source caller/callback/overload graph to this ABI;
+   preserve existing typed bindings as historical APIs without claiming they
+   propagate abrupt completion. Reject unsupported callers explicitly.
+3. Prove actual selected Java methods against pinned source, including partial
+   mutation and two-caller sentinels. Source THROW expectations and unexpected
+   engine errors remain distinct; unexpected engine errors must be empty.
+4. Complete native GUI/MCP verification, affected/wiring checks and final batch
+   mirror/full gate before any implementation push. No passing GUI/MCP or full
+   gate is claimed for this new carrier yet.
+5. Only then credit the newly implemented Java methods after FREE checks and
+   registration. Compatibility transport itself remains zero credit. Java
+   Throwable hierarchy, catch/finally and complete application lowering remain
+   open until separately implemented and verified.
