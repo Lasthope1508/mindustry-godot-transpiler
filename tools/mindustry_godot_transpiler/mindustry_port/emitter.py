@@ -57,7 +57,7 @@ def _canonicalize_generated_preload_aliases(lines: list[str]) -> list[str]:
 def _method_body_lines(java_file: dict, type_entry: dict, method: dict, method_index: int) -> list[str]:
     if _l_var_method_return(java_file, type_entry, method):
         name = method['name']
-        count = 1 if name in ('setbool', 'setnum', 'setobj', 'setconst', 'invalid') else 0
+        count = 1 if name in ('setbool', 'setnum', 'setobj', 'setconst', 'set', 'invalid') else 0
         lines = [f'\tassert(_args.size() == {count}, "LVar.{name} requires {count} source arguments")']
         base_invalid = 'load("res://src/generated/classes/mindustry/logic/LVar.gd").java_method_invalid_15'
         bodies = {
@@ -85,6 +85,20 @@ def _method_body_lines(java_file: dict, type_entry: dict, method: dict, method_i
                        '\telse:', '\t\tnumval = value', '\t\tobjval = null', '\t\tisobj = false'],
             'setobj': ['\tif constant:', '\t\treturn', '\tobjval = _args[0]', '\tisobj = true'],
             'setconst': ['\tobjval = _args[0]', '\tisobj = true'],
+            'set': ['\tassert(_args[0] == null or _args[0] is Object, "LVar.set requires nullable LVar other")',
+                    '\tvar other: Object = _args[0]',
+                    '\tif other != null:',
+                    '\t\tvar _java_other_script: Script = other.get_script()',
+                    '\t\twhile _java_other_script != null and _java_other_script != load("res://src/generated/classes/mindustry/logic/LVar.gd"):',
+                    '\t\t\t_java_other_script = _java_other_script.get_base_script()',
+                    '\t\tassert(_java_other_script != null, "LVar.set requires actual LVar ancestry")',
+                    '\tvar _java_other_completion = load("res://src/runtime/JavaReferenceOperations.gd").require_receiver(other)',
+                    '\tif _java_other_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:',
+                    '\t\treturn _java_other_completion',
+                    '\tisobj = other.isobj',
+                    '\tif isobj:', '\t\tobjval = other.objval',
+                    '\telse:', f'\t\tnumval = 0.0 if {base_invalid}([other.numval]) else other.numval',
+                    '\treturn load("res://src/runtime/JavaCompletion.gd").normal_void()'],
             'invalid': ['\tassert(typeof(_args[0]) in [TYPE_INT, TYPE_FLOAT], "LVar.invalid requires double d")',
                         '\tvar d: float = float(_args[0])', '\treturn is_nan(d) or is_inf(d)'],
         }
@@ -13578,7 +13592,7 @@ def _l_var_method_return(java_file: dict, type_entry: dict, method: dict) -> str
         return ''
     return {'obj': 'Variant', 'bool': 'bool', 'num': 'float', 'numOrNan': 'float',
             'numf': 'float', 'numfOrNan': 'float', 'numi': 'int',
-            'setbool': 'void', 'setnum': 'void', 'setobj': 'void', 'setconst': 'void',
+            'setbool': 'void', 'setnum': 'void', 'setobj': 'void', 'setconst': 'void', 'set': 'Variant',
             'invalid': 'bool'}.get(method.get('name'), '')
 
 

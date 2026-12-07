@@ -112,7 +112,23 @@ func java_method_setconst_13(_args: Array = []) -> void:
 	isobj = true
 
 func java_method_set_14(_args: Array = []) -> Variant:
-	return null
+	assert(_args.size() == 1, "LVar.set requires 1 source arguments")
+	assert(_args[0] == null or _args[0] is Object, "LVar.set requires nullable LVar other")
+	var other: Object = _args[0]
+	if other != null:
+		var _java_other_script: Script = other.get_script()
+		while _java_other_script != null and _java_other_script != load("res://src/generated/classes/mindustry/logic/LVar.gd"):
+			_java_other_script = _java_other_script.get_base_script()
+		assert(_java_other_script != null, "LVar.set requires actual LVar ancestry")
+	var _java_other_completion = load("res://src/runtime/JavaReferenceOperations.gd").require_receiver(other)
+	if _java_other_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+		return _java_other_completion
+	isobj = other.isobj
+	if isobj:
+		objval = other.objval
+	else:
+		numval = 0.0 if load("res://src/generated/classes/mindustry/logic/LVar.gd").java_method_invalid_15([other.numval]) else other.numval
+	return load("res://src/runtime/JavaCompletion.gd").normal_void()
 
 static func java_method_invalid_15(_args: Array = []) -> bool:
 	assert(_args.size() == 1, "LVar.invalid requires 1 source arguments")

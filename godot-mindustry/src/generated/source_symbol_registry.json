@@ -202241,6 +202241,45 @@
       "acceptance_scope": "Native headless identity/null fixture graph only. Full Throwable initialization/messages/causes/stack traces/suppression, Java catch/finally, emitter/gameplay lowering, GUI/MCP and batch gate remain pending.",
       "rule": "Compatibility prerequisites only. Zero methods closed; checked operation must be lowered at exact evaluation point and every caller must propagate THROW. Do not claim these identity skeletons are complete Java Throwable objects or suppress native errors."
     },
+    "source_l_var_set.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3018",
+      "java_source": "core/src/mindustry/logic/LVar.java",
+      "java_method": "LVar.set(LVar other)",
+      "java_expr": "public void set(LVar other){\nisobj = other.isobj;\nif(isobj){\nobjval = other.objval;\nnumval = invalid(other.numval) ? 0 : other.numval;",
+      "godot_owner": "LVar.java_method_set_14",
+      "godot_symbol": "source_l_var_set.generated_receiver",
+      "generated_owner": "LVar.java_method_set_14",
+      "generated_return_type": "Variant",
+      "generated_static": false,
+      "source_params": [
+        {
+          "name": "other",
+          "type": "LVar",
+          "nullable": true
+        }
+      ],
+      "source_method_credit": 0,
+      "planned_source_method_credit": 1,
+      "receiver_prerequisite_slice": "N3014",
+      "receiver_state_schema": "source_l_var_receiver",
+      "generated_completion_contract": {
+        "normal": "JavaCompletion.NORMAL_VOID",
+        "abrupt": "JavaCompletion.THROW(same Throwable object)",
+        "source_return": "void",
+        "caller_obligation": "Propagate THROW before subsequent source statements; only instrumented callers are accepted.",
+        "limits": "NullPointerException identity skeleton only; full Throwable behavior and LExecutor callers pending."
+      },
+      "generated_adapter_temporaries": {
+        "_java_other_completion": "Checked first dereference result; no persistent source state.",
+        "_java_other_script": "Host binding validation walks real Script ancestry; no fake marker or gameplay state."
+      },
+      "tests": [
+        "test_c08_l_var_set"
+      ],
+      "runtime_proof": "/root/C08LVarSetProof.get_proof_state",
+      "rule": "Actual generated seven-field LVar receiver; direct source field reads/writes, no constant guard. Object branch copies same objval and preserves numval bits; numeric branch uses lexical base invalid then +0 or exact binary64, preserving stale objval. Null other produces explicit THROW before any write. Callers must inspect/propagate completion; no typed dummy return or native-error swallowing."
+    },
     "source_type_io_read_vec2_vec2_state_input.base_x": {
       "status": "source-backed",
       "godot_owner": "SourceTypeIOState.source_type_io_read_vec2_vec2_state",
