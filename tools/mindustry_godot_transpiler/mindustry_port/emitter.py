@@ -14164,12 +14164,59 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
     lines = _canonicalize_generated_preload_aliases(lines)
     return "\n".join(lines)
 
+def _logic_link_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
+    """N3016: source-required allocation and lexical-base LogicLink.copy."""
+    tokens = [token.value for token in tokenize(str(java_file.get('_source_text', '')))]
+    digest = hashlib.sha256(json.dumps(tokens, separators=(',', ':')).encode()).hexdigest()
+    if digest != '6eecaba643e695c94920285a8456f1d0741b89dfc6c940da0386e9a82ee6d8c4':
+        raise ValueError('LogicLink route requires complete pinned package/imports, required constructor, methods and nested declarations')
+    selected = [entry for entry in type_entry.get('inner_classes', []) if entry.get('name') == 'LogicLink']
+    if len(selected) != 1:
+        raise ValueError('LogicLink route requires exactly one source static nested class')
+    inner = selected[0]
+    relative = Path('mindustry/world/blocks/logic/LogicBlock/LogicLink.gd')
+    text = _script_text(java_file, inner)
+    position = text.index('const JAVA_PACKAGE :=')
+    text = text[:position] + ('const JAVA_QUALIFIED_NAME := "mindustry.world.blocks.logic.LogicBlock.LogicLink"\n'
+                              'const JAVA_ENCLOSING_TYPE := "mindustry.world.blocks.logic.LogicBlock"\n') + text[position:]
+    allocation = '''var valid: bool = false
+var x: int = 0
+var y: int = 0
+var name: Variant = null
+var lastBuild: Variant = null
+var logicVar: Variant = null
+
+func _init(x: int, y: int, name: Variant, valid: bool):
+\tassert(x >= -2147483648 and x <= 2147483647, "LogicLink x requires source int32")
+\tassert(y >= -2147483648 and y <= 2147483647, "LogicLink y requires source int32")
+\tassert(name == null or typeof(name) == TYPE_STRING, "LogicLink name requires nullable String")
+\tself.x = x
+\tself.y = y
+\tself.name = name
+\tself.valid = valid
+
+'''
+    position = text.index('func java_method_trySet_0')
+    text = text[:position] + allocation + text[position:]
+    stub = 'func java_method_copy_1(_args: Array = []) -> Variant:\n\treturn null\n'
+    if text.count(stub) != 1:
+        raise ValueError('LogicLink route requires exact source-indexed copy wrapper')
+    text = text.replace(stub, 'func java_method_copy_1(_args: Array = []) -> Variant:\n\treturn load("res://src/generated/classes/' + relative.as_posix() + '").new(x, y, name, valid)\n', 1)
+    entry = _registry_entry(java_file, inner, relative)
+    entry.update(java_name='LogicBlock.LogicLink', java_leaf_name='LogicLink',
+                 java_qualified_name='mindustry.world.blocks.logic.LogicBlock.LogicLink',
+                 java_enclosing_type='mindustry.world.blocks.logic.LogicBlock', java_static_nested=True)
+    return [(relative, text.rstrip() + '\n', entry)]
+
+
 def _selected_static_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
     """N3015: independent Java static-nested resource, without outer allocation.
 
     This positive route does not flatten arbitrary inner classes. The complete
     selected declaration is token-guarded before any selected resource write.
     """
+    if java_file.get('path') == 'mindustry/world/blocks/logic/LogicBlock.java' and type_entry.get('name') == 'LogicBlock':
+        return _logic_link_nested_resources(java_file, type_entry)
     if java_file.get('path') != 'mindustry/entities/Damage.java' or type_entry.get('name') != 'Damage':
         return []
     expected = '''public static class Collided implements Pool.Poolable{

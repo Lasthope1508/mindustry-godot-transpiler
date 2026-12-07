@@ -1,5 +1,5 @@
 {
-  "emitted_file_count": 802,
+  "emitted_file_count": 803,
   "failures": [],
   "files": [
     "mindustry/ai/Astar.gd",
@@ -646,6 +646,7 @@
     "mindustry/world/blocks/liquid/LiquidRouter.gd",
     "mindustry/world/blocks/logic/CanvasBlock.gd",
     "mindustry/world/blocks/logic/LogicBlock.gd",
+    "mindustry/world/blocks/logic/LogicBlock/LogicLink.gd",
     "mindustry/world/blocks/logic/LogicDisplay.gd",
     "mindustry/world/blocks/logic/MemoryBlock.gd",
     "mindustry/world/blocks/logic/MessageBlock.gd",

@@ -199671,6 +199671,196 @@
       ],
       "runtime_proof": "/root/C08DamageCollidedSetProof",
       "rule": "Actual independent source-qualified static nested receiver; implicit noarg construction, positive binary32 x/y zero, nullable opaque Teamc target. set assigns x/y/target in source order and returns this; reset clears target only. Array transport is not Java parameters. set narrows wider binding numeric inputs to binary32; direct field domain is source-valid binary32. No Teamc implementation, outer Damage initialization, pooling or live collision closure. Reflection/native proof and source linkage jointly establish the selected ABI."
+    },
+    "source_logic_link_copy.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3016",
+      "java_source": "core/src/mindustry/world/blocks/logic/LogicBlock.java",
+      "java_method": "LogicBlock.LogicLink.copy()",
+      "java_expr": "return new LogicLink(x, y, name, valid);",
+      "godot_owner": "LogicBlock.LogicLink.java_method_copy_1",
+      "generated_owner": "LogicBlock.LogicLink.java_method_copy_1",
+      "godot_symbol": "source_logic_link_copy.generated_receiver",
+      "source_method_credit": 1,
+      "tests": [
+        "test_c08_logic_link_generated_copy"
+      ],
+      "runtime_proof": "/root/C08LogicLinkGeneratedCopyProof",
+      "rule": "Actual independent source-qualified static nested LogicLink. Required constructor(x,y,name,valid), source assignment order x/y/name/valid and null cache initialization. copy reads current fields and allocates a new lexical BASE receiver on every call, including from a derived receiver. lastBuild and logicVar caches are never copied; source and retained prior copies are preserved. Source-valid int32 x/y, nullable String name, bool valid; references are opaque transport only. No noarg constructor, source defaults or full Java String reference identity are invented. trySet, outer LogicBlock, LogicBuild and live link lifecycle remain open.",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/world/blocks/logic/LogicBlock/LogicLink.gd",
+        "java_qualified_name": "mindustry.world.blocks.logic.LogicBlock.LogicLink",
+        "java_enclosing_type": "mindustry.world.blocks.logic.LogicBlock",
+        "method": "java_method_copy_1",
+        "source_method": "copy",
+        "source_index": 1,
+        "source_params": [],
+        "source_return_type": "LogicLink",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "valid": "bool",
+          "x": "int",
+          "y": "int",
+          "name": "Variant",
+          "lastBuild": "Variant",
+          "logicVar": "Variant"
+        },
+        "implicit_noarg_constructor": false,
+        "constructor": {
+          "kind": "required",
+          "source_index": 0,
+          "parameters": [
+            {
+              "name": "x",
+              "type": "int",
+              "varargs": false
+            },
+            {
+              "name": "y",
+              "type": "int",
+              "varargs": false
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "varargs": false
+            },
+            {
+              "name": "valid",
+              "type": "boolean",
+              "varargs": false
+            }
+          ]
+        }
+      }
+    },
+    "source_logic_link_receiver.valid": {
+      "status": "source-backed",
+      "source_slice": "N3016",
+      "java_source": "core/src/mindustry/world/blocks/logic/LogicBlock.java",
+      "tests": [
+        "test_c08_logic_link_generated_copy"
+      ],
+      "runtime_proof": "/root/C08LogicLinkGeneratedCopyProof",
+      "rule": "Actual independent source-qualified static nested LogicLink. Required constructor(x,y,name,valid), source assignment order x/y/name/valid and null cache initialization. copy reads current fields and allocates a new lexical BASE receiver on every call, including from a derived receiver. lastBuild and logicVar caches are never copied; source and retained prior copies are preserved. Source-valid int32 x/y, nullable String name, bool valid; references are opaque transport only. No noarg constructor, source defaults or full Java String reference identity are invented. trySet, outer LogicBlock, LogicBuild and live link lifecycle remain open.",
+      "java_method": "LogicBlock.LogicLink (required construction/field prerequisite)",
+      "java_expr": "public boolean valid;",
+      "godot_owner": "LogicBlock.LogicLink.valid",
+      "godot_symbol": "source_logic_link_receiver.valid",
+      "generated_owner": "LogicBlock.LogicLink.valid",
+      "source_method_credit": 0
+    },
+    "source_logic_link_receiver.x": {
+      "status": "source-backed",
+      "source_slice": "N3016",
+      "java_source": "core/src/mindustry/world/blocks/logic/LogicBlock.java",
+      "tests": [
+        "test_c08_logic_link_generated_copy"
+      ],
+      "runtime_proof": "/root/C08LogicLinkGeneratedCopyProof",
+      "rule": "Actual independent source-qualified static nested LogicLink. Required constructor(x,y,name,valid), source assignment order x/y/name/valid and null cache initialization. copy reads current fields and allocates a new lexical BASE receiver on every call, including from a derived receiver. lastBuild and logicVar caches are never copied; source and retained prior copies are preserved. Source-valid int32 x/y, nullable String name, bool valid; references are opaque transport only. No noarg constructor, source defaults or full Java String reference identity are invented. trySet, outer LogicBlock, LogicBuild and live link lifecycle remain open.",
+      "java_method": "LogicBlock.LogicLink (required construction/field prerequisite)",
+      "java_expr": "public int x, y;",
+      "godot_owner": "LogicBlock.LogicLink.x",
+      "godot_symbol": "source_logic_link_receiver.x",
+      "generated_owner": "LogicBlock.LogicLink.x",
+      "source_method_credit": 0
+    },
+    "source_logic_link_receiver.y": {
+      "status": "source-backed",
+      "source_slice": "N3016",
+      "java_source": "core/src/mindustry/world/blocks/logic/LogicBlock.java",
+      "tests": [
+        "test_c08_logic_link_generated_copy"
+      ],
+      "runtime_proof": "/root/C08LogicLinkGeneratedCopyProof",
+      "rule": "Actual independent source-qualified static nested LogicLink. Required constructor(x,y,name,valid), source assignment order x/y/name/valid and null cache initialization. copy reads current fields and allocates a new lexical BASE receiver on every call, including from a derived receiver. lastBuild and logicVar caches are never copied; source and retained prior copies are preserved. Source-valid int32 x/y, nullable String name, bool valid; references are opaque transport only. No noarg constructor, source defaults or full Java String reference identity are invented. trySet, outer LogicBlock, LogicBuild and live link lifecycle remain open.",
+      "java_method": "LogicBlock.LogicLink (required construction/field prerequisite)",
+      "java_expr": "public int x, y;",
+      "godot_owner": "LogicBlock.LogicLink.y",
+      "godot_symbol": "source_logic_link_receiver.y",
+      "generated_owner": "LogicBlock.LogicLink.y",
+      "source_method_credit": 0
+    },
+    "source_logic_link_receiver.name": {
+      "status": "source-backed",
+      "source_slice": "N3016",
+      "java_source": "core/src/mindustry/world/blocks/logic/LogicBlock.java",
+      "tests": [
+        "test_c08_logic_link_generated_copy"
+      ],
+      "runtime_proof": "/root/C08LogicLinkGeneratedCopyProof",
+      "rule": "Actual independent source-qualified static nested LogicLink. Required constructor(x,y,name,valid), source assignment order x/y/name/valid and null cache initialization. copy reads current fields and allocates a new lexical BASE receiver on every call, including from a derived receiver. lastBuild and logicVar caches are never copied; source and retained prior copies are preserved. Source-valid int32 x/y, nullable String name, bool valid; references are opaque transport only. No noarg constructor, source defaults or full Java String reference identity are invented. trySet, outer LogicBlock, LogicBuild and live link lifecycle remain open.",
+      "java_method": "LogicBlock.LogicLink (required construction/field prerequisite)",
+      "java_expr": "public String name;",
+      "godot_owner": "LogicBlock.LogicLink.name",
+      "godot_symbol": "source_logic_link_receiver.name",
+      "generated_owner": "LogicBlock.LogicLink.name",
+      "source_method_credit": 0
+    },
+    "source_logic_link_receiver.lastBuild": {
+      "status": "source-backed",
+      "source_slice": "N3016",
+      "java_source": "core/src/mindustry/world/blocks/logic/LogicBlock.java",
+      "tests": [
+        "test_c08_logic_link_generated_copy"
+      ],
+      "runtime_proof": "/root/C08LogicLinkGeneratedCopyProof",
+      "rule": "Actual independent source-qualified static nested LogicLink. Required constructor(x,y,name,valid), source assignment order x/y/name/valid and null cache initialization. copy reads current fields and allocates a new lexical BASE receiver on every call, including from a derived receiver. lastBuild and logicVar caches are never copied; source and retained prior copies are preserved. Source-valid int32 x/y, nullable String name, bool valid; references are opaque transport only. No noarg constructor, source defaults or full Java String reference identity are invented. trySet, outer LogicBlock, LogicBuild and live link lifecycle remain open.",
+      "java_method": "LogicBlock.LogicLink (required construction/field prerequisite)",
+      "java_expr": "public Building lastBuild;",
+      "godot_owner": "LogicBlock.LogicLink.lastBuild",
+      "godot_symbol": "source_logic_link_receiver.lastBuild",
+      "generated_owner": "LogicBlock.LogicLink.lastBuild",
+      "source_method_credit": 0
+    },
+    "source_logic_link_receiver.logicVar": {
+      "status": "source-backed",
+      "source_slice": "N3016",
+      "java_source": "core/src/mindustry/world/blocks/logic/LogicBlock.java",
+      "tests": [
+        "test_c08_logic_link_generated_copy"
+      ],
+      "runtime_proof": "/root/C08LogicLinkGeneratedCopyProof",
+      "rule": "Actual independent source-qualified static nested LogicLink. Required constructor(x,y,name,valid), source assignment order x/y/name/valid and null cache initialization. copy reads current fields and allocates a new lexical BASE receiver on every call, including from a derived receiver. lastBuild and logicVar caches are never copied; source and retained prior copies are preserved. Source-valid int32 x/y, nullable String name, bool valid; references are opaque transport only. No noarg constructor, source defaults or full Java String reference identity are invented. trySet, outer LogicBlock, LogicBuild and live link lifecycle remain open.",
+      "java_method": "LogicBlock.LogicLink (required construction/field prerequisite)",
+      "java_expr": "public @Nullable LVar logicVar;",
+      "godot_owner": "LogicBlock.LogicLink.logicVar",
+      "godot_symbol": "source_logic_link_receiver.logicVar",
+      "generated_owner": "LogicBlock.LogicLink.logicVar",
+      "source_method_credit": 0
+    },
+    "source_logic_link_constructor.required_arguments": {
+      "status": "source-backed",
+      "source_slice": "N3016",
+      "java_source": "core/src/mindustry/world/blocks/logic/LogicBlock.java",
+      "tests": [
+        "test_c08_logic_link_generated_copy"
+      ],
+      "runtime_proof": "/root/C08LogicLinkGeneratedCopyProof",
+      "rule": "Actual independent source-qualified static nested LogicLink. Required constructor(x,y,name,valid), source assignment order x/y/name/valid and null cache initialization. copy reads current fields and allocates a new lexical BASE receiver on every call, including from a derived receiver. lastBuild and logicVar caches are never copied; source and retained prior copies are preserved. Source-valid int32 x/y, nullable String name, bool valid; references are opaque transport only. No noarg constructor, source defaults or full Java String reference identity are invented. trySet, outer LogicBlock, LogicBuild and live link lifecycle remain open.",
+      "java_method": "LogicLink(int x, int y, String name, boolean valid)",
+      "java_expr": "public LogicLink(int x, int y, String name, boolean valid){",
+      "godot_owner": "LogicBlock.LogicLink._init",
+      "godot_symbol": "source_logic_link_constructor.required_arguments",
+      "source_method_credit": 0
+    },
+    "source_logic_link_constructor.inspection_binding": {
+      "status": "source-backed",
+      "source_slice": "N3016",
+      "java_source": "core/src/mindustry/world/blocks/logic/LogicBlock.java",
+      "tests": [
+        "test_c08_logic_link_generated_copy"
+      ],
+      "runtime_proof": "/root/C08LogicLinkGeneratedCopyProof",
+      "rule": "Exact LogicLink resource inspection uses explicit source-valid (0,0,null,false) arguments; not a Java default or live link naming/lifecycle. All existing allocation paths unchanged.",
+      "java_method": "LogicLink(int x, int y, String name, boolean valid)",
+      "java_expr": "public LogicLink(int x, int y, String name, boolean valid){",
+      "godot_owner": "SourceGeneratedClassRuntime._new_inspection_instance",
+      "godot_symbol": "source_logic_link_constructor.inspection_binding",
+      "source_method_credit": 0,
+      "generated_adapter": "SourceGeneratedClassRuntime._new_inspection_instance"
     }
   },
   "version": 1

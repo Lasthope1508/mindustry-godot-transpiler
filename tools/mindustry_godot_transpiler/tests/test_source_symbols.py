@@ -56,11 +56,12 @@ class SourceSymbolRegistryTests(unittest.TestCase):
         content_registry = source_ssot.load_json(ROOT / "godot-mindustry", "content_registry")
         self.assertEqual(content_registry["counts"]["blocks"], len(content_registry["blocks"]))
         emitted = source_ssot.load_json(ROOT / "godot-mindustry", "emitted_classes")
-        # 801 top-level source classes plus the independently emitted Java
-        # static nested Damage.Collided resource; source file counts stay 801.
-        self.assertEqual(emitted["emitted_file_count"], 802)
-        self.assertEqual(len(emitted["files"]), 802)
+        # 801 top-level source classes plus independent static nested
+        # Damage.Collided and LogicBlock.LogicLink; source files stay 801.
+        self.assertEqual(emitted["emitted_file_count"], 803)
+        self.assertEqual(len(emitted["files"]), 803)
         self.assertIn("mindustry/entities/Damage/Collided.gd", emitted["files"])
+        self.assertIn("mindustry/world/blocks/logic/LogicBlock/LogicLink.gd", emitted["files"])
         self.assertEqual(len(source_ssot.load_json(ROOT / "godot-mindustry", "port_report")["unsupported_features"]), 6986)
         self.assertIn("consumer_slices", source_ssot.registered_module_names(ROOT / "godot-mindustry"))
 

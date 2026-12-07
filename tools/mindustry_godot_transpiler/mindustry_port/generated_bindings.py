@@ -94,8 +94,23 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
             source_fields = {field['name']: field['type'] for field in constant('JAVA_FIELDS')}
             if set(source_fields) != set(actual_fields) or any(actual_fields[name] != {'float':'float','double':'float','int':'int','boolean':'bool'}.get(kind,'Variant') for name,kind in source_fields.items()):
                 raise ValueError('generated fields do not represent source field declarations')
-            if binding['implicit_noarg_constructor'] is not True or constant('JAVA_CONSTRUCTORS') != [] or re.search(r'^func _init\(', code, re.M):
-                raise ValueError('selected implicit source constructor mismatch')
+            if binding['implicit_noarg_constructor'] is True:
+                if constant('JAVA_CONSTRUCTORS') != [] or re.search(r'^func _init\(', code, re.M):
+                    raise ValueError('selected implicit source constructor mismatch')
+            elif binding['implicit_noarg_constructor'] is False:
+                constructor = binding['constructor']
+                constructors = constant('JAVA_CONSTRUCTORS')
+                if constructor['kind'] != 'required' or type(constructor['source_index']) is not int or constructor['source_index'] != 0 or len(constructors) != 1:
+                    raise ValueError('selected required source constructor mismatch')
+                parameters = constructors[0]['parameters']
+                if parameters != constructor['parameters']:
+                    raise ValueError('source constructor parameter signature mismatch')
+                primitive_types = {'boolean':'bool','int':'int','long':'int','float':'float','double':'float'}
+                signature = ', '.join(p['name'] + ': ' + primitive_types.get(p['type'], 'Variant') for p in parameters)
+                if len(re.findall(r'^func _init\(' + re.escape(signature) + r'\):$', code, re.M)) != 1:
+                    raise ValueError('required generated constructor has wrong names/types/defaults')
+            else:
+                raise ValueError('constructor allocation mode must be an explicit boolean')
             identity = (qualified, source_method['name'], index)
             if identity in identities:
                 raise ValueError('duplicate source-qualified generated method binding')

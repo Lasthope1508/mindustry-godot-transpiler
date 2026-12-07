@@ -16,6 +16,9 @@ static func _empty_load_state() -> Dictionary:
 	}
 
 static func _new_inspection_instance(script: Variant) -> Variant:
+	# Source-valid required constructor probe, not live logic-link allocation.
+	if script.resource_path == "res://src/generated/classes/mindustry/world/blocks/logic/LogicBlock/LogicLink.gd":
+		return script.new(0, 0, null, false)
 	# Registry/method inspection is not live LAssembler variable allocation.
 	# LVar has no Java noarg constructor. Null is an explicit nullable String
 	# probe value, not a Java default; retain its required-name constructor.
