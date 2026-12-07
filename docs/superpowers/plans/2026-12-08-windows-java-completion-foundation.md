@@ -47,6 +47,36 @@ consumes an inner result at a host test boundary; this is not Java catch/finally
 
 ## Required next steps before gameplay acceptance
 
+Checked-null prerequisite now has a separate local implementation:
+`JavaReferenceOperations.require_receiver` returns the same non-null receiver
+or a THROW carrying a fresh NullPointerException identity skeleton. Trusted
+Script ancestry represents NullPointerException → RuntimeException → Exception
+→ Throwable. `JavaExceptionIdentity` checks those resource identities and
+rejects a host object's forged JAVA_NAME. It is not a general Java instanceof
+implementation. The four skeletons do not implement Throwable constructors,
+messages, causes, stack traces, suppression or other JDK method behavior.
+
+An independent Java 17 null-field-read fixture records prethrow mutations and
+two-caller noncontinuation. All 13 shared native Java/Godot observations agree;
+Godot additionally checks normal completion retains the same receiver, for
+14 native flags total. Original missing-operation and missing-registration RED
+are retained. The exact JDK source artifact and four ancestry declaration hashes
+are registered in `java_null_reference.generated_compatibility`; no JDK method
+bodies were copied. Final affected test set (both foundation tests plus nine
+wiring modules) passes 34 tests / 250 subtests. Validators remain zero-error,
+including catalog and 113 JSON modules. This changes no gameplay, generated
+Mindustry class, source ledger or method total, and remains local pending GUI/MCP
+and final batch gate. The earlier carrier results above remain scoped to that
+earlier snapshot.
+
+Fresh unallocated LVar.set preflight on main `4146d4d55` found no exact method,
+unique first field-assignment body, or canonical registry owner; candidate
+register/test/proof files are absent. Its existing generated `set_14` is still
+the untouched null stub. Binding/lowering must preserve accepted N3014–N3017
+typed ABI and assertions; this preflight alone is not an N allocation or PASS.
+Actual SetI.run and SelectI.run call sites have been located in upstream
+LExecutor.java, but their generated caller lowering and acceptance remain open.
+
 1. Add source-backed Throwable identity and checked operation lowering at the
    exact null/array/remainder source evaluation points. No eager validation,
    native negative indexing, swallowed host error or mutation rollback.
