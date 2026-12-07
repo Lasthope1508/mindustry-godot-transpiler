@@ -14233,12 +14233,64 @@ func _init(x: int, y: int, name: Variant, valid: bool):
     return [(relative, text.rstrip() + '\n', entry)]
 
 
+def _set_i_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
+    """N3019 actual SetI allocation and source virtual caller, guarded before writes."""
+    tokens = [token.value for token in tokenize(str(java_file.get('_source_text', '')))]
+    digest = hashlib.sha256(json.dumps(tokens, separators=(',', ':')).encode()).hexdigest()
+    if digest != 'bdaffe80cec92c14739ba762e3ee4a4a4de8b81d6156615d26520ee0fe1bb53b':
+        raise ValueError('SetI route requires complete pinned enclosing source, interface, fields, constructors and body')
+    selected = [entry for entry in type_entry.get('inner_classes', []) if entry.get('name') == 'SetI']
+    if len(selected) != 1:
+        raise ValueError('SetI route requires exactly one actual static nested class')
+    inner = selected[0]
+    relative = Path('mindustry/logic/LExecutor/SetI.gd')
+    text = _script_text(java_file, inner)
+    position = text.index('const JAVA_PACKAGE :=')
+    text = text[:position] + ('const JAVA_QUALIFIED_NAME := "mindustry.logic.LExecutor.SetI"\n'
+                              'const JAVA_ENCLOSING_TYPE := "mindustry.logic.LExecutor"\n') + text[position:]
+    allocation = '''var from: Object = null
+var to: Object = null
+
+func _init(_args: Array = []):
+\tassert(_args.size() == 0 or _args.size() == 2, "SetI requires source zeroarg or two-reference constructor")
+\tif _args.size() == 2:
+\t\tassert(_args[0] == null or _args[0] is Object, "SetI.from requires nullable LVar")
+\t\tassert(_args[1] == null or _args[1] is Object, "SetI.to requires nullable LVar")
+\t\tself.from = _args[0]
+\t\tself.to = _args[1]
+
+'''
+    stub = 'func java_method_run_0(_args: Array = []) -> Variant:\n\treturn null\n'
+    if text.count(stub) != 1:
+        raise ValueError('SetI route requires exact source-indexed run wrapper')
+    body = '''func java_method_run_0(_args: Array = []) -> Variant:
+\tassert(_args.size() == 1, "SetI.run requires source exec argument, which its body does not read")
+\tvar _java_to_completion = load("res://src/runtime/JavaReferenceOperations.gd").require_receiver(to)
+\tif _java_to_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\treturn _java_to_completion
+\tif not to.constant:
+\t\tvar _java_set_completion = to.java_method_set_14([from])
+\t\tif _java_set_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\t\treturn _java_set_completion
+\t\tassert(_java_set_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.NORMAL_VOID, "SetI requires a participating source void override")
+\treturn load("res://src/runtime/JavaCompletion.gd").normal_void()
+'''
+    text = text.replace(stub, allocation + body, 1)
+    entry = _registry_entry(java_file, inner, relative)
+    entry.update(java_name='LExecutor.SetI', java_leaf_name='SetI',
+                 java_qualified_name='mindustry.logic.LExecutor.SetI',
+                 java_enclosing_type='mindustry.logic.LExecutor', java_static_nested=True)
+    return [(relative, text.rstrip() + '\n', entry)]
+
+
 def _selected_static_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
     """N3015: independent Java static-nested resource, without outer allocation.
 
     This positive route does not flatten arbitrary inner classes. The complete
     selected declaration is token-guarded before any selected resource write.
     """
+    if java_file.get('path') == 'mindustry/logic/LExecutor.java' and type_entry.get('name') == 'LExecutor':
+        return _set_i_nested_resources(java_file, type_entry)
     if java_file.get('path') == 'mindustry/world/blocks/logic/LogicBlock.java' and type_entry.get('name') == 'LogicBlock':
         return _logic_link_nested_resources(java_file, type_entry)
     if java_file.get('path') != 'mindustry/entities/Damage.java' or type_entry.get('name') != 'Damage':

@@ -109,3 +109,16 @@ SetI/SelectI/LExecutor integration and final batch mirror/full gate are pending.
 The carrier/null identity skeletons are prerequisites, not complete Throwable
 or Java exception behavior. No existing foundation or gameplay acceptance is
 expanded beyond the exact proof graph by these results.
+
+## N3019 actual source caller (2026-12-08)
+
+Actual generated LExecutor.SetI now calls the virtual N3018 LVar.set binding
+with explicit completion propagation. Its source constructor overloads and
+two fields are zero-credit prerequisites. Final native GUI/MCP80 cases/24 flags
+agree with an exact selected Java declaration oracle; errors0. Final changed
+binding/owner-sensitive/wiring72 tests/317 subtests and six validators/113 JSON
+modules pass. Earlier complete emitter/affected run658/294 also passed on the
+same emitter source. The selected caller graph is verified locally; outer
+LExecutor.runOnce/load and application lifecycle remain open. Both N3018 and
+N3019 remain in-progress/credit0 until final batch acceptance; no mirror/full
+gate or publication is claimed for this source. See the N3019 local report.

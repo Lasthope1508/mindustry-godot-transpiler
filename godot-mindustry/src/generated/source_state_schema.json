@@ -221042,7 +221042,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
           "java_expr": "ammoTypes.get(b.liquids.current())",
-          "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+          "rule": "The building's current liquid, b.liquids.current() \u00e2\u20ac\u201d the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
           "used_by": [
             "SourceConsumeState.source_cost_multiplier_for_block_state"
           ]
@@ -243364,7 +243364,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/production/Drill.java",
           "java_expr": "Item item = to == null ? null : to.drop();",
-          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope §2.6) -- this slice never ports it.",
+          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope \u00c2\u00a72.6) -- this slice never ports it.",
           "used_by": [
             "SourceBurstDrillBuildState.source_drill_draw_place_state"
           ]
@@ -260906,7 +260906,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
           "java_expr": "public double sense(LAccess sensor){",
-          "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+          "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u00e2\u20ac\u201d a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
           "used_by": [
             "SourceTurretBuildState.source_turret_power_graph_last_values_stamp_state"
           ]
@@ -274330,6 +274330,36 @@
       "runtime_proof": "/root/C08ScriptsHasErroredProof",
       "rule": "Source-backed Scripts.hasErrored() state from Scripts.java."
     },
+    "source_l_executor_set_i_receiver": {
+      "status": "active",
+      "owner": "LExecutor.SetI.java_method_run_0",
+      "source_slice": "N3019",
+      "storage": "actual generated nested receiver properties",
+      "keys": {
+        "from": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/logic/LExecutor.java",
+          "java_expr": "public LVar from, to;",
+          "rule": "Same nullable LVar reference; Java fresh default null.",
+          "used_by": [
+            "LExecutor.SetI.java_method_run_0"
+          ]
+        },
+        "to": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/logic/LExecutor.java",
+          "java_expr": "public LVar from, to;",
+          "rule": "Same nullable LVar reference; Java fresh default null.",
+          "used_by": [
+            "LExecutor.SetI.java_method_run_0"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
+      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance."
+    },
     "source_type_io_read_vec2_vec2_state_input": {
       "status": "active",
       "owner": "SourceTypeIOState.source_type_io_read_vec2_vec2_state",
@@ -281941,7 +281971,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
           "java_expr": "sector.hasBase()",
-          "rule": "Whether the sector itself has a base (PlanetGenerator.java:56, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 §4).",
+          "rule": "Whether the sector itself has a base (PlanetGenerator.java:56, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 \u00c2\u00a74).",
           "used_by": [
             "SourcePlanetGeneratorState.source_planet_generator_allow_landing_state"
           ]
@@ -281999,7 +282029,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
           "java_expr": "sector.hasBase()",
-          "rule": "Whether the sector itself has a base (SerpuloPlanetGenerator.java:97, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 §4).",
+          "rule": "Whether the sector itself has a base (SerpuloPlanetGenerator.java:97, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 \u00c2\u00a74).",
           "used_by": [
             "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_landing_state"
           ]
