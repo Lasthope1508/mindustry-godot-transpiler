@@ -272024,6 +272024,120 @@
       },
       "runtime_proof": "/root/C08PayloadStackToStringProof",
       "rule": "Source-backed PayloadStack.toString() state from PayloadStack.java."
+    },
+    "source_packet_allow_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_packet_allow_state",
+      "source_slice": "N2602",
+      "keys": {
+        "allow": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packet.java",
+          "java_expr": "        return true;",
+          "rule": "Whether the packet may be handled (Packet.java:25-27, `return true;`): the constant true -- a real bool (TYPE_BOOL), not int 1. The `server` parameter is never read by the body.",
+          "used_by": [
+            "SourceNetState.source_packet_allow_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PacketAllowProof",
+      "rule": "Source-backed Packet.allow(boolean) state from Packet.java."
+    },
+    "source_packet_get_priority_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_packet_get_priority_state",
+      "source_slice": "N2602",
+      "keys": {
+        "priority": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packet.java",
+          "java_expr": "        return priorityNormal;",
+          "rule": "The packet handling priority (Packet.java:35-37, `return priorityNormal;`): the constant priorityNormal = 1 (Packet.java:18) -- a real int (TYPE_INT), not a float.",
+          "used_by": [
+            "SourceNetState.source_packet_get_priority_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PacketGetPriorityProof",
+      "rule": "Source-backed Packet.getPriority() state from Packet.java."
+    },
+    "source_streamable_get_priority_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_streamable_get_priority_state",
+      "source_slice": "N2602",
+      "keys": {
+        "priority": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "        return priorityHigh;",
+          "rule": "The streamable handling priority (Streamable.java:13-15, `return priorityHigh;`): the constant priorityHigh = 2 (Packet.java:20) -- a real int (TYPE_INT), not a float. Overrides the Packet base value priorityNormal = 1.",
+          "used_by": [
+            "SourceNetState.source_streamable_get_priority_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StreamableGetPriorityProof",
+      "rule": "Source-backed Streamable.getPriority() state from Streamable.java."
+    },
+    "source_streamable_allow_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_streamable_allow_state",
+      "source_slice": "N2602",
+      "keys": {
+        "server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "    public boolean allow(boolean server){",
+          "rule": "The handler-side flag (Streamable.java:18, the `server` parameter of allow(boolean)): a real bool -- true when the receiving side is the server. The body negates it, so the frame carries the actual value, never a precomputed result.",
+          "used_by": [
+            "SourceNetState.source_streamable_allow_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StreamableAllowProof",
+      "rule": "Source-backed Streamable.allow(boolean) state from Streamable.java."
+    },
+    "source_streamable_allow_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_streamable_allow_state",
+      "source_slice": "N2602",
+      "keys": {
+        "allow": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "        return !server;",
+          "rule": "Whether the streamable may be handled (Streamable.java:18-20, `return !server;`): the negation of the server flag -- a real bool (TYPE_BOOL), not int 1/0.",
+          "used_by": [
+            "SourceNetState.source_streamable_allow_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StreamableAllowProof",
+      "rule": "Source-backed Streamable.allow(boolean) state from Streamable.java."
+    },
+    "source_streamable_incremental_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_streamable_incremental_state",
+      "source_slice": "N2602",
+      "keys": {
+        "incremental": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "        return false;",
+          "rule": "Whether the stream is handled incrementally as it is received (Streamable.java:23-25, `return false;`): the constant false -- a real bool (TYPE_BOOL), not int 0.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StreamableIncrementalProof",
+      "rule": "Source-backed Streamable.incremental() state from Streamable.java."
     }
   },
   "version": 1

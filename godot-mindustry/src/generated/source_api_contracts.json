@@ -88336,6 +88336,150 @@
       ],
       "runtime_proof": "/root/C08ItemStackToStringProof; /root/C08LiquidStackToStringProof; /root/C08PayloadStackToStringProof",
       "rule": "Source-backed ItemStack.toString()/LiquidStack.toString()/PayloadStack.toString() state from ItemStack.java, LiquidStack.java and PayloadStack.java (N2601 bundled)."
+    },
+    "SourceNetState.source_packet_allow_state": {
+      "status": "active",
+      "source_slice": "N2602",
+      "java_source": "core/src/mindustry/net/Packet.java",
+      "source_method": "Packet.allow(boolean)",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "allow"
+      ],
+      "tests": [
+        "test_c08_packet_allow_registration",
+        "test_all_c08_packet_allow_input_evidence_is_exact",
+        "test_packet_allow_state",
+        "test_reference_graph_and_actual_c08_packet_allow"
+      ],
+      "runtime_proof": "/root/C08PacketAllowProof",
+      "rule": "Source-backed Packet.allow(boolean) state from Packet.java."
+    },
+    "SourceNetState.source_packet_get_priority_state": {
+      "status": "active",
+      "source_slice": "N2602",
+      "java_source": "core/src/mindustry/net/Packet.java",
+      "source_method": "Packet.getPriority()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "priority"
+      ],
+      "tests": [
+        "test_c08_packet_get_priority_registration",
+        "test_all_c08_packet_get_priority_input_evidence_is_exact",
+        "test_packet_get_priority_state",
+        "test_reference_graph_and_actual_c08_packet_get_priority"
+      ],
+      "runtime_proof": "/root/C08PacketGetPriorityProof",
+      "rule": "Source-backed Packet.getPriority() state from Packet.java."
+    },
+    "SourceNetState.source_streamable_get_priority_state": {
+      "status": "active",
+      "source_slice": "N2602",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "source_method": "Streamable.getPriority()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "priority"
+      ],
+      "tests": [
+        "test_c08_streamable_get_priority_registration",
+        "test_all_c08_streamable_get_priority_input_evidence_is_exact",
+        "test_streamable_get_priority_state",
+        "test_reference_graph_and_actual_c08_streamable_get_priority"
+      ],
+      "runtime_proof": "/root/C08StreamableGetPriorityProof",
+      "rule": "Source-backed Streamable.getPriority() state from Streamable.java."
+    },
+    "SourceNetState.source_streamable_allow_state": {
+      "status": "active",
+      "source_slice": "N2602",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "source_method": "Streamable.allow(boolean)",
+      "params": [
+        {
+          "name": "server",
+          "type": "bool",
+          "schema": "source_streamable_allow_state_input.server"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "allow"
+      ],
+      "tests": [
+        "test_c08_streamable_allow_registration",
+        "test_all_c08_streamable_allow_input_evidence_is_exact",
+        "test_streamable_allow_state",
+        "test_reference_graph_and_actual_c08_streamable_allow"
+      ],
+      "runtime_proof": "/root/C08StreamableAllowProof",
+      "rule": "Source-backed Streamable.allow(boolean) state from Streamable.java."
+    },
+    "SourceNetState.source_streamable_incremental_state": {
+      "status": "active",
+      "source_slice": "N2602",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "source_method": "Streamable.incremental()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "incremental"
+      ],
+      "tests": [
+        "test_c08_streamable_incremental_registration",
+        "test_all_c08_streamable_incremental_input_evidence_is_exact",
+        "test_streamable_incremental_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalProof",
+      "rule": "Source-backed Streamable.incremental() state from Streamable.java."
+    },
+    "SourceNetState.source_packet_allow_state; SourceNetState.source_packet_get_priority_state; SourceNetState.source_streamable_get_priority_state; SourceNetState.source_streamable_allow_state; SourceNetState.source_streamable_incremental_state": {
+      "status": "active",
+      "source_slice": "N2602",
+      "java_source": "core/src/mindustry/net/Packet.java; core/src/mindustry/net/Streamable.java",
+      "source_method": "Packet.allow(boolean); Packet.getPriority(); Streamable.getPriority(); Streamable.allow(boolean); Streamable.incremental()",
+      "params": [
+        {
+          "name": "server",
+          "type": "bool",
+          "schema": "source_streamable_allow_state_input.server"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "allow",
+        "priority",
+        "incremental"
+      ],
+      "tests": [
+        "test_c08_packet_allow_registration",
+        "test_all_c08_packet_allow_input_evidence_is_exact",
+        "test_packet_allow_state",
+        "test_reference_graph_and_actual_c08_packet_allow",
+        "test_c08_packet_get_priority_registration",
+        "test_all_c08_packet_get_priority_input_evidence_is_exact",
+        "test_packet_get_priority_state",
+        "test_reference_graph_and_actual_c08_packet_get_priority",
+        "test_c08_streamable_get_priority_registration",
+        "test_all_c08_streamable_get_priority_input_evidence_is_exact",
+        "test_streamable_get_priority_state",
+        "test_reference_graph_and_actual_c08_streamable_get_priority",
+        "test_c08_streamable_allow_registration",
+        "test_all_c08_streamable_allow_input_evidence_is_exact",
+        "test_streamable_allow_state",
+        "test_reference_graph_and_actual_c08_streamable_allow",
+        "test_c08_streamable_incremental_registration",
+        "test_all_c08_streamable_incremental_input_evidence_is_exact",
+        "test_streamable_incremental_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental"
+      ],
+      "runtime_proof": "/root/C08PacketAllowProof; /root/C08PacketGetPriorityProof; /root/C08StreamableGetPriorityProof; /root/C08StreamableAllowProof; /root/C08StreamableIncrementalProof",
+      "rule": "Source-backed Packet.allow(boolean)/Packet.getPriority()/Streamable.getPriority()/Streamable.allow(boolean)/Streamable.incremental() state from Packet.java and Streamable.java (N2602 bundled)."
     }
   },
   "policy": {

@@ -199110,6 +199110,102 @@
         "test_reference_graph_and_actual_c08_payload_stack_to_string"
       ],
       "runtime_proof": "/root/C08PayloadStackToStringProof"
+    },
+    "source_packet_allow_state_result.allow": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packet_allow_state",
+      "godot_symbol": "source_packet_allow_state_result.allow",
+      "java_source": "core/src/mindustry/net/Packet.java",
+      "java_method": "Packet.allow(boolean)",
+      "java_expr": "        return true;",
+      "rule": "Whether the packet may be handled (Packet.java:25-27, `return true;`): the constant true -- a real bool (TYPE_BOOL), not int 1. The `server` parameter is never read by the body.",
+      "tests": [
+        "test_c08_packet_allow_registration",
+        "test_all_c08_packet_allow_input_evidence_is_exact",
+        "test_packet_allow_state",
+        "test_reference_graph_and_actual_c08_packet_allow"
+      ],
+      "runtime_proof": "/root/C08PacketAllowProof"
+    },
+    "source_packet_get_priority_state_result.priority": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packet_get_priority_state",
+      "godot_symbol": "source_packet_get_priority_state_result.priority",
+      "java_source": "core/src/mindustry/net/Packet.java",
+      "java_method": "Packet.getPriority()",
+      "java_expr": "        return priorityNormal;",
+      "rule": "The packet handling priority (Packet.java:35-37, `return priorityNormal;`): the constant priorityNormal = 1 (Packet.java:18) -- a real int (TYPE_INT), not a float.",
+      "tests": [
+        "test_c08_packet_get_priority_registration",
+        "test_all_c08_packet_get_priority_input_evidence_is_exact",
+        "test_packet_get_priority_state",
+        "test_reference_graph_and_actual_c08_packet_get_priority"
+      ],
+      "runtime_proof": "/root/C08PacketGetPriorityProof"
+    },
+    "source_streamable_get_priority_state_result.priority": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_get_priority_state",
+      "godot_symbol": "source_streamable_get_priority_state_result.priority",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.getPriority()",
+      "java_expr": "        return priorityHigh;",
+      "rule": "The streamable handling priority (Streamable.java:13-15, `return priorityHigh;`): the constant priorityHigh = 2 (Packet.java:20) -- a real int (TYPE_INT), not a float. Overrides the Packet base value priorityNormal = 1.",
+      "tests": [
+        "test_c08_streamable_get_priority_registration",
+        "test_all_c08_streamable_get_priority_input_evidence_is_exact",
+        "test_streamable_get_priority_state",
+        "test_reference_graph_and_actual_c08_streamable_get_priority"
+      ],
+      "runtime_proof": "/root/C08StreamableGetPriorityProof"
+    },
+    "source_streamable_allow_state_input.server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_allow_state",
+      "godot_symbol": "source_streamable_allow_state_input.server",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.allow(boolean)",
+      "java_expr": "    public boolean allow(boolean server){",
+      "rule": "The handler-side flag (Streamable.java:18, the `server` parameter of allow(boolean)): a real bool -- true when the receiving side is the server. The body negates it, so the frame carries the actual value, never a precomputed result.",
+      "tests": [
+        "test_c08_streamable_allow_registration",
+        "test_all_c08_streamable_allow_input_evidence_is_exact",
+        "test_streamable_allow_state",
+        "test_reference_graph_and_actual_c08_streamable_allow"
+      ],
+      "runtime_proof": "/root/C08StreamableAllowProof"
+    },
+    "source_streamable_allow_state_result.allow": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_allow_state",
+      "godot_symbol": "source_streamable_allow_state_result.allow",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.allow(boolean)",
+      "java_expr": "        return !server;",
+      "rule": "Whether the streamable may be handled (Streamable.java:18-20, `return !server;`): the negation of the server flag -- a real bool (TYPE_BOOL), not int 1/0.",
+      "tests": [
+        "test_c08_streamable_allow_registration",
+        "test_all_c08_streamable_allow_input_evidence_is_exact",
+        "test_streamable_allow_state",
+        "test_reference_graph_and_actual_c08_streamable_allow"
+      ],
+      "runtime_proof": "/root/C08StreamableAllowProof"
+    },
+    "source_streamable_incremental_state_result.incremental": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_state",
+      "godot_symbol": "source_streamable_incremental_state_result.incremental",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.incremental()",
+      "java_expr": "        return false;",
+      "rule": "Whether the stream is handled incrementally as it is received (Streamable.java:23-25, `return false;`): the constant false -- a real bool (TYPE_BOOL), not int 0.",
+      "tests": [
+        "test_c08_streamable_incremental_registration",
+        "test_all_c08_streamable_incremental_input_evidence_is_exact",
+        "test_streamable_incremental_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalProof"
     }
   },
   "version": 1
