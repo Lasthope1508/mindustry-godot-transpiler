@@ -1,6 +1,6 @@
 # N3014: actual LVar receiver and object/number transitions
 
-Status: frozen implementation, native proof and full gate PASS; publication pending.
+Status: original slice native/full gate PASS; final integrated batch also PASS. See [integrated batch acceptance](2026-12-07-windows-n3014-n3016-final-batch.md); the historical gate below retains its original snapshot.
 Base: `e19f8e5346e6304916377f97e429de99c402e06d`.
 Upstream: `2bdedfed25932ebf11330d3584092c50e2e26d96`,
 `core/src/mindustry/logic/LVar.java`.
@@ -84,4 +84,4 @@ Frozen-context hashes describe raw tested Windows worktree bytes. The summary
 also records staged Git hashes for the12 selected source/fixture files: seven
 have only Git CRLF-to-LF normalization; all remaining selected bytes match.
 This is an export-byte audit, not another test run or a claim about a later
-integrated batch tree. Publication remains pending its final batch gate.
+integrated batch tree. That later tree is verified separately in the [integrated batch acceptance](2026-12-07-windows-n3014-n3016-final-batch.md).

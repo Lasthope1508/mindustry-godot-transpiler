@@ -1,6 +1,6 @@
 # N3016 — required LogicLink constructor and lexical-base copy
 
-Local slice acceptance passed above `84838074151fb6ccce300da2d02e97377f146b0c`. **Final integrated batch mirror/full gate and publication remain pending.** No previous full gate is claimed for this changed tree.
+Local slice acceptance passed above `84838074151fb6ccce300da2d02e97377f146b0c`. **Final integrated mirror/full gate PASS; see [integrated batch acceptance](2026-12-07-windows-n3014-n3016-final-batch.md) for the exact tested SHA and evidence.** No previous full gate is claimed for this changed tree.
 
 Source: LogicBlock.java:219–254 at upstream `2bdedfed25932ebf11330d3584092c50e2e26d96`. Only `LogicBlock.LogicLink.copy()` earns one method credit. Six fields, its required four-argument constructor and the narrow inspection adapter earn zero additional credit.
 
@@ -20,4 +20,4 @@ Independent source review found no selected-method semantic blocker and prompted
 
 trySet, outer LogicBlock/LogicBuild and live logic-link lifecycle remain open. Reference markers are opaque transport, not Building/LVar construction; String contents/nullness are tested without a Java String reference-identity claim. Only source-valid primitive/reference domains are claimed, without arbitrary external GDScript write enforcement or general Java class initialization. Complete LogicBlock source token drift fails closed. Actual Linux OR Windows proof suffices.
 
-This is the third local slice in the N3014–N3016 Windows batch. Run mirror and a complete matching full gate on the final integrated tree before push/own PR. Evidence under `evidence/2026-12-07-c08-logic-link-generated-copy/` includes raw RED/GREEN, fresh GUI/MCP transcript, selected source hashes and canonical additions. Large unchanged context/canonical files use pinned Git-base/delta/hash references; the selected manifest is not a full batch source freeze. Raw Windows and normalized Git source digests are distinguished.
+This is the third slice in the N3014–N3016 Windows batch. Its final integrated mirror and complete matching full gate passed; see [integrated batch acceptance](2026-12-07-windows-n3014-n3016-final-batch.md). Evidence under `evidence/2026-12-07-c08-logic-link-generated-copy/` includes raw RED/GREEN, fresh GUI/MCP transcript, selected source hashes and canonical additions. Large unchanged context/canonical files use pinned Git-base/delta/hash references; the selected manifest is not a full batch source freeze. Raw Windows and normalized Git source digests are distinguished.

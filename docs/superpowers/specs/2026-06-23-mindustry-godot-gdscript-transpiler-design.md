@@ -14,16 +14,16 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 2053 |
-| Done | 2053 |
+| Canonical slice ledger entries | 2058 |
+| Done | 2058 |
 | Not done | 0 |
 | Blocked | 0 |
 
 ## Migration Checklist
 
-- [x] N3016 (LOCAL; final batch gate/publication pending): Required-constructor actual LogicLink.copy, lexical base from derived, current fields/fresh cache omission. GUI/MCP21, targeted+wiring658, wiring32/250 and six validators PASS. Physical803/source801; trySet/live lifecycle open. See `../reports/2026-12-07-c08-logic-link-generated-copy.md`.
+- [x] N3016 (integrated batch full7841 PASS): Required-constructor actual LogicLink.copy, lexical base from derived, current fields/fresh cache omission. GUI/MCP21, targeted+wiring658, wiring32/250 and six validators PASS. Physical803/source801; trySet/live lifecycle open. See `../reports/2026-12-07-c08-logic-link-generated-copy.md`.
 
-- [x] N3015 (LOCAL; final batch gate/publication pending): Actual source-qualified Damage.Collided set/reset, implicit noarg/fields0credit; GUI/MCP73+44, targeted+wiring653, counted wiring32/250 and six validators PASS. Physical resources802, source Java files801; pooling/live callers remain open. See `../reports/2026-12-07-c08-damage-collided-generated-receiver.md`.
+- [x] N3015 (integrated batch full7841 PASS): Actual source-qualified Damage.Collided set/reset, implicit noarg/fields0credit; GUI/MCP73+44, targeted+wiring653, counted wiring32/250 and six validators PASS. Physical resources802, source Java files801; pooling/live callers remain open. See `../reports/2026-12-07-c08-damage-collided-generated-receiver.md`.
 
 - [x] N3014: Actual generated LVar fields/constructors and nine object/number state-machine methods, binary64/null/static/virtual semantics. GUI/MCP49, targeted642, wiring32/250/six validators and full7735 PASS; unchanged4767-source freeze. Required-name inspection allocation is source-valid; eight methods/live lifecycle remain open. See `../reports/2026-12-07-c08-lvar-generated-receiver.md`.
 
