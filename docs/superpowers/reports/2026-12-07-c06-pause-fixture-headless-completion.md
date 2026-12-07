@@ -1,0 +1,15 @@
+# C06 pause proof completion fixture
+
+The N3014–N3016 final-batch gate on `a826d71203d24de9c485699608a5c3a574e18797` stopped after 300 tests with zero failures and one error: `C06PauseProof` exceeded its 180-second subprocess budget. This is retained RED, not an accepted baseline or a completed gate.
+
+A separate unchanged test reproduced the timeout while capturing all 51 proof values as true and empty stderr. A diagnostic copy outside the repository added timing prints only; removing those prints reconstructs the original source exactly. That copy completed its assertions at 213.04 seconds and exited with code zero at 215.54 seconds. Its actual Godot 4.6.2 command-line array omitted the engine's `--headless` flag, so the original argument-based explicit quit guard was false. The measured workload itself also exceeded 180 seconds; the guard defect alone does not explain all elapsed time.
+
+The repair changes only the proof's quit guard to `DisplayServer.get_name() == "headless"` and its Python harness resource budget to 300 seconds. Every assertion, expected value, setup operation and tick count remains unchanged, including all 900 unpaused simulation ticks. Exact source reconstruction and unchanged Python assertion AST are recorded. The larger bounded host-time budget does not bypass behavior, exit-code, proof-payload or error assertions. No gameplay, SSOT, ledger, source-method credit or other fixture changes.
+
+Affected and neighboring modules pass eight tests with zero failures/errors/skips. The repaired pause proof passes 51/51 values with native exit zero in 216.89 seconds; the unchanged power-consumption neighbor passes 29/29 in 172.38 seconds under its original 180-second budget. Engine: `4.6.2.stable.official.71f334935`.
+
+Actual native GUI verification also passes all 51 values. The command uses the non-console engine without `--headless`; a visible window is verified against the exact owned PID. A real MCP client inspects the running proof tree, confirms the named scene and calls its `is_inside_tree` method. The initial fresh stdout payload agrees with the fresh proof file, runtime errors are empty, and only the owned process is stopped; port 7777 is then free. Compiler warnings remain recorded separately. The MCP `run_project` wrapper adds `--headless`; that wrapper launch is not classified as GUI evidence. No second 900-tick invocation is claimed for the GUI inspection.
+
+Raw RED, timing instrumentation, assertion-preservation evidence, targeted native results and GUI/MCP transcript are archived under `evidence/2026-12-07-c06-pause-fixture-headless-completion/`. The archived source manifest identifies the tested base plus the exact two-line fixture patch.
+
+The complete integrated batch gate and publication remain pending. Because fixture source changed and main advanced to `c772d08ee7f2f409efde9138c6eb4bf237321f9e`, preserve the original failed attempt, integrate main without discarding either line's changes, then freeze and validate the final tree anew. Earlier partial gate results are not a passing full gate for this changed tree.

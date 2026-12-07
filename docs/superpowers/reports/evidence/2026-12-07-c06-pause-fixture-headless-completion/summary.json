@@ -1,0 +1,36 @@
+{
+  "base": "a826d71203d24de9c485699608a5c3a574e18797",
+  "source_patch_sha256": "f80777de6c21c50c2b69d02a508122b227ff281e379a56930920dc5daaebc225",
+  "source_hashes": {
+    "godot-mindustry/tools/runtime_proofs/C06PauseProof.gd": "60ec303176e3f7252c977f80e5c3f273b276e3e5fed73bbe5632df2bb5a1e672",
+    "tools/mindustry_godot_transpiler/tests/test_c06_pause_gate.py": "2f1cc4d1a36bb41d5f9f0880c4a9c4c6ce15d70a5d1fa1488ac505aab48da9b7"
+  },
+  "targeted": {
+    "status": "PASS",
+    "tests": 8,
+    "failures": [],
+    "errors": [],
+    "skipped": [],
+    "seconds": 391.5915217399597,
+    "engine_calls": 2,
+    "complete_gate": false
+  },
+  "native_GUI": {
+    "flags": 51,
+    "visible_windows": [
+      {
+        "handle": 1178608432,
+        "title": "Mindustry Godot Port (DEBUG)",
+        "visible": true
+      }
+    ],
+    "runtime_errors": [],
+    "owned_process_stopped": true,
+    "mcp_runtime_inspected": true
+  },
+  "initial_gate": "RED at300 tests, one timeout; preserved and NOT baseline exemption",
+  "final_integrated_batch_gate": "PENDING after fixture commit and latest main integration",
+  "source_method_credit": 0,
+  "archive_sha256": "af2a0b3deaa0d680eff77221b74a664847d066e08d200213d6f810315b91df20",
+  "archive_bytes": 35761
+}
