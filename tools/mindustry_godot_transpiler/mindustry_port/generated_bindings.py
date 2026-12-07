@@ -1,0 +1,121 @@
+"""Positive source/ABI linkage for explicitly declared generated receivers.
+
+This validates emitted syntax and metadata, not Godot parseability or behavior.
+Actual reflection and per-method runtime proof are separate acceptance gates.
+Historical generated_owner records without generated_binding gain no claim.
+"""
+import json
+import re
+from pathlib import Path
+
+
+def _code_without_strings_or_comments(text: str) -> str:
+    # Preserve line layout and indentation, but never discover a declaration
+    # inside a quoted string (including multiline strings) or a comment.
+    pattern = r'"""[\s\S]*?"""|\x27\x27\x27[\s\S]*?\x27\x27\x27|"(?:\\.|[^"\\\n])*"|\x27(?:\\.|[^\x27\\\n])*\x27|#[^\n]*'
+    return re.sub(pattern, lambda match: ''.join('\n' if c == '\n' else ' ' for c in match.group()), text)
+
+
+def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
+    root = Path(godot_root).resolve()
+    errors = []
+    identities = set()
+    validated = 0
+    for symbol, record in registry.get('symbols', {}).items():
+        if not isinstance(record, dict) or 'generated_binding' not in record:
+            continue
+        try:
+            binding = record['generated_binding']
+            if not isinstance(binding, dict):
+                raise ValueError('generated_binding must be an object')
+            resource = binding['resource']
+            if not isinstance(resource, str) or not resource.startswith('res://src/generated/classes/') or '\\' in resource:
+                raise ValueError('binding requires a canonical generated resource path')
+            relative = resource.removeprefix('res://')
+            if '..' in Path(relative).parts:
+                raise ValueError('resource path cannot escape the project')
+            path = (root / relative).resolve()
+            if not path.is_relative_to(root):
+                raise ValueError('resource resolves outside the project')
+            text = path.read_text(encoding='utf8')
+            code = _code_without_strings_or_comments(text)
+            def constant(name):
+                if len(re.findall(r'^const ' + re.escape(name) + r' := ', code, re.M)) != 1:
+                    raise ValueError('source identity constant is not a top-level declaration: ' + name)
+                lines = re.findall(r'^const ' + re.escape(name) + r' := (.*)$', text, re.M)
+                if len(lines) != 1:
+                    raise ValueError('missing or duplicate source identity constant: ' + name)
+                # Constants are canonical one-line JSON emitted by this tool.
+                return json.loads(lines[0])
+            qualified = constant('JAVA_QUALIFIED_NAME')
+            enclosing = constant('JAVA_ENCLOSING_TYPE')
+            if not isinstance(qualified, str) or not isinstance(enclosing, str):
+                raise ValueError('Java qualified/enclosing identity must be strings')
+            if qualified != binding['java_qualified_name'] or enclosing != binding['java_enclosing_type']:
+                raise ValueError('qualified/enclosing Java source identity mismatch')
+            if not enclosing.startswith(constant('JAVA_PACKAGE') + '.') or qualified != enclosing + '.' + constant('JAVA_NAME'):
+                raise ValueError('nested Java leaf/package identity mismatch')
+            index = binding['source_index']
+            methods = constant('JAVA_METHODS')
+            if type(index) is not int or not 0 <= index < len(methods):
+                raise ValueError('source method index out of range')
+            source_method = methods[index]
+            if source_method['name'] != binding['source_method']:
+                raise ValueError('source method name/index mismatch')
+            if source_method['parameters'] != binding['source_params']:
+                raise ValueError('source parameter signature mismatch')
+            source_return = source_method.get('return_type') or 'void'
+            if source_return != binding['source_return_type']:
+                raise ValueError('source return signature mismatch')
+            method = binding['method']
+            if method != 'java_method_' + source_method['name'] + '_' + str(index):
+                raise ValueError('source wrapper identity mismatch')
+            owner = qualified.removeprefix(constant('JAVA_PACKAGE') + '.') + '.' + method
+            if record.get('godot_owner') != owner or record.get('generated_owner') != owner:
+                raise ValueError('canonical/generated owner is disconnected from the source-qualified wrapper')
+            static = 'static' in source_method.get('modifiers', [])
+            if binding['static'] is not static:
+                raise ValueError('static/instance source signature mismatch')
+            result = binding['return_type']
+            expected_result = {'void': 'void', 'boolean': 'bool', 'float': 'float', 'double': 'float', 'int': 'int', 'long': 'int'}.get(source_return, 'Variant')
+            if result != expected_result:
+                raise ValueError('generated return ABI does not represent source return')
+            prefix = 'static ' if static else ''
+            declaration = prefix + 'func ' + method + '(_args: Array = []) -> ' + result + ':'
+            if len(re.findall(r'^' + re.escape(declaration) + r'$', code, re.M)) != 1:
+                raise ValueError('missing or mismatched top-level generated method signature')
+            body = re.search(r'^' + re.escape(declaration) + r'\n((?:[\t ].*\n|\n)*)', code, re.M)
+            if body is None or body.group(1).strip() in ('', 'return null', 'pass'):
+                raise ValueError('selected generated method remains an unimplemented stub')
+            expected_fields = binding['fields']
+            actual_fields = dict(re.findall(r'^var (\w+): (\w+) = ', code, re.M))
+            if expected_fields != actual_fields:
+                raise ValueError('generated source field ABI mismatch')
+            source_fields = {field['name']: field['type'] for field in constant('JAVA_FIELDS')}
+            if set(source_fields) != set(actual_fields) or any(actual_fields[name] != {'float':'float','double':'float','int':'int','boolean':'bool'}.get(kind,'Variant') for name,kind in source_fields.items()):
+                raise ValueError('generated fields do not represent source field declarations')
+            if binding['implicit_noarg_constructor'] is True:
+                if constant('JAVA_CONSTRUCTORS') != [] or re.search(r'^func _init\(', code, re.M):
+                    raise ValueError('selected implicit source constructor mismatch')
+            elif binding['implicit_noarg_constructor'] is False:
+                constructor = binding['constructor']
+                constructors = constant('JAVA_CONSTRUCTORS')
+                if constructor['kind'] != 'required' or type(constructor['source_index']) is not int or constructor['source_index'] != 0 or len(constructors) != 1:
+                    raise ValueError('selected required source constructor mismatch')
+                parameters = constructors[0]['parameters']
+                if parameters != constructor['parameters']:
+                    raise ValueError('source constructor parameter signature mismatch')
+                primitive_types = {'boolean':'bool','int':'int','long':'int','float':'float','double':'float'}
+                signature = ', '.join(p['name'] + ': ' + primitive_types.get(p['type'], 'Variant') for p in parameters)
+                if len(re.findall(r'^func _init\(' + re.escape(signature) + r'\):$', code, re.M)) != 1:
+                    raise ValueError('required generated constructor has wrong names/types/defaults')
+            else:
+                raise ValueError('constructor allocation mode must be an explicit boolean')
+            identity = (qualified, source_method['name'], index)
+            if identity in identities:
+                raise ValueError('duplicate source-qualified generated method binding')
+            identities.add(identity)
+            validated += 1
+        except (KeyError, TypeError, ValueError, OSError, IndexError) as error:
+            errors.append(f'symbol {symbol}: {error}')
+    return {'errors': errors, 'validated_methods': validated}

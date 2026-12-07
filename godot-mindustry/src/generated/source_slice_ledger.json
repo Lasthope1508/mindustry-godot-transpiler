@@ -127077,6 +127077,213 @@
         "UnlockableContent.logicVisible() has no inputs (zero params): no input schema is registered (the N2486/N2422 precedent -- an empty keys object fails state-schema validation). The single result symbol is logic_visible, a real bool (TYPE_BOOL), not int 0/1."
       ]
     },
+    "N3014": {
+      "status": "done",
+      "java_source": "core/src/mindustry/logic/LVar.java",
+      "java_class": "mindustry.logic.LVar",
+      "java_method": "LVar.obj()/LVar.bool()/LVar.num()/LVar.numOrNan()/LVar.setbool(boolean value)/LVar.setnum(double value)/LVar.setobj(Object value)/LVar.setconst(Object value)/LVar.invalid(double d)",
+      "godot_owner": "LVar.java_method_setnum_11",
+      "generated_owners": [
+        "LVar.java_method_obj_1",
+        "LVar.java_method_bool_3",
+        "LVar.java_method_num_4",
+        "LVar.java_method_numOrNan_5",
+        "LVar.java_method_setbool_10",
+        "LVar.java_method_setnum_11",
+        "LVar.java_method_setobj_12",
+        "LVar.java_method_setconst_13",
+        "LVar.java_method_invalid_15"
+      ],
+      "generated_fields": [
+        "name",
+        "id",
+        "isobj",
+        "constant",
+        "objval",
+        "numval",
+        "syncTime"
+      ],
+      "constructor_overloads": 3,
+      "source_method_credit": 9,
+      "prerequisite_method_credit": 0,
+      "exact_exprs": [
+        "public final String name;",
+        "public int id;",
+        "public boolean isobj, constant;",
+        "public Object objval;",
+        "public double numval;",
+        "public long syncTime;",
+        "public LVar(String name){",
+        "this(name, -1);",
+        "public LVar(String name, int id){",
+        "this(name, id, false);",
+        "public LVar(String name, int id, boolean constant){",
+        "this.name = name;",
+        "this.id = id;",
+        "this.constant = constant;",
+        "return isobj ? objval : null;",
+        "return isobj ? objval != null : Math.abs(numval) >= 0.00001;",
+        "return isobj ? objval != null ? 1 : 0 : invalid(numval) ? 0 : numval;",
+        "return isobj ? objval != null ? 1 : Double.NaN : invalid(numval) ? 0 : numval;",
+        "setnum(value ? 1 : 0);",
+        "if(invalid(value)){",
+        "public void setobj(Object value){",
+        "public void setconst(Object value){",
+        "return Double.isNaN(d) || Double.isInfinite(d);",
+        "if(constant) return;",
+        "objval = null;",
+        "isobj = true;",
+        "numval = value;",
+        "isobj = false;",
+        "objval = value;"
+      ],
+      "source_symbols": [
+        "source_l_var_receiver.name",
+        "source_l_var_receiver.id",
+        "source_l_var_receiver.isobj",
+        "source_l_var_receiver.constant",
+        "source_l_var_receiver.objval",
+        "source_l_var_receiver.numval",
+        "source_l_var_receiver.syncTime",
+        "source_l_var_constructor.part_0",
+        "source_l_var_constructor.part_1",
+        "source_l_var_constructor.part_2",
+        "source_l_var_constructor.part_3",
+        "source_l_var_constructor.part_4",
+        "source_l_var_obj.generated_receiver",
+        "source_l_var_bool.generated_receiver",
+        "source_l_var_num.generated_receiver",
+        "source_l_var_numOrNan.generated_receiver",
+        "source_l_var_setbool.generated_receiver",
+        "source_l_var_setnum.generated_receiver",
+        "source_l_var_setobj.generated_receiver",
+        "source_l_var_setconst.generated_receiver",
+        "source_l_var_invalid.generated_receiver",
+        "source_l_var_constructor.inspection_binding"
+      ],
+      "tests": [
+        "test_source_named_fields_and_required_constructor",
+        "test_method_abi_and_real_receiver_binding",
+        "test_entire_source_drift_is_rejected",
+        "test_comments_and_whitespace_allow_same_source",
+        "test_regeneration_and_unselected_stubs_preserved",
+        "test_route_is_exact_source_class",
+        "test_ssot_credits_nine_methods_and_constructor_prerequisites",
+        "test_reference_graph_and_actual_lvar_state_machine"
+      ],
+      "runtime_proof": "/root/C08LVarGeneratedReceiverProof",
+      "rule": "Actual generated constructor-backed receiver. Three constructor overloads require nullable String name, delegate id=-1/constant=false and assign name/id/constant; other fields use Java fresh defaults. Source-valid signed32 id, signed64 syncTime, binary64 numval. Explicit reference-null checks; nonfinite setnum preserves old numval while clearing objval and setting isobj. Constant setters do not mutate; setconst bypasses constant without changing that flag. setbool makes one virtual same-receiver setnum call. invalid is base-lexical static even when a subclass hides it. No source defaults inferred from missing arguments.",
+      "deferred_exprs": [
+        "building/team/numf/numfWorld/numfOrNan/numi/set/toString and live LAssembler/LExecutor lifecycle remain open.",
+        "Java final-name metadata and constructor-only Java writes are preserved. Arbitrary external GDScript writes are not claimed to enforce Java final access.",
+        "Variant null/String and opaque Object transport preserve explicit nullness/reference identity; no boxed object construction, Building/Team types or Java Object.toString claim.",
+        "Direct primitive/void generated ABI is registered here, not fabricated as a legacy Dictionary result contract. Argument arrays are binding transport, not source parameters.",
+        "No new PortGame, VM core/data or protected family behavior. Actual Linux OR Windows PASS suffices; no second-platform duplicate debt."
+      ]
+    },
+    "N3015": {
+      "status": "done",
+      "java_source": "core/src/mindustry/entities/Damage.java",
+      "java_class": "mindustry.entities.Damage.Collided",
+      "java_method": "Damage.Collided.set(float x, float y, Teamc target)/Damage.Collided.reset()",
+      "godot_owner": "Damage.Collided.java_method_set_0",
+      "generated_owners": [
+        "Damage.Collided.java_method_set_0",
+        "Damage.Collided.java_method_reset_1"
+      ],
+      "source_method_credit": 2,
+      "prerequisite_method_credit": 0,
+      "exact_exprs": [
+        "public static class Collided implements Pool.Poolable{",
+        "public float x, y;",
+        "public Teamc target;",
+        "public Collided set(float x, float y, Teamc target){",
+        "this.x = x;",
+        "this.y = y;",
+        "this.target = target;",
+        "return this;",
+        "public void reset(){",
+        "target = null;"
+      ],
+      "source_symbols": [
+        "source_damage_collided_set.generated_receiver",
+        "source_damage_collided_reset.generated_receiver",
+        "source_damage_collided_receiver.x",
+        "source_damage_collided_receiver.y",
+        "source_damage_collided_receiver.target"
+      ],
+      "tests": [
+        "test_c08_damage_collided_set",
+        "test_c08_damage_collided_reset",
+        "test_generated_receiver_binding_catalog"
+      ],
+      "runtime_proof": "/root/C08DamageCollidedSetProof; /root/C08DamageCollidedResetProof",
+      "rule": "Actual independent source-qualified static nested receiver; implicit noarg construction, positive binary32 x/y zero, nullable opaque Teamc target. set assigns x/y/target in source order and returns this; reset clears target only. Array transport is not Java parameters. set narrows wider binding numeric inputs to binary32; direct field domain is source-valid binary32. No Teamc implementation, outer Damage initialization, pooling or live collision closure. Reflection/native proof and source linkage jointly establish the selected ABI.",
+      "deferred_exprs": [
+        "Outer Damage behavior, Pools/Pool.Poolable integration, Teamc implementation and live collision callers remain open.",
+        "Direct external field assignment is limited to source-valid binary32 values; no NaN payload or Java access-control claim.",
+        "Independent resource avoids loading lexical outer; this does not implement general Java class-init semantics.",
+        "Implicit source constructor and three fields are zero-credit prerequisites. Actual Linux OR Windows proof suffices."
+      ]
+    },
+    "N3016": {
+      "status": "done",
+      "java_source": "core/src/mindustry/world/blocks/logic/LogicBlock.java",
+      "java_class": "mindustry.world.blocks.logic.LogicBlock.LogicLink",
+      "java_method": "LogicBlock.LogicLink.copy()",
+      "godot_owner": "LogicBlock.LogicLink.java_method_copy_1",
+      "generated_owners": [
+        "LogicBlock.LogicLink.java_method_copy_1"
+      ],
+      "source_method_credit": 1,
+      "prerequisite_method_credit": 0,
+      "constructor_overloads": 1,
+      "generated_fields": [
+        "valid",
+        "x",
+        "y",
+        "name",
+        "lastBuild",
+        "logicVar"
+      ],
+      "exact_exprs": [
+        "public boolean valid;",
+        "public int x, y;",
+        "public String name;",
+        "public Building lastBuild;",
+        "public @Nullable LVar logicVar;",
+        "public static class LogicLink{",
+        "public LogicLink(int x, int y, String name, boolean valid){",
+        "this.x = x;",
+        "this.y = y;",
+        "this.name = name;",
+        "this.valid = valid;",
+        "public LogicLink copy(){",
+        "return new LogicLink(x, y, name, valid);"
+      ],
+      "source_symbols": [
+        "source_logic_link_copy.generated_receiver",
+        "source_logic_link_receiver.valid",
+        "source_logic_link_receiver.x",
+        "source_logic_link_receiver.y",
+        "source_logic_link_receiver.name",
+        "source_logic_link_receiver.lastBuild",
+        "source_logic_link_receiver.logicVar",
+        "source_logic_link_constructor.required_arguments",
+        "source_logic_link_constructor.inspection_binding"
+      ],
+      "tests": [
+        "test_c08_logic_link_generated_copy"
+      ],
+      "runtime_proof": "/root/C08LogicLinkGeneratedCopyProof",
+      "rule": "Actual independent source-qualified static nested LogicLink. Required constructor(x,y,name,valid), source assignment order x/y/name/valid and null cache initialization. copy reads current fields and allocates a new lexical BASE receiver on every call, including from a derived receiver. lastBuild and logicVar caches are never copied; source and retained prior copies are preserved. Source-valid int32 x/y, nullable String name, bool valid; references are opaque transport only. No noarg constructor, source defaults or full Java String reference identity are invented. trySet, outer LogicBlock, LogicBuild and live link lifecycle remain open.",
+      "deferred_exprs": [
+        "trySet(LExecutor,Object), outer LogicBlock/LogicBuild and live link lifecycle remain open.",
+        "Opaque lastBuild/logicVar transport is not a Building/LVar implementation claim; nullable String contents/nullness, not Java String object identity.",
+        "Required constructor/six fields and explicit inspection adapter earn zero extra method credits.",
+        "No general Java class-init or arbitrary external GDScript writes claim. Actual Linux OR Windows PASS suffices."
+      ]
+    },
     "N2606": {
       "status": "done",
       "java_source": "core/src/mindustry/io/SaveIO.java",
@@ -127583,6 +127790,51 @@
         "The other two Tier A singles of the N2610 bundle (GameService.enabled(), Control.isHighScore()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Scripts hasErrored.",
         "The errored field (Scripts.java:21, `private boolean errored;`) is a precomputed frame input: the GD function takes the field value as a bool and returns it as the has_errored bool (TYPE_BOOL, never an int). The constructor path that sets errored = true when global.js fails to run (Scripts.java:36-38) is NOT ported here.",
         "Scripts.run(String) / runConsole(String) / the live script execution of Scripts.java are NOT ported here."
+      ]
+    },
+    "N3017": {
+      "status": "done",
+      "java_source": "core/src/mindustry/logic/LVar.java",
+      "java_class": "mindustry.logic.LVar",
+      "java_method": "LVar.numf()/LVar.numfOrNan()/LVar.numi()",
+      "godot_owner": "LVar.java_method_numf_6",
+      "generated_owners": [
+        "LVar.java_method_numf_6",
+        "LVar.java_method_numfOrNan_8",
+        "LVar.java_method_numi_9"
+      ],
+      "generated_fields": [],
+      "reuses_receiver_prerequisites_from": "N3014",
+      "source_method_credit": 3,
+      "prerequisite_method_credit": 0,
+      "exact_exprs": [
+        "public float numf(){",
+        "return isobj ? objval != null ? 1 : 0 : invalid(numval) ? 0 : (float)numval;",
+        "public float numfOrNan(){",
+        "return isobj ? objval != null ? 1 : Float.NaN : invalid(numval) ? 0 : (float)numval;",
+        "public int numi(){",
+        "return (int)num();"
+      ],
+      "source_symbols": [
+        "source_l_var_numf.generated_receiver",
+        "source_l_var_numfOrNan.generated_receiver",
+        "source_l_var_numi.generated_receiver"
+      ],
+      "tests": [
+        "test_c08_l_var_numf",
+        "test_c08_l_var_numf_or_nan",
+        "test_c08_l_var_numi",
+        "test_c08_l_var_numeric_accessors"
+      ],
+      "runtime_proof": "/root/C08LVarNumfProof; /root/C08LVarNumfOrNanProof; /root/C08LVarNumiProof",
+      "rule": "Actual N3014 constructor-backed generated LVar receiver, no new fields or defaults. numf and numfOrNan read current source fields directly, ignoring virtual num/numOrNan; object mode tests reference-nullness and ignores stale numeric state. Numeric invalid is tested on ORIGINAL binary64 via canonical base-static invalid before binary32 narrowing. Finite huge inputs may narrow to signed infinity; preserve exact binary32 rounding, subnormals and signed zero. numi evaluates virtual same-receiver num once and then applies Java double-to-int conversion (NaN0, signed32 saturation, finite truncation). All seven source fields remain unchanged except effects of a source override invoked by numi. Array arguments are binding transport, not invented source parameters.",
+      "deferred_exprs": [
+        "numfWorld awaits actual canonical World.unconv; no World/Vars formula copy or VM ownership transfer.",
+        "building/team/set/toString and LAssembler/LExecutor lifecycle remain open.",
+        "Existing N3014 fields/constructors/invalid/num retain their owners and credits; no new persistent state schema.",
+        "Top-level generated ABI metadata plus actual reflection/proofs are explicit. The declared nested-binding scanner is not claimed to validate these records.",
+        "Compiler temporary _java_num_result represents the single Java cast operand, not a Java source variable or a caller-injected parameter.",
+        "Actual matching Linux OR Windows PASS suffices; no second-platform duplicate obligation."
       ]
     }
   },

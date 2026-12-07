@@ -55,6 +55,40 @@ def _canonicalize_generated_preload_aliases(lines: list[str]) -> list[str]:
 
 
 def _method_body_lines(java_file: dict, type_entry: dict, method: dict, method_index: int) -> list[str]:
+    if _l_var_method_return(java_file, type_entry, method):
+        name = method['name']
+        count = 1 if name in ('setbool', 'setnum', 'setobj', 'setconst', 'invalid') else 0
+        lines = [f'\tassert(_args.size() == {count}, "LVar.{name} requires {count} source arguments")']
+        base_invalid = 'load("res://src/generated/classes/mindustry/logic/LVar.gd").java_method_invalid_15'
+        bodies = {
+            'obj': ['\treturn objval if isobj else null'],
+            'bool': ['\treturn objval != null if isobj else absf(numval) >= 0.00001'],
+            'num': ['\tif isobj:', '\t\treturn 1.0 if objval != null else 0.0',
+                    f'\treturn 0.0 if {base_invalid}([numval]) else numval'],
+            'numOrNan': ['\tif isobj:', '\t\treturn 1.0 if objval != null else NAN',
+                         f'\treturn 0.0 if {base_invalid}([numval]) else numval'],
+            'numf': ['\tif isobj:', '\t\treturn 1.0 if objval != null else 0.0',
+                     f'\treturn 0.0 if {base_invalid}([numval]) else PackedFloat32Array([numval])[0]'],
+            'numfOrNan': ['\tif isobj:', '\t\treturn 1.0 if objval != null else NAN',
+                          f'\treturn 0.0 if {base_invalid}([numval]) else PackedFloat32Array([numval])[0]'],
+            'numi': ['\tvar _java_num_result: float = self.java_method_num_4()',
+                     '\tif is_nan(_java_num_result):', '\t\treturn 0',
+                     '\tif _java_num_result >= 2147483647.0:', '\t\treturn 2147483647',
+                     '\tif _java_num_result <= -2147483648.0:', '\t\treturn -2147483648',
+                     '\treturn int(_java_num_result)'],
+            'setbool': ['\tassert(typeof(_args[0]) == TYPE_BOOL, "LVar.setbool requires boolean value")',
+                        '\tself.java_method_setnum_11([1.0 if _args[0] else 0.0])'],
+            'setnum': ['\tif constant:', '\t\treturn',
+                       '\tassert(typeof(_args[0]) in [TYPE_INT, TYPE_FLOAT], "LVar.setnum requires double value")',
+                       '\tvar value: float = float(_args[0])',
+                       f'\tif {base_invalid}([value]):', '\t\tobjval = null', '\t\tisobj = true',
+                       '\telse:', '\t\tnumval = value', '\t\tobjval = null', '\t\tisobj = false'],
+            'setobj': ['\tif constant:', '\t\treturn', '\tobjval = _args[0]', '\tisobj = true'],
+            'setconst': ['\tobjval = _args[0]', '\tisobj = true'],
+            'invalid': ['\tassert(typeof(_args[0]) in [TYPE_INT, TYPE_FLOAT], "LVar.invalid requires double d")',
+                        '\tvar d: float = float(_args[0])', '\treturn is_nan(d) or is_inf(d)'],
+        }
+        return lines + bodies[name]
     getter_axis = _build_plan_getter_axis(java_file, type_entry, method)
     if getter_axis:
         _build_plan_receiver_lines(java_file, type_entry)
@@ -11951,10 +11985,11 @@ def _method_stub_lines(java_file: dict, type_entry: dict) -> list[str]:
         static_return = _entity_group_static_method_return(java_file, type_entry, method)
         if static_return:
             _entity_group_static_receiver_lines(java_file, type_entry)
-        return_type = static_return or ('float' if (_build_plan_position_axis(java_file, type_entry, method) or _build_plan_getter_axis(java_file, type_entry, method)) else 'Variant')
+        l_var_return = _l_var_method_return(java_file, type_entry, method)
+        return_type = l_var_return or static_return or ('float' if (_build_plan_position_axis(java_file, type_entry, method) or _build_plan_getter_axis(java_file, type_entry, method)) else 'Variant')
         lines.extend([
             "",
-            f"static func java_method_{name}_{index}(_args: Array = []) -> {return_type}:" if static_return else f"func java_method_{name}_{index}(_args: Array = []) -> {return_type}:",
+            f"static func java_method_{name}_{index}(_args: Array = []) -> {return_type}:" if static_return or (l_var_return and name == 'invalid') else f"func java_method_{name}_{index}(_args: Array = []) -> {return_type}:",
         ])
         lines.extend(_method_body_lines(java_file, type_entry, method, index))
     return lines
@@ -13538,6 +13573,31 @@ def _build_plan_receiver_lines(java_file: dict, type_entry: dict) -> list[str]:
     return ['const source_build_plan_state := preload("res://src/game/SourceBuildPlanState.gd")', 'const source_world_defaults := preload("res://src/game/SourceWorldDefaults.gd")', "", *["var " + name + ": " + kind + " = " + value for name, kind, value in fields]]
 
 
+def _l_var_method_return(java_file: dict, type_entry: dict, method: dict) -> str:
+    if java_file.get('path') != 'mindustry/logic/LVar.java' or type_entry.get('name') != 'LVar':
+        return ''
+    return {'obj': 'Variant', 'bool': 'bool', 'num': 'float', 'numOrNan': 'float',
+            'numf': 'float', 'numfOrNan': 'float', 'numi': 'int',
+            'setbool': 'void', 'setnum': 'void', 'setobj': 'void', 'setconst': 'void',
+            'invalid': 'bool'}.get(method.get('name'), '')
+
+
+def _l_var_receiver_lines(java_file: dict, type_entry: dict) -> list[str]:
+    if java_file.get('path') != 'mindustry/logic/LVar.java' or type_entry.get('name') != 'LVar':
+        return []
+    tokens = [token.value for token in tokenize(str(java_file.get('_source_text', '')))]
+    digest = hashlib.sha256(json.dumps(tokens, separators=(',', ':')).encode()).hexdigest()
+    if digest != 'c37746b5218c51d30956dbe6b3abe2aa2e5936a77efab1304880c2aba8b00a47':
+        raise ValueError('LVar receiver route requires complete pinned fields, constructor chain and method bodies')
+    return ['', 'var name: Variant = null', 'var id: int = 0',
+            'var isobj: bool = false', 'var constant: bool = false',
+            'var objval: Variant = null', 'var numval: float = 0.0', 'var syncTime: int = 0', '',
+            'func _init(name: Variant, id: int = -1, constant: bool = false):',
+            '\tassert(name == null or typeof(name) == TYPE_STRING, "LVar name requires nullable String")',
+            '\tassert(id >= -2147483648 and id <= 2147483647, "LVar id requires source int32")',
+            '\tself.name = name', '\tself.id = id', '\tself.constant = constant']
+
+
 def _script_text(java_file: dict, type_entry: dict) -> str:
     lines = [
         "# Generated from Mindustry upstream.",
@@ -13559,6 +13619,7 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
     lines.extend(_status_entry_receiver_lines(java_file, type_entry))
     lines.extend(_entity_group_static_receiver_lines(java_file, type_entry))
     lines.extend(_block_offset_receiver_lines(java_file, type_entry))
+    lines.extend(_l_var_receiver_lines(java_file, type_entry))
     if java_file.get("path") == "mindustry/ai/UnitCommand.java" and type_entry.get("name") == "UnitCommand":
         lines.append('const source_unit_command_state := preload("res://src/game/SourceUnitCommandState.gd")')
     if java_file.get("path") == "mindustry/ai/UnitStance.java" and type_entry.get("name") == "UnitStance":
@@ -14113,6 +14174,115 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
     lines = _canonicalize_generated_preload_aliases(lines)
     return "\n".join(lines)
 
+def _logic_link_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
+    """N3016: source-required allocation and lexical-base LogicLink.copy."""
+    tokens = [token.value for token in tokenize(str(java_file.get('_source_text', '')))]
+    digest = hashlib.sha256(json.dumps(tokens, separators=(',', ':')).encode()).hexdigest()
+    if digest != '6eecaba643e695c94920285a8456f1d0741b89dfc6c940da0386e9a82ee6d8c4':
+        raise ValueError('LogicLink route requires complete pinned package/imports, required constructor, methods and nested declarations')
+    selected = [entry for entry in type_entry.get('inner_classes', []) if entry.get('name') == 'LogicLink']
+    if len(selected) != 1:
+        raise ValueError('LogicLink route requires exactly one source static nested class')
+    inner = selected[0]
+    relative = Path('mindustry/world/blocks/logic/LogicBlock/LogicLink.gd')
+    text = _script_text(java_file, inner)
+    position = text.index('const JAVA_PACKAGE :=')
+    text = text[:position] + ('const JAVA_QUALIFIED_NAME := "mindustry.world.blocks.logic.LogicBlock.LogicLink"\n'
+                              'const JAVA_ENCLOSING_TYPE := "mindustry.world.blocks.logic.LogicBlock"\n') + text[position:]
+    allocation = '''var valid: bool = false
+var x: int = 0
+var y: int = 0
+var name: Variant = null
+var lastBuild: Variant = null
+var logicVar: Variant = null
+
+func _init(x: int, y: int, name: Variant, valid: bool):
+\tassert(x >= -2147483648 and x <= 2147483647, "LogicLink x requires source int32")
+\tassert(y >= -2147483648 and y <= 2147483647, "LogicLink y requires source int32")
+\tassert(name == null or typeof(name) == TYPE_STRING, "LogicLink name requires nullable String")
+\tself.x = x
+\tself.y = y
+\tself.name = name
+\tself.valid = valid
+
+'''
+    position = text.index('func java_method_trySet_0')
+    text = text[:position] + allocation + text[position:]
+    stub = 'func java_method_copy_1(_args: Array = []) -> Variant:\n\treturn null\n'
+    if text.count(stub) != 1:
+        raise ValueError('LogicLink route requires exact source-indexed copy wrapper')
+    text = text.replace(stub, 'func java_method_copy_1(_args: Array = []) -> Variant:\n\treturn load("res://src/generated/classes/' + relative.as_posix() + '").new(x, y, name, valid)\n', 1)
+    entry = _registry_entry(java_file, inner, relative)
+    entry.update(java_name='LogicBlock.LogicLink', java_leaf_name='LogicLink',
+                 java_qualified_name='mindustry.world.blocks.logic.LogicBlock.LogicLink',
+                 java_enclosing_type='mindustry.world.blocks.logic.LogicBlock', java_static_nested=True)
+    return [(relative, text.rstrip() + '\n', entry)]
+
+
+def _selected_static_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
+    """N3015: independent Java static-nested resource, without outer allocation.
+
+    This positive route does not flatten arbitrary inner classes. The complete
+    selected declaration is token-guarded before any selected resource write.
+    """
+    if java_file.get('path') == 'mindustry/world/blocks/logic/LogicBlock.java' and type_entry.get('name') == 'LogicBlock':
+        return _logic_link_nested_resources(java_file, type_entry)
+    if java_file.get('path') != 'mindustry/entities/Damage.java' or type_entry.get('name') != 'Damage':
+        return []
+    expected = '''public static class Collided implements Pool.Poolable{
+        public float x, y;
+        public Teamc target;
+        public Collided set(float x, float y, Teamc target){
+            this.x = x; this.y = y; this.target = target; return this;
+        }
+        @Override public void reset(){ target = null; }
+    }'''
+    tokens = [token.value for token in tokenize(str(java_file.get('_source_text', '')))]
+    selected = [token.value for token in tokenize(expected)]
+    digest = hashlib.sha256(json.dumps(tokens, separators=(',', ':')).encode()).hexdigest()
+    if digest != '9fecdb1038bd1924d19b4f06a5a1d52da0d714f90e3b91d59e9b30f5dcea33af':
+        raise ValueError('Collided route requires complete pinned package/imports/outer declarations and static nested source')
+    occurrences = [i for i in range(len(tokens) - 1) if tokens[i:i + 2] == ['class', 'Collided']]
+    nested = [entry for entry in type_entry.get('inner_classes', []) if entry.get('name') == 'Collided']
+    if len(occurrences) != 1 or len(nested) != 1:
+        raise ValueError('Collided route requires exactly one selected source static nested class')
+    start = occurrences[0] - 2
+    if start < 0 or tokens[start:start + len(selected)] != selected:
+        raise ValueError('Collided route requires complete pinned fields, implicit construction and exact set/reset bodies')
+    inner = nested[0]
+    relative = Path('mindustry/entities/Damage/Collided.gd')
+    text = _script_text(java_file, inner)
+    # The shared AST currently records only "Pool" for the qualified Java
+    # interface. This source-token-guarded nested route retains the actual
+    # declaration without changing outer metadata or claiming pool lifecycle.
+    interface_line = 'const JAVA_IMPLEMENTS := ' + gdscript_literal(inner.get('implements', []))
+    if text.count(interface_line) != 1:
+        raise ValueError('Collided route requires canonical interface metadata')
+    text = text.replace(interface_line, 'const JAVA_IMPLEMENTS := ["Pool.Poolable"]', 1)
+    # Keep parser-emitted source metadata, including the Java nested leaf name.
+    # Its source-qualified identity is separate from the physical resource count.
+    marker = 'const JAVA_PACKAGE :='
+    position = text.index(marker)
+    text = text[:position] + ('const JAVA_QUALIFIED_NAME := "mindustry.entities.Damage.Collided"\n'
+                              'const JAVA_ENCLOSING_TYPE := "mindustry.entities.Damage"\n') + text[position:]
+    position = text.index('func java_method_set_0')
+    text = text[:position] + ('var x: float = 0.0\nvar y: float = 0.0\nvar target: Variant = null\n\n') + text[position:]
+    for name, index, result, body in [
+        ('set', 0, 'Variant', '\tself.x = PackedFloat32Array([_args[0]])[0]\n\tself.y = PackedFloat32Array([_args[1]])[0]\n\tself.target = _args[2]\n\treturn self\n\n'),
+        ('reset', 1, 'void', '\tself.target = null\n\n'),
+    ]:
+        old = f'func java_method_{name}_{index}(_args: Array = []) -> Variant:\n\treturn null\n'
+        new = f'func java_method_{name}_{index}(_args: Array = []) -> {result}:\n' + body
+        if text.count(old) != 1:
+            raise ValueError('Collided route requires exact generated wrapper transport before implementation')
+        text = text.replace(old, new, 1)
+    entry = _registry_entry(java_file, inner, relative)
+    entry.update(java_name='Damage.Collided', java_leaf_name='Collided',
+                 java_qualified_name='mindustry.entities.Damage.Collided',
+                 java_enclosing_type='mindustry.entities.Damage', java_static_nested=True)
+    return [(relative, text.rstrip() + '\n', entry)]
+
+
 def _registry_entry(java_file: dict, type_entry: dict, relative: Path) -> dict:
     return {
         "gdscript_path": f"res://src/generated/classes/{relative.as_posix()}",
@@ -14161,12 +14331,19 @@ def emit_gdscript_classes(source_root: Path, output_root: Path, limit: int | Non
         for type_entry in java_file.get("types", []):
             if not type_entry.get("name"):
                 continue
+            nested_resources = _selected_static_nested_resources(java_file, type_entry)
             relative = _script_path(java_file, type_entry)
             output = output_root / relative
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(_script_text(java_file, type_entry), encoding="utf-8")
             files.append(relative.as_posix())
             registry_entries.append(_registry_entry(java_file, type_entry, relative))
+            for nested_relative, nested_text, nested_entry in nested_resources:
+                nested_output = output_root / nested_relative
+                nested_output.parent.mkdir(parents=True, exist_ok=True)
+                nested_output.write_text(nested_text, encoding='utf-8')
+                files.append(nested_relative.as_posix())
+                registry_entries.append(nested_entry)
     registry_path = output_root.parent / "GeneratedClassRegistry.gd"
     registry_path.parent.mkdir(parents=True, exist_ok=True)
     registry_path.write_text(_registry_text(registry_entries), encoding="utf-8")

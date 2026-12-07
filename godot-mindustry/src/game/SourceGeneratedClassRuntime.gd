@@ -15,6 +15,18 @@ static func _empty_load_state() -> Dictionary:
 		"missing_classes": [],
 	}
 
+static func _new_inspection_instance(script: Variant) -> Variant:
+	# Source-valid required constructor probe, not live logic-link allocation.
+	if script.resource_path == "res://src/generated/classes/mindustry/world/blocks/logic/LogicBlock/LogicLink.gd":
+		return script.new(0, 0, null, false)
+	# Registry/method inspection is not live LAssembler variable allocation.
+	# LVar has no Java noarg constructor. Null is an explicit nullable String
+	# probe value, not a Java default; retain its required-name constructor.
+	if script.resource_path == "res://src/generated/classes/mindustry/logic/LVar.gd":
+		return script.new(null)
+	var instance = script.new()
+	return instance
+
 static func _load_entry_into_state(state: Dictionary, entry: Dictionary, key: String, track_name: String, expose_track_name: bool) -> void:
 	var script = ResourceLoader.load(str(entry.get("gdscript_path", "")))
 	if script == null:
@@ -23,7 +35,7 @@ static func _load_entry_into_state(state: Dictionary, entry: Dictionary, key: St
 	state["scripts"][key] = script
 	if expose_track_name:
 		state["class_names"].append(track_name)
-	var instance = script.new()
+	var instance = _new_inspection_instance(script)
 	if instance == null:
 		state["instance_failures"].append(key)
 		return
@@ -54,7 +66,7 @@ static func call_java_method(gdscript_path: String, generated_method: String, ge
 	var script = ResourceLoader.load(gdscript_path)
 	if script == null:
 		return fallback
-	var instance = script.new()
+	var instance = _new_inspection_instance(script)
 	if instance == null or not instance.has_method(generated_method):
 		return fallback
 	for meta_key in metadata.keys():
