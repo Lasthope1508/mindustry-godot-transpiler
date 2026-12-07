@@ -202279,6 +202279,165 @@
       ],
       "runtime_proof": "/root/C08LVarSetProof.get_proof_state",
       "rule": "Actual generated seven-field LVar receiver; direct source field reads/writes, no constant guard. Object branch copies same objval and preserves numval bits; numeric branch uses lexical base invalid then +0 or exact binary64, preserving stale objval. Null other produces explicit THROW before any write. Callers must inspect/propagate completion; no typed dummy return or native-error swallowing."
+    },
+    "source_l_executor_set_i_run.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3019",
+      "java_source": "core/src/mindustry/logic/LExecutor.java",
+      "tests": [
+        "test_c08_l_executor_set_i_run"
+      ],
+      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
+      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
+      "java_method": "LExecutor.SetI.run(LExecutor exec)",
+      "java_expr": "if(!to.constant) to.set(from);",
+      "godot_owner": "LExecutor.SetI.java_method_run_0",
+      "generated_owner": "LExecutor.SetI.java_method_run_0",
+      "godot_symbol": "source_l_executor_set_i_run.generated_receiver",
+      "source_method_credit": 0,
+      "planned_source_method_credit": 1,
+      "receiver_state_schema": "source_l_executor_set_i_receiver",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/logic/LExecutor/SetI.gd",
+        "java_qualified_name": "mindustry.logic.LExecutor.SetI",
+        "java_enclosing_type": "mindustry.logic.LExecutor",
+        "implements": [
+          "mindustry.logic.LExecutor.LInstruction"
+        ],
+        "method": "java_method_run_0",
+        "source_method": "run",
+        "source_index": 0,
+        "source_params": [
+          {
+            "name": "exec",
+            "type": "LExecutor",
+            "varargs": false
+          }
+        ],
+        "source_return_type": "void",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "from": "Object",
+          "to": "Object"
+        },
+        "reference_field_types": {
+          "LVar": "Object"
+        },
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VOID",
+          "abrupt": "THROW"
+        },
+        "implicit_noarg_constructor": false,
+        "constructor": {
+          "kind": "source_overloads_array",
+          "source_overloads": [
+            {
+              "name": "SetI",
+              "parameters": [
+                {
+                  "name": "from",
+                  "type": "LVar",
+                  "varargs": false
+                },
+                {
+                  "name": "to",
+                  "type": "LVar",
+                  "varargs": false
+                }
+              ],
+              "modifiers": [
+                "public"
+              ]
+            },
+            {
+              "name": "SetI",
+              "parameters": [],
+              "modifiers": []
+            }
+          ]
+        },
+        "constructor_overloads": [
+          {
+            "source_index": 0,
+            "params": [
+              "from",
+              "to"
+            ],
+            "visibility": "public"
+          },
+          {
+            "source_index": 1,
+            "params": [],
+            "visibility": "package-private"
+          }
+        ],
+        "constructor_host_abi": "_init(_args:Array=[]); explicit zero or two source arguments only"
+      },
+      "source_parameter_semantics": {
+        "exec": {
+          "nullable": true,
+          "used": false
+        }
+      },
+      "generated_completion_contract": {
+        "normal": "NORMAL_VOID",
+        "abrupt": "same THROW and Throwable identity",
+        "virtual_callee": "LVar.java_method_set_14",
+        "caller_obligation": "Propagate THROW before subsequent source statements"
+      },
+      "generated_adapter_temporaries": {
+        "_java_to_completion": "Checked first source field receiver, no persistent state.",
+        "_java_set_completion": "Single virtual source invocation result, no persistent state."
+      }
+    },
+    "source_l_executor_set_i_receiver.from": {
+      "status": "source-backed",
+      "source_slice": "N3019",
+      "java_source": "core/src/mindustry/logic/LExecutor.java",
+      "tests": [
+        "test_c08_l_executor_set_i_run"
+      ],
+      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
+      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
+      "java_method": "LExecutor.SetI (constructor/field prerequisite)",
+      "java_expr": "public LVar from, to;",
+      "godot_owner": "LExecutor.SetI.from",
+      "generated_owner": "LExecutor.SetI.from",
+      "godot_symbol": "source_l_executor_set_i_receiver.from",
+      "source_method_credit": 0
+    },
+    "source_l_executor_set_i_receiver.to": {
+      "status": "source-backed",
+      "source_slice": "N3019",
+      "java_source": "core/src/mindustry/logic/LExecutor.java",
+      "tests": [
+        "test_c08_l_executor_set_i_run"
+      ],
+      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
+      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
+      "java_method": "LExecutor.SetI (constructor/field prerequisite)",
+      "java_expr": "public LVar from, to;",
+      "godot_owner": "LExecutor.SetI.to",
+      "generated_owner": "LExecutor.SetI.to",
+      "godot_symbol": "source_l_executor_set_i_receiver.to",
+      "source_method_credit": 0
+    },
+    "source_l_executor_set_i_constructor.overloads": {
+      "status": "source-backed",
+      "source_slice": "N3019",
+      "java_source": "core/src/mindustry/logic/LExecutor.java",
+      "tests": [
+        "test_c08_l_executor_set_i_run"
+      ],
+      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
+      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
+      "java_method": "LExecutor.SetI(LVar from,LVar to); SetI()",
+      "java_expr": "public SetI(LVar from, LVar to){\nthis.from = from;\nthis.to = to;\nSetI(){}",
+      "godot_owner": "LExecutor.SetI._init",
+      "godot_symbol": "source_l_executor_set_i_constructor.overloads",
+      "source_method_credit": 0
     }
   },
   "version": 1

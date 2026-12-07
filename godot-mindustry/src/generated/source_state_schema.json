@@ -274329,6 +274329,36 @@
       },
       "runtime_proof": "/root/C08ScriptsHasErroredProof",
       "rule": "Source-backed Scripts.hasErrored() state from Scripts.java."
+    },
+    "source_l_executor_set_i_receiver": {
+      "status": "active",
+      "owner": "LExecutor.SetI.java_method_run_0",
+      "source_slice": "N3019",
+      "storage": "actual generated nested receiver properties",
+      "keys": {
+        "from": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/logic/LExecutor.java",
+          "java_expr": "public LVar from, to;",
+          "rule": "Same nullable LVar reference; Java fresh default null.",
+          "used_by": [
+            "LExecutor.SetI.java_method_run_0"
+          ]
+        },
+        "to": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/logic/LExecutor.java",
+          "java_expr": "public LVar from, to;",
+          "rule": "Same nullable LVar reference; Java fresh default null.",
+          "used_by": [
+            "LExecutor.SetI.java_method_run_0"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
+      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance."
     }
   },
   "version": 1

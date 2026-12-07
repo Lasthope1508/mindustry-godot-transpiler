@@ -78,6 +78,17 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
                 raise ValueError('static/instance source signature mismatch')
             result = binding['return_type']
             expected_result = {'void': 'void', 'boolean': 'bool', 'float': 'float', 'double': 'float', 'int': 'int', 'long': 'int'}.get(source_return, 'Variant')
+            if 'completion_transport' in binding:
+                # Explicit source control flow is distinct from a typed void
+                # facade. This selected mode supports source void only; normal
+                # values require a separately specified/verified ABI.
+                transport = binding['completion_transport']
+                if source_return != 'void' or transport != {
+                    'resource': 'res://src/runtime/JavaCompletion.gd',
+                    'normal': 'NORMAL_VOID', 'abrupt': 'THROW',
+                } or not (root / 'src/runtime/JavaCompletion.gd').is_file():
+                    raise ValueError('invalid explicit source void completion transport')
+                expected_result = 'Variant'
             if result != expected_result:
                 raise ValueError('generated return ABI does not represent source return')
             prefix = 'static ' if static else ''
@@ -92,7 +103,14 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
             if expected_fields != actual_fields:
                 raise ValueError('generated source field ABI mismatch')
             source_fields = {field['name']: field['type'] for field in constant('JAVA_FIELDS')}
-            if set(source_fields) != set(actual_fields) or any(actual_fields[name] != {'float':'float','double':'float','int':'int','boolean':'bool'}.get(kind,'Variant') for name,kind in source_fields.items()):
+            primitive_types = {'float':'float','double':'float','int':'int','boolean':'bool'}
+            references = binding.get('reference_field_types', {})
+            if not isinstance(references, dict) or any(
+                kind in {*primitive_types, 'long', 'byte', 'short', 'char'} or kind not in source_fields.values() or storage != 'Object'
+                for kind, storage in references.items()
+            ):
+                raise ValueError('invalid source reference field mapping')
+            if set(source_fields) != set(actual_fields) or any(actual_fields[name] != primitive_types.get(kind,references.get(kind,'Variant')) for name,kind in source_fields.items()):
                 raise ValueError('generated fields do not represent source field declarations')
             if binding['implicit_noarg_constructor'] is True:
                 if constant('JAVA_CONSTRUCTORS') != [] or re.search(r'^func _init\(', code, re.M):
@@ -100,15 +118,25 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
             elif binding['implicit_noarg_constructor'] is False:
                 constructor = binding['constructor']
                 constructors = constant('JAVA_CONSTRUCTORS')
-                if constructor['kind'] != 'required' or type(constructor['source_index']) is not int or constructor['source_index'] != 0 or len(constructors) != 1:
+                if constructor['kind'] == 'source_overloads_array':
+                    # Keep the complete source signatures, order and visibility;
+                    # do not invent default parameters to emulate overloads.
+                    if (len(constructors) < 2 or constructor.get('source_overloads') != constructors
+                        or any(c.get('name') != constant('JAVA_NAME') or
+                               any(p.get('varargs') for p in c['parameters']) for c in constructors)
+                        or len({len(c['parameters']) for c in constructors}) != len(constructors)
+                        or len(re.findall(r'^func _init\(_args: Array = \[\]\):$', code, re.M)) != 1):
+                        raise ValueError('selected source constructor overload binding mismatch')
+                elif constructor['kind'] != 'required' or type(constructor['source_index']) is not int or constructor['source_index'] != 0 or len(constructors) != 1:
                     raise ValueError('selected required source constructor mismatch')
-                parameters = constructors[0]['parameters']
-                if parameters != constructor['parameters']:
-                    raise ValueError('source constructor parameter signature mismatch')
-                primitive_types = {'boolean':'bool','int':'int','long':'int','float':'float','double':'float'}
-                signature = ', '.join(p['name'] + ': ' + primitive_types.get(p['type'], 'Variant') for p in parameters)
-                if len(re.findall(r'^func _init\(' + re.escape(signature) + r'\):$', code, re.M)) != 1:
-                    raise ValueError('required generated constructor has wrong names/types/defaults')
+                else:
+                    parameters = constructors[0]['parameters']
+                    if parameters != constructor['parameters']:
+                        raise ValueError('source constructor parameter signature mismatch')
+                    constructor_types = dict(primitive_types, long='int')
+                    signature = ', '.join(p['name'] + ': ' + constructor_types.get(p['type'], 'Variant') for p in parameters)
+                    if len(re.findall(r'^func _init\(' + re.escape(signature) + r'\):$', code, re.M)) != 1:
+                        raise ValueError('required generated constructor has wrong names/types/defaults')
             else:
                 raise ValueError('constructor allocation mode must be an explicit boolean')
             identity = (qualified, source_method['name'], index)

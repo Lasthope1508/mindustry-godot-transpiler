@@ -127866,6 +127866,52 @@
         "Full Throwable messages/causes/stack traces/suppression and Java catch/finally remain open.",
         "Host malformed argument-array/type assertions are binding preconditions, not source Java exceptions."
       ]
+    },
+    "N3019": {
+      "status": "in-progress",
+      "java_source": "core/src/mindustry/logic/LExecutor.java",
+      "java_class": "mindustry.logic.LExecutor.SetI",
+      "java_method": "LExecutor.SetI.run(LExecutor exec)",
+      "godot_owner": "LExecutor.SetI.java_method_run_0",
+      "source_method_credit": 0,
+      "planned_source_method_credit": 1,
+      "prerequisite_method_credit": 0,
+      "constructor_overloads": 2,
+      "generated_fields": [
+        "from",
+        "to"
+      ],
+      "exact_exprs": [
+        "public interface LInstruction{",
+        "void run(LExecutor exec);",
+        "public static class SetI implements LInstruction{",
+        "public LVar from, to;",
+        "public SetI(LVar from, LVar to){",
+        "this.from = from;",
+        "this.to = to;",
+        "SetI(){}",
+        "public void run(LExecutor exec){",
+        "if(!to.constant) to.set(from);"
+      ],
+      "source_symbols": [
+        "source_l_executor_set_i_run.generated_receiver",
+        "source_l_executor_set_i_receiver.from",
+        "source_l_executor_set_i_receiver.to",
+        "source_l_executor_set_i_constructor.overloads"
+      ],
+      "tests": [
+        "test_c08_l_executor_set_i_run"
+      ],
+      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
+      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
+      "deferred_exprs": [
+        "Native GUI/MCP, Java differential, affected/wiring and final batch gate before acceptance.",
+        "Enclosing LExecutor.runOnce/load, LAssembler and application logic lifecycle remain open.",
+        "Two source constructor overloads/fields are prerequisites with zero extra method credit.",
+        "Host malformed argument/type assertions are binding preconditions, not source Java exceptions.",
+        "Only participating completion-aware virtual overrides are supported; unexpected native errors must remain empty.",
+        "NullPointerException identity skeleton only; full Throwable and catch/finally remain open."
+      ]
     }
   },
   "version": 1
