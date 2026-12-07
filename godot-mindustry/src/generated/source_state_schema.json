@@ -273985,6 +273985,101 @@
       },
       "runtime_proof": "/root/C08ItemSeqGetProof",
       "rule": "Source-backed ItemSeq.get(Item) state from ItemSeq.java."
+    },
+    "source_game_service_enabled_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_enabled_state",
+      "source_slice": "N2610",
+      "keys": {
+        "enabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        return false;",
+          "rule": "The base service enabled flag (GameService.java:50-52, `return false;`): the base GameService is never enabled -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_enabled_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceEnabledProof",
+      "rule": "Source-backed GameService.enabled() state from GameService.java."
+    },
+    "source_control_is_high_score_state_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_is_high_score_state",
+      "source_slice": "N2610",
+      "keys": {
+        "hiscore": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    private boolean hiscore = false;",
+          "rule": "The hiscore field (Control.java:58, `private boolean hiscore = false;`): the precomputed frame input for the high-score flag -- a real bool.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_is_high_score_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlIsHighScoreProof",
+      "rule": "Source-backed Control.isHighScore() state from Control.java."
+    },
+    "source_control_is_high_score_state_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_is_high_score_state",
+      "source_slice": "N2610",
+      "keys": {
+        "is_high_score": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        return hiscore;",
+          "rule": "Whether this run is a high score (Control.java:589-591, `return hiscore;`): the hiscore field returned as-is -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_is_high_score_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlIsHighScoreProof",
+      "rule": "Source-backed Control.isHighScore() state from Control.java."
+    },
+    "source_scripts_has_errored_state_input": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_has_errored_state",
+      "source_slice": "N2610",
+      "keys": {
+        "errored": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "    private boolean errored;",
+          "rule": "The errored field (Scripts.java:21, `private boolean errored;`): the precomputed frame input for the script error flag -- a real bool.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_has_errored_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsHasErroredProof",
+      "rule": "Source-backed Scripts.hasErrored() state from Scripts.java."
+    },
+    "source_scripts_has_errored_state_result": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_has_errored_state",
+      "source_slice": "N2610",
+      "keys": {
+        "has_errored": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        return errored;",
+          "rule": "Whether the scripts have errored (Scripts.java:40-42, `return errored;`): the errored field returned as-is -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceScriptsState.source_scripts_has_errored_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsHasErroredProof",
+      "rule": "Source-backed Scripts.hasErrored() state from Scripts.java."
     }
   },
   "version": 1

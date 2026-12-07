@@ -127527,6 +127527,63 @@
         "The other eight PayloadSeq/ItemSeq methods of the N2609 bundle (PayloadSeq.isEmpty(), PayloadSeq.any(), PayloadSeq.get(UnlockableContent), PayloadSeq.contains(UnlockableContent, int), PayloadSeq.contains(UnlockableContent), PayloadSeq.contains(PayloadStack), ItemSeq.has(Item), ItemSeq.has(Item, int)) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the ItemSeq get.",
         "The frame carries the per-item amounts as an Array indexed by item id (field `values`, ItemSeq.java:14) plus the precomputed item id -- the live ItemSeq and the live Item are never carried into the frame. The proof pins the held branch (the stored amount) and the zero branch (0)."
       ]
+    },
+    "N2610": {
+      "status": "done",
+      "java_source": "core/src/mindustry/service/GameService.java; core/src/mindustry/core/Control.java; core/src/mindustry/mod/Scripts.java",
+      "java_class": "mindustry.service.GameService; mindustry.core.Control; mindustry.mod.Scripts",
+      "java_method": "GameService.enabled(); Control.isHighScore(); Scripts.hasErrored()",
+      "godot_owner": "SourceGameServiceState.source_game_service_enabled_state; SourceGameHeadlessState.source_control_is_high_score_state; SourceScriptsState.source_scripts_has_errored_state",
+      "exact_exprs": [
+        "    public boolean enabled(){",
+        "        return false;",
+        "public class GameService{",
+        "    public boolean isHighScore(){",
+        "        return hiscore;",
+        "public class Control implements ApplicationListener, Loadable{",
+        "    public boolean hasErrored(){",
+        "        return errored;",
+        "public class Scripts implements Disposable{"
+      ],
+      "source_symbols": [
+        "source_game_service_enabled_state_result.enabled",
+        "source_control_is_high_score_state_input.hiscore",
+        "source_control_is_high_score_state_result.is_high_score",
+        "source_scripts_has_errored_state_input.errored",
+        "source_scripts_has_errored_state_result.has_errored"
+      ],
+      "tests": [
+        "test_c08_game_service_enabled_registration",
+        "test_all_c08_game_service_enabled_input_evidence_is_exact",
+        "test_game_service_enabled_state",
+        "test_reference_graph_and_actual_c08_game_service_enabled",
+        "test_c08_control_is_high_score_registration",
+        "test_all_c08_control_is_high_score_input_evidence_is_exact",
+        "test_control_is_high_score_state",
+        "test_reference_graph_and_actual_c08_control_is_high_score",
+        "test_c08_scripts_has_errored_registration",
+        "test_all_c08_scripts_has_errored_input_evidence_is_exact",
+        "test_scripts_has_errored_state",
+        "test_reference_graph_and_actual_c08_scripts_has_errored"
+      ],
+      "runtime_proof": "/root/C08GameServiceEnabledProof; /root/C08ControlIsHighScoreProof; /root/C08ScriptsHasErroredProof",
+      "deferred_exprs": [
+        "GameService.enabled() Windows Godot proof -- debt in GOAL.md section 5: the N2610 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "GameService.enabled() is CLEAN, verified by the main thread (2026-12-07), no twin-register needed: java_method `GameService.enabled()` is 0-hit (whitespace-normalized), the decl+return pair (`public boolean enabled(){` + `return false;`) is 0-hit in ledger exact_exprs, and the registry has 0 `source_game_service_enabled_state` symbols before this slice. No GD function computes the GameService enabled flag yet. The body literal `return false;` is generic (quoted by ~90 slices) and does not decide a twin (the pair decides, the N2493 precedent).",
+        "The other two Tier A singles of the N2610 bundle (Control.isHighScore(), Scripts.hasErrored()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the GameService enabled.",
+        "The base GameService.enabled() is the constant false (GameService.java:50-52); the Steam subclass overrides it -- the GD function takes no input and returns the constant false (TYPE_BOOL, never an int). The subclass override is NOT ported here.",
+        "GameService.completeAchievement(String) / registerEvents and the other live service calls of GameService.java are NOT ported here.",
+        "Control.isHighScore() Windows Godot proof -- debt in GOAL.md section 5: the N2610 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Control.isHighScore() is CLEAN, verified by the main thread (2026-12-07), no twin-register needed: java_method `Control.isHighScore()` is 0-hit (whitespace-normalized), the decl+return pair (`public boolean isHighScore(){` + `return hiscore;`) is 0-hit in ledger exact_exprs, and the registry has 0 `source_control_is_high_score_state` symbols before this slice. No GD function computes the Control high-score flag yet.",
+        "The other two Tier A singles of the N2610 bundle (GameService.enabled(), Scripts.hasErrored()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Control isHighScore.",
+        "The hiscore field (Control.java:58, `private boolean hiscore = false;`) is a precomputed frame input: the GD function takes the field value as a bool and returns it as the is_high_score bool (TYPE_BOOL, never an int). The field setter path (where hiscore is set true) is NOT ported here.",
+        "Control.dispose() / reload() / the live Control lifecycle of Control.java are NOT ported here.",
+        "Scripts.hasErrored() Windows Godot proof -- debt in GOAL.md section 5: the N2610 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Scripts.hasErrored() is CLEAN, verified by the main thread (2026-12-07), no twin-register needed: java_method `Scripts.hasErrored()` is 0-hit (whitespace-normalized), the decl+return pair (`public boolean hasErrored(){` + `return errored;`) is 0-hit in ledger exact_exprs, and the registry has 0 `source_scripts_has_errored_state` symbols before this slice. No GD function computes the Scripts errored flag yet.",
+        "The other two Tier A singles of the N2610 bundle (GameService.enabled(), Control.isHighScore()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Scripts hasErrored.",
+        "The errored field (Scripts.java:21, `private boolean errored;`) is a precomputed frame input: the GD function takes the field value as a bool and returns it as the has_errored bool (TYPE_BOOL, never an int). The constructor path that sets errored = true when global.js fails to run (Scripts.java:36-38) is NOT ported here.",
+        "Scripts.run(String) / runConsole(String) / the live script execution of Scripts.java are NOT ported here."
+      ]
     }
   },
   "version": 1

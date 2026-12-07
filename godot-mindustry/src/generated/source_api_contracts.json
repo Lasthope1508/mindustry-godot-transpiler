@@ -90104,6 +90104,75 @@
       ],
       "runtime_proof": "/root/C08PayloadSeqIsEmptyProof; /root/C08PayloadSeqAnyProof; /root/C08PayloadSeqGetProof; /root/C08PayloadSeqContainsProof; /root/C08PayloadSeqContainsBlockProof; /root/C08PayloadSeqContainsStackProof; /root/C08ItemSeqHasProof; /root/C08ItemSeqHasAmountProof; /root/C08ItemSeqGetProof",
       "rule": "Source-backed PayloadSeq.isEmpty()/PayloadSeq.any()/PayloadSeq.get(UnlockableContent)/PayloadSeq.contains(UnlockableContent, int)/PayloadSeq.contains(UnlockableContent)/PayloadSeq.contains(PayloadStack)/ItemSeq.has(Item)/ItemSeq.has(Item, int)/ItemSeq.get(Item) state from PayloadSeq.java/ItemSeq.java (N2609 bundled)."
+    },
+    "SourceGameServiceState.source_game_service_enabled_state": {
+      "status": "active",
+      "source_slice": "N2610",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.enabled()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "enabled"
+      ],
+      "tests": [
+        "test_c08_game_service_enabled_registration",
+        "test_all_c08_game_service_enabled_input_evidence_is_exact",
+        "test_game_service_enabled_state",
+        "test_reference_graph_and_actual_c08_game_service_enabled"
+      ],
+      "runtime_proof": "/root/C08GameServiceEnabledProof",
+      "rule": "Source-backed GameService.enabled() state from GameService.java."
+    },
+    "SourceGameHeadlessState.source_control_is_high_score_state": {
+      "status": "active",
+      "source_slice": "N2610",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.isHighScore()",
+      "params": [
+        {
+          "name": "hiscore",
+          "type": "bool",
+          "schema": "source_control_is_high_score_state_input.hiscore"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_high_score"
+      ],
+      "tests": [
+        "test_c08_control_is_high_score_registration",
+        "test_all_c08_control_is_high_score_input_evidence_is_exact",
+        "test_control_is_high_score_state",
+        "test_reference_graph_and_actual_c08_control_is_high_score"
+      ],
+      "runtime_proof": "/root/C08ControlIsHighScoreProof",
+      "rule": "Source-backed Control.isHighScore() state from Control.java."
+    },
+    "SourceScriptsState.source_scripts_has_errored_state": {
+      "status": "active",
+      "source_slice": "N2610",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "source_method": "Scripts.hasErrored()",
+      "params": [
+        {
+          "name": "errored",
+          "type": "bool",
+          "schema": "source_scripts_has_errored_state_input.errored"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_errored"
+      ],
+      "tests": [
+        "test_c08_scripts_has_errored_registration",
+        "test_all_c08_scripts_has_errored_input_evidence_is_exact",
+        "test_scripts_has_errored_state",
+        "test_reference_graph_and_actual_c08_scripts_has_errored"
+      ],
+      "runtime_proof": "/root/C08ScriptsHasErroredProof",
+      "rule": "Source-backed Scripts.hasErrored() state from Scripts.java."
     }
   },
   "policy": {

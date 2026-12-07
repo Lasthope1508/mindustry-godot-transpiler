@@ -201110,6 +201110,86 @@
         "test_reference_graph_and_actual_c08_item_seq_get"
       ],
       "runtime_proof": "/root/C08ItemSeqGetProof"
+    },
+    "source_game_service_enabled_state_result.enabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_enabled_state",
+      "godot_symbol": "source_game_service_enabled_state_result.enabled",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.enabled()",
+      "java_expr": "        return false;",
+      "rule": "The base service enabled flag (GameService.java:50-52, `return false;`): the base GameService is never enabled -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_game_service_enabled_registration",
+        "test_all_c08_game_service_enabled_input_evidence_is_exact",
+        "test_game_service_enabled_state",
+        "test_reference_graph_and_actual_c08_game_service_enabled"
+      ],
+      "runtime_proof": "/root/C08GameServiceEnabledProof"
+    },
+    "source_control_is_high_score_state_input.hiscore": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_is_high_score_state",
+      "godot_symbol": "source_control_is_high_score_state_input.hiscore",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.isHighScore()",
+      "java_expr": "    private boolean hiscore = false;",
+      "rule": "The hiscore field (Control.java:58, `private boolean hiscore = false;`): the precomputed frame input for the high-score flag -- a real bool.",
+      "tests": [
+        "test_c08_control_is_high_score_registration",
+        "test_all_c08_control_is_high_score_input_evidence_is_exact",
+        "test_control_is_high_score_state",
+        "test_reference_graph_and_actual_c08_control_is_high_score"
+      ],
+      "runtime_proof": "/root/C08ControlIsHighScoreProof"
+    },
+    "source_control_is_high_score_state_result.is_high_score": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_is_high_score_state",
+      "godot_symbol": "source_control_is_high_score_state_result.is_high_score",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.isHighScore()",
+      "java_expr": "        return hiscore;",
+      "rule": "Whether this run is a high score (Control.java:589-591, `return hiscore;`): the hiscore field returned as-is -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_control_is_high_score_registration",
+        "test_all_c08_control_is_high_score_input_evidence_is_exact",
+        "test_control_is_high_score_state",
+        "test_reference_graph_and_actual_c08_control_is_high_score"
+      ],
+      "runtime_proof": "/root/C08ControlIsHighScoreProof"
+    },
+    "source_scripts_has_errored_state_input.errored": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_has_errored_state",
+      "godot_symbol": "source_scripts_has_errored_state_input.errored",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.hasErrored()",
+      "java_expr": "    private boolean errored;",
+      "rule": "The errored field (Scripts.java:21, `private boolean errored;`): the precomputed frame input for the script error flag -- a real bool.",
+      "tests": [
+        "test_c08_scripts_has_errored_registration",
+        "test_all_c08_scripts_has_errored_input_evidence_is_exact",
+        "test_scripts_has_errored_state",
+        "test_reference_graph_and_actual_c08_scripts_has_errored"
+      ],
+      "runtime_proof": "/root/C08ScriptsHasErroredProof"
+    },
+    "source_scripts_has_errored_state_result.has_errored": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_has_errored_state",
+      "godot_symbol": "source_scripts_has_errored_state_result.has_errored",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.hasErrored()",
+      "java_expr": "        return errored;",
+      "rule": "Whether the scripts have errored (Scripts.java:40-42, `return errored;`): the errored field returned as-is -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_scripts_has_errored_registration",
+        "test_all_c08_scripts_has_errored_input_evidence_is_exact",
+        "test_scripts_has_errored_state",
+        "test_reference_graph_and_actual_c08_scripts_has_errored"
+      ],
+      "runtime_proof": "/root/C08ScriptsHasErroredProof"
     }
   },
   "version": 1
