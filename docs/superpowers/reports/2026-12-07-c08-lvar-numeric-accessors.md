@@ -1,6 +1,8 @@
 # N3017 — actual LVar numeric accessors
 
-Status: local per-slice acceptance PASS; final integrated batch mirror/full gate and publication PENDING. This source tree includes main N2606–N2610 via local integration440c2706c. Earlier full7,841 evidence on7ff856273 is not a gate for this changed tree.
+Final acceptance update (2026-12-08): integrated source `a2bc5b0e6` passes mirror803 and full7,970/180, zero failures/errors/skips. See [final batch report](2026-12-08-windows-n3014-n3017-final-batch.md) and published evidence. Earlier local/pending wording below records the per-slice stage before this final gate.
+
+Status: per-slice and final integrated batch acceptance PASS. Final mirror803/full7,970/180 is recorded in the linked batch report. The tested tree includes main N2606–N2610 via integration440c2706c. Earlier full7,841 evidence on7ff856273 remains scoped to its older source tree.
 
 Source: LVar.java65–81 at upstream2bdedfed25932ebf11330d3584092c50e2e26d96. numf(), numfOrNan() and numi() earn three credits together. Existing seven fields, constructors, num() and invalid() retain their N3014 owners and nine credits. No persistent state/schema is added.
 
@@ -27,4 +29,4 @@ numfWorld, building, team, set and toString remain open, as do LAssembler/LExecu
 
 Linux OR Windows matching native PASS suffices; no second-platform debt is created. This is three more methods within the Windows gameplay scope, not completion of the3,481-method baseline.
 
-Evidence: [summary](evidence/2026-12-07-c08-lvar-numeric-accessors/summary.md), [raw logs/source/MCP archive](evidence/2026-12-07-c08-lvar-numeric-accessors/engine-evidence.zip), [SHA256](evidence/2026-12-07-c08-lvar-numeric-accessors/manifest.sha256). The ZIP includes selected raw Windows sources and original failures; final whole-batch freeze/full gate remain pending.
+Evidence: [summary](evidence/2026-12-07-c08-lvar-numeric-accessors/summary.md), [raw logs/source/MCP archive](evidence/2026-12-07-c08-lvar-numeric-accessors/engine-evidence.zip), [SHA256](evidence/2026-12-07-c08-lvar-numeric-accessors/manifest.sha256). The ZIP includes selected raw Windows sources and original failures; the final whole-batch freeze/full gate is published in the linked 2026-12-08 batch report.

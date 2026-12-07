@@ -21,7 +21,7 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 ## Migration Checklist
 
-- [x] N3017 (LOCAL; final batch gate/publication pending): Actual LVar.numf/numfOrNan/numi, original-binary64 invalid check then binary32 narrowing, one virtual num evaluation then Java int cast. GUI/MCP83/83/85, targeted21, acceptance67/wiring32+250/sixvalidators PASS;3new credits, no newstate. Five methods/live lifecycle remain open. See `../reports/2026-12-07-c08-lvar-numeric-accessors.md`.
+- [x] N3017 (integrated mirror803/full7970 PASS; tested source a2bc5b0e6): Actual LVar.numf/numfOrNan/numi, original-binary64 invalid check then binary32 narrowing, one virtual num evaluation then Java int cast. GUI/MCP83/83/85, targeted21, acceptance67/wiring32+250/sixvalidators PASS;3new credits, no newstate. Five methods/live lifecycle remain open. See `../reports/2026-12-07-c08-lvar-numeric-accessors.md`.
 
 - [x] N3016 (integrated batch full7841 PASS): Required-constructor actual LogicLink.copy, lexical base from derived, current fields/fresh cache omission. GUI/MCP21, targeted+wiring658, wiring32/250 and six validators PASS. Physical803/source801; trySet/live lifecycle open. See `../reports/2026-12-07-c08-logic-link-generated-copy.md`.
 
