@@ -272869,6 +272869,246 @@
       },
       "runtime_proof": "/root/C08SaveIOGetVersionProof",
       "rule": "Source-backed SaveIO.getVersion() state from SaveIO.java."
+    },
+    "source_content_loader_get_last_added_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_get_last_added_state",
+      "source_slice": "N2607",
+      "keys": {
+        "last_added": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    private @Nullable Content lastAdded;",
+          "rule": "The last piece of content created (ContentLoader.java:33, `private @Nullable Content lastAdded;`): the frame carries it as its name String or null (the C8-25 F18 design -- Content is represented by name String or null); null means no content was added yet.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_last_added_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderGetLastAddedProof",
+      "rule": "Source-backed ContentLoader.getLastAdded() state from ContentLoader.java."
+    },
+    "source_content_loader_get_last_added_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_get_last_added_state",
+      "source_slice": "N2607",
+      "keys": {
+        "last_added": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return lastAdded;",
+          "rule": "The last-added content (ContentLoader.java:161-163, `return lastAdded;`): the frame name String passed through unchanged, or null when nothing was added yet.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_last_added_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderGetLastAddedProof",
+      "rule": "Source-backed ContentLoader.getLastAdded() state from ContentLoader.java."
+    },
+    "source_content_loader_get_content_map_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_get_content_map_state",
+      "source_slice": "N2607",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    private Seq<Content>[] contentMap = new Seq[ContentType.all.length];",
+          "rule": "The whole contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()): the frame carries it as a precomputed flattened Array, one entry per ContentType, each entry an Array of content identifiers in id order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_content_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderGetContentMapProof",
+      "rule": "Source-backed ContentLoader.getContentMap() state from ContentLoader.java."
+    },
+    "source_content_loader_get_content_map_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_get_content_map_state",
+      "source_slice": "N2607",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return contentMap;",
+          "rule": "The whole contentMap (ContentLoader.java:218-220, `return contentMap;`): the frame Array itself (passthrough alias -- Java returns the reference, not a copy).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_get_content_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderGetContentMapProof",
+      "rule": "Source-backed ContentLoader.getContentMap() state from ContentLoader.java."
+    },
+    "source_content_loader_bullet_int_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_bullet_int_state",
+      "source_slice": "N2607",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public BulletType bullet(int id){",
+          "rule": "The bullet id to look up (ContentLoader.java:324, the parameter `id` of bullet(int), passed through untouched to the callee N2551 as its `id` argument; the callee returns null for id < 0 or id >= size in the normal branch).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_bullet_int_state"
+          ]
+        },
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getByID(ContentType.bullet, id);",
+          "rule": "The full contentMap (ContentLoader.java:29, `private Seq<Content>[] contentMap`, indexed by ContentType.ordinal()); the callee N2551 reads contentMap[3] (the bullet Seq, each entry an Array of bullet identifiers in id order) and its element [0] as the default -- passed through untouched by this delegate.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_bullet_int_state"
+          ]
+        },
+        "temporary_mapper": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getByID(ContentType.bullet, id);",
+          "rule": "The temporaryMapper (ContentLoader.java:31, `private MappableContent[][] temporaryMapper`, held only while a data patcher maps ids); the callee N2551 reads temporaryMapper[3] when the triple condition holds -- null, a null per-type entry, or an empty per-type entry all fall through to the normal branch -- passed through untouched by this delegate.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_bullet_int_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderBulletIntProof",
+      "rule": "Source-backed ContentLoader.bullet(int) state from ContentLoader.java."
+    },
+    "source_content_loader_bullet_int_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_bullet_int_state",
+      "source_slice": "N2607",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getByID(ContentType.bullet, id);",
+          "rule": "The BulletType for the id (ContentLoader.java:325, the BulletType returned by the delegate call to getByID(ContentType.bullet, id); the callee returns the element itself (passthrough) in the normal and mapper branches, contentMap[3][0] on a mapper fallback, or null for an invalid id).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_bullet_int_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderBulletIntProof",
+      "rule": "Source-backed ContentLoader.bullet(int) state from ContentLoader.java."
+    },
+    "source_content_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_to_string_state",
+      "source_slice": "N2607",
+      "keys": {
+        "content_type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/Content.java",
+          "java_expr": "    public abstract ContentType getContentType();",
+          "rule": "The bare enum constant name (Content.java:29, `public abstract ContentType getContentType();` -- Enum.name() returns the constant name WITHOUT the ContentType. prefix, e.g. \"item\", never \"ContentType.item\").",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_to_string_state"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/Content.java",
+          "java_expr": "    public short id;",
+          "rule": "The content id (Content.java:14, `public short id;`): Java promotes short to int when concatenating, so the frame carries it as a real int (TYPE_INT).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentToStringProof",
+      "rule": "Source-backed Content.toString() state from Content.java."
+    },
+    "source_content_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_to_string_state",
+      "source_slice": "N2607",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/Content.java",
+          "java_expr": "        return getContentType().name() + \"#\" + id;",
+          "rule": "The \"type#id\" string (Content.java:74-76, `return getContentType().name() + \"#\" + id;`): the bare type name, \"#\", then the plain decimal id.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentToStringProof",
+      "rule": "Source-backed Content.toString() state from Content.java."
+    },
+    "source_unlockable_content_display_description_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_display_description_state",
+      "source_slice": "N2607",
+      "keys": {
+        "description": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public @Nullable String description, details, credit;",
+          "rule": "The localized description (UnlockableContent.java:31, `public @Nullable String description, details, credit;`): the frame carries the description text itself; the proof drives non-null descriptions only.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_display_description_state"
+          ]
+        },
+        "mod_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return minfo.mod == null ? description : description + \"\\n\" + Core.bundle.format(\"mod.display\", minfo.mod.meta.displayName);",
+          "rule": "Whether a mod loaded this content (UnlockableContent.java:141, the `minfo.mod == null` test -- minfo is the ModContentInfo at Content.java:15, its `mod` field @Nullable): false means base-game content, true means mod content.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_display_description_state"
+          ]
+        },
+        "mod_suffix": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return minfo.mod == null ? description : description + \"\\n\" + Core.bundle.format(\"mod.display\", minfo.mod.meta.displayName);",
+          "rule": "The precomputed mod suffix (UnlockableContent.java:141): \"\\n\" + Core.bundle.format(\"mod.display\", minfo.mod.meta.displayName) -- the bundle lookup is NOT modeled, the frame carries the suffix already computed; ignored when mod_present is false.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_display_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentDisplayDescriptionProof",
+      "rule": "Source-backed UnlockableContent.displayDescription() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_display_description_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_display_description_state",
+      "source_slice": "N2607",
+      "keys": {
+        "display_description": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return minfo.mod == null ? description : description + \"\\n\" + Core.bundle.format(\"mod.display\", minfo.mod.meta.displayName);",
+          "rule": "The display description (UnlockableContent.java:140-142): the bare description for base-game content, or description + mod_suffix for mod content.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_display_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentDisplayDescriptionProof",
+      "rule": "Source-backed UnlockableContent.displayDescription() state from UnlockableContent.java."
     }
   },
   "version": 1

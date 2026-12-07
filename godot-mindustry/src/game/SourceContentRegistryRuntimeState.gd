@@ -475,6 +475,25 @@ static func source_unlockable_content_is_banned_state() -> Dictionary:
 static func source_unlockable_content_is_on_planet_state(planet_present: bool, planet_is_sun: bool, shown_planets_empty: bool, shown_planets_contains_planet: bool) -> Dictionary:
 	return {"is_on_planet": not planet_present or planet_is_sun or shown_planets_empty or shown_planets_contains_planet}
 
+# UnlockableContent.displayDescription() (N2607, UnlockableContent.java:140-142):
+#     public String displayDescription(){
+#         return minfo.mod == null ? description : description + "\n" + Core.bundle.format("mod.display", minfo.mod.meta.displayName);
+#     }
+# The ternary picks the bare description when
+# no mod loaded the content (minfo.mod == null)
+# and appends the precomputed mod suffix ("\n"
+# + the bundle lookup) when one did. The
+# bundle lookup is NOT modeled -- the frame
+# carries mod_suffix already computed. A suffix
+# passed with mod_present false is ignored.
+# Fifth and last of the five N2607 bundled
+# methods (Java 140), between isOnPlanet and
+# isHidden in Java order. This function ports
+# ONLY displayDescription: it does not touch
+# getLogicId() (live, same class).
+static func source_unlockable_content_display_description_state(description: String, mod_present: bool, mod_suffix: String) -> Dictionary:
+	return {"display_description": description if not mod_present else description + mod_suffix}
+
 # UnlockableContent.isHidden() (N2605, UnlockableContent.java:229-231):
 #     public boolean isHidden(){
 #         return false;
@@ -509,6 +528,26 @@ static func source_unlockable_content_is_hidden_state() -> Dictionary:
 # ONLY logicVisible.
 static func source_unlockable_content_logic_visible_state() -> Dictionary:
 	return {"logic_visible": not source_unlockable_content_is_hidden_state()["is_hidden"]}
+
+# Content.toString() (N2607, Content.java:74-76):
+#     public String toString(){
+#         return getContentType().name() + "#" + id;
+#     }
+# The base-class toString of the Content
+# hierarchy: the enum name is the BARE constant
+# name (Enum.name() never carries the
+# ContentType. prefix) and the short id prints
+# as a plain int (Java promotes short to int;
+# GD int is 64-bit, no wrap). Item, Liquid and
+# StatusEffect override it with `return
+# localizedName;` (N2584); MappableContent
+# .toString() is twin-pending (N1784) and is
+# NOT ported here. Fourth of the five N2607
+# bundled methods, right before the N2584
+# toString family. This function ports ONLY
+# Content.toString.
+static func source_content_to_string_state(content_type_name: String, id: int) -> Dictionary:
+	return {"to_string": content_type_name + "#" + str(id)}
 
 # Item.toString() (N2584, Item.java:114-116):
 #     public String toString(){
@@ -984,6 +1023,25 @@ static func source_liquid_can_extinguish_state(flammability: float, temperature:
 static func source_liquid_bar_color_state(bar_color_present: bool, bar_color: Color, color: Color) -> Dictionary:
 	return {"bar_color": bar_color if bar_color_present else color}
 
+# ContentLoader.getLastAdded() (N2607, ContentLoader.java:161-163):
+#     public @Nullable Content getLastAdded(){
+#         return lastAdded;
+#     }
+# A one-line passthrough: the frame carries the
+# last-added content as its name String or null
+# (lastAdded is @Nullable, ContentLoader.java:33
+# -- the C8-25 F18 design: Content is
+# represented by name String or null, no live
+# Content object crosses the frame). Null means
+# no content was added yet. First of the five
+# N2607 bundled methods (Java 161), before
+# transformName. This function ports ONLY
+# getLastAdded: it does not touch removeLast()
+# (ContentLoader.java:166-174, live state
+# surgery on exception).
+static func source_content_loader_get_last_added_state(last_added) -> Dictionary:
+	return {"last_added": last_added}
+
 # ContentLoader.transformName(String) (N2553, ContentLoader.java:184-186):
 #     public String transformName(String name){
 #         return currentMod == null ? name : currentMod.name + "-" + name;
@@ -1046,6 +1104,28 @@ static func source_content_loader_transform_name_state(name: String, current_mod
 # its body is 0-hit in the ledger, no twin-register.
 static func source_content_loader_by_name_state(name, name_map: Dictionary) -> Dictionary:
 	return {"content": name_map.get(name)}
+
+# ContentLoader.getContentMap() (N2607, ContentLoader.java:218-220):
+#     public Seq<Content>[] getContentMap(){
+#         return contentMap;
+#     }
+# A one-line passthrough: the frame carries the
+# whole contentMap (Seq<Content>[] at
+# ContentLoader.java:29, indexed by
+# ContentType.ordinal()) as a precomputed
+# flattened Array -- one entry per type, each an
+# Array of content identifiers in id order.
+# Java returns the reference, not a copy, so
+# the GD function returns the input Array
+# itself (alias -- mutating it mutates the
+# frame, the N2558 getBy precedent). Second of
+# the five N2607 bundled methods (Java 218),
+# between byName and getByName. This function
+# ports ONLY getContentMap: it does not touch
+# each() (ContentLoader.java:222-226, a live
+# callback iteration).
+static func source_content_loader_get_content_map_state(content_map: Array) -> Dictionary:
+	return {"content_map": content_map}
 
 # ContentLoader.getByName(ContentType, String) (N2554, ContentLoader.java:228-240):
 #     public <T extends MappableContent> T getByName(ContentType type, String name){
@@ -1384,6 +1464,39 @@ static func source_content_loader_liquid_int_state(id: int, content_map: Array, 
 # between liquid_int and status_effects.
 static func source_content_loader_bullets_state(content_map: Array) -> Dictionary:
 	return source_content_loader_get_by_state(3, content_map)
+
+# ContentLoader.bullet(int) (N2607, ContentLoader.java:324-326):
+#     public BulletType bullet(int id){
+#         return getByID(ContentType.bullet, id);
+#     }
+# A pure delegate into source_content_loader_get_by_id_state
+# (N2551) with the type ordinal fixed to 3 (bullet --
+# ContentType.java declares item=0, block=1,
+# mech_UNUSED=2, bullet=3, the fourth declared
+# constant). NO logic is copied: the mapper
+# activation triple-condition, the fallback to
+# contentMap[3][0] (default ID 0) and the
+# negative-id null all live in the callee. If
+# the callee changes, this delegate follows it
+# with no edit of its own -- the N2552 precedent
+# (Version.isAtLeast(String) delegating into
+# N2548). TRAP (inherited id semantics):
+# normal branch -- id < 0 or id >= size returns
+# null; mapper branch -- id < 0 returns null,
+# an id past the mapped length OR a null mapped
+# element returns contentMap[3][0], NOT null.
+# TRAP (no name fallback): bullet(int) goes
+# through getByID, which never consults the
+# legacy-name modContentNameMap that getByName
+# (N2554) uses -- only the numeric id matters.
+# The `_int` suffix follows the getByID delegate
+# family (block(int) N2559, liquid(int) N2562).
+# Third of the five N2607 bundled methods
+# (Java 324), between bullets() and
+# statusEffects(). This function ports ONLY
+# bullet(int).
+static func source_content_loader_bullet_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
+	return source_content_loader_get_by_id_state(3, id, content_map, temporary_mapper)
 
 # ContentLoader.statusEffects() (N2569, ContentLoader.java:328-330):
 #     public Seq<StatusEffect> statusEffects(){

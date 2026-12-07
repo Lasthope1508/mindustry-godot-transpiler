@@ -89099,6 +89099,156 @@
       ],
       "runtime_proof": "/root/C08SaveIOGetVersionProof",
       "rule": "Source-backed SaveIO.getVersion() state from SaveIO.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_get_last_added_state": {
+      "status": "active",
+      "source_slice": "N2607",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.getLastAdded()",
+      "params": [
+        {
+          "name": "last_added",
+          "type": "Variant",
+          "schema": "source_content_loader_get_last_added_state_input.last_added"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "last_added"
+      ],
+      "tests": [
+        "test_c08_content_loader_get_last_added_registration",
+        "test_all_c08_content_loader_get_last_added_input_evidence_is_exact",
+        "test_content_loader_get_last_added_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_last_added"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetLastAddedProof",
+      "rule": "Source-backed ContentLoader.getLastAdded() state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_get_content_map_state": {
+      "status": "active",
+      "source_slice": "N2607",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.getContentMap()",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_get_content_map_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content_map"
+      ],
+      "tests": [
+        "test_c08_content_loader_get_content_map_registration",
+        "test_all_c08_content_loader_get_content_map_input_evidence_is_exact",
+        "test_content_loader_get_content_map_state",
+        "test_reference_graph_and_actual_c08_content_loader_get_content_map"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderGetContentMapProof",
+      "rule": "Source-backed ContentLoader.getContentMap() state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_bullet_int_state": {
+      "status": "active",
+      "source_slice": "N2607",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.bullet(int)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_content_loader_bullet_int_state_input.id"
+        },
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_bullet_int_state_input.content_map"
+        },
+        {
+          "name": "temporary_mapper",
+          "type": "Array",
+          "schema": "source_content_loader_bullet_int_state_input.temporary_mapper"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content"
+      ],
+      "tests": [
+        "test_c08_content_loader_bullet_int_registration",
+        "test_all_c08_content_loader_bullet_int_input_evidence_is_exact",
+        "test_content_loader_bullet_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_bullet_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderBulletIntProof",
+      "rule": "Source-backed ContentLoader.bullet(int) state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_to_string_state": {
+      "status": "active",
+      "source_slice": "N2607",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "source_method": "Content.toString()",
+      "params": [
+        {
+          "name": "content_type_name",
+          "type": "String",
+          "schema": "source_content_to_string_state_input.content_type_name"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_content_to_string_state_input.id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_content_to_string_registration",
+        "test_all_c08_content_to_string_input_evidence_is_exact",
+        "test_content_to_string_state",
+        "test_reference_graph_and_actual_c08_content_to_string"
+      ],
+      "runtime_proof": "/root/C08ContentToStringProof",
+      "rule": "Source-backed Content.toString() state from Content.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_display_description_state": {
+      "status": "active",
+      "source_slice": "N2607",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.displayDescription()",
+      "params": [
+        {
+          "name": "description",
+          "type": "String",
+          "schema": "source_unlockable_content_display_description_state_input.description"
+        },
+        {
+          "name": "mod_present",
+          "type": "bool",
+          "schema": "source_unlockable_content_display_description_state_input.mod_present"
+        },
+        {
+          "name": "mod_suffix",
+          "type": "String",
+          "schema": "source_unlockable_content_display_description_state_input.mod_suffix"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "display_description"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_display_description_registration",
+        "test_all_c08_unlockable_content_display_description_input_evidence_is_exact",
+        "test_unlockable_content_display_description_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_display_description"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentDisplayDescriptionProof",
+      "rule": "Source-backed UnlockableContent.displayDescription() state from UnlockableContent.java."
     }
   },
   "policy": {
