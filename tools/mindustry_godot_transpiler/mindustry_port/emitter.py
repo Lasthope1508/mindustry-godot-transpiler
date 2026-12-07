@@ -55,6 +55,31 @@ def _canonicalize_generated_preload_aliases(lines: list[str]) -> list[str]:
 
 
 def _method_body_lines(java_file: dict, type_entry: dict, method: dict, method_index: int) -> list[str]:
+    if _l_var_method_return(java_file, type_entry, method):
+        name = method['name']
+        count = 1 if name in ('setbool', 'setnum', 'setobj', 'setconst', 'invalid') else 0
+        lines = [f'\tassert(_args.size() == {count}, "LVar.{name} requires {count} source arguments")']
+        base_invalid = 'load("res://src/generated/classes/mindustry/logic/LVar.gd").java_method_invalid_15'
+        bodies = {
+            'obj': ['\treturn objval if isobj else null'],
+            'bool': ['\treturn objval != null if isobj else absf(numval) >= 0.00001'],
+            'num': ['\tif isobj:', '\t\treturn 1.0 if objval != null else 0.0',
+                    f'\treturn 0.0 if {base_invalid}([numval]) else numval'],
+            'numOrNan': ['\tif isobj:', '\t\treturn 1.0 if objval != null else NAN',
+                         f'\treturn 0.0 if {base_invalid}([numval]) else numval'],
+            'setbool': ['\tassert(typeof(_args[0]) == TYPE_BOOL, "LVar.setbool requires boolean value")',
+                        '\tself.java_method_setnum_11([1.0 if _args[0] else 0.0])'],
+            'setnum': ['\tif constant:', '\t\treturn',
+                       '\tassert(typeof(_args[0]) in [TYPE_INT, TYPE_FLOAT], "LVar.setnum requires double value")',
+                       '\tvar value: float = float(_args[0])',
+                       f'\tif {base_invalid}([value]):', '\t\tobjval = null', '\t\tisobj = true',
+                       '\telse:', '\t\tnumval = value', '\t\tobjval = null', '\t\tisobj = false'],
+            'setobj': ['\tif constant:', '\t\treturn', '\tobjval = _args[0]', '\tisobj = true'],
+            'setconst': ['\tobjval = _args[0]', '\tisobj = true'],
+            'invalid': ['\tassert(typeof(_args[0]) in [TYPE_INT, TYPE_FLOAT], "LVar.invalid requires double d")',
+                        '\tvar d: float = float(_args[0])', '\treturn is_nan(d) or is_inf(d)'],
+        }
+        return lines + bodies[name]
     getter_axis = _build_plan_getter_axis(java_file, type_entry, method)
     if getter_axis:
         _build_plan_receiver_lines(java_file, type_entry)
@@ -11951,10 +11976,11 @@ def _method_stub_lines(java_file: dict, type_entry: dict) -> list[str]:
         static_return = _entity_group_static_method_return(java_file, type_entry, method)
         if static_return:
             _entity_group_static_receiver_lines(java_file, type_entry)
-        return_type = static_return or ('float' if (_build_plan_position_axis(java_file, type_entry, method) or _build_plan_getter_axis(java_file, type_entry, method)) else 'Variant')
+        l_var_return = _l_var_method_return(java_file, type_entry, method)
+        return_type = l_var_return or static_return or ('float' if (_build_plan_position_axis(java_file, type_entry, method) or _build_plan_getter_axis(java_file, type_entry, method)) else 'Variant')
         lines.extend([
             "",
-            f"static func java_method_{name}_{index}(_args: Array = []) -> {return_type}:" if static_return else f"func java_method_{name}_{index}(_args: Array = []) -> {return_type}:",
+            f"static func java_method_{name}_{index}(_args: Array = []) -> {return_type}:" if static_return or (l_var_return and name == 'invalid') else f"func java_method_{name}_{index}(_args: Array = []) -> {return_type}:",
         ])
         lines.extend(_method_body_lines(java_file, type_entry, method, index))
     return lines
@@ -13538,6 +13564,30 @@ def _build_plan_receiver_lines(java_file: dict, type_entry: dict) -> list[str]:
     return ['const source_build_plan_state := preload("res://src/game/SourceBuildPlanState.gd")', 'const source_world_defaults := preload("res://src/game/SourceWorldDefaults.gd")', "", *["var " + name + ": " + kind + " = " + value for name, kind, value in fields]]
 
 
+def _l_var_method_return(java_file: dict, type_entry: dict, method: dict) -> str:
+    if java_file.get('path') != 'mindustry/logic/LVar.java' or type_entry.get('name') != 'LVar':
+        return ''
+    return {'obj': 'Variant', 'bool': 'bool', 'num': 'float', 'numOrNan': 'float',
+            'setbool': 'void', 'setnum': 'void', 'setobj': 'void', 'setconst': 'void',
+            'invalid': 'bool'}.get(method.get('name'), '')
+
+
+def _l_var_receiver_lines(java_file: dict, type_entry: dict) -> list[str]:
+    if java_file.get('path') != 'mindustry/logic/LVar.java' or type_entry.get('name') != 'LVar':
+        return []
+    tokens = [token.value for token in tokenize(str(java_file.get('_source_text', '')))]
+    digest = hashlib.sha256(json.dumps(tokens, separators=(',', ':')).encode()).hexdigest()
+    if digest != 'c37746b5218c51d30956dbe6b3abe2aa2e5936a77efab1304880c2aba8b00a47':
+        raise ValueError('LVar receiver route requires complete pinned fields, constructor chain and method bodies')
+    return ['', 'var name: Variant = null', 'var id: int = 0',
+            'var isobj: bool = false', 'var constant: bool = false',
+            'var objval: Variant = null', 'var numval: float = 0.0', 'var syncTime: int = 0', '',
+            'func _init(name: Variant, id: int = -1, constant: bool = false):',
+            '\tassert(name == null or typeof(name) == TYPE_STRING, "LVar name requires nullable String")',
+            '\tassert(id >= -2147483648 and id <= 2147483647, "LVar id requires source int32")',
+            '\tself.name = name', '\tself.id = id', '\tself.constant = constant']
+
+
 def _script_text(java_file: dict, type_entry: dict) -> str:
     lines = [
         "# Generated from Mindustry upstream.",
@@ -13559,6 +13609,7 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
     lines.extend(_status_entry_receiver_lines(java_file, type_entry))
     lines.extend(_entity_group_static_receiver_lines(java_file, type_entry))
     lines.extend(_block_offset_receiver_lines(java_file, type_entry))
+    lines.extend(_l_var_receiver_lines(java_file, type_entry))
     if java_file.get("path") == "mindustry/ai/UnitCommand.java" and type_entry.get("name") == "UnitCommand":
         lines.append('const source_unit_command_state := preload("res://src/game/SourceUnitCommandState.gd")')
     if java_file.get("path") == "mindustry/ai/UnitStance.java" and type_entry.get("name") == "UnitStance":

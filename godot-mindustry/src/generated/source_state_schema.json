@@ -271766,6 +271766,142 @@
       },
       "runtime_proof": "/root/C08UnlockableContentShowUnlockProof",
       "rule": "Source-backed UnlockableContent.showUnlock() state from UnlockableContent.java."
+    },
+    "source_l_var_receiver": {
+      "status": "active",
+      "owner": "LVar.java_method_setnum_11",
+      "source_slice": "N3014",
+      "storage": "actual generated instance properties; not a Dictionary frame",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/logic/LVar.java",
+          "java_expr": "public final String name;",
+          "rule": "Actual generated constructor-backed receiver. Three constructor overloads require nullable String name, delegate id=-1/constant=false and assign name/id/constant; other fields use Java fresh defaults. Source-valid signed32 id, signed64 syncTime, binary64 numval. Explicit reference-null checks; nonfinite setnum preserves old numval while clearing objval and setting isobj. Constant setters do not mutate; setconst bypasses constant without changing that flag. setbool makes one virtual same-receiver setnum call. invalid is base-lexical static even when a subclass hides it. No source defaults inferred from missing arguments.",
+          "used_by": [
+            "LVar.java_method_obj_1",
+            "LVar.java_method_bool_3",
+            "LVar.java_method_num_4",
+            "LVar.java_method_numOrNan_5",
+            "LVar.java_method_setbool_10",
+            "LVar.java_method_setnum_11",
+            "LVar.java_method_setobj_12",
+            "LVar.java_method_setconst_13",
+            "LVar.java_method_invalid_15"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/logic/LVar.java",
+          "java_expr": "public int id;",
+          "rule": "Actual generated constructor-backed receiver. Three constructor overloads require nullable String name, delegate id=-1/constant=false and assign name/id/constant; other fields use Java fresh defaults. Source-valid signed32 id, signed64 syncTime, binary64 numval. Explicit reference-null checks; nonfinite setnum preserves old numval while clearing objval and setting isobj. Constant setters do not mutate; setconst bypasses constant without changing that flag. setbool makes one virtual same-receiver setnum call. invalid is base-lexical static even when a subclass hides it. No source defaults inferred from missing arguments.",
+          "used_by": [
+            "LVar.java_method_obj_1",
+            "LVar.java_method_bool_3",
+            "LVar.java_method_num_4",
+            "LVar.java_method_numOrNan_5",
+            "LVar.java_method_setbool_10",
+            "LVar.java_method_setnum_11",
+            "LVar.java_method_setobj_12",
+            "LVar.java_method_setconst_13",
+            "LVar.java_method_invalid_15"
+          ]
+        },
+        "isobj": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/logic/LVar.java",
+          "java_expr": "public boolean isobj, constant;",
+          "rule": "Actual generated constructor-backed receiver. Three constructor overloads require nullable String name, delegate id=-1/constant=false and assign name/id/constant; other fields use Java fresh defaults. Source-valid signed32 id, signed64 syncTime, binary64 numval. Explicit reference-null checks; nonfinite setnum preserves old numval while clearing objval and setting isobj. Constant setters do not mutate; setconst bypasses constant without changing that flag. setbool makes one virtual same-receiver setnum call. invalid is base-lexical static even when a subclass hides it. No source defaults inferred from missing arguments.",
+          "used_by": [
+            "LVar.java_method_obj_1",
+            "LVar.java_method_bool_3",
+            "LVar.java_method_num_4",
+            "LVar.java_method_numOrNan_5",
+            "LVar.java_method_setbool_10",
+            "LVar.java_method_setnum_11",
+            "LVar.java_method_setobj_12",
+            "LVar.java_method_setconst_13",
+            "LVar.java_method_invalid_15"
+          ]
+        },
+        "constant": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/logic/LVar.java",
+          "java_expr": "public boolean isobj, constant;",
+          "rule": "Actual generated constructor-backed receiver. Three constructor overloads require nullable String name, delegate id=-1/constant=false and assign name/id/constant; other fields use Java fresh defaults. Source-valid signed32 id, signed64 syncTime, binary64 numval. Explicit reference-null checks; nonfinite setnum preserves old numval while clearing objval and setting isobj. Constant setters do not mutate; setconst bypasses constant without changing that flag. setbool makes one virtual same-receiver setnum call. invalid is base-lexical static even when a subclass hides it. No source defaults inferred from missing arguments.",
+          "used_by": [
+            "LVar.java_method_obj_1",
+            "LVar.java_method_bool_3",
+            "LVar.java_method_num_4",
+            "LVar.java_method_numOrNan_5",
+            "LVar.java_method_setbool_10",
+            "LVar.java_method_setnum_11",
+            "LVar.java_method_setobj_12",
+            "LVar.java_method_setconst_13",
+            "LVar.java_method_invalid_15"
+          ]
+        },
+        "objval": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/logic/LVar.java",
+          "java_expr": "public Object objval;",
+          "rule": "Actual generated constructor-backed receiver. Three constructor overloads require nullable String name, delegate id=-1/constant=false and assign name/id/constant; other fields use Java fresh defaults. Source-valid signed32 id, signed64 syncTime, binary64 numval. Explicit reference-null checks; nonfinite setnum preserves old numval while clearing objval and setting isobj. Constant setters do not mutate; setconst bypasses constant without changing that flag. setbool makes one virtual same-receiver setnum call. invalid is base-lexical static even when a subclass hides it. No source defaults inferred from missing arguments.",
+          "used_by": [
+            "LVar.java_method_obj_1",
+            "LVar.java_method_bool_3",
+            "LVar.java_method_num_4",
+            "LVar.java_method_numOrNan_5",
+            "LVar.java_method_setbool_10",
+            "LVar.java_method_setnum_11",
+            "LVar.java_method_setobj_12",
+            "LVar.java_method_setconst_13",
+            "LVar.java_method_invalid_15"
+          ]
+        },
+        "numval": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/logic/LVar.java",
+          "java_expr": "public double numval;",
+          "rule": "Actual generated constructor-backed receiver. Three constructor overloads require nullable String name, delegate id=-1/constant=false and assign name/id/constant; other fields use Java fresh defaults. Source-valid signed32 id, signed64 syncTime, binary64 numval. Explicit reference-null checks; nonfinite setnum preserves old numval while clearing objval and setting isobj. Constant setters do not mutate; setconst bypasses constant without changing that flag. setbool makes one virtual same-receiver setnum call. invalid is base-lexical static even when a subclass hides it. No source defaults inferred from missing arguments.",
+          "used_by": [
+            "LVar.java_method_obj_1",
+            "LVar.java_method_bool_3",
+            "LVar.java_method_num_4",
+            "LVar.java_method_numOrNan_5",
+            "LVar.java_method_setbool_10",
+            "LVar.java_method_setnum_11",
+            "LVar.java_method_setobj_12",
+            "LVar.java_method_setconst_13",
+            "LVar.java_method_invalid_15"
+          ]
+        },
+        "syncTime": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/logic/LVar.java",
+          "java_expr": "public long syncTime;",
+          "rule": "Actual generated constructor-backed receiver. Three constructor overloads require nullable String name, delegate id=-1/constant=false and assign name/id/constant; other fields use Java fresh defaults. Source-valid signed32 id, signed64 syncTime, binary64 numval. Explicit reference-null checks; nonfinite setnum preserves old numval while clearing objval and setting isobj. Constant setters do not mutate; setconst bypasses constant without changing that flag. setbool makes one virtual same-receiver setnum call. invalid is base-lexical static even when a subclass hides it. No source defaults inferred from missing arguments.",
+          "used_by": [
+            "LVar.java_method_obj_1",
+            "LVar.java_method_bool_3",
+            "LVar.java_method_num_4",
+            "LVar.java_method_numOrNan_5",
+            "LVar.java_method_setbool_10",
+            "LVar.java_method_setnum_11",
+            "LVar.java_method_setobj_12",
+            "LVar.java_method_setconst_13",
+            "LVar.java_method_invalid_15"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LVarGeneratedReceiverProof",
+      "rule": "Actual generated constructor-backed receiver. Three constructor overloads require nullable String name, delegate id=-1/constant=false and assign name/id/constant; other fields use Java fresh defaults. Source-valid signed32 id, signed64 syncTime, binary64 numval. Explicit reference-null checks; nonfinite setnum preserves old numval while clearing objval and setting isobj. Constant setters do not mutate; setconst bypasses constant without changing that flag. setbool makes one virtual same-receiver setnum call. invalid is base-lexical static even when a subclass hides it. No source defaults inferred from missing arguments."
     }
   },
   "version": 1

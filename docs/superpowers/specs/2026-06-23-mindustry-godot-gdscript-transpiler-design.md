@@ -14,12 +14,14 @@ Counts below are projected from the canonical `source_slice_ledger.json`, not fr
 
 | Bucket | Count |
 | --- | ---: |
-| Canonical slice ledger entries | 2049 |
-| Done | 2049 |
+| Canonical slice ledger entries | 2050 |
+| Done | 2050 |
 | Not done | 0 |
 | Blocked | 0 |
 
 ## Migration Checklist
+
+- [x] N3014: Actual generated LVar fields/constructors and nine object/number state-machine methods, binary64/null/static/virtual semantics. GUI/MCP49, targeted642, wiring32/250/six validators and full7735 PASS; unchanged4767-source freeze. Required-name inspection allocation is source-valid; eight methods/live lifecycle remain open. See `../reports/2026-12-07-c08-lvar-generated-receiver.md`.
 
 - [x] N3013: Actual generated BuildPlan.getX/getY, two same-receiver virtual calls with typed float ABI and complete source guards. GUI/MCP66, targeted42, wiring32/250/six validators and full7699 PASS; unchanged4733-source freeze. Constructors/samePos/set/live callers remain open. See `../reports/2026-12-06-c08-build-plan-generated-getxy.md`.
 
