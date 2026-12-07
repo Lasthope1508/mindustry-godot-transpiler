@@ -1,6 +1,21 @@
 {
   "version": 1,
   "slices": {
+    "N3020": {
+      "canonical_ledger": "source_slice_ledger.N3020",
+      "status": "in-progress",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "java_method": "ShootPattern.BulletHandler.shoot(float x,float y,float rotation,float delay)",
+      "godot_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float",
+      "source_symbols": [
+        "source_bullet_handler_default.generated_receiver",
+        "source_bullet_handler_abstract.shoot_declaration"
+      ],
+      "tests": [
+        "test_c08_bullet_handler_default"
+      ],
+      "runtime_proof": "/root/C08BulletHandlerDefaultProof.get_proof_state"
+    },
     "N734": {
       "canonical_ledger": "source_slice_ledger.N734",
       "status": "done",

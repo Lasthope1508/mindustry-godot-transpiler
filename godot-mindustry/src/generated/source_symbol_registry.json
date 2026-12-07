@@ -202438,6 +202438,102 @@
       "godot_owner": "LExecutor.SetI._init",
       "godot_symbol": "source_l_executor_set_i_constructor.overloads",
       "source_method_credit": 0
+    },
+    "source_bullet_handler_default.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3020",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_bullet_handler_default"
+      ],
+      "runtime_proof": "/root/C08BulletHandlerDefaultProof.get_proof_state",
+      "rule": "Actual abstract source interface: default four source float arguments dispatch on the same receiver exactly once to virtual five-argument overload with null Mover. Explicit NORMAL_VOID or identical THROW completion/Throwable, retaining callback effects. Abstract declaration and inspection loading have no allocation or extra method credit. Not ShootPattern/Weapon loop closure.",
+      "java_method": "ShootPattern.BulletHandler.shoot(float x,float y,float rotation,float delay)",
+      "java_expr": "shoot(x, y, rotation, delay, null);",
+      "godot_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float",
+      "generated_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float",
+      "godot_symbol": "source_bullet_handler_default.generated_receiver",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern/BulletHandler.gd",
+        "java_qualified_name": "mindustry.entities.pattern.ShootPattern.BulletHandler",
+        "java_enclosing_type": "mindustry.entities.pattern.ShootPattern",
+        "dispatch_kind": "java_signature_virtual",
+        "method": "java_invoke_shoot__float_float_float_float",
+        "resolved_signature": {
+          "method": "java_invoke_shoot__float_float_float_float",
+          "resolved_parameter_types": [
+            "float",
+            "float",
+            "float",
+            "float"
+          ],
+          "source_descriptor": "mindustry.entities.pattern.ShootPattern.BulletHandler.shoot(float,float,float,float)"
+        },
+        "source_method": "shoot",
+        "source_index": 0,
+        "source_params": [
+          {
+            "name": "x",
+            "type": "float",
+            "varargs": false
+          },
+          {
+            "name": "y",
+            "type": "float",
+            "varargs": false
+          },
+          {
+            "name": "rotation",
+            "type": "float",
+            "varargs": false
+          },
+          {
+            "name": "delay",
+            "type": "float",
+            "varargs": false
+          }
+        ],
+        "source_modifiers": [
+          "default"
+        ],
+        "source_return_type": "void",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {},
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VOID",
+          "abrupt": "THROW"
+        },
+        "implicit_noarg_constructor": false,
+        "constructor": {
+          "kind": "interface_abstract",
+          "abstract_source_indices": [
+            1
+          ]
+        }
+      },
+      "source_method_credit": 0,
+      "integration_of": "N734",
+      "generated_adapter_temporaries": {
+        "_java_shoot_completion": "Single source virtual invocation completion, no persistent state."
+      }
+    },
+    "source_bullet_handler_abstract.shoot_declaration": {
+      "status": "source-backed",
+      "source_slice": "N3020",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_bullet_handler_default"
+      ],
+      "runtime_proof": "/root/C08BulletHandlerDefaultProof.get_proof_state",
+      "rule": "Actual abstract source interface: default four source float arguments dispatch on the same receiver exactly once to virtual five-argument overload with null Mover. Explicit NORMAL_VOID or identical THROW completion/Throwable, retaining callback effects. Abstract declaration and inspection loading have no allocation or extra method credit. Not ShootPattern/Weapon loop closure.",
+      "java_method": "ShootPattern.BulletHandler.shoot(float x,float y,float rotation,float delay,Mover move)",
+      "java_expr": "void shoot(float x, float y, float rotation, float delay, Mover move);",
+      "godot_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float_Mover",
+      "godot_symbol": "source_bullet_handler_abstract.shoot_declaration",
+      "source_method_credit": 0,
+      "declaration_only": true
     }
   },
   "version": 1
