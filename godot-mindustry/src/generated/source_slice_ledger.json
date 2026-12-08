@@ -127943,6 +127943,54 @@
         "SourceGeneratedClassRuntime skips abstract inspection allocation; no live implementer selection is claimed.",
         "Host argument assertions are ABI preconditions; full Throwable/catch/finally and shooting/game loops remain open."
       ]
+    },
+    "N3021": {
+      "status": "in-progress",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "java_class": "mindustry.entities.pattern.ShootPattern",
+      "java_method": "ShootPattern.shoot(int totalShots,BulletHandler handler,Runnable barrelIncrementer); shoot(int totalShots,BulletHandler handler)",
+      "godot_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable; ShootPattern.java_invoke_shoot__int_BulletHandler",
+      "source_method_credit": 0,
+      "planned_source_method_credit": 1,
+      "integration_of": "N734",
+      "prerequisite_method_credit": 0,
+      "generated_fields": [
+        "shots",
+        "firstShotDelay",
+        "shotDelay"
+      ],
+      "exact_exprs": [
+        "public int shots = 1;",
+        "public float firstShotDelay = 0;",
+        "public float shotDelay = 0;",
+        "public void shoot(int totalShots, BulletHandler handler, @Nullable Runnable barrelIncrementer){",
+        "shoot(totalShots, handler);",
+        "public void shoot(int totalShots, BulletHandler handler){",
+        "for(int i = 0; i < shots; i++){",
+        "handler.shoot(0, 0, 0, firstShotDelay + shotDelay * i);"
+      ],
+      "source_symbols": [
+        "source_shoot_pattern_actual.shoot3",
+        "source_shoot_pattern_actual.shoot2",
+        "source_shoot_pattern_actual_receiver.shots",
+        "source_shoot_pattern_actual_receiver.firstShotDelay",
+        "source_shoot_pattern_actual_receiver.shotDelay"
+      ],
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "deferred_exprs": [
+        "Root-approved dependency/twin actual receiver integration of N734 two-argument body; zero duplicate credit.",
+        "Only previously unclaimed three-argument entry has planned credit1 after final batch acceptance.",
+        "Legacy java_method_shoot_0/1 and flip/copy remain historical projections, not source completion bindings.",
+        "Native GUI/MCP, Java differential, affected/wiring and final mirror/full gate required before acceptance.",
+        "ShootSpread, Weapon/VM Turret loops, Runnable behavior and actual clone/copy remain open.",
+        "Source-valid int32/float32 field writes and participating completion-aware callback overrides only; host faults are not Java THROW.",
+        "Throwable identity skeleton only; full Throwable/catch/finally remain open."
+      ]
     }
   },
   "version": 1

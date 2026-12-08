@@ -202534,6 +202534,205 @@
       "godot_symbol": "source_bullet_handler_abstract.shoot_declaration",
       "source_method_credit": 0,
       "declaration_only": true
+    },
+    "source_shoot_pattern_actual.shoot3": {
+      "status": "source-backed",
+      "source_slice": "N3021",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "java_method": "ShootPattern.shoot(int totalShots,BulletHandler handler,Runnable barrelIncrementer)",
+      "java_expr": "shoot(totalShots, handler);",
+      "godot_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable",
+      "generated_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable",
+      "godot_symbol": "source_shoot_pattern_actual.shoot3",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd",
+        "java_qualified_name": "mindustry.entities.pattern.ShootPattern",
+        "java_enclosing_type": "",
+        "dispatch_kind": "java_signature_virtual",
+        "method": "java_invoke_shoot__int_BulletHandler_Runnable",
+        "resolved_signature": {
+          "method": "java_invoke_shoot__int_BulletHandler_Runnable",
+          "resolved_parameter_types": [
+            "int",
+            "mindustry.entities.pattern.ShootPattern.BulletHandler",
+            "java.lang.Runnable"
+          ],
+          "source_descriptor": "mindustry.entities.pattern.ShootPattern.shoot(int,mindustry.entities.pattern.ShootPattern.BulletHandler,java.lang.Runnable)"
+        },
+        "source_method": "shoot",
+        "source_index": 0,
+        "source_params": [
+          {
+            "name": "totalShots",
+            "type": "int",
+            "varargs": false
+          },
+          {
+            "name": "handler",
+            "type": "BulletHandler",
+            "varargs": false
+          },
+          {
+            "name": "barrelIncrementer",
+            "type": "Runnable",
+            "varargs": false
+          }
+        ],
+        "source_modifiers": [
+          "public"
+        ],
+        "source_return_type": "void",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "shots": "int",
+          "firstShotDelay": "float",
+          "shotDelay": "float"
+        },
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VOID",
+          "abrupt": "THROW"
+        },
+        "implicit_noarg_constructor": true
+      },
+      "receiver_state_schema": "source_shoot_pattern_actual_receiver",
+      "source_method_credit": 0,
+      "planned_source_method_credit": 1,
+      "generated_adapter_temporaries": {
+        "_java_shoot_completion": "Ephemeral source expression or completion transport; no persistent state."
+      }
+    },
+    "source_shoot_pattern_actual.shoot2": {
+      "status": "source-backed",
+      "source_slice": "N3021",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "java_method": "ShootPattern.shoot(int totalShots,BulletHandler handler)",
+      "java_expr": "handler.shoot(0, 0, 0, firstShotDelay + shotDelay * i);",
+      "godot_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler",
+      "generated_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler",
+      "godot_symbol": "source_shoot_pattern_actual.shoot2",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd",
+        "java_qualified_name": "mindustry.entities.pattern.ShootPattern",
+        "java_enclosing_type": "",
+        "dispatch_kind": "java_signature_virtual",
+        "method": "java_invoke_shoot__int_BulletHandler",
+        "resolved_signature": {
+          "method": "java_invoke_shoot__int_BulletHandler",
+          "resolved_parameter_types": [
+            "int",
+            "mindustry.entities.pattern.ShootPattern.BulletHandler"
+          ],
+          "source_descriptor": "mindustry.entities.pattern.ShootPattern.shoot(int,mindustry.entities.pattern.ShootPattern.BulletHandler)"
+        },
+        "source_method": "shoot",
+        "source_index": 1,
+        "source_params": [
+          {
+            "name": "totalShots",
+            "type": "int",
+            "varargs": false
+          },
+          {
+            "name": "handler",
+            "type": "BulletHandler",
+            "varargs": false
+          }
+        ],
+        "source_modifiers": [
+          "public"
+        ],
+        "source_return_type": "void",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "shots": "int",
+          "firstShotDelay": "float",
+          "shotDelay": "float"
+        },
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VOID",
+          "abrupt": "THROW"
+        },
+        "implicit_noarg_constructor": true
+      },
+      "receiver_state_schema": "source_shoot_pattern_actual_receiver",
+      "source_method_credit": 0,
+      "planned_source_method_credit": 0,
+      "generated_adapter_temporaries": {
+        "_java_first_delay": "Ephemeral source expression or completion transport; no persistent state.",
+        "_java_shot_delay": "Ephemeral source expression or completion transport; no persistent state.",
+        "_java_product": "Ephemeral source expression or completion transport; no persistent state.",
+        "_java_delay": "Ephemeral source expression or completion transport; no persistent state.",
+        "_java_handler_completion": "Ephemeral source expression or completion transport; no persistent state.",
+        "_java_shoot_completion": "Ephemeral source expression or completion transport; no persistent state."
+      },
+      "integration_of": "N734"
+    },
+    "source_shoot_pattern_actual_receiver.shots": {
+      "status": "source-backed",
+      "source_slice": "N3021",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "java_method": "ShootPattern (field/implicit-constructor prerequisite)",
+      "java_expr": "public int shots = 1;",
+      "godot_owner": "ShootPattern.shots",
+      "generated_owner": "ShootPattern.shots",
+      "godot_symbol": "source_shoot_pattern_actual_receiver.shots",
+      "source_method_credit": 0
+    },
+    "source_shoot_pattern_actual_receiver.firstShotDelay": {
+      "status": "source-backed",
+      "source_slice": "N3021",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "java_method": "ShootPattern (field/implicit-constructor prerequisite)",
+      "java_expr": "public float firstShotDelay = 0;",
+      "godot_owner": "ShootPattern.firstShotDelay",
+      "generated_owner": "ShootPattern.firstShotDelay",
+      "godot_symbol": "source_shoot_pattern_actual_receiver.firstShotDelay",
+      "source_method_credit": 0
+    },
+    "source_shoot_pattern_actual_receiver.shotDelay": {
+      "status": "source-backed",
+      "source_slice": "N3021",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "java_method": "ShootPattern (field/implicit-constructor prerequisite)",
+      "java_expr": "public float shotDelay = 0;",
+      "godot_owner": "ShootPattern.shotDelay",
+      "generated_owner": "ShootPattern.shotDelay",
+      "godot_symbol": "source_shoot_pattern_actual_receiver.shotDelay",
+      "source_method_credit": 0
     }
   },
   "version": 1

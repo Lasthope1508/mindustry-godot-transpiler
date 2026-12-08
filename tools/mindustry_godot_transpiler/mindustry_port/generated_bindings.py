@@ -7,7 +7,7 @@ Historical generated_owner records without generated_binding gain no claim.
 import json
 import re
 from pathlib import Path
-from .java_signatures import selected_virtual_signature
+from .java_signatures import selected_virtual_signature, selected_virtual_class_contract
 
 
 def _code_without_strings_or_comments(text: str) -> str:
@@ -50,11 +50,15 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
                 return json.loads(lines[0])
             qualified = constant('JAVA_QUALIFIED_NAME')
             enclosing = constant('JAVA_ENCLOSING_TYPE')
+            dispatch = binding.get('dispatch_kind', 'indexed_wrapper')
             if not isinstance(qualified, str) or not isinstance(enclosing, str):
                 raise ValueError('Java qualified/enclosing identity must be strings')
             if qualified != binding['java_qualified_name'] or enclosing != binding['java_enclosing_type']:
                 raise ValueError('qualified/enclosing Java source identity mismatch')
-            if not enclosing.startswith(constant('JAVA_PACKAGE') + '.') or qualified != enclosing + '.' + constant('JAVA_NAME'):
+            if dispatch == 'java_signature_virtual' and enclosing == '':
+                if constant('JAVA_KIND') != 'class' or qualified != constant('JAVA_PACKAGE') + '.' + constant('JAVA_NAME'):
+                    raise ValueError('top-level Java leaf/package identity mismatch')
+            elif not enclosing.startswith(constant('JAVA_PACKAGE') + '.') or qualified != enclosing + '.' + constant('JAVA_NAME'):
                 raise ValueError('nested Java leaf/package identity mismatch')
             index = binding['source_index']
             methods = constant('JAVA_METHODS')
@@ -69,17 +73,18 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
             if source_return != binding['source_return_type']:
                 raise ValueError('source return signature mismatch')
             method = binding['method']
-            dispatch = binding.get('dispatch_kind', 'indexed_wrapper')
             if dispatch == 'java_signature_virtual':
                 # Closed source-qualified signatures; a caller cannot choose an
                 # arbitrary wrapper name or reinterpret local AST indices as ABI.
                 signature = selected_virtual_signature(qualified, source_method)
-                signatures = [selected_virtual_signature(qualified, entry) for entry in methods]
+                contract = selected_virtual_class_contract(qualified)
+                signatures = [selected_virtual_signature(qualified, methods[i]) for i in contract['indices']]
                 if (binding.get('resolved_signature') != signature or method != signature['method']
                     or constant('JAVA_RESOLVED_SIGNATURES') != signatures
+                    or index not in contract['indices'] or resource != contract['resource']
                     or source_method.get('modifiers') != binding.get('source_modifiers')
-                    or source_method.get('modifiers') != ['default']
-                    or constant('JAVA_KIND') != 'interface'):
+                    or source_method.get('modifiers') != contract['modifiers']
+                    or constant('JAVA_KIND') != contract['kind']):
                     raise ValueError('source-qualified virtual signature mismatch')
             elif dispatch != 'indexed_wrapper':
                 raise ValueError('unsupported generated dispatch kind')
@@ -128,7 +133,7 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
             if set(source_fields) != set(actual_fields) or any(actual_fields[name] != primitive_types.get(kind,references.get(kind,'Variant')) for name,kind in source_fields.items()):
                 raise ValueError('generated fields do not represent source field declarations')
             if binding['implicit_noarg_constructor'] is True:
-                if dispatch == 'java_signature_virtual':
+                if dispatch == 'java_signature_virtual' and constant('JAVA_KIND') == 'interface':
                     raise ValueError('source interface has no implicit constructor')
                 if constant('JAVA_CONSTRUCTORS') != [] or re.search(r'^func _init\(', code, re.M):
                     raise ValueError('selected implicit source constructor mismatch')
