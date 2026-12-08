@@ -2,8 +2,13 @@ extends RefCounted
 class_name SourceTypeIOState
 
 # TypeIO read-decode family (N2611, batch C8-27
-# SLOT-A1 -- Tier A). The thirteen read*
-# delegates of TypeIO.java:909-1222. Frame: the
+# SLOT-A1 -- Tier A; N2622, batch C8-29
+# SLOT-B1 -- Tier B). N2622 adds the six
+# read-decode methods of TypeIO.java:417-839
+# (readCommand, readStance, readBlock,
+# validClientPlanConfig, readKick,
+# readMarkerControl), inserted BEFORE the N2611
+# block (Java 909-1222) in Java order. Frame: the
 # GD functions receive the values the Java
 # Reads stream would have produced, already
 # read (precomputed) -- there is no stream in
@@ -12,8 +17,97 @@ class_name SourceTypeIOState
 # content.getByID, Team.get, Effect.get,
 # Sounds.getSound) are NOT ported; the frame
 # supplies their resolved values. Function
-# order follows the Java order (909 -> 1221).
+# order follows the Java order (417 -> 1221).
 
+# TypeIO.readCommand(Reads) (TypeIO.java:417-420):
+#     public static @Nullable UnitCommand readCommand(Reads read){
+#         int val = read.ub();
+#         return val == 255 ? null : content.unitCommand(val);
+#     }
+# Frame: the frame supplies the already-read
+# unsigned byte as `value` and the content name
+# the frame resolved from content.unitCommand(val)
+# (the callee is NOT ported by this slice); 255
+# means "no command" and the result is null.
+static func source_type_io_read_command_state(value: int, command_name: Variant) -> Dictionary:
+	return {"command": null if value == 255 else command_name}
+
+# TypeIO.readStance(Reads) (TypeIO.java:426-430):
+#     public static UnitStance readStance(Reads read){
+#         int val = read.ub();
+#         return val == 255 || val >= content.unitStances().size ? UnitStance.stop : content.unitStance(val);
+#     }
+# Frame: the frame supplies the already-read
+# unsigned byte as `value` and the stance names
+# in id order as `stance_names` (stop/holdfire/
+# patrol/holdposition...); the callee
+# content.unitStance(val) is NOT ported by this
+# slice. Out-of-range values fall back to
+# UnitStance.stop, whose name is "stop".
+static func source_type_io_read_stance_state(value: int, stance_names: Array) -> Dictionary:
+	return {"stance": "stop" if value == 255 or value >= stance_names.size() else stance_names[value]}
+
+# TypeIO.readBlock(Reads) (TypeIO.java:468-471):
+#     public static Block readBlock(Reads read){
+#         short id = read.s();
+#         return id == -1 ? null : content.block(id);
+#     }
+# Frame: the frame supplies the already-read
+# short as `id` and the content name the frame
+# resolved from content.block(id) (the callee
+# is NOT ported by this slice); -1 means "no
+# block" and the result is null.
+static func source_type_io_read_block_state(id: int, block_name: Variant) -> Dictionary:
+	return {"block": null if id == -1 else block_name}
+
+# TypeIO.validClientPlanConfig(Object) (TypeIO.java:658-660):
+#     static boolean validClientPlanConfig(Object o){
+#         return o == null || o instanceof Number || o instanceof Boolean || o instanceof Content;
+#     }
+# Package-private static. Frame: the four
+# instanceof/null checks are precomputed as
+# bools by the frame; GD only ORs them.
+static func source_type_io_valid_client_plan_config_state(is_null: bool, is_number: bool, is_boolean: bool, is_content: bool) -> Dictionary:
+	return {"valid": is_null or is_number or is_boolean or is_content}
+
+# TypeIO.readKick(Reads) (TypeIO.java:829-831):
+#     public static KickReason readKick(Reads read){
+#         return KickReason.all[read.b()];
+#     }
+# KickReason.all is the enum values array
+# (Packets.java:17-19); the 16 names live in
+# exact enum order in the function (kick,
+# clientOutdated, serverOutdated, banned,
+# gameover, recentKick, nameInUse, idInUse,
+# nameEmpty, customClient, serverClose, vote,
+# typeMismatch, whitelist, playerLimit,
+# serverRestarting) and the result is the NAME
+# prefixed with "KickReason.", not the ordinal
+# int (the ContentType string precedent, N2493;
+# the Category name array precedent, N2599).
+static func source_type_io_read_kick_state(value: int) -> Dictionary:
+	var names: Array[String] = ["kick", "clientOutdated", "serverOutdated", "banned", "gameover", "recentKick", "nameInUse", "idInUse", "nameEmpty", "customClient", "serverClose", "vote", "typeMismatch", "whitelist", "playerLimit", "serverRestarting"]
+	return {"kick_reason": "KickReason." + names[value]}
+
+# TypeIO.readMarkerControl(Reads) (TypeIO.java:837-839):
+#     public static LMarkerControl readMarkerControl(Reads read){
+#         return LMarkerControl.all[read.ub()];
+#     }
+# LMarkerControl.all is the enum values array
+# (LMarkerControl.java:3-28); the 25 names live
+# in exact enum order in the function (remove,
+# world, minimap, autoscale, pos, endPos,
+# drawLayer, color, radius, stroke, outline,
+# rotation, shape, arc, flushText, fontSize,
+# textHeight, textAlign, lineAlign, labelFlags,
+# texture, textureSize, posi, uvi, colori) and
+# the result is the NAME prefixed with
+# "LMarkerControl.", not the ordinal int (the
+# ContentType string precedent, N2493; the
+# Category name array precedent, N2599).
+static func source_type_io_read_marker_control_state(value: int) -> Dictionary:
+	var names: Array[String] = ["remove", "world", "minimap", "autoscale", "pos", "endPos", "drawLayer", "color", "radius", "stroke", "outline", "rotation", "shape", "arc", "flushText", "fontSize", "textHeight", "textAlign", "lineAlign", "labelFlags", "texture", "textureSize", "posi", "uvi", "colori"]
+	return {"marker_control": "LMarkerControl." + names[value]}
 # TypeIO.readVec2(Reads, Vec2) (TypeIO.java:909-910):
 #     public static Vec2 readVec2(Reads read, Vec2 base){
 #         return base.set(read.f(), read.f());

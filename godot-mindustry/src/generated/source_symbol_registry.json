@@ -207610,6 +207610,294 @@
         "test_reference_graph_and_actual_c08_data_asset_compare_to"
       ],
       "runtime_proof": "/root/C08DataAssetCompareToProof"
+    },
+    "source_type_io_read_command_state_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_command_state",
+      "godot_symbol": "source_type_io_read_command_state_input.value",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readCommand(Reads)",
+      "java_expr": "        return val == 255 ? null : content.unitCommand(val);",
+      "rule": "The already-read byte/short the Reads stream produced (TypeIO.java:417-420): the frame carries it as an int.",
+      "tests": [
+        "test_c08_type_io_read_command_registration",
+        "test_all_c08_type_io_read_command_input_evidence_is_exact",
+        "test_type_io_read_command_state",
+        "test_reference_graph_and_actual_c08_type_io_read_command"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadCommandProof"
+    },
+    "source_type_io_read_command_state_input.command_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_command_state",
+      "godot_symbol": "source_type_io_read_command_state_input.command_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readCommand(Reads)",
+      "java_expr": "        return val == 255 ? null : content.unitCommand(val);",
+      "rule": "The content name the frame resolved from content.unitCommand(val) (TypeIO.java:419); null when value is 255.",
+      "tests": [
+        "test_c08_type_io_read_command_registration",
+        "test_all_c08_type_io_read_command_input_evidence_is_exact",
+        "test_type_io_read_command_state",
+        "test_reference_graph_and_actual_c08_type_io_read_command"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadCommandProof"
+    },
+    "source_type_io_read_command_state_result.command": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_command_state",
+      "godot_symbol": "source_type_io_read_command_state_result.command",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readCommand(Reads)",
+      "java_expr": "        return val == 255 ? null : content.unitCommand(val);",
+      "rule": "The command (TypeIO.java:419): null when value is 255, else the resolved command name.",
+      "tests": [
+        "test_c08_type_io_read_command_registration",
+        "test_all_c08_type_io_read_command_input_evidence_is_exact",
+        "test_type_io_read_command_state",
+        "test_reference_graph_and_actual_c08_type_io_read_command"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadCommandProof"
+    },
+    "source_type_io_read_stance_state_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_stance_state",
+      "godot_symbol": "source_type_io_read_stance_state_input.value",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStance(Reads)",
+      "java_expr": "        return val == 255 || val >= content.unitStances().size ? UnitStance.stop : content.unitStance(val);",
+      "rule": "The already-read byte/short the Reads stream produced (TypeIO.java:426-430): the frame carries it as an int.",
+      "tests": [
+        "test_c08_type_io_read_stance_registration",
+        "test_all_c08_type_io_read_stance_input_evidence_is_exact",
+        "test_type_io_read_stance_state",
+        "test_reference_graph_and_actual_c08_type_io_read_stance"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStanceProof"
+    },
+    "source_type_io_read_stance_state_input.stance_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_stance_state",
+      "godot_symbol": "source_type_io_read_stance_state_input.stance_names",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStance(Reads)",
+      "java_expr": "        return val == 255 || val >= content.unitStances().size ? UnitStance.stop : content.unitStance(val);",
+      "rule": "The stance names in id order (stop/holdfire/patrol/holdposition...); the frame resolves content.unitStance(val) to a name from this list.",
+      "tests": [
+        "test_c08_type_io_read_stance_registration",
+        "test_all_c08_type_io_read_stance_input_evidence_is_exact",
+        "test_type_io_read_stance_state",
+        "test_reference_graph_and_actual_c08_type_io_read_stance"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStanceProof"
+    },
+    "source_type_io_read_stance_state_result.stance": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_stance_state",
+      "godot_symbol": "source_type_io_read_stance_state_result.stance",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStance(Reads)",
+      "java_expr": "        return val == 255 || val >= content.unitStances().size ? UnitStance.stop : content.unitStance(val);",
+      "rule": "The stance (TypeIO.java:429): \"stop\" when value is 255 or out of range, else the stance name at that id.",
+      "tests": [
+        "test_c08_type_io_read_stance_registration",
+        "test_all_c08_type_io_read_stance_input_evidence_is_exact",
+        "test_type_io_read_stance_state",
+        "test_reference_graph_and_actual_c08_type_io_read_stance"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStanceProof"
+    },
+    "source_type_io_read_block_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_block_state",
+      "godot_symbol": "source_type_io_read_block_state_input.id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readBlock(Reads)",
+      "java_expr": "        return id == -1 ? null : content.block(id);",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:469): the block content id, -1 for null.",
+      "tests": [
+        "test_c08_type_io_read_block_registration",
+        "test_all_c08_type_io_read_block_input_evidence_is_exact",
+        "test_type_io_read_block_state",
+        "test_reference_graph_and_actual_c08_type_io_read_block"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadBlockProof"
+    },
+    "source_type_io_read_block_state_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_block_state",
+      "godot_symbol": "source_type_io_read_block_state_input.block_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readBlock(Reads)",
+      "java_expr": "        return id == -1 ? null : content.block(id);",
+      "rule": "The content name the frame resolved from content.block(id) (TypeIO.java:470); null when id is -1.",
+      "tests": [
+        "test_c08_type_io_read_block_registration",
+        "test_all_c08_type_io_read_block_input_evidence_is_exact",
+        "test_type_io_read_block_state",
+        "test_reference_graph_and_actual_c08_type_io_read_block"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadBlockProof"
+    },
+    "source_type_io_read_block_state_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_block_state",
+      "godot_symbol": "source_type_io_read_block_state_result.block",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readBlock(Reads)",
+      "java_expr": "        return id == -1 ? null : content.block(id);",
+      "rule": "The block (TypeIO.java:470): null when id is -1, else the resolved block name.",
+      "tests": [
+        "test_c08_type_io_read_block_registration",
+        "test_all_c08_type_io_read_block_input_evidence_is_exact",
+        "test_type_io_read_block_state",
+        "test_reference_graph_and_actual_c08_type_io_read_block"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadBlockProof"
+    },
+    "source_type_io_valid_client_plan_config_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_valid_client_plan_config_state",
+      "godot_symbol": "source_type_io_valid_client_plan_config_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.validClientPlanConfig(Object)",
+      "java_expr": "        return o == null || o instanceof Number || o instanceof Boolean || o instanceof Content;",
+      "rule": "Precomputed: the object is null (TypeIO.java:659, `o == null`).",
+      "tests": [
+        "test_c08_type_io_valid_client_plan_config_registration",
+        "test_all_c08_type_io_valid_client_plan_config_input_evidence_is_exact",
+        "test_type_io_valid_client_plan_config_state",
+        "test_reference_graph_and_actual_c08_type_io_valid_client_plan_config"
+      ],
+      "runtime_proof": "/root/C08TypeIOValidClientPlanConfigProof"
+    },
+    "source_type_io_valid_client_plan_config_state_input.is_number": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_valid_client_plan_config_state",
+      "godot_symbol": "source_type_io_valid_client_plan_config_state_input.is_number",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.validClientPlanConfig(Object)",
+      "java_expr": "        return o == null || o instanceof Number || o instanceof Boolean || o instanceof Content;",
+      "rule": "Precomputed: the object is a Number (TypeIO.java:659, `o instanceof Number`).",
+      "tests": [
+        "test_c08_type_io_valid_client_plan_config_registration",
+        "test_all_c08_type_io_valid_client_plan_config_input_evidence_is_exact",
+        "test_type_io_valid_client_plan_config_state",
+        "test_reference_graph_and_actual_c08_type_io_valid_client_plan_config"
+      ],
+      "runtime_proof": "/root/C08TypeIOValidClientPlanConfigProof"
+    },
+    "source_type_io_valid_client_plan_config_state_input.is_boolean": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_valid_client_plan_config_state",
+      "godot_symbol": "source_type_io_valid_client_plan_config_state_input.is_boolean",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.validClientPlanConfig(Object)",
+      "java_expr": "        return o == null || o instanceof Number || o instanceof Boolean || o instanceof Content;",
+      "rule": "Precomputed: the object is a Boolean (TypeIO.java:659, `o instanceof Boolean`).",
+      "tests": [
+        "test_c08_type_io_valid_client_plan_config_registration",
+        "test_all_c08_type_io_valid_client_plan_config_input_evidence_is_exact",
+        "test_type_io_valid_client_plan_config_state",
+        "test_reference_graph_and_actual_c08_type_io_valid_client_plan_config"
+      ],
+      "runtime_proof": "/root/C08TypeIOValidClientPlanConfigProof"
+    },
+    "source_type_io_valid_client_plan_config_state_input.is_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_valid_client_plan_config_state",
+      "godot_symbol": "source_type_io_valid_client_plan_config_state_input.is_content",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.validClientPlanConfig(Object)",
+      "java_expr": "        return o == null || o instanceof Number || o instanceof Boolean || o instanceof Content;",
+      "rule": "Precomputed: the object is a Content (TypeIO.java:659, `o instanceof Content`).",
+      "tests": [
+        "test_c08_type_io_valid_client_plan_config_registration",
+        "test_all_c08_type_io_valid_client_plan_config_input_evidence_is_exact",
+        "test_type_io_valid_client_plan_config_state",
+        "test_reference_graph_and_actual_c08_type_io_valid_client_plan_config"
+      ],
+      "runtime_proof": "/root/C08TypeIOValidClientPlanConfigProof"
+    },
+    "source_type_io_valid_client_plan_config_state_result.valid": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_valid_client_plan_config_state",
+      "godot_symbol": "source_type_io_valid_client_plan_config_state_result.valid",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.validClientPlanConfig(Object)",
+      "java_expr": "        return o == null || o instanceof Number || o instanceof Boolean || o instanceof Content;",
+      "rule": "Whether the object is a valid client plan config (TypeIO.java:659): null, Number, Boolean or Content.",
+      "tests": [
+        "test_c08_type_io_valid_client_plan_config_registration",
+        "test_all_c08_type_io_valid_client_plan_config_input_evidence_is_exact",
+        "test_type_io_valid_client_plan_config_state",
+        "test_reference_graph_and_actual_c08_type_io_valid_client_plan_config"
+      ],
+      "runtime_proof": "/root/C08TypeIOValidClientPlanConfigProof"
+    },
+    "source_type_io_read_kick_state_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_kick_state",
+      "godot_symbol": "source_type_io_read_kick_state_input.value",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readKick(Reads)",
+      "java_expr": "        return KickReason.all[read.b()];",
+      "rule": "The already-read byte/short the Reads stream produced (TypeIO.java:829-831): the frame carries it as an int.",
+      "tests": [
+        "test_c08_type_io_read_kick_registration",
+        "test_all_c08_type_io_read_kick_input_evidence_is_exact",
+        "test_type_io_read_kick_state",
+        "test_reference_graph_and_actual_c08_type_io_read_kick"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadKickProof"
+    },
+    "source_type_io_read_kick_state_result.kick_reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_kick_state",
+      "godot_symbol": "source_type_io_read_kick_state_result.kick_reason",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readKick(Reads)",
+      "java_expr": "        return KickReason.all[read.b()];",
+      "rule": "The kick reason (TypeIO.java:830): KickReason.all[value] carried by its prefixed name.",
+      "tests": [
+        "test_c08_type_io_read_kick_registration",
+        "test_all_c08_type_io_read_kick_input_evidence_is_exact",
+        "test_type_io_read_kick_state",
+        "test_reference_graph_and_actual_c08_type_io_read_kick"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadKickProof"
+    },
+    "source_type_io_read_marker_control_state_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_marker_control_state",
+      "godot_symbol": "source_type_io_read_marker_control_state_input.value",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readMarkerControl(Reads)",
+      "java_expr": "        return LMarkerControl.all[read.ub()];",
+      "rule": "The already-read byte/short the Reads stream produced (TypeIO.java:837-839): the frame carries it as an int.",
+      "tests": [
+        "test_c08_type_io_read_marker_control_registration",
+        "test_all_c08_type_io_read_marker_control_input_evidence_is_exact",
+        "test_type_io_read_marker_control_state",
+        "test_reference_graph_and_actual_c08_type_io_read_marker_control"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadMarkerControlProof"
+    },
+    "source_type_io_read_marker_control_state_result.marker_control": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_marker_control_state",
+      "godot_symbol": "source_type_io_read_marker_control_state_result.marker_control",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readMarkerControl(Reads)",
+      "java_expr": "        return LMarkerControl.all[read.ub()];",
+      "rule": "The marker control (TypeIO.java:838): LMarkerControl.all[value] carried by its prefixed name.",
+      "tests": [
+        "test_c08_type_io_read_marker_control_registration",
+        "test_all_c08_type_io_read_marker_control_input_evidence_is_exact",
+        "test_type_io_read_marker_control_state",
+        "test_reference_graph_and_actual_c08_type_io_read_marker_control"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadMarkerControlProof"
     }
   },
   "version": 1

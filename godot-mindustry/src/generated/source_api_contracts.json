@@ -93781,6 +93781,186 @@
       ],
       "runtime_proof": "/root/C08DataAssetCompareToProof",
       "rule": "Source-backed DataAsset.compareTo(DataAsset) state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "SourceTypeIOState.source_type_io_read_command_state": {
+      "status": "active",
+      "source_slice": "N2622",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readCommand(Reads)",
+      "params": [
+        {
+          "name": "value",
+          "type": "int",
+          "schema": "source_type_io_read_command_state_input.value"
+        },
+        {
+          "name": "command_name",
+          "type": "Variant",
+          "schema": "source_type_io_read_command_state_input.command_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "command"
+      ],
+      "tests": [
+        "test_c08_type_io_read_command_registration",
+        "test_all_c08_type_io_read_command_input_evidence_is_exact",
+        "test_type_io_read_command_state",
+        "test_reference_graph_and_actual_c08_type_io_read_command"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadCommandProof",
+      "rule": "Source-backed TypeIO.readCommand(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_stance_state": {
+      "status": "active",
+      "source_slice": "N2622",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readStance(Reads)",
+      "params": [
+        {
+          "name": "value",
+          "type": "int",
+          "schema": "source_type_io_read_stance_state_input.value"
+        },
+        {
+          "name": "stance_names",
+          "type": "Array",
+          "schema": "source_type_io_read_stance_state_input.stance_names"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stance"
+      ],
+      "tests": [
+        "test_c08_type_io_read_stance_registration",
+        "test_all_c08_type_io_read_stance_input_evidence_is_exact",
+        "test_type_io_read_stance_state",
+        "test_reference_graph_and_actual_c08_type_io_read_stance"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStanceProof",
+      "rule": "Source-backed TypeIO.readStance(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_block_state": {
+      "status": "active",
+      "source_slice": "N2622",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readBlock(Reads)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_type_io_read_block_state_input.id"
+        },
+        {
+          "name": "block_name",
+          "type": "Variant",
+          "schema": "source_type_io_read_block_state_input.block_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block"
+      ],
+      "tests": [
+        "test_c08_type_io_read_block_registration",
+        "test_all_c08_type_io_read_block_input_evidence_is_exact",
+        "test_type_io_read_block_state",
+        "test_reference_graph_and_actual_c08_type_io_read_block"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadBlockProof",
+      "rule": "Source-backed TypeIO.readBlock(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_valid_client_plan_config_state": {
+      "status": "active",
+      "source_slice": "N2622",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.validClientPlanConfig(Object)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_valid_client_plan_config_state_input.is_null"
+        },
+        {
+          "name": "is_number",
+          "type": "bool",
+          "schema": "source_type_io_valid_client_plan_config_state_input.is_number"
+        },
+        {
+          "name": "is_boolean",
+          "type": "bool",
+          "schema": "source_type_io_valid_client_plan_config_state_input.is_boolean"
+        },
+        {
+          "name": "is_content",
+          "type": "bool",
+          "schema": "source_type_io_valid_client_plan_config_state_input.is_content"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "valid"
+      ],
+      "tests": [
+        "test_c08_type_io_valid_client_plan_config_registration",
+        "test_all_c08_type_io_valid_client_plan_config_input_evidence_is_exact",
+        "test_type_io_valid_client_plan_config_state",
+        "test_reference_graph_and_actual_c08_type_io_valid_client_plan_config"
+      ],
+      "runtime_proof": "/root/C08TypeIOValidClientPlanConfigProof",
+      "rule": "Source-backed TypeIO.validClientPlanConfig(Object) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_kick_state": {
+      "status": "active",
+      "source_slice": "N2622",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readKick(Reads)",
+      "params": [
+        {
+          "name": "value",
+          "type": "int",
+          "schema": "source_type_io_read_kick_state_input.value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "kick_reason"
+      ],
+      "tests": [
+        "test_c08_type_io_read_kick_registration",
+        "test_all_c08_type_io_read_kick_input_evidence_is_exact",
+        "test_type_io_read_kick_state",
+        "test_reference_graph_and_actual_c08_type_io_read_kick"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadKickProof",
+      "rule": "Source-backed TypeIO.readKick(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_marker_control_state": {
+      "status": "active",
+      "source_slice": "N2622",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readMarkerControl(Reads)",
+      "params": [
+        {
+          "name": "value",
+          "type": "int",
+          "schema": "source_type_io_read_marker_control_state_input.value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker_control"
+      ],
+      "tests": [
+        "test_c08_type_io_read_marker_control_registration",
+        "test_all_c08_type_io_read_marker_control_input_evidence_is_exact",
+        "test_type_io_read_marker_control_state",
+        "test_reference_graph_and_actual_c08_type_io_read_marker_control"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadMarkerControlProof",
+      "rule": "Source-backed TypeIO.readMarkerControl(Reads) state from TypeIO.java."
     }
   },
   "policy": {

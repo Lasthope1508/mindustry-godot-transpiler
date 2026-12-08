@@ -279800,6 +279800,294 @@
       },
       "runtime_proof": "/root/C08DataAssetCompareToProof",
       "rule": "Source-backed DataAsset.compareTo(DataAsset) state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "source_type_io_read_command_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_command_state",
+      "source_slice": "N2622",
+      "keys": {
+        "value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return val == 255 ? null : content.unitCommand(val);",
+          "rule": "The already-read byte/short the Reads stream produced (TypeIO.java:417-420): the frame carries it as an int.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_command_state"
+          ]
+        },
+        "command_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return val == 255 ? null : content.unitCommand(val);",
+          "rule": "The content name the frame resolved from content.unitCommand(val) (TypeIO.java:419); null when value is 255.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_command_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadCommandProof",
+      "rule": "Source-backed TypeIO.readCommand(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_command_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_command_state",
+      "source_slice": "N2622",
+      "keys": {
+        "command": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return val == 255 ? null : content.unitCommand(val);",
+          "rule": "The command (TypeIO.java:419): null when value is 255, else the resolved command name.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_command_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadCommandProof",
+      "rule": "Source-backed TypeIO.readCommand(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_stance_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_stance_state",
+      "source_slice": "N2622",
+      "keys": {
+        "value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return val == 255 || val >= content.unitStances().size ? UnitStance.stop : content.unitStance(val);",
+          "rule": "The already-read byte/short the Reads stream produced (TypeIO.java:426-430): the frame carries it as an int.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_stance_state"
+          ]
+        },
+        "stance_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return val == 255 || val >= content.unitStances().size ? UnitStance.stop : content.unitStance(val);",
+          "rule": "The stance names in id order (stop/holdfire/patrol/holdposition...); the frame resolves content.unitStance(val) to a name from this list.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_stance_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStanceProof",
+      "rule": "Source-backed TypeIO.readStance(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_stance_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_stance_state",
+      "source_slice": "N2622",
+      "keys": {
+        "stance": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return val == 255 || val >= content.unitStances().size ? UnitStance.stop : content.unitStance(val);",
+          "rule": "The stance (TypeIO.java:429): \"stop\" when value is 255 or out of range, else the stance name at that id.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_stance_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStanceProof",
+      "rule": "Source-backed TypeIO.readStance(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_block_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_block_state",
+      "source_slice": "N2622",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.block(id);",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:469): the block content id, -1 for null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_block_state"
+          ]
+        },
+        "block_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.block(id);",
+          "rule": "The content name the frame resolved from content.block(id) (TypeIO.java:470); null when id is -1.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadBlockProof",
+      "rule": "Source-backed TypeIO.readBlock(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_block_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_block_state",
+      "source_slice": "N2622",
+      "keys": {
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.block(id);",
+          "rule": "The block (TypeIO.java:470): null when id is -1, else the resolved block name.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadBlockProof",
+      "rule": "Source-backed TypeIO.readBlock(Reads) state from TypeIO.java."
+    },
+    "source_type_io_valid_client_plan_config_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_valid_client_plan_config_state",
+      "source_slice": "N2622",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return o == null || o instanceof Number || o instanceof Boolean || o instanceof Content;",
+          "rule": "Precomputed: the object is null (TypeIO.java:659, `o == null`).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_valid_client_plan_config_state"
+          ]
+        },
+        "is_number": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return o == null || o instanceof Number || o instanceof Boolean || o instanceof Content;",
+          "rule": "Precomputed: the object is a Number (TypeIO.java:659, `o instanceof Number`).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_valid_client_plan_config_state"
+          ]
+        },
+        "is_boolean": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return o == null || o instanceof Number || o instanceof Boolean || o instanceof Content;",
+          "rule": "Precomputed: the object is a Boolean (TypeIO.java:659, `o instanceof Boolean`).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_valid_client_plan_config_state"
+          ]
+        },
+        "is_content": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return o == null || o instanceof Number || o instanceof Boolean || o instanceof Content;",
+          "rule": "Precomputed: the object is a Content (TypeIO.java:659, `o instanceof Content`).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_valid_client_plan_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOValidClientPlanConfigProof",
+      "rule": "Source-backed TypeIO.validClientPlanConfig(Object) state from TypeIO.java."
+    },
+    "source_type_io_valid_client_plan_config_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_valid_client_plan_config_state",
+      "source_slice": "N2622",
+      "keys": {
+        "valid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return o == null || o instanceof Number || o instanceof Boolean || o instanceof Content;",
+          "rule": "Whether the object is a valid client plan config (TypeIO.java:659): null, Number, Boolean or Content.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_valid_client_plan_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOValidClientPlanConfigProof",
+      "rule": "Source-backed TypeIO.validClientPlanConfig(Object) state from TypeIO.java."
+    },
+    "source_type_io_read_kick_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_kick_state",
+      "source_slice": "N2622",
+      "keys": {
+        "value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return KickReason.all[read.b()];",
+          "rule": "The already-read byte/short the Reads stream produced (TypeIO.java:829-831): the frame carries it as an int.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_kick_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadKickProof",
+      "rule": "Source-backed TypeIO.readKick(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_kick_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_kick_state",
+      "source_slice": "N2622",
+      "keys": {
+        "kick_reason": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return KickReason.all[read.b()];",
+          "rule": "The kick reason (TypeIO.java:830): KickReason.all[value] carried by its prefixed name.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_kick_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadKickProof",
+      "rule": "Source-backed TypeIO.readKick(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_marker_control_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_marker_control_state",
+      "source_slice": "N2622",
+      "keys": {
+        "value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return LMarkerControl.all[read.ub()];",
+          "rule": "The already-read byte/short the Reads stream produced (TypeIO.java:837-839): the frame carries it as an int.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadMarkerControlProof",
+      "rule": "Source-backed TypeIO.readMarkerControl(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_marker_control_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_marker_control_state",
+      "source_slice": "N2622",
+      "keys": {
+        "marker_control": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return LMarkerControl.all[read.ub()];",
+          "rule": "The marker control (TypeIO.java:838): LMarkerControl.all[value] carried by its prefixed name.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadMarkerControlProof",
+      "rule": "Source-backed TypeIO.readMarkerControl(Reads) state from TypeIO.java."
     }
   },
   "version": 1
