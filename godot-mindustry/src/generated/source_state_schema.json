@@ -274403,6 +274403,28 @@
       "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
       "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings."
     },
+    "source_shoot_spread_actual_receiver": {
+      "status": "active",
+      "owner": "ShootSpread.java_invoke_shoot__int_BulletHandler_Runnable",
+      "source_slice": "N3022",
+      "storage": "actual generated subclass field",
+      "inherited_schema": "source_shoot_pattern_actual_receiver",
+      "keys": {
+        "spread": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
+          "java_expr": "public float spread = 5f;",
+          "used_by": [
+            "ShootSpread.java_method_circle_0",
+            "ShootSpread.java_invoke_shoot__int_BulletHandler_Runnable"
+          ],
+          "rule": "Source float32 own field/default; source constructor assignment; inherited fields retain base authority."
+        }
+      },
+      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
+      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings."
+    },
     "source_type_io_read_vec2_vec2_state_input": {
       "status": "active",
       "owner": "SourceTypeIOState.source_type_io_read_vec2_vec2_state",

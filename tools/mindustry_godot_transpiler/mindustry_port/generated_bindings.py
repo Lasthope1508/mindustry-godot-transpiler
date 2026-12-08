@@ -7,7 +7,7 @@ Historical generated_owner records without generated_binding gain no claim.
 import json
 import re
 from pathlib import Path
-from .java_signatures import selected_virtual_signature, selected_virtual_class_contract
+from .java_signatures import selected_virtual_signature, selected_virtual_class_contract, selected_inherited_metadata_contract
 
 
 def _code_without_strings_or_comments(text: str) -> str:
@@ -21,6 +21,8 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
     root = Path(godot_root).resolve()
     errors = []
     identities = set()
+    validated_symbols = set()
+    dependencies = []
     validated = 0
     for symbol, record in registry.get('symbols', {}).items():
         if not isinstance(record, dict) or 'generated_binding' not in record:
@@ -40,7 +42,7 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
                 raise ValueError('resource resolves outside the project')
             text = path.read_text(encoding='utf8')
             code = _code_without_strings_or_comments(text)
-            def constant(name):
+            def plain_constant(name):
                 if len(re.findall(r'^const ' + re.escape(name) + r' := ', code, re.M)) != 1:
                     raise ValueError('source identity constant is not a top-level declaration: ' + name)
                 lines = re.findall(r'^const ' + re.escape(name) + r' := (.*)$', text, re.M)
@@ -48,6 +50,30 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
                     raise ValueError('missing or duplicate source identity constant: ' + name)
                 # Constants are canonical one-line JSON emitted by this tool.
                 return json.loads(lines[0])
+            inherited = selected_inherited_metadata_contract(resource)
+            own_metadata = None
+            if inherited is not None:
+                if binding.get('metadata_container') != inherited['container']:
+                    raise ValueError('selected source child requires its own metadata container')
+                own_metadata = plain_constant(inherited['container'])
+                required = {'JAVA_PACKAGE','JAVA_KIND','JAVA_NAME','JAVA_EXTENDS','JAVA_IMPLEMENTS',
+                    'JAVA_FIELDS','JAVA_CONSTRUCTORS','JAVA_METHODS','JAVA_ENUM_CONSTANTS',
+                    'JAVA_QUALIFIED_NAME','JAVA_ENCLOSING_TYPE','JAVA_RESOLVED_SIGNATURES'}
+                if not isinstance(own_metadata, dict) or set(own_metadata) != required:
+                    raise ValueError('selected child metadata keys must be complete and exact')
+                if re.findall(r'^const (JAVA_\w+) := ', code, re.M) != [inherited['container']]:
+                    raise ValueError('selected child must not redeclare inherited Java metadata constants')
+                # The extends path is code, not metadata or a caller-provided alias.
+                if (len(re.findall(r'^extends ', code, re.M)) != 1 or
+                    'extends "' + inherited['base_resource'] + '"' not in text.splitlines() or
+                    binding.get('base_resource') != inherited['base_resource'] or
+                    binding.get('base_binding_symbol') != inherited['base_binding_symbol'] or
+                    own_metadata['JAVA_EXTENDS'] != 'ShootPattern' or own_metadata['JAVA_NAME'] != 'ShootSpread'):
+                    raise ValueError('selected child requires its exact actual source base')
+            elif 'metadata_container' in binding:
+                raise ValueError('unsupported generated metadata container')
+            def constant(name):
+                return own_metadata[name] if own_metadata is not None else plain_constant(name)
             qualified = constant('JAVA_QUALIFIED_NAME')
             enclosing = constant('JAVA_ENCLOSING_TYPE')
             dispatch = binding.get('dispatch_kind', 'indexed_wrapper')
@@ -55,7 +81,19 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
                 raise ValueError('Java qualified/enclosing identity must be strings')
             if qualified != binding['java_qualified_name'] or enclosing != binding['java_enclosing_type']:
                 raise ValueError('qualified/enclosing Java source identity mismatch')
-            if dispatch == 'java_signature_virtual' and enclosing == '':
+            if inherited is not None:
+                if (qualified != inherited['qualified_name'] or enclosing != inherited['enclosing_type']
+                    or constant('JAVA_PACKAGE') != inherited['package']):
+                    raise ValueError('selected child qualified/package/enclosing source identity mismatch')
+                if (binding.get('implicit_noarg_constructor') is not False
+                    or constant('JAVA_CONSTRUCTORS') != inherited['constructors']
+                    or binding.get('constructor') != {'kind': 'source_overloads_array',
+                        'source_overloads': inherited['constructors']}):
+                    raise ValueError('selected child requires exact source constructor declarations and allocation mode')
+                for forbidden in inherited['forbidden_local_methods']:
+                    if re.search(r'^(?:static )?func ' + re.escape(forbidden) + r'\(', code, re.M):
+                        raise ValueError('selected child must not shadow inherited compatibility method: ' + forbidden)
+            if (dispatch == 'java_signature_virtual' or inherited is not None) and enclosing == '':
                 if constant('JAVA_KIND') != 'class' or qualified != constant('JAVA_PACKAGE') + '.' + constant('JAVA_NAME'):
                     raise ValueError('top-level Java leaf/package identity mismatch')
             elif not enclosing.startswith(constant('JAVA_PACKAGE') + '.') or qualified != enclosing + '.' + constant('JAVA_NAME'):
@@ -64,6 +102,14 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
             methods = constant('JAVA_METHODS')
             if type(index) is not int or not 0 <= index < len(methods):
                 raise ValueError('source method index out of range')
+            if inherited is not None:
+                if dispatch != inherited['dispatch_by_index'].get(index):
+                    raise ValueError('selected child source method requires its exact dispatch mode')
+                if index == 1 and binding.get('completion_transport') != {
+                    'resource': 'res://src/runtime/JavaCompletion.gd',
+                    'normal': 'NORMAL_VOID', 'abrupt': 'THROW',
+                }:
+                    raise ValueError('selected child virtual requires explicit source completion transport')
             source_method = methods[index]
             if source_method['name'] != binding['source_method']:
                 raise ValueError('source method name/index mismatch')
@@ -72,6 +118,14 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
             source_return = source_method.get('return_type') or 'void'
             if source_return != binding['source_return_type']:
                 raise ValueError('source return signature mismatch')
+            if inherited is not None and binding.get('source_modifiers') != source_method.get('modifiers'):
+                raise ValueError('selected child source modifiers mismatch')
+            if inherited is not None and index == 0 and source_method != {
+                'modifiers': ['public', 'static'], 'name': 'circle',
+                'parameters': [{'name': 'points', 'type': 'int', 'varargs': False}],
+                'return_type': 'ShootSpread',
+            }:
+                raise ValueError('selected child static circle source signature mismatch')
             method = binding['method']
             if dispatch == 'java_signature_virtual':
                 # Closed source-qualified signatures; a caller cannot choose an
@@ -132,6 +186,22 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
                 raise ValueError('invalid source reference field mapping')
             if set(source_fields) != set(actual_fields) or any(actual_fields[name] != primitive_types.get(kind,references.get(kind,'Variant')) for name,kind in source_fields.items()):
                 raise ValueError('generated fields do not represent source field declarations')
+            if inherited is not None:
+                if binding.get('inherited_fields') != inherited['fields'] or set(actual_fields) & set(inherited['fields']):
+                    raise ValueError('selected inherited source field ABI mismatch')
+                base_record = registry.get('symbols', {}).get(inherited['base_binding_symbol'], {})
+                base_binding = base_record.get('generated_binding', {})
+                if (base_binding.get('resource') != inherited['base_resource'] or
+                    base_binding.get('java_qualified_name') != inherited['base_qualified_name'] or
+                    base_binding.get('method') != inherited['base_method']):
+                    raise ValueError('selected child requires its registered actual base binding')
+                base_text = (root / inherited['base_resource'].removeprefix('res://')).read_text(encoding='utf8')
+                base_code = _code_without_strings_or_comments(base_text)
+                if dict(re.findall(r'^var (\w+): (\w+) = ', base_code, re.M)) != inherited['fields']:
+                    raise ValueError('actual source base fields differ from inherited ABI')
+                base_declaration = 'func ' + inherited['base_method'] + '(_args: Array = []) -> Variant:'
+                if len(re.findall(r'^' + re.escape(base_declaration) + r'$', base_code, re.M)) != 1:
+                    raise ValueError('actual source base virtual declaration missing')
             if binding['implicit_noarg_constructor'] is True:
                 if dispatch == 'java_signature_virtual' and constant('JAVA_KIND') == 'interface':
                     raise ValueError('source interface has no implicit constructor')
@@ -156,7 +226,7 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
                         if (entry.get('modifiers') != [] or
                             len(re.findall(r'^' + re.escape(abstract_declaration) + r'$', code, re.M)) != 1):
                             raise ValueError('missing source abstract virtual declaration')
-                elif dispatch == 'java_signature_virtual':
+                elif dispatch == 'java_signature_virtual' and constant('JAVA_KIND') == 'interface':
                     raise ValueError('source interface requires abstract allocation contract')
                 elif constructor['kind'] == 'source_overloads_array':
                     # Keep the complete source signatures, order and visibility;
@@ -183,7 +253,13 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
             if identity in identities:
                 raise ValueError('duplicate source-qualified generated method binding')
             identities.add(identity)
+            validated_symbols.add(symbol)
+            if inherited is not None:
+                dependencies.append((symbol, inherited['base_binding_symbol']))
             validated += 1
         except (KeyError, TypeError, ValueError, OSError, IndexError) as error:
             errors.append(f'symbol {symbol}: {error}')
+    for symbol, dependency in dependencies:
+        if dependency not in validated_symbols:
+            errors.append(f'symbol {symbol}: source base binding did not validate: {dependency}')
     return {'errors': errors, 'validated_methods': validated}
