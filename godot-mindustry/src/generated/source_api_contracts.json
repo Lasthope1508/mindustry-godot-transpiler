@@ -94611,6 +94611,106 @@
       ],
       "runtime_proof": "/root/C08LiquidStackSetProof; /root/C08LiquidStackMultProof; /root/C08LiquidStackWithProof; /root/C08LiquidStackListProof; /root/C08PayloadStackWithProof; /root/C08PayloadStackListProof",
       "rule": "Source-backed LiquidStack.set(Liquid, float)/LiquidStack.mult(LiquidStack[], float)/LiquidStack.with(Object...)/LiquidStack.list(Object...)/PayloadStack.with(Object...)/PayloadStack.list(Object...) state from LiquidStack.java and PayloadStack.java (N2625 bundled)."
+    },
+    "SourceMapState.source_map_plain_name_state": {
+      "status": "active",
+      "source_slice": "N2626",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.plainName()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_map_plain_name_state_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "plain_name"
+      ],
+      "tests": [
+        "test_c08_map_plain_name_registration",
+        "test_all_c08_map_plain_name_input_evidence_is_exact",
+        "test_map_plain_name_state",
+        "test_reference_graph_and_actual_c08_map_plain_name"
+      ],
+      "runtime_proof": "/root/C08MapPlainNameProof",
+      "rule": "Source-backed Map.plainName() state from Map.java."
+    },
+    "SourceMapState.source_map_plain_author_state": {
+      "status": "active",
+      "source_slice": "N2626",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.plainAuthor()",
+      "params": [
+        {
+          "name": "author",
+          "type": "String",
+          "schema": "source_map_plain_author_state_input.author"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "plain_author"
+      ],
+      "tests": [
+        "test_c08_map_plain_author_registration",
+        "test_all_c08_map_plain_author_input_evidence_is_exact",
+        "test_map_plain_author_state",
+        "test_reference_graph_and_actual_c08_map_plain_author"
+      ],
+      "runtime_proof": "/root/C08MapPlainAuthorProof",
+      "rule": "Source-backed Map.plainAuthor() state from Map.java."
+    },
+    "SourceMapState.source_map_plain_description_state": {
+      "status": "active",
+      "source_slice": "N2626",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.plainDescription()",
+      "params": [
+        {
+          "name": "description",
+          "type": "String",
+          "schema": "source_map_plain_description_state_input.description"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "plain_description"
+      ],
+      "tests": [
+        "test_c08_map_plain_description_registration",
+        "test_all_c08_map_plain_description_input_evidence_is_exact",
+        "test_map_plain_description_state",
+        "test_reference_graph_and_actual_c08_map_plain_description"
+      ],
+      "runtime_proof": "/root/C08MapPlainDescriptionProof",
+      "rule": "Source-backed Map.plainDescription() state from Map.java."
+    },
+    "SourceAdministrationState.source_player_info_plain_last_name_state": {
+      "status": "active",
+      "source_slice": "N2626",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "PlayerInfo.plainLastName()",
+      "params": [
+        {
+          "name": "last_name",
+          "type": "String",
+          "schema": "source_player_info_plain_last_name_state_input.last_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "plain_last_name"
+      ],
+      "tests": [
+        "test_c08_player_info_plain_last_name_registration",
+        "test_all_c08_player_info_plain_last_name_input_evidence_is_exact",
+        "test_player_info_plain_last_name_state",
+        "test_reference_graph_and_actual_c08_player_info_plain_last_name"
+      ],
+      "runtime_proof": "/root/C08PlayerInfoPlainLastNameProof",
+      "rule": "Source-backed PlayerInfo.plainLastName() state from Administration.java."
     }
   },
   "policy": {

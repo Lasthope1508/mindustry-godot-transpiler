@@ -266,3 +266,95 @@ static func source_administration_config_string_state(stored_present: bool, stor
 # .equals, so those are out of frame.
 static func source_administration_config_is_default_state(current_value: Variant, default_value: Variant) -> Dictionary:
 	return {"is_default": current_value == default_value}
+
+# arc Strings.stripColors (N2626, C8-28 SLOT-B5):
+# Strings.java:190-213 + parseColorMarkup
+# (arc Strings.java:228-256), frame decided in
+# C8-25 7.1 -- the same helper as SourceMapState
+# (one copy per home, per the C8-28 SLOT-B5
+# draft). Scans one char at a time; on "["
+# tries to parse a color tag after it: "#"
+# + 1-8 hex digits + "]" is stripped; "[["
+# is an escape (keeps ONE "[" and re-examines
+# the second "[" as a new tag); "[]" (pop) is
+# stripped; a known color name + "]" is stripped
+# only when the name is in the arc-default
+# Colors table (Colors.java:55-103 reset():
+# 38 UPPER names plus the lowercase
+# no-underscore copy of each); an unknown name
+# keeps the whole "[name]" literally; a "["
+# at the end of the string is kept.
+# Colors.get is an exact map lookup, so the
+# match is case-sensitive. LIMIT: color names
+# registered by mods at runtime (outside the
+# arc-default table) are out of frame (C8-25 7.1).
+const _STRIP_COLOR_NAMES := {
+	"CLEAR": true, "BLACK": true, "WHITE": true, "LIGHT_GRAY": true, "GRAY": true, "DARK_GRAY": true, "LIGHT_GREY": true, "GREY": true, "DARK_GREY": true, "BLUE": true, "NAVY": true, "ROYAL": true, "SLATE": true, "SKY": true, "CYAN": true, "TEAL": true, "GREEN": true, "ACID": true, "LIME": true, "FOREST": true, "OLIVE": true, "YELLOW": true, "GOLD": true, "GOLDENROD": true, "ORANGE": true, "BROWN": true, "TAN": true, "BRICK": true, "RED": true, "SCARLET": true, "CRIMSON": true, "CORAL": true, "SALMON": true, "PINK": true, "MAGENTA": true, "PURPLE": true, "VIOLET": true, "MAROON": true,
+	"clear": true, "black": true, "white": true, "lightgray": true, "gray": true, "darkgray": true, "lightgrey": true, "grey": true, "darkgrey": true, "blue": true, "navy": true, "royal": true, "slate": true, "sky": true, "cyan": true, "teal": true, "green": true, "acid": true, "lime": true, "forest": true, "olive": true, "yellow": true, "gold": true, "goldenrod": true, "orange": true, "brown": true, "tan": true, "brick": true, "red": true, "scarlet": true, "crimson": true, "coral": true, "salmon": true, "pink": true, "magenta": true, "purple": true, "violet": true, "maroon": true,
+}
+
+
+static func _is_hex_digit(ch: String) -> bool:
+	return (ch >= "0" and ch <= "9") or (ch >= "a" and ch <= "f") or (ch >= "A" and ch <= "F")
+
+
+static func _parse_color_markup(text: String, start: int) -> int:
+	if start >= text.length():
+		return -1
+	var first: String = text.substr(start, 1)
+	if first == "#":
+		var j := start + 1
+		while j < text.length():
+			var ch: String = text.substr(j, 1)
+			if ch == "]":
+				if j < start + 2 or j > start + 9:
+					break
+				return j - start
+			if not _is_hex_digit(ch):
+				break
+			j += 1
+		return -1
+	if first == "[":
+		return -2
+	if first == "]":
+		return 0
+	var j := start + 1
+	while j < text.length():
+		var ch: String = text.substr(j, 1)
+		if ch != "]":
+			j += 1
+			continue
+		if not _STRIP_COLOR_NAMES.has(text.substr(start, j - start)):
+			return -1
+		return j - start
+	return -1
+
+
+static func _strip_colors(text: String) -> String:
+	var out := ""
+	var i := 0
+	while i < text.length():
+		var c: String = text.substr(i, 1)
+		if c == "[":
+			var length := _parse_color_markup(text, i + 1)
+			if length >= 0:
+				i += length + 2
+			else:
+				out += c
+				i += 1
+		else:
+			out += c
+			i += 1
+	return out
+
+# PlayerInfo.plainLastName() (N2626, Administration.java:640-642):
+#         public String plainLastName(){
+#             return Strings.stripColors(lastName);
+#         }
+# A pure delegate into _strip_colors(lastName);
+# the lastName field is precomputed by the frame.
+# PlayerInfo (Administration.java:616) comes
+# after Config (Administration.java:509), so
+# this function sits after the Config block.
+static func source_player_info_plain_last_name_state(last_name: String) -> Dictionary:
+	return {"plain_last_name": _strip_colors(last_name)}

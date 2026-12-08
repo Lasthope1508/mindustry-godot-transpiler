@@ -208506,6 +208506,134 @@
         "test_reference_graph_and_actual_c08_payload_stack_list"
       ],
       "runtime_proof": "/root/C08PayloadStackListProof"
+    },
+    "source_map_plain_name_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_plain_name_state",
+      "godot_symbol": "source_map_plain_name_state_input.name",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.plainName()",
+      "java_expr": "        return Strings.stripColors(name());",
+      "rule": "The precomputed name() value (Map.java:140-142, `return Strings.stripColors(name());`): the frame carries the resolved name string (N2589) -- the live Map and its tags Dictionary are never carried into the frame.",
+      "tests": [
+        "test_c08_map_plain_name_registration",
+        "test_all_c08_map_plain_name_input_evidence_is_exact",
+        "test_map_plain_name_state",
+        "test_reference_graph_and_actual_c08_map_plain_name"
+      ],
+      "runtime_proof": "/root/C08MapPlainNameProof"
+    },
+    "source_map_plain_name_state_result.plain_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_plain_name_state",
+      "godot_symbol": "source_map_plain_name_state_result.plain_name",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.plainName()",
+      "java_expr": "        return Strings.stripColors(name());",
+      "rule": "The stripped name (Map.java:140-142, `return Strings.stripColors(name());`): the name with every color tag removed by arc Strings.stripColors -- plain text is unchanged.",
+      "tests": [
+        "test_c08_map_plain_name_registration",
+        "test_all_c08_map_plain_name_input_evidence_is_exact",
+        "test_map_plain_name_state",
+        "test_reference_graph_and_actual_c08_map_plain_name"
+      ],
+      "runtime_proof": "/root/C08MapPlainNameProof"
+    },
+    "source_map_plain_author_state_input.author": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_plain_author_state",
+      "godot_symbol": "source_map_plain_author_state_input.author",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.plainAuthor()",
+      "java_expr": "        return Strings.stripColors(author());",
+      "rule": "The precomputed author() value (Map.java:144-146, `return Strings.stripColors(author());`): the frame carries the resolved author string (N2589) -- the live Map and its tags Dictionary are never carried into the frame.",
+      "tests": [
+        "test_c08_map_plain_author_registration",
+        "test_all_c08_map_plain_author_input_evidence_is_exact",
+        "test_map_plain_author_state",
+        "test_reference_graph_and_actual_c08_map_plain_author"
+      ],
+      "runtime_proof": "/root/C08MapPlainAuthorProof"
+    },
+    "source_map_plain_author_state_result.plain_author": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_plain_author_state",
+      "godot_symbol": "source_map_plain_author_state_result.plain_author",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.plainAuthor()",
+      "java_expr": "        return Strings.stripColors(author());",
+      "rule": "The stripped author (Map.java:144-146, `return Strings.stripColors(author());`): the author with every color tag removed by arc Strings.stripColors -- plain text is unchanged.",
+      "tests": [
+        "test_c08_map_plain_author_registration",
+        "test_all_c08_map_plain_author_input_evidence_is_exact",
+        "test_map_plain_author_state",
+        "test_reference_graph_and_actual_c08_map_plain_author"
+      ],
+      "runtime_proof": "/root/C08MapPlainAuthorProof"
+    },
+    "source_map_plain_description_state_input.description": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_plain_description_state",
+      "godot_symbol": "source_map_plain_description_state_input.description",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.plainDescription()",
+      "java_expr": "        return Strings.stripColors(description());",
+      "rule": "The precomputed description() value (Map.java:148-150, `return Strings.stripColors(description());`): the frame carries the resolved description string (N2589) -- the live Map and its tags Dictionary are never carried into the frame.",
+      "tests": [
+        "test_c08_map_plain_description_registration",
+        "test_all_c08_map_plain_description_input_evidence_is_exact",
+        "test_map_plain_description_state",
+        "test_reference_graph_and_actual_c08_map_plain_description"
+      ],
+      "runtime_proof": "/root/C08MapPlainDescriptionProof"
+    },
+    "source_map_plain_description_state_result.plain_description": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_plain_description_state",
+      "godot_symbol": "source_map_plain_description_state_result.plain_description",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.plainDescription()",
+      "java_expr": "        return Strings.stripColors(description());",
+      "rule": "The stripped description (Map.java:148-150, `return Strings.stripColors(description());`): the description with every color tag removed by arc Strings.stripColors -- plain text is unchanged.",
+      "tests": [
+        "test_c08_map_plain_description_registration",
+        "test_all_c08_map_plain_description_input_evidence_is_exact",
+        "test_map_plain_description_state",
+        "test_reference_graph_and_actual_c08_map_plain_description"
+      ],
+      "runtime_proof": "/root/C08MapPlainDescriptionProof"
+    },
+    "source_player_info_plain_last_name_state_input.last_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_player_info_plain_last_name_state",
+      "godot_symbol": "source_player_info_plain_last_name_state_input.last_name",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "PlayerInfo.plainLastName()",
+      "java_expr": "            return Strings.stripColors(lastName);",
+      "rule": "The precomputed lastName field (Administration.java:640-642, `return Strings.stripColors(lastName);`): the frame carries the resolved last-name string -- the live PlayerInfo and the Administration playerInfo map are never carried into the frame.",
+      "tests": [
+        "test_c08_player_info_plain_last_name_registration",
+        "test_all_c08_player_info_plain_last_name_input_evidence_is_exact",
+        "test_player_info_plain_last_name_state",
+        "test_reference_graph_and_actual_c08_player_info_plain_last_name"
+      ],
+      "runtime_proof": "/root/C08PlayerInfoPlainLastNameProof"
+    },
+    "source_player_info_plain_last_name_state_result.plain_last_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_player_info_plain_last_name_state",
+      "godot_symbol": "source_player_info_plain_last_name_state_result.plain_last_name",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "PlayerInfo.plainLastName()",
+      "java_expr": "            return Strings.stripColors(lastName);",
+      "rule": "The stripped last name (Administration.java:640-642, `return Strings.stripColors(lastName);`): the last name with every color tag removed by arc Strings.stripColors -- plain text is unchanged.",
+      "tests": [
+        "test_c08_player_info_plain_last_name_registration",
+        "test_all_c08_player_info_plain_last_name_input_evidence_is_exact",
+        "test_player_info_plain_last_name_state",
+        "test_reference_graph_and_actual_c08_player_info_plain_last_name"
+      ],
+      "runtime_proof": "/root/C08PlayerInfoPlainLastNameProof"
     }
   },
   "version": 1

@@ -130035,6 +130035,73 @@
         "The GD frame does not distinguish Seq from a plain array, so list has the same shape as with -- but it is a separate GD function because it is a different Java method. The frame carries the pairs flattened -- an odd-length input has no last amount and is out of frame (Java would throw IndexOutOfBounds). The amounts are real ints (Number.intValue truncates toward zero, like GD int()). PayloadStack.equals(Object) (PayloadStack.java:46-48) is a DIFFERENT method -- NOT ported here.",
         "The list builds a NEW Array of fresh top-level Dictionaries from the precomputed pairs (content name + int amount each) -- the input Array is never mutated, because the frame carries values, not references (the shared UnlockableContent reference of Java `new PayloadStack((UnlockableContent)items[i], ...)` is unobservable: content is unique by name)."
       ]
+    },
+    "N2626": {
+      "status": "done",
+      "java_source": "core/src/mindustry/maps/Map.java; core/src/mindustry/net/Administration.java",
+      "java_class": "mindustry.maps.Map; mindustry.net.Administration.PlayerInfo",
+      "java_method": "Map.plainName(); Map.plainAuthor(); Map.plainDescription(); PlayerInfo.plainLastName()",
+      "godot_owner": "SourceMapState.source_map_plain_name_state; SourceMapState.source_map_plain_author_state; SourceMapState.source_map_plain_description_state; SourceAdministrationState.source_player_info_plain_last_name_state",
+      "exact_exprs": [
+        "    public String plainName() {",
+        "        return Strings.stripColors(name());",
+        "public class Map implements Comparable<Map>, Publishable{",
+        "    public String plainAuthor(){",
+        "        return Strings.stripColors(author());",
+        "    public String plainDescription(){",
+        "        return Strings.stripColors(description());",
+        "        public String plainLastName(){",
+        "            return Strings.stripColors(lastName);",
+        "    public static class PlayerInfo implements Serializable{"
+      ],
+      "source_symbols": [
+        "source_map_plain_name_state_input.name",
+        "source_map_plain_name_state_result.plain_name",
+        "source_map_plain_author_state_input.author",
+        "source_map_plain_author_state_result.plain_author",
+        "source_map_plain_description_state_input.description",
+        "source_map_plain_description_state_result.plain_description",
+        "source_player_info_plain_last_name_state_input.last_name",
+        "source_player_info_plain_last_name_state_result.plain_last_name"
+      ],
+      "tests": [
+        "test_c08_map_plain_name_registration",
+        "test_all_c08_map_plain_name_input_evidence_is_exact",
+        "test_map_plain_name_state",
+        "test_reference_graph_and_actual_c08_map_plain_name",
+        "test_c08_map_plain_author_registration",
+        "test_all_c08_map_plain_author_input_evidence_is_exact",
+        "test_map_plain_author_state",
+        "test_reference_graph_and_actual_c08_map_plain_author",
+        "test_c08_map_plain_description_registration",
+        "test_all_c08_map_plain_description_input_evidence_is_exact",
+        "test_map_plain_description_state",
+        "test_reference_graph_and_actual_c08_map_plain_description",
+        "test_c08_player_info_plain_last_name_registration",
+        "test_all_c08_player_info_plain_last_name_input_evidence_is_exact",
+        "test_player_info_plain_last_name_state",
+        "test_reference_graph_and_actual_c08_player_info_plain_last_name"
+      ],
+      "runtime_proof": "/root/C08MapPlainNameProof; /root/C08MapPlainAuthorProof; /root/C08MapPlainDescriptionProof; /root/C08PlayerInfoPlainLastNameProof",
+      "deferred_exprs": [
+        "Map.plainName() Windows Godot proof -- debt in GOAL.md section 5: the N2626 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Map.plainName() is CLEAN, verified by the main thread (2026-12-08), no twin-register needed: java_method `Map.plainName()` is 0-hit, the decl+formula pair (`public String plainName() {` + `return Strings.stripColors(name());`) is 0-hit in ledger exact_exprs, and the registry has 0 `source_map_plain_name_state` symbols before this slice. No GD function strips color markup from a map name yet.",
+        "The other three stripColors methods of the N2626 bundle (Map.plainAuthor, Map.plainDescription, PlayerInfo.plainLastName) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Map plainName.",
+        "The GD helper _strip_colors(text) implements arc Strings.stripColors verbatim (Strings.java:190-213 + parseColorMarkup 228-256, frame decided in C8-25 7.1): \"#\" + 1-8 hex digits + \"]\" stripped, \"[[\" escape keeps ONE \"[\" and re-examines the second \"[\" as a new tag, \"[]\" pop stripped, a known color name + \"]\" stripped only when the name is in the arc-default Colors table (Colors.java:55-103 reset(): 38 UPPER names plus the lowercase no-underscore copy of each -- Colors.get is an exact map lookup, so the match is case-sensitive). Mod-registered color names are out of frame. One copy of the helper lives in each GD home (SourceMapState.gd and SourceAdministrationState.gd), per the C8-28 SLOT-B5 draft.",
+        "The frame carries the name() value precomputed (N2589, Map.java:128-130) -- the live Map and its tags Dictionary are never carried into the frame. The GD function only applies _strip_colors to that precomputed name.",
+        "Map.plainAuthor() Windows Godot proof -- debt in GOAL.md section 5: the N2626 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Map.plainAuthor() is CLEAN, verified by the main thread (2026-12-08), no twin-register needed: java_method `Map.plainAuthor()` is 0-hit, the decl+formula pair (`public String plainAuthor(){` + `return Strings.stripColors(author());`) is 0-hit in ledger exact_exprs, and the registry has 0 `source_map_plain_author_state` symbols before this slice. No GD function strips color markup from a map author yet.",
+        "The other three stripColors methods of the N2626 bundle (Map.plainName, Map.plainDescription, PlayerInfo.plainLastName) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Map plainAuthor.",
+        "The frame carries the author() value precomputed (N2589, Map.java:132-134) -- the live Map and its tags Dictionary are never carried into the frame. The GD function only applies _strip_colors to that precomputed author.",
+        "Map.plainDescription() Windows Godot proof -- debt in GOAL.md section 5: the N2626 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Map.plainDescription() is CLEAN, verified by the main thread (2026-12-08), no twin-register needed: java_method `Map.plainDescription()` is 0-hit, the decl+formula pair (`public String plainDescription(){` + `return Strings.stripColors(description());`) is 0-hit in ledger exact_exprs, and the registry has 0 `source_map_plain_description_state` symbols before this slice. No GD function strips color markup from a map description yet.",
+        "The other three stripColors methods of the N2626 bundle (Map.plainName, Map.plainAuthor, PlayerInfo.plainLastName) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Map plainDescription.",
+        "The frame carries the description() value precomputed (N2589, Map.java:136-138) -- the live Map and its tags Dictionary are never carried into the frame. The GD function only applies _strip_colors to that precomputed description.",
+        "PlayerInfo.plainLastName() Windows Godot proof -- debt in GOAL.md section 5: the N2626 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "PlayerInfo.plainLastName() is CLEAN, verified by the main thread (2026-12-08), no twin-register needed: java_method `PlayerInfo.plainLastName()` is 0-hit, the decl+formula pair (`        public String plainLastName(){` + `return Strings.stripColors(lastName);`) is 0-hit in ledger exact_exprs, and the registry has 0 `source_player_info_plain_last_name_state` symbols before this slice. No GD function strips color markup from a player last name yet.",
+        "The other three stripColors methods of the N2626 bundle (Map.plainName, Map.plainAuthor, Map.plainDescription) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the PlayerInfo plainLastName.",
+        "The frame carries the lastName field precomputed (Administration.java:618, `public String lastName = \"<unknown>\", lastIP = \"<unknown>\";`) -- the live PlayerInfo and the Administration playerInfo map are never carried into the frame. The GD function only applies _strip_colors to that precomputed last name."
+      ]
     }
   },
   "version": 1

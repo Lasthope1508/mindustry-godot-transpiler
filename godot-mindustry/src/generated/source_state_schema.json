@@ -280738,6 +280738,158 @@
       },
       "runtime_proof": "/root/C08PayloadStackListProof",
       "rule": "Source-backed PayloadStack.list(Object...) state from PayloadStack.java."
+    },
+    "source_map_plain_name_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_plain_name_state",
+      "source_slice": "N2626",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Strings.stripColors(name());",
+          "rule": "The precomputed name() value (Map.java:140-142, `return Strings.stripColors(name());`): the frame carries the resolved name string (N2589) -- the live Map and its tags Dictionary are never carried into the frame.",
+          "used_by": [
+            "SourceMapState.source_map_plain_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPlainNameProof",
+      "rule": "Source-backed Map.plainName() state from Map.java."
+    },
+    "source_map_plain_name_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_plain_name_state",
+      "source_slice": "N2626",
+      "keys": {
+        "plain_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Strings.stripColors(name());",
+          "rule": "The stripped name (Map.java:140-142, `return Strings.stripColors(name());`): the name with every color tag removed by arc Strings.stripColors -- plain text is unchanged.",
+          "used_by": [
+            "SourceMapState.source_map_plain_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPlainNameProof",
+      "rule": "Source-backed Map.plainName() state from Map.java."
+    },
+    "source_map_plain_author_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_plain_author_state",
+      "source_slice": "N2626",
+      "keys": {
+        "author": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Strings.stripColors(author());",
+          "rule": "The precomputed author() value (Map.java:144-146, `return Strings.stripColors(author());`): the frame carries the resolved author string (N2589) -- the live Map and its tags Dictionary are never carried into the frame.",
+          "used_by": [
+            "SourceMapState.source_map_plain_author_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPlainAuthorProof",
+      "rule": "Source-backed Map.plainAuthor() state from Map.java."
+    },
+    "source_map_plain_author_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_plain_author_state",
+      "source_slice": "N2626",
+      "keys": {
+        "plain_author": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Strings.stripColors(author());",
+          "rule": "The stripped author (Map.java:144-146, `return Strings.stripColors(author());`): the author with every color tag removed by arc Strings.stripColors -- plain text is unchanged.",
+          "used_by": [
+            "SourceMapState.source_map_plain_author_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPlainAuthorProof",
+      "rule": "Source-backed Map.plainAuthor() state from Map.java."
+    },
+    "source_map_plain_description_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_plain_description_state",
+      "source_slice": "N2626",
+      "keys": {
+        "description": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Strings.stripColors(description());",
+          "rule": "The precomputed description() value (Map.java:148-150, `return Strings.stripColors(description());`): the frame carries the resolved description string (N2589) -- the live Map and its tags Dictionary are never carried into the frame.",
+          "used_by": [
+            "SourceMapState.source_map_plain_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPlainDescriptionProof",
+      "rule": "Source-backed Map.plainDescription() state from Map.java."
+    },
+    "source_map_plain_description_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_plain_description_state",
+      "source_slice": "N2626",
+      "keys": {
+        "plain_description": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Strings.stripColors(description());",
+          "rule": "The stripped description (Map.java:148-150, `return Strings.stripColors(description());`): the description with every color tag removed by arc Strings.stripColors -- plain text is unchanged.",
+          "used_by": [
+            "SourceMapState.source_map_plain_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPlainDescriptionProof",
+      "rule": "Source-backed Map.plainDescription() state from Map.java."
+    },
+    "source_player_info_plain_last_name_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_player_info_plain_last_name_state",
+      "source_slice": "N2626",
+      "keys": {
+        "last_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Strings.stripColors(lastName);",
+          "rule": "The precomputed lastName field (Administration.java:640-642, `return Strings.stripColors(lastName);`): the frame carries the resolved last-name string -- the live PlayerInfo and the Administration playerInfo map are never carried into the frame.",
+          "used_by": [
+            "SourceAdministrationState.source_player_info_plain_last_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlayerInfoPlainLastNameProof",
+      "rule": "Source-backed PlayerInfo.plainLastName() state from Administration.java."
+    },
+    "source_player_info_plain_last_name_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_player_info_plain_last_name_state",
+      "source_slice": "N2626",
+      "keys": {
+        "plain_last_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Strings.stripColors(lastName);",
+          "rule": "The stripped last name (Administration.java:640-642, `return Strings.stripColors(lastName);`): the last name with every color tag removed by arc Strings.stripColors -- plain text is unchanged.",
+          "used_by": [
+            "SourceAdministrationState.source_player_info_plain_last_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlayerInfoPlainLastNameProof",
+      "rule": "Source-backed PlayerInfo.plainLastName() state from Administration.java."
     }
   },
   "version": 1
