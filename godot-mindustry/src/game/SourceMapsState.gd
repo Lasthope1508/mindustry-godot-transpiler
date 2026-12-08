@@ -26,3 +26,33 @@ class_name SourceMapsState
 # order.
 static func source_maps_get_shuffle_mode_state(shuffle_mode: String) -> Dictionary:
 	return {"shuffle_mode": "ShuffleMode." + shuffle_mode}
+
+# Maps.ShuffleMode.next(Gamemode, Map) (N2629, Maps.java:521-522):
+#         public Map next(Gamemode mode, @Nullable Map previous){
+#             return provider.next(mode, previous);
+#         }
+# A delegate into the MapProvider carried by the
+# ShuffleMode enum value. The provider shuffle()
+# is RANDOM and reads the live map list (static
+# next/3, Maps.java:506), so the frame carries
+# the already-chosen map precomputed -- the
+# shuffle itself is never modeled. The map is
+# represented by name String, id int, or null.
+# Sixth of the seven N2629 bundled methods,
+# after getShuffleMode in the Maps family.
+static func source_maps_shuffle_mode_next_state(chosen_map: Variant) -> Dictionary:
+	return {"next": chosen_map}
+
+# MapPreviewLoader.getDependencies(String, Fi, TextureParameter) (N2629, MapPreviewLoader.java:51-52):
+#     public Seq<AssetDescriptor> getDependencies(String fileName, Fi file, TextureParameter parameter){
+#         return Seq.with(new AssetDescriptor<>("contentcreate", Content.class));
+#     }
+# A constant single descriptor: the map preview
+# always depends on the "contentcreate" Content
+# asset. The function takes no params (the N2486
+# zero-param precedent) -- the file name, Fi and
+# TextureParameter do not affect the result.
+# Seventh of the seven N2629 bundled methods,
+# after ShuffleMode.next.
+static func source_map_preview_loader_get_dependencies_state() -> Dictionary:
+	return {"dependencies": ["contentcreate:Content"]}

@@ -3342,6 +3342,117 @@
       "rule": "Source-backed LiquidStack.set(Liquid, float)/LiquidStack.mult(LiquidStack[], float)/LiquidStack.with(Object...)/LiquidStack.list(Object...)/PayloadStack.with(Object...)/PayloadStack.list(Object...) state from LiquidStack.java and PayloadStack.java (N2625 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_liquid_will_boil_state; SourceContentRegistryRuntimeState.source_map_locales_contains_property_state; SourceContentRegistryRuntimeState.source_status_effect_reacts_with_state; SourcePlanetGeneratorState.source_planet_generator_allow_landing_state; SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_landing_state; SourceMapsState.source_maps_shuffle_mode_next_state; SourceMapsState.source_map_preview_loader_get_dependencies_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_liquid_will_boil_state; SourceContentRegistryRuntimeState.source_map_locales_contains_property_state; SourceContentRegistryRuntimeState.source_status_effect_reacts_with_state; SourcePlanetGeneratorState.source_planet_generator_allow_landing_state; SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_landing_state; SourceMapsState.source_maps_shuffle_mode_next_state; SourceMapsState.source_map_preview_loader_get_dependencies_state",
+      "status": "active",
+      "source_slice": "N2629",
+      "java_source": "core/src/mindustry/type/Liquid.java; core/src/mindustry/type/MapLocales.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/maps/generators/PlanetGenerator.java; core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java; core/src/mindustry/maps/Maps.java; core/src/mindustry/maps/MapPreviewLoader.java",
+      "source_method": "Liquid.willBoil(); MapLocales.containsProperty(String); StatusEffect.reactsWith(StatusEffect); PlanetGenerator.allowLanding(Sector); SerpuloPlanetGenerator.allowLanding(Sector); Maps.ShuffleMode.next(Gamemode, Map); MapPreviewLoader.getDependencies(String, Fi, TextureParameter)",
+      "params": [
+        {
+          "name": "heat_env",
+          "type": "float",
+          "schema": "source_liquid_will_boil_state_input.heat_env"
+        },
+        {
+          "name": "boil_point",
+          "type": "float",
+          "schema": "source_liquid_will_boil_state_input.boil_point"
+        },
+        {
+          "name": "in_current_locale",
+          "type": "bool",
+          "schema": "source_map_locales_contains_property_state_input.in_current_locale"
+        },
+        {
+          "name": "in_english",
+          "type": "bool",
+          "schema": "source_map_locales_contains_property_state_input.in_english"
+        },
+        {
+          "name": "has_transition",
+          "type": "bool",
+          "schema": "source_status_effect_reacts_with_state_input.has_transition"
+        },
+        {
+          "name": "allow_launch_to_numbered",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_landing_state_input.allow_launch_to_numbered"
+        },
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_landing_state_input.has_base"
+        },
+        {
+          "name": "any_near_has_base",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_landing_state_input.any_near_has_base"
+        },
+        {
+          "name": "allow_launch_to_numbered",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_landing_state_input.allow_launch_to_numbered"
+        },
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_landing_state_input.has_base"
+        },
+        {
+          "name": "any_near_allow_numbered_launch",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_landing_state_input.any_near_allow_numbered_launch"
+        },
+        {
+          "name": "chosen_map",
+          "type": "Variant",
+          "schema": "source_maps_shuffle_mode_next_state_input.chosen_map"
+        }
+      ],
+      "return_keys": [
+        "will_boil",
+        "contains",
+        "reacts_with",
+        "allow_landing",
+        "allow_landing",
+        "next",
+        "dependencies"
+      ],
+      "tests": [
+        "test_c08_liquid_will_boil_registration",
+        "test_all_c08_liquid_will_boil_input_evidence_is_exact",
+        "test_liquid_will_boil_state",
+        "test_reference_graph_and_actual_c08_liquid_will_boil",
+        "test_c08_map_locales_contains_property_registration",
+        "test_all_c08_map_locales_contains_property_input_evidence_is_exact",
+        "test_map_locales_contains_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_contains_property",
+        "test_c08_status_effect_reacts_with_registration",
+        "test_all_c08_status_effect_reacts_with_input_evidence_is_exact",
+        "test_status_effect_reacts_with_state",
+        "test_reference_graph_and_actual_c08_status_effect_reacts_with",
+        "test_c08_planet_generator_allow_landing_registration",
+        "test_all_c08_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_planet_generator_allow_landing",
+        "test_c08_serpulo_planet_generator_allow_landing_registration",
+        "test_all_c08_serpulo_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_landing",
+        "test_c08_maps_shuffle_mode_next_registration",
+        "test_all_c08_maps_shuffle_mode_next_input_evidence_is_exact",
+        "test_maps_shuffle_mode_next_state",
+        "test_reference_graph_and_actual_c08_maps_shuffle_mode_next",
+        "test_c08_map_preview_loader_get_dependencies_registration",
+        "test_all_c08_map_preview_loader_get_dependencies_input_evidence_is_exact",
+        "test_map_preview_loader_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08LiquidWillBoilProof; /root/C08MapLocalesContainsPropertyProof; /root/C08StatusEffectReactsWithProof; /root/C08PlanetGeneratorAllowLandingProof; /root/C08SerpuloPlanetGeneratorAllowLandingProof; /root/C08MapsShuffleModeNextProof; /root/C08MapPreviewLoaderGetDependenciesProof",
+      "rule": "Source-backed Liquid.willBoil()/MapLocales.containsProperty(String)/StatusEffect.reactsWith(StatusEffect)/PlanetGenerator.allowLanding(Sector)/SerpuloPlanetGenerator.allowLanding(Sector)/Maps.ShuffleMode.next(Gamemode, Map)/MapPreviewLoader.getDependencies(String, Fi, TextureParameter) state from Liquid.java, MapLocales.java, StatusEffect.java, PlanetGenerator.java, SerpuloPlanetGenerator.java, Maps.java and MapPreviewLoader.java (N2629 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state; SourceContentRegistryRuntimeState.source_payload_seq_any_state; SourceContentRegistryRuntimeState.source_payload_seq_get_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state; SourceContentRegistryRuntimeState.source_item_seq_has_state; SourceContentRegistryRuntimeState.source_item_seq_has_amount_state; SourceContentRegistryRuntimeState.source_item_seq_get_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state; SourceContentRegistryRuntimeState.source_payload_seq_any_state; SourceContentRegistryRuntimeState.source_payload_seq_get_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state; SourceContentRegistryRuntimeState.source_item_seq_has_state; SourceContentRegistryRuntimeState.source_item_seq_has_amount_state; SourceContentRegistryRuntimeState.source_item_seq_get_state",
       "status": "active",

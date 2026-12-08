@@ -95477,6 +95477,315 @@
       ],
       "runtime_proof": "/root/C08WorldContextIsGeneratingProof",
       "rule": "Source-backed World.Context.isGenerating() state from World.java."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_will_boil_state": {
+      "status": "active",
+      "source_slice": "N2629",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "source_method": "Liquid.willBoil()",
+      "params": [
+        {
+          "name": "heat_env",
+          "type": "float",
+          "schema": "source_liquid_will_boil_state_input.heat_env"
+        },
+        {
+          "name": "boil_point",
+          "type": "float",
+          "schema": "source_liquid_will_boil_state_input.boil_point"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "will_boil"
+      ],
+      "tests": [
+        "test_c08_liquid_will_boil_registration",
+        "test_all_c08_liquid_will_boil_input_evidence_is_exact",
+        "test_liquid_will_boil_state",
+        "test_reference_graph_and_actual_c08_liquid_will_boil"
+      ],
+      "runtime_proof": "/root/C08LiquidWillBoilProof",
+      "rule": "Source-backed Liquid.willBoil() state from Liquid.java."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_contains_property_state": {
+      "status": "active",
+      "source_slice": "N2629",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "source_method": "MapLocales.containsProperty(String)",
+      "params": [
+        {
+          "name": "in_current_locale",
+          "type": "bool",
+          "schema": "source_map_locales_contains_property_state_input.in_current_locale"
+        },
+        {
+          "name": "in_english",
+          "type": "bool",
+          "schema": "source_map_locales_contains_property_state_input.in_english"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "contains"
+      ],
+      "tests": [
+        "test_c08_map_locales_contains_property_registration",
+        "test_all_c08_map_locales_contains_property_input_evidence_is_exact",
+        "test_map_locales_contains_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_contains_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesContainsPropertyProof",
+      "rule": "Source-backed MapLocales.containsProperty(String) state from MapLocales.java."
+    },
+    "SourceContentRegistryRuntimeState.source_status_effect_reacts_with_state": {
+      "status": "active",
+      "source_slice": "N2629",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "source_method": "StatusEffect.reactsWith(StatusEffect)",
+      "params": [
+        {
+          "name": "has_transition",
+          "type": "bool",
+          "schema": "source_status_effect_reacts_with_state_input.has_transition"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "reacts_with"
+      ],
+      "tests": [
+        "test_c08_status_effect_reacts_with_registration",
+        "test_all_c08_status_effect_reacts_with_input_evidence_is_exact",
+        "test_status_effect_reacts_with_state",
+        "test_reference_graph_and_actual_c08_status_effect_reacts_with"
+      ],
+      "runtime_proof": "/root/C08StatusEffectReactsWithProof",
+      "rule": "Source-backed StatusEffect.reactsWith(StatusEffect) state from StatusEffect.java."
+    },
+    "SourcePlanetGeneratorState.source_planet_generator_allow_landing_state": {
+      "status": "active",
+      "source_slice": "N2629",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "source_method": "PlanetGenerator.allowLanding(Sector)",
+      "params": [
+        {
+          "name": "allow_launch_to_numbered",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_landing_state_input.allow_launch_to_numbered"
+        },
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_landing_state_input.has_base"
+        },
+        {
+          "name": "any_near_has_base",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_landing_state_input.any_near_has_base"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "allow_landing"
+      ],
+      "tests": [
+        "test_c08_planet_generator_allow_landing_registration",
+        "test_all_c08_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_planet_generator_allow_landing"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorAllowLandingProof",
+      "rule": "Source-backed PlanetGenerator.allowLanding(Sector) state from PlanetGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_landing_state": {
+      "status": "active",
+      "source_slice": "N2629",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.allowLanding(Sector)",
+      "params": [
+        {
+          "name": "allow_launch_to_numbered",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_landing_state_input.allow_launch_to_numbered"
+        },
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_landing_state_input.has_base"
+        },
+        {
+          "name": "any_near_allow_numbered_launch",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_landing_state_input.any_near_allow_numbered_launch"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "allow_landing"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_allow_landing_registration",
+        "test_all_c08_serpulo_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_landing"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowLandingProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.allowLanding(Sector) state from SerpuloPlanetGenerator.java."
+    },
+    "SourceMapsState.source_maps_shuffle_mode_next_state": {
+      "status": "active",
+      "source_slice": "N2629",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.ShuffleMode.next(Gamemode, Map)",
+      "params": [
+        {
+          "name": "chosen_map",
+          "type": "Variant",
+          "schema": "source_maps_shuffle_mode_next_state_input.chosen_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "next"
+      ],
+      "tests": [
+        "test_c08_maps_shuffle_mode_next_registration",
+        "test_all_c08_maps_shuffle_mode_next_input_evidence_is_exact",
+        "test_maps_shuffle_mode_next_state",
+        "test_reference_graph_and_actual_c08_maps_shuffle_mode_next"
+      ],
+      "runtime_proof": "/root/C08MapsShuffleModeNextProof",
+      "rule": "Source-backed Maps.ShuffleMode.next(Gamemode, Map) state from Maps.java."
+    },
+    "SourceMapsState.source_map_preview_loader_get_dependencies_state": {
+      "status": "active",
+      "source_slice": "N2629",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "source_method": "MapPreviewLoader.getDependencies(String, Fi, TextureParameter)",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "dependencies"
+      ],
+      "tests": [
+        "test_c08_map_preview_loader_get_dependencies_registration",
+        "test_all_c08_map_preview_loader_get_dependencies_input_evidence_is_exact",
+        "test_map_preview_loader_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderGetDependenciesProof",
+      "rule": "Source-backed MapPreviewLoader.getDependencies(String, Fi, TextureParameter) state from MapPreviewLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_will_boil_state; SourceContentRegistryRuntimeState.source_map_locales_contains_property_state; SourceContentRegistryRuntimeState.source_status_effect_reacts_with_state; SourcePlanetGeneratorState.source_planet_generator_allow_landing_state; SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_landing_state; SourceMapsState.source_maps_shuffle_mode_next_state; SourceMapsState.source_map_preview_loader_get_dependencies_state": {
+      "status": "active",
+      "source_slice": "N2629",
+      "java_source": "core/src/mindustry/type/Liquid.java; core/src/mindustry/type/MapLocales.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/maps/generators/PlanetGenerator.java; core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java; core/src/mindustry/maps/Maps.java; core/src/mindustry/maps/MapPreviewLoader.java",
+      "source_method": "Liquid.willBoil(); MapLocales.containsProperty(String); StatusEffect.reactsWith(StatusEffect); PlanetGenerator.allowLanding(Sector); SerpuloPlanetGenerator.allowLanding(Sector); Maps.ShuffleMode.next(Gamemode, Map); MapPreviewLoader.getDependencies(String, Fi, TextureParameter)",
+      "params": [
+        {
+          "name": "heat_env",
+          "type": "float",
+          "schema": "source_liquid_will_boil_state_input.heat_env"
+        },
+        {
+          "name": "boil_point",
+          "type": "float",
+          "schema": "source_liquid_will_boil_state_input.boil_point"
+        },
+        {
+          "name": "in_current_locale",
+          "type": "bool",
+          "schema": "source_map_locales_contains_property_state_input.in_current_locale"
+        },
+        {
+          "name": "in_english",
+          "type": "bool",
+          "schema": "source_map_locales_contains_property_state_input.in_english"
+        },
+        {
+          "name": "has_transition",
+          "type": "bool",
+          "schema": "source_status_effect_reacts_with_state_input.has_transition"
+        },
+        {
+          "name": "allow_launch_to_numbered",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_landing_state_input.allow_launch_to_numbered"
+        },
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_landing_state_input.has_base"
+        },
+        {
+          "name": "any_near_has_base",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_landing_state_input.any_near_has_base"
+        },
+        {
+          "name": "allow_launch_to_numbered",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_landing_state_input.allow_launch_to_numbered"
+        },
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_landing_state_input.has_base"
+        },
+        {
+          "name": "any_near_allow_numbered_launch",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_landing_state_input.any_near_allow_numbered_launch"
+        },
+        {
+          "name": "chosen_map",
+          "type": "Variant",
+          "schema": "source_maps_shuffle_mode_next_state_input.chosen_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "will_boil",
+        "contains",
+        "reacts_with",
+        "allow_landing",
+        "allow_landing",
+        "next",
+        "dependencies"
+      ],
+      "tests": [
+        "test_c08_liquid_will_boil_registration",
+        "test_all_c08_liquid_will_boil_input_evidence_is_exact",
+        "test_liquid_will_boil_state",
+        "test_reference_graph_and_actual_c08_liquid_will_boil",
+        "test_c08_map_locales_contains_property_registration",
+        "test_all_c08_map_locales_contains_property_input_evidence_is_exact",
+        "test_map_locales_contains_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_contains_property",
+        "test_c08_status_effect_reacts_with_registration",
+        "test_all_c08_status_effect_reacts_with_input_evidence_is_exact",
+        "test_status_effect_reacts_with_state",
+        "test_reference_graph_and_actual_c08_status_effect_reacts_with",
+        "test_c08_planet_generator_allow_landing_registration",
+        "test_all_c08_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_planet_generator_allow_landing",
+        "test_c08_serpulo_planet_generator_allow_landing_registration",
+        "test_all_c08_serpulo_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_landing",
+        "test_c08_maps_shuffle_mode_next_registration",
+        "test_all_c08_maps_shuffle_mode_next_input_evidence_is_exact",
+        "test_maps_shuffle_mode_next_state",
+        "test_reference_graph_and_actual_c08_maps_shuffle_mode_next",
+        "test_c08_map_preview_loader_get_dependencies_registration",
+        "test_all_c08_map_preview_loader_get_dependencies_input_evidence_is_exact",
+        "test_map_preview_loader_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08LiquidWillBoilProof; /root/C08MapLocalesContainsPropertyProof; /root/C08StatusEffectReactsWithProof; /root/C08PlanetGeneratorAllowLandingProof; /root/C08SerpuloPlanetGeneratorAllowLandingProof; /root/C08MapsShuffleModeNextProof; /root/C08MapPreviewLoaderGetDependenciesProof",
+      "rule": "Source-backed Liquid.willBoil()/MapLocales.containsProperty(String)/StatusEffect.reactsWith(StatusEffect)/PlanetGenerator.allowLanding(Sector)/SerpuloPlanetGenerator.allowLanding(Sector)/Maps.ShuffleMode.next(Gamemode, Map)/MapPreviewLoader.getDependencies(String, Fi, TextureParameter) state from Liquid.java, MapLocales.java, StatusEffect.java, PlanetGenerator.java, SerpuloPlanetGenerator.java, Maps.java and MapPreviewLoader.java (N2629 bundled)."
     }
   },
   "policy": {

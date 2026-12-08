@@ -209578,6 +209578,310 @@
         "test_reference_graph_and_actual_c08_world_context_is_generating"
       ],
       "runtime_proof": "/root/C08WorldContextIsGeneratingProof"
+    },
+    "source_liquid_will_boil_state_input.heat_env": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_will_boil_state",
+      "godot_symbol": "source_liquid_will_boil_state_input.heat_env",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.willBoil()",
+      "java_expr": "Attribute.heat.env()",
+      "rule": "The global heat attribute of the world-gen context (Liquid.java:112, `Attribute.heat.env()`): the precomputed environment heat -- never the live Attribute.",
+      "tests": [
+        "test_c08_liquid_will_boil_registration",
+        "test_all_c08_liquid_will_boil_input_evidence_is_exact",
+        "test_liquid_will_boil_state",
+        "test_reference_graph_and_actual_c08_liquid_will_boil"
+      ],
+      "runtime_proof": "/root/C08LiquidWillBoilProof"
+    },
+    "source_liquid_will_boil_state_input.boil_point": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_will_boil_state",
+      "godot_symbol": "source_liquid_will_boil_state_input.boil_point",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.willBoil()",
+      "java_expr": "    public float boilPoint = 2f;",
+      "rule": "The liquid boil point (Liquid.java:62, `public float boilPoint = 2f;`): the precomputed threshold -- never the live Liquid.",
+      "tests": [
+        "test_c08_liquid_will_boil_registration",
+        "test_all_c08_liquid_will_boil_input_evidence_is_exact",
+        "test_liquid_will_boil_state",
+        "test_reference_graph_and_actual_c08_liquid_will_boil"
+      ],
+      "runtime_proof": "/root/C08LiquidWillBoilProof"
+    },
+    "source_liquid_will_boil_state_result.will_boil": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_will_boil_state",
+      "godot_symbol": "source_liquid_will_boil_state_result.will_boil",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.willBoil()",
+      "java_expr": "        return Attribute.heat.env() >= boilPoint;",
+      "rule": "Whether this liquid will boil in this global environment (Liquid.java:111-112, `return Attribute.heat.env() >= boilPoint;`): true at or above the boil point (>=, not >) -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_liquid_will_boil_registration",
+        "test_all_c08_liquid_will_boil_input_evidence_is_exact",
+        "test_liquid_will_boil_state",
+        "test_reference_graph_and_actual_c08_liquid_will_boil"
+      ],
+      "runtime_proof": "/root/C08LiquidWillBoilProof"
+    },
+    "source_map_locales_contains_property_state_input.in_current_locale": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_contains_property_state",
+      "godot_symbol": "source_map_locales_contains_property_state_input.in_current_locale",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.containsProperty(String)",
+      "java_expr": "containsProperty(currentLocale(), key)",
+      "rule": "Whether the key is present in the current locale bundle (MapLocales.java:65, `containsProperty(currentLocale(), key)`): the precomputed membership of the 2-arg delegate -- never the live locale bundle.",
+      "tests": [
+        "test_c08_map_locales_contains_property_registration",
+        "test_all_c08_map_locales_contains_property_input_evidence_is_exact",
+        "test_map_locales_contains_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_contains_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesContainsPropertyProof"
+    },
+    "source_map_locales_contains_property_state_input.in_english": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_contains_property_state",
+      "godot_symbol": "source_map_locales_contains_property_state_input.in_english",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.containsProperty(String)",
+      "java_expr": "containsProperty(\"en\", key)",
+      "rule": "Whether the key is present in the English fallback bundle (MapLocales.java:65, `containsProperty(\"en\", key)`): the precomputed membership of the 2-arg delegate -- never the live locale bundle.",
+      "tests": [
+        "test_c08_map_locales_contains_property_registration",
+        "test_all_c08_map_locales_contains_property_input_evidence_is_exact",
+        "test_map_locales_contains_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_contains_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesContainsPropertyProof"
+    },
+    "source_map_locales_contains_property_state_result.contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_contains_property_state",
+      "godot_symbol": "source_map_locales_contains_property_state_result.contains",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.containsProperty(String)",
+      "java_expr": "        return containsProperty(currentLocale(), key) || containsProperty(\"en\", key);",
+      "rule": "Whether the key is present in the current locale or the English fallback (MapLocales.java:64-65): true when either delegate says so (||, not &&) -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_map_locales_contains_property_registration",
+        "test_all_c08_map_locales_contains_property_input_evidence_is_exact",
+        "test_map_locales_contains_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_contains_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesContainsPropertyProof"
+    },
+    "source_status_effect_reacts_with_state_input.has_transition": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_reacts_with_state",
+      "godot_symbol": "source_status_effect_reacts_with_state_input.has_transition",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.reactsWith(StatusEffect)",
+      "java_expr": "    protected ObjectMap<StatusEffect, TransitionHandler> transitions = new ObjectMap<>();",
+      "rule": "Whether the transitions map has an entry for the given effect (StatusEffect.java:71, the `transitions` field): the precomputed map membership -- never the live StatusEffect or its transition map.",
+      "tests": [
+        "test_c08_status_effect_reacts_with_registration",
+        "test_all_c08_status_effect_reacts_with_input_evidence_is_exact",
+        "test_status_effect_reacts_with_state",
+        "test_reference_graph_and_actual_c08_status_effect_reacts_with"
+      ],
+      "runtime_proof": "/root/C08StatusEffectReactsWithProof"
+    },
+    "source_status_effect_reacts_with_state_result.reacts_with": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_reacts_with_state",
+      "godot_symbol": "source_status_effect_reacts_with_state_result.reacts_with",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.reactsWith(StatusEffect)",
+      "java_expr": "        return transitions.containsKey(effect);",
+      "rule": "Whether this effect reacts with the given effect (StatusEffect.java:211-212, `return transitions.containsKey(effect);`): true exactly when a transition is registered -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_status_effect_reacts_with_registration",
+        "test_all_c08_status_effect_reacts_with_input_evidence_is_exact",
+        "test_status_effect_reacts_with_state",
+        "test_reference_graph_and_actual_c08_status_effect_reacts_with"
+      ],
+      "runtime_proof": "/root/C08StatusEffectReactsWithProof"
+    },
+    "source_planet_generator_allow_landing_state_input.allow_launch_to_numbered": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_allow_landing_state",
+      "godot_symbol": "source_planet_generator_allow_landing_state_input.allow_launch_to_numbered",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.allowLanding(Sector)",
+      "java_expr": "sector.planet.allowLaunchToNumbered",
+      "rule": "Whether the planet allows numbered launches (PlanetGenerator.java:56, `sector.planet.allowLaunchToNumbered`): the precomputed planet flag (Planet.java:137) -- never the live Sector or Planet.",
+      "tests": [
+        "test_c08_planet_generator_allow_landing_registration",
+        "test_all_c08_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_planet_generator_allow_landing"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorAllowLandingProof"
+    },
+    "source_planet_generator_allow_landing_state_input.has_base": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_allow_landing_state",
+      "godot_symbol": "source_planet_generator_allow_landing_state_input.has_base",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.allowLanding(Sector)",
+      "java_expr": "sector.hasBase()",
+      "rule": "Whether the sector itself has a base (PlanetGenerator.java:56, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 §4).",
+      "tests": [
+        "test_c08_planet_generator_allow_landing_registration",
+        "test_all_c08_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_planet_generator_allow_landing"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorAllowLandingProof"
+    },
+    "source_planet_generator_allow_landing_state_input.any_near_has_base": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_allow_landing_state",
+      "godot_symbol": "source_planet_generator_allow_landing_state_input.any_near_has_base",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.allowLanding(Sector)",
+      "java_expr": "sector.near().contains(Sector::hasBase)",
+      "rule": "Whether any neighbouring sector has a base (PlanetGenerator.java:56, `sector.near().contains(Sector::hasBase)`): the precomputed live sector state -- the near() list is never carried in.",
+      "tests": [
+        "test_c08_planet_generator_allow_landing_registration",
+        "test_all_c08_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_planet_generator_allow_landing"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorAllowLandingProof"
+    },
+    "source_planet_generator_allow_landing_state_result.allow_landing": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_allow_landing_state",
+      "godot_symbol": "source_planet_generator_allow_landing_state_result.allow_landing",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.allowLanding(Sector)",
+      "java_expr": "        return sector.planet.allowLaunchToNumbered && (sector.hasBase() || sector.near().contains(Sector::hasBase));",
+      "rule": "Whether landing is allowed on the sector (PlanetGenerator.java:55-56): the flag AND (own base OR any neighbour base) -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_planet_generator_allow_landing_registration",
+        "test_all_c08_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_planet_generator_allow_landing"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorAllowLandingProof"
+    },
+    "source_serpulo_planet_generator_allow_landing_state_input.allow_launch_to_numbered": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_landing_state",
+      "godot_symbol": "source_serpulo_planet_generator_allow_landing_state_input.allow_launch_to_numbered",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.allowLanding(Sector)",
+      "java_expr": "sector.planet.allowLaunchToNumbered",
+      "rule": "Whether the planet allows numbered launches (SerpuloPlanetGenerator.java:97, `sector.planet.allowLaunchToNumbered`): the precomputed planet flag (Planet.java:137) -- never the live Sector or Planet.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_allow_landing_registration",
+        "test_all_c08_serpulo_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_landing"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowLandingProof"
+    },
+    "source_serpulo_planet_generator_allow_landing_state_input.has_base": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_landing_state",
+      "godot_symbol": "source_serpulo_planet_generator_allow_landing_state_input.has_base",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.allowLanding(Sector)",
+      "java_expr": "sector.hasBase()",
+      "rule": "Whether the sector itself has a base (SerpuloPlanetGenerator.java:97, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 §4).",
+      "tests": [
+        "test_c08_serpulo_planet_generator_allow_landing_registration",
+        "test_all_c08_serpulo_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_landing"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowLandingProof"
+    },
+    "source_serpulo_planet_generator_allow_landing_state_input.any_near_allow_numbered_launch": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_landing_state",
+      "godot_symbol": "source_serpulo_planet_generator_allow_landing_state_input.any_near_allow_numbered_launch",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.allowLanding(Sector)",
+      "java_expr": "sector.near().contains(this::allowNumberedLaunch)",
+      "rule": "Whether any neighbouring sector allows a numbered launch (SerpuloPlanetGenerator.java:97, `sector.near().contains(this::allowNumberedLaunch)`): the precomputed live sector state -- the near() list is never carried in.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_allow_landing_registration",
+        "test_all_c08_serpulo_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_landing"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowLandingProof"
+    },
+    "source_serpulo_planet_generator_allow_landing_state_result.allow_landing": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_landing_state",
+      "godot_symbol": "source_serpulo_planet_generator_allow_landing_state_result.allow_landing",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.allowLanding(Sector)",
+      "java_expr": "        return sector.planet.allowLaunchToNumbered && (sector.hasBase() || sector.near().contains(this::allowNumberedLaunch));",
+      "rule": "Whether landing is allowed on the sector (SerpuloPlanetGenerator.java:96-97): the flag AND (own base OR any neighbour allowing a numbered launch) -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_serpulo_planet_generator_allow_landing_registration",
+        "test_all_c08_serpulo_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_landing"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowLandingProof"
+    },
+    "source_maps_shuffle_mode_next_state_input.chosen_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_shuffle_mode_next_state",
+      "godot_symbol": "source_maps_shuffle_mode_next_state_input.chosen_map",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.ShuffleMode.next(Gamemode, Map)",
+      "java_expr": "            return provider.next(mode, previous);",
+      "rule": "The map already chosen by the MapProvider (Maps.java:522, `return provider.next(mode, previous);`): the precomputed selection -- the provider shuffle() is RANDOM and reads the live map list (static next/3, Maps.java:506), so it is never modeled. The map is represented by name String, id int, or null.",
+      "tests": [
+        "test_c08_maps_shuffle_mode_next_registration",
+        "test_all_c08_maps_shuffle_mode_next_input_evidence_is_exact",
+        "test_maps_shuffle_mode_next_state",
+        "test_reference_graph_and_actual_c08_maps_shuffle_mode_next"
+      ],
+      "runtime_proof": "/root/C08MapsShuffleModeNextProof"
+    },
+    "source_maps_shuffle_mode_next_state_result.next": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_shuffle_mode_next_state",
+      "godot_symbol": "source_maps_shuffle_mode_next_state_result.next",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.ShuffleMode.next(Gamemode, Map)",
+      "java_expr": "            return provider.next(mode, previous);",
+      "rule": "The next map (Maps.java:521-522): the chosen map passed through unchanged -- a Variant (name String, id int, or null).",
+      "tests": [
+        "test_c08_maps_shuffle_mode_next_registration",
+        "test_all_c08_maps_shuffle_mode_next_input_evidence_is_exact",
+        "test_maps_shuffle_mode_next_state",
+        "test_reference_graph_and_actual_c08_maps_shuffle_mode_next"
+      ],
+      "runtime_proof": "/root/C08MapsShuffleModeNextProof"
+    },
+    "source_map_preview_loader_get_dependencies_state_result.dependencies": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_get_dependencies_state",
+      "godot_symbol": "source_map_preview_loader_get_dependencies_state_result.dependencies",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.getDependencies(String, Fi, TextureParameter)",
+      "java_expr": "        return Seq.with(new AssetDescriptor<>(\"contentcreate\", Content.class));",
+      "rule": "The asset dependencies (MapPreviewLoader.java:51-52, `return Seq.with(new AssetDescriptor<>(\"contentcreate\", Content.class));`): exactly one constant descriptor, \"contentcreate\" of Content -- an Array of \"name:Class\" strings.",
+      "tests": [
+        "test_c08_map_preview_loader_get_dependencies_registration",
+        "test_all_c08_map_preview_loader_get_dependencies_input_evidence_is_exact",
+        "test_map_preview_loader_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderGetDependenciesProof"
     }
   },
   "version": 1

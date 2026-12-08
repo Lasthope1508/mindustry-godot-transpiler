@@ -607,6 +607,21 @@ static func source_item_to_string_state(localized_name: String) -> Dictionary:
 static func source_liquid_to_string_state(localized_name: String) -> Dictionary:
 	return {"to_string": localized_name}
 
+# StatusEffect.reactsWith(StatusEffect) (N2629, StatusEffect.java:211-212):
+#     public boolean reactsWith(StatusEffect effect){
+#         return transitions.containsKey(effect);
+#     }
+# A pure map-membership check on a precomputed
+# bool: the effect reacts with the given effect
+# exactly when a transition for it is registered
+# (transitions StatusEffect.java:71). The frame
+# carries the lookup result as has_transition --
+# the transitions map itself is never carried
+# in. Third of the seven N2629 bundled methods,
+# before toString (Java order 211 < 244).
+static func source_status_effect_reacts_with_state(has_transition: bool) -> Dictionary:
+	return {"reacts_with": has_transition}
+
 # StatusEffect.toString() (N2584, StatusEffect.java:244-246):
 #     public String toString(){
 #         return localizedName;
@@ -1820,6 +1835,26 @@ static func source_unit_type_needs_body_outline_state(always_create_outline: boo
 static func source_unit_type_shield_color_state(shield_color_present: bool, shield_color: Color, team_color: Color) -> Dictionary:
 	return {"shield_color": shield_color if shield_color_present else team_color}
 
+# Liquid.willBoil() (N2629, Liquid.java:111-112):
+#     public boolean willBoil(){
+#         return Attribute.heat.env() >= boilPoint;
+#     }
+# A pure comparison on two precomputed floats:
+# the liquid boils exactly when the heat
+# attribute of the world-gen context reaches
+# its boil point (boilPoint Liquid.java:62,
+# default 2f; -1 for some liquids). The frame
+# carries Attribute.heat.env() as heat_env
+# (Attribute.env() is world-gen context state,
+# never the live Attribute) and boilPoint as
+# boil_point -- never the live Liquid. First of
+# the seven N2629 bundled methods, before
+# canExtinguish (Java order 111 < 115).
+# TRAP (>=, not >): at exactly the boil point
+# the result is true.
+static func source_liquid_will_boil_state(heat_env: float, boil_point: float) -> Dictionary:
+	return {"will_boil": heat_env >= boil_point}
+
 # Liquid.canExtinguish() (N2587, Liquid.java:115-117):
 #     public boolean canExtinguish(){
 #         return flammability < 0.1f && temperature <= 0.5f;
@@ -1866,6 +1901,25 @@ static func source_liquid_can_extinguish_state(flammability: float, temperature:
 # the frame signals it with bar_color_present.
 static func source_liquid_bar_color_state(bar_color_present: bool, bar_color: Color, color: Color) -> Dictionary:
 	return {"bar_color": bar_color if bar_color_present else color}
+
+# MapLocales.containsProperty(String) (N2629, MapLocales.java:64-65):
+#     public boolean containsProperty(String key){
+#         return containsProperty(currentLocale(), key) || containsProperty("en", key);
+#     }
+# A pure OR over two precomputed bools: the key
+# is present either in the current locale or in
+# the English fallback. The frame carries the
+# two lookups (MapLocales.java:68, the 2-arg
+# containsProperty delegate, is a private
+# internal delegate -- NOT ported) as
+# in_current_locale and in_english -- never the
+# live MapLocales. Second of the seven N2629
+# bundled methods, the first MapLocales
+# function in this file.
+# TRAP (||, not &&): either bundle containing
+# the key is enough.
+static func source_map_locales_contains_property_state(in_current_locale: bool, in_english: bool) -> Dictionary:
+	return {"contains": in_current_locale or in_english}
 
 # ContentLoader.getLastAdded() (N2607, ContentLoader.java:161-163):
 #     public @Nullable Content getLastAdded(){

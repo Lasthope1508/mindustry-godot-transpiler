@@ -1,6 +1,28 @@
 extends RefCounted
 class_name SourcePlanetGeneratorState
 
+# PlanetGenerator.allowLanding(Sector) (N2629, PlanetGenerator.java:55-56):
+#     public boolean allowLanding(Sector sector){
+#         return sector.planet.allowLaunchToNumbered && (sector.hasBase() || sector.near().contains(Sector::hasBase));
+#     }
+# A pure AND/OR over three precomputed bools:
+# the planet allows numbered launches, and the
+# sector either has a base or has a neighbour
+# with a base. The frame carries
+# sector.planet.allowLaunchToNumbered
+# (Planet.java:137) as allow_launch_to_numbered
+# and the live sector state as has_base and
+# any_near_has_base -- never the live Sector or
+# Planet, and Sector.hasBase is NOT ported here
+# (live, draft C8-28 §4). Fourth of the seven
+# N2629 bundled methods, the first function in
+# this file -- allowLanding (Java 55) sits
+# before allowAcceleratorLanding (Java 98).
+# TRAP (AND/OR shape): the flag must hold AND
+# at least one base must exist.
+static func source_planet_generator_allow_landing_state(allow_launch_to_numbered: bool, has_base: bool, any_near_has_base: bool) -> Dictionary:
+	return {"allow_landing": allow_launch_to_numbered and (has_base or any_near_has_base)}
+
 # PlanetGenerator.allowAcceleratorLanding(Sector) (N2593, PlanetGenerator.java:98-100):
 #     public boolean allowAcceleratorLanding(Sector sector){
 #         return sector.planet.allowLaunchToNumbered;
@@ -9,7 +31,7 @@ class_name SourcePlanetGeneratorState
 # planet flag allowLaunchToNumbered
 # (Planet.java:137) as a precomputed bool --
 # never the live Sector or Planet. This is the
-# first function in this file -- the
+# second function in this file -- the
 # PlanetGenerator home (draft C8-23 §3); later
 # PlanetGenerator slices (subclass generator
 # constants, BACKUP-D) append after the base
@@ -108,6 +130,27 @@ static func source_erekir_planet_generator_get_size_scl_state() -> Dictionary:
 # twin (draft C8-23 §4 trap (1)).
 static func source_serpulo_planet_generator_is_emissive_state() -> Dictionary:
 	return {"is_emissive": true}
+
+# SerpuloPlanetGenerator.allowLanding(Sector) (N2629, SerpuloPlanetGenerator.java:96-97):
+#     public boolean allowLanding(Sector sector){
+#         return sector.planet.allowLaunchToNumbered && (sector.hasBase() || sector.near().contains(this::allowNumberedLaunch));
+#     }
+# Like PlanetGenerator.allowLanding, but the near
+# branch asks whether any neighbour allows a
+# numbered launch (this::allowNumberedLaunch,
+# SerpuloPlanetGenerator.java:91) instead of
+# whether it has a base. The frame carries the
+# three precomputed bools -- never the live
+# Sector or Planet, and Sector.hasBase is NOT
+# ported here (live, draft C8-28 §4). Fifth of
+# the seven N2629 bundled methods, after
+# isEmissive (Java 87) and before the Tantros
+# block.
+# TRAP (near branch): a neighbour counts when it
+# allows a numbered launch, not when it has a
+# base.
+static func source_serpulo_planet_generator_allow_landing_state(allow_launch_to_numbered: bool, has_base: bool, any_near_allow_numbered_launch: bool) -> Dictionary:
+	return {"allow_landing": allow_launch_to_numbered and (has_base or any_near_allow_numbered_launch)}
 
 # TantrosPlanetGenerator.getHeight(Vec3) (N2594, TantrosPlanetGenerator.java:28-30):
 #     public float getHeight(Vec3 position){
