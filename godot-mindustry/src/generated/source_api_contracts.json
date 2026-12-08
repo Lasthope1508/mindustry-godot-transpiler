@@ -95166,6 +95166,317 @@
       ],
       "runtime_proof": "/root/C08SectorNameProof; /root/C08PlanetGetLastSectorProof; /root/C08WorldGetQuadBoundsProof; /root/C08PayloadSeqContainsSeqProof; /root/C08ModMetaGetMinMajorProof; /root/C08ModListingToStringProof",
       "rule": "Source-backed Sector.name()/Planet.getLastSector()/World.getQuadBounds(Rect)/PayloadSeq.contains(Seq)/ModMeta.getMinMajor()/ModListing.toString() state from Sector.java, Planet.java, World.java, PayloadSeq.java, Mods.java and ModListing.java (N2627 bundled)."
+    },
+    "SourceSaveIOState.source_save_file_reader_custom_chunk_should_write_state": {
+      "status": "active",
+      "source_slice": "N2628",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.CustomChunk.shouldWrite()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "should_write"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_custom_chunk_should_write_registration",
+        "test_all_c08_save_file_reader_custom_chunk_should_write_input_evidence_is_exact",
+        "test_save_file_reader_custom_chunk_should_write_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_custom_chunk_should_write"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkShouldWriteProof",
+      "rule": "Source-backed SaveFileReader.CustomChunk.shouldWrite() state from SaveFileReader.java."
+    },
+    "SourceSaveIOState.source_save_file_reader_custom_chunk_write_net_state": {
+      "status": "active",
+      "source_slice": "N2628",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.CustomChunk.writeNet()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "write_net"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_custom_chunk_write_net_registration",
+        "test_all_c08_save_file_reader_custom_chunk_write_net_input_evidence_is_exact",
+        "test_save_file_reader_custom_chunk_write_net_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_custom_chunk_write_net"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkWriteNetProof",
+      "rule": "Source-backed SaveFileReader.CustomChunk.writeNet() state from SaveFileReader.java."
+    },
+    "SourceGameServiceState.source_game_service_is_achieved_state": {
+      "status": "active",
+      "source_slice": "N2628",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.isAchieved(String)",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_achieved"
+      ],
+      "tests": [
+        "test_c08_game_service_is_achieved_registration",
+        "test_all_c08_game_service_is_achieved_input_evidence_is_exact",
+        "test_game_service_is_achieved_state",
+        "test_reference_graph_and_actual_c08_game_service_is_achieved"
+      ],
+      "runtime_proof": "/root/C08GameServiceIsAchievedProof",
+      "rule": "Source-backed GameService.isAchieved(String) state from GameService.java."
+    },
+    "SourceGameServiceState.source_game_service_get_stat_state": {
+      "status": "active",
+      "source_slice": "N2628",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.getStat(String, int)",
+      "params": [
+        {
+          "name": "def",
+          "type": "int",
+          "schema": "source_game_service_get_stat_state_input.def"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stat"
+      ],
+      "tests": [
+        "test_c08_game_service_get_stat_registration",
+        "test_all_c08_game_service_get_stat_input_evidence_is_exact",
+        "test_game_service_get_stat_state",
+        "test_reference_graph_and_actual_c08_game_service_get_stat"
+      ],
+      "runtime_proof": "/root/C08GameServiceGetStatProof",
+      "rule": "Source-backed GameService.getStat(String, int) state from GameService.java."
+    },
+    "SourceGameServiceState.source_game_service_campaign_state": {
+      "status": "active",
+      "source_slice": "N2628",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.campaign()",
+      "params": [
+        {
+          "name": "is_campaign",
+          "type": "bool",
+          "schema": "source_game_service_campaign_state_input.is_campaign"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "campaign"
+      ],
+      "tests": [
+        "test_c08_game_service_campaign_registration",
+        "test_all_c08_game_service_campaign_input_evidence_is_exact",
+        "test_game_service_campaign_state",
+        "test_reference_graph_and_actual_c08_game_service_campaign"
+      ],
+      "runtime_proof": "/root/C08GameServiceCampaignProof",
+      "rule": "Source-backed GameService.campaign() state from GameService.java."
+    },
+    "SourceGameServiceState.source_sstat_get_state": {
+      "status": "active",
+      "source_slice": "N2628",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "source_method": "SStat.get()",
+      "params": [
+        {
+          "name": "stat_value",
+          "type": "int",
+          "schema": "source_sstat_get_state_input.stat_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value"
+      ],
+      "tests": [
+        "test_c08_sstat_get_registration",
+        "test_all_c08_sstat_get_input_evidence_is_exact",
+        "test_sstat_get_state",
+        "test_reference_graph_and_actual_c08_sstat_get"
+      ],
+      "runtime_proof": "/root/C08SStatGetProof",
+      "rule": "Source-backed SStat.get() state from SStat.java."
+    },
+    "SourceFileTreeState.source_file_tree_get_state": {
+      "status": "active",
+      "source_slice": "N2628",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "source_method": "FileTree.get(String)",
+      "params": [
+        {
+          "name": "resolved_path",
+          "type": "Variant",
+          "schema": "source_file_tree_get_state_input.resolved_path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file"
+      ],
+      "tests": [
+        "test_c08_file_tree_get_registration",
+        "test_all_c08_file_tree_get_input_evidence_is_exact",
+        "test_file_tree_get_state",
+        "test_reference_graph_and_actual_c08_file_tree_get"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetProof",
+      "rule": "Source-backed FileTree.get(String) state from FileTree.java."
+    },
+    "SourceFileTreeState.source_file_tree_resolve_state": {
+      "status": "active",
+      "source_slice": "N2628",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "source_method": "FileTree.resolve(String)",
+      "params": [
+        {
+          "name": "resolved_path",
+          "type": "Variant",
+          "schema": "source_file_tree_resolve_state_input.resolved_path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file"
+      ],
+      "tests": [
+        "test_c08_file_tree_resolve_registration",
+        "test_all_c08_file_tree_resolve_input_evidence_is_exact",
+        "test_file_tree_resolve_state",
+        "test_reference_graph_and_actual_c08_file_tree_resolve"
+      ],
+      "runtime_proof": "/root/C08FileTreeResolveProof",
+      "rule": "Source-backed FileTree.resolve(String) state from FileTree.java."
+    },
+    "SourceUIState.source_ui_get_dependencies_state": {
+      "status": "active",
+      "source_slice": "N2628",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.getDependencies()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "dependencies"
+      ],
+      "tests": [
+        "test_c08_ui_get_dependencies_registration",
+        "test_all_c08_ui_get_dependencies_input_evidence_is_exact",
+        "test_ui_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_ui_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08UIGetDependenciesProof",
+      "rule": "Source-backed UI.getDependencies() state from UI.java."
+    },
+    "SourceUIState.source_ui_has_announcement_state": {
+      "status": "active",
+      "source_slice": "N2628",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.hasAnnouncement()",
+      "params": [
+        {
+          "name": "announcement_present",
+          "type": "bool",
+          "schema": "source_ui_has_announcement_state_input.announcement_present"
+        },
+        {
+          "name": "has_parent",
+          "type": "bool",
+          "schema": "source_ui_has_announcement_state_input.has_parent"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_announcement"
+      ],
+      "tests": [
+        "test_c08_ui_has_announcement_registration",
+        "test_all_c08_ui_has_announcement_input_evidence_is_exact",
+        "test_ui_has_announcement_state",
+        "test_reference_graph_and_actual_c08_ui_has_announcement"
+      ],
+      "runtime_proof": "/root/C08UIHasAnnouncementProof",
+      "rule": "Source-backed UI.hasAnnouncement() state from UI.java."
+    },
+    "SourceTechTreeState.source_tech_node_localized_name_state": {
+      "status": "active",
+      "source_slice": "N2628",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "source_method": "TechTree.TechNode.localizedName()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_tech_node_localized_name_state_input.name"
+        },
+        {
+          "name": "localized",
+          "type": "String",
+          "schema": "source_tech_node_localized_name_state_input.localized"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "localized_name"
+      ],
+      "tests": [
+        "test_c08_tech_node_localized_name_registration",
+        "test_all_c08_tech_node_localized_name_input_evidence_is_exact",
+        "test_tech_node_localized_name_state",
+        "test_reference_graph_and_actual_c08_tech_node_localized_name"
+      ],
+      "runtime_proof": "/root/C08TechNodeLocalizedNameProof",
+      "rule": "Source-backed TechTree.TechNode.localizedName() state from TechTree.java."
+    },
+    "SourceWorldState.source_world_context_get_sector_state": {
+      "status": "active",
+      "source_slice": "N2628",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.Context.getSector()",
+      "params": [
+        {
+          "name": "sector_id",
+          "type": "Variant",
+          "schema": "source_world_context_get_sector_state_input.sector_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "sector"
+      ],
+      "tests": [
+        "test_c08_world_context_get_sector_registration",
+        "test_all_c08_world_context_get_sector_input_evidence_is_exact",
+        "test_world_context_get_sector_state",
+        "test_reference_graph_and_actual_c08_world_context_get_sector"
+      ],
+      "runtime_proof": "/root/C08WorldContextGetSectorProof",
+      "rule": "Source-backed World.Context.getSector() state from World.java."
+    },
+    "SourceWorldState.source_world_context_is_generating_state": {
+      "status": "active",
+      "source_slice": "N2628",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.Context.isGenerating()",
+      "params": [
+        {
+          "name": "generating",
+          "type": "bool",
+          "schema": "source_world_context_is_generating_state_input.generating"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_generating"
+      ],
+      "tests": [
+        "test_c08_world_context_is_generating_registration",
+        "test_all_c08_world_context_is_generating_input_evidence_is_exact",
+        "test_world_context_is_generating_state",
+        "test_reference_graph_and_actual_c08_world_context_is_generating"
+      ],
+      "runtime_proof": "/root/C08WorldContextIsGeneratingProof",
+      "rule": "Source-backed World.Context.isGenerating() state from World.java."
     }
   },
   "policy": {

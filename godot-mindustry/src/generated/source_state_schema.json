@@ -281348,6 +281348,444 @@
       },
       "runtime_proof": "/root/C08ModListingToStringProof",
       "rule": "Source-backed ModListing.toString() state from ModListing.java."
+    },
+    "source_save_file_reader_custom_chunk_should_write_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_should_write_state",
+      "source_slice": "N2628",
+      "keys": {
+        "should_write": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            return true;",
+          "rule": "The should-write flag (SaveFileReader.java:215, `return true;`): the interface default -- a chunk is written unless a CustomChunk overrides it -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_custom_chunk_should_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkShouldWriteProof",
+      "rule": "Source-backed SaveFileReader.CustomChunk.shouldWrite() state from SaveFileReader.java."
+    },
+    "source_save_file_reader_custom_chunk_write_net_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_write_net_state",
+      "source_slice": "N2628",
+      "keys": {
+        "write_net": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            return true;",
+          "rule": "The write-net flag (SaveFileReader.java:220, `return true;`): the interface default -- the chunk is written to connecting clients unless a CustomChunk overrides it -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_custom_chunk_write_net_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkWriteNetProof",
+      "rule": "Source-backed SaveFileReader.CustomChunk.writeNet() state from SaveFileReader.java."
+    },
+    "source_game_service_is_achieved_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_is_achieved_state",
+      "source_slice": "N2628",
+      "keys": {
+        "is_achieved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        return false;",
+          "rule": "The achieved flag (GameService.java:63, `return false;`): the base default -- no achievement is ever achieved by the base service -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_is_achieved_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceIsAchievedProof",
+      "rule": "Source-backed GameService.isAchieved(String) state from GameService.java."
+    },
+    "source_game_service_get_stat_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_get_stat_state",
+      "source_slice": "N2628",
+      "keys": {
+        "def": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    public int getStat(String name, int def){",
+          "rule": "The default value (GameService.java:66, `int def`): returned unchanged by the base -- a real int.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_get_stat_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceGetStatProof",
+      "rule": "Source-backed GameService.getStat(String, int) state from GameService.java."
+    },
+    "source_game_service_get_stat_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_get_stat_state",
+      "source_slice": "N2628",
+      "keys": {
+        "stat": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        return def;",
+          "rule": "The stat value (GameService.java:67, `return def;`): the default, returned unchanged -- a real int (TYPE_INT).",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_get_stat_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceGetStatProof",
+      "rule": "Source-backed GameService.getStat(String, int) state from GameService.java."
+    },
+    "source_game_service_campaign_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_campaign_state",
+      "source_slice": "N2628",
+      "keys": {
+        "is_campaign": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        return Vars.state.isCampaign();",
+          "rule": "The campaign flag (GameService.java:596, `Vars.state.isCampaign()`): already read by the frame -- the live Vars.state is never carried into the frame.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_campaign_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceCampaignProof",
+      "rule": "Source-backed GameService.campaign() state from GameService.java."
+    },
+    "source_game_service_campaign_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_campaign_state",
+      "source_slice": "N2628",
+      "keys": {
+        "campaign": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        return Vars.state.isCampaign();",
+          "rule": "The campaign flag (GameService.java:596): the precomputed isCampaign value passed through -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_campaign_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceCampaignProof",
+      "rule": "Source-backed GameService.campaign() state from GameService.java."
+    },
+    "source_sstat_get_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_sstat_get_state",
+      "source_slice": "N2628",
+      "keys": {
+        "stat_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        return service.getStat(name(), 0);",
+          "rule": "The resolved stat value (SStat.java:30, `service.getStat(name(), 0)`): already resolved outside the frame -- the service may be a subclass, so the value is read precomputed, never by calling a live service.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SStatGetProof",
+      "rule": "Source-backed SStat.get() state from SStat.java."
+    },
+    "source_sstat_get_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_sstat_get_state",
+      "source_slice": "N2628",
+      "keys": {
+        "value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        return service.getStat(name(), 0);",
+          "rule": "The stat value (SStat.java:30): the resolved getStat value passed through -- a real int (TYPE_INT).",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SStatGetProof",
+      "rule": "Source-backed SStat.get() state from SStat.java."
+    },
+    "source_file_tree_get_state_input": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_get_state",
+      "source_slice": "N2628",
+      "keys": {
+        "resolved_path": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        return get(path, false);",
+          "rule": "The resolved file (FileTree.java:26, `get(path, false)`): the file get/2 already resolved, as a path String, or null when nothing was found -- Variant because it may be null.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeGetProof",
+      "rule": "Source-backed FileTree.get(String) state from FileTree.java."
+    },
+    "source_file_tree_get_state_result": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_get_state",
+      "source_slice": "N2628",
+      "keys": {
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        return get(path, false);",
+          "rule": "The file (FileTree.java:26): the resolved path String, or null when nothing was found -- Variant because it may be null (TYPE_NIL on the absent branch).",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeGetProof",
+      "rule": "Source-backed FileTree.get(String) state from FileTree.java."
+    },
+    "source_file_tree_resolve_state_input": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_resolve_state",
+      "source_slice": "N2628",
+      "keys": {
+        "resolved_path": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        return get(fileName);",
+          "rule": "The resolved file (FileTree.java:49, `get(fileName)`): the file get/1 already resolved, as a path String, or null when nothing was found -- Variant because it may be null.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_resolve_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeResolveProof",
+      "rule": "Source-backed FileTree.resolve(String) state from FileTree.java."
+    },
+    "source_file_tree_resolve_state_result": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_resolve_state",
+      "source_slice": "N2628",
+      "keys": {
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        return get(fileName);",
+          "rule": "The file (FileTree.java:49): the resolved path String, or null when nothing was found -- Variant because it may be null (TYPE_NIL on the absent branch).",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_resolve_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeResolveProof",
+      "rule": "Source-backed FileTree.resolve(String) state from FileTree.java."
+    },
+    "source_ui_get_dependencies_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_get_dependencies_state",
+      "source_slice": "N2628",
+      "keys": {
+        "dependencies": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return Seq.with(new AssetDescriptor<>(Control.class), new AssetDescriptor<>(\"outline\", Font.class), new AssetDescriptor<>(\"default\", Font.class), new AssetDescriptor<>(Mods.class));",
+          "rule": "The dependency descriptors (UI.java:153): the constant list -- \"Control\", \"outline:Font\", \"default:Font\", \"Mods\" -- a real Array of Strings.",
+          "used_by": [
+            "SourceUIState.source_ui_get_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIGetDependenciesProof",
+      "rule": "Source-backed UI.getDependencies() state from UI.java."
+    },
+    "source_ui_has_announcement_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_has_announcement_state",
+      "source_slice": "N2628",
+      "keys": {
+        "announcement_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return lastAnnouncement != null && lastAnnouncement.parent != null;",
+          "rule": "Whether the last announcement exists (UI.java:617, `lastAnnouncement != null`): precomputed -- the live announcement object is never carried into the frame.",
+          "used_by": [
+            "SourceUIState.source_ui_has_announcement_state"
+          ]
+        },
+        "has_parent": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return lastAnnouncement != null && lastAnnouncement.parent != null;",
+          "rule": "Whether the announcement is attached to the scene graph (UI.java:617, `lastAnnouncement.parent != null`): precomputed -- the scene graph itself is not modelled.",
+          "used_by": [
+            "SourceUIState.source_ui_has_announcement_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIHasAnnouncementProof",
+      "rule": "Source-backed UI.hasAnnouncement() state from UI.java."
+    },
+    "source_ui_has_announcement_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_has_announcement_state",
+      "source_slice": "N2628",
+      "keys": {
+        "has_announcement": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return lastAnnouncement != null && lastAnnouncement.parent != null;",
+          "rule": "The announcement flag (UI.java:617): both precomputed bools ANDed -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceUIState.source_ui_has_announcement_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIHasAnnouncementProof",
+      "rule": "Source-backed UI.hasAnnouncement() state from UI.java."
+    },
+    "source_tech_node_localized_name_state_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_localized_name_state",
+      "source_slice": "N2628",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            return Core.bundle.get(\"techtree.\" + name, name);",
+          "rule": "The node name (TechTree.java:164, `name`): the bundle key is \"techtree.\" + this name, precomputed -- the live TechNode is never carried into the frame.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_localized_name_state"
+          ]
+        },
+        "localized": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            return Core.bundle.get(\"techtree.\" + name, name);",
+          "rule": "The resolved localized name (TechTree.java:164, `Core.bundle.get(\"techtree.\" + name, name)`): the bundle value, or the node name itself when the bundle has no entry -- precomputed.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_localized_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeLocalizedNameProof",
+      "rule": "Source-backed TechTree.TechNode.localizedName() state from TechTree.java."
+    },
+    "source_tech_node_localized_name_state_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_localized_name_state",
+      "source_slice": "N2628",
+      "keys": {
+        "localized_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            return Core.bundle.get(\"techtree.\" + name, name);",
+          "rule": "The localized name (TechTree.java:164): the resolved bundle value -- a real String (TYPE_STRING).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_localized_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeLocalizedNameProof",
+      "rule": "Source-backed TechTree.TechNode.localizedName() state from TechTree.java."
+    },
+    "source_world_context_get_sector_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_context_get_sector_state",
+      "source_slice": "N2628",
+      "keys": {
+        "sector_id": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            return sector;",
+          "rule": "The context sector (World.java:629, `sector`): the sector the context was built from, as its id int, or null when the context has no sector -- Variant because it may be null.",
+          "used_by": [
+            "SourceWorldState.source_world_context_get_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldContextGetSectorProof",
+      "rule": "Source-backed World.Context.getSector() state from World.java."
+    },
+    "source_world_context_get_sector_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_context_get_sector_state",
+      "source_slice": "N2628",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            return sector;",
+          "rule": "The sector (World.java:629): the sector id int, or null when the context has no sector -- Variant because it may be null (TYPE_NIL on the absent branch).",
+          "used_by": [
+            "SourceWorldState.source_world_context_get_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldContextGetSectorProof",
+      "rule": "Source-backed World.Context.getSector() state from World.java."
+    },
+    "source_world_context_is_generating_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_context_is_generating_state",
+      "source_slice": "N2628",
+      "keys": {
+        "generating": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            return World.this.isGenerating();",
+          "rule": "The generating flag (World.java:613, `World.this.isGenerating()`): already read by the frame -- the live World is never carried into the frame.",
+          "used_by": [
+            "SourceWorldState.source_world_context_is_generating_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldContextIsGeneratingProof",
+      "rule": "Source-backed World.Context.isGenerating() state from World.java."
+    },
+    "source_world_context_is_generating_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_context_is_generating_state",
+      "source_slice": "N2628",
+      "keys": {
+        "is_generating": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            return World.this.isGenerating();",
+          "rule": "The generating flag (World.java:613): the precomputed outer isGenerating value passed through -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceWorldState.source_world_context_is_generating_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldContextIsGeneratingProof",
+      "rule": "Source-backed World.Context.isGenerating() state from World.java."
     }
   },
   "version": 1

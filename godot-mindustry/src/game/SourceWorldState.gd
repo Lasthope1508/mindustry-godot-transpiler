@@ -292,3 +292,39 @@ static func source_world_filter_context_state(map_id: int) -> Dictionary:
 # (337) in Java order.
 static func source_world_make_sector_context_state(sector_id: int) -> Dictionary:
 	return {"context": {"kind": "sector", "sector": sector_id}}
+
+# World.Context.isGenerating() (N2628, World.java:612-613):
+#     private class Context implements WorldContext{
+#         @Override
+#         public boolean isGenerating(){
+#             return World.this.isGenerating();
+#         }
+# A method of the inner Context class
+# (World.java:585), NOT the outer
+# World.isGenerating() (World.java:248,
+# ported N2580) -- C8-18 decided the inner
+# method is its own slot with its own
+# java_method. The body delegates to the
+# outer isGenerating, so the frame carries
+# the generating bool precomputed. After
+# makeSectorContext (581) in Java order.
+static func source_world_context_is_generating_state(generating: bool) -> Dictionary:
+	return {"is_generating": generating}
+
+# World.Context.getSector() (N2628, World.java:628-629):
+#     private class Context implements WorldContext{
+#         @Nullable
+#         @Override
+#         public Sector getSector(){
+#             return sector;
+#         }
+# A field getter of the inner Context class:
+# the sector the context was built from (by
+# makeSectorContext/filterContext). The Sector
+# travels as its id int, or null when the
+# context has no sector (the @Nullable
+# contract) -- Variant because it may be
+# null. After Context.isGenerating (612)
+# in Java order.
+static func source_world_context_get_sector_state(sector_id) -> Dictionary:
+	return {"sector": sector_id}

@@ -209194,6 +209194,390 @@
         "test_reference_graph_and_actual_c08_mod_listing_to_string"
       ],
       "runtime_proof": "/root/C08ModListingToStringProof"
+    },
+    "source_save_file_reader_custom_chunk_should_write_state_result.should_write": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_should_write_state",
+      "godot_symbol": "source_save_file_reader_custom_chunk_should_write_state_result.should_write",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.CustomChunk.shouldWrite()",
+      "java_expr": "            return true;",
+      "rule": "The should-write flag (SaveFileReader.java:215, `return true;`): the interface default -- a chunk is written unless a CustomChunk overrides it -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_save_file_reader_custom_chunk_should_write_registration",
+        "test_all_c08_save_file_reader_custom_chunk_should_write_input_evidence_is_exact",
+        "test_save_file_reader_custom_chunk_should_write_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_custom_chunk_should_write"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkShouldWriteProof"
+    },
+    "source_save_file_reader_custom_chunk_write_net_state_result.write_net": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_write_net_state",
+      "godot_symbol": "source_save_file_reader_custom_chunk_write_net_state_result.write_net",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.CustomChunk.writeNet()",
+      "java_expr": "            return true;",
+      "rule": "The write-net flag (SaveFileReader.java:220, `return true;`): the interface default -- the chunk is written to connecting clients unless a CustomChunk overrides it -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_save_file_reader_custom_chunk_write_net_registration",
+        "test_all_c08_save_file_reader_custom_chunk_write_net_input_evidence_is_exact",
+        "test_save_file_reader_custom_chunk_write_net_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_custom_chunk_write_net"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkWriteNetProof"
+    },
+    "source_game_service_is_achieved_state_result.is_achieved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_is_achieved_state",
+      "godot_symbol": "source_game_service_is_achieved_state_result.is_achieved",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.isAchieved(String)",
+      "java_expr": "        return false;",
+      "rule": "The achieved flag (GameService.java:63, `return false;`): the base default -- no achievement is ever achieved by the base service -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_game_service_is_achieved_registration",
+        "test_all_c08_game_service_is_achieved_input_evidence_is_exact",
+        "test_game_service_is_achieved_state",
+        "test_reference_graph_and_actual_c08_game_service_is_achieved"
+      ],
+      "runtime_proof": "/root/C08GameServiceIsAchievedProof"
+    },
+    "source_game_service_get_stat_state_input.def": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_get_stat_state",
+      "godot_symbol": "source_game_service_get_stat_state_input.def",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.getStat(String, int)",
+      "java_expr": "    public int getStat(String name, int def){",
+      "rule": "The default value (GameService.java:66, `int def`): returned unchanged by the base -- a real int.",
+      "tests": [
+        "test_c08_game_service_get_stat_registration",
+        "test_all_c08_game_service_get_stat_input_evidence_is_exact",
+        "test_game_service_get_stat_state",
+        "test_reference_graph_and_actual_c08_game_service_get_stat"
+      ],
+      "runtime_proof": "/root/C08GameServiceGetStatProof"
+    },
+    "source_game_service_get_stat_state_result.stat": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_get_stat_state",
+      "godot_symbol": "source_game_service_get_stat_state_result.stat",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.getStat(String, int)",
+      "java_expr": "        return def;",
+      "rule": "The stat value (GameService.java:67, `return def;`): the default, returned unchanged -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_game_service_get_stat_registration",
+        "test_all_c08_game_service_get_stat_input_evidence_is_exact",
+        "test_game_service_get_stat_state",
+        "test_reference_graph_and_actual_c08_game_service_get_stat"
+      ],
+      "runtime_proof": "/root/C08GameServiceGetStatProof"
+    },
+    "source_game_service_campaign_state_input.is_campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_campaign_state",
+      "godot_symbol": "source_game_service_campaign_state_input.is_campaign",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.campaign()",
+      "java_expr": "        return Vars.state.isCampaign();",
+      "rule": "The campaign flag (GameService.java:596, `Vars.state.isCampaign()`): already read by the frame -- the live Vars.state is never carried into the frame.",
+      "tests": [
+        "test_c08_game_service_campaign_registration",
+        "test_all_c08_game_service_campaign_input_evidence_is_exact",
+        "test_game_service_campaign_state",
+        "test_reference_graph_and_actual_c08_game_service_campaign"
+      ],
+      "runtime_proof": "/root/C08GameServiceCampaignProof"
+    },
+    "source_game_service_campaign_state_result.campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_campaign_state",
+      "godot_symbol": "source_game_service_campaign_state_result.campaign",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.campaign()",
+      "java_expr": "        return Vars.state.isCampaign();",
+      "rule": "The campaign flag (GameService.java:596): the precomputed isCampaign value passed through -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_game_service_campaign_registration",
+        "test_all_c08_game_service_campaign_input_evidence_is_exact",
+        "test_game_service_campaign_state",
+        "test_reference_graph_and_actual_c08_game_service_campaign"
+      ],
+      "runtime_proof": "/root/C08GameServiceCampaignProof"
+    },
+    "source_sstat_get_state_input.stat_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_get_state",
+      "godot_symbol": "source_sstat_get_state_input.stat_value",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.get()",
+      "java_expr": "        return service.getStat(name(), 0);",
+      "rule": "The resolved stat value (SStat.java:30, `service.getStat(name(), 0)`): already resolved outside the frame -- the service may be a subclass, so the value is read precomputed, never by calling a live service.",
+      "tests": [
+        "test_c08_sstat_get_registration",
+        "test_all_c08_sstat_get_input_evidence_is_exact",
+        "test_sstat_get_state",
+        "test_reference_graph_and_actual_c08_sstat_get"
+      ],
+      "runtime_proof": "/root/C08SStatGetProof"
+    },
+    "source_sstat_get_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_get_state",
+      "godot_symbol": "source_sstat_get_state_result.value",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.get()",
+      "java_expr": "        return service.getStat(name(), 0);",
+      "rule": "The stat value (SStat.java:30): the resolved getStat value passed through -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_sstat_get_registration",
+        "test_all_c08_sstat_get_input_evidence_is_exact",
+        "test_sstat_get_state",
+        "test_reference_graph_and_actual_c08_sstat_get"
+      ],
+      "runtime_proof": "/root/C08SStatGetProof"
+    },
+    "source_file_tree_get_state_input.resolved_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_state",
+      "godot_symbol": "source_file_tree_get_state_input.resolved_path",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.get(String)",
+      "java_expr": "        return get(path, false);",
+      "rule": "The resolved file (FileTree.java:26, `get(path, false)`): the file get/2 already resolved, as a path String, or null when nothing was found -- Variant because it may be null.",
+      "tests": [
+        "test_c08_file_tree_get_registration",
+        "test_all_c08_file_tree_get_input_evidence_is_exact",
+        "test_file_tree_get_state",
+        "test_reference_graph_and_actual_c08_file_tree_get"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetProof"
+    },
+    "source_file_tree_get_state_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_state",
+      "godot_symbol": "source_file_tree_get_state_result.file",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.get(String)",
+      "java_expr": "        return get(path, false);",
+      "rule": "The file (FileTree.java:26): the resolved path String, or null when nothing was found -- Variant because it may be null (TYPE_NIL on the absent branch).",
+      "tests": [
+        "test_c08_file_tree_get_registration",
+        "test_all_c08_file_tree_get_input_evidence_is_exact",
+        "test_file_tree_get_state",
+        "test_reference_graph_and_actual_c08_file_tree_get"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetProof"
+    },
+    "source_file_tree_resolve_state_input.resolved_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_resolve_state",
+      "godot_symbol": "source_file_tree_resolve_state_input.resolved_path",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.resolve(String)",
+      "java_expr": "        return get(fileName);",
+      "rule": "The resolved file (FileTree.java:49, `get(fileName)`): the file get/1 already resolved, as a path String, or null when nothing was found -- Variant because it may be null.",
+      "tests": [
+        "test_c08_file_tree_resolve_registration",
+        "test_all_c08_file_tree_resolve_input_evidence_is_exact",
+        "test_file_tree_resolve_state",
+        "test_reference_graph_and_actual_c08_file_tree_resolve"
+      ],
+      "runtime_proof": "/root/C08FileTreeResolveProof"
+    },
+    "source_file_tree_resolve_state_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_resolve_state",
+      "godot_symbol": "source_file_tree_resolve_state_result.file",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.resolve(String)",
+      "java_expr": "        return get(fileName);",
+      "rule": "The file (FileTree.java:49): the resolved path String, or null when nothing was found -- Variant because it may be null (TYPE_NIL on the absent branch).",
+      "tests": [
+        "test_c08_file_tree_resolve_registration",
+        "test_all_c08_file_tree_resolve_input_evidence_is_exact",
+        "test_file_tree_resolve_state",
+        "test_reference_graph_and_actual_c08_file_tree_resolve"
+      ],
+      "runtime_proof": "/root/C08FileTreeResolveProof"
+    },
+    "source_ui_get_dependencies_state_result.dependencies": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_get_dependencies_state",
+      "godot_symbol": "source_ui_get_dependencies_state_result.dependencies",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.getDependencies()",
+      "java_expr": "        return Seq.with(new AssetDescriptor<>(Control.class), new AssetDescriptor<>(\"outline\", Font.class), new AssetDescriptor<>(\"default\", Font.class), new AssetDescriptor<>(Mods.class));",
+      "rule": "The dependency descriptors (UI.java:153): the constant list -- \"Control\", \"outline:Font\", \"default:Font\", \"Mods\" -- a real Array of Strings.",
+      "tests": [
+        "test_c08_ui_get_dependencies_registration",
+        "test_all_c08_ui_get_dependencies_input_evidence_is_exact",
+        "test_ui_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_ui_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08UIGetDependenciesProof"
+    },
+    "source_ui_has_announcement_state_input.announcement_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_has_announcement_state",
+      "godot_symbol": "source_ui_has_announcement_state_input.announcement_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.hasAnnouncement()",
+      "java_expr": "        return lastAnnouncement != null && lastAnnouncement.parent != null;",
+      "rule": "Whether the last announcement exists (UI.java:617, `lastAnnouncement != null`): precomputed -- the live announcement object is never carried into the frame.",
+      "tests": [
+        "test_c08_ui_has_announcement_registration",
+        "test_all_c08_ui_has_announcement_input_evidence_is_exact",
+        "test_ui_has_announcement_state",
+        "test_reference_graph_and_actual_c08_ui_has_announcement"
+      ],
+      "runtime_proof": "/root/C08UIHasAnnouncementProof"
+    },
+    "source_ui_has_announcement_state_input.has_parent": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_has_announcement_state",
+      "godot_symbol": "source_ui_has_announcement_state_input.has_parent",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.hasAnnouncement()",
+      "java_expr": "        return lastAnnouncement != null && lastAnnouncement.parent != null;",
+      "rule": "Whether the announcement is attached to the scene graph (UI.java:617, `lastAnnouncement.parent != null`): precomputed -- the scene graph itself is not modelled.",
+      "tests": [
+        "test_c08_ui_has_announcement_registration",
+        "test_all_c08_ui_has_announcement_input_evidence_is_exact",
+        "test_ui_has_announcement_state",
+        "test_reference_graph_and_actual_c08_ui_has_announcement"
+      ],
+      "runtime_proof": "/root/C08UIHasAnnouncementProof"
+    },
+    "source_ui_has_announcement_state_result.has_announcement": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_has_announcement_state",
+      "godot_symbol": "source_ui_has_announcement_state_result.has_announcement",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.hasAnnouncement()",
+      "java_expr": "        return lastAnnouncement != null && lastAnnouncement.parent != null;",
+      "rule": "The announcement flag (UI.java:617): both precomputed bools ANDed -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_ui_has_announcement_registration",
+        "test_all_c08_ui_has_announcement_input_evidence_is_exact",
+        "test_ui_has_announcement_state",
+        "test_reference_graph_and_actual_c08_ui_has_announcement"
+      ],
+      "runtime_proof": "/root/C08UIHasAnnouncementProof"
+    },
+    "source_tech_node_localized_name_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_localized_name_state",
+      "godot_symbol": "source_tech_node_localized_name_state_input.name",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.localizedName()",
+      "java_expr": "            return Core.bundle.get(\"techtree.\" + name, name);",
+      "rule": "The node name (TechTree.java:164, `name`): the bundle key is \"techtree.\" + this name, precomputed -- the live TechNode is never carried into the frame.",
+      "tests": [
+        "test_c08_tech_node_localized_name_registration",
+        "test_all_c08_tech_node_localized_name_input_evidence_is_exact",
+        "test_tech_node_localized_name_state",
+        "test_reference_graph_and_actual_c08_tech_node_localized_name"
+      ],
+      "runtime_proof": "/root/C08TechNodeLocalizedNameProof"
+    },
+    "source_tech_node_localized_name_state_input.localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_localized_name_state",
+      "godot_symbol": "source_tech_node_localized_name_state_input.localized",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.localizedName()",
+      "java_expr": "            return Core.bundle.get(\"techtree.\" + name, name);",
+      "rule": "The resolved localized name (TechTree.java:164, `Core.bundle.get(\"techtree.\" + name, name)`): the bundle value, or the node name itself when the bundle has no entry -- precomputed.",
+      "tests": [
+        "test_c08_tech_node_localized_name_registration",
+        "test_all_c08_tech_node_localized_name_input_evidence_is_exact",
+        "test_tech_node_localized_name_state",
+        "test_reference_graph_and_actual_c08_tech_node_localized_name"
+      ],
+      "runtime_proof": "/root/C08TechNodeLocalizedNameProof"
+    },
+    "source_tech_node_localized_name_state_result.localized_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_localized_name_state",
+      "godot_symbol": "source_tech_node_localized_name_state_result.localized_name",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.localizedName()",
+      "java_expr": "            return Core.bundle.get(\"techtree.\" + name, name);",
+      "rule": "The localized name (TechTree.java:164): the resolved bundle value -- a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_tech_node_localized_name_registration",
+        "test_all_c08_tech_node_localized_name_input_evidence_is_exact",
+        "test_tech_node_localized_name_state",
+        "test_reference_graph_and_actual_c08_tech_node_localized_name"
+      ],
+      "runtime_proof": "/root/C08TechNodeLocalizedNameProof"
+    },
+    "source_world_context_get_sector_state_input.sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_get_sector_state",
+      "godot_symbol": "source_world_context_get_sector_state_input.sector_id",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.getSector()",
+      "java_expr": "            return sector;",
+      "rule": "The context sector (World.java:629, `sector`): the sector the context was built from, as its id int, or null when the context has no sector -- Variant because it may be null.",
+      "tests": [
+        "test_c08_world_context_get_sector_registration",
+        "test_all_c08_world_context_get_sector_input_evidence_is_exact",
+        "test_world_context_get_sector_state",
+        "test_reference_graph_and_actual_c08_world_context_get_sector"
+      ],
+      "runtime_proof": "/root/C08WorldContextGetSectorProof"
+    },
+    "source_world_context_get_sector_state_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_get_sector_state",
+      "godot_symbol": "source_world_context_get_sector_state_result.sector",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.getSector()",
+      "java_expr": "            return sector;",
+      "rule": "The sector (World.java:629): the sector id int, or null when the context has no sector -- Variant because it may be null (TYPE_NIL on the absent branch).",
+      "tests": [
+        "test_c08_world_context_get_sector_registration",
+        "test_all_c08_world_context_get_sector_input_evidence_is_exact",
+        "test_world_context_get_sector_state",
+        "test_reference_graph_and_actual_c08_world_context_get_sector"
+      ],
+      "runtime_proof": "/root/C08WorldContextGetSectorProof"
+    },
+    "source_world_context_is_generating_state_input.generating": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_is_generating_state",
+      "godot_symbol": "source_world_context_is_generating_state_input.generating",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.isGenerating()",
+      "java_expr": "            return World.this.isGenerating();",
+      "rule": "The generating flag (World.java:613, `World.this.isGenerating()`): already read by the frame -- the live World is never carried into the frame.",
+      "tests": [
+        "test_c08_world_context_is_generating_registration",
+        "test_all_c08_world_context_is_generating_input_evidence_is_exact",
+        "test_world_context_is_generating_state",
+        "test_reference_graph_and_actual_c08_world_context_is_generating"
+      ],
+      "runtime_proof": "/root/C08WorldContextIsGeneratingProof"
+    },
+    "source_world_context_is_generating_state_result.is_generating": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_is_generating_state",
+      "godot_symbol": "source_world_context_is_generating_state_result.is_generating",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.isGenerating()",
+      "java_expr": "            return World.this.isGenerating();",
+      "rule": "The generating flag (World.java:613): the precomputed outer isGenerating value passed through -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_world_context_is_generating_registration",
+        "test_all_c08_world_context_is_generating_input_evidence_is_exact",
+        "test_world_context_is_generating_state",
+        "test_reference_graph_and_actual_c08_world_context_is_generating"
+      ],
+      "runtime_proof": "/root/C08WorldContextIsGeneratingProof"
     }
   },
   "version": 1
