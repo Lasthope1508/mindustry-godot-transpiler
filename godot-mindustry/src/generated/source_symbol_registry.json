@@ -209882,6 +209882,422 @@
         "test_reference_graph_and_actual_c08_map_preview_loader_get_dependencies"
       ],
       "runtime_proof": "/root/C08MapPreviewLoaderGetDependenciesProof"
+    },
+    "source_kick_reason_to_string_state_input.reason_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_kick_reason_to_string_state",
+      "godot_symbol": "source_kick_reason_to_string_state_input.reason_name",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.KickReason.toString()",
+      "java_expr": "name()",
+      "rule": "The KickReason enum name (Packets.java:36, `name()`): it selects which \"server.kicked.<name>\" bundle key the frame read.",
+      "tests": [
+        "test_c08_kick_reason_to_string_registration",
+        "test_all_c08_kick_reason_to_string_input_evidence_is_exact",
+        "test_kick_reason_to_string_state",
+        "test_reference_graph_and_actual_c08_kick_reason_to_string"
+      ],
+      "runtime_proof": "/root/C08KickReasonToStringProof"
+    },
+    "source_kick_reason_to_string_state_input.localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_kick_reason_to_string_state",
+      "godot_symbol": "source_kick_reason_to_string_state_input.localized",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.KickReason.toString()",
+      "java_expr": "Core.bundle.get(\"server.kicked.\" + name())",
+      "rule": "The already-resolved bundle string for this reason (Packets.java:36): the frame read it, GD only wraps it.",
+      "tests": [
+        "test_c08_kick_reason_to_string_registration",
+        "test_all_c08_kick_reason_to_string_input_evidence_is_exact",
+        "test_kick_reason_to_string_state",
+        "test_reference_graph_and_actual_c08_kick_reason_to_string"
+      ],
+      "runtime_proof": "/root/C08KickReasonToStringProof"
+    },
+    "source_kick_reason_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_kick_reason_to_string_state",
+      "godot_symbol": "source_kick_reason_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.KickReason.toString()",
+      "java_expr": "Core.bundle.get(\"server.kicked.\" + name())",
+      "rule": "The localized kick message (Packets.java:35-36, `return Core.bundle.get(\"server.kicked.\" + name());`): a real String.",
+      "tests": [
+        "test_c08_kick_reason_to_string_registration",
+        "test_all_c08_kick_reason_to_string_input_evidence_is_exact",
+        "test_kick_reason_to_string_state",
+        "test_reference_graph_and_actual_c08_kick_reason_to_string"
+      ],
+      "runtime_proof": "/root/C08KickReasonToStringProof"
+    },
+    "source_kick_reason_extra_text_state_input.reason_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_kick_reason_extra_text_state",
+      "godot_symbol": "source_kick_reason_extra_text_state_input.reason_name",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.KickReason.extraText()",
+      "java_expr": "name()",
+      "rule": "The KickReason enum name (Packets.java:40, `name()`): it selects which \"server.kicked.<name>.text\" bundle key the frame read.",
+      "tests": [
+        "test_c08_kick_reason_extra_text_registration",
+        "test_all_c08_kick_reason_extra_text_input_evidence_is_exact",
+        "test_kick_reason_extra_text_state",
+        "test_reference_graph_and_actual_c08_kick_reason_extra_text"
+      ],
+      "runtime_proof": "/root/C08KickReasonExtraTextProof"
+    },
+    "source_kick_reason_extra_text_state_input.localized_or_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_kick_reason_extra_text_state",
+      "godot_symbol": "source_kick_reason_extra_text_state_input.localized_or_null",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.KickReason.extraText()",
+      "java_expr": "Core.bundle.getOrNull(\"server.kicked.\" + name() + \".text\")",
+      "rule": "The already-resolved extra text, or null when the \".text\" key is absent (Packets.java:40, getOrNull).",
+      "tests": [
+        "test_c08_kick_reason_extra_text_registration",
+        "test_all_c08_kick_reason_extra_text_input_evidence_is_exact",
+        "test_kick_reason_extra_text_state",
+        "test_reference_graph_and_actual_c08_kick_reason_extra_text"
+      ],
+      "runtime_proof": "/root/C08KickReasonExtraTextProof"
+    },
+    "source_kick_reason_extra_text_state_result.extra_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_kick_reason_extra_text_state",
+      "godot_symbol": "source_kick_reason_extra_text_state_result.extra_text",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.KickReason.extraText()",
+      "java_expr": "Core.bundle.getOrNull(\"server.kicked.\" + name() + \".text\")",
+      "rule": "The extra kick text (Packets.java:39-40): a String when the \".text\" key exists, null otherwise -- a Variant.",
+      "tests": [
+        "test_c08_kick_reason_extra_text_registration",
+        "test_all_c08_kick_reason_extra_text_input_evidence_is_exact",
+        "test_kick_reason_extra_text_state",
+        "test_reference_graph_and_actual_c08_kick_reason_extra_text"
+      ],
+      "runtime_proof": "/root/C08KickReasonExtraTextProof"
+    },
+    "source_net_connection_is_connected_state_result.is_connected": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_is_connected_state",
+      "godot_symbol": "source_net_connection_is_connected_state_result.is_connected",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.isConnected()",
+      "java_expr": "        return true;",
+      "rule": "Whether the base connection is connected (NetConnection.java:95-96, `return true;`): always true -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_net_connection_is_connected_registration",
+        "test_all_c08_net_connection_is_connected_input_evidence_is_exact",
+        "test_net_connection_is_connected_state",
+        "test_reference_graph_and_actual_c08_net_connection_is_connected"
+      ],
+      "runtime_proof": "/root/C08NetConnectionIsConnectedProof"
+    },
+    "source_administration_debug_state_input.debug_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_debug_state",
+      "godot_symbol": "source_administration_debug_state_input.debug_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.debug()",
+      "java_expr": "Config.debug.bool()",
+      "rule": "The already-resolved Config.debug flag (Administration.java:612, `Config.debug.bool()`): a settings read from the A2 Config family (N2617).",
+      "tests": [
+        "test_c08_administration_debug_registration",
+        "test_all_c08_administration_debug_input_evidence_is_exact",
+        "test_administration_debug_state",
+        "test_reference_graph_and_actual_c08_administration_debug"
+      ],
+      "runtime_proof": "/root/C08AdministrationDebugProof"
+    },
+    "source_administration_debug_state_result.debug": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_debug_state",
+      "godot_symbol": "source_administration_debug_state_result.debug",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.debug()",
+      "java_expr": "            return Config.debug.bool();",
+      "rule": "Whether debug mode is on (Administration.java:611-612): a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_administration_debug_registration",
+        "test_all_c08_administration_debug_input_evidence_is_exact",
+        "test_administration_debug_state",
+        "test_reference_graph_and_actual_c08_administration_debug"
+      ],
+      "runtime_proof": "/root/C08AdministrationDebugProof"
+    },
+    "source_arc_connection_is_connected_state_input.connected": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_connection_is_connected_state",
+      "godot_symbol": "source_arc_connection_is_connected_state_input.connected",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.isConnected()",
+      "java_expr": "connection.isConnected()",
+      "rule": "The arc connection's already-read connected flag (ArcNetProvider.java:366, `connection.isConnected()`).",
+      "tests": [
+        "test_c08_arc_connection_is_connected_registration",
+        "test_all_c08_arc_connection_is_connected_input_evidence_is_exact",
+        "test_arc_connection_is_connected_state",
+        "test_reference_graph_and_actual_c08_arc_connection_is_connected"
+      ],
+      "runtime_proof": "/root/C08ArcConnectionIsConnectedProof"
+    },
+    "source_arc_connection_is_connected_state_result.is_connected": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_connection_is_connected_state",
+      "godot_symbol": "source_arc_connection_is_connected_state_result.is_connected",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.isConnected()",
+      "java_expr": "            return connection.isConnected();",
+      "rule": "Whether the arc connection is connected (ArcNetProvider.java:365-366): a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_arc_connection_is_connected_registration",
+        "test_all_c08_arc_connection_is_connected_input_evidence_is_exact",
+        "test_arc_connection_is_connected_state",
+        "test_reference_graph_and_actual_c08_arc_connection_is_connected"
+      ],
+      "runtime_proof": "/root/C08ArcConnectionIsConnectedProof"
+    },
+    "source_be_control_active_state_input.version_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_active_state",
+      "godot_symbol": "source_be_control_active_state_input.version_type",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.active()",
+      "java_expr": "Version.type.equals(\"bleeding-edge\")",
+      "rule": "The build version type string (BeControl.java:34): compared exactly against \"bleeding-edge\" (case-sensitive String.equals).",
+      "tests": [
+        "test_c08_be_control_active_registration",
+        "test_all_c08_be_control_active_input_evidence_is_exact",
+        "test_be_control_active_state",
+        "test_reference_graph_and_actual_c08_be_control_active"
+      ],
+      "runtime_proof": "/root/C08BeControlActiveProof"
+    },
+    "source_be_control_active_state_input.steam": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_active_state",
+      "godot_symbol": "source_be_control_active_state_input.steam",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.active()",
+      "java_expr": "!steam",
+      "rule": "The steam flag (BeControl.java:34, `!steam`): true when the build runs on Steam.",
+      "tests": [
+        "test_c08_be_control_active_registration",
+        "test_all_c08_be_control_active_input_evidence_is_exact",
+        "test_be_control_active_state",
+        "test_reference_graph_and_actual_c08_be_control_active"
+      ],
+      "runtime_proof": "/root/C08BeControlActiveProof"
+    },
+    "source_be_control_active_state_result.active": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_active_state",
+      "godot_symbol": "source_be_control_active_state_result.active",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.active()",
+      "java_expr": "        return Version.type.equals(\"bleeding-edge\") && !steam;",
+      "rule": "Whether this is a bleeding-edge build (BeControl.java:33-34): true only for version type \"bleeding-edge\" without Steam -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_be_control_active_registration",
+        "test_all_c08_be_control_active_input_evidence_is_exact",
+        "test_be_control_active_state",
+        "test_reference_graph_and_actual_c08_be_control_active"
+      ],
+      "runtime_proof": "/root/C08BeControlActiveProof"
+    },
+    "source_be_control_is_update_available_state_input.update_available": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_is_update_available_state",
+      "godot_symbol": "source_be_control_is_update_available_state_input.update_available",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.isUpdateAvailable()",
+      "java_expr": "updateAvailable",
+      "rule": "The updateAvailable field already read (BeControl.java:92): set by the live update check, which is not ported.",
+      "tests": [
+        "test_c08_be_control_is_update_available_registration",
+        "test_all_c08_be_control_is_update_available_input_evidence_is_exact",
+        "test_be_control_is_update_available_state",
+        "test_reference_graph_and_actual_c08_be_control_is_update_available"
+      ],
+      "runtime_proof": "/root/C08BeControlIsUpdateAvailableProof"
+    },
+    "source_be_control_is_update_available_state_result.is_update_available": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_is_update_available_state",
+      "godot_symbol": "source_be_control_is_update_available_state_result.is_update_available",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.isUpdateAvailable()",
+      "java_expr": "        return updateAvailable;",
+      "rule": "Whether a new update is available (BeControl.java:91-92): a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_be_control_is_update_available_registration",
+        "test_all_c08_be_control_is_update_available_input_evidence_is_exact",
+        "test_be_control_is_update_available_state",
+        "test_reference_graph_and_actual_c08_be_control_is_update_available"
+      ],
+      "runtime_proof": "/root/C08BeControlIsUpdateAvailableProof"
+    },
+    "source_server_group_hidden_state_input.stored_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_hidden_state",
+      "godot_symbol": "source_server_group_hidden_state_input.stored_present",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.hidden()",
+      "java_expr": "        return Core.settings.getBool(key() + \"-hidden\", false);",
+      "rule": "Whether the frame found a stored \"<key>-hidden\" settings value (ServerGroup.java:24).",
+      "tests": [
+        "test_c08_server_group_hidden_registration",
+        "test_all_c08_server_group_hidden_input_evidence_is_exact",
+        "test_server_group_hidden_state",
+        "test_reference_graph_and_actual_c08_server_group_hidden"
+      ],
+      "runtime_proof": "/root/C08ServerGroupHiddenProof"
+    },
+    "source_server_group_hidden_state_input.stored_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_hidden_state",
+      "godot_symbol": "source_server_group_hidden_state_input.stored_value",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.hidden()",
+      "java_expr": "        return Core.settings.getBool(key() + \"-hidden\", false);",
+      "rule": "The stored \"<key>-hidden\" value when present (ServerGroup.java:24).",
+      "tests": [
+        "test_c08_server_group_hidden_registration",
+        "test_all_c08_server_group_hidden_input_evidence_is_exact",
+        "test_server_group_hidden_state",
+        "test_reference_graph_and_actual_c08_server_group_hidden"
+      ],
+      "runtime_proof": "/root/C08ServerGroupHiddenProof"
+    },
+    "source_server_group_hidden_state_result.hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_hidden_state",
+      "godot_symbol": "source_server_group_hidden_state_result.hidden",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.hidden()",
+      "java_expr": "        return Core.settings.getBool(key() + \"-hidden\", false);",
+      "rule": "Whether the server group is hidden (ServerGroup.java:23-24): the stored value, or false when nothing is stored -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_server_group_hidden_registration",
+        "test_all_c08_server_group_hidden_input_evidence_is_exact",
+        "test_server_group_hidden_state",
+        "test_reference_graph_and_actual_c08_server_group_hidden"
+      ],
+      "runtime_proof": "/root/C08ServerGroupHiddenProof"
+    },
+    "source_server_group_favorite_state_input.stored_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_favorite_state",
+      "godot_symbol": "source_server_group_favorite_state_input.stored_present",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.favorite()",
+      "java_expr": "        return Core.settings.getBool(key() + \"-favorite\", false);",
+      "rule": "Whether the frame found a stored \"<key>-favorite\" settings value (ServerGroup.java:28).",
+      "tests": [
+        "test_c08_server_group_favorite_registration",
+        "test_all_c08_server_group_favorite_input_evidence_is_exact",
+        "test_server_group_favorite_state",
+        "test_reference_graph_and_actual_c08_server_group_favorite"
+      ],
+      "runtime_proof": "/root/C08ServerGroupFavoriteProof"
+    },
+    "source_server_group_favorite_state_input.stored_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_favorite_state",
+      "godot_symbol": "source_server_group_favorite_state_input.stored_value",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.favorite()",
+      "java_expr": "        return Core.settings.getBool(key() + \"-favorite\", false);",
+      "rule": "The stored \"<key>-favorite\" value when present (ServerGroup.java:28).",
+      "tests": [
+        "test_c08_server_group_favorite_registration",
+        "test_all_c08_server_group_favorite_input_evidence_is_exact",
+        "test_server_group_favorite_state",
+        "test_reference_graph_and_actual_c08_server_group_favorite"
+      ],
+      "runtime_proof": "/root/C08ServerGroupFavoriteProof"
+    },
+    "source_server_group_favorite_state_result.favorite": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_favorite_state",
+      "godot_symbol": "source_server_group_favorite_state_result.favorite",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.favorite()",
+      "java_expr": "        return Core.settings.getBool(key() + \"-favorite\", false);",
+      "rule": "Whether the server group is a favorite (ServerGroup.java:27-28): the stored value, or false when nothing is stored -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_server_group_favorite_registration",
+        "test_all_c08_server_group_favorite_input_evidence_is_exact",
+        "test_server_group_favorite_state",
+        "test_reference_graph_and_actual_c08_server_group_favorite"
+      ],
+      "runtime_proof": "/root/C08ServerGroupFavoriteProof"
+    },
+    "source_server_group_key_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_key_state",
+      "godot_symbol": "source_server_group_key_state_input.name",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.key()",
+      "java_expr": "name.isEmpty()",
+      "rule": "The server group name (ServerGroup.java:40): a non-empty name wins the key.",
+      "tests": [
+        "test_c08_server_group_key_registration",
+        "test_all_c08_server_group_key_input_evidence_is_exact",
+        "test_server_group_key_state",
+        "test_reference_graph_and_actual_c08_server_group_key"
+      ],
+      "runtime_proof": "/root/C08ServerGroupKeyProof"
+    },
+    "source_server_group_key_state_input.first_address": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_key_state",
+      "godot_symbol": "source_server_group_key_state_input.first_address",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.key()",
+      "java_expr": "addresses[0]",
+      "rule": "The first address (ServerGroup.java:40): used only when the name is empty and at least one address exists.",
+      "tests": [
+        "test_c08_server_group_key_registration",
+        "test_all_c08_server_group_key_input_evidence_is_exact",
+        "test_server_group_key_state",
+        "test_reference_graph_and_actual_c08_server_group_key"
+      ],
+      "runtime_proof": "/root/C08ServerGroupKeyProof"
+    },
+    "source_server_group_key_state_input.addresses_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_key_state",
+      "godot_symbol": "source_server_group_key_state_input.addresses_size",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.key()",
+      "java_expr": "addresses.length",
+      "rule": "The number of addresses (ServerGroup.java:40): 0 means no address to fall back to.",
+      "tests": [
+        "test_c08_server_group_key_registration",
+        "test_all_c08_server_group_key_input_evidence_is_exact",
+        "test_server_group_key_state",
+        "test_reference_graph_and_actual_c08_server_group_key"
+      ],
+      "runtime_proof": "/root/C08ServerGroupKeyProof"
+    },
+    "source_server_group_key_state_result.key": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_key_state",
+      "godot_symbol": "source_server_group_key_state_result.key",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.key()",
+      "java_expr": "        return \"server-\" + (name.isEmpty() ? addresses.length == 0 ? \"\" : addresses[0] : name);",
+      "rule": "The settings key (ServerGroup.java:39-41): \"server-\" + name, or the first address, or \"\" -- a real String.",
+      "tests": [
+        "test_c08_server_group_key_registration",
+        "test_all_c08_server_group_key_input_evidence_is_exact",
+        "test_server_group_key_state",
+        "test_reference_graph_and_actual_c08_server_group_key"
+      ],
+      "runtime_proof": "/root/C08ServerGroupKeyProof"
     }
   },
   "version": 1

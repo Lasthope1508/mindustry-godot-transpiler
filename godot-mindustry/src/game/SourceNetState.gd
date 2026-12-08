@@ -84,6 +84,39 @@ static func source_stream_builder_progress_state(received: int, total: int) -> D
 static func source_stream_builder_is_done_state(received: int, total: int) -> Dictionary:
 	return {"is_done": received >= total}
 
+# Packets.KickReason bundle reads (N2630,
+# batch C8-30 SLOT-A12 -- Tier A), appended
+# after the N2602 packet family above.
+# KickReason is the inner enum of Packets.java
+# (lines 17-40); toString/extraText read the
+# "server.kicked.<name>" bundle keys. The frame
+# supplies the already-resolved bundle string
+# (or null for extraText when the ".text" key
+# is absent); GD only wraps it in the envelope.
+# The six twin-pending Packets methods
+# (getPriority/allow/incremental, N2602) are
+# NOT in this slice.
+
+# Packets.KickReason.toString() (Packets.java:35-36):
+#     public String toString(){
+#         return Core.bundle.get("server.kicked." + name());
+#     }
+# Bundle lookup, precomputed by the frame as
+# localized; the enum name itself (reason_name)
+# only selects which bundle key was read.
+static func source_kick_reason_to_string_state(reason_name: String, localized: String) -> Dictionary:
+	return {"to_string": localized}
+
+# Packets.KickReason.extraText() (Packets.java:39-40):
+#     public String extraText(){
+#         return Core.bundle.getOrNull("server.kicked." + name() + ".text");
+#     }
+# getOrNull returns null when the ".text" key is
+# absent, so the frame value is Variant.
+static func source_kick_reason_extra_text_state(reason_name: String, localized_or_null: Variant) -> Dictionary:
+	return {"extra_text": localized_or_null}
+
+
 # NetClient + NetServer field reads (N2612,
 # batch C8-27 SLOT-A2 -- Tier A), appended
 # after the N2602 packet family above.
@@ -166,6 +199,92 @@ static func source_net_server_assign_team_iterable_state(assigned_team: int) -> 
 # and NaN.
 static func source_net_server_invalid_state(f: float) -> Dictionary:
 	return {"invalid": is_inf(f) or is_nan(f)}
+
+# Net connection / BeControl / ServerGroup
+# reads (N2630, batch C8-30 SLOT-A12 -- Tier
+# A), appended after the NetClient + NetServer
+# section above and before the Net section.
+# Each class keeps its own functions in Java
+# order; the frame supplies every live value
+# already resolved.
+
+# NetConnection.isConnected() (NetConnection.java:95-96):
+#     public boolean isConnected(){
+#         return true;
+#     }
+# A trivial default of the abstract base class:
+# a base connection is always connected. The
+# ArcConnection override (below) delegates to
+# the live arc connection instead -- a different
+# method, registered separately.
+static func source_net_connection_is_connected_state() -> Dictionary:
+	return {"is_connected": true}
+
+# ArcNetProvider.ArcConnection.isConnected() (ArcNetProvider.java:365-366):
+#     public boolean isConnected(){
+#         return connection.isConnected();
+#     }
+# An override of the NetConnection base method:
+# the frame supplies the arc connection's
+# already-read connected flag.
+static func source_arc_connection_is_connected_state(connected: bool) -> Dictionary:
+	return {"is_connected": connected}
+
+# BeControl.active() (BeControl.java:33-34):
+#     public boolean active(){
+#         return Version.type.equals("bleeding-edge") && !steam;
+#     }
+# True only for a bleeding-edge build that is
+# not on Steam. The frame supplies the version
+# type string and the steam flag already read.
+static func source_be_control_active_state(version_type: String, steam: bool) -> Dictionary:
+	return {"active": version_type == "bleeding-edge" and not steam}
+
+# BeControl.isUpdateAvailable() (BeControl.java:91-92):
+#     public boolean isUpdateAvailable(){
+#         return updateAvailable;
+#     }
+# A plain field read; the update check itself
+# is live and not ported.
+static func source_be_control_is_update_available_state(update_available: bool) -> Dictionary:
+	return {"is_update_available": update_available}
+
+# ServerGroup.hidden() (ServerGroup.java:23-24):
+#     public boolean hidden(){
+#         return Core.settings.getBool(key() + "-hidden", false);
+#     }
+# Settings frame: the frame supplies whether a
+# "<key>-hidden" value is stored and its value;
+# GD only applies the getBool default (false).
+# key() is A12.10 in the same slice.
+static func source_server_group_hidden_state(stored_present: bool, stored_value: bool) -> Dictionary:
+	return {"hidden": stored_value if stored_present else false}
+
+# ServerGroup.favorite() (ServerGroup.java:27-28):
+#     public boolean favorite(){
+#         return Core.settings.getBool(key() + "-favorite", false);
+#     }
+# As hidden(), with the "-favorite" suffix.
+static func source_server_group_favorite_state(stored_present: bool, stored_value: bool) -> Dictionary:
+	return {"favorite": stored_value if stored_present else false}
+
+# ServerGroup.key() (ServerGroup.java:39-41):
+#     String key(){
+#         return "server-" + (name.isEmpty() ? addresses.length == 0 ? "" : addresses[0] : name);
+#     }
+# Package-private in Java. The nested ternary is
+# applied lazily, layer by layer: a non-empty
+# name wins; otherwise the first address, or
+# "" when there is none.
+static func source_server_group_key_state(name: String, first_address: String, addresses_size: int) -> Dictionary:
+	var suffix: String = name
+	if name == "":
+		if addresses_size == 0:
+			suffix = ""
+		else:
+			suffix = first_address
+	return {"key": "server-" + suffix}
+
 
 # Net class packet registry delegates and
 # field reads (N2614, batch C8-27 SLOT-A4 --

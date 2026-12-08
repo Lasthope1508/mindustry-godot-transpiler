@@ -267,6 +267,18 @@ static func source_administration_config_string_state(stored_present: bool, stor
 static func source_administration_config_is_default_state(current_value: Variant, default_value: Variant) -> Dictionary:
 	return {"is_default": current_value == default_value}
 
+# Administration.debug() (Administration.java:611-612):
+#     private static boolean debug(){
+#         return Config.debug.bool();
+#     }
+# Private static in Java (the NetServer.invalid
+# private precedent of C8-27 A2). Config.bool()
+# is a settings read (the A2 Config family,
+# N2617); the frame supplies the already
+# resolved bool.
+static func source_administration_debug_state(debug_value: bool) -> Dictionary:
+	return {"debug": debug_value}
+
 # arc Strings.stripColors (N2626, C8-28 SLOT-B5):
 # Strings.java:190-213 + parseColorMarkup
 # (arc Strings.java:228-256), frame decided in

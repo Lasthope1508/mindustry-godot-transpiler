@@ -95786,6 +95786,285 @@
       ],
       "runtime_proof": "/root/C08LiquidWillBoilProof; /root/C08MapLocalesContainsPropertyProof; /root/C08StatusEffectReactsWithProof; /root/C08PlanetGeneratorAllowLandingProof; /root/C08SerpuloPlanetGeneratorAllowLandingProof; /root/C08MapsShuffleModeNextProof; /root/C08MapPreviewLoaderGetDependenciesProof",
       "rule": "Source-backed Liquid.willBoil()/MapLocales.containsProperty(String)/StatusEffect.reactsWith(StatusEffect)/PlanetGenerator.allowLanding(Sector)/SerpuloPlanetGenerator.allowLanding(Sector)/Maps.ShuffleMode.next(Gamemode, Map)/MapPreviewLoader.getDependencies(String, Fi, TextureParameter) state from Liquid.java, MapLocales.java, StatusEffect.java, PlanetGenerator.java, SerpuloPlanetGenerator.java, Maps.java and MapPreviewLoader.java (N2629 bundled)."
+    },
+    "SourceNetState.source_kick_reason_to_string_state": {
+      "status": "active",
+      "source_slice": "N2630",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "source_method": "Packets.KickReason.toString()",
+      "params": [
+        {
+          "name": "reason_name",
+          "type": "String",
+          "schema": "source_kick_reason_to_string_state_input.reason_name"
+        },
+        {
+          "name": "localized",
+          "type": "String",
+          "schema": "source_kick_reason_to_string_state_input.localized"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_kick_reason_to_string_registration",
+        "test_all_c08_kick_reason_to_string_input_evidence_is_exact",
+        "test_kick_reason_to_string_state",
+        "test_reference_graph_and_actual_c08_kick_reason_to_string"
+      ],
+      "runtime_proof": "/root/C08KickReasonToStringProof",
+      "rule": "Source-backed Packets.KickReason.toString() state from core/src/mindustry/net/Packets.java."
+    },
+    "SourceNetState.source_kick_reason_extra_text_state": {
+      "status": "active",
+      "source_slice": "N2630",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "source_method": "Packets.KickReason.extraText()",
+      "params": [
+        {
+          "name": "reason_name",
+          "type": "String",
+          "schema": "source_kick_reason_extra_text_state_input.reason_name"
+        },
+        {
+          "name": "localized_or_null",
+          "type": "Variant",
+          "schema": "source_kick_reason_extra_text_state_input.localized_or_null"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "extra_text"
+      ],
+      "tests": [
+        "test_c08_kick_reason_extra_text_registration",
+        "test_all_c08_kick_reason_extra_text_input_evidence_is_exact",
+        "test_kick_reason_extra_text_state",
+        "test_reference_graph_and_actual_c08_kick_reason_extra_text"
+      ],
+      "runtime_proof": "/root/C08KickReasonExtraTextProof",
+      "rule": "Source-backed Packets.KickReason.extraText() state from core/src/mindustry/net/Packets.java."
+    },
+    "SourceNetState.source_net_connection_is_connected_state": {
+      "status": "active",
+      "source_slice": "N2630",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "source_method": "NetConnection.isConnected()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_connected"
+      ],
+      "tests": [
+        "test_c08_net_connection_is_connected_registration",
+        "test_all_c08_net_connection_is_connected_input_evidence_is_exact",
+        "test_net_connection_is_connected_state",
+        "test_reference_graph_and_actual_c08_net_connection_is_connected"
+      ],
+      "runtime_proof": "/root/C08NetConnectionIsConnectedProof",
+      "rule": "Source-backed NetConnection.isConnected() state from core/src/mindustry/net/NetConnection.java."
+    },
+    "SourceAdministrationState.source_administration_debug_state": {
+      "status": "active",
+      "source_slice": "N2630",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.debug()",
+      "params": [
+        {
+          "name": "debug_value",
+          "type": "bool",
+          "schema": "source_administration_debug_state_input.debug_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "debug"
+      ],
+      "tests": [
+        "test_c08_administration_debug_registration",
+        "test_all_c08_administration_debug_input_evidence_is_exact",
+        "test_administration_debug_state",
+        "test_reference_graph_and_actual_c08_administration_debug"
+      ],
+      "runtime_proof": "/root/C08AdministrationDebugProof",
+      "rule": "Source-backed Administration.debug() state from core/src/mindustry/net/Administration.java."
+    },
+    "SourceNetState.source_arc_connection_is_connected_state": {
+      "status": "active",
+      "source_slice": "N2630",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.ArcConnection.isConnected()",
+      "params": [
+        {
+          "name": "connected",
+          "type": "bool",
+          "schema": "source_arc_connection_is_connected_state_input.connected"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_connected"
+      ],
+      "tests": [
+        "test_c08_arc_connection_is_connected_registration",
+        "test_all_c08_arc_connection_is_connected_input_evidence_is_exact",
+        "test_arc_connection_is_connected_state",
+        "test_reference_graph_and_actual_c08_arc_connection_is_connected"
+      ],
+      "runtime_proof": "/root/C08ArcConnectionIsConnectedProof",
+      "rule": "Source-backed ArcNetProvider.ArcConnection.isConnected() state from core/src/mindustry/net/ArcNetProvider.java."
+    },
+    "SourceNetState.source_be_control_active_state": {
+      "status": "active",
+      "source_slice": "N2630",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "source_method": "BeControl.active()",
+      "params": [
+        {
+          "name": "version_type",
+          "type": "String",
+          "schema": "source_be_control_active_state_input.version_type"
+        },
+        {
+          "name": "steam",
+          "type": "bool",
+          "schema": "source_be_control_active_state_input.steam"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "active"
+      ],
+      "tests": [
+        "test_c08_be_control_active_registration",
+        "test_all_c08_be_control_active_input_evidence_is_exact",
+        "test_be_control_active_state",
+        "test_reference_graph_and_actual_c08_be_control_active"
+      ],
+      "runtime_proof": "/root/C08BeControlActiveProof",
+      "rule": "Source-backed BeControl.active() state from core/src/mindustry/net/BeControl.java."
+    },
+    "SourceNetState.source_be_control_is_update_available_state": {
+      "status": "active",
+      "source_slice": "N2630",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "source_method": "BeControl.isUpdateAvailable()",
+      "params": [
+        {
+          "name": "update_available",
+          "type": "bool",
+          "schema": "source_be_control_is_update_available_state_input.update_available"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_update_available"
+      ],
+      "tests": [
+        "test_c08_be_control_is_update_available_registration",
+        "test_all_c08_be_control_is_update_available_input_evidence_is_exact",
+        "test_be_control_is_update_available_state",
+        "test_reference_graph_and_actual_c08_be_control_is_update_available"
+      ],
+      "runtime_proof": "/root/C08BeControlIsUpdateAvailableProof",
+      "rule": "Source-backed BeControl.isUpdateAvailable() state from core/src/mindustry/net/BeControl.java."
+    },
+    "SourceNetState.source_server_group_hidden_state": {
+      "status": "active",
+      "source_slice": "N2630",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "source_method": "ServerGroup.hidden()",
+      "params": [
+        {
+          "name": "stored_present",
+          "type": "bool",
+          "schema": "source_server_group_hidden_state_input.stored_present"
+        },
+        {
+          "name": "stored_value",
+          "type": "bool",
+          "schema": "source_server_group_hidden_state_input.stored_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "hidden"
+      ],
+      "tests": [
+        "test_c08_server_group_hidden_registration",
+        "test_all_c08_server_group_hidden_input_evidence_is_exact",
+        "test_server_group_hidden_state",
+        "test_reference_graph_and_actual_c08_server_group_hidden"
+      ],
+      "runtime_proof": "/root/C08ServerGroupHiddenProof",
+      "rule": "Source-backed ServerGroup.hidden() state from core/src/mindustry/net/ServerGroup.java."
+    },
+    "SourceNetState.source_server_group_favorite_state": {
+      "status": "active",
+      "source_slice": "N2630",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "source_method": "ServerGroup.favorite()",
+      "params": [
+        {
+          "name": "stored_present",
+          "type": "bool",
+          "schema": "source_server_group_favorite_state_input.stored_present"
+        },
+        {
+          "name": "stored_value",
+          "type": "bool",
+          "schema": "source_server_group_favorite_state_input.stored_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "favorite"
+      ],
+      "tests": [
+        "test_c08_server_group_favorite_registration",
+        "test_all_c08_server_group_favorite_input_evidence_is_exact",
+        "test_server_group_favorite_state",
+        "test_reference_graph_and_actual_c08_server_group_favorite"
+      ],
+      "runtime_proof": "/root/C08ServerGroupFavoriteProof",
+      "rule": "Source-backed ServerGroup.favorite() state from core/src/mindustry/net/ServerGroup.java."
+    },
+    "SourceNetState.source_server_group_key_state": {
+      "status": "active",
+      "source_slice": "N2630",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "source_method": "ServerGroup.key()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_server_group_key_state_input.name"
+        },
+        {
+          "name": "first_address",
+          "type": "String",
+          "schema": "source_server_group_key_state_input.first_address"
+        },
+        {
+          "name": "addresses_size",
+          "type": "int",
+          "schema": "source_server_group_key_state_input.addresses_size"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "key"
+      ],
+      "tests": [
+        "test_c08_server_group_key_registration",
+        "test_all_c08_server_group_key_input_evidence_is_exact",
+        "test_server_group_key_state",
+        "test_reference_graph_and_actual_c08_server_group_key"
+      ],
+      "runtime_proof": "/root/C08ServerGroupKeyProof",
+      "rule": "Source-backed ServerGroup.key() state from core/src/mindustry/net/ServerGroup.java."
     }
   },
   "policy": {
