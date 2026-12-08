@@ -278435,6 +278435,424 @@
       },
       "runtime_proof": "/root/C08ModsListProof",
       "rule": "Source-backed Mods.list() state from Mods.java."
+    },
+    "source_data_manager_get_all_assets_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_all_assets_state",
+      "source_slice": "N2619",
+      "keys": {
+        "ordered_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return orderedAssets;",
+          "rule": "The orderedAssets field (DataManager.java:248), in asset order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_all_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetAllAssetsProof",
+      "rule": "Source-backed DataManager.getAllAssets() state from DataManager.java."
+    },
+    "source_data_manager_get_all_assets_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_all_assets_state",
+      "source_slice": "N2619",
+      "keys": {
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return orderedAssets;",
+          "rule": "orderedAssets (DataManager.java:248): the full asset list, passed through unchanged.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_all_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetAllAssetsProof",
+      "rule": "Source-backed DataManager.getAllAssets() state from DataManager.java."
+    },
+    "source_data_manager_has_external_assets_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_has_external_assets_state",
+      "source_slice": "N2619",
+      "keys": {
+        "ordered_external_assets_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return orderedExternalAssets.size > 0;",
+          "rule": "The size of orderedExternalAssets (DataManager.java:265), already counted by the frame.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_has_external_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerHasExternalAssetsProof",
+      "rule": "Source-backed DataManager.hasExternalAssets() state from DataManager.java."
+    },
+    "source_data_manager_has_external_assets_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_has_external_assets_state",
+      "source_slice": "N2619",
+      "keys": {
+        "has_external_assets": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return orderedExternalAssets.size > 0;",
+          "rule": "orderedExternalAssets.size > 0 (DataManager.java:265): true when at least one external asset is loaded -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_has_external_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerHasExternalAssetsProof",
+      "rule": "Source-backed DataManager.hasExternalAssets() state from DataManager.java."
+    },
+    "source_data_manager_get_all_external_assets_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_all_external_assets_state",
+      "source_slice": "N2619",
+      "keys": {
+        "ordered_external_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return orderedExternalAssets;",
+          "rule": "The orderedExternalAssets field (DataManager.java:270), in asset order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_all_external_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetAllExternalAssetsProof",
+      "rule": "Source-backed DataManager.getAllExternalAssets() state from DataManager.java."
+    },
+    "source_data_manager_get_all_external_assets_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_all_external_assets_state",
+      "source_slice": "N2619",
+      "keys": {
+        "external_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return orderedExternalAssets;",
+          "rule": "orderedExternalAssets (DataManager.java:270): the external assets, passed through unchanged.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_all_external_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetAllExternalAssetsProof",
+      "rule": "Source-backed DataManager.getAllExternalAssets() state from DataManager.java."
+    },
+    "source_data_manager_is_patched_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_is_patched_state",
+      "source_slice": "N2619",
+      "keys": {
+        "patched": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return patcher.isPatched(content);",
+          "rule": "The patcher.isPatched(content) verdict (DataManager.java:274), already resolved by the frame.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_is_patched_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerIsPatchedProof",
+      "rule": "Source-backed DataManager.isPatched(Object) state from DataManager.java."
+    },
+    "source_data_manager_is_patched_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_is_patched_state",
+      "source_slice": "N2619",
+      "keys": {
+        "is_patched": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return patcher.isPatched(content);",
+          "rule": "patcher.isPatched(content) (DataManager.java:274): true when the content is patched -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_is_patched_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerIsPatchedProof",
+      "rule": "Source-backed DataManager.isPatched(Object) state from DataManager.java."
+    },
+    "source_data_manager_get_assets_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_assets_state",
+      "source_slice": "N2619",
+      "keys": {
+        "type_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return assets.get(type, Seq::new).as();",
+          "rule": "The assets of the requested DataAssetType (DataManager.java:278), already read by the frame (an empty Array when the type is absent -- the Seq::new supplier never yields null).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetAssetsProof",
+      "rule": "Source-backed DataManager.getAssets(DataAssetType) state from DataManager.java."
+    },
+    "source_data_manager_get_assets_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_assets_state",
+      "source_slice": "N2619",
+      "keys": {
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return assets.get(type, Seq::new).as();",
+          "rule": "assets.get(type, Seq::new).as() (DataManager.java:278): the assets of the requested type as an Array (empty when the type is absent).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetAssetsProof",
+      "rule": "Source-backed DataManager.getAssets(DataAssetType) state from DataManager.java."
+    },
+    "source_data_manager_get_images_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_images_state",
+      "source_slice": "N2619",
+      "keys": {
+        "type_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(DataAssetType.image);",
+          "rule": "The assets of DataAssetType.image (DataManager.java:286), already read by the frame -- this method delegates to getAssets(DataAssetType.image) (A9.1).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_images_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetImagesProof",
+      "rule": "Source-backed DataManager.getImages() state from DataManager.java."
+    },
+    "source_data_manager_get_images_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_images_state",
+      "source_slice": "N2619",
+      "keys": {
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(DataAssetType.image);",
+          "rule": "getAssets(DataAssetType.image) (DataManager.java:286), delegated to source_data_manager_get_assets_state -- the image assets as an Array.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_images_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetImagesProof",
+      "rule": "Source-backed DataManager.getImages() state from DataManager.java."
+    },
+    "source_data_manager_get_patches_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_patches_state",
+      "source_slice": "N2619",
+      "keys": {
+        "type_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(DataAssetType.patch);",
+          "rule": "The assets of DataAssetType.patch (DataManager.java:290), already read by the frame -- this method delegates to getAssets(DataAssetType.patch) (A9.1).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_patches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetPatchesProof",
+      "rule": "Source-backed DataManager.getPatches() state from DataManager.java."
+    },
+    "source_data_manager_get_patches_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_patches_state",
+      "source_slice": "N2619",
+      "keys": {
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(DataAssetType.patch);",
+          "rule": "getAssets(DataAssetType.patch) (DataManager.java:290), delegated to source_data_manager_get_assets_state -- the patch assets as an Array.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_patches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetPatchesProof",
+      "rule": "Source-backed DataManager.getPatches() state from DataManager.java."
+    },
+    "source_data_manager_get_music_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_music_state",
+      "source_slice": "N2619",
+      "keys": {
+        "type_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(DataAssetType.music);",
+          "rule": "The assets of DataAssetType.music (DataManager.java:294), already read by the frame -- this method delegates to getAssets(DataAssetType.music) (A9.1).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_music_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetMusicProof",
+      "rule": "Source-backed DataManager.getMusic() state from DataManager.java."
+    },
+    "source_data_manager_get_music_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_music_state",
+      "source_slice": "N2619",
+      "keys": {
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(DataAssetType.music);",
+          "rule": "getAssets(DataAssetType.music) (DataManager.java:294), delegated to source_data_manager_get_assets_state -- the music assets as an Array.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_music_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetMusicProof",
+      "rule": "Source-backed DataManager.getMusic() state from DataManager.java."
+    },
+    "source_data_manager_get_sounds_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_sounds_state",
+      "source_slice": "N2619",
+      "keys": {
+        "type_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(DataAssetType.sound);",
+          "rule": "The assets of DataAssetType.sound (DataManager.java:298), already read by the frame -- this method delegates to getAssets(DataAssetType.sound) (A9.1).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_sounds_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetSoundsProof",
+      "rule": "Source-backed DataManager.getSounds() state from DataManager.java."
+    },
+    "source_data_manager_get_sounds_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_sounds_state",
+      "source_slice": "N2619",
+      "keys": {
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(DataAssetType.sound);",
+          "rule": "getAssets(DataAssetType.sound) (DataManager.java:298), delegated to source_data_manager_get_assets_state -- the sound assets as an Array.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_sounds_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetSoundsProof",
+      "rule": "Source-backed DataManager.getSounds() state from DataManager.java."
+    },
+    "source_data_manager_get_bundles_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_bundles_state",
+      "source_slice": "N2619",
+      "keys": {
+        "type_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(DataAssetType.bundle);",
+          "rule": "The assets of DataAssetType.bundle (DataManager.java:302), already read by the frame -- this method delegates to getAssets(DataAssetType.bundle) (A9.1).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_bundles_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetBundlesProof",
+      "rule": "Source-backed DataManager.getBundles() state from DataManager.java."
+    },
+    "source_data_manager_get_bundles_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_bundles_state",
+      "source_slice": "N2619",
+      "keys": {
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(DataAssetType.bundle);",
+          "rule": "getAssets(DataAssetType.bundle) (DataManager.java:302), delegated to source_data_manager_get_assets_state -- the bundle assets as an Array.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_bundles_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetBundlesProof",
+      "rule": "Source-backed DataManager.getBundles() state from DataManager.java."
+    },
+    "source_data_manager_get_content_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_content_state",
+      "source_slice": "N2619",
+      "keys": {
+        "type_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(DataAssetType.content);",
+          "rule": "The assets of DataAssetType.content (DataManager.java:306), already read by the frame -- this method delegates to getAssets(DataAssetType.content) (A9.1).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetContentProof",
+      "rule": "Source-backed DataManager.getContent() state from DataManager.java."
+    },
+    "source_data_manager_get_content_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_content_state",
+      "source_slice": "N2619",
+      "keys": {
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(DataAssetType.content);",
+          "rule": "getAssets(DataAssetType.content) (DataManager.java:306), delegated to source_data_manager_get_assets_state -- the content assets as an Array.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetContentProof",
+      "rule": "Source-backed DataManager.getContent() state from DataManager.java."
     }
   },
   "version": 1

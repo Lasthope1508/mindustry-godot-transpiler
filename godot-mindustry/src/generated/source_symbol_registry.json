@@ -206362,6 +206362,358 @@
         "test_reference_graph_and_actual_c08_mods_list"
       ],
       "runtime_proof": "/root/C08ModsListProof"
+    },
+    "source_data_manager_get_all_assets_state_input.ordered_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_all_assets_state",
+      "godot_symbol": "source_data_manager_get_all_assets_state_input.ordered_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getAllAssets()",
+      "java_expr": "        return orderedAssets;",
+      "rule": "The orderedAssets field (DataManager.java:248), in asset order.",
+      "tests": [
+        "test_c08_data_manager_get_all_assets_registration",
+        "test_all_c08_data_manager_get_all_assets_input_evidence_is_exact",
+        "test_data_manager_get_all_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_all_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetAllAssetsProof"
+    },
+    "source_data_manager_get_all_assets_state_result.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_all_assets_state",
+      "godot_symbol": "source_data_manager_get_all_assets_state_result.assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getAllAssets()",
+      "java_expr": "        return orderedAssets;",
+      "rule": "orderedAssets (DataManager.java:248): the full asset list, passed through unchanged.",
+      "tests": [
+        "test_c08_data_manager_get_all_assets_registration",
+        "test_all_c08_data_manager_get_all_assets_input_evidence_is_exact",
+        "test_data_manager_get_all_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_all_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetAllAssetsProof"
+    },
+    "source_data_manager_has_external_assets_state_input.ordered_external_assets_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_has_external_assets_state",
+      "godot_symbol": "source_data_manager_has_external_assets_state_input.ordered_external_assets_size",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.hasExternalAssets()",
+      "java_expr": "        return orderedExternalAssets.size > 0;",
+      "rule": "The size of orderedExternalAssets (DataManager.java:265), already counted by the frame.",
+      "tests": [
+        "test_c08_data_manager_has_external_assets_registration",
+        "test_all_c08_data_manager_has_external_assets_input_evidence_is_exact",
+        "test_data_manager_has_external_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_external_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasExternalAssetsProof"
+    },
+    "source_data_manager_has_external_assets_state_result.has_external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_has_external_assets_state",
+      "godot_symbol": "source_data_manager_has_external_assets_state_result.has_external_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.hasExternalAssets()",
+      "java_expr": "        return orderedExternalAssets.size > 0;",
+      "rule": "orderedExternalAssets.size > 0 (DataManager.java:265): true when at least one external asset is loaded -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_data_manager_has_external_assets_registration",
+        "test_all_c08_data_manager_has_external_assets_input_evidence_is_exact",
+        "test_data_manager_has_external_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_external_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasExternalAssetsProof"
+    },
+    "source_data_manager_get_all_external_assets_state_input.ordered_external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_all_external_assets_state",
+      "godot_symbol": "source_data_manager_get_all_external_assets_state_input.ordered_external_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getAllExternalAssets()",
+      "java_expr": "        return orderedExternalAssets;",
+      "rule": "The orderedExternalAssets field (DataManager.java:270), in asset order.",
+      "tests": [
+        "test_c08_data_manager_get_all_external_assets_registration",
+        "test_all_c08_data_manager_get_all_external_assets_input_evidence_is_exact",
+        "test_data_manager_get_all_external_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_all_external_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetAllExternalAssetsProof"
+    },
+    "source_data_manager_get_all_external_assets_state_result.external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_all_external_assets_state",
+      "godot_symbol": "source_data_manager_get_all_external_assets_state_result.external_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getAllExternalAssets()",
+      "java_expr": "        return orderedExternalAssets;",
+      "rule": "orderedExternalAssets (DataManager.java:270): the external assets, passed through unchanged.",
+      "tests": [
+        "test_c08_data_manager_get_all_external_assets_registration",
+        "test_all_c08_data_manager_get_all_external_assets_input_evidence_is_exact",
+        "test_data_manager_get_all_external_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_all_external_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetAllExternalAssetsProof"
+    },
+    "source_data_manager_is_patched_state_input.patched": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_is_patched_state",
+      "godot_symbol": "source_data_manager_is_patched_state_input.patched",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.isPatched(Object)",
+      "java_expr": "        return patcher.isPatched(content);",
+      "rule": "The patcher.isPatched(content) verdict (DataManager.java:274), already resolved by the frame.",
+      "tests": [
+        "test_c08_data_manager_is_patched_registration",
+        "test_all_c08_data_manager_is_patched_input_evidence_is_exact",
+        "test_data_manager_is_patched_state",
+        "test_reference_graph_and_actual_c08_data_manager_is_patched"
+      ],
+      "runtime_proof": "/root/C08DataManagerIsPatchedProof"
+    },
+    "source_data_manager_is_patched_state_result.is_patched": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_is_patched_state",
+      "godot_symbol": "source_data_manager_is_patched_state_result.is_patched",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.isPatched(Object)",
+      "java_expr": "        return patcher.isPatched(content);",
+      "rule": "patcher.isPatched(content) (DataManager.java:274): true when the content is patched -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_data_manager_is_patched_registration",
+        "test_all_c08_data_manager_is_patched_input_evidence_is_exact",
+        "test_data_manager_is_patched_state",
+        "test_reference_graph_and_actual_c08_data_manager_is_patched"
+      ],
+      "runtime_proof": "/root/C08DataManagerIsPatchedProof"
+    },
+    "source_data_manager_get_assets_state_input.type_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_assets_state",
+      "godot_symbol": "source_data_manager_get_assets_state_input.type_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getAssets(DataAssetType)",
+      "java_expr": "        return assets.get(type, Seq::new).as();",
+      "rule": "The assets of the requested DataAssetType (DataManager.java:278), already read by the frame (an empty Array when the type is absent -- the Seq::new supplier never yields null).",
+      "tests": [
+        "test_c08_data_manager_get_assets_registration",
+        "test_all_c08_data_manager_get_assets_input_evidence_is_exact",
+        "test_data_manager_get_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetAssetsProof"
+    },
+    "source_data_manager_get_assets_state_result.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_assets_state",
+      "godot_symbol": "source_data_manager_get_assets_state_result.assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getAssets(DataAssetType)",
+      "java_expr": "        return assets.get(type, Seq::new).as();",
+      "rule": "assets.get(type, Seq::new).as() (DataManager.java:278): the assets of the requested type as an Array (empty when the type is absent).",
+      "tests": [
+        "test_c08_data_manager_get_assets_registration",
+        "test_all_c08_data_manager_get_assets_input_evidence_is_exact",
+        "test_data_manager_get_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetAssetsProof"
+    },
+    "source_data_manager_get_images_state_input.type_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_images_state",
+      "godot_symbol": "source_data_manager_get_images_state_input.type_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getImages()",
+      "java_expr": "        return getAssets(DataAssetType.image);",
+      "rule": "The assets of DataAssetType.image (DataManager.java:286), already read by the frame -- this method delegates to getAssets(DataAssetType.image) (A9.1).",
+      "tests": [
+        "test_c08_data_manager_get_images_registration",
+        "test_all_c08_data_manager_get_images_input_evidence_is_exact",
+        "test_data_manager_get_images_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_images"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetImagesProof"
+    },
+    "source_data_manager_get_images_state_result.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_images_state",
+      "godot_symbol": "source_data_manager_get_images_state_result.assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getImages()",
+      "java_expr": "        return getAssets(DataAssetType.image);",
+      "rule": "getAssets(DataAssetType.image) (DataManager.java:286), delegated to source_data_manager_get_assets_state -- the image assets as an Array.",
+      "tests": [
+        "test_c08_data_manager_get_images_registration",
+        "test_all_c08_data_manager_get_images_input_evidence_is_exact",
+        "test_data_manager_get_images_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_images"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetImagesProof"
+    },
+    "source_data_manager_get_patches_state_input.type_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_patches_state",
+      "godot_symbol": "source_data_manager_get_patches_state_input.type_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getPatches()",
+      "java_expr": "        return getAssets(DataAssetType.patch);",
+      "rule": "The assets of DataAssetType.patch (DataManager.java:290), already read by the frame -- this method delegates to getAssets(DataAssetType.patch) (A9.1).",
+      "tests": [
+        "test_c08_data_manager_get_patches_registration",
+        "test_all_c08_data_manager_get_patches_input_evidence_is_exact",
+        "test_data_manager_get_patches_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_patches"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetPatchesProof"
+    },
+    "source_data_manager_get_patches_state_result.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_patches_state",
+      "godot_symbol": "source_data_manager_get_patches_state_result.assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getPatches()",
+      "java_expr": "        return getAssets(DataAssetType.patch);",
+      "rule": "getAssets(DataAssetType.patch) (DataManager.java:290), delegated to source_data_manager_get_assets_state -- the patch assets as an Array.",
+      "tests": [
+        "test_c08_data_manager_get_patches_registration",
+        "test_all_c08_data_manager_get_patches_input_evidence_is_exact",
+        "test_data_manager_get_patches_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_patches"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetPatchesProof"
+    },
+    "source_data_manager_get_music_state_input.type_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_music_state",
+      "godot_symbol": "source_data_manager_get_music_state_input.type_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getMusic()",
+      "java_expr": "        return getAssets(DataAssetType.music);",
+      "rule": "The assets of DataAssetType.music (DataManager.java:294), already read by the frame -- this method delegates to getAssets(DataAssetType.music) (A9.1).",
+      "tests": [
+        "test_c08_data_manager_get_music_registration",
+        "test_all_c08_data_manager_get_music_input_evidence_is_exact",
+        "test_data_manager_get_music_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_music"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetMusicProof"
+    },
+    "source_data_manager_get_music_state_result.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_music_state",
+      "godot_symbol": "source_data_manager_get_music_state_result.assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getMusic()",
+      "java_expr": "        return getAssets(DataAssetType.music);",
+      "rule": "getAssets(DataAssetType.music) (DataManager.java:294), delegated to source_data_manager_get_assets_state -- the music assets as an Array.",
+      "tests": [
+        "test_c08_data_manager_get_music_registration",
+        "test_all_c08_data_manager_get_music_input_evidence_is_exact",
+        "test_data_manager_get_music_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_music"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetMusicProof"
+    },
+    "source_data_manager_get_sounds_state_input.type_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_sounds_state",
+      "godot_symbol": "source_data_manager_get_sounds_state_input.type_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getSounds()",
+      "java_expr": "        return getAssets(DataAssetType.sound);",
+      "rule": "The assets of DataAssetType.sound (DataManager.java:298), already read by the frame -- this method delegates to getAssets(DataAssetType.sound) (A9.1).",
+      "tests": [
+        "test_c08_data_manager_get_sounds_registration",
+        "test_all_c08_data_manager_get_sounds_input_evidence_is_exact",
+        "test_data_manager_get_sounds_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_sounds"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetSoundsProof"
+    },
+    "source_data_manager_get_sounds_state_result.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_sounds_state",
+      "godot_symbol": "source_data_manager_get_sounds_state_result.assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getSounds()",
+      "java_expr": "        return getAssets(DataAssetType.sound);",
+      "rule": "getAssets(DataAssetType.sound) (DataManager.java:298), delegated to source_data_manager_get_assets_state -- the sound assets as an Array.",
+      "tests": [
+        "test_c08_data_manager_get_sounds_registration",
+        "test_all_c08_data_manager_get_sounds_input_evidence_is_exact",
+        "test_data_manager_get_sounds_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_sounds"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetSoundsProof"
+    },
+    "source_data_manager_get_bundles_state_input.type_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_bundles_state",
+      "godot_symbol": "source_data_manager_get_bundles_state_input.type_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getBundles()",
+      "java_expr": "        return getAssets(DataAssetType.bundle);",
+      "rule": "The assets of DataAssetType.bundle (DataManager.java:302), already read by the frame -- this method delegates to getAssets(DataAssetType.bundle) (A9.1).",
+      "tests": [
+        "test_c08_data_manager_get_bundles_registration",
+        "test_all_c08_data_manager_get_bundles_input_evidence_is_exact",
+        "test_data_manager_get_bundles_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_bundles"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetBundlesProof"
+    },
+    "source_data_manager_get_bundles_state_result.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_bundles_state",
+      "godot_symbol": "source_data_manager_get_bundles_state_result.assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getBundles()",
+      "java_expr": "        return getAssets(DataAssetType.bundle);",
+      "rule": "getAssets(DataAssetType.bundle) (DataManager.java:302), delegated to source_data_manager_get_assets_state -- the bundle assets as an Array.",
+      "tests": [
+        "test_c08_data_manager_get_bundles_registration",
+        "test_all_c08_data_manager_get_bundles_input_evidence_is_exact",
+        "test_data_manager_get_bundles_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_bundles"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetBundlesProof"
+    },
+    "source_data_manager_get_content_state_input.type_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_content_state",
+      "godot_symbol": "source_data_manager_get_content_state_input.type_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getContent()",
+      "java_expr": "        return getAssets(DataAssetType.content);",
+      "rule": "The assets of DataAssetType.content (DataManager.java:306), already read by the frame -- this method delegates to getAssets(DataAssetType.content) (A9.1).",
+      "tests": [
+        "test_c08_data_manager_get_content_registration",
+        "test_all_c08_data_manager_get_content_input_evidence_is_exact",
+        "test_data_manager_get_content_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_content"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetContentProof"
+    },
+    "source_data_manager_get_content_state_result.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_content_state",
+      "godot_symbol": "source_data_manager_get_content_state_result.assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getContent()",
+      "java_expr": "        return getAssets(DataAssetType.content);",
+      "rule": "getAssets(DataAssetType.content) (DataManager.java:306), delegated to source_data_manager_get_assets_state -- the content assets as an Array.",
+      "tests": [
+        "test_c08_data_manager_get_content_registration",
+        "test_all_c08_data_manager_get_content_input_evidence_is_exact",
+        "test_data_manager_get_content_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_content"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetContentProof"
     }
   },
   "version": 1

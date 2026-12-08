@@ -92858,6 +92858,281 @@
       ],
       "runtime_proof": "/root/C08ModsListProof",
       "rule": "Source-backed Mods.list() state from Mods.java."
+    },
+    "SourceDataManagerState.source_data_manager_get_all_assets_state": {
+      "status": "active",
+      "source_slice": "N2619",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.getAllAssets()",
+      "params": [
+        {
+          "name": "ordered_assets",
+          "type": "Array",
+          "schema": "source_data_manager_get_all_assets_state_input.ordered_assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_get_all_assets_registration",
+        "test_all_c08_data_manager_get_all_assets_input_evidence_is_exact",
+        "test_data_manager_get_all_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_all_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetAllAssetsProof",
+      "rule": "Source-backed DataManager.getAllAssets() state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_has_external_assets_state": {
+      "status": "active",
+      "source_slice": "N2619",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.hasExternalAssets()",
+      "params": [
+        {
+          "name": "ordered_external_assets_size",
+          "type": "int",
+          "schema": "source_data_manager_has_external_assets_state_input.ordered_external_assets_size"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_external_assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_has_external_assets_registration",
+        "test_all_c08_data_manager_has_external_assets_input_evidence_is_exact",
+        "test_data_manager_has_external_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_external_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasExternalAssetsProof",
+      "rule": "Source-backed DataManager.hasExternalAssets() state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_get_all_external_assets_state": {
+      "status": "active",
+      "source_slice": "N2619",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.getAllExternalAssets()",
+      "params": [
+        {
+          "name": "ordered_external_assets",
+          "type": "Array",
+          "schema": "source_data_manager_get_all_external_assets_state_input.ordered_external_assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "external_assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_get_all_external_assets_registration",
+        "test_all_c08_data_manager_get_all_external_assets_input_evidence_is_exact",
+        "test_data_manager_get_all_external_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_all_external_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetAllExternalAssetsProof",
+      "rule": "Source-backed DataManager.getAllExternalAssets() state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_is_patched_state": {
+      "status": "active",
+      "source_slice": "N2619",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.isPatched(Object)",
+      "params": [
+        {
+          "name": "patched",
+          "type": "bool",
+          "schema": "source_data_manager_is_patched_state_input.patched"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_patched"
+      ],
+      "tests": [
+        "test_c08_data_manager_is_patched_registration",
+        "test_all_c08_data_manager_is_patched_input_evidence_is_exact",
+        "test_data_manager_is_patched_state",
+        "test_reference_graph_and_actual_c08_data_manager_is_patched"
+      ],
+      "runtime_proof": "/root/C08DataManagerIsPatchedProof",
+      "rule": "Source-backed DataManager.isPatched(Object) state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_get_assets_state": {
+      "status": "active",
+      "source_slice": "N2619",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.getAssets(DataAssetType)",
+      "params": [
+        {
+          "name": "type_assets",
+          "type": "Array",
+          "schema": "source_data_manager_get_assets_state_input.type_assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_get_assets_registration",
+        "test_all_c08_data_manager_get_assets_input_evidence_is_exact",
+        "test_data_manager_get_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetAssetsProof",
+      "rule": "Source-backed DataManager.getAssets(DataAssetType) state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_get_images_state": {
+      "status": "active",
+      "source_slice": "N2619",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.getImages()",
+      "params": [
+        {
+          "name": "type_assets",
+          "type": "Array",
+          "schema": "source_data_manager_get_images_state_input.type_assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_get_images_registration",
+        "test_all_c08_data_manager_get_images_input_evidence_is_exact",
+        "test_data_manager_get_images_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_images"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetImagesProof",
+      "rule": "Source-backed DataManager.getImages() state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_get_patches_state": {
+      "status": "active",
+      "source_slice": "N2619",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.getPatches()",
+      "params": [
+        {
+          "name": "type_assets",
+          "type": "Array",
+          "schema": "source_data_manager_get_patches_state_input.type_assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_get_patches_registration",
+        "test_all_c08_data_manager_get_patches_input_evidence_is_exact",
+        "test_data_manager_get_patches_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_patches"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetPatchesProof",
+      "rule": "Source-backed DataManager.getPatches() state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_get_music_state": {
+      "status": "active",
+      "source_slice": "N2619",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.getMusic()",
+      "params": [
+        {
+          "name": "type_assets",
+          "type": "Array",
+          "schema": "source_data_manager_get_music_state_input.type_assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_get_music_registration",
+        "test_all_c08_data_manager_get_music_input_evidence_is_exact",
+        "test_data_manager_get_music_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_music"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetMusicProof",
+      "rule": "Source-backed DataManager.getMusic() state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_get_sounds_state": {
+      "status": "active",
+      "source_slice": "N2619",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.getSounds()",
+      "params": [
+        {
+          "name": "type_assets",
+          "type": "Array",
+          "schema": "source_data_manager_get_sounds_state_input.type_assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_get_sounds_registration",
+        "test_all_c08_data_manager_get_sounds_input_evidence_is_exact",
+        "test_data_manager_get_sounds_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_sounds"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetSoundsProof",
+      "rule": "Source-backed DataManager.getSounds() state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_get_bundles_state": {
+      "status": "active",
+      "source_slice": "N2619",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.getBundles()",
+      "params": [
+        {
+          "name": "type_assets",
+          "type": "Array",
+          "schema": "source_data_manager_get_bundles_state_input.type_assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_get_bundles_registration",
+        "test_all_c08_data_manager_get_bundles_input_evidence_is_exact",
+        "test_data_manager_get_bundles_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_bundles"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetBundlesProof",
+      "rule": "Source-backed DataManager.getBundles() state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_get_content_state": {
+      "status": "active",
+      "source_slice": "N2619",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.getContent()",
+      "params": [
+        {
+          "name": "type_assets",
+          "type": "Array",
+          "schema": "source_data_manager_get_content_state_input.type_assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_get_content_registration",
+        "test_all_c08_data_manager_get_content_input_evidence_is_exact",
+        "test_data_manager_get_content_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_content"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetContentProof",
+      "rule": "Source-backed DataManager.getContent() state from DataManager.java."
     }
   },
   "policy": {
