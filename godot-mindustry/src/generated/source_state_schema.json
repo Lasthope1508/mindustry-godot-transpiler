@@ -278101,6 +278101,340 @@
       },
       "runtime_proof": "/root/C08StreamBuilderIsDoneProof",
       "rule": "Source-backed Streamable.StreamBuilder.isDone() state from Streamable.java."
+    },
+    "source_mods_main_loader_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_main_loader_state",
+      "source_slice": "N2618",
+      "keys": {
+        "main_loader": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mainLoader;",
+          "rule": "The mainLoader field (Mods.java:60): the main class loader for all mods. ClassLoader is not modeled, so the frame hands it through as-is.",
+          "used_by": [
+            "SourceModsState.source_mods_main_loader_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsMainLoaderProof",
+      "rule": "Source-backed Mods.mainLoader() state from Mods.java."
+    },
+    "source_mods_main_loader_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_main_loader_state",
+      "source_slice": "N2618",
+      "keys": {
+        "main_loader": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mainLoader;",
+          "rule": "mainLoader() (Mods.java:60): the main class loader, passed through unchanged.",
+          "used_by": [
+            "SourceModsState.source_mods_main_loader_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsMainLoaderProof",
+      "rule": "Source-backed Mods.mainLoader() state from Mods.java."
+    },
+    "source_mods_get_mod_string_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_mod_string_state",
+      "source_slice": "N2618",
+      "keys": {
+        "found_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods.find(m -> m.name.equals(name));",
+          "rule": "The name of the first LoadedMod whose name equals the query (Mods.java:94), resolved by the frame; null when no mod matches.",
+          "used_by": [
+            "SourceModsState.source_mods_get_mod_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetModProof",
+      "rule": "Source-backed Mods.getMod(String) state from Mods.java."
+    },
+    "source_mods_get_mod_string_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_mod_string_state",
+      "source_slice": "N2618",
+      "keys": {
+        "mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods.find(m -> m.name.equals(name));",
+          "rule": "getMod(String) (Mods.java:94): the loaded mod found by name, or null if not found.",
+          "used_by": [
+            "SourceModsState.source_mods_get_mod_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetModProof",
+      "rule": "Source-backed Mods.getMod(String) state from Mods.java."
+    },
+    "source_mods_has_scripts_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_has_scripts_state",
+      "source_slice": "N2618",
+      "keys": {
+        "scripts_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return scripts != null;",
+          "rule": "Whether the scripts engine has been initialized (Mods.java:489): scripts != null, precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_mods_has_scripts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsHasScriptsProof",
+      "rule": "Source-backed Mods.hasScripts() state from Mods.java."
+    },
+    "source_mods_has_scripts_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_has_scripts_state",
+      "source_slice": "N2618",
+      "keys": {
+        "has_scripts": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return scripts != null;",
+          "rule": "hasScripts() (Mods.java:489): whether the scripting engine has been initialized.",
+          "used_by": [
+            "SourceModsState.source_mods_has_scripts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsHasScriptsProof",
+      "rule": "Source-backed Mods.hasScripts() state from Mods.java."
+    },
+    "source_mods_requires_reload_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_requires_reload_state",
+      "source_slice": "N2618",
+      "keys": {
+        "requires_reload": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return requiresReload;",
+          "rule": "The requiresReload field (Mods.java:493), precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_mods_requires_reload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsRequiresReloadProof",
+      "rule": "Source-backed Mods.requiresReload() state from Mods.java."
+    },
+    "source_mods_requires_reload_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_requires_reload_state",
+      "source_slice": "N2618",
+      "keys": {
+        "requires_reload": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return requiresReload;",
+          "rule": "requiresReload() (Mods.java:493): the requiresReload field value.",
+          "used_by": [
+            "SourceModsState.source_mods_requires_reload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsRequiresReloadProof",
+      "rule": "Source-backed Mods.requiresReload() state from Mods.java."
+    },
+    "source_mods_skip_mod_loading_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_skip_mod_loading_state",
+      "source_slice": "N2618",
+      "keys": {
+        "failed_to_launch": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return failedToLaunch && Core.settings.getBool(\"modcrashdisable\", true);",
+          "rule": "The failedToLaunch field (Mods.java:498), precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_mods_skip_mod_loading_state"
+          ]
+        },
+        "modcrashdisable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return failedToLaunch && Core.settings.getBool(\"modcrashdisable\", true);",
+          "rule": "The resolved Core.settings value of \"modcrashdisable\" (Mods.java:498), default true, precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_mods_skip_mod_loading_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsSkipModLoadingProof",
+      "rule": "Source-backed Mods.skipModLoading() state from Mods.java."
+    },
+    "source_mods_skip_mod_loading_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_skip_mod_loading_state",
+      "source_slice": "N2618",
+      "keys": {
+        "skip_mod_loading": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return failedToLaunch && Core.settings.getBool(\"modcrashdisable\", true);",
+          "rule": "skipModLoading() (Mods.java:498): failedToLaunch && the resolved modcrashdisable setting.",
+          "used_by": [
+            "SourceModsState.source_mods_skip_mod_loading_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsSkipModLoadingProof",
+      "rule": "Source-backed Mods.skipModLoading() state from Mods.java."
+    },
+    "source_mods_locate_mod_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_locate_mod_state",
+      "source_slice": "N2618",
+      "keys": {
+        "found_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods.find(mod -> mod.enabled() && mod.name.equals(name));",
+          "rule": "The name of the first ENABLED LoadedMod whose name equals the query (Mods.java:611), resolved by the frame; null when no enabled mod matches.",
+          "used_by": [
+            "SourceModsState.source_mods_locate_mod_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLocateModProof",
+      "rule": "Source-backed Mods.locateMod(String) state from Mods.java."
+    },
+    "source_mods_locate_mod_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_locate_mod_state",
+      "source_slice": "N2618",
+      "keys": {
+        "mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods.find(mod -> mod.enabled() && mod.name.equals(name));",
+          "rule": "locateMod(String) (Mods.java:611): the first enabled loaded mod found by name, or null.",
+          "used_by": [
+            "SourceModsState.source_mods_locate_mod_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLocateModProof",
+      "rule": "Source-backed Mods.locateMod(String) state from Mods.java."
+    },
+    "source_mods_has_content_errors_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_has_content_errors_state",
+      "source_slice": "N2618",
+      "keys": {
+        "any_mod_has_errors": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods.contains(LoadedMod::hasContentErrors) || (scripts != null && scripts.hasErrored());",
+          "rule": "Whether any LoadedMod has content errors (Mods.java:846): mods.contains(LoadedMod::hasContentErrors), precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_mods_has_content_errors_state"
+          ]
+        },
+        "scripts_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods.contains(LoadedMod::hasContentErrors) || (scripts != null && scripts.hasErrored());",
+          "rule": "Whether the scripts engine exists (Mods.java:846): scripts != null, precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_mods_has_content_errors_state"
+          ]
+        },
+        "scripts_errored": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods.contains(LoadedMod::hasContentErrors) || (scripts != null && scripts.hasErrored());",
+          "rule": "Whether the scripts engine errored (Mods.java:846): scripts.hasErrored(), precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_mods_has_content_errors_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsHasContentErrorsProof",
+      "rule": "Source-backed Mods.hasContentErrors() state from Mods.java."
+    },
+    "source_mods_has_content_errors_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_has_content_errors_state",
+      "source_slice": "N2618",
+      "keys": {
+        "has_content_errors": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods.contains(LoadedMod::hasContentErrors) || (scripts != null && scripts.hasErrored());",
+          "rule": "hasContentErrors() (Mods.java:846): any mod has content errors, or scripts exist and errored.",
+          "used_by": [
+            "SourceModsState.source_mods_has_content_errors_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsHasContentErrorsProof",
+      "rule": "Source-backed Mods.hasContentErrors() state from Mods.java."
+    },
+    "source_mods_list_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_list_state",
+      "source_slice": "N2618",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods;",
+          "rule": "The mods Seq (Mods.java:1019), handed to the frame as an Array of mod names.",
+          "used_by": [
+            "SourceModsState.source_mods_list_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsListProof",
+      "rule": "Source-backed Mods.list() state from Mods.java."
+    },
+    "source_mods_list_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_list_state",
+      "source_slice": "N2618",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods;",
+          "rule": "list() (Mods.java:1019): the loaded mods, passed through as an alias.",
+          "used_by": [
+            "SourceModsState.source_mods_list_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsListProof",
+      "rule": "Source-backed Mods.list() state from Mods.java."
     }
   },
   "version": 1

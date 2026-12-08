@@ -206058,6 +206058,310 @@
         "test_reference_graph_and_actual_c08_stream_builder_is_done"
       ],
       "runtime_proof": "/root/C08StreamBuilderIsDoneProof"
+    },
+    "source_mods_main_loader_state_input.main_loader": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_main_loader_state",
+      "godot_symbol": "source_mods_main_loader_state_input.main_loader",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.mainLoader()",
+      "java_expr": "        return mainLoader;",
+      "rule": "The mainLoader field (Mods.java:60): the main class loader for all mods. ClassLoader is not modeled, so the frame hands it through as-is.",
+      "tests": [
+        "test_c08_mods_main_loader_registration",
+        "test_all_c08_mods_main_loader_input_evidence_is_exact",
+        "test_mods_main_loader_state",
+        "test_reference_graph_and_actual_c08_mods_main_loader"
+      ],
+      "runtime_proof": "/root/C08ModsMainLoaderProof"
+    },
+    "source_mods_main_loader_state_result.main_loader": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_main_loader_state",
+      "godot_symbol": "source_mods_main_loader_state_result.main_loader",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.mainLoader()",
+      "java_expr": "        return mainLoader;",
+      "rule": "mainLoader() (Mods.java:60): the main class loader, passed through unchanged.",
+      "tests": [
+        "test_c08_mods_main_loader_registration",
+        "test_all_c08_mods_main_loader_input_evidence_is_exact",
+        "test_mods_main_loader_state",
+        "test_reference_graph_and_actual_c08_mods_main_loader"
+      ],
+      "runtime_proof": "/root/C08ModsMainLoaderProof"
+    },
+    "source_mods_get_mod_string_state_input.found_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_get_mod_string_state",
+      "godot_symbol": "source_mods_get_mod_string_state_input.found_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.getMod(String)",
+      "java_expr": "        return mods.find(m -> m.name.equals(name));",
+      "rule": "The name of the first LoadedMod whose name equals the query (Mods.java:94), resolved by the frame; null when no mod matches.",
+      "tests": [
+        "test_c08_mods_get_mod_registration",
+        "test_all_c08_mods_get_mod_input_evidence_is_exact",
+        "test_mods_get_mod_state",
+        "test_reference_graph_and_actual_c08_mods_get_mod"
+      ],
+      "runtime_proof": "/root/C08ModsGetModProof"
+    },
+    "source_mods_get_mod_string_state_result.mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_get_mod_string_state",
+      "godot_symbol": "source_mods_get_mod_string_state_result.mod",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.getMod(String)",
+      "java_expr": "        return mods.find(m -> m.name.equals(name));",
+      "rule": "getMod(String) (Mods.java:94): the loaded mod found by name, or null if not found.",
+      "tests": [
+        "test_c08_mods_get_mod_registration",
+        "test_all_c08_mods_get_mod_input_evidence_is_exact",
+        "test_mods_get_mod_state",
+        "test_reference_graph_and_actual_c08_mods_get_mod"
+      ],
+      "runtime_proof": "/root/C08ModsGetModProof"
+    },
+    "source_mods_has_scripts_state_input.scripts_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_has_scripts_state",
+      "godot_symbol": "source_mods_has_scripts_state_input.scripts_present",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.hasScripts()",
+      "java_expr": "        return scripts != null;",
+      "rule": "Whether the scripts engine has been initialized (Mods.java:489): scripts != null, precomputed by the frame.",
+      "tests": [
+        "test_c08_mods_has_scripts_registration",
+        "test_all_c08_mods_has_scripts_input_evidence_is_exact",
+        "test_mods_has_scripts_state",
+        "test_reference_graph_and_actual_c08_mods_has_scripts"
+      ],
+      "runtime_proof": "/root/C08ModsHasScriptsProof"
+    },
+    "source_mods_has_scripts_state_result.has_scripts": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_has_scripts_state",
+      "godot_symbol": "source_mods_has_scripts_state_result.has_scripts",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.hasScripts()",
+      "java_expr": "        return scripts != null;",
+      "rule": "hasScripts() (Mods.java:489): whether the scripting engine has been initialized.",
+      "tests": [
+        "test_c08_mods_has_scripts_registration",
+        "test_all_c08_mods_has_scripts_input_evidence_is_exact",
+        "test_mods_has_scripts_state",
+        "test_reference_graph_and_actual_c08_mods_has_scripts"
+      ],
+      "runtime_proof": "/root/C08ModsHasScriptsProof"
+    },
+    "source_mods_requires_reload_state_input.requires_reload": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_requires_reload_state",
+      "godot_symbol": "source_mods_requires_reload_state_input.requires_reload",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.requiresReload()",
+      "java_expr": "        return requiresReload;",
+      "rule": "The requiresReload field (Mods.java:493), precomputed by the frame.",
+      "tests": [
+        "test_c08_mods_requires_reload_registration",
+        "test_all_c08_mods_requires_reload_input_evidence_is_exact",
+        "test_mods_requires_reload_state",
+        "test_reference_graph_and_actual_c08_mods_requires_reload"
+      ],
+      "runtime_proof": "/root/C08ModsRequiresReloadProof"
+    },
+    "source_mods_requires_reload_state_result.requires_reload": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_requires_reload_state",
+      "godot_symbol": "source_mods_requires_reload_state_result.requires_reload",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.requiresReload()",
+      "java_expr": "        return requiresReload;",
+      "rule": "requiresReload() (Mods.java:493): the requiresReload field value.",
+      "tests": [
+        "test_c08_mods_requires_reload_registration",
+        "test_all_c08_mods_requires_reload_input_evidence_is_exact",
+        "test_mods_requires_reload_state",
+        "test_reference_graph_and_actual_c08_mods_requires_reload"
+      ],
+      "runtime_proof": "/root/C08ModsRequiresReloadProof"
+    },
+    "source_mods_skip_mod_loading_state_input.failed_to_launch": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_skip_mod_loading_state",
+      "godot_symbol": "source_mods_skip_mod_loading_state_input.failed_to_launch",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.skipModLoading()",
+      "java_expr": "        return failedToLaunch && Core.settings.getBool(\"modcrashdisable\", true);",
+      "rule": "The failedToLaunch field (Mods.java:498), precomputed by the frame.",
+      "tests": [
+        "test_c08_mods_skip_mod_loading_registration",
+        "test_all_c08_mods_skip_mod_loading_input_evidence_is_exact",
+        "test_mods_skip_mod_loading_state",
+        "test_reference_graph_and_actual_c08_mods_skip_mod_loading"
+      ],
+      "runtime_proof": "/root/C08ModsSkipModLoadingProof"
+    },
+    "source_mods_skip_mod_loading_state_input.modcrashdisable": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_skip_mod_loading_state",
+      "godot_symbol": "source_mods_skip_mod_loading_state_input.modcrashdisable",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.skipModLoading()",
+      "java_expr": "        return failedToLaunch && Core.settings.getBool(\"modcrashdisable\", true);",
+      "rule": "The resolved Core.settings value of \"modcrashdisable\" (Mods.java:498), default true, precomputed by the frame.",
+      "tests": [
+        "test_c08_mods_skip_mod_loading_registration",
+        "test_all_c08_mods_skip_mod_loading_input_evidence_is_exact",
+        "test_mods_skip_mod_loading_state",
+        "test_reference_graph_and_actual_c08_mods_skip_mod_loading"
+      ],
+      "runtime_proof": "/root/C08ModsSkipModLoadingProof"
+    },
+    "source_mods_skip_mod_loading_state_result.skip_mod_loading": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_skip_mod_loading_state",
+      "godot_symbol": "source_mods_skip_mod_loading_state_result.skip_mod_loading",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.skipModLoading()",
+      "java_expr": "        return failedToLaunch && Core.settings.getBool(\"modcrashdisable\", true);",
+      "rule": "skipModLoading() (Mods.java:498): failedToLaunch && the resolved modcrashdisable setting.",
+      "tests": [
+        "test_c08_mods_skip_mod_loading_registration",
+        "test_all_c08_mods_skip_mod_loading_input_evidence_is_exact",
+        "test_mods_skip_mod_loading_state",
+        "test_reference_graph_and_actual_c08_mods_skip_mod_loading"
+      ],
+      "runtime_proof": "/root/C08ModsSkipModLoadingProof"
+    },
+    "source_mods_locate_mod_state_input.found_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_locate_mod_state",
+      "godot_symbol": "source_mods_locate_mod_state_input.found_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.locateMod(String)",
+      "java_expr": "        return mods.find(mod -> mod.enabled() && mod.name.equals(name));",
+      "rule": "The name of the first ENABLED LoadedMod whose name equals the query (Mods.java:611), resolved by the frame; null when no enabled mod matches.",
+      "tests": [
+        "test_c08_mods_locate_mod_registration",
+        "test_all_c08_mods_locate_mod_input_evidence_is_exact",
+        "test_mods_locate_mod_state",
+        "test_reference_graph_and_actual_c08_mods_locate_mod"
+      ],
+      "runtime_proof": "/root/C08ModsLocateModProof"
+    },
+    "source_mods_locate_mod_state_result.mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_locate_mod_state",
+      "godot_symbol": "source_mods_locate_mod_state_result.mod",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.locateMod(String)",
+      "java_expr": "        return mods.find(mod -> mod.enabled() && mod.name.equals(name));",
+      "rule": "locateMod(String) (Mods.java:611): the first enabled loaded mod found by name, or null.",
+      "tests": [
+        "test_c08_mods_locate_mod_registration",
+        "test_all_c08_mods_locate_mod_input_evidence_is_exact",
+        "test_mods_locate_mod_state",
+        "test_reference_graph_and_actual_c08_mods_locate_mod"
+      ],
+      "runtime_proof": "/root/C08ModsLocateModProof"
+    },
+    "source_mods_has_content_errors_state_input.any_mod_has_errors": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_has_content_errors_state",
+      "godot_symbol": "source_mods_has_content_errors_state_input.any_mod_has_errors",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.hasContentErrors()",
+      "java_expr": "        return mods.contains(LoadedMod::hasContentErrors) || (scripts != null && scripts.hasErrored());",
+      "rule": "Whether any LoadedMod has content errors (Mods.java:846): mods.contains(LoadedMod::hasContentErrors), precomputed by the frame.",
+      "tests": [
+        "test_c08_mods_has_content_errors_registration",
+        "test_all_c08_mods_has_content_errors_input_evidence_is_exact",
+        "test_mods_has_content_errors_state",
+        "test_reference_graph_and_actual_c08_mods_has_content_errors"
+      ],
+      "runtime_proof": "/root/C08ModsHasContentErrorsProof"
+    },
+    "source_mods_has_content_errors_state_input.scripts_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_has_content_errors_state",
+      "godot_symbol": "source_mods_has_content_errors_state_input.scripts_present",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.hasContentErrors()",
+      "java_expr": "        return mods.contains(LoadedMod::hasContentErrors) || (scripts != null && scripts.hasErrored());",
+      "rule": "Whether the scripts engine exists (Mods.java:846): scripts != null, precomputed by the frame.",
+      "tests": [
+        "test_c08_mods_has_content_errors_registration",
+        "test_all_c08_mods_has_content_errors_input_evidence_is_exact",
+        "test_mods_has_content_errors_state",
+        "test_reference_graph_and_actual_c08_mods_has_content_errors"
+      ],
+      "runtime_proof": "/root/C08ModsHasContentErrorsProof"
+    },
+    "source_mods_has_content_errors_state_input.scripts_errored": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_has_content_errors_state",
+      "godot_symbol": "source_mods_has_content_errors_state_input.scripts_errored",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.hasContentErrors()",
+      "java_expr": "        return mods.contains(LoadedMod::hasContentErrors) || (scripts != null && scripts.hasErrored());",
+      "rule": "Whether the scripts engine errored (Mods.java:846): scripts.hasErrored(), precomputed by the frame.",
+      "tests": [
+        "test_c08_mods_has_content_errors_registration",
+        "test_all_c08_mods_has_content_errors_input_evidence_is_exact",
+        "test_mods_has_content_errors_state",
+        "test_reference_graph_and_actual_c08_mods_has_content_errors"
+      ],
+      "runtime_proof": "/root/C08ModsHasContentErrorsProof"
+    },
+    "source_mods_has_content_errors_state_result.has_content_errors": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_has_content_errors_state",
+      "godot_symbol": "source_mods_has_content_errors_state_result.has_content_errors",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.hasContentErrors()",
+      "java_expr": "        return mods.contains(LoadedMod::hasContentErrors) || (scripts != null && scripts.hasErrored());",
+      "rule": "hasContentErrors() (Mods.java:846): any mod has content errors, or scripts exist and errored.",
+      "tests": [
+        "test_c08_mods_has_content_errors_registration",
+        "test_all_c08_mods_has_content_errors_input_evidence_is_exact",
+        "test_mods_has_content_errors_state",
+        "test_reference_graph_and_actual_c08_mods_has_content_errors"
+      ],
+      "runtime_proof": "/root/C08ModsHasContentErrorsProof"
+    },
+    "source_mods_list_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_list_state",
+      "godot_symbol": "source_mods_list_state_input.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.list()",
+      "java_expr": "        return mods;",
+      "rule": "The mods Seq (Mods.java:1019), handed to the frame as an Array of mod names.",
+      "tests": [
+        "test_c08_mods_list_registration",
+        "test_all_c08_mods_list_input_evidence_is_exact",
+        "test_mods_list_state",
+        "test_reference_graph_and_actual_c08_mods_list"
+      ],
+      "runtime_proof": "/root/C08ModsListProof"
+    },
+    "source_mods_list_state_result.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_list_state",
+      "godot_symbol": "source_mods_list_state_result.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.list()",
+      "java_expr": "        return mods;",
+      "rule": "list() (Mods.java:1019): the loaded mods, passed through as an alias.",
+      "tests": [
+        "test_c08_mods_list_registration",
+        "test_all_c08_mods_list_input_evidence_is_exact",
+        "test_mods_list_state",
+        "test_reference_graph_and_actual_c08_mods_list"
+      ],
+      "runtime_proof": "/root/C08ModsListProof"
     }
   },
   "version": 1

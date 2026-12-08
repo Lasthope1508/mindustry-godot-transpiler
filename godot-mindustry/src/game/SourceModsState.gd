@@ -2,15 +2,105 @@ extends RefCounted
 class_name SourceModsState
 
 
-# Mods spares (N2615, batch C8-27 SLOT-B1 -- Tier B).
-# Four methods of Mods.java whose fields and callees
-# are resolved by the frame: LoadedMod (Mods.java:1255)
-# and ModMeta (Mods.java:1420) are static inner classes
-# of Mods, so all four functions live in this one file.
-# Function order follows the Java order: getModStrings
-# (990), LoadedMod.isSupported (1323),
+# Mods outer (N2618, batch C8-28 SLOT-A3 -- Tier A)
+# plus Mods spares (N2615, batch C8-27 SLOT-B1 --
+# Tier B). All methods of Mods.java whose fields and
+# callees are resolved by the frame: LoadedMod
+# (Mods.java:1255) and ModMeta (Mods.java:1420) are
+# static inner classes of Mods, so all functions live
+# in this one file. Function order follows the Java
+# order: mainLoader (59), getMod (93), hasScripts
+# (488), requiresReload (492), skipModLoading (497),
+# locateMod (610), hasContentErrors (845),
+# getModStrings (990), list (1018),
+# LoadedMod.isSupported (1323),
 # LoadedMod.isOutdated (1338), ModMeta.shortDescription
 # (1450).
+
+
+# Mods.mainLoader() — Mods.java:59-61:
+#     public ClassLoader mainLoader(){
+#         return mainLoader;
+#     }
+# Frame: passthrough identity -- ClassLoader is not
+# modeled, so the frame hands the mainLoader field
+# through as-is and the GD function returns it
+# unchanged.
+static func source_mods_main_loader_state(main_loader: Variant) -> Dictionary:
+	return {"main_loader": main_loader}
+
+
+# Mods.getMod(String) — Mods.java:93-95:
+#     public @Nullable LoadedMod getMod(String name){
+#         return mods.find(m -> m.name.equals(name));
+#     }
+# Frame: Seq.find takes the FIRST element whose name
+# equals the query; the frame resolves the find and
+# hands the found mod name (or null when no mod
+# matches) precomputed. This is the String overload
+# only -- getMod(Class) is a different method.
+static func source_mods_get_mod_string_state(found_name: Variant) -> Dictionary:
+	return {"mod": found_name}
+
+
+# Mods.hasScripts() — Mods.java:488-490:
+#     public boolean hasScripts(){
+#         return scripts != null;
+#     }
+# Frame: null-check -- the frame hands the
+# scripts-present flag precomputed; GD applies the
+# same boolean passthrough. scripts is @Nullable.
+static func source_mods_has_scripts_state(scripts_present: bool) -> Dictionary:
+	return {"has_scripts": scripts_present}
+
+
+# Mods.requiresReload() — Mods.java:492-494:
+#     public boolean requiresReload(){
+#         return requiresReload;
+#     }
+# Frame: field passthrough -- the frame hands the
+# requiresReload field precomputed; GD returns it
+# unchanged.
+static func source_mods_requires_reload_state(requires_reload: bool) -> Dictionary:
+	return {"requires_reload": requires_reload}
+
+
+# Mods.skipModLoading() — Mods.java:497-499:
+#     public boolean skipModLoading(){
+#         return failedToLaunch && Core.settings.getBool("modcrashdisable", true);
+#     }
+# Frame: settings value already resolved -- the frame
+# resolves Core.settings.getBool("modcrashdisable",
+# true), default true, and hands the boolean
+# precomputed; GD applies the &&.
+static func source_mods_skip_mod_loading_state(failed_to_launch: bool, modcrashdisable: bool) -> Dictionary:
+	return {"skip_mod_loading": failed_to_launch and modcrashdisable}
+
+
+# Mods.locateMod(String) — Mods.java:610-612:
+#     public LoadedMod locateMod(String name){
+#         return mods.find(mod -> mod.enabled() && mod.name.equals(name));
+#     }
+# Frame: Seq.find with an enabled() predicate -- the
+# frame resolves the find, enabled() included, and
+# hands the found mod name (or null when no enabled
+# mod matches) precomputed. locateMod differs from
+# getMod ONLY by the enabled() predicate, which is
+# already encoded in the frame result.
+static func source_mods_locate_mod_state(found_name: Variant) -> Dictionary:
+	return {"mod": found_name}
+
+
+# Mods.hasContentErrors() — Mods.java:845-847:
+#     public boolean hasContentErrors(){
+#         return mods.contains(LoadedMod::hasContentErrors) || (scripts != null && scripts.hasErrored());
+#     }
+# Frame: scripts.hasErrored() is a separate ported
+# method (C8-28 A5); the frame hands its boolean
+# precomputed and does not wait for slice order. The
+# scripts branch needs BOTH present and errored.
+static func source_mods_has_content_errors_state(any_mod_has_errors: bool, scripts_present: bool, scripts_errored: bool) -> Dictionary:
+	return {"has_content_errors": any_mod_has_errors or (scripts_present and scripts_errored)}
 
 
 # Mods.getModStrings() — Mods.java:990-991:
@@ -30,6 +120,18 @@ static func source_mods_get_mod_strings_state(mods: Array) -> Dictionary:
 		if not entry["hidden"] and entry["enabled"]:
 			mod_strings.append(entry["name"] + ":" + entry["version"])
 	return {"mod_strings": mod_strings}
+
+
+# Mods.list() — Mods.java:1018-1020:
+#     public Seq<LoadedMod> list(){
+#         return mods;
+#     }
+# Frame: passthrough alias -- the frame hands the
+# mods Seq as an Array and GD returns the same Array,
+# preserving order. list() returns the live Seq, so
+# the GD alias must not copy or sort.
+static func source_mods_list_state(mods: Array) -> Dictionary:
+	return {"mods": mods}
 
 
 # Strict Integer.parseInt (java.lang.Integer), reproduced
