@@ -206714,6 +206714,598 @@
         "test_reference_graph_and_actual_c08_data_manager_get_content"
       ],
       "runtime_proof": "/root/C08DataManagerGetContentProof"
+    },
+    "source_loaded_mod_is_java_state_input.meta_java": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_java_state",
+      "godot_symbol": "source_loaded_mod_is_java_state_input.meta_java",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isJava()",
+      "java_expr": "            return meta.java || main != null || meta.main != null;",
+      "rule": "The meta.java flag the frame read (Mods.java:1294): true when the mod declares itself a Java mod.",
+      "tests": [
+        "test_c08_loaded_mod_is_java_registration",
+        "test_all_c08_loaded_mod_is_java_input_evidence_is_exact",
+        "test_loaded_mod_is_java_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_java"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsJavaProof"
+    },
+    "source_loaded_mod_is_java_state_input.main_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_java_state",
+      "godot_symbol": "source_loaded_mod_is_java_state_input.main_present",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isJava()",
+      "java_expr": "            return meta.java || main != null || meta.main != null;",
+      "rule": "Whether the LoadedMod.main field is non-null (Mods.java:1294), precomputed by the frame.",
+      "tests": [
+        "test_c08_loaded_mod_is_java_registration",
+        "test_all_c08_loaded_mod_is_java_input_evidence_is_exact",
+        "test_loaded_mod_is_java_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_java"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsJavaProof"
+    },
+    "source_loaded_mod_is_java_state_input.meta_main_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_java_state",
+      "godot_symbol": "source_loaded_mod_is_java_state_input.meta_main_present",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isJava()",
+      "java_expr": "            return meta.java || main != null || meta.main != null;",
+      "rule": "Whether the meta.main field is non-null (Mods.java:1294), precomputed by the frame.",
+      "tests": [
+        "test_c08_loaded_mod_is_java_registration",
+        "test_all_c08_loaded_mod_is_java_input_evidence_is_exact",
+        "test_loaded_mod_is_java_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_java"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsJavaProof"
+    },
+    "source_loaded_mod_is_java_state_result.is_java": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_java_state",
+      "godot_symbol": "source_loaded_mod_is_java_state_result.is_java",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isJava()",
+      "java_expr": "            return meta.java || main != null || meta.main != null;",
+      "rule": "Whether the mod is a Java mod (Mods.java:1293-1295) -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_loaded_mod_is_java_registration",
+        "test_all_c08_loaded_mod_is_java_input_evidence_is_exact",
+        "test_loaded_mod_is_java_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_java"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsJavaProof"
+    },
+    "source_loaded_mod_get_repo_state_input.stored_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_get_repo_state",
+      "godot_symbol": "source_loaded_mod_get_repo_state_input.stored_present",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.getRepo()",
+      "java_expr": "            return Core.settings.getString(\"mod-\" + name + \"-repo\", meta.repo);",
+      "rule": "Whether a value is stored for the \"mod-<name>-repo\" key in Core.settings (Mods.java:1299): the settings lookup is precomputed by the frame.",
+      "tests": [
+        "test_c08_loaded_mod_get_repo_registration",
+        "test_all_c08_loaded_mod_get_repo_input_evidence_is_exact",
+        "test_loaded_mod_get_repo_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_get_repo"
+      ],
+      "runtime_proof": "/root/C08LoadedModGetRepoProof"
+    },
+    "source_loaded_mod_get_repo_state_input.stored_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_get_repo_state",
+      "godot_symbol": "source_loaded_mod_get_repo_state_input.stored_value",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.getRepo()",
+      "java_expr": "            return Core.settings.getString(\"mod-\" + name + \"-repo\", meta.repo);",
+      "rule": "The stored repo URL for the key, already looked up by the frame (Mods.java:1299); may be null when the stored value itself is null.",
+      "tests": [
+        "test_c08_loaded_mod_get_repo_registration",
+        "test_all_c08_loaded_mod_get_repo_input_evidence_is_exact",
+        "test_loaded_mod_get_repo_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_get_repo"
+      ],
+      "runtime_proof": "/root/C08LoadedModGetRepoProof"
+    },
+    "source_loaded_mod_get_repo_state_input.meta_repo": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_get_repo_state",
+      "godot_symbol": "source_loaded_mod_get_repo_state_input.meta_repo",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.getRepo()",
+      "java_expr": "            return Core.settings.getString(\"mod-\" + name + \"-repo\", meta.repo);",
+      "rule": "The meta.repo default (Mods.java:1299): returned when nothing is stored; @Nullable (Mods.java:1427), so it may be null.",
+      "tests": [
+        "test_c08_loaded_mod_get_repo_registration",
+        "test_all_c08_loaded_mod_get_repo_input_evidence_is_exact",
+        "test_loaded_mod_get_repo_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_get_repo"
+      ],
+      "runtime_proof": "/root/C08LoadedModGetRepoProof"
+    },
+    "source_loaded_mod_get_repo_state_result.repo": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_get_repo_state",
+      "godot_symbol": "source_loaded_mod_get_repo_state_result.repo",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.getRepo()",
+      "java_expr": "            return Core.settings.getString(\"mod-\" + name + \"-repo\", meta.repo);",
+      "rule": "The repo URL (Mods.java:1298-1300): the stored value when present, meta.repo otherwise; null when both are null.",
+      "tests": [
+        "test_c08_loaded_mod_get_repo_registration",
+        "test_all_c08_loaded_mod_get_repo_input_evidence_is_exact",
+        "test_loaded_mod_get_repo_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_get_repo"
+      ],
+      "runtime_proof": "/root/C08LoadedModGetRepoProof"
+    },
+    "source_loaded_mod_enabled_state_input.state_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_enabled_state",
+      "godot_symbol": "source_loaded_mod_enabled_state_input.state_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.enabled()",
+      "java_expr": "            return state == ModState.enabled || state == ModState.contentErrors;",
+      "rule": "The LoadedMod.state enum name the frame read (Mods.java:1307): one of enabled, contentErrors, disabled, missing, etc.",
+      "tests": [
+        "test_c08_loaded_mod_enabled_registration",
+        "test_all_c08_loaded_mod_enabled_input_evidence_is_exact",
+        "test_loaded_mod_enabled_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_enabled"
+      ],
+      "runtime_proof": "/root/C08LoadedModEnabledProof"
+    },
+    "source_loaded_mod_enabled_state_result.enabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_enabled_state",
+      "godot_symbol": "source_loaded_mod_enabled_state_result.enabled",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.enabled()",
+      "java_expr": "            return state == ModState.enabled || state == ModState.contentErrors;",
+      "rule": "Whether the mod counts as enabled (Mods.java:1306-1308) -- true for the enabled and contentErrors states only.",
+      "tests": [
+        "test_c08_loaded_mod_enabled_registration",
+        "test_all_c08_loaded_mod_enabled_input_evidence_is_exact",
+        "test_loaded_mod_enabled_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_enabled"
+      ],
+      "runtime_proof": "/root/C08LoadedModEnabledProof"
+    },
+    "source_loaded_mod_should_be_enabled_state_input.stored_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_should_be_enabled_state",
+      "godot_symbol": "source_loaded_mod_should_be_enabled_state_input.stored_present",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.shouldBeEnabled()",
+      "java_expr": "            return Core.settings.getBool(\"mod-\" + name + \"-enabled\", true);",
+      "rule": "Whether a value is stored for the \"mod-<name>-enabled\" key in Core.settings (Mods.java:1311): the settings lookup is precomputed by the frame.",
+      "tests": [
+        "test_c08_loaded_mod_should_be_enabled_registration",
+        "test_all_c08_loaded_mod_should_be_enabled_input_evidence_is_exact",
+        "test_loaded_mod_should_be_enabled_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_should_be_enabled"
+      ],
+      "runtime_proof": "/root/C08LoadedModShouldBeEnabledProof"
+    },
+    "source_loaded_mod_should_be_enabled_state_input.stored_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_should_be_enabled_state",
+      "godot_symbol": "source_loaded_mod_should_be_enabled_state_input.stored_value",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.shouldBeEnabled()",
+      "java_expr": "            return Core.settings.getBool(\"mod-\" + name + \"-enabled\", true);",
+      "rule": "The stored boolean for the key, already looked up by the frame (Mods.java:1311).",
+      "tests": [
+        "test_c08_loaded_mod_should_be_enabled_registration",
+        "test_all_c08_loaded_mod_should_be_enabled_input_evidence_is_exact",
+        "test_loaded_mod_should_be_enabled_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_should_be_enabled"
+      ],
+      "runtime_proof": "/root/C08LoadedModShouldBeEnabledProof"
+    },
+    "source_loaded_mod_should_be_enabled_state_result.should_be_enabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_should_be_enabled_state",
+      "godot_symbol": "source_loaded_mod_should_be_enabled_state_result.should_be_enabled",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.shouldBeEnabled()",
+      "java_expr": "            return Core.settings.getBool(\"mod-\" + name + \"-enabled\", true);",
+      "rule": "Whether the mod should be enabled (Mods.java:1310-1312): the stored value when present, true by default.",
+      "tests": [
+        "test_c08_loaded_mod_should_be_enabled_registration",
+        "test_all_c08_loaded_mod_should_be_enabled_input_evidence_is_exact",
+        "test_loaded_mod_should_be_enabled_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_should_be_enabled"
+      ],
+      "runtime_proof": "/root/C08LoadedModShouldBeEnabledProof"
+    },
+    "source_loaded_mod_has_unmet_dependencies_state_input.missing_dependencies_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_has_unmet_dependencies_state",
+      "godot_symbol": "source_loaded_mod_has_unmet_dependencies_state_input.missing_dependencies_size",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.hasUnmetDependencies()",
+      "java_expr": "            return !missingDependencies.isEmpty();",
+      "rule": "The size of the missingDependencies Seq the frame read (Mods.java:1315).",
+      "tests": [
+        "test_c08_loaded_mod_has_unmet_dependencies_registration",
+        "test_all_c08_loaded_mod_has_unmet_dependencies_input_evidence_is_exact",
+        "test_loaded_mod_has_unmet_dependencies_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_has_unmet_dependencies"
+      ],
+      "runtime_proof": "/root/C08LoadedModHasUnmetDependenciesProof"
+    },
+    "source_loaded_mod_has_unmet_dependencies_state_result.has_unmet_dependencies": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_has_unmet_dependencies_state",
+      "godot_symbol": "source_loaded_mod_has_unmet_dependencies_state_result.has_unmet_dependencies",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.hasUnmetDependencies()",
+      "java_expr": "            return !missingDependencies.isEmpty();",
+      "rule": "Whether the mod has unmet dependencies (Mods.java:1314-1316) -- true when the missing list is non-empty.",
+      "tests": [
+        "test_c08_loaded_mod_has_unmet_dependencies_registration",
+        "test_all_c08_loaded_mod_has_unmet_dependencies_input_evidence_is_exact",
+        "test_loaded_mod_has_unmet_dependencies_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_has_unmet_dependencies"
+      ],
+      "runtime_proof": "/root/C08LoadedModHasUnmetDependenciesProof"
+    },
+    "source_loaded_mod_has_content_errors_state_input.errored_content_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_has_content_errors_state",
+      "godot_symbol": "source_loaded_mod_has_content_errors_state_input.errored_content_size",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.hasContentErrors()",
+      "java_expr": "            return !erroredContent.isEmpty();",
+      "rule": "The size of the erroredContent ObjectSet the frame read (Mods.java:1319).",
+      "tests": [
+        "test_c08_loaded_mod_has_content_errors_registration",
+        "test_all_c08_loaded_mod_has_content_errors_input_evidence_is_exact",
+        "test_loaded_mod_has_content_errors_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_has_content_errors"
+      ],
+      "runtime_proof": "/root/C08LoadedModHasContentErrorsProof"
+    },
+    "source_loaded_mod_has_content_errors_state_result.has_content_errors": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_has_content_errors_state",
+      "godot_symbol": "source_loaded_mod_has_content_errors_state_result.has_content_errors",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.hasContentErrors()",
+      "java_expr": "            return !erroredContent.isEmpty();",
+      "rule": "Whether the mod has content errors (Mods.java:1318-1320) -- true when the errored set is non-empty.",
+      "tests": [
+        "test_c08_loaded_mod_has_content_errors_registration",
+        "test_all_c08_loaded_mod_has_content_errors_input_evidence_is_exact",
+        "test_loaded_mod_has_content_errors_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_has_content_errors"
+      ],
+      "runtime_proof": "/root/C08LoadedModHasContentErrorsProof"
+    },
+    "source_loaded_mod_is_blacklisted_state_input.contains_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_blacklisted_state",
+      "godot_symbol": "source_loaded_mod_is_blacklisted_state_input.contains_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isBlacklisted()",
+      "java_expr": "            return meta.isBlacklisted();",
+      "rule": "Whether blacklistedMods contains the mod name (Mods.java:1447), precomputed by the frame for the ModMeta.isBlacklisted() delegate.",
+      "tests": [
+        "test_c08_loaded_mod_is_blacklisted_registration",
+        "test_all_c08_loaded_mod_is_blacklisted_input_evidence_is_exact",
+        "test_loaded_mod_is_blacklisted_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_blacklisted"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsBlacklistedProof"
+    },
+    "source_loaded_mod_is_blacklisted_state_input.contains_name_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_blacklisted_state",
+      "godot_symbol": "source_loaded_mod_is_blacklisted_state_input.contains_name_version",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isBlacklisted()",
+      "java_expr": "            return meta.isBlacklisted();",
+      "rule": "Whether blacklistedMods contains name + \":\" + version (Mods.java:1447), precomputed by the frame for the ModMeta.isBlacklisted() delegate.",
+      "tests": [
+        "test_c08_loaded_mod_is_blacklisted_registration",
+        "test_all_c08_loaded_mod_is_blacklisted_input_evidence_is_exact",
+        "test_loaded_mod_is_blacklisted_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_blacklisted"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsBlacklistedProof"
+    },
+    "source_loaded_mod_is_blacklisted_state_result.is_blacklisted": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_blacklisted_state",
+      "godot_symbol": "source_loaded_mod_is_blacklisted_state_result.is_blacklisted",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isBlacklisted()",
+      "java_expr": "            return meta.isBlacklisted();",
+      "rule": "Whether the mod is blacklisted (Mods.java:1333-1335) -- the ModMeta.isBlacklisted() verdict, delegated, not recomputed.",
+      "tests": [
+        "test_c08_loaded_mod_is_blacklisted_registration",
+        "test_all_c08_loaded_mod_is_blacklisted_input_evidence_is_exact",
+        "test_loaded_mod_is_blacklisted_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_blacklisted"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsBlacklistedProof"
+    },
+    "source_loaded_mod_get_min_major_state_input.min_major": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_get_min_major_state",
+      "godot_symbol": "source_loaded_mod_get_min_major_state_input.min_major",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.getMinMajor()",
+      "java_expr": "            return meta.getMinMajor();",
+      "rule": "The meta.getMinMajor() result the frame read (Mods.java:1343): the major version of the mod-declared minimum game version.",
+      "tests": [
+        "test_c08_loaded_mod_get_min_major_registration",
+        "test_all_c08_loaded_mod_get_min_major_input_evidence_is_exact",
+        "test_loaded_mod_get_min_major_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_get_min_major"
+      ],
+      "runtime_proof": "/root/C08LoadedModGetMinMajorProof"
+    },
+    "source_loaded_mod_get_min_major_state_result.min_major": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_get_min_major_state",
+      "godot_symbol": "source_loaded_mod_get_min_major_state_result.min_major",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.getMinMajor()",
+      "java_expr": "            return meta.getMinMajor();",
+      "rule": "The minimum major game version (Mods.java:1342-1344), passed through unchanged.",
+      "tests": [
+        "test_c08_loaded_mod_get_min_major_registration",
+        "test_all_c08_loaded_mod_get_min_major_input_evidence_is_exact",
+        "test_loaded_mod_get_min_major_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_get_min_major"
+      ],
+      "runtime_proof": "/root/C08LoadedModGetMinMajorProof"
+    },
+    "source_loaded_mod_get_steam_id_state_input.stored_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_get_steam_id_state",
+      "godot_symbol": "source_loaded_mod_get_steam_id_state_input.stored_present",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.getSteamID()",
+      "java_expr": "            return Core.settings.getString(name + \"-steamid\", null);",
+      "rule": "Whether a value is stored for the \"<name>-steamid\" key in Core.settings (Mods.java:1356): the settings lookup is precomputed by the frame.",
+      "tests": [
+        "test_c08_loaded_mod_get_steam_id_registration",
+        "test_all_c08_loaded_mod_get_steam_id_input_evidence_is_exact",
+        "test_loaded_mod_get_steam_id_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_get_steam_id"
+      ],
+      "runtime_proof": "/root/C08LoadedModGetSteamIDProof"
+    },
+    "source_loaded_mod_get_steam_id_state_input.stored_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_get_steam_id_state",
+      "godot_symbol": "source_loaded_mod_get_steam_id_state_input.stored_value",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.getSteamID()",
+      "java_expr": "            return Core.settings.getString(name + \"-steamid\", null);",
+      "rule": "The stored Steam workshop id for the key, already looked up by the frame (Mods.java:1356); may be null when the stored value itself is null.",
+      "tests": [
+        "test_c08_loaded_mod_get_steam_id_registration",
+        "test_all_c08_loaded_mod_get_steam_id_input_evidence_is_exact",
+        "test_loaded_mod_get_steam_id_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_get_steam_id"
+      ],
+      "runtime_proof": "/root/C08LoadedModGetSteamIDProof"
+    },
+    "source_loaded_mod_get_steam_id_state_result.steam_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_get_steam_id_state",
+      "godot_symbol": "source_loaded_mod_get_steam_id_state_result.steam_id",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.getSteamID()",
+      "java_expr": "            return Core.settings.getString(name + \"-steamid\", null);",
+      "rule": "The Steam workshop id (Mods.java:1355-1357): the stored value when present, null otherwise.",
+      "tests": [
+        "test_c08_loaded_mod_get_steam_id_registration",
+        "test_all_c08_loaded_mod_get_steam_id_input_evidence_is_exact",
+        "test_loaded_mod_get_steam_id_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_get_steam_id"
+      ],
+      "runtime_proof": "/root/C08LoadedModGetSteamIDProof"
+    },
+    "source_loaded_mod_steam_title_state_input.meta_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_steam_title_state",
+      "godot_symbol": "source_loaded_mod_steam_title_state_input.meta_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.steamTitle()",
+      "java_expr": "            return meta.name;",
+      "rule": "The meta.name field the frame read (Mods.java:1371): the mod name as defined in mod.json, never null.",
+      "tests": [
+        "test_c08_loaded_mod_steam_title_registration",
+        "test_all_c08_loaded_mod_steam_title_input_evidence_is_exact",
+        "test_loaded_mod_steam_title_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_steam_title"
+      ],
+      "runtime_proof": "/root/C08LoadedModSteamTitleProof"
+    },
+    "source_loaded_mod_steam_title_state_result.steam_title": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_steam_title_state",
+      "godot_symbol": "source_loaded_mod_steam_title_state_result.steam_title",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.steamTitle()",
+      "java_expr": "            return meta.name;",
+      "rule": "The Steam workshop title (Mods.java:1370-1372): meta.name, passed through unchanged.",
+      "tests": [
+        "test_c08_loaded_mod_steam_title_registration",
+        "test_all_c08_loaded_mod_steam_title_input_evidence_is_exact",
+        "test_loaded_mod_steam_title_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_steam_title"
+      ],
+      "runtime_proof": "/root/C08LoadedModSteamTitleProof"
+    },
+    "source_loaded_mod_steam_description_state_input.meta_description": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_steam_description_state",
+      "godot_symbol": "source_loaded_mod_steam_description_state_input.meta_description",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.steamDescription()",
+      "java_expr": "            return meta.description;",
+      "rule": "The meta.description field the frame read (Mods.java:1376): @Nullable (Mods.java:1427), so it may be null.",
+      "tests": [
+        "test_c08_loaded_mod_steam_description_registration",
+        "test_all_c08_loaded_mod_steam_description_input_evidence_is_exact",
+        "test_loaded_mod_steam_description_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_steam_description"
+      ],
+      "runtime_proof": "/root/C08LoadedModSteamDescriptionProof"
+    },
+    "source_loaded_mod_steam_description_state_result.steam_description": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_steam_description_state",
+      "godot_symbol": "source_loaded_mod_steam_description_state_result.steam_description",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.steamDescription()",
+      "java_expr": "            return meta.description;",
+      "rule": "The Steam workshop description (Mods.java:1375-1377): meta.description, passed through unchanged; null stays null.",
+      "tests": [
+        "test_c08_loaded_mod_steam_description_registration",
+        "test_all_c08_loaded_mod_steam_description_input_evidence_is_exact",
+        "test_loaded_mod_steam_description_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_steam_description"
+      ],
+      "runtime_proof": "/root/C08LoadedModSteamDescriptionProof"
+    },
+    "source_loaded_mod_steam_tag_state_result.steam_tag": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_steam_tag_state",
+      "godot_symbol": "source_loaded_mod_steam_tag_state_result.steam_tag",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.steamTag()",
+      "java_expr": "            return \"mod\";",
+      "rule": "The Steam workshop tag (Mods.java:1380-1382): the constant \"mod\" -- NOT \"map\" (Map.steamTag, N2590).",
+      "tests": [
+        "test_c08_loaded_mod_steam_tag_registration",
+        "test_all_c08_loaded_mod_steam_tag_input_evidence_is_exact",
+        "test_loaded_mod_steam_tag_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_steam_tag"
+      ],
+      "runtime_proof": "/root/C08LoadedModSteamTagProof"
+    },
+    "source_loaded_mod_create_steam_folder_state_input.file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_create_steam_folder_state",
+      "godot_symbol": "source_loaded_mod_create_steam_folder_state_input.file_path",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.createSteamFolder(String)",
+      "java_expr": "            return file;",
+      "rule": "The LoadedMod.file path the frame read (Mods.java:1386): the mod zip file/folder on disk.",
+      "tests": [
+        "test_c08_loaded_mod_create_steam_folder_registration",
+        "test_all_c08_loaded_mod_create_steam_folder_input_evidence_is_exact",
+        "test_loaded_mod_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08LoadedModCreateSteamFolderProof"
+    },
+    "source_loaded_mod_create_steam_folder_state_result.steam_folder": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_create_steam_folder_state",
+      "godot_symbol": "source_loaded_mod_create_steam_folder_state_result.steam_folder",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.createSteamFolder(String)",
+      "java_expr": "            return file;",
+      "rule": "The Steam workshop folder (Mods.java:1385-1387): the mod file path, passed through unchanged.",
+      "tests": [
+        "test_c08_loaded_mod_create_steam_folder_registration",
+        "test_all_c08_loaded_mod_create_steam_folder_input_evidence_is_exact",
+        "test_loaded_mod_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08LoadedModCreateSteamFolderProof"
+    },
+    "source_loaded_mod_create_steam_preview_state_input.file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_create_steam_preview_state",
+      "godot_symbol": "source_loaded_mod_create_steam_preview_state_input.file_path",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.createSteamPreview(String)",
+      "java_expr": "            return file.child(\"preview.png\");",
+      "rule": "The LoadedMod.file path the frame read (Mods.java:1391): the mod zip file/folder on disk.",
+      "tests": [
+        "test_c08_loaded_mod_create_steam_preview_registration",
+        "test_all_c08_loaded_mod_create_steam_preview_input_evidence_is_exact",
+        "test_loaded_mod_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08LoadedModCreateSteamPreviewProof"
+    },
+    "source_loaded_mod_create_steam_preview_state_result.steam_preview": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_create_steam_preview_state",
+      "godot_symbol": "source_loaded_mod_create_steam_preview_state_result.steam_preview",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.createSteamPreview(String)",
+      "java_expr": "            return file.child(\"preview.png\");",
+      "rule": "The Steam workshop preview image path (Mods.java:1390-1392): the mod file path with \"/preview.png\" appended.",
+      "tests": [
+        "test_c08_loaded_mod_create_steam_preview_registration",
+        "test_all_c08_loaded_mod_create_steam_preview_input_evidence_is_exact",
+        "test_loaded_mod_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08LoadedModCreateSteamPreviewProof"
+    },
+    "source_mod_meta_is_blacklisted_state_input.contains_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_is_blacklisted_state",
+      "godot_symbol": "source_mod_meta_is_blacklisted_state_input.contains_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.isBlacklisted()",
+      "java_expr": "            return blacklistedMods.contains(name) || blacklistedMods.contains(name + \":\" + version);",
+      "rule": "Whether the static blacklistedMods ObjectSet contains the mod name (Mods.java:1447), precomputed by the frame.",
+      "tests": [
+        "test_c08_mod_meta_is_blacklisted_registration",
+        "test_all_c08_mod_meta_is_blacklisted_input_evidence_is_exact",
+        "test_mod_meta_is_blacklisted_state",
+        "test_reference_graph_and_actual_c08_mod_meta_is_blacklisted"
+      ],
+      "runtime_proof": "/root/C08ModMetaIsBlacklistedProof"
+    },
+    "source_mod_meta_is_blacklisted_state_input.contains_name_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_is_blacklisted_state",
+      "godot_symbol": "source_mod_meta_is_blacklisted_state_input.contains_name_version",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.isBlacklisted()",
+      "java_expr": "            return blacklistedMods.contains(name) || blacklistedMods.contains(name + \":\" + version);",
+      "rule": "Whether blacklistedMods contains name + \":\" + version (Mods.java:1447), precomputed by the frame.",
+      "tests": [
+        "test_c08_mod_meta_is_blacklisted_registration",
+        "test_all_c08_mod_meta_is_blacklisted_input_evidence_is_exact",
+        "test_mod_meta_is_blacklisted_state",
+        "test_reference_graph_and_actual_c08_mod_meta_is_blacklisted"
+      ],
+      "runtime_proof": "/root/C08ModMetaIsBlacklistedProof"
+    },
+    "source_mod_meta_is_blacklisted_state_result.is_blacklisted": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_is_blacklisted_state",
+      "godot_symbol": "source_mod_meta_is_blacklisted_state_result.is_blacklisted",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.isBlacklisted()",
+      "java_expr": "            return blacklistedMods.contains(name) || blacklistedMods.contains(name + \":\" + version);",
+      "rule": "Whether the mod is manually blacklisted (Mods.java:1446-1448) -- true when either the bare name or the name:version key is in the static set.",
+      "tests": [
+        "test_c08_mod_meta_is_blacklisted_registration",
+        "test_all_c08_mod_meta_is_blacklisted_input_evidence_is_exact",
+        "test_mod_meta_is_blacklisted_state",
+        "test_reference_graph_and_actual_c08_mod_meta_is_blacklisted"
+      ],
+      "runtime_proof": "/root/C08ModMetaIsBlacklistedProof"
     }
   },
   "version": 1

@@ -93133,6 +93133,415 @@
       ],
       "runtime_proof": "/root/C08DataManagerGetContentProof",
       "rule": "Source-backed DataManager.getContent() state from DataManager.java."
+    },
+    "SourceModsState.source_loaded_mod_is_java_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.isJava()",
+      "params": [
+        {
+          "name": "meta_java",
+          "type": "bool",
+          "schema": "source_loaded_mod_is_java_state_input.meta_java"
+        },
+        {
+          "name": "main_present",
+          "type": "bool",
+          "schema": "source_loaded_mod_is_java_state_input.main_present"
+        },
+        {
+          "name": "meta_main_present",
+          "type": "bool",
+          "schema": "source_loaded_mod_is_java_state_input.meta_main_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_java"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_is_java_registration",
+        "test_all_c08_loaded_mod_is_java_input_evidence_is_exact",
+        "test_loaded_mod_is_java_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_java"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsJavaProof",
+      "rule": "Source-backed LoadedMod.isJava() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_get_repo_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.getRepo()",
+      "params": [
+        {
+          "name": "stored_present",
+          "type": "bool",
+          "schema": "source_loaded_mod_get_repo_state_input.stored_present"
+        },
+        {
+          "name": "stored_value",
+          "type": "Variant",
+          "schema": "source_loaded_mod_get_repo_state_input.stored_value"
+        },
+        {
+          "name": "meta_repo",
+          "type": "Variant",
+          "schema": "source_loaded_mod_get_repo_state_input.meta_repo"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "repo"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_get_repo_registration",
+        "test_all_c08_loaded_mod_get_repo_input_evidence_is_exact",
+        "test_loaded_mod_get_repo_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_get_repo"
+      ],
+      "runtime_proof": "/root/C08LoadedModGetRepoProof",
+      "rule": "Source-backed LoadedMod.getRepo() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_enabled_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.enabled()",
+      "params": [
+        {
+          "name": "state_name",
+          "type": "String",
+          "schema": "source_loaded_mod_enabled_state_input.state_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "enabled"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_enabled_registration",
+        "test_all_c08_loaded_mod_enabled_input_evidence_is_exact",
+        "test_loaded_mod_enabled_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_enabled"
+      ],
+      "runtime_proof": "/root/C08LoadedModEnabledProof",
+      "rule": "Source-backed LoadedMod.enabled() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_should_be_enabled_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.shouldBeEnabled()",
+      "params": [
+        {
+          "name": "stored_present",
+          "type": "bool",
+          "schema": "source_loaded_mod_should_be_enabled_state_input.stored_present"
+        },
+        {
+          "name": "stored_value",
+          "type": "bool",
+          "schema": "source_loaded_mod_should_be_enabled_state_input.stored_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "should_be_enabled"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_should_be_enabled_registration",
+        "test_all_c08_loaded_mod_should_be_enabled_input_evidence_is_exact",
+        "test_loaded_mod_should_be_enabled_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_should_be_enabled"
+      ],
+      "runtime_proof": "/root/C08LoadedModShouldBeEnabledProof",
+      "rule": "Source-backed LoadedMod.shouldBeEnabled() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_has_unmet_dependencies_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.hasUnmetDependencies()",
+      "params": [
+        {
+          "name": "missing_dependencies_size",
+          "type": "int",
+          "schema": "source_loaded_mod_has_unmet_dependencies_state_input.missing_dependencies_size"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_unmet_dependencies"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_has_unmet_dependencies_registration",
+        "test_all_c08_loaded_mod_has_unmet_dependencies_input_evidence_is_exact",
+        "test_loaded_mod_has_unmet_dependencies_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_has_unmet_dependencies"
+      ],
+      "runtime_proof": "/root/C08LoadedModHasUnmetDependenciesProof",
+      "rule": "Source-backed LoadedMod.hasUnmetDependencies() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_has_content_errors_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.hasContentErrors()",
+      "params": [
+        {
+          "name": "errored_content_size",
+          "type": "int",
+          "schema": "source_loaded_mod_has_content_errors_state_input.errored_content_size"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_content_errors"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_has_content_errors_registration",
+        "test_all_c08_loaded_mod_has_content_errors_input_evidence_is_exact",
+        "test_loaded_mod_has_content_errors_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_has_content_errors"
+      ],
+      "runtime_proof": "/root/C08LoadedModHasContentErrorsProof",
+      "rule": "Source-backed LoadedMod.hasContentErrors() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_is_blacklisted_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.isBlacklisted()",
+      "params": [
+        {
+          "name": "contains_name",
+          "type": "bool",
+          "schema": "source_loaded_mod_is_blacklisted_state_input.contains_name"
+        },
+        {
+          "name": "contains_name_version",
+          "type": "bool",
+          "schema": "source_loaded_mod_is_blacklisted_state_input.contains_name_version"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_blacklisted"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_is_blacklisted_registration",
+        "test_all_c08_loaded_mod_is_blacklisted_input_evidence_is_exact",
+        "test_loaded_mod_is_blacklisted_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_blacklisted"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsBlacklistedProof",
+      "rule": "Source-backed LoadedMod.isBlacklisted() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_get_min_major_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.getMinMajor()",
+      "params": [
+        {
+          "name": "min_major",
+          "type": "int",
+          "schema": "source_loaded_mod_get_min_major_state_input.min_major"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "min_major"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_get_min_major_registration",
+        "test_all_c08_loaded_mod_get_min_major_input_evidence_is_exact",
+        "test_loaded_mod_get_min_major_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_get_min_major"
+      ],
+      "runtime_proof": "/root/C08LoadedModGetMinMajorProof",
+      "rule": "Source-backed LoadedMod.getMinMajor() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_get_steam_id_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.getSteamID()",
+      "params": [
+        {
+          "name": "stored_present",
+          "type": "bool",
+          "schema": "source_loaded_mod_get_steam_id_state_input.stored_present"
+        },
+        {
+          "name": "stored_value",
+          "type": "Variant",
+          "schema": "source_loaded_mod_get_steam_id_state_input.stored_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_id"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_get_steam_id_registration",
+        "test_all_c08_loaded_mod_get_steam_id_input_evidence_is_exact",
+        "test_loaded_mod_get_steam_id_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_get_steam_id"
+      ],
+      "runtime_proof": "/root/C08LoadedModGetSteamIDProof",
+      "rule": "Source-backed LoadedMod.getSteamID() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_steam_title_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.steamTitle()",
+      "params": [
+        {
+          "name": "meta_name",
+          "type": "String",
+          "schema": "source_loaded_mod_steam_title_state_input.meta_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_title"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_steam_title_registration",
+        "test_all_c08_loaded_mod_steam_title_input_evidence_is_exact",
+        "test_loaded_mod_steam_title_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_steam_title"
+      ],
+      "runtime_proof": "/root/C08LoadedModSteamTitleProof",
+      "rule": "Source-backed LoadedMod.steamTitle() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_steam_description_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.steamDescription()",
+      "params": [
+        {
+          "name": "meta_description",
+          "type": "Variant",
+          "schema": "source_loaded_mod_steam_description_state_input.meta_description"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_description"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_steam_description_registration",
+        "test_all_c08_loaded_mod_steam_description_input_evidence_is_exact",
+        "test_loaded_mod_steam_description_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_steam_description"
+      ],
+      "runtime_proof": "/root/C08LoadedModSteamDescriptionProof",
+      "rule": "Source-backed LoadedMod.steamDescription() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_steam_tag_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.steamTag()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_tag"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_steam_tag_registration",
+        "test_all_c08_loaded_mod_steam_tag_input_evidence_is_exact",
+        "test_loaded_mod_steam_tag_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_steam_tag"
+      ],
+      "runtime_proof": "/root/C08LoadedModSteamTagProof",
+      "rule": "Source-backed LoadedMod.steamTag() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_create_steam_folder_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.createSteamFolder(String)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_loaded_mod_create_steam_folder_state_input.file_path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_folder"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_create_steam_folder_registration",
+        "test_all_c08_loaded_mod_create_steam_folder_input_evidence_is_exact",
+        "test_loaded_mod_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08LoadedModCreateSteamFolderProof",
+      "rule": "Source-backed LoadedMod.createSteamFolder(String) state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_create_steam_preview_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.createSteamPreview(String)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_loaded_mod_create_steam_preview_state_input.file_path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_preview"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_create_steam_preview_registration",
+        "test_all_c08_loaded_mod_create_steam_preview_input_evidence_is_exact",
+        "test_loaded_mod_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08LoadedModCreateSteamPreviewProof",
+      "rule": "Source-backed LoadedMod.createSteamPreview(String) state from Mods.java."
+    },
+    "SourceModsState.source_mod_meta_is_blacklisted_state": {
+      "status": "active",
+      "source_slice": "N2620",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "ModMeta.isBlacklisted()",
+      "params": [
+        {
+          "name": "contains_name",
+          "type": "bool",
+          "schema": "source_mod_meta_is_blacklisted_state_input.contains_name"
+        },
+        {
+          "name": "contains_name_version",
+          "type": "bool",
+          "schema": "source_mod_meta_is_blacklisted_state_input.contains_name_version"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_blacklisted"
+      ],
+      "tests": [
+        "test_c08_mod_meta_is_blacklisted_registration",
+        "test_all_c08_mod_meta_is_blacklisted_input_evidence_is_exact",
+        "test_mod_meta_is_blacklisted_state",
+        "test_reference_graph_and_actual_c08_mod_meta_is_blacklisted"
+      ],
+      "runtime_proof": "/root/C08ModMetaIsBlacklistedProof",
+      "rule": "Source-backed ModMeta.isBlacklisted() state from Mods.java."
     }
   },
   "policy": {

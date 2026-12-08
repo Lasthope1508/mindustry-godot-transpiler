@@ -278853,6 +278853,637 @@
       },
       "runtime_proof": "/root/C08DataManagerGetContentProof",
       "rule": "Source-backed DataManager.getContent() state from DataManager.java."
+    },
+    "source_loaded_mod_is_java_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_is_java_state",
+      "source_slice": "N2620",
+      "keys": {
+        "meta_java": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return meta.java || main != null || meta.main != null;",
+          "rule": "The meta.java flag the frame read (Mods.java:1294): true when the mod declares itself a Java mod.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_java_state"
+          ]
+        },
+        "main_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return meta.java || main != null || meta.main != null;",
+          "rule": "Whether the LoadedMod.main field is non-null (Mods.java:1294), precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_java_state"
+          ]
+        },
+        "meta_main_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return meta.java || main != null || meta.main != null;",
+          "rule": "Whether the meta.main field is non-null (Mods.java:1294), precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_java_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModIsJavaProof",
+      "rule": "Source-backed LoadedMod.isJava() state from Mods.java."
+    },
+    "source_loaded_mod_is_java_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_is_java_state",
+      "source_slice": "N2620",
+      "keys": {
+        "is_java": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return meta.java || main != null || meta.main != null;",
+          "rule": "Whether the mod is a Java mod (Mods.java:1293-1295) -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_java_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModIsJavaProof",
+      "rule": "Source-backed LoadedMod.isJava() state from Mods.java."
+    },
+    "source_loaded_mod_get_repo_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_get_repo_state",
+      "source_slice": "N2620",
+      "keys": {
+        "stored_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Core.settings.getString(\"mod-\" + name + \"-repo\", meta.repo);",
+          "rule": "Whether a value is stored for the \"mod-<name>-repo\" key in Core.settings (Mods.java:1299): the settings lookup is precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_get_repo_state"
+          ]
+        },
+        "stored_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Core.settings.getString(\"mod-\" + name + \"-repo\", meta.repo);",
+          "rule": "The stored repo URL for the key, already looked up by the frame (Mods.java:1299); may be null when the stored value itself is null.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_get_repo_state"
+          ]
+        },
+        "meta_repo": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Core.settings.getString(\"mod-\" + name + \"-repo\", meta.repo);",
+          "rule": "The meta.repo default (Mods.java:1299): returned when nothing is stored; @Nullable (Mods.java:1427), so it may be null.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_get_repo_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModGetRepoProof",
+      "rule": "Source-backed LoadedMod.getRepo() state from Mods.java."
+    },
+    "source_loaded_mod_get_repo_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_get_repo_state",
+      "source_slice": "N2620",
+      "keys": {
+        "repo": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Core.settings.getString(\"mod-\" + name + \"-repo\", meta.repo);",
+          "rule": "The repo URL (Mods.java:1298-1300): the stored value when present, meta.repo otherwise; null when both are null.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_get_repo_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModGetRepoProof",
+      "rule": "Source-backed LoadedMod.getRepo() state from Mods.java."
+    },
+    "source_loaded_mod_enabled_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_enabled_state",
+      "source_slice": "N2620",
+      "keys": {
+        "state_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return state == ModState.enabled || state == ModState.contentErrors;",
+          "rule": "The LoadedMod.state enum name the frame read (Mods.java:1307): one of enabled, contentErrors, disabled, missing, etc.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_enabled_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModEnabledProof",
+      "rule": "Source-backed LoadedMod.enabled() state from Mods.java."
+    },
+    "source_loaded_mod_enabled_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_enabled_state",
+      "source_slice": "N2620",
+      "keys": {
+        "enabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return state == ModState.enabled || state == ModState.contentErrors;",
+          "rule": "Whether the mod counts as enabled (Mods.java:1306-1308) -- true for the enabled and contentErrors states only.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_enabled_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModEnabledProof",
+      "rule": "Source-backed LoadedMod.enabled() state from Mods.java."
+    },
+    "source_loaded_mod_should_be_enabled_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_should_be_enabled_state",
+      "source_slice": "N2620",
+      "keys": {
+        "stored_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Core.settings.getBool(\"mod-\" + name + \"-enabled\", true);",
+          "rule": "Whether a value is stored for the \"mod-<name>-enabled\" key in Core.settings (Mods.java:1311): the settings lookup is precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_should_be_enabled_state"
+          ]
+        },
+        "stored_value": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Core.settings.getBool(\"mod-\" + name + \"-enabled\", true);",
+          "rule": "The stored boolean for the key, already looked up by the frame (Mods.java:1311).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_should_be_enabled_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModShouldBeEnabledProof",
+      "rule": "Source-backed LoadedMod.shouldBeEnabled() state from Mods.java."
+    },
+    "source_loaded_mod_should_be_enabled_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_should_be_enabled_state",
+      "source_slice": "N2620",
+      "keys": {
+        "should_be_enabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Core.settings.getBool(\"mod-\" + name + \"-enabled\", true);",
+          "rule": "Whether the mod should be enabled (Mods.java:1310-1312): the stored value when present, true by default.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_should_be_enabled_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModShouldBeEnabledProof",
+      "rule": "Source-backed LoadedMod.shouldBeEnabled() state from Mods.java."
+    },
+    "source_loaded_mod_has_unmet_dependencies_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_has_unmet_dependencies_state",
+      "source_slice": "N2620",
+      "keys": {
+        "missing_dependencies_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return !missingDependencies.isEmpty();",
+          "rule": "The size of the missingDependencies Seq the frame read (Mods.java:1315).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_has_unmet_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModHasUnmetDependenciesProof",
+      "rule": "Source-backed LoadedMod.hasUnmetDependencies() state from Mods.java."
+    },
+    "source_loaded_mod_has_unmet_dependencies_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_has_unmet_dependencies_state",
+      "source_slice": "N2620",
+      "keys": {
+        "has_unmet_dependencies": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return !missingDependencies.isEmpty();",
+          "rule": "Whether the mod has unmet dependencies (Mods.java:1314-1316) -- true when the missing list is non-empty.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_has_unmet_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModHasUnmetDependenciesProof",
+      "rule": "Source-backed LoadedMod.hasUnmetDependencies() state from Mods.java."
+    },
+    "source_loaded_mod_has_content_errors_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_has_content_errors_state",
+      "source_slice": "N2620",
+      "keys": {
+        "errored_content_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return !erroredContent.isEmpty();",
+          "rule": "The size of the erroredContent ObjectSet the frame read (Mods.java:1319).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_has_content_errors_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModHasContentErrorsProof",
+      "rule": "Source-backed LoadedMod.hasContentErrors() state from Mods.java."
+    },
+    "source_loaded_mod_has_content_errors_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_has_content_errors_state",
+      "source_slice": "N2620",
+      "keys": {
+        "has_content_errors": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return !erroredContent.isEmpty();",
+          "rule": "Whether the mod has content errors (Mods.java:1318-1320) -- true when the errored set is non-empty.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_has_content_errors_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModHasContentErrorsProof",
+      "rule": "Source-backed LoadedMod.hasContentErrors() state from Mods.java."
+    },
+    "source_loaded_mod_is_blacklisted_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_is_blacklisted_state",
+      "source_slice": "N2620",
+      "keys": {
+        "contains_name": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return meta.isBlacklisted();",
+          "rule": "Whether blacklistedMods contains the mod name (Mods.java:1447), precomputed by the frame for the ModMeta.isBlacklisted() delegate.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_blacklisted_state"
+          ]
+        },
+        "contains_name_version": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return meta.isBlacklisted();",
+          "rule": "Whether blacklistedMods contains name + \":\" + version (Mods.java:1447), precomputed by the frame for the ModMeta.isBlacklisted() delegate.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_blacklisted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModIsBlacklistedProof",
+      "rule": "Source-backed LoadedMod.isBlacklisted() state from Mods.java."
+    },
+    "source_loaded_mod_is_blacklisted_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_is_blacklisted_state",
+      "source_slice": "N2620",
+      "keys": {
+        "is_blacklisted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return meta.isBlacklisted();",
+          "rule": "Whether the mod is blacklisted (Mods.java:1333-1335) -- the ModMeta.isBlacklisted() verdict, delegated, not recomputed.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_blacklisted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModIsBlacklistedProof",
+      "rule": "Source-backed LoadedMod.isBlacklisted() state from Mods.java."
+    },
+    "source_loaded_mod_get_min_major_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_get_min_major_state",
+      "source_slice": "N2620",
+      "keys": {
+        "min_major": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return meta.getMinMajor();",
+          "rule": "The meta.getMinMajor() result the frame read (Mods.java:1343): the major version of the mod-declared minimum game version.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_get_min_major_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModGetMinMajorProof",
+      "rule": "Source-backed LoadedMod.getMinMajor() state from Mods.java."
+    },
+    "source_loaded_mod_get_min_major_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_get_min_major_state",
+      "source_slice": "N2620",
+      "keys": {
+        "min_major": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return meta.getMinMajor();",
+          "rule": "The minimum major game version (Mods.java:1342-1344), passed through unchanged.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_get_min_major_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModGetMinMajorProof",
+      "rule": "Source-backed LoadedMod.getMinMajor() state from Mods.java."
+    },
+    "source_loaded_mod_get_steam_id_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_get_steam_id_state",
+      "source_slice": "N2620",
+      "keys": {
+        "stored_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Core.settings.getString(name + \"-steamid\", null);",
+          "rule": "Whether a value is stored for the \"<name>-steamid\" key in Core.settings (Mods.java:1356): the settings lookup is precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_get_steam_id_state"
+          ]
+        },
+        "stored_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Core.settings.getString(name + \"-steamid\", null);",
+          "rule": "The stored Steam workshop id for the key, already looked up by the frame (Mods.java:1356); may be null when the stored value itself is null.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_get_steam_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModGetSteamIDProof",
+      "rule": "Source-backed LoadedMod.getSteamID() state from Mods.java."
+    },
+    "source_loaded_mod_get_steam_id_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_get_steam_id_state",
+      "source_slice": "N2620",
+      "keys": {
+        "steam_id": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Core.settings.getString(name + \"-steamid\", null);",
+          "rule": "The Steam workshop id (Mods.java:1355-1357): the stored value when present, null otherwise.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_get_steam_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModGetSteamIDProof",
+      "rule": "Source-backed LoadedMod.getSteamID() state from Mods.java."
+    },
+    "source_loaded_mod_steam_title_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_steam_title_state",
+      "source_slice": "N2620",
+      "keys": {
+        "meta_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return meta.name;",
+          "rule": "The meta.name field the frame read (Mods.java:1371): the mod name as defined in mod.json, never null.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_steam_title_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModSteamTitleProof",
+      "rule": "Source-backed LoadedMod.steamTitle() state from Mods.java."
+    },
+    "source_loaded_mod_steam_title_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_steam_title_state",
+      "source_slice": "N2620",
+      "keys": {
+        "steam_title": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return meta.name;",
+          "rule": "The Steam workshop title (Mods.java:1370-1372): meta.name, passed through unchanged.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_steam_title_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModSteamTitleProof",
+      "rule": "Source-backed LoadedMod.steamTitle() state from Mods.java."
+    },
+    "source_loaded_mod_steam_description_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_steam_description_state",
+      "source_slice": "N2620",
+      "keys": {
+        "meta_description": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return meta.description;",
+          "rule": "The meta.description field the frame read (Mods.java:1376): @Nullable (Mods.java:1427), so it may be null.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_steam_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModSteamDescriptionProof",
+      "rule": "Source-backed LoadedMod.steamDescription() state from Mods.java."
+    },
+    "source_loaded_mod_steam_description_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_steam_description_state",
+      "source_slice": "N2620",
+      "keys": {
+        "steam_description": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return meta.description;",
+          "rule": "The Steam workshop description (Mods.java:1375-1377): meta.description, passed through unchanged; null stays null.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_steam_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModSteamDescriptionProof",
+      "rule": "Source-backed LoadedMod.steamDescription() state from Mods.java."
+    },
+    "source_loaded_mod_steam_tag_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_steam_tag_state",
+      "source_slice": "N2620",
+      "keys": {
+        "steam_tag": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return \"mod\";",
+          "rule": "The Steam workshop tag (Mods.java:1380-1382): the constant \"mod\" -- NOT \"map\" (Map.steamTag, N2590).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_steam_tag_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModSteamTagProof",
+      "rule": "Source-backed LoadedMod.steamTag() state from Mods.java."
+    },
+    "source_loaded_mod_create_steam_folder_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_create_steam_folder_state",
+      "source_slice": "N2620",
+      "keys": {
+        "file_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return file;",
+          "rule": "The LoadedMod.file path the frame read (Mods.java:1386): the mod zip file/folder on disk.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_create_steam_folder_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModCreateSteamFolderProof",
+      "rule": "Source-backed LoadedMod.createSteamFolder(String) state from Mods.java."
+    },
+    "source_loaded_mod_create_steam_folder_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_create_steam_folder_state",
+      "source_slice": "N2620",
+      "keys": {
+        "steam_folder": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return file;",
+          "rule": "The Steam workshop folder (Mods.java:1385-1387): the mod file path, passed through unchanged.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_create_steam_folder_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModCreateSteamFolderProof",
+      "rule": "Source-backed LoadedMod.createSteamFolder(String) state from Mods.java."
+    },
+    "source_loaded_mod_create_steam_preview_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_create_steam_preview_state",
+      "source_slice": "N2620",
+      "keys": {
+        "file_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return file.child(\"preview.png\");",
+          "rule": "The LoadedMod.file path the frame read (Mods.java:1391): the mod zip file/folder on disk.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_create_steam_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModCreateSteamPreviewProof",
+      "rule": "Source-backed LoadedMod.createSteamPreview(String) state from Mods.java."
+    },
+    "source_loaded_mod_create_steam_preview_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_create_steam_preview_state",
+      "source_slice": "N2620",
+      "keys": {
+        "steam_preview": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return file.child(\"preview.png\");",
+          "rule": "The Steam workshop preview image path (Mods.java:1390-1392): the mod file path with \"/preview.png\" appended.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_create_steam_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModCreateSteamPreviewProof",
+      "rule": "Source-backed LoadedMod.createSteamPreview(String) state from Mods.java."
+    },
+    "source_mod_meta_is_blacklisted_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_is_blacklisted_state",
+      "source_slice": "N2620",
+      "keys": {
+        "contains_name": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return blacklistedMods.contains(name) || blacklistedMods.contains(name + \":\" + version);",
+          "rule": "Whether the static blacklistedMods ObjectSet contains the mod name (Mods.java:1447), precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_is_blacklisted_state"
+          ]
+        },
+        "contains_name_version": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return blacklistedMods.contains(name) || blacklistedMods.contains(name + \":\" + version);",
+          "rule": "Whether blacklistedMods contains name + \":\" + version (Mods.java:1447), precomputed by the frame.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_is_blacklisted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaIsBlacklistedProof",
+      "rule": "Source-backed ModMeta.isBlacklisted() state from Mods.java."
+    },
+    "source_mod_meta_is_blacklisted_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_is_blacklisted_state",
+      "source_slice": "N2620",
+      "keys": {
+        "is_blacklisted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return blacklistedMods.contains(name) || blacklistedMods.contains(name + \":\" + version);",
+          "rule": "Whether the mod is manually blacklisted (Mods.java:1446-1448) -- true when either the bare name or the name:version key is in the static set.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_is_blacklisted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaIsBlacklistedProof",
+      "rule": "Source-backed ModMeta.isBlacklisted() state from Mods.java."
     }
   },
   "version": 1

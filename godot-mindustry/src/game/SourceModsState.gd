@@ -4,18 +4,32 @@ class_name SourceModsState
 
 # Mods outer (N2618, batch C8-28 SLOT-A3 -- Tier A)
 # plus Mods spares (N2615, batch C8-27 SLOT-B1 --
-# Tier B). All methods of Mods.java whose fields and
-# callees are resolved by the frame: LoadedMod
-# (Mods.java:1255) and ModMeta (Mods.java:1420) are
-# static inner classes of Mods, so all functions live
-# in this one file. Function order follows the Java
-# order: mainLoader (59), getMod (93), hasScripts
-# (488), requiresReload (492), skipModLoading (497),
-# locateMod (610), hasContentErrors (845),
-# getModStrings (990), list (1018),
+# Tier B) plus LoadedMod/ModMeta accessors (N2620,
+# batch C8-28 SLOT-A5 -- Tier A). All methods of
+# Mods.java whose fields and callees are resolved by
+# the frame: LoadedMod (Mods.java:1255) and ModMeta
+# (Mods.java:1420) are static inner classes of Mods,
+# so all functions live in this one file. Function
+# order follows the Java order: mainLoader (59),
+# getMod (93), hasScripts (488), requiresReload
+# (492), skipModLoading (497), locateMod (610),
+# hasContentErrors (845), getModStrings (990),
+# list (1018), LoadedMod.isJava (1293),
+# LoadedMod.getRepo (1298), LoadedMod.enabled
+# (1306), LoadedMod.shouldBeEnabled (1310),
+# LoadedMod.hasUnmetDependencies (1314),
+# LoadedMod.hasContentErrors (1318),
 # LoadedMod.isSupported (1323),
-# LoadedMod.isOutdated (1338), ModMeta.shortDescription
-# (1450).
+# LoadedMod.isBlacklisted (1333),
+# LoadedMod.isOutdated (1338),
+# LoadedMod.getMinMajor (1342), LoadedMod.getSteamID
+# (1355), LoadedMod.steamTitle (1370),
+# LoadedMod.steamDescription (1375),
+# LoadedMod.steamTag (1380),
+# LoadedMod.createSteamFolder (1385),
+# LoadedMod.createSteamPreview (1390),
+# ModMeta.isBlacklisted (1446),
+# ModMeta.shortDescription (1450).
 
 
 # Mods.mainLoader() — Mods.java:59-61:
@@ -134,6 +148,67 @@ static func source_mods_list_state(mods: Array) -> Dictionary:
 	return {"mods": mods}
 
 
+# LoadedMod.isJava() — Mods.java:1293-1295:
+#     public boolean isJava(){
+#     return meta.java || main != null || meta.main != null;
+# Frame: the meta.java flag and the null-ness of
+# main and meta.main arrive precomputed; GD applies
+# the three-way or.
+static func source_loaded_mod_is_java_state(meta_java: bool, main_present: bool, meta_main_present: bool) -> Dictionary:
+	return {"is_java": meta_java or main_present or meta_main_present}
+
+
+# LoadedMod.getRepo() — Mods.java:1298-1300:
+#     public String getRepo(){
+#     return Core.settings.getString("mod-" + name + "-repo", meta.repo);
+# Frame: the "mod-<name>-repo" settings lookup is
+# precomputed; meta.repo is @Nullable, so both the
+# stored value and the default are untyped and may
+# be null.
+static func source_loaded_mod_get_repo_state(stored_present: bool, stored_value, meta_repo) -> Dictionary:
+	return {"repo": stored_value if stored_present else meta_repo}
+
+
+# LoadedMod.enabled() — Mods.java:1306-1308:
+#     public boolean enabled(){
+#     return state == ModState.enabled || state == ModState.contentErrors;
+# Frame: the state enum arrives as its name
+# String; GD compares against the two enabling
+# state names.
+static func source_loaded_mod_enabled_state(state_name: String) -> Dictionary:
+	return {"enabled": state_name == "enabled" or state_name == "contentErrors"}
+
+
+# LoadedMod.shouldBeEnabled() — Mods.java:1310-1312:
+#     public boolean shouldBeEnabled(){
+#     return Core.settings.getBool("mod-" + name + "-enabled", true);
+# Frame: the "mod-<name>-enabled" settings
+# lookup is precomputed; the Java default is true.
+static func source_loaded_mod_should_be_enabled_state(stored_present: bool, stored_value: bool) -> Dictionary:
+	return {"should_be_enabled": stored_value if stored_present else true}
+
+
+# LoadedMod.hasUnmetDependencies() — Mods.java:1314-1316:
+#     public boolean hasUnmetDependencies(){
+#     return !missingDependencies.isEmpty();
+# Frame: only the size of the missingDependencies
+# Seq arrives; GD applies the non-empty test.
+static func source_loaded_mod_has_unmet_dependencies_state(missing_dependencies_size: int) -> Dictionary:
+	return {"has_unmet_dependencies": missing_dependencies_size > 0}
+
+
+# LoadedMod.hasContentErrors() — Mods.java:1318-1320:
+#     public boolean hasContentErrors(){
+#     return !erroredContent.isEmpty();
+# Frame: only the size of the erroredContent
+# ObjectSet arrives; GD applies the non-empty
+# test. (Different method from Mods.hasContentErrors
+# at Mods.java:845 -- the Mods-level one reads the
+# whole mods list plus scripts.)
+static func source_loaded_mod_has_content_errors_state(errored_content_size: int) -> Dictionary:
+	return {"has_content_errors": errored_content_size > 0}
+
+
 # Strict Integer.parseInt (java.lang.Integer), reproduced
 # as a LOCAL helper for the Version.init parse below:
 # an optional leading '-' or '+', at least one digit,
@@ -239,6 +314,17 @@ static func source_loaded_mod_is_supported_state(headless: bool, is_outdated: bo
 	return {"is_supported": SourceVersionState.source_version_is_at_least_string_state(build_revision[0], build_revision[1], min_game_version)["is_at_least"]}
 
 
+# LoadedMod.isBlacklisted() — Mods.java:1333-1335:
+#     public boolean isBlacklisted(){
+#     return meta.isBlacklisted();
+# Frame: the two blacklistedMods contains-results
+# arrive precomputed; GD delegates to the
+# ModMeta.isBlacklisted() function in this same
+# file and returns its envelope unchanged.
+static func source_loaded_mod_is_blacklisted_state(contains_name: bool, contains_name_version: bool) -> Dictionary:
+	return source_mod_meta_is_blacklisted_state(contains_name, contains_name_version)
+
+
 # Vars.minModGameVersion (Vars.java:53) and
 # Vars.minJavaModGameVersion (Vars.java:55), read by
 # LoadedMod.isOutdated() through the static import of
@@ -261,6 +347,81 @@ static func source_loaded_mod_is_outdated_state(min_major: int, is_java: bool, l
 	return {"is_outdated": min_major < (MIN_JAVA_MOD_GAME_VERSION if is_java else MIN_MOD_GAME_VERSION) and not legacy_compatible}
 
 
+# LoadedMod.getMinMajor() — Mods.java:1342-1344:
+#     public int getMinMajor(){
+#     return meta.getMinMajor();
+# Frame: the ModMeta.getMinMajor() result arrives
+# precomputed; GD passes it through unchanged.
+# (getMinMajor parses meta.minGameVersion -- that
+# parse belongs to slot B6, a later slice, so the
+# callee is NOT ported here.)
+static func source_loaded_mod_get_min_major_state(min_major: int) -> Dictionary:
+	return {"min_major": min_major}
+
+
+# LoadedMod.getSteamID() — Mods.java:1355-1357:
+#     public String getSteamID(){
+#     return Core.settings.getString(name + "-steamid", null);
+# Frame: the "<name>-steamid" settings lookup is
+# precomputed; the Java default is null, so the
+# stored value is untyped and may be null.
+static func source_loaded_mod_get_steam_id_state(stored_present: bool, stored_value) -> Dictionary:
+	return {"steam_id": stored_value if stored_present else null}
+
+
+# LoadedMod.steamTitle() — Mods.java:1370-1372:
+#     public String steamTitle(){
+#     return meta.name;
+# Frame: meta.name arrives as-is; GD passes it
+# through unchanged. (Precedent: Map.steamTitle,
+# N2590.)
+static func source_loaded_mod_steam_title_state(meta_name: String) -> Dictionary:
+	return {"steam_title": meta_name}
+
+
+# LoadedMod.steamDescription() — Mods.java:1375-1377:
+#     public String steamDescription(){
+#     return meta.description;
+# Frame: meta.description is @Nullable, so the
+# parameter is untyped and null passes through
+# unchanged.
+static func source_loaded_mod_steam_description_state(meta_description) -> Dictionary:
+	return {"steam_description": meta_description}
+
+
+# LoadedMod.steamTag() — Mods.java:1380-1382:
+#     public String steamTag(){
+#     return "mod";
+# Frame: zero-param constant -- no frame input.
+# (The tag is "mod", NOT "map" as in
+# Map.steamTag, N2590.)
+static func source_loaded_mod_steam_tag_state() -> Dictionary:
+	return {"steam_tag": "mod"}
+
+
+# LoadedMod.createSteamFolder(String) — Mods.java:1385-1387:
+#     public Fi createSteamFolder(String id){
+#     return file;
+# Frame: the file Fi arrives as its path String.
+# The id parameter is UNUSED by the Java body, so
+# it is not a GD parameter at all.
+static func source_loaded_mod_create_steam_folder_state(file_path: String) -> Dictionary:
+	return {"steam_folder": file_path}
+
+
+# LoadedMod.createSteamPreview(String) — Mods.java:1390-1392:
+#     public Fi createSteamPreview(String id){
+#     return file.child("preview.png");
+# Frame: the file Fi arrives as its path String.
+# The id parameter is UNUSED by the Java body, so
+# it is not a GD parameter at all. The child join
+# is a plain path append (no trailing-slash or
+# empty-base edge is pinned -- arc Fi.child would
+# normalize those, GD concat would not).
+static func source_loaded_mod_create_steam_preview_state(file_path: String) -> Dictionary:
+	return {"steam_preview": file_path + "/preview.png"}
+
+
 # Vars.maxModSubtitleLength (Vars.java:177). The
 # shortDescription frame receives max_len as an input;
 # the proof passes this exact constant value.
@@ -280,6 +441,17 @@ const MAX_MOD_SUBTITLE_LENGTH: int = 40
 # agree on the BMP text this method truncates.
 static func _strings_truncate(text: String, length: int, ellipsis: String) -> String:
 	return text if text.length() <= length else text.substr(0, length) + ellipsis
+
+
+# ModMeta.isBlacklisted() — Mods.java:1446-1448:
+#     public boolean isBlacklisted(){
+#     return blacklistedMods.contains(name) || blacklistedMods.contains(name + ":" + version);
+# Frame: the two blacklistedMods contains-results
+# arrive precomputed; GD applies the or. The
+# blacklistedMods set is a static ObjectSet
+# (Mods.java:36) and is never read from GD.
+static func source_mod_meta_is_blacklisted_state(contains_name: bool, contains_name_version: bool) -> Dictionary:
+	return {"is_blacklisted": contains_name or contains_name_version}
 
 
 # ModMeta.shortDescription() — Mods.java:1450-1451:
