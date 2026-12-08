@@ -274360,6 +274360,49 @@
       "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
       "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance."
     },
+    "source_shoot_pattern_actual_receiver": {
+      "status": "active",
+      "owner": "ShootPattern actual receiver",
+      "source_slice": "N3021",
+      "storage": "actual generated receiver fields",
+      "keys": {
+        "shots": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+          "java_expr": "public int shots = 1;",
+          "used_by": [
+            "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable",
+            "ShootPattern.java_invoke_shoot__int_BulletHandler"
+          ],
+          "rule": "Actual persistent source field and fresh implicit-constructor default; no extra method credit."
+        },
+        "firstShotDelay": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+          "java_expr": "public float firstShotDelay = 0;",
+          "used_by": [
+            "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable",
+            "ShootPattern.java_invoke_shoot__int_BulletHandler"
+          ],
+          "rule": "Actual persistent source field and fresh implicit-constructor default; no extra method credit."
+        },
+        "shotDelay": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+          "java_expr": "public float shotDelay = 0;",
+          "used_by": [
+            "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable",
+            "ShootPattern.java_invoke_shoot__int_BulletHandler"
+          ],
+          "rule": "Actual persistent source field and fresh implicit-constructor default; no extra method credit."
+        }
+      },
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings."
+    },
     "source_type_io_read_vec2_vec2_state_input": {
       "status": "active",
       "owner": "SourceTypeIOState.source_type_io_read_vec2_vec2_state",

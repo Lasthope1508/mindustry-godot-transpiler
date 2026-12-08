@@ -14186,7 +14186,59 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
     lines.extend(_extra_method_stub_lines(java_file, type_entry))
     lines.append("")
     lines = _canonicalize_generated_preload_aliases(lines)
-    return "\n".join(lines)
+    text = "\n".join(lines)
+    if java_file.get('path') == 'mindustry/entities/pattern/ShootPattern.java' and type_entry.get('name') == 'ShootPattern':
+        text = _shoot_pattern_actual_text(java_file, type_entry, text)
+    return text
+
+
+def _shoot_pattern_actual_text(java_file: dict, type_entry: dict, legacy: str) -> str:
+    """N3021 actual source fields/virtual overloads beside frozen projections."""
+    source = str(java_file.get('_source_text', ''))
+    digest = hashlib.sha256(json.dumps([t.value for t in tokenize(source)], separators=(',', ':')).encode()).hexdigest()
+    if digest != '378f2428c4f077f61872c714ecd93c96f74fd2508e86f9a0068c922c40ef9276':
+        raise ValueError('ShootPattern actual route requires complete pinned source')
+    from mindustry_port.java_signatures import selected_virtual_signature
+    signatures = [selected_virtual_signature('mindustry.entities.pattern.ShootPattern', method)
+                  for method in type_entry['methods'][:2]]
+    metadata = ('const JAVA_QUALIFIED_NAME := "mindustry.entities.pattern.ShootPattern"\n'
+                'const JAVA_ENCLOSING_TYPE := ""\n'
+                'const JAVA_RESOLVED_SIGNATURES := ' + gdscript_literal(signatures) + '\n')
+    text = legacy.replace('const JAVA_PACKAGE :=', metadata + 'const JAVA_PACKAGE :=', 1)
+    text = text.replace('func java_method_shoot_0',
+                        'var shots: int = 1\nvar firstShotDelay: float = 0.0\nvar shotDelay: float = 0.0\n\nfunc java_method_shoot_0', 1)
+    actual = '''func java_invoke_shoot__int_BulletHandler_Runnable(_args: Array = []) -> Variant:
+\tassert(_args.size() == 3, "ShootPattern.shoot requires three source arguments")
+\tassert(typeof(_args[0]) == TYPE_INT and _args[0] >= -2147483648 and _args[0] <= 2147483647, "ShootPattern.totalShots requires int32")
+\tvar totalShots: int = _args[0]
+\tvar handler: Object = _args[1]
+\tvar _java_shoot_completion = java_invoke_shoot__int_BulletHandler([totalShots, handler])
+\tif _java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\treturn _java_shoot_completion
+\tassert(_java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.NORMAL_VOID, "ShootPattern requires a participating source void override")
+\treturn load("res://src/runtime/JavaCompletion.gd").normal_void()
+
+func java_invoke_shoot__int_BulletHandler(_args: Array = []) -> Variant:
+\tassert(_args.size() == 2, "ShootPattern.shoot requires two source arguments")
+\tassert(typeof(_args[0]) == TYPE_INT and _args[0] >= -2147483648 and _args[0] <= 2147483647, "ShootPattern.totalShots requires int32")
+\tvar handler: Object = _args[1]
+\tvar i: int = 0
+\twhile i < shots:
+\t\tvar _java_first_delay: float = PackedFloat32Array([firstShotDelay])[0]
+\t\tvar _java_shot_delay: float = PackedFloat32Array([shotDelay])[0]
+\t\tvar _java_product: float = PackedFloat32Array([_java_shot_delay * PackedFloat32Array([i])[0]])[0]
+\t\tvar _java_delay: float = PackedFloat32Array([_java_first_delay + _java_product])[0]
+\t\tvar _java_handler_completion = load("res://src/runtime/JavaReferenceOperations.gd").require_receiver(handler)
+\t\tif _java_handler_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\t\treturn _java_handler_completion
+\t\tvar _java_shoot_completion = handler.java_invoke_shoot__float_float_float_float([0.0, 0.0, 0.0, _java_delay])
+\t\tif _java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\t\treturn _java_shoot_completion
+\t\tassert(_java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.NORMAL_VOID, "BulletHandler requires a participating source void override")
+\t\ti += 1
+\treturn load("res://src/runtime/JavaCompletion.gd").normal_void()
+'''
+    return text + '\n' + actual
 
 def _logic_link_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
     """N3016: source-required allocation and lexical-base LogicLink.copy."""
