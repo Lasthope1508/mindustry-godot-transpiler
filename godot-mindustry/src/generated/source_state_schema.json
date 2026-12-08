@@ -274329,6 +274329,880 @@
       },
       "runtime_proof": "/root/C08ScriptsHasErroredProof",
       "rule": "Source-backed Scripts.hasErrored() state from Scripts.java."
+    },
+    "source_type_io_read_vec2_vec2_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_vec2_vec2_state",
+      "source_slice": "N2611",
+      "keys": {
+        "base_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static Vec2 readVec2(Reads read, Vec2 base){",
+          "rule": "The x component of the base Vec2 (TypeIO.java:909, the `base` parameter): Vec2.set overwrites it with the first read float -- carried for frame fidelity.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec2_vec2_state"
+          ]
+        },
+        "base_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static Vec2 readVec2(Reads read, Vec2 base){",
+          "rule": "The y component of the base Vec2 (TypeIO.java:909, the `base` parameter): Vec2.set overwrites it with the second read float -- carried for frame fidelity.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec2_vec2_state"
+          ]
+        },
+        "fx": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return base.set(read.f(), read.f());",
+          "rule": "The first float the Reads stream produced (TypeIO.java:910, the first `read.f()`): becomes the result x.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec2_vec2_state"
+          ]
+        },
+        "fy": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return base.set(read.f(), read.f());",
+          "rule": "The second float the Reads stream produced (TypeIO.java:910, the second `read.f()`): becomes the result y.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec2_vec2_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadVec2Vec2Proof",
+      "rule": "Source-backed TypeIO.readVec2(Reads, Vec2) state from TypeIO.java."
+    },
+    "source_type_io_read_vec2_vec2_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_vec2_vec2_state",
+      "source_slice": "N2611",
+      "keys": {
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return base.set(read.f(), read.f());",
+          "rule": "The result x (TypeIO.java:910): the first read float, installed by Vec2.set -- never the base x.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec2_vec2_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return base.set(read.f(), read.f());",
+          "rule": "The result y (TypeIO.java:910): the second read float, installed by Vec2.set -- never the base y.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec2_vec2_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadVec2Vec2Proof",
+      "rule": "Source-backed TypeIO.readVec2(Reads, Vec2) state from TypeIO.java."
+    },
+    "source_type_io_read_vec2_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_vec2_state",
+      "source_slice": "N2611",
+      "keys": {
+        "fx": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new Vec2(read.f(), read.f());",
+          "rule": "The first float the Reads stream produced (TypeIO.java:914, the first `read.f()`): the x of the new Vec2.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec2_state"
+          ]
+        },
+        "fy": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new Vec2(read.f(), read.f());",
+          "rule": "The second float the Reads stream produced (TypeIO.java:914, the second `read.f()`): the y of the new Vec2.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec2_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadVec2Proof",
+      "rule": "Source-backed TypeIO.readVec2(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_vec2_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_vec2_state",
+      "source_slice": "N2611",
+      "keys": {
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new Vec2(read.f(), read.f());",
+          "rule": "The x of the new Vec2 (TypeIO.java:914): the first read float.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec2_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new Vec2(read.f(), read.f());",
+          "rule": "The y of the new Vec2 (TypeIO.java:914): the second read float.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec2_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadVec2Proof",
+      "rule": "Source-backed TypeIO.readVec2(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_items_item_stack_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_items_item_stack_state",
+      "source_slice": "N2611",
+      "keys": {
+        "item": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stack.set(readItem(read), read.i());",
+          "rule": "The item the frame resolved from readItem(read) (TypeIO.java:972): the content name of the item read from the stream -- readItem itself is NOT ported here.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_items_item_stack_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stack.set(readItem(read), read.i());",
+          "rule": "The amount the Reads stream produced (TypeIO.java:972, `read.i()`): installed into the stack untouched.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_items_item_stack_state"
+          ]
+        },
+        "stack_item": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static ItemStack readItems(Reads read, ItemStack stack){",
+          "rule": "The item name of the target stack (TypeIO.java:971, the `stack` parameter): ItemStack.set overwrites it -- carried for frame fidelity.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_items_item_stack_state"
+          ]
+        },
+        "stack_amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static ItemStack readItems(Reads read, ItemStack stack){",
+          "rule": "The amount of the target stack (TypeIO.java:971, the `stack` parameter): ItemStack.set overwrites it -- carried for frame fidelity.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_items_item_stack_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadItemsItemStackProof",
+      "rule": "Source-backed TypeIO.readItems(Reads, ItemStack) state from TypeIO.java."
+    },
+    "source_type_io_read_items_item_stack_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_items_item_stack_state",
+      "source_slice": "N2611",
+      "keys": {
+        "item": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stack.set(readItem(read), read.i());",
+          "rule": "The result item (TypeIO.java:972): the item resolved from readItem(read), installed by ItemStack.set -- never the old stack item.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_items_item_stack_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stack.set(readItem(read), read.i());",
+          "rule": "The result amount (TypeIO.java:972): the read int, installed by ItemStack.set -- never the old stack amount.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_items_item_stack_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadItemsItemStackProof",
+      "rule": "Source-backed TypeIO.readItems(Reads, ItemStack) state from TypeIO.java."
+    },
+    "source_type_io_read_items_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_items_state",
+      "source_slice": "N2611",
+      "keys": {
+        "item": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new ItemStack(readItem(read), read.i());",
+          "rule": "The item the frame resolved from readItem(read) (TypeIO.java:976): the content name of the item read from the stream -- readItem itself is NOT ported here.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_items_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new ItemStack(readItem(read), read.i());",
+          "rule": "The amount the Reads stream produced (TypeIO.java:976, `read.i()`): the amount of the new ItemStack.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_items_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadItemsProof",
+      "rule": "Source-backed TypeIO.readItems(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_items_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_items_state",
+      "source_slice": "N2611",
+      "keys": {
+        "item": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new ItemStack(readItem(read), read.i());",
+          "rule": "The item of the new ItemStack (TypeIO.java:976): the item resolved from readItem(read).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_items_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new ItemStack(readItem(read), read.i());",
+          "rule": "The amount of the new ItemStack (TypeIO.java:976): the read int, untouched.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_items_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadItemsProof",
+      "rule": "Source-backed TypeIO.readItems(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_team_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_team_state",
+      "source_slice": "N2611",
+      "keys": {
+        "team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Team.get(read.b());",
+          "rule": "The team id byte the Reads stream produced (TypeIO.java:1017, `read.b()`): the argument of Team.get -- the frame carries the already-read byte as an int.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_team_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadTeamProof",
+      "rule": "Source-backed TypeIO.readTeam(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_team_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_team_state",
+      "source_slice": "N2611",
+      "keys": {
+        "team": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Team.get(read.b());",
+          "rule": "The team (TypeIO.java:1017): Team.get(id) is the team whose id is the read byte -- in this frame the team is carried by its id, so the result is the id itself.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_team_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadTeamProof",
+      "rule": "Source-backed TypeIO.readTeam(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_action_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_action_state",
+      "source_slice": "N2611",
+      "keys": {
+        "action_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return AdminAction.all[read.b()];",
+          "rule": "The index byte the Reads stream produced (TypeIO.java:1025, `read.b()`): the index into AdminAction.all -- the frame carries the already-read byte as an int.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_action_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadActionProof",
+      "rule": "Source-backed TypeIO.readAction(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_action_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_action_state",
+      "source_slice": "N2611",
+      "keys": {
+        "action": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return AdminAction.all[read.b()];",
+          "rule": "The action (TypeIO.java:1025): AdminAction.all[index] is the enum constant at that ordinal -- in this frame the constant is carried by its ordinal, so the result is the index itself.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_action_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadActionProof",
+      "rule": "Source-backed TypeIO.readAction(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_unit_type_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_unit_type_state",
+      "source_slice": "N2611",
+      "keys": {
+        "unit_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return content.getByID(ContentType.unit, read.s());",
+          "rule": "The unit content id the Reads stream produced (TypeIO.java:1033, `read.s()`): the id argument of content.getByID(ContentType.unit, id) -- the frame carries the already-read short as an int.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadUnitTypeProof",
+      "rule": "Source-backed TypeIO.readUnitType(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_unit_type_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_unit_type_state",
+      "source_slice": "N2611",
+      "keys": {
+        "unit_type": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return content.getByID(ContentType.unit, read.s());",
+          "rule": "The unit type (TypeIO.java:1033): content.getByID(ContentType.unit, id) resolves the content with that id -- in this frame the content is carried by its id, so the result is the id itself.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadUnitTypeProof",
+      "rule": "Source-backed TypeIO.readUnitType(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_effect_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_effect_state",
+      "source_slice": "N2611",
+      "keys": {
+        "effect_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Effect.get(read.us());",
+          "rule": "The effect id the Reads stream produced (TypeIO.java:1041, `read.us()` -- unsigned short): the argument of Effect.get -- the frame carries the already-read value as an int.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_effect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadEffectProof",
+      "rule": "Source-backed TypeIO.readEffect(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_effect_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_effect_state",
+      "source_slice": "N2611",
+      "keys": {
+        "effect": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Effect.get(read.us());",
+          "rule": "The effect (TypeIO.java:1041): Effect.get(id) is the effect whose id is the read value -- in this frame the effect is carried by its id, so the result is the id itself.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_effect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadEffectProof",
+      "rule": "Source-backed TypeIO.readEffect(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_color_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_color_state",
+      "source_slice": "N2611",
+      "keys": {
+        "rgba": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new Color(read.i());",
+          "rule": "The packed rgba8888 int the Reads stream produced (TypeIO.java:1049, `read.i()`): the argument of the arc Color(int) constructor.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadColorProof",
+      "rule": "Source-backed TypeIO.readColor(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_color_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_color_state",
+      "source_slice": "N2611",
+      "keys": {
+        "r": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new Color(read.i());",
+          "rule": "The red channel (TypeIO.java:1049 via arc Color.rgba8888): bits 24-31 of the packed int, divided by 255.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_state"
+          ]
+        },
+        "g": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new Color(read.i());",
+          "rule": "The green channel (TypeIO.java:1049 via arc Color.rgba8888): bits 16-23 of the packed int, divided by 255.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_state"
+          ]
+        },
+        "b": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new Color(read.i());",
+          "rule": "The blue channel (TypeIO.java:1049 via arc Color.rgba8888): bits 8-15 of the packed int, divided by 255.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_state"
+          ]
+        },
+        "a": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new Color(read.i());",
+          "rule": "The alpha channel (TypeIO.java:1049 via arc Color.rgba8888): bits 0-7 of the packed int, divided by 255.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadColorProof",
+      "rule": "Source-backed TypeIO.readColor(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_color_color_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_color_color_state",
+      "source_slice": "N2611",
+      "keys": {
+        "rgba": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return color.set(read.i());",
+          "rule": "The packed rgba8888 int the Reads stream produced (TypeIO.java:1053, `read.i()`): the argument of Color.set(int).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_color_state"
+          ]
+        },
+        "cr": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static Color readColor(Reads read, Color color){",
+          "rule": "The red channel of the target color (TypeIO.java:1052, the `color` parameter): Color.set(int) overwrites it -- carried for frame fidelity.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_color_state"
+          ]
+        },
+        "cg": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static Color readColor(Reads read, Color color){",
+          "rule": "The green channel of the target color (TypeIO.java:1052, the `color` parameter): Color.set(int) overwrites it -- carried for frame fidelity.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_color_state"
+          ]
+        },
+        "cb": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static Color readColor(Reads read, Color color){",
+          "rule": "The blue channel of the target color (TypeIO.java:1052, the `color` parameter): Color.set(int) overwrites it -- carried for frame fidelity.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_color_state"
+          ]
+        },
+        "ca": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static Color readColor(Reads read, Color color){",
+          "rule": "The alpha channel of the target color (TypeIO.java:1052, the `color` parameter): Color.set(int) overwrites it -- carried for frame fidelity.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadColorColorProof",
+      "rule": "Source-backed TypeIO.readColor(Reads, Color) state from TypeIO.java."
+    },
+    "source_type_io_read_color_color_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_color_color_state",
+      "source_slice": "N2611",
+      "keys": {
+        "r": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return color.set(read.i());",
+          "rule": "The red channel after set (TypeIO.java:1053 via arc Color.rgba8888): bits 24-31 of the packed int, divided by 255 -- never the old cr.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_color_state"
+          ]
+        },
+        "g": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return color.set(read.i());",
+          "rule": "The green channel after set (TypeIO.java:1053 via arc Color.rgba8888): bits 16-23 of the packed int, divided by 255 -- never the old cg.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_color_state"
+          ]
+        },
+        "b": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return color.set(read.i());",
+          "rule": "The blue channel after set (TypeIO.java:1053 via arc Color.rgba8888): bits 8-15 of the packed int, divided by 255 -- never the old cb.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_color_state"
+          ]
+        },
+        "a": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return color.set(read.i());",
+          "rule": "The alpha channel after set (TypeIO.java:1053 via arc Color.rgba8888): bits 0-7 of the packed int, divided by 255 -- never the old ca.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_color_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadColorColorProof",
+      "rule": "Source-backed TypeIO.readColor(Reads, Color) state from TypeIO.java."
+    },
+    "source_type_io_read_bullet_type_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_bullet_type_state",
+      "source_slice": "N2611",
+      "keys": {
+        "bullet_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return content.getByID(ContentType.bullet, read.s());",
+          "rule": "The bullet content id the Reads stream produced (TypeIO.java:1097, `read.s()`): the id argument of content.getByID(ContentType.bullet, id) -- the frame carries the already-read short as an int.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_bullet_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadBulletTypeProof",
+      "rule": "Source-backed TypeIO.readBulletType(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_bullet_type_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_bullet_type_state",
+      "source_slice": "N2611",
+      "keys": {
+        "bullet_type": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return content.getByID(ContentType.bullet, read.s());",
+          "rule": "The bullet type (TypeIO.java:1097): content.getByID(ContentType.bullet, id) resolves the content with that id -- in this frame the content is carried by its id, so the result is the id itself.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_bullet_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadBulletTypeProof",
+      "rule": "Source-backed TypeIO.readBulletType(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_sound_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_sound_state",
+      "source_slice": "N2611",
+      "keys": {
+        "sound_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Sounds.getSound(read.s());",
+          "rule": "The sound the frame resolved from Sounds.getSound(read.s()) (TypeIO.java:1115): the name of the sound the read id denotes -- Sounds.getSound itself is NOT ported here, and nothing is played.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_sound_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadSoundProof",
+      "rule": "Source-backed TypeIO.readSound(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_sound_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_sound_state",
+      "source_slice": "N2611",
+      "keys": {
+        "sound": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Sounds.getSound(read.s());",
+          "rule": "The sound (TypeIO.java:1115): Sounds.getSound(id) returns the sound for the read id -- in this frame the sound is carried by its name, so the result is the resolved name itself.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_sound_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadSoundProof",
+      "rule": "Source-backed TypeIO.readSound(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_trace_info_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "source_slice": "N2611",
+      "keys": {
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The first string the frame resolved from readString(read) (TypeIO.java:1222): the TraceInfo ip field -- readString itself is NOT ported here.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "uuid": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The second string the frame resolved from readString(read) (TypeIO.java:1222): the TraceInfo uuid field.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "locale": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The third string the frame resolved from readString(read) (TypeIO.java:1222): the TraceInfo locale field (Administration.java:659).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "modded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The first flag byte already compared by the frame (TypeIO.java:1222, `read.b() == 1`): the TraceInfo modded field -- a real bool.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "mobile": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The second flag byte already compared by the frame (TypeIO.java:1222, `read.b() == 1`): the TraceInfo mobile field -- a real bool.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "times_joined": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The first int the Reads stream produced (TypeIO.java:1222, the first `read.i()`): the TraceInfo timesJoined field.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "times_kicked": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The second int the Reads stream produced (TypeIO.java:1222, the second `read.i()`): the TraceInfo timesKicked field.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "ips": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The first string array the frame resolved from readStrings(read) (TypeIO.java:1222): the TraceInfo ips field.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The second string array the frame resolved from readStrings(read) (TypeIO.java:1222): the TraceInfo names field.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof",
+      "rule": "Source-backed TypeIO.readTraceInfo(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_trace_info_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "source_slice": "N2611",
+      "keys": {
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The TraceInfo ip (Administration.java:659): the first readString value, stored untouched.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "uuid": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The TraceInfo uuid (Administration.java:659): the second readString value, stored untouched.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "locale": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The TraceInfo locale (Administration.java:659): the third readString value, stored untouched.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "modded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The TraceInfo modded (Administration.java:660): the first `read.b() == 1` flag -- a real bool.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "mobile": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The TraceInfo mobile (Administration.java:660): the second `read.b() == 1` flag -- a real bool.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "times_joined": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The TraceInfo timesJoined (Administration.java:661): the first read int, stored untouched.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "times_kicked": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The TraceInfo timesKicked (Administration.java:661): the second read int, stored untouched.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "ips": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The TraceInfo ips (Administration.java:662): the first readStrings array, stored untouched.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        },
+        "names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+          "rule": "The TraceInfo names (Administration.java:662): the second readStrings array, stored untouched.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_trace_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof",
+      "rule": "Source-backed TypeIO.readTraceInfo(Reads) state from TypeIO.java."
     }
   },
   "version": 1

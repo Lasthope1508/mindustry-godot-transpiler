@@ -90173,6 +90173,449 @@
       ],
       "runtime_proof": "/root/C08ScriptsHasErroredProof",
       "rule": "Source-backed Scripts.hasErrored() state from Scripts.java."
+    },
+    "SourceTypeIOState.source_type_io_read_vec2_vec2_state": {
+      "status": "active",
+      "source_slice": "N2611",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readVec2(Reads, Vec2)",
+      "params": [
+        {
+          "name": "base_x",
+          "type": "float",
+          "schema": "source_type_io_read_vec2_vec2_state_input.base_x"
+        },
+        {
+          "name": "base_y",
+          "type": "float",
+          "schema": "source_type_io_read_vec2_vec2_state_input.base_y"
+        },
+        {
+          "name": "fx",
+          "type": "float",
+          "schema": "source_type_io_read_vec2_vec2_state_input.fx"
+        },
+        {
+          "name": "fy",
+          "type": "float",
+          "schema": "source_type_io_read_vec2_vec2_state_input.fy"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "x",
+        "y"
+      ],
+      "tests": [
+        "test_c08_type_io_read_vec2_vec2_registration",
+        "test_all_c08_type_io_read_vec2_vec2_input_evidence_is_exact",
+        "test_type_io_read_vec2_vec2_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec2_vec2"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVec2Vec2Proof",
+      "rule": "Source-backed TypeIO.readVec2(Reads, Vec2) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_vec2_state": {
+      "status": "active",
+      "source_slice": "N2611",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readVec2(Reads)",
+      "params": [
+        {
+          "name": "fx",
+          "type": "float",
+          "schema": "source_type_io_read_vec2_state_input.fx"
+        },
+        {
+          "name": "fy",
+          "type": "float",
+          "schema": "source_type_io_read_vec2_state_input.fy"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "x",
+        "y"
+      ],
+      "tests": [
+        "test_c08_type_io_read_vec2_registration",
+        "test_all_c08_type_io_read_vec2_input_evidence_is_exact",
+        "test_type_io_read_vec2_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec2"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVec2Proof",
+      "rule": "Source-backed TypeIO.readVec2(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_items_item_stack_state": {
+      "status": "active",
+      "source_slice": "N2611",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readItems(Reads, ItemStack)",
+      "params": [
+        {
+          "name": "item",
+          "type": "String",
+          "schema": "source_type_io_read_items_item_stack_state_input.item"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_type_io_read_items_item_stack_state_input.amount"
+        },
+        {
+          "name": "stack_item",
+          "type": "String",
+          "schema": "source_type_io_read_items_item_stack_state_input.stack_item"
+        },
+        {
+          "name": "stack_amount",
+          "type": "int",
+          "schema": "source_type_io_read_items_item_stack_state_input.stack_amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "item",
+        "amount"
+      ],
+      "tests": [
+        "test_c08_type_io_read_items_item_stack_registration",
+        "test_all_c08_type_io_read_items_item_stack_input_evidence_is_exact",
+        "test_type_io_read_items_item_stack_state",
+        "test_reference_graph_and_actual_c08_type_io_read_items_item_stack"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemsItemStackProof",
+      "rule": "Source-backed TypeIO.readItems(Reads, ItemStack) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_items_state": {
+      "status": "active",
+      "source_slice": "N2611",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readItems(Reads)",
+      "params": [
+        {
+          "name": "item",
+          "type": "String",
+          "schema": "source_type_io_read_items_state_input.item"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_type_io_read_items_state_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "item",
+        "amount"
+      ],
+      "tests": [
+        "test_c08_type_io_read_items_registration",
+        "test_all_c08_type_io_read_items_input_evidence_is_exact",
+        "test_type_io_read_items_state",
+        "test_reference_graph_and_actual_c08_type_io_read_items"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemsProof",
+      "rule": "Source-backed TypeIO.readItems(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_team_state": {
+      "status": "active",
+      "source_slice": "N2611",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readTeam(Reads)",
+      "params": [
+        {
+          "name": "team_id",
+          "type": "int",
+          "schema": "source_type_io_read_team_state_input.team_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "team"
+      ],
+      "tests": [
+        "test_c08_type_io_read_team_registration",
+        "test_all_c08_type_io_read_team_input_evidence_is_exact",
+        "test_type_io_read_team_state",
+        "test_reference_graph_and_actual_c08_type_io_read_team"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTeamProof",
+      "rule": "Source-backed TypeIO.readTeam(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_action_state": {
+      "status": "active",
+      "source_slice": "N2611",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readAction(Reads)",
+      "params": [
+        {
+          "name": "action_index",
+          "type": "int",
+          "schema": "source_type_io_read_action_state_input.action_index"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "action"
+      ],
+      "tests": [
+        "test_c08_type_io_read_action_registration",
+        "test_all_c08_type_io_read_action_input_evidence_is_exact",
+        "test_type_io_read_action_state",
+        "test_reference_graph_and_actual_c08_type_io_read_action"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadActionProof",
+      "rule": "Source-backed TypeIO.readAction(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_unit_type_state": {
+      "status": "active",
+      "source_slice": "N2611",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readUnitType(Reads)",
+      "params": [
+        {
+          "name": "unit_id",
+          "type": "int",
+          "schema": "source_type_io_read_unit_type_state_input.unit_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unit_type"
+      ],
+      "tests": [
+        "test_c08_type_io_read_unit_type_registration",
+        "test_all_c08_type_io_read_unit_type_input_evidence_is_exact",
+        "test_type_io_read_unit_type_state",
+        "test_reference_graph_and_actual_c08_type_io_read_unit_type"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadUnitTypeProof",
+      "rule": "Source-backed TypeIO.readUnitType(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_effect_state": {
+      "status": "active",
+      "source_slice": "N2611",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readEffect(Reads)",
+      "params": [
+        {
+          "name": "effect_id",
+          "type": "int",
+          "schema": "source_type_io_read_effect_state_input.effect_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "effect"
+      ],
+      "tests": [
+        "test_c08_type_io_read_effect_registration",
+        "test_all_c08_type_io_read_effect_input_evidence_is_exact",
+        "test_type_io_read_effect_state",
+        "test_reference_graph_and_actual_c08_type_io_read_effect"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadEffectProof",
+      "rule": "Source-backed TypeIO.readEffect(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_color_state": {
+      "status": "active",
+      "source_slice": "N2611",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readColor(Reads)",
+      "params": [
+        {
+          "name": "rgba",
+          "type": "int",
+          "schema": "source_type_io_read_color_state_input.rgba"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "r",
+        "g",
+        "b",
+        "a"
+      ],
+      "tests": [
+        "test_c08_type_io_read_color_registration",
+        "test_all_c08_type_io_read_color_input_evidence_is_exact",
+        "test_type_io_read_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorProof",
+      "rule": "Source-backed TypeIO.readColor(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_color_color_state": {
+      "status": "active",
+      "source_slice": "N2611",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readColor(Reads, Color)",
+      "params": [
+        {
+          "name": "rgba",
+          "type": "int",
+          "schema": "source_type_io_read_color_color_state_input.rgba"
+        },
+        {
+          "name": "cr",
+          "type": "float",
+          "schema": "source_type_io_read_color_color_state_input.cr"
+        },
+        {
+          "name": "cg",
+          "type": "float",
+          "schema": "source_type_io_read_color_color_state_input.cg"
+        },
+        {
+          "name": "cb",
+          "type": "float",
+          "schema": "source_type_io_read_color_color_state_input.cb"
+        },
+        {
+          "name": "ca",
+          "type": "float",
+          "schema": "source_type_io_read_color_color_state_input.ca"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "r",
+        "g",
+        "b",
+        "a"
+      ],
+      "tests": [
+        "test_c08_type_io_read_color_color_registration",
+        "test_all_c08_type_io_read_color_color_input_evidence_is_exact",
+        "test_type_io_read_color_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorColorProof",
+      "rule": "Source-backed TypeIO.readColor(Reads, Color) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_bullet_type_state": {
+      "status": "active",
+      "source_slice": "N2611",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readBulletType(Reads)",
+      "params": [
+        {
+          "name": "bullet_id",
+          "type": "int",
+          "schema": "source_type_io_read_bullet_type_state_input.bullet_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "bullet_type"
+      ],
+      "tests": [
+        "test_c08_type_io_read_bullet_type_registration",
+        "test_all_c08_type_io_read_bullet_type_input_evidence_is_exact",
+        "test_type_io_read_bullet_type_state",
+        "test_reference_graph_and_actual_c08_type_io_read_bullet_type"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadBulletTypeProof",
+      "rule": "Source-backed TypeIO.readBulletType(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_sound_state": {
+      "status": "active",
+      "source_slice": "N2611",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readSound(Reads)",
+      "params": [
+        {
+          "name": "sound_name",
+          "type": "String",
+          "schema": "source_type_io_read_sound_state_input.sound_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "sound"
+      ],
+      "tests": [
+        "test_c08_type_io_read_sound_registration",
+        "test_all_c08_type_io_read_sound_input_evidence_is_exact",
+        "test_type_io_read_sound_state",
+        "test_reference_graph_and_actual_c08_type_io_read_sound"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadSoundProof",
+      "rule": "Source-backed TypeIO.readSound(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_trace_info_state": {
+      "status": "active",
+      "source_slice": "N2611",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readTraceInfo(Reads)",
+      "params": [
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_type_io_read_trace_info_state_input.ip"
+        },
+        {
+          "name": "uuid",
+          "type": "String",
+          "schema": "source_type_io_read_trace_info_state_input.uuid"
+        },
+        {
+          "name": "locale",
+          "type": "String",
+          "schema": "source_type_io_read_trace_info_state_input.locale"
+        },
+        {
+          "name": "modded",
+          "type": "bool",
+          "schema": "source_type_io_read_trace_info_state_input.modded"
+        },
+        {
+          "name": "mobile",
+          "type": "bool",
+          "schema": "source_type_io_read_trace_info_state_input.mobile"
+        },
+        {
+          "name": "times_joined",
+          "type": "int",
+          "schema": "source_type_io_read_trace_info_state_input.times_joined"
+        },
+        {
+          "name": "times_kicked",
+          "type": "int",
+          "schema": "source_type_io_read_trace_info_state_input.times_kicked"
+        },
+        {
+          "name": "ips",
+          "type": "Array",
+          "schema": "source_type_io_read_trace_info_state_input.ips"
+        },
+        {
+          "name": "names",
+          "type": "Array",
+          "schema": "source_type_io_read_trace_info_state_input.names"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ip",
+        "uuid",
+        "locale",
+        "modded",
+        "mobile",
+        "times_joined",
+        "times_kicked",
+        "ips",
+        "names"
+      ],
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof",
+      "rule": "Source-backed TypeIO.readTraceInfo(Reads) state from TypeIO.java."
     }
   },
   "policy": {

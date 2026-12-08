@@ -202154,6 +202154,1030 @@
       "generated_adapter_temporaries": {
         "_java_num_result": "Transient single evaluation of num() operand in source return (int)num(); no new persistent receiver state."
       }
+    },
+    "source_type_io_read_vec2_vec2_state_input.base_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec2_vec2_state",
+      "godot_symbol": "source_type_io_read_vec2_vec2_state_input.base_x",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVec2(Reads, Vec2)",
+      "java_expr": "    public static Vec2 readVec2(Reads read, Vec2 base){",
+      "rule": "The x component of the base Vec2 (TypeIO.java:909, the `base` parameter): Vec2.set overwrites it with the first read float -- carried for frame fidelity.",
+      "tests": [
+        "test_c08_type_io_read_vec2_vec2_registration",
+        "test_all_c08_type_io_read_vec2_vec2_input_evidence_is_exact",
+        "test_type_io_read_vec2_vec2_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec2_vec2"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVec2Vec2Proof"
+    },
+    "source_type_io_read_vec2_vec2_state_input.base_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec2_vec2_state",
+      "godot_symbol": "source_type_io_read_vec2_vec2_state_input.base_y",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVec2(Reads, Vec2)",
+      "java_expr": "    public static Vec2 readVec2(Reads read, Vec2 base){",
+      "rule": "The y component of the base Vec2 (TypeIO.java:909, the `base` parameter): Vec2.set overwrites it with the second read float -- carried for frame fidelity.",
+      "tests": [
+        "test_c08_type_io_read_vec2_vec2_registration",
+        "test_all_c08_type_io_read_vec2_vec2_input_evidence_is_exact",
+        "test_type_io_read_vec2_vec2_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec2_vec2"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVec2Vec2Proof"
+    },
+    "source_type_io_read_vec2_vec2_state_input.fx": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec2_vec2_state",
+      "godot_symbol": "source_type_io_read_vec2_vec2_state_input.fx",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVec2(Reads, Vec2)",
+      "java_expr": "        return base.set(read.f(), read.f());",
+      "rule": "The first float the Reads stream produced (TypeIO.java:910, the first `read.f()`): becomes the result x.",
+      "tests": [
+        "test_c08_type_io_read_vec2_vec2_registration",
+        "test_all_c08_type_io_read_vec2_vec2_input_evidence_is_exact",
+        "test_type_io_read_vec2_vec2_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec2_vec2"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVec2Vec2Proof"
+    },
+    "source_type_io_read_vec2_vec2_state_input.fy": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec2_vec2_state",
+      "godot_symbol": "source_type_io_read_vec2_vec2_state_input.fy",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVec2(Reads, Vec2)",
+      "java_expr": "        return base.set(read.f(), read.f());",
+      "rule": "The second float the Reads stream produced (TypeIO.java:910, the second `read.f()`): becomes the result y.",
+      "tests": [
+        "test_c08_type_io_read_vec2_vec2_registration",
+        "test_all_c08_type_io_read_vec2_vec2_input_evidence_is_exact",
+        "test_type_io_read_vec2_vec2_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec2_vec2"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVec2Vec2Proof"
+    },
+    "source_type_io_read_vec2_vec2_state_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec2_vec2_state",
+      "godot_symbol": "source_type_io_read_vec2_vec2_state_result.x",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVec2(Reads, Vec2)",
+      "java_expr": "        return base.set(read.f(), read.f());",
+      "rule": "The result x (TypeIO.java:910): the first read float, installed by Vec2.set -- never the base x.",
+      "tests": [
+        "test_c08_type_io_read_vec2_vec2_registration",
+        "test_all_c08_type_io_read_vec2_vec2_input_evidence_is_exact",
+        "test_type_io_read_vec2_vec2_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec2_vec2"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVec2Vec2Proof"
+    },
+    "source_type_io_read_vec2_vec2_state_result.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec2_vec2_state",
+      "godot_symbol": "source_type_io_read_vec2_vec2_state_result.y",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVec2(Reads, Vec2)",
+      "java_expr": "        return base.set(read.f(), read.f());",
+      "rule": "The result y (TypeIO.java:910): the second read float, installed by Vec2.set -- never the base y.",
+      "tests": [
+        "test_c08_type_io_read_vec2_vec2_registration",
+        "test_all_c08_type_io_read_vec2_vec2_input_evidence_is_exact",
+        "test_type_io_read_vec2_vec2_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec2_vec2"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVec2Vec2Proof"
+    },
+    "source_type_io_read_vec2_state_input.fx": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec2_state",
+      "godot_symbol": "source_type_io_read_vec2_state_input.fx",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVec2(Reads)",
+      "java_expr": "        return new Vec2(read.f(), read.f());",
+      "rule": "The first float the Reads stream produced (TypeIO.java:914, the first `read.f()`): the x of the new Vec2.",
+      "tests": [
+        "test_c08_type_io_read_vec2_registration",
+        "test_all_c08_type_io_read_vec2_input_evidence_is_exact",
+        "test_type_io_read_vec2_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec2"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVec2Proof"
+    },
+    "source_type_io_read_vec2_state_input.fy": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec2_state",
+      "godot_symbol": "source_type_io_read_vec2_state_input.fy",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVec2(Reads)",
+      "java_expr": "        return new Vec2(read.f(), read.f());",
+      "rule": "The second float the Reads stream produced (TypeIO.java:914, the second `read.f()`): the y of the new Vec2.",
+      "tests": [
+        "test_c08_type_io_read_vec2_registration",
+        "test_all_c08_type_io_read_vec2_input_evidence_is_exact",
+        "test_type_io_read_vec2_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec2"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVec2Proof"
+    },
+    "source_type_io_read_vec2_state_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec2_state",
+      "godot_symbol": "source_type_io_read_vec2_state_result.x",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVec2(Reads)",
+      "java_expr": "        return new Vec2(read.f(), read.f());",
+      "rule": "The x of the new Vec2 (TypeIO.java:914): the first read float.",
+      "tests": [
+        "test_c08_type_io_read_vec2_registration",
+        "test_all_c08_type_io_read_vec2_input_evidence_is_exact",
+        "test_type_io_read_vec2_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec2"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVec2Proof"
+    },
+    "source_type_io_read_vec2_state_result.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec2_state",
+      "godot_symbol": "source_type_io_read_vec2_state_result.y",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVec2(Reads)",
+      "java_expr": "        return new Vec2(read.f(), read.f());",
+      "rule": "The y of the new Vec2 (TypeIO.java:914): the second read float.",
+      "tests": [
+        "test_c08_type_io_read_vec2_registration",
+        "test_all_c08_type_io_read_vec2_input_evidence_is_exact",
+        "test_type_io_read_vec2_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec2"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVec2Proof"
+    },
+    "source_type_io_read_items_item_stack_state_input.item": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_items_item_stack_state",
+      "godot_symbol": "source_type_io_read_items_item_stack_state_input.item",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItems(Reads, ItemStack)",
+      "java_expr": "        return stack.set(readItem(read), read.i());",
+      "rule": "The item the frame resolved from readItem(read) (TypeIO.java:972): the content name of the item read from the stream -- readItem itself is NOT ported here.",
+      "tests": [
+        "test_c08_type_io_read_items_item_stack_registration",
+        "test_all_c08_type_io_read_items_item_stack_input_evidence_is_exact",
+        "test_type_io_read_items_item_stack_state",
+        "test_reference_graph_and_actual_c08_type_io_read_items_item_stack"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemsItemStackProof"
+    },
+    "source_type_io_read_items_item_stack_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_items_item_stack_state",
+      "godot_symbol": "source_type_io_read_items_item_stack_state_input.amount",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItems(Reads, ItemStack)",
+      "java_expr": "        return stack.set(readItem(read), read.i());",
+      "rule": "The amount the Reads stream produced (TypeIO.java:972, `read.i()`): installed into the stack untouched.",
+      "tests": [
+        "test_c08_type_io_read_items_item_stack_registration",
+        "test_all_c08_type_io_read_items_item_stack_input_evidence_is_exact",
+        "test_type_io_read_items_item_stack_state",
+        "test_reference_graph_and_actual_c08_type_io_read_items_item_stack"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemsItemStackProof"
+    },
+    "source_type_io_read_items_item_stack_state_input.stack_item": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_items_item_stack_state",
+      "godot_symbol": "source_type_io_read_items_item_stack_state_input.stack_item",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItems(Reads, ItemStack)",
+      "java_expr": "    public static ItemStack readItems(Reads read, ItemStack stack){",
+      "rule": "The item name of the target stack (TypeIO.java:971, the `stack` parameter): ItemStack.set overwrites it -- carried for frame fidelity.",
+      "tests": [
+        "test_c08_type_io_read_items_item_stack_registration",
+        "test_all_c08_type_io_read_items_item_stack_input_evidence_is_exact",
+        "test_type_io_read_items_item_stack_state",
+        "test_reference_graph_and_actual_c08_type_io_read_items_item_stack"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemsItemStackProof"
+    },
+    "source_type_io_read_items_item_stack_state_input.stack_amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_items_item_stack_state",
+      "godot_symbol": "source_type_io_read_items_item_stack_state_input.stack_amount",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItems(Reads, ItemStack)",
+      "java_expr": "    public static ItemStack readItems(Reads read, ItemStack stack){",
+      "rule": "The amount of the target stack (TypeIO.java:971, the `stack` parameter): ItemStack.set overwrites it -- carried for frame fidelity.",
+      "tests": [
+        "test_c08_type_io_read_items_item_stack_registration",
+        "test_all_c08_type_io_read_items_item_stack_input_evidence_is_exact",
+        "test_type_io_read_items_item_stack_state",
+        "test_reference_graph_and_actual_c08_type_io_read_items_item_stack"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemsItemStackProof"
+    },
+    "source_type_io_read_items_item_stack_state_result.item": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_items_item_stack_state",
+      "godot_symbol": "source_type_io_read_items_item_stack_state_result.item",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItems(Reads, ItemStack)",
+      "java_expr": "        return stack.set(readItem(read), read.i());",
+      "rule": "The result item (TypeIO.java:972): the item resolved from readItem(read), installed by ItemStack.set -- never the old stack item.",
+      "tests": [
+        "test_c08_type_io_read_items_item_stack_registration",
+        "test_all_c08_type_io_read_items_item_stack_input_evidence_is_exact",
+        "test_type_io_read_items_item_stack_state",
+        "test_reference_graph_and_actual_c08_type_io_read_items_item_stack"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemsItemStackProof"
+    },
+    "source_type_io_read_items_item_stack_state_result.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_items_item_stack_state",
+      "godot_symbol": "source_type_io_read_items_item_stack_state_result.amount",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItems(Reads, ItemStack)",
+      "java_expr": "        return stack.set(readItem(read), read.i());",
+      "rule": "The result amount (TypeIO.java:972): the read int, installed by ItemStack.set -- never the old stack amount.",
+      "tests": [
+        "test_c08_type_io_read_items_item_stack_registration",
+        "test_all_c08_type_io_read_items_item_stack_input_evidence_is_exact",
+        "test_type_io_read_items_item_stack_state",
+        "test_reference_graph_and_actual_c08_type_io_read_items_item_stack"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemsItemStackProof"
+    },
+    "source_type_io_read_items_state_input.item": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_items_state",
+      "godot_symbol": "source_type_io_read_items_state_input.item",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItems(Reads)",
+      "java_expr": "        return new ItemStack(readItem(read), read.i());",
+      "rule": "The item the frame resolved from readItem(read) (TypeIO.java:976): the content name of the item read from the stream -- readItem itself is NOT ported here.",
+      "tests": [
+        "test_c08_type_io_read_items_registration",
+        "test_all_c08_type_io_read_items_input_evidence_is_exact",
+        "test_type_io_read_items_state",
+        "test_reference_graph_and_actual_c08_type_io_read_items"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemsProof"
+    },
+    "source_type_io_read_items_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_items_state",
+      "godot_symbol": "source_type_io_read_items_state_input.amount",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItems(Reads)",
+      "java_expr": "        return new ItemStack(readItem(read), read.i());",
+      "rule": "The amount the Reads stream produced (TypeIO.java:976, `read.i()`): the amount of the new ItemStack.",
+      "tests": [
+        "test_c08_type_io_read_items_registration",
+        "test_all_c08_type_io_read_items_input_evidence_is_exact",
+        "test_type_io_read_items_state",
+        "test_reference_graph_and_actual_c08_type_io_read_items"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemsProof"
+    },
+    "source_type_io_read_items_state_result.item": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_items_state",
+      "godot_symbol": "source_type_io_read_items_state_result.item",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItems(Reads)",
+      "java_expr": "        return new ItemStack(readItem(read), read.i());",
+      "rule": "The item of the new ItemStack (TypeIO.java:976): the item resolved from readItem(read).",
+      "tests": [
+        "test_c08_type_io_read_items_registration",
+        "test_all_c08_type_io_read_items_input_evidence_is_exact",
+        "test_type_io_read_items_state",
+        "test_reference_graph_and_actual_c08_type_io_read_items"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemsProof"
+    },
+    "source_type_io_read_items_state_result.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_items_state",
+      "godot_symbol": "source_type_io_read_items_state_result.amount",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItems(Reads)",
+      "java_expr": "        return new ItemStack(readItem(read), read.i());",
+      "rule": "The amount of the new ItemStack (TypeIO.java:976): the read int, untouched.",
+      "tests": [
+        "test_c08_type_io_read_items_registration",
+        "test_all_c08_type_io_read_items_input_evidence_is_exact",
+        "test_type_io_read_items_state",
+        "test_reference_graph_and_actual_c08_type_io_read_items"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemsProof"
+    },
+    "source_type_io_read_team_state_input.team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_team_state",
+      "godot_symbol": "source_type_io_read_team_state_input.team_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTeam(Reads)",
+      "java_expr": "        return Team.get(read.b());",
+      "rule": "The team id byte the Reads stream produced (TypeIO.java:1017, `read.b()`): the argument of Team.get -- the frame carries the already-read byte as an int.",
+      "tests": [
+        "test_c08_type_io_read_team_registration",
+        "test_all_c08_type_io_read_team_input_evidence_is_exact",
+        "test_type_io_read_team_state",
+        "test_reference_graph_and_actual_c08_type_io_read_team"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTeamProof"
+    },
+    "source_type_io_read_team_state_result.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_team_state",
+      "godot_symbol": "source_type_io_read_team_state_result.team",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTeam(Reads)",
+      "java_expr": "        return Team.get(read.b());",
+      "rule": "The team (TypeIO.java:1017): Team.get(id) is the team whose id is the read byte -- in this frame the team is carried by its id, so the result is the id itself.",
+      "tests": [
+        "test_c08_type_io_read_team_registration",
+        "test_all_c08_type_io_read_team_input_evidence_is_exact",
+        "test_type_io_read_team_state",
+        "test_reference_graph_and_actual_c08_type_io_read_team"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTeamProof"
+    },
+    "source_type_io_read_action_state_input.action_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_action_state",
+      "godot_symbol": "source_type_io_read_action_state_input.action_index",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readAction(Reads)",
+      "java_expr": "        return AdminAction.all[read.b()];",
+      "rule": "The index byte the Reads stream produced (TypeIO.java:1025, `read.b()`): the index into AdminAction.all -- the frame carries the already-read byte as an int.",
+      "tests": [
+        "test_c08_type_io_read_action_registration",
+        "test_all_c08_type_io_read_action_input_evidence_is_exact",
+        "test_type_io_read_action_state",
+        "test_reference_graph_and_actual_c08_type_io_read_action"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadActionProof"
+    },
+    "source_type_io_read_action_state_result.action": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_action_state",
+      "godot_symbol": "source_type_io_read_action_state_result.action",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readAction(Reads)",
+      "java_expr": "        return AdminAction.all[read.b()];",
+      "rule": "The action (TypeIO.java:1025): AdminAction.all[index] is the enum constant at that ordinal -- in this frame the constant is carried by its ordinal, so the result is the index itself.",
+      "tests": [
+        "test_c08_type_io_read_action_registration",
+        "test_all_c08_type_io_read_action_input_evidence_is_exact",
+        "test_type_io_read_action_state",
+        "test_reference_graph_and_actual_c08_type_io_read_action"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadActionProof"
+    },
+    "source_type_io_read_unit_type_state_input.unit_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_unit_type_state",
+      "godot_symbol": "source_type_io_read_unit_type_state_input.unit_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readUnitType(Reads)",
+      "java_expr": "        return content.getByID(ContentType.unit, read.s());",
+      "rule": "The unit content id the Reads stream produced (TypeIO.java:1033, `read.s()`): the id argument of content.getByID(ContentType.unit, id) -- the frame carries the already-read short as an int.",
+      "tests": [
+        "test_c08_type_io_read_unit_type_registration",
+        "test_all_c08_type_io_read_unit_type_input_evidence_is_exact",
+        "test_type_io_read_unit_type_state",
+        "test_reference_graph_and_actual_c08_type_io_read_unit_type"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadUnitTypeProof"
+    },
+    "source_type_io_read_unit_type_state_result.unit_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_unit_type_state",
+      "godot_symbol": "source_type_io_read_unit_type_state_result.unit_type",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readUnitType(Reads)",
+      "java_expr": "        return content.getByID(ContentType.unit, read.s());",
+      "rule": "The unit type (TypeIO.java:1033): content.getByID(ContentType.unit, id) resolves the content with that id -- in this frame the content is carried by its id, so the result is the id itself.",
+      "tests": [
+        "test_c08_type_io_read_unit_type_registration",
+        "test_all_c08_type_io_read_unit_type_input_evidence_is_exact",
+        "test_type_io_read_unit_type_state",
+        "test_reference_graph_and_actual_c08_type_io_read_unit_type"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadUnitTypeProof"
+    },
+    "source_type_io_read_effect_state_input.effect_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_effect_state",
+      "godot_symbol": "source_type_io_read_effect_state_input.effect_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readEffect(Reads)",
+      "java_expr": "        return Effect.get(read.us());",
+      "rule": "The effect id the Reads stream produced (TypeIO.java:1041, `read.us()` -- unsigned short): the argument of Effect.get -- the frame carries the already-read value as an int.",
+      "tests": [
+        "test_c08_type_io_read_effect_registration",
+        "test_all_c08_type_io_read_effect_input_evidence_is_exact",
+        "test_type_io_read_effect_state",
+        "test_reference_graph_and_actual_c08_type_io_read_effect"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadEffectProof"
+    },
+    "source_type_io_read_effect_state_result.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_effect_state",
+      "godot_symbol": "source_type_io_read_effect_state_result.effect",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readEffect(Reads)",
+      "java_expr": "        return Effect.get(read.us());",
+      "rule": "The effect (TypeIO.java:1041): Effect.get(id) is the effect whose id is the read value -- in this frame the effect is carried by its id, so the result is the id itself.",
+      "tests": [
+        "test_c08_type_io_read_effect_registration",
+        "test_all_c08_type_io_read_effect_input_evidence_is_exact",
+        "test_type_io_read_effect_state",
+        "test_reference_graph_and_actual_c08_type_io_read_effect"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadEffectProof"
+    },
+    "source_type_io_read_color_state_input.rgba": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_state",
+      "godot_symbol": "source_type_io_read_color_state_input.rgba",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads)",
+      "java_expr": "        return new Color(read.i());",
+      "rule": "The packed rgba8888 int the Reads stream produced (TypeIO.java:1049, `read.i()`): the argument of the arc Color(int) constructor.",
+      "tests": [
+        "test_c08_type_io_read_color_registration",
+        "test_all_c08_type_io_read_color_input_evidence_is_exact",
+        "test_type_io_read_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorProof"
+    },
+    "source_type_io_read_color_state_result.r": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_state",
+      "godot_symbol": "source_type_io_read_color_state_result.r",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads)",
+      "java_expr": "        return new Color(read.i());",
+      "rule": "The red channel (TypeIO.java:1049 via arc Color.rgba8888): bits 24-31 of the packed int, divided by 255.",
+      "tests": [
+        "test_c08_type_io_read_color_registration",
+        "test_all_c08_type_io_read_color_input_evidence_is_exact",
+        "test_type_io_read_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorProof"
+    },
+    "source_type_io_read_color_state_result.g": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_state",
+      "godot_symbol": "source_type_io_read_color_state_result.g",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads)",
+      "java_expr": "        return new Color(read.i());",
+      "rule": "The green channel (TypeIO.java:1049 via arc Color.rgba8888): bits 16-23 of the packed int, divided by 255.",
+      "tests": [
+        "test_c08_type_io_read_color_registration",
+        "test_all_c08_type_io_read_color_input_evidence_is_exact",
+        "test_type_io_read_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorProof"
+    },
+    "source_type_io_read_color_state_result.b": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_state",
+      "godot_symbol": "source_type_io_read_color_state_result.b",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads)",
+      "java_expr": "        return new Color(read.i());",
+      "rule": "The blue channel (TypeIO.java:1049 via arc Color.rgba8888): bits 8-15 of the packed int, divided by 255.",
+      "tests": [
+        "test_c08_type_io_read_color_registration",
+        "test_all_c08_type_io_read_color_input_evidence_is_exact",
+        "test_type_io_read_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorProof"
+    },
+    "source_type_io_read_color_state_result.a": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_state",
+      "godot_symbol": "source_type_io_read_color_state_result.a",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads)",
+      "java_expr": "        return new Color(read.i());",
+      "rule": "The alpha channel (TypeIO.java:1049 via arc Color.rgba8888): bits 0-7 of the packed int, divided by 255.",
+      "tests": [
+        "test_c08_type_io_read_color_registration",
+        "test_all_c08_type_io_read_color_input_evidence_is_exact",
+        "test_type_io_read_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorProof"
+    },
+    "source_type_io_read_color_color_state_input.rgba": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_color_state",
+      "godot_symbol": "source_type_io_read_color_color_state_input.rgba",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads, Color)",
+      "java_expr": "        return color.set(read.i());",
+      "rule": "The packed rgba8888 int the Reads stream produced (TypeIO.java:1053, `read.i()`): the argument of Color.set(int).",
+      "tests": [
+        "test_c08_type_io_read_color_color_registration",
+        "test_all_c08_type_io_read_color_color_input_evidence_is_exact",
+        "test_type_io_read_color_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorColorProof"
+    },
+    "source_type_io_read_color_color_state_input.cr": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_color_state",
+      "godot_symbol": "source_type_io_read_color_color_state_input.cr",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads, Color)",
+      "java_expr": "    public static Color readColor(Reads read, Color color){",
+      "rule": "The red channel of the target color (TypeIO.java:1052, the `color` parameter): Color.set(int) overwrites it -- carried for frame fidelity.",
+      "tests": [
+        "test_c08_type_io_read_color_color_registration",
+        "test_all_c08_type_io_read_color_color_input_evidence_is_exact",
+        "test_type_io_read_color_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorColorProof"
+    },
+    "source_type_io_read_color_color_state_input.cg": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_color_state",
+      "godot_symbol": "source_type_io_read_color_color_state_input.cg",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads, Color)",
+      "java_expr": "    public static Color readColor(Reads read, Color color){",
+      "rule": "The green channel of the target color (TypeIO.java:1052, the `color` parameter): Color.set(int) overwrites it -- carried for frame fidelity.",
+      "tests": [
+        "test_c08_type_io_read_color_color_registration",
+        "test_all_c08_type_io_read_color_color_input_evidence_is_exact",
+        "test_type_io_read_color_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorColorProof"
+    },
+    "source_type_io_read_color_color_state_input.cb": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_color_state",
+      "godot_symbol": "source_type_io_read_color_color_state_input.cb",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads, Color)",
+      "java_expr": "    public static Color readColor(Reads read, Color color){",
+      "rule": "The blue channel of the target color (TypeIO.java:1052, the `color` parameter): Color.set(int) overwrites it -- carried for frame fidelity.",
+      "tests": [
+        "test_c08_type_io_read_color_color_registration",
+        "test_all_c08_type_io_read_color_color_input_evidence_is_exact",
+        "test_type_io_read_color_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorColorProof"
+    },
+    "source_type_io_read_color_color_state_input.ca": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_color_state",
+      "godot_symbol": "source_type_io_read_color_color_state_input.ca",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads, Color)",
+      "java_expr": "    public static Color readColor(Reads read, Color color){",
+      "rule": "The alpha channel of the target color (TypeIO.java:1052, the `color` parameter): Color.set(int) overwrites it -- carried for frame fidelity.",
+      "tests": [
+        "test_c08_type_io_read_color_color_registration",
+        "test_all_c08_type_io_read_color_color_input_evidence_is_exact",
+        "test_type_io_read_color_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorColorProof"
+    },
+    "source_type_io_read_color_color_state_result.r": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_color_state",
+      "godot_symbol": "source_type_io_read_color_color_state_result.r",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads, Color)",
+      "java_expr": "        return color.set(read.i());",
+      "rule": "The red channel after set (TypeIO.java:1053 via arc Color.rgba8888): bits 24-31 of the packed int, divided by 255 -- never the old cr.",
+      "tests": [
+        "test_c08_type_io_read_color_color_registration",
+        "test_all_c08_type_io_read_color_color_input_evidence_is_exact",
+        "test_type_io_read_color_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorColorProof"
+    },
+    "source_type_io_read_color_color_state_result.g": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_color_state",
+      "godot_symbol": "source_type_io_read_color_color_state_result.g",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads, Color)",
+      "java_expr": "        return color.set(read.i());",
+      "rule": "The green channel after set (TypeIO.java:1053 via arc Color.rgba8888): bits 16-23 of the packed int, divided by 255 -- never the old cg.",
+      "tests": [
+        "test_c08_type_io_read_color_color_registration",
+        "test_all_c08_type_io_read_color_color_input_evidence_is_exact",
+        "test_type_io_read_color_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorColorProof"
+    },
+    "source_type_io_read_color_color_state_result.b": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_color_state",
+      "godot_symbol": "source_type_io_read_color_color_state_result.b",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads, Color)",
+      "java_expr": "        return color.set(read.i());",
+      "rule": "The blue channel after set (TypeIO.java:1053 via arc Color.rgba8888): bits 8-15 of the packed int, divided by 255 -- never the old cb.",
+      "tests": [
+        "test_c08_type_io_read_color_color_registration",
+        "test_all_c08_type_io_read_color_color_input_evidence_is_exact",
+        "test_type_io_read_color_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorColorProof"
+    },
+    "source_type_io_read_color_color_state_result.a": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_color_color_state",
+      "godot_symbol": "source_type_io_read_color_color_state_result.a",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readColor(Reads, Color)",
+      "java_expr": "        return color.set(read.i());",
+      "rule": "The alpha channel after set (TypeIO.java:1053 via arc Color.rgba8888): bits 0-7 of the packed int, divided by 255 -- never the old ca.",
+      "tests": [
+        "test_c08_type_io_read_color_color_registration",
+        "test_all_c08_type_io_read_color_color_input_evidence_is_exact",
+        "test_type_io_read_color_color_state",
+        "test_reference_graph_and_actual_c08_type_io_read_color_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadColorColorProof"
+    },
+    "source_type_io_read_bullet_type_state_input.bullet_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_bullet_type_state",
+      "godot_symbol": "source_type_io_read_bullet_type_state_input.bullet_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readBulletType(Reads)",
+      "java_expr": "        return content.getByID(ContentType.bullet, read.s());",
+      "rule": "The bullet content id the Reads stream produced (TypeIO.java:1097, `read.s()`): the id argument of content.getByID(ContentType.bullet, id) -- the frame carries the already-read short as an int.",
+      "tests": [
+        "test_c08_type_io_read_bullet_type_registration",
+        "test_all_c08_type_io_read_bullet_type_input_evidence_is_exact",
+        "test_type_io_read_bullet_type_state",
+        "test_reference_graph_and_actual_c08_type_io_read_bullet_type"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadBulletTypeProof"
+    },
+    "source_type_io_read_bullet_type_state_result.bullet_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_bullet_type_state",
+      "godot_symbol": "source_type_io_read_bullet_type_state_result.bullet_type",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readBulletType(Reads)",
+      "java_expr": "        return content.getByID(ContentType.bullet, read.s());",
+      "rule": "The bullet type (TypeIO.java:1097): content.getByID(ContentType.bullet, id) resolves the content with that id -- in this frame the content is carried by its id, so the result is the id itself.",
+      "tests": [
+        "test_c08_type_io_read_bullet_type_registration",
+        "test_all_c08_type_io_read_bullet_type_input_evidence_is_exact",
+        "test_type_io_read_bullet_type_state",
+        "test_reference_graph_and_actual_c08_type_io_read_bullet_type"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadBulletTypeProof"
+    },
+    "source_type_io_read_sound_state_input.sound_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_sound_state",
+      "godot_symbol": "source_type_io_read_sound_state_input.sound_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readSound(Reads)",
+      "java_expr": "        return Sounds.getSound(read.s());",
+      "rule": "The sound the frame resolved from Sounds.getSound(read.s()) (TypeIO.java:1115): the name of the sound the read id denotes -- Sounds.getSound itself is NOT ported here, and nothing is played.",
+      "tests": [
+        "test_c08_type_io_read_sound_registration",
+        "test_all_c08_type_io_read_sound_input_evidence_is_exact",
+        "test_type_io_read_sound_state",
+        "test_reference_graph_and_actual_c08_type_io_read_sound"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadSoundProof"
+    },
+    "source_type_io_read_sound_state_result.sound": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_sound_state",
+      "godot_symbol": "source_type_io_read_sound_state_result.sound",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readSound(Reads)",
+      "java_expr": "        return Sounds.getSound(read.s());",
+      "rule": "The sound (TypeIO.java:1115): Sounds.getSound(id) returns the sound for the read id -- in this frame the sound is carried by its name, so the result is the resolved name itself.",
+      "tests": [
+        "test_c08_type_io_read_sound_registration",
+        "test_all_c08_type_io_read_sound_input_evidence_is_exact",
+        "test_type_io_read_sound_state",
+        "test_reference_graph_and_actual_c08_type_io_read_sound"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadSoundProof"
+    },
+    "source_type_io_read_trace_info_state_input.ip": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_input.ip",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The first string the frame resolved from readString(read) (TypeIO.java:1222): the TraceInfo ip field -- readString itself is NOT ported here.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_input.uuid": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_input.uuid",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The second string the frame resolved from readString(read) (TypeIO.java:1222): the TraceInfo uuid field.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_input.locale": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_input.locale",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The third string the frame resolved from readString(read) (TypeIO.java:1222): the TraceInfo locale field (Administration.java:659).",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_input.modded": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_input.modded",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The first flag byte already compared by the frame (TypeIO.java:1222, `read.b() == 1`): the TraceInfo modded field -- a real bool.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_input.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_input.mobile",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The second flag byte already compared by the frame (TypeIO.java:1222, `read.b() == 1`): the TraceInfo mobile field -- a real bool.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_input.times_joined": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_input.times_joined",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The first int the Reads stream produced (TypeIO.java:1222, the first `read.i()`): the TraceInfo timesJoined field.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_input.times_kicked": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_input.times_kicked",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The second int the Reads stream produced (TypeIO.java:1222, the second `read.i()`): the TraceInfo timesKicked field.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_input.ips": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_input.ips",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The first string array the frame resolved from readStrings(read) (TypeIO.java:1222): the TraceInfo ips field.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_input.names": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_input.names",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The second string array the frame resolved from readStrings(read) (TypeIO.java:1222): the TraceInfo names field.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_result.ip": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_result.ip",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The TraceInfo ip (Administration.java:659): the first readString value, stored untouched.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_result.uuid": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_result.uuid",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The TraceInfo uuid (Administration.java:659): the second readString value, stored untouched.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_result.locale": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_result.locale",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The TraceInfo locale (Administration.java:659): the third readString value, stored untouched.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_result.modded": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_result.modded",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The TraceInfo modded (Administration.java:660): the first `read.b() == 1` flag -- a real bool.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_result.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_result.mobile",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The TraceInfo mobile (Administration.java:660): the second `read.b() == 1` flag -- a real bool.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_result.times_joined": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_result.times_joined",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The TraceInfo timesJoined (Administration.java:661): the first read int, stored untouched.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_result.times_kicked": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_result.times_kicked",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The TraceInfo timesKicked (Administration.java:661): the second read int, stored untouched.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_result.ips": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_result.ips",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The TraceInfo ips (Administration.java:662): the first readStrings array, stored untouched.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_type_io_read_trace_info_state_result.names": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_trace_info_state",
+      "godot_symbol": "source_type_io_read_trace_info_state_result.names",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTraceInfo(Reads)",
+      "java_expr": "        return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));",
+      "rule": "The TraceInfo names (Administration.java:662): the second readStrings array, stored untouched.",
+      "tests": [
+        "test_c08_type_io_read_trace_info_registration",
+        "test_all_c08_type_io_read_trace_info_input_evidence_is_exact",
+        "test_type_io_read_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_read_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
     }
   },
   "version": 1
