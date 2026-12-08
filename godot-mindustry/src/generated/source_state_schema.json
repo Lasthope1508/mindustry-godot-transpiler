@@ -280280,6 +280280,216 @@
       },
       "runtime_proof": "/root/C08ItemSeqHasSeqProof",
       "rule": "Source-backed ItemSeq.has(ItemSeq) state from ItemSeq.java."
+    },
+    "source_item_stack_set_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_set_state",
+      "source_slice": "N2624",
+      "keys": {
+        "item_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        this.item = item;",
+          "rule": "The item being set (ItemStack.java:26, `this.item = item;`): the precomputed content name -- the live Item object is never carried into the frame (content is unique by name).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_set_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        this.amount = amount;",
+          "rule": "The amount being set (ItemStack.java:27, `this.amount = amount;`): a real int, kept verbatim (a negative amount is legal here -- Java sets it with no guard).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackSetProof",
+      "rule": "Source-backed ItemStack.set(Item, int) state from ItemStack.java."
+    },
+    "source_item_stack_set_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_set_state",
+      "source_slice": "N2624",
+      "keys": {
+        "stack": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        return this;",
+          "rule": "The set stack (ItemStack.java:25-29, `return this;`): a fresh top-level Dictionary {\"item\": item_name, \"amount\": amount} -- both fields replaced at once; the Java mutation is unobservable in the value frame (the C8-25 G5 decision).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackSetProof",
+      "rule": "Source-backed ItemStack.set(Item, int) state from ItemStack.java."
+    },
+    "source_item_stack_mult_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_mult_state",
+      "source_slice": "N2624",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "    public static ItemStack[] mult(ItemStack[] stacks, float amount){",
+          "rule": "The stacks being scaled (ItemStack.java:39, `public static ItemStack[] mult(ItemStack[] stacks, float amount){`): an Array of Dictionaries {\"item\": <name>, \"amount\": <int>} (the N2457/N2498 Dictionary model) -- the live ItemStack[] is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_mult_state"
+          ]
+        },
+        "factor": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "            copy[i] = new ItemStack(stacks[i].item, Mathf.round(stacks[i].amount * amount));",
+          "rule": "The scale factor (ItemStack.java:42, `copy[i] = new ItemStack(stacks[i].item, Mathf.round(stacks[i].amount * amount));`): a real float multiplying every amount before the arc Mathf.round.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_mult_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackMultProof",
+      "rule": "Source-backed ItemStack.mult(ItemStack[], float) state from ItemStack.java."
+    },
+    "source_item_stack_mult_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_mult_state",
+      "source_slice": "N2624",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        return copy;",
+          "rule": "The scaled stacks (ItemStack.java:39-45, `return copy;`): a NEW Array of fresh Dictionaries {\"item\": <name>, \"amount\": <int>} with each amount scaled and rounded -- the input array is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_mult_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackMultProof",
+      "rule": "Source-backed ItemStack.mult(ItemStack[], float) state from ItemStack.java."
+    },
+    "source_item_stack_with_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_with_state",
+      "source_slice": "N2624",
+      "keys": {
+        "pairs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        var stacks = new ItemStack[items.length / 2];",
+          "rule": "The flat (item, amount) pairs (ItemStack.java:48, `var stacks = new ItemStack[items.length / 2];`): a flat Array [name, amount, ...] precomputed from the Object... varargs -- the live Item objects and Number amounts are never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_with_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackWithProof",
+      "rule": "Source-backed ItemStack.with(Object...) state from ItemStack.java."
+    },
+    "source_item_stack_with_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_with_state",
+      "source_slice": "N2624",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        return stacks;",
+          "rule": "The built stacks (ItemStack.java:47-53, `return stacks;`): a NEW Array of fresh Dictionaries {\"item\": <name>, \"amount\": <int>} in pair order -- the input Array is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_with_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackWithProof",
+      "rule": "Source-backed ItemStack.with(Object...) state from ItemStack.java."
+    },
+    "source_item_stack_list_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_list_state",
+      "source_slice": "N2624",
+      "keys": {
+        "pairs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        Seq<ItemStack> stacks = new Seq<>(items.length / 2);",
+          "rule": "The flat (item, amount) pairs (ItemStack.java:56, `Seq<ItemStack> stacks = new Seq<>(items.length / 2);`): a flat Array [name, amount, ...] precomputed from the Object... varargs -- the live Item objects and Number amounts are never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_list_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackListProof",
+      "rule": "Source-backed ItemStack.list(Object...) state from ItemStack.java."
+    },
+    "source_item_stack_list_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_list_state",
+      "source_slice": "N2624",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        return stacks;",
+          "rule": "The built stacks (ItemStack.java:55-61, `return stacks;`): a NEW Array of fresh Dictionaries {\"item\": <name>, \"amount\": <int>} in pair order -- the input Array is never mutated (the GD frame does not distinguish the Java Seq from a plain array).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_list_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackListProof",
+      "rule": "Source-backed ItemStack.list(Object...) state from ItemStack.java."
+    },
+    "source_item_stack_copy_array_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_copy_array_state",
+      "source_slice": "N2624",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        var out = new ItemStack[stacks.length];",
+          "rule": "The stacks being copied (ItemStack.java:64, `var out = new ItemStack[stacks.length];`): an Array of Dictionaries {\"item\": <name>, \"amount\": <int>} (the N2457/N2498 Dictionary model) -- the live ItemStack[] is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_copy_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackCopyArrayProof",
+      "rule": "Source-backed ItemStack.copy(ItemStack[]) state from ItemStack.java."
+    },
+    "source_item_stack_copy_array_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_copy_array_state",
+      "source_slice": "N2624",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        return out;",
+          "rule": "The copied stacks (ItemStack.java:63-69, `return out;`): a NEW Array of fresh Dictionaries {\"item\": <name>, \"amount\": <int>} -- each element copied through the N2585 no-arg copy, so mutating a copied element never touches the source.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_copy_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackCopyArrayProof",
+      "rule": "Source-backed ItemStack.copy(ItemStack[]) state from ItemStack.java."
     }
   },
   "version": 1

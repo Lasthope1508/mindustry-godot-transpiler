@@ -627,6 +627,40 @@ static func source_liquid_to_string_state(localized_name: String) -> Dictionary:
 static func source_status_effect_to_string_state(localized_name: String) -> Dictionary:
 	return {"to_string": localized_name}
 
+# ItemStack.set(Item, int) (N2624, ItemStack.java:25-29):
+#     public ItemStack set(Item item, int amount){
+#         this.item = item;
+#         this.amount = amount;
+#         return this;
+#     }
+# Java MUTATES the receiver and returns this -- in
+# the data frame, a FRESH top-level Dictionary
+# {"item": <name>, "amount": <int>} built from the
+# two precomputed inputs (the N2457/N2498
+# Dictionary model: item is the content name,
+# amount is a real int). The mutation is
+# unobservable in the value frame (the C8-25 G5
+# decision), so set takes no stack input at all:
+# both fields are replaced at once. First of the
+# five N2624 bundled ItemStack helpers, before
+# ItemStack.copy (Java order: set is the first
+# ItemStack method).
+# TRAP (ctor guard not modeled): the ItemStack ctor
+# null-guard (ItemStack.java:14, item null ->
+# Items.copper) does NOT fire in the set frame --
+# the input is a valid item name, so the guard is
+# never modeled here. TRAP (int, not float):
+# Dictionary equality in Godot 4 is type-strict --
+# the amount is a real int. This function ports
+# ONLY set: it does not touch equals(Object)
+# (ItemStack.java:77-79, a different method).
+static func source_item_stack_set_state(item_name: String, amount: int) -> Dictionary:
+	var stack: Dictionary = {
+		"item": item_name,
+		"amount": amount,
+	}
+	return {"stack": stack}
+
 # ItemStack.copy() (N2585, ItemStack.java:31-33):
 #     public ItemStack copy(){
 #         return new ItemStack(item, amount);
@@ -746,6 +780,148 @@ static func source_liquid_stack_equals_state(stack: Dictionary, other: Variant) 
 		return {"equals": false}
 	var other_stack: Dictionary = other
 	return {"equals": stack.get("liquid", "") == other_stack.get("liquid", "") and float(stack.get("amount", 0.0)) == float(other_stack.get("amount", 0.0))}
+
+# ItemStack.mult(ItemStack[], float) (N2624, ItemStack.java:39-45):
+#     public static ItemStack[] mult(ItemStack[] stacks, float amount){
+#         var copy = new ItemStack[stacks.length];
+#         for(int i = 0; i < copy.length; i++){
+#             copy[i] = new ItemStack(stacks[i].item, Mathf.round(stacks[i].amount * amount));
+#         }
+#         return copy;
+#     }
+# A NEW array of fresh stack Dictionaries, each
+# amount scaled by the factor and rounded with arc
+# Mathf.round -- in the data frame, GD roundi on the
+# float product (the N2457/N2498 Dictionary model:
+# item is the content name, amount is a real int).
+# Second of the five N2624 bundled ItemStack
+# helpers, after ItemStack.equals (Java order).
+# TRAP (round, not floor): arc Mathf.round rounds
+# half up, and GD roundi rounds half away from
+# zero -- the two agree for the positive amounts
+# the proof pins, and the frame carries ordinary
+# positive amounts only (negative products are out
+# of frame). TRAP (int, not float): Dictionary
+# equality in Godot 4 is type-strict -- every
+# amount is a real int. This function ports ONLY
+# mult: it does not touch equals(Object)
+# (ItemStack.java:77-79, a different method).
+static func source_item_stack_mult_state(stacks: Array, factor: float) -> Dictionary:
+	var scaled: Array = []
+	for stack in stacks:
+		var stack_dict: Dictionary = stack
+		scaled.append({
+			"item": str(stack_dict.get("item", "")),
+			"amount": roundi(int(stack_dict.get("amount", 0)) * factor),
+		})
+	return {"stacks": scaled}
+
+# ItemStack.with(Object...) (N2624, ItemStack.java:47-53):
+#     public static ItemStack[] with(Object... items){
+#         var stacks = new ItemStack[items.length / 2];
+#         for(int i = 0; i < items.length; i += 2){
+#             stacks[i / 2] = new ItemStack((Item)items[i], ((Number)items[i + 1]).intValue());
+#         }
+#         return stacks;
+#     }
+# The varargs arrive precomputed as a flat Array
+# [name, amount, ...] and come out as an Array of
+# fresh stack Dictionaries {"item": <name>,
+# "amount": <int>} (the N2457/N2498 Dictionary
+# model). Third of the five N2624 bundled ItemStack
+# helpers, after ItemStack.mult (Java order).
+# TRAP (flat pairs): the frame carries the pairs
+# flattened -- an odd-length input has no last
+# amount and is out of frame (Java would throw
+# IndexOutOfBounds). TRAP (ctor guard not
+# modeled): the ItemStack ctor null-guard
+# (ItemStack.java:14, item null -> Items.copper)
+# does NOT fire in the with frame -- the input
+# carries valid item names, so the guard is never
+# modeled here. This function ports ONLY with:
+# list (ItemStack.java:55-61) is its own GD
+# function in the same slice.
+static func source_item_stack_with_state(pairs: Array) -> Dictionary:
+	var stacks: Array = []
+	var index: int = 0
+	while index + 1 < pairs.size():
+		stacks.append({
+			"item": str(pairs[index]),
+			"amount": int(pairs[index + 1]),
+		})
+		index += 2
+	return {"stacks": stacks}
+
+# ItemStack.list(Object...) (N2624, ItemStack.java:55-61):
+#     public static Seq<ItemStack> list(Object... items){
+#         Seq<ItemStack> stacks = new Seq<>(items.length / 2);
+#         for(int i = 0; i < items.length; i += 2){
+#             stacks.add(new ItemStack((Item)items[i], ((Number)items[i + 1]).intValue()));
+#         }
+#         return stacks;
+#     }
+# The GD frame does not distinguish Seq from a plain
+# array, so list has the same shape as with -- the
+# varargs arrive precomputed as a flat Array [name,
+# amount, ...] and come out as an Array of fresh
+# stack Dictionaries {"item": <name>, "amount":
+# <int>} (the N2457/N2498 Dictionary model) -- but
+# it is a separate GD function because it is a
+# different Java method. Fourth of the five N2624
+# bundled ItemStack helpers, after ItemStack.with
+# (Java order).
+# TRAP (flat pairs): the frame carries the pairs
+# flattened -- an odd-length input has no last
+# amount and is out of frame (Java would throw
+# IndexOutOfBounds). TRAP (ctor guard not
+# modeled): the ItemStack ctor null-guard
+# (ItemStack.java:14, item null -> Items.copper)
+# does NOT fire in the list frame -- the input
+# carries valid item names, so the guard is never
+# modeled here. This function ports ONLY list.
+static func source_item_stack_list_state(pairs: Array) -> Dictionary:
+	var stacks: Array = []
+	var index: int = 0
+	while index + 1 < pairs.size():
+		stacks.append({
+			"item": str(pairs[index]),
+			"amount": int(pairs[index + 1]),
+		})
+		index += 2
+	return {"stacks": stacks}
+
+# ItemStack.copy(ItemStack[]) (N2624, ItemStack.java:63-69):
+#     public static ItemStack[] copy(ItemStack[] stacks){
+#         var out = new ItemStack[stacks.length];
+#         for(int i = 0; i < out.length; i++){
+#             out[i] = stacks[i].copy();
+#         }
+#         return out;
+#     }
+# A NEW array of fresh stack Dictionaries, each
+# element copied through the N2585 no-arg copy
+# (Dictionary duplicate) -- in the data frame, an
+# Array of Dictionaries {"item": <name>, "amount":
+# <int>} (the N2457/N2498 Dictionary model). The
+# GD name carries the _array suffix because
+# source_item_stack_copy_state is already taken by
+# the no-arg copy() (N2585). Fifth of the five
+# N2624 bundled ItemStack helpers, after
+# ItemStack.list (Java order) -- N2624 closes the
+# ItemStack helpers family.
+# TRAP (delegate, not rebuild): each element goes
+# through source_item_stack_copy_state, so the copy
+# logic lives in exactly one place. TRAP (int, not
+# float): Dictionary equality in Godot 4 is
+# type-strict -- every amount is a real int. This
+# function ports ONLY the array copy: the no-arg
+# copy() (ItemStack.java:31-33) already lives in
+# N2585.
+static func source_item_stack_copy_array_state(stacks: Array) -> Dictionary:
+	var copied: Array = []
+	for stack in stacks:
+		copied.append(source_item_stack_copy_state(stack).get("copy"))
+	return {"stacks": copied}
 
 # ItemStack.toString() (N2601, ItemStack.java:82-84):
 #     public String toString(){

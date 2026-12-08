@@ -3026,6 +3026,82 @@
       "rule": "Source-backed ItemStack.copy() state from ItemStack.java.; Source-backed ItemStack.equals(ItemStack) state from ItemStack.java.; Source-backed LiquidStack.copy() state from LiquidStack.java.; Source-backed LiquidStack.equals(LiquidStack) state from LiquidStack.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_item_stack_set_state; SourceContentRegistryRuntimeState.source_item_stack_mult_state; SourceContentRegistryRuntimeState.source_item_stack_with_state; SourceContentRegistryRuntimeState.source_item_stack_list_state; SourceContentRegistryRuntimeState.source_item_stack_copy_array_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_stack_set_state; SourceContentRegistryRuntimeState.source_item_stack_mult_state; SourceContentRegistryRuntimeState.source_item_stack_with_state; SourceContentRegistryRuntimeState.source_item_stack_list_state; SourceContentRegistryRuntimeState.source_item_stack_copy_array_state",
+      "status": "active",
+      "source_slice": "N2624",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "source_method": "ItemStack.set(Item, int); ItemStack.mult(ItemStack[], float); ItemStack.with(Object...); ItemStack.list(Object...); ItemStack.copy(ItemStack[])",
+      "params": [
+        {
+          "name": "item_name",
+          "type": "String",
+          "schema": "source_item_stack_set_state_input.item_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_stack_set_state_input.amount"
+        },
+        {
+          "name": "stacks",
+          "type": "Array",
+          "schema": "source_item_stack_mult_state_input.stacks"
+        },
+        {
+          "name": "factor",
+          "type": "float",
+          "schema": "source_item_stack_mult_state_input.factor"
+        },
+        {
+          "name": "pairs",
+          "type": "Array",
+          "schema": "source_item_stack_with_state_input.pairs"
+        },
+        {
+          "name": "pairs",
+          "type": "Array",
+          "schema": "source_item_stack_list_state_input.pairs"
+        },
+        {
+          "name": "stacks",
+          "type": "Array",
+          "schema": "source_item_stack_copy_array_state_input.stacks"
+        }
+      ],
+      "return_keys": [
+        "stack",
+        "stacks",
+        "stacks",
+        "stacks",
+        "stacks"
+      ],
+      "tests": [
+        "test_c08_item_stack_set_registration",
+        "test_all_c08_item_stack_set_input_evidence_is_exact",
+        "test_item_stack_set_state",
+        "test_reference_graph_and_actual_c08_item_stack_set",
+        "test_c08_item_stack_mult_registration",
+        "test_all_c08_item_stack_mult_input_evidence_is_exact",
+        "test_item_stack_mult_state",
+        "test_reference_graph_and_actual_c08_item_stack_mult",
+        "test_c08_item_stack_with_registration",
+        "test_all_c08_item_stack_with_input_evidence_is_exact",
+        "test_item_stack_with_state",
+        "test_reference_graph_and_actual_c08_item_stack_with",
+        "test_c08_item_stack_list_registration",
+        "test_all_c08_item_stack_list_input_evidence_is_exact",
+        "test_item_stack_list_state",
+        "test_reference_graph_and_actual_c08_item_stack_list",
+        "test_c08_item_stack_copy_array_registration",
+        "test_all_c08_item_stack_copy_array_input_evidence_is_exact",
+        "test_item_stack_copy_array_state",
+        "test_reference_graph_and_actual_c08_item_stack_copy_array"
+      ],
+      "runtime_proof": "/root/C08ItemStackSetProof; /root/C08ItemStackMultProof; /root/C08ItemStackWithProof; /root/C08ItemStackListProof; /root/C08ItemStackCopyArrayProof",
+      "rule": "Source-backed ItemStack.set(Item, int)/ItemStack.mult(ItemStack[], float)/ItemStack.with(Object...)/ItemStack.list(Object...)/ItemStack.copy(ItemStack[]) state from ItemStack.java (N2624 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_item_stack_to_string_state; SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state; SourceContentRegistryRuntimeState.source_payload_stack_to_string_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_stack_to_string_state; SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state; SourceContentRegistryRuntimeState.source_payload_stack_to_string_state",
       "status": "active",
