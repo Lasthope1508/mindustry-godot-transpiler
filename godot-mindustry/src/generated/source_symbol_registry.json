@@ -202259,7 +202259,7 @@
           "nullable": true
         }
       ],
-      "source_method_credit": 0,
+      "source_method_credit": 1,
       "planned_source_method_credit": 1,
       "receiver_prerequisite_slice": "N3014",
       "receiver_state_schema": "source_l_var_receiver",
@@ -202294,7 +202294,7 @@
       "godot_owner": "LExecutor.SetI.java_method_run_0",
       "generated_owner": "LExecutor.SetI.java_method_run_0",
       "godot_symbol": "source_l_executor_set_i_run.generated_receiver",
-      "source_method_credit": 0,
+      "source_method_credit": 1,
       "planned_source_method_credit": 1,
       "receiver_state_schema": "source_l_executor_set_i_receiver",
       "generated_binding": {
@@ -202603,7 +202603,7 @@
         "implicit_noarg_constructor": true
       },
       "receiver_state_schema": "source_shoot_pattern_actual_receiver",
-      "source_method_credit": 0,
+      "source_method_credit": 1,
       "planned_source_method_credit": 1,
       "generated_adapter_temporaries": {
         "_java_shoot_completion": "Ephemeral source expression or completion transport; no persistent state."
@@ -202814,7 +202814,7 @@
         }
       },
       "receiver_state_schema": "source_shoot_spread_actual_receiver",
-      "source_method_credit": 0,
+      "source_method_credit": 1,
       "planned_source_method_credit": 1,
       "generated_adapter_temporaries": {
         "_java_points_float": "Ephemeral Java expression or completion transport, no persistent state.",
@@ -202925,7 +202925,7 @@
         }
       },
       "receiver_state_schema": "source_shoot_spread_actual_receiver",
-      "source_method_credit": 0,
+      "source_method_credit": 1,
       "planned_source_method_credit": 1,
       "generated_adapter_temporaries": {
         "_java_left": "Ephemeral Java expression or completion transport, no persistent state.",

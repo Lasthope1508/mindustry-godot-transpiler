@@ -28,7 +28,7 @@ class C08LExecutorSetIRunTests(unittest.TestCase):
         ledger = json.loads((GENERATED / 'source_slice_ledger.json').read_text(encoding='utf8'))['slices']
         self.assertTrue('N3019' in ledger, 'missing selected SetI.run source registration')
         self.assertEqual(ledger['N3019']['java_method'], 'LExecutor.SetI.run(LExecutor exec)')
-        self.assertEqual(ledger['N3019']['source_method_credit'], 0)
+        self.assertEqual(ledger['N3019']['source_method_credit'], 1)
         self.assertEqual(hashlib.sha256(JAVA.read_bytes()).hexdigest(),
                          'b88608160ec9ba7dc12057325c27cc9a995d7b8bcec08354ac0265f9e1761f38')
 

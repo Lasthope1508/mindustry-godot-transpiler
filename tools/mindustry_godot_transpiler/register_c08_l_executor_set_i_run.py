@@ -39,7 +39,7 @@ def records():
                   tests=TESTS, runtime_proof=PROOF, rule=RULE)
     symbol = dict(common, java_method='LExecutor.SetI.run(LExecutor exec)',
         java_expr='if(!to.constant) to.set(from);', godot_owner=OWNER, generated_owner=OWNER,
-        godot_symbol=KEY, source_method_credit=0, planned_source_method_credit=1,
+        godot_symbol=KEY, source_method_credit=1, planned_source_method_credit=1,
         receiver_state_schema='source_l_executor_set_i_receiver',
         generated_binding=dict(resource='res://src/generated/classes/mindustry/logic/LExecutor/SetI.gd',
             java_qualified_name=QUALIFIED, java_enclosing_type='mindustry.logic.LExecutor',
@@ -80,12 +80,12 @@ def records():
              'public SetI(LVar from, LVar to){', 'this.from = from;', 'this.to = to;',
              'SetI(){}', 'public void run(LExecutor exec){', 'if(!to.constant) to.set(from);']
     assert all(x in source for x in exact)
-    ledger = dict(status='in-progress', java_source=JAVA, java_class=QUALIFIED,
+    ledger = dict(status='done', java_source=JAVA, java_class=QUALIFIED,
         java_method='LExecutor.SetI.run(LExecutor exec)', godot_owner=OWNER,
-        source_method_credit=0, planned_source_method_credit=1, prerequisite_method_credit=0,
+        source_method_credit=1, planned_source_method_credit=1, prerequisite_method_credit=0,
         constructor_overloads=2, generated_fields=['from', 'to'], exact_exprs=exact,
         source_symbols=list(symbols), tests=TESTS, runtime_proof=PROOF, rule=RULE,
-        deferred_exprs=['Native GUI/MCP, Java differential, affected/wiring and final batch gate before acceptance.',
+        deferred_exprs=['Local native/Java and affected/wiring verified; final batch mirror/full gate required before publication.',
             'Enclosing LExecutor.runOnce/load, LAssembler and application logic lifecycle remain open.',
             'Two source constructor overloads/fields are prerequisites with zero extra method credit.',
             'Host malformed argument/type assertions are binding preconditions, not source Java exceptions.',
@@ -125,7 +125,7 @@ def main():
                 source_ssot.write_registered_json(GODOT, name, source_ssot.build_extension_shard(GODOT, name))
         for path, (original, root) in originals.items():
             preserve_json(path, original, root)
-    print(json.dumps({'N3019': 'verified' if args.verify else 'registered', 'status': 'in-progress', 'credit': 0}))
+    print(json.dumps({'N3019': 'verified' if args.verify else 'registered', 'status': 'done', 'credit': 1}))
 
 
 if __name__ == '__main__':

@@ -24,7 +24,7 @@ class C08ShootSpreadActualTests(unittest.TestCase):
     def test_source_registration(self):
         ledger = json.loads((PROJECT / 'src/generated/source_slice_ledger.json').read_text(encoding='utf8'))['slices']
         self.assertTrue('N3022' in ledger, 'missing actual ShootSpread registration')
-        self.assertEqual(ledger['N3022']['source_method_credit'], 0)
+        self.assertEqual(ledger['N3022']['source_method_credit'], 2)
         self.assertEqual(ledger['N3022']['planned_source_method_credit'], 2)
 
     def test_regenerated_source_identity_inheritance_and_no_legacy_stub(self):
