@@ -1,7 +1,10 @@
 extends RefCounted
 class_name SourceDataAssetState
 
-# DataAsset family (N2621, batch C8-29 SLOT-A6 -- Tier A).
+# DataAsset family (N2621, batch C8-29 SLOT-A6 -- Tier A)
+# plus ContentAsset/PatchAsset.getData, ImageAsset.isGenerated
+# and DataAssetType.create/localized (N2631, batch C8-31
+# SLOT-A13 -- Tier A).
 # Ten accessors of mindustry.mod.data: the six
 # getType() overrides (BundleAsset.java:31,
 # ContentAsset.java:56, ImageAsset.java:17,
@@ -32,6 +35,17 @@ class_name SourceDataAssetState
 static func source_bundle_asset_get_type_state() -> Dictionary:
 	return {"type": "DataAssetType.bundle"}
 
+# ContentAsset.getData() (ContentAsset.java:51-52):
+#     @Override
+#     public byte[] getData(){
+#         return data.getBytes(Strings.utf8);
+#     }
+# Frame: pure String-to-bytes transform -- Strings.utf8
+# is the UTF-8 charset; GD `to_utf8_buffer()` is the
+# same encoding.
+static func source_content_asset_get_data_state(data: String) -> Dictionary:
+	return {"data_bytes": data.to_utf8_buffer()}
+
 # ContentAsset.getType() (ContentAsset.java:56-58):
 #     @Override
 #     public DataAssetType getType(){
@@ -45,6 +59,15 @@ static func source_bundle_asset_get_type_state() -> Dictionary:
 # exactly six overrides; this is one.
 static func source_content_asset_get_type_state() -> Dictionary:
 	return {"type": "DataAssetType.content"}
+
+# ImageAsset.isGenerated() (ImageAsset.java:12-13):
+#     public boolean isGenerated(){
+#         return path.startsWith("generated/");
+#     }
+# Frame: String prefix check; GD `begins_with` is
+# the same check as Java startsWith.
+static func source_image_asset_is_generated_state(path: String) -> Dictionary:
+	return {"is_generated": path.begins_with("generated/")}
 
 # ImageAsset.getType() (ImageAsset.java:17-19):
 #     @Override
@@ -74,6 +97,16 @@ static func source_image_asset_get_type_state() -> Dictionary:
 static func source_music_asset_get_type_state() -> Dictionary:
 	return {"type": "DataAssetType.music"}
 
+# PatchAsset.getData() (PatchAsset.java:34-35):
+#     @Override
+#     public byte[] getData(){
+#         return patch.getBytes(Strings.utf8);
+#     }
+# Frame: same shape as ContentAsset.getData, with
+# the `patch` field.
+static func source_patch_asset_get_data_state(patch: String) -> Dictionary:
+	return {"data_bytes": patch.to_utf8_buffer()}
+
 # PatchAsset.getType() (PatchAsset.java:51-53):
 #     @Override
 #     public DataAssetType getType(){
@@ -101,6 +134,28 @@ static func source_patch_asset_get_type_state() -> Dictionary:
 # exactly six overrides; this is one.
 static func source_sound_asset_get_type_state() -> Dictionary:
 	return {"type": "DataAssetType.sound"}
+
+# DataAssetType.create() (DataAssetType.java:30-31):
+#     public DataAsset create(){
+#         return constructor.get();
+#     }
+# Frame: factory through the supplier registered per
+# enum constant (DataAssetType.java:8-13); the frame
+# hands the kind name and GD returns the asset dict
+# for that kind.
+static func source_data_asset_type_create_state(asset_kind: String) -> Dictionary:
+	return {"asset": {"type": asset_kind}}
+
+
+# DataAssetType.localized() (DataAssetType.java:34-35):
+#     public String localized(){
+#         return Core.bundle.get("asset." + name());
+#     }
+# Frame: Core.bundle lookup arrives precomputed as
+# `localized`; GD only echoes it (the
+# KickReason.toString precedent, N2630).
+static func source_data_asset_type_localized_state(type_name: String, localized: String) -> Dictionary:
+	return {"localized": localized}
 
 # DataAsset.getFullPath() (DataAsset.java:44-46):
 #     public String getFullPath(){

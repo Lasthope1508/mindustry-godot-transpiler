@@ -282524,6 +282524,520 @@
       },
       "runtime_proof": "/root/C08ServerGroupKeyProof",
       "rule": "Source-backed ServerGroup.key() state from core/src/mindustry/net/ServerGroup.java."
+    },
+    "source_data_asset_cache_has_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_asset_cache_has_state",
+      "source_slice": "N2631",
+      "keys": {
+        "present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "get(hash) != null",
+          "rule": "The null-ness of get(hash) (DataAssetCache.java:39): true when the hash is in the cache.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_asset_cache_has_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheHasProof",
+      "rule": "Source-backed DataAssetCache.has(String) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "source_data_asset_cache_has_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_asset_cache_has_state",
+      "source_slice": "N2631",
+      "keys": {
+        "has": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        return get(hash) != null;",
+          "rule": "Whether the hash is cached (DataAssetCache.java:38-39).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_asset_cache_has_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheHasProof",
+      "rule": "Source-backed DataAssetCache.has(String) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "source_data_patcher_get_added_content_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_get_added_content_state",
+      "source_slice": "N2631",
+      "keys": {
+        "added_content": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "addedContent",
+          "rule": "The addedContent Seq as an Array (DataPatcher.java:299), in order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_get_added_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherGetAddedContentProof",
+      "rule": "Source-backed DataPatcher.getAddedContent() state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_data_patcher_get_added_content_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_get_added_content_state",
+      "source_slice": "N2631",
+      "keys": {
+        "added_content": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        return addedContent;",
+          "rule": "The added content (DataPatcher.java:298-299).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_get_added_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherGetAddedContentProof",
+      "rule": "Source-backed DataPatcher.getAddedContent() state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_data_patcher_is_patched_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_is_patched_state",
+      "source_slice": "N2631",
+      "keys": {
+        "patched": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "usedpatches.contains(object)",
+          "rule": "Whether the object is in usedpatches (DataPatcher.java:80).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_is_patched_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherIsPatchedProof",
+      "rule": "Source-backed DataPatcher.isPatched(Object) state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_data_patcher_is_patched_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_is_patched_state",
+      "source_slice": "N2631",
+      "keys": {
+        "is_patched": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        return usedpatches.contains(object);",
+          "rule": "Whether the object was patched (DataPatcher.java:79-80).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_is_patched_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherIsPatchedProof",
+      "rule": "Source-backed DataPatcher.isPatched(Object) state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_mod_get_config_folder_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_get_config_folder_state",
+      "source_slice": "N2631",
+      "keys": {
+        "folder_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "Vars.mods.getConfigFolder(this)",
+          "rule": "The resolved config folder path (Mod.java:12).",
+          "used_by": [
+            "SourceModsState.source_mod_get_config_folder_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModGetConfigFolderProof",
+      "rule": "Source-backed Mod.getConfigFolder() state from core/src/mindustry/mod/Mod.java."
+    },
+    "source_mod_get_config_folder_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_get_config_folder_state",
+      "source_slice": "N2631",
+      "keys": {
+        "config_folder": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "        return Vars.mods.getConfigFolder(this);",
+          "rule": "The folder where configuration files go (Mod.java:11-12).",
+          "used_by": [
+            "SourceModsState.source_mod_get_config_folder_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModGetConfigFolderProof",
+      "rule": "Source-backed Mod.getConfigFolder() state from core/src/mindustry/mod/Mod.java."
+    },
+    "source_mod_get_config_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_get_config_state",
+      "source_slice": "N2631",
+      "keys": {
+        "config_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "Vars.mods.getConfig(this)",
+          "rule": "The resolved config file path (Mod.java:17).",
+          "used_by": [
+            "SourceModsState.source_mod_get_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModGetConfigProof",
+      "rule": "Source-backed Mod.getConfig() state from core/src/mindustry/mod/Mod.java."
+    },
+    "source_mod_get_config_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_get_config_state",
+      "source_slice": "N2631",
+      "keys": {
+        "config": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "        return Vars.mods.getConfig(this);",
+          "rule": "The config file for this plugin (Mod.java:16-17).",
+          "used_by": [
+            "SourceModsState.source_mod_get_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModGetConfigProof",
+      "rule": "Source-backed Mod.getConfig() state from core/src/mindustry/mod/Mod.java."
+    },
+    "source_mods_get_config_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_config_state",
+      "source_slice": "N2631",
+      "keys": {
+        "config_folder_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "getConfigFolder(mod)",
+          "rule": "The resolved config folder path (Mods.java:75).",
+          "used_by": [
+            "SourceModsState.source_mods_get_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetConfigProof",
+      "rule": "Source-backed Mods.getConfig(Mod) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_mods_get_config_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_config_state",
+      "source_slice": "N2631",
+      "keys": {
+        "config": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return getConfigFolder(mod).child(\"config.json\");",
+          "rule": "The config.json file in the config folder (Mods.java:74-75).",
+          "used_by": [
+            "SourceModsState.source_mods_get_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetConfigProof",
+      "rule": "Source-backed Mods.getConfig(Mod) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_scripts_get_class_state_input": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_get_class_state",
+      "source_slice": "N2631",
+      "keys": {
+        "object_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "object == null",
+          "rule": "Whether the object is non-null (Scripts.java:85).",
+          "used_by": [
+            "SourceScriptsState.source_scripts_get_class_state"
+          ]
+        },
+        "class_name_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "object.getClass()",
+          "rule": "The effective class name, precomputed (Scripts.java:85).",
+          "used_by": [
+            "SourceScriptsState.source_scripts_get_class_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsGetClassProof",
+      "rule": "Source-backed Scripts.getClass(Object) state from core/src/mindustry/mod/Scripts.java."
+    },
+    "source_scripts_get_class_state_result": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_get_class_state",
+      "source_slice": "N2631",
+      "keys": {
+        "class": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        return object == null ? null : object.getClass();",
+          "rule": "The class name, or null when the object is null (Scripts.java:84-85).",
+          "used_by": [
+            "SourceScriptsState.source_scripts_get_class_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsGetClassProof",
+      "rule": "Source-backed Scripts.getClass(Object) state from core/src/mindustry/mod/Scripts.java."
+    },
+    "source_scripts_new_floats_state_input": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_new_floats_state",
+      "source_slice": "N2631",
+      "keys": {
+        "capacity": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "new float[capacity]",
+          "rule": "The array capacity (Scripts.java:81).",
+          "used_by": [
+            "SourceScriptsState.source_scripts_new_floats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsNewFloatsProof",
+      "rule": "Source-backed Scripts.newFloats(int) state from core/src/mindustry/mod/Scripts.java."
+    },
+    "source_scripts_new_floats_state_result": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_new_floats_state",
+      "source_slice": "N2631",
+      "keys": {
+        "floats": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        return new float[capacity];",
+          "rule": "A zero-filled float array of the capacity (Scripts.java:80-81).",
+          "used_by": [
+            "SourceScriptsState.source_scripts_new_floats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsNewFloatsProof",
+      "rule": "Source-backed Scripts.newFloats(int) state from core/src/mindustry/mod/Scripts.java."
+    },
+    "source_content_asset_get_data_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_get_data_state",
+      "source_slice": "N2631",
+      "keys": {
+        "data": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "data.getBytes(Strings.utf8)",
+          "rule": "The asset data string (ContentAsset.java:52).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_get_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetGetDataProof",
+      "rule": "Source-backed ContentAsset.getData() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "source_content_asset_get_data_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_get_data_state",
+      "source_slice": "N2631",
+      "keys": {
+        "data_bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        return data.getBytes(Strings.utf8);",
+          "rule": "The data as UTF-8 bytes (ContentAsset.java:51-52).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_get_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetGetDataProof",
+      "rule": "Source-backed ContentAsset.getData() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "source_patch_asset_get_data_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_get_data_state",
+      "source_slice": "N2631",
+      "keys": {
+        "patch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "patch.getBytes(Strings.utf8)",
+          "rule": "The patch string (PatchAsset.java:35).",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_get_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetGetDataProof",
+      "rule": "Source-backed PatchAsset.getData() state from core/src/mindustry/mod/data/PatchAsset.java."
+    },
+    "source_patch_asset_get_data_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_get_data_state",
+      "source_slice": "N2631",
+      "keys": {
+        "data_bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        return patch.getBytes(Strings.utf8);",
+          "rule": "The patch as UTF-8 bytes (PatchAsset.java:34-35).",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_get_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetGetDataProof",
+      "rule": "Source-backed PatchAsset.getData() state from core/src/mindustry/mod/data/PatchAsset.java."
+    },
+    "source_data_asset_type_create_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_type_create_state",
+      "source_slice": "N2631",
+      "keys": {
+        "asset_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAssetType.java",
+          "java_expr": "constructor.get()",
+          "rule": "The asset kind name (DataAssetType.java:31): one of patch, content, bundle, image, sound, music.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_type_create_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetTypeCreateProof",
+      "rule": "Source-backed DataAssetType.create() state from core/src/mindustry/mod/data/DataAssetType.java."
+    },
+    "source_data_asset_type_create_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_type_create_state",
+      "source_slice": "N2631",
+      "keys": {
+        "asset": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAssetType.java",
+          "java_expr": "        return constructor.get();",
+          "rule": "The created asset, as a kind dict (DataAssetType.java:30-31).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_type_create_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetTypeCreateProof",
+      "rule": "Source-backed DataAssetType.create() state from core/src/mindustry/mod/data/DataAssetType.java."
+    },
+    "source_data_asset_type_localized_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_type_localized_state",
+      "source_slice": "N2631",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAssetType.java",
+          "java_expr": "name()",
+          "rule": "The enum constant name (DataAssetType.java:35): frame context only.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_type_localized_state"
+          ]
+        },
+        "localized": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAssetType.java",
+          "java_expr": "Core.bundle.get(\"asset.\" + name())",
+          "rule": "The precomputed bundle string for \"asset.\" + name() (DataAssetType.java:35).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_type_localized_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetTypeLocalizedProof",
+      "rule": "Source-backed DataAssetType.localized() state from core/src/mindustry/mod/data/DataAssetType.java."
+    },
+    "source_data_asset_type_localized_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_type_localized_state",
+      "source_slice": "N2631",
+      "keys": {
+        "localized": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAssetType.java",
+          "java_expr": "        return Core.bundle.get(\"asset.\" + name());",
+          "rule": "The localized asset type name (DataAssetType.java:34-35).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_type_localized_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetTypeLocalizedProof",
+      "rule": "Source-backed DataAssetType.localized() state from core/src/mindustry/mod/data/DataAssetType.java."
+    },
+    "source_image_asset_is_generated_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_image_asset_is_generated_state",
+      "source_slice": "N2631",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ImageAsset.java",
+          "java_expr": "path.startsWith(\"generated/\")",
+          "rule": "The asset path (ImageAsset.java:13).",
+          "used_by": [
+            "SourceDataAssetState.source_image_asset_is_generated_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ImageAssetIsGeneratedProof",
+      "rule": "Source-backed ImageAsset.isGenerated() state from core/src/mindustry/mod/data/ImageAsset.java."
+    },
+    "source_image_asset_is_generated_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_image_asset_is_generated_state",
+      "source_slice": "N2631",
+      "keys": {
+        "is_generated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ImageAsset.java",
+          "java_expr": "        return path.startsWith(\"generated/\");",
+          "rule": "Whether the path starts with \"generated/\" (ImageAsset.java:12-13).",
+          "used_by": [
+            "SourceDataAssetState.source_image_asset_is_generated_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ImageAssetIsGeneratedProof",
+      "rule": "Source-backed ImageAsset.isGenerated() state from core/src/mindustry/mod/data/ImageAsset.java."
     }
   },
   "version": 1

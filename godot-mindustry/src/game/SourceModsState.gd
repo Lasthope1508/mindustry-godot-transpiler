@@ -5,16 +5,19 @@ class_name SourceModsState
 # Mods outer (N2618, batch C8-28 SLOT-A3 -- Tier A)
 # plus Mods spares (N2615, batch C8-27 SLOT-B1 --
 # Tier B) plus LoadedMod/ModMeta accessors (N2620,
-# batch C8-28 SLOT-A5 -- Tier A). All methods of
+# batch C8-28 SLOT-A5 -- Tier A) plus Mod accessors
+# and Mods.getConfig (N2631, batch C8-31 SLOT-A13 --
+# Tier A). All methods of
 # Mods.java whose fields and callees are resolved by
 # the frame: LoadedMod (Mods.java:1255) and ModMeta
 # (Mods.java:1420) are static inner classes of Mods,
 # so all functions live in this one file. Function
 # order follows the Java order: mainLoader (59),
-# getMod (93), hasScripts (488), requiresReload
+# getConfig (74), getMod (93), hasScripts (488), requiresReload
 # (492), skipModLoading (497), locateMod (610),
 # hasContentErrors (845), getModStrings (990),
-# list (1018), LoadedMod.isJava (1293),
+# list (1018), Mod.getConfigFolder,
+# Mod.getConfig, LoadedMod.isJava (1293),
 # LoadedMod.getRepo (1298), LoadedMod.enabled
 # (1306), LoadedMod.shouldBeEnabled (1310),
 # LoadedMod.hasUnmetDependencies (1314),
@@ -42,6 +45,17 @@ class_name SourceModsState
 # unchanged.
 static func source_mods_main_loader_state(main_loader: Variant) -> Dictionary:
 	return {"main_loader": main_loader}
+
+
+# Mods.getConfig() (Mods.java:74-75):
+#     public Fi getConfig(Mod mod){
+#         return getConfigFolder(mod).child("config.json");
+#     }
+# Frame: getConfigFolder(mod) is resolved by the
+# frame (see Mods.java:64-69); GD only appends
+# "/config.json".
+static func source_mods_get_config_state(config_folder_path: String) -> Dictionary:
+	return {"config": config_folder_path + "/config.json"}
 
 
 # Mods.getMod(String) — Mods.java:93-95:
@@ -146,6 +160,26 @@ static func source_mods_get_mod_strings_state(mods: Array) -> Dictionary:
 # the GD alias must not copy or sort.
 static func source_mods_list_state(mods: Array) -> Dictionary:
 	return {"mods": mods}
+
+
+# Mod.getConfigFolder() (Mod.java:11-12):
+#     public Fi getConfigFolder(){
+#         return Vars.mods.getConfigFolder(this);
+#     }
+# Frame: delegate into Vars.mods.getConfigFolder(this);
+# Fi is a path String in the frame.
+static func source_mod_get_config_folder_state(folder_path: String) -> Dictionary:
+	return {"config_folder": folder_path}
+
+
+# Mod.getConfig() (Mod.java:16-17):
+#     public Fi getConfig(){
+#         return Vars.mods.getConfig(this);
+#     }
+# Frame: delegate into Vars.mods.getConfig(this);
+# Fi is a path String in the frame.
+static func source_mod_get_config_state(config_path: String) -> Dictionary:
+	return {"config": config_path}
 
 
 # LoadedMod.isJava() — Mods.java:1293-1295:

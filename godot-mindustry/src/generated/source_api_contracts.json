@@ -96065,6 +96065,341 @@
       ],
       "runtime_proof": "/root/C08ServerGroupKeyProof",
       "rule": "Source-backed ServerGroup.key() state from core/src/mindustry/net/ServerGroup.java."
+    },
+    "SourceDataPatcherState.source_data_asset_cache_has_state": {
+      "status": "active",
+      "source_slice": "N2631",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "source_method": "DataAssetCache.has(String)",
+      "params": [
+        {
+          "name": "present",
+          "type": "bool",
+          "schema": "source_data_asset_cache_has_state_input.present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has"
+      ],
+      "tests": [
+        "test_c08_data_asset_cache_has_registration",
+        "test_all_c08_data_asset_cache_has_input_evidence_is_exact",
+        "test_data_asset_cache_has_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_has"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheHasProof",
+      "rule": "Source-backed DataAssetCache.has(String) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_get_added_content_state": {
+      "status": "active",
+      "source_slice": "N2631",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.getAddedContent()",
+      "params": [
+        {
+          "name": "added_content",
+          "type": "Array",
+          "schema": "source_data_patcher_get_added_content_state_input.added_content"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "added_content"
+      ],
+      "tests": [
+        "test_c08_data_patcher_get_added_content_registration",
+        "test_all_c08_data_patcher_get_added_content_input_evidence_is_exact",
+        "test_data_patcher_get_added_content_state",
+        "test_reference_graph_and_actual_c08_data_patcher_get_added_content"
+      ],
+      "runtime_proof": "/root/C08DataPatcherGetAddedContentProof",
+      "rule": "Source-backed DataPatcher.getAddedContent() state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_is_patched_state": {
+      "status": "active",
+      "source_slice": "N2631",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.isPatched(Object)",
+      "params": [
+        {
+          "name": "patched",
+          "type": "bool",
+          "schema": "source_data_patcher_is_patched_state_input.patched"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_patched"
+      ],
+      "tests": [
+        "test_c08_data_patcher_is_patched_registration",
+        "test_all_c08_data_patcher_is_patched_input_evidence_is_exact",
+        "test_data_patcher_is_patched_state",
+        "test_reference_graph_and_actual_c08_data_patcher_is_patched"
+      ],
+      "runtime_proof": "/root/C08DataPatcherIsPatchedProof",
+      "rule": "Source-backed DataPatcher.isPatched(Object) state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "SourceModsState.source_mod_get_config_folder_state": {
+      "status": "active",
+      "source_slice": "N2631",
+      "java_source": "core/src/mindustry/mod/Mod.java",
+      "source_method": "Mod.getConfigFolder()",
+      "params": [
+        {
+          "name": "folder_path",
+          "type": "String",
+          "schema": "source_mod_get_config_folder_state_input.folder_path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "config_folder"
+      ],
+      "tests": [
+        "test_c08_mod_get_config_folder_registration",
+        "test_all_c08_mod_get_config_folder_input_evidence_is_exact",
+        "test_mod_get_config_folder_state",
+        "test_reference_graph_and_actual_c08_mod_get_config_folder"
+      ],
+      "runtime_proof": "/root/C08ModGetConfigFolderProof",
+      "rule": "Source-backed Mod.getConfigFolder() state from core/src/mindustry/mod/Mod.java."
+    },
+    "SourceModsState.source_mod_get_config_state": {
+      "status": "active",
+      "source_slice": "N2631",
+      "java_source": "core/src/mindustry/mod/Mod.java",
+      "source_method": "Mod.getConfig()",
+      "params": [
+        {
+          "name": "config_path",
+          "type": "String",
+          "schema": "source_mod_get_config_state_input.config_path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "config"
+      ],
+      "tests": [
+        "test_c08_mod_get_config_registration",
+        "test_all_c08_mod_get_config_input_evidence_is_exact",
+        "test_mod_get_config_state",
+        "test_reference_graph_and_actual_c08_mod_get_config"
+      ],
+      "runtime_proof": "/root/C08ModGetConfigProof",
+      "rule": "Source-backed Mod.getConfig() state from core/src/mindustry/mod/Mod.java."
+    },
+    "SourceModsState.source_mods_get_config_state": {
+      "status": "active",
+      "source_slice": "N2631",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.getConfig(Mod)",
+      "params": [
+        {
+          "name": "config_folder_path",
+          "type": "String",
+          "schema": "source_mods_get_config_state_input.config_folder_path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "config"
+      ],
+      "tests": [
+        "test_c08_mods_get_config_registration",
+        "test_all_c08_mods_get_config_input_evidence_is_exact",
+        "test_mods_get_config_state",
+        "test_reference_graph_and_actual_c08_mods_get_config"
+      ],
+      "runtime_proof": "/root/C08ModsGetConfigProof",
+      "rule": "Source-backed Mods.getConfig(Mod) state from core/src/mindustry/mod/Mods.java."
+    },
+    "SourceScriptsState.source_scripts_get_class_state": {
+      "status": "active",
+      "source_slice": "N2631",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "source_method": "Scripts.getClass(Object)",
+      "params": [
+        {
+          "name": "object_present",
+          "type": "bool",
+          "schema": "source_scripts_get_class_state_input.object_present"
+        },
+        {
+          "name": "class_name_value",
+          "type": "String",
+          "schema": "source_scripts_get_class_state_input.class_name_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "class"
+      ],
+      "tests": [
+        "test_c08_scripts_get_class_registration",
+        "test_all_c08_scripts_get_class_input_evidence_is_exact",
+        "test_scripts_get_class_state",
+        "test_reference_graph_and_actual_c08_scripts_get_class"
+      ],
+      "runtime_proof": "/root/C08ScriptsGetClassProof",
+      "rule": "Source-backed Scripts.getClass(Object) state from core/src/mindustry/mod/Scripts.java."
+    },
+    "SourceScriptsState.source_scripts_new_floats_state": {
+      "status": "active",
+      "source_slice": "N2631",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "source_method": "Scripts.newFloats(int)",
+      "params": [
+        {
+          "name": "capacity",
+          "type": "int",
+          "schema": "source_scripts_new_floats_state_input.capacity"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floats"
+      ],
+      "tests": [
+        "test_c08_scripts_new_floats_registration",
+        "test_all_c08_scripts_new_floats_input_evidence_is_exact",
+        "test_scripts_new_floats_state",
+        "test_reference_graph_and_actual_c08_scripts_new_floats"
+      ],
+      "runtime_proof": "/root/C08ScriptsNewFloatsProof",
+      "rule": "Source-backed Scripts.newFloats(int) state from core/src/mindustry/mod/Scripts.java."
+    },
+    "SourceDataAssetState.source_content_asset_get_data_state": {
+      "status": "active",
+      "source_slice": "N2631",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "source_method": "ContentAsset.getData()",
+      "params": [
+        {
+          "name": "data",
+          "type": "String",
+          "schema": "source_content_asset_get_data_state_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "data_bytes"
+      ],
+      "tests": [
+        "test_c08_content_asset_get_data_registration",
+        "test_all_c08_content_asset_get_data_input_evidence_is_exact",
+        "test_content_asset_get_data_state",
+        "test_reference_graph_and_actual_c08_content_asset_get_data"
+      ],
+      "runtime_proof": "/root/C08ContentAssetGetDataProof",
+      "rule": "Source-backed ContentAsset.getData() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "SourceDataAssetState.source_patch_asset_get_data_state": {
+      "status": "active",
+      "source_slice": "N2631",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "source_method": "PatchAsset.getData()",
+      "params": [
+        {
+          "name": "patch",
+          "type": "String",
+          "schema": "source_patch_asset_get_data_state_input.patch"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "data_bytes"
+      ],
+      "tests": [
+        "test_c08_patch_asset_get_data_registration",
+        "test_all_c08_patch_asset_get_data_input_evidence_is_exact",
+        "test_patch_asset_get_data_state",
+        "test_reference_graph_and_actual_c08_patch_asset_get_data"
+      ],
+      "runtime_proof": "/root/C08PatchAssetGetDataProof",
+      "rule": "Source-backed PatchAsset.getData() state from core/src/mindustry/mod/data/PatchAsset.java."
+    },
+    "SourceDataAssetState.source_data_asset_type_create_state": {
+      "status": "active",
+      "source_slice": "N2631",
+      "java_source": "core/src/mindustry/mod/data/DataAssetType.java",
+      "source_method": "DataAssetType.create()",
+      "params": [
+        {
+          "name": "asset_kind",
+          "type": "String",
+          "schema": "source_data_asset_type_create_state_input.asset_kind"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "asset"
+      ],
+      "tests": [
+        "test_c08_data_asset_type_create_registration",
+        "test_all_c08_data_asset_type_create_input_evidence_is_exact",
+        "test_data_asset_type_create_state",
+        "test_reference_graph_and_actual_c08_data_asset_type_create"
+      ],
+      "runtime_proof": "/root/C08DataAssetTypeCreateProof",
+      "rule": "Source-backed DataAssetType.create() state from core/src/mindustry/mod/data/DataAssetType.java."
+    },
+    "SourceDataAssetState.source_data_asset_type_localized_state": {
+      "status": "active",
+      "source_slice": "N2631",
+      "java_source": "core/src/mindustry/mod/data/DataAssetType.java",
+      "source_method": "DataAssetType.localized()",
+      "params": [
+        {
+          "name": "type_name",
+          "type": "String",
+          "schema": "source_data_asset_type_localized_state_input.type_name"
+        },
+        {
+          "name": "localized",
+          "type": "String",
+          "schema": "source_data_asset_type_localized_state_input.localized"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "localized"
+      ],
+      "tests": [
+        "test_c08_data_asset_type_localized_registration",
+        "test_all_c08_data_asset_type_localized_input_evidence_is_exact",
+        "test_data_asset_type_localized_state",
+        "test_reference_graph_and_actual_c08_data_asset_type_localized"
+      ],
+      "runtime_proof": "/root/C08DataAssetTypeLocalizedProof",
+      "rule": "Source-backed DataAssetType.localized() state from core/src/mindustry/mod/data/DataAssetType.java."
+    },
+    "SourceDataAssetState.source_image_asset_is_generated_state": {
+      "status": "active",
+      "source_slice": "N2631",
+      "java_source": "core/src/mindustry/mod/data/ImageAsset.java",
+      "source_method": "ImageAsset.isGenerated()",
+      "params": [
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_image_asset_is_generated_state_input.path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_generated"
+      ],
+      "tests": [
+        "test_c08_image_asset_is_generated_registration",
+        "test_all_c08_image_asset_is_generated_input_evidence_is_exact",
+        "test_image_asset_is_generated_state",
+        "test_reference_graph_and_actual_c08_image_asset_is_generated"
+      ],
+      "runtime_proof": "/root/C08ImageAssetIsGeneratedProof",
+      "rule": "Source-backed ImageAsset.isGenerated() state from core/src/mindustry/mod/data/ImageAsset.java."
     }
   },
   "policy": {
