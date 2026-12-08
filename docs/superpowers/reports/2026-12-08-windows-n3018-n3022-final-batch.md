@@ -79,3 +79,27 @@ all six validators passed. Original RED is retained.
 
 [Candidate evidence](evidence/2026-12-08-windows-n3018-n3022-final-batch/candidate-evidence.zip)
 SHA256: `22cec70c619f5c57db7c49f0661f458a485f8ec71098edf1edb09f4f7352393a`. Final frozen mirror/full gate remains pending.
+
+## Emitted-file completeness correction before full gate
+
+The first preflight mirror test passed 803 metadata entries, then its wrapper
+rejected the count because the actual generated registry has 805 resources.
+No full-gate chunk had started. A new regression reproduced RED: emitted file
+metadata omitted the two new nested receivers SetI and BulletHandler.
+
+Fresh complete generation into a temporary directory produced 805 classes;
+all 805 class texts and the generated registry exactly equal the existing
+implementation. Only emitted_classes.json and its emitted_class_files shard
+were incomplete. They now add exactly those two paths and update count805,
+without changing runtime, source ownership or method credit. The new test
+requires ordered registry/manifest equality, preventing this drift recurring.
+
+Focused metadata/catalog/mirror checks: **6 tests / 821 subtests PASS**,
+including the full805 mirror. Six validators and all five idempotent register
+scripts also PASS after correction. The prior673 behavioral/wiring tests are
+unchanged; together with the new regression they cover674 unique selected
+tests. A fresh complete gate will still run every test on the new final tree;
+no previous gate chunks or the incomplete803 mirror are accepted for it.
+
+[Correction evidence](evidence/2026-12-08-windows-n3018-n3022-final-batch/mirror-correction-evidence.zip)
+SHA256: `ef251726d7566d7f901e5c684c7d63cc8178c357542b5e80a0fd02296f1db520`. Original preflight and regression RED are preserved.

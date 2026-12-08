@@ -913,6 +913,10 @@
       "canonical_file": "emitted_classes.files.mindustry/entities/pattern/ShootPattern.gd",
       "file": "mindustry/entities/pattern/ShootPattern.gd"
     },
+    "mindustry/entities/pattern/ShootPattern/BulletHandler.gd": {
+      "canonical_file": "emitted_classes.files.mindustry/entities/pattern/ShootPattern/BulletHandler.gd",
+      "file": "mindustry/entities/pattern/ShootPattern/BulletHandler.gd"
+    },
     "mindustry/entities/pattern/ShootSine.gd": {
       "canonical_file": "emitted_classes.files.mindustry/entities/pattern/ShootSine.gd",
       "file": "mindustry/entities/pattern/ShootSine.gd"
@@ -1364,6 +1368,10 @@
     "mindustry/logic/LExecutor.gd": {
       "canonical_file": "emitted_classes.files.mindustry/logic/LExecutor.gd",
       "file": "mindustry/logic/LExecutor.gd"
+    },
+    "mindustry/logic/LExecutor/SetI.gd": {
+      "canonical_file": "emitted_classes.files.mindustry/logic/LExecutor/SetI.gd",
+      "file": "mindustry/logic/LExecutor/SetI.gd"
     },
     "mindustry/logic/LLocate.gd": {
       "canonical_file": "emitted_classes.files.mindustry/logic/LLocate.gd",
