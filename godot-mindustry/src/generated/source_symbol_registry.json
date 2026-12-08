@@ -202733,6 +202733,250 @@
       "generated_owner": "ShootPattern.shotDelay",
       "godot_symbol": "source_shoot_pattern_actual_receiver.shotDelay",
       "source_method_credit": 0
+    },
+    "source_shoot_spread_actual.circle": {
+      "status": "source-backed",
+      "source_slice": "N3022",
+      "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
+      "tests": [
+        "test_c08_shoot_spread_actual",
+        "test_generated_inherited_binding"
+      ],
+      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
+      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings.",
+      "java_method": "ShootSpread.circle(int points)",
+      "java_expr": "return new ShootSpread(points, 360f / points);",
+      "godot_owner": "ShootSpread.java_method_circle_0",
+      "generated_owner": "ShootSpread.java_method_circle_0",
+      "godot_symbol": "source_shoot_spread_actual.circle",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootSpread.gd",
+        "metadata_container": "JAVA_METADATA_mindustry_entities_pattern_ShootSpread",
+        "base_resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd",
+        "base_binding_symbol": "source_shoot_pattern_actual.shoot3",
+        "inherited_fields": {
+          "shots": "int",
+          "firstShotDelay": "float",
+          "shotDelay": "float"
+        },
+        "java_qualified_name": "mindustry.entities.pattern.ShootSpread",
+        "java_enclosing_type": "",
+        "method": "java_method_circle_0",
+        "source_method": "circle",
+        "source_index": 0,
+        "source_params": [
+          {
+            "name": "points",
+            "type": "int",
+            "varargs": false
+          }
+        ],
+        "source_modifiers": [
+          "public",
+          "static"
+        ],
+        "source_return_type": "ShootSpread",
+        "return_type": "Variant",
+        "static": true,
+        "fields": {
+          "spread": "float"
+        },
+        "implicit_noarg_constructor": false,
+        "constructor": {
+          "kind": "source_overloads_array",
+          "source_overloads": [
+            {
+              "name": "ShootSpread",
+              "parameters": [
+                {
+                  "name": "shots",
+                  "type": "int",
+                  "varargs": false
+                },
+                {
+                  "name": "spread",
+                  "type": "float",
+                  "varargs": false
+                }
+              ],
+              "modifiers": [
+                "public"
+              ]
+            },
+            {
+              "name": "ShootSpread",
+              "parameters": [],
+              "modifiers": [
+                "public"
+              ]
+            }
+          ]
+        }
+      },
+      "receiver_state_schema": "source_shoot_spread_actual_receiver",
+      "source_method_credit": 0,
+      "planned_source_method_credit": 1,
+      "generated_adapter_temporaries": {
+        "_java_points_float": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_spread": "Ephemeral Java expression or completion transport, no persistent state."
+      }
+    },
+    "source_shoot_spread_actual.shoot": {
+      "status": "source-backed",
+      "source_slice": "N3022",
+      "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
+      "tests": [
+        "test_c08_shoot_spread_actual",
+        "test_generated_inherited_binding"
+      ],
+      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
+      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings.",
+      "java_method": "ShootSpread.shoot(int totalShots,BulletHandler handler,Runnable barrelIncrementer)",
+      "java_expr": "handler.shoot(0, 0, angleOffset, firstShotDelay + shotDelay * i);",
+      "godot_owner": "ShootSpread.java_invoke_shoot__int_BulletHandler_Runnable",
+      "generated_owner": "ShootSpread.java_invoke_shoot__int_BulletHandler_Runnable",
+      "godot_symbol": "source_shoot_spread_actual.shoot",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootSpread.gd",
+        "metadata_container": "JAVA_METADATA_mindustry_entities_pattern_ShootSpread",
+        "base_resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd",
+        "base_binding_symbol": "source_shoot_pattern_actual.shoot3",
+        "inherited_fields": {
+          "shots": "int",
+          "firstShotDelay": "float",
+          "shotDelay": "float"
+        },
+        "java_qualified_name": "mindustry.entities.pattern.ShootSpread",
+        "java_enclosing_type": "",
+        "method": "java_invoke_shoot__int_BulletHandler_Runnable",
+        "source_method": "shoot",
+        "source_index": 1,
+        "source_params": [
+          {
+            "name": "totalShots",
+            "type": "int",
+            "varargs": false
+          },
+          {
+            "name": "handler",
+            "type": "BulletHandler",
+            "varargs": false
+          },
+          {
+            "name": "barrelIncrementer",
+            "type": "Runnable",
+            "varargs": false
+          }
+        ],
+        "source_modifiers": [
+          "public"
+        ],
+        "source_return_type": "void",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "spread": "float"
+        },
+        "implicit_noarg_constructor": false,
+        "constructor": {
+          "kind": "source_overloads_array",
+          "source_overloads": [
+            {
+              "name": "ShootSpread",
+              "parameters": [
+                {
+                  "name": "shots",
+                  "type": "int",
+                  "varargs": false
+                },
+                {
+                  "name": "spread",
+                  "type": "float",
+                  "varargs": false
+                }
+              ],
+              "modifiers": [
+                "public"
+              ]
+            },
+            {
+              "name": "ShootSpread",
+              "parameters": [],
+              "modifiers": [
+                "public"
+              ]
+            }
+          ]
+        },
+        "dispatch_kind": "java_signature_virtual",
+        "resolved_signature": {
+          "method": "java_invoke_shoot__int_BulletHandler_Runnable",
+          "resolved_parameter_types": [
+            "int",
+            "mindustry.entities.pattern.ShootPattern.BulletHandler",
+            "java.lang.Runnable"
+          ],
+          "source_descriptor": "mindustry.entities.pattern.ShootSpread.shoot(int,mindustry.entities.pattern.ShootPattern.BulletHandler,java.lang.Runnable)"
+        },
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VOID",
+          "abrupt": "THROW"
+        }
+      },
+      "receiver_state_schema": "source_shoot_spread_actual_receiver",
+      "source_method_credit": 0,
+      "planned_source_method_credit": 1,
+      "generated_adapter_temporaries": {
+        "_java_left": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_shots_minus_one": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_right_product": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_right": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_first_delay": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_shot_delay": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_product": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_delay": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_handler_completion": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_shoot_completion": "Ephemeral Java expression or completion transport, no persistent state."
+      },
+      "legacy_compatibility": {
+        "removed_local_unimplemented_stub": "java_method_shoot_1",
+        "inherited_projection_owner": "ShootPattern.java_method_shoot_1",
+        "role": "Historical projection only; not actual source overload or method credit."
+      }
+    },
+    "source_shoot_spread_actual_receiver.spread": {
+      "status": "source-backed",
+      "source_slice": "N3022",
+      "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
+      "tests": [
+        "test_c08_shoot_spread_actual",
+        "test_generated_inherited_binding"
+      ],
+      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
+      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings.",
+      "java_method": "ShootSpread (source field/constructor prerequisite)",
+      "java_expr": "public float spread = 5f;",
+      "godot_owner": "ShootSpread.spread",
+      "generated_owner": "ShootSpread.spread",
+      "godot_symbol": "source_shoot_spread_actual_receiver.spread",
+      "source_method_credit": 0
+    },
+    "source_shoot_spread_actual_constructor.overloads": {
+      "status": "source-backed",
+      "source_slice": "N3022",
+      "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
+      "tests": [
+        "test_c08_shoot_spread_actual",
+        "test_generated_inherited_binding"
+      ],
+      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
+      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings.",
+      "java_method": "ShootSpread(int shots,float spread); ShootSpread()",
+      "java_expr": "public ShootSpread(int shots, float spread){\nthis.shots = shots;\nthis.spread = spread;",
+      "godot_owner": "ShootSpread._init",
+      "godot_symbol": "source_shoot_spread_actual_constructor.overloads",
+      "source_method_credit": 0
     }
   },
   "version": 1

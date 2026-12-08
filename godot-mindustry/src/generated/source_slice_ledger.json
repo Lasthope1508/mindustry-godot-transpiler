@@ -127991,6 +127991,50 @@
         "Source-valid int32/float32 field writes and participating completion-aware callback overrides only; host faults are not Java THROW.",
         "Throwable identity skeleton only; full Throwable/catch/finally remain open."
       ]
+    },
+    "N3022": {
+      "status": "in-progress",
+      "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
+      "java_class": "mindustry.entities.pattern.ShootSpread",
+      "java_method": "ShootSpread.circle(int points); shoot(int totalShots,BulletHandler handler,Runnable barrelIncrementer)",
+      "godot_owner": "ShootSpread.java_method_circle_0; ShootSpread.java_invoke_shoot__int_BulletHandler_Runnable",
+      "source_method_credit": 0,
+      "planned_source_method_credit": 2,
+      "prerequisite_method_credit": 0,
+      "exact_exprs": [
+        "public class ShootSpread extends ShootPattern{",
+        "public float spread = 5f;",
+        "public ShootSpread(int shots, float spread){",
+        "this.shots = shots;",
+        "this.spread = spread;",
+        "public ShootSpread(){",
+        "public static ShootSpread circle(int points){",
+        "return new ShootSpread(points, 360f / points);",
+        "public void shoot(int totalShots, BulletHandler handler, @Nullable Runnable barrelIncrementer){",
+        "for(int i = 0; i < shots; i++){",
+        "float angleOffset = i * spread - (shots - 1) * spread / 2f;",
+        "handler.shoot(0, 0, angleOffset, firstShotDelay + shotDelay * i);"
+      ],
+      "source_symbols": [
+        "source_shoot_spread_actual.circle",
+        "source_shoot_spread_actual.shoot",
+        "source_shoot_spread_actual_receiver.spread",
+        "source_shoot_spread_actual_constructor.overloads"
+      ],
+      "tests": [
+        "test_c08_shoot_spread_actual",
+        "test_generated_inherited_binding"
+      ],
+      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
+      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings.",
+      "deferred_exprs": [
+        "Root-approved suppression of only unimplemented local java_method_shoot_1 stub; source AST index1 retained in own metadata.",
+        "Inherited ShootPattern.java_method_shoot_1 remains historical Dictionary projection, never source ShootSpread.shoot binding/credit.",
+        "Constructors/fields/inheritance/metadata are prerequisites with zero extra method credit.",
+        "Native GUI/MCP, Java differential, affected/wiring and final batch mirror/full gate required before acceptance.",
+        "Source-valid int32/float32 writes and participating completion-aware overrides only. Host faults are not Java exceptions.",
+        "Weapon/VM Turret loops, full Throwable/catch/finally, copy/clone and other ShootPattern subclasses remain open."
+      ]
     }
   },
   "version": 1

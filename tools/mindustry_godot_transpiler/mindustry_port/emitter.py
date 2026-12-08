@@ -14189,7 +14189,73 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
     text = "\n".join(lines)
     if java_file.get('path') == 'mindustry/entities/pattern/ShootPattern.java' and type_entry.get('name') == 'ShootPattern':
         text = _shoot_pattern_actual_text(java_file, type_entry, text)
+    if java_file.get('path') == 'mindustry/entities/pattern/ShootSpread.java' and type_entry.get('name') == 'ShootSpread':
+        text = _shoot_spread_actual_text(java_file, type_entry)
     return text
+
+
+def _shoot_spread_actual_text(java_file: dict, type_entry: dict) -> str:
+    """N3022 actual inheritance; own metadata avoids inherited constant shadowing."""
+    source = str(java_file.get('_source_text', ''))
+    digest = hashlib.sha256(json.dumps([t.value for t in tokenize(source)], separators=(',', ':')).encode()).hexdigest()
+    if digest != '0666a2c650861b2d58acce94e299bac72e21fd59f320bca469fd4e8f71b31876':
+        raise ValueError('ShootSpread actual route requires complete pinned source')
+    from mindustry_port.java_signatures import selected_virtual_signature
+    metadata = {'JAVA_PACKAGE': java_file['package'], 'JAVA_KIND': type_entry['kind'],
+        'JAVA_NAME': type_entry['name'], 'JAVA_EXTENDS': type_entry['extends'],
+        'JAVA_IMPLEMENTS': type_entry['implements'], 'JAVA_FIELDS': type_entry['fields'],
+        'JAVA_CONSTRUCTORS': type_entry['constructors'], 'JAVA_METHODS': type_entry['methods'],
+        'JAVA_ENUM_CONSTANTS': type_entry['enum_constants'],
+        'JAVA_QUALIFIED_NAME': 'mindustry.entities.pattern.ShootSpread', 'JAVA_ENCLOSING_TYPE': '',
+        'JAVA_RESOLVED_SIGNATURES': [selected_virtual_signature('mindustry.entities.pattern.ShootSpread', type_entry['methods'][1])]}
+    lines = ['# Generated from Mindustry upstream.', '# Source: ' + java_file['path'], '# Do not edit by hand.',
+        'extends "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd"', '',
+        'const JAVA_METADATA_mindustry_entities_pattern_ShootSpread := ' + gdscript_literal(metadata), '',
+        'var spread: float = 5.0', '']
+    body = '''func _init(_args: Array = []):
+\tassert(_args.size() in [0, 2], "ShootSpread source constructors require zero or two arguments")
+\tif _args.size() == 2:
+\t\tassert(typeof(_args[0]) == TYPE_INT and _args[0] >= -2147483648 and _args[0] <= 2147483647, "ShootSpread.shots requires int32")
+\t\tassert(typeof(_args[1]) in [TYPE_INT, TYPE_FLOAT], "ShootSpread.spread requires float")
+\t\tself.shots = _args[0]
+\t\tself.spread = PackedFloat32Array([_args[1]])[0]
+
+static func java_method_circle_0(_args: Array = []) -> Variant:
+\tassert(_args.size() == 1, "ShootSpread.circle requires one source argument")
+\tassert(typeof(_args[0]) == TYPE_INT and _args[0] >= -2147483648 and _args[0] <= 2147483647, "ShootSpread.points requires int32")
+\tvar points: int = _args[0]
+\tvar _java_points_float: float = PackedFloat32Array([points])[0]
+\tvar _java_spread: float = INF if points == 0 else PackedFloat32Array([360.0 / _java_points_float])[0]
+\treturn load("res://src/generated/classes/mindustry/entities/pattern/ShootSpread.gd").new([points, _java_spread])
+
+func java_invoke_shoot__int_BulletHandler_Runnable(_args: Array = []) -> Variant:
+\tassert(_args.size() == 3, "ShootSpread.shoot requires three source arguments")
+\tassert(typeof(_args[0]) == TYPE_INT and _args[0] >= -2147483648 and _args[0] <= 2147483647, "ShootSpread.totalShots requires int32")
+\tvar handler: Object = _args[1]
+\tvar i: int = 0
+\twhile i < shots:
+\t\tvar _java_left: float = PackedFloat32Array([PackedFloat32Array([i])[0] * PackedFloat32Array([spread])[0]])[0]
+\t\tvar _java_shots_minus_one: int = (shots - 1) & 0xffffffff
+\t\tif _java_shots_minus_one >= 2147483648:
+\t\t\t_java_shots_minus_one -= 4294967296
+\t\tvar _java_right_product: float = PackedFloat32Array([PackedFloat32Array([_java_shots_minus_one])[0] * PackedFloat32Array([spread])[0]])[0]
+\t\tvar _java_right: float = PackedFloat32Array([_java_right_product / 2.0])[0]
+\t\tvar angleOffset: float = PackedFloat32Array([_java_left - _java_right])[0]
+\t\tvar _java_first_delay: float = PackedFloat32Array([firstShotDelay])[0]
+\t\tvar _java_shot_delay: float = PackedFloat32Array([shotDelay])[0]
+\t\tvar _java_product: float = PackedFloat32Array([_java_shot_delay * PackedFloat32Array([i])[0]])[0]
+\t\tvar _java_delay: float = PackedFloat32Array([_java_first_delay + _java_product])[0]
+\t\tvar _java_handler_completion = load("res://src/runtime/JavaReferenceOperations.gd").require_receiver(handler)
+\t\tif _java_handler_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\t\treturn _java_handler_completion
+\t\tvar _java_shoot_completion = handler.java_invoke_shoot__float_float_float_float([0.0, 0.0, angleOffset, _java_delay])
+\t\tif _java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\t\treturn _java_shoot_completion
+\t\tassert(_java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.NORMAL_VOID, "BulletHandler requires a participating source void override")
+\t\ti += 1
+\treturn load("res://src/runtime/JavaCompletion.gd").normal_void()
+'''
+    return '\n'.join(lines) + body
 
 
 def _shoot_pattern_actual_text(java_file: dict, type_entry: dict, legacy: str) -> str:
