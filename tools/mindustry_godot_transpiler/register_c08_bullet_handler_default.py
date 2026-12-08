@@ -55,7 +55,7 @@ def records():
         java_expr='void shoot(float x, float y, float rotation, float delay, Mover move);',
         godot_owner='ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float_Mover',
         godot_symbol=abstract_key, source_method_credit=0, declaration_only=True)
-    ledger = dict(status='in-progress', java_source=JAVA, java_class=QUALIFIED,
+    ledger = dict(status='done', java_source=JAVA, java_class=QUALIFIED,
         java_method='ShootPattern.BulletHandler.shoot(float x,float y,float rotation,float delay)',
         godot_owner=OWNER, source_method_credit=0, integration_of='N734',
         exact_exprs=['public interface BulletHandler{',
@@ -64,7 +64,7 @@ def records():
                     'void shoot(float x, float y, float rotation, float delay, Mover move);'],
         source_symbols=list(symbols), tests=['test_c08_bullet_handler_default'], runtime_proof=PROOF, rule=RULE,
         deferred_exprs=['Root-approved dependency/twin integration of N734 default callback body; preserve original owner and credit.',
-            'Actual native GUI/MCP, Java differential, affected/wiring and final batch gate required before acceptance.',
+            'Local actual native/Java and affected/wiring verified; final batch mirror/full gate required before publication.',
             'Abstract five-argument method is a declaration only, not an implemented method credit.',
             'SourceGeneratedClassRuntime skips abstract inspection allocation; no live implementer selection is claimed.',
             'Host argument assertions are ABI preconditions; full Throwable/catch/finally and shooting/game loops remain open.'])
@@ -100,7 +100,7 @@ def main():
                 source_ssot.write_registered_json(GODOT, name, source_ssot.build_extension_shard(GODOT, name))
         for path, (original, root) in originals.items():
             preserve_json(path, original, root)
-    print(json.dumps({'N3020': 'verified' if args.verify else 'registered', 'status': 'in-progress', 'credit': 0}))
+    print(json.dumps({'N3020': 'verified' if args.verify else 'registered', 'status': 'done', 'credit': 0}))
 
 
 if __name__ == '__main__':

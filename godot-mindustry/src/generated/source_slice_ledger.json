@@ -127838,12 +127838,12 @@
       ]
     },
     "N3018": {
-      "status": "in-progress",
+      "status": "done",
       "java_source": "core/src/mindustry/logic/LVar.java",
       "java_class": "mindustry.logic.LVar",
       "java_method": "LVar.set(LVar other)",
       "godot_owner": "LVar.java_method_set_14",
-      "source_method_credit": 0,
+      "source_method_credit": 1,
       "planned_source_method_credit": 1,
       "exact_exprs": [
         "public void set(LVar other){",
@@ -127861,19 +127861,19 @@
       "runtime_proof": "/root/C08LVarSetProof.get_proof_state",
       "rule": "Actual generated seven-field LVar receiver; direct source field reads/writes, no constant guard. Object branch copies same objval and preserves numval bits; numeric branch uses lexical base invalid then +0 or exact binary64, preserving stale objval. Null other produces explicit THROW before any write. Callers must inspect/propagate completion; no typed dummy return or native-error swallowing.",
       "deferred_exprs": [
-        "Native GUI/MCP, affected/wiring and final batch gate required before acceptance/credit.",
+        "Local source proof verified; final batch mirror/full gate remains required before publication.",
         "SetI.run/SelectI.run and LExecutor live callers not implemented by this leaf binding.",
         "Full Throwable messages/causes/stack traces/suppression and Java catch/finally remain open.",
         "Host malformed argument-array/type assertions are binding preconditions, not source Java exceptions."
       ]
     },
     "N3019": {
-      "status": "in-progress",
+      "status": "done",
       "java_source": "core/src/mindustry/logic/LExecutor.java",
       "java_class": "mindustry.logic.LExecutor.SetI",
       "java_method": "LExecutor.SetI.run(LExecutor exec)",
       "godot_owner": "LExecutor.SetI.java_method_run_0",
-      "source_method_credit": 0,
+      "source_method_credit": 1,
       "planned_source_method_credit": 1,
       "prerequisite_method_credit": 0,
       "constructor_overloads": 2,
@@ -127905,7 +127905,7 @@
       "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
       "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
       "deferred_exprs": [
-        "Native GUI/MCP, Java differential, affected/wiring and final batch gate before acceptance.",
+        "Local native/Java and affected/wiring verified; final batch mirror/full gate required before publication.",
         "Enclosing LExecutor.runOnce/load, LAssembler and application logic lifecycle remain open.",
         "Two source constructor overloads/fields are prerequisites with zero extra method credit.",
         "Host malformed argument/type assertions are binding preconditions, not source Java exceptions.",
@@ -127914,7 +127914,7 @@
       ]
     },
     "N3020": {
-      "status": "in-progress",
+      "status": "done",
       "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
       "java_class": "mindustry.entities.pattern.ShootPattern.BulletHandler",
       "java_method": "ShootPattern.BulletHandler.shoot(float x,float y,float rotation,float delay)",
@@ -127938,19 +127938,19 @@
       "rule": "Actual abstract source interface: default four source float arguments dispatch on the same receiver exactly once to virtual five-argument overload with null Mover. Explicit NORMAL_VOID or identical THROW completion/Throwable, retaining callback effects. Abstract declaration and inspection loading have no allocation or extra method credit. Not ShootPattern/Weapon loop closure.",
       "deferred_exprs": [
         "Root-approved dependency/twin integration of N734 default callback body; preserve original owner and credit.",
-        "Actual native GUI/MCP, Java differential, affected/wiring and final batch gate required before acceptance.",
+        "Local actual native/Java and affected/wiring verified; final batch mirror/full gate required before publication.",
         "Abstract five-argument method is a declaration only, not an implemented method credit.",
         "SourceGeneratedClassRuntime skips abstract inspection allocation; no live implementer selection is claimed.",
         "Host argument assertions are ABI preconditions; full Throwable/catch/finally and shooting/game loops remain open."
       ]
     },
     "N3021": {
-      "status": "in-progress",
+      "status": "done",
       "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
       "java_class": "mindustry.entities.pattern.ShootPattern",
       "java_method": "ShootPattern.shoot(int totalShots,BulletHandler handler,Runnable barrelIncrementer); shoot(int totalShots,BulletHandler handler)",
       "godot_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable; ShootPattern.java_invoke_shoot__int_BulletHandler",
-      "source_method_credit": 0,
+      "source_method_credit": 1,
       "planned_source_method_credit": 1,
       "integration_of": "N734",
       "prerequisite_method_credit": 0,
@@ -127984,21 +127984,21 @@
       "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
       "deferred_exprs": [
         "Root-approved dependency/twin actual receiver integration of N734 two-argument body; zero duplicate credit.",
-        "Only previously unclaimed three-argument entry has planned credit1 after final batch acceptance.",
+        "Only the previously unclaimed three-argument entry earns credit1; original N734 body earns zero duplicate credit.",
         "Legacy java_method_shoot_0/1 and flip/copy remain historical projections, not source completion bindings.",
-        "Native GUI/MCP, Java differential, affected/wiring and final mirror/full gate required before acceptance.",
-        "ShootSpread, Weapon/VM Turret loops, Runnable behavior and actual clone/copy remain open.",
+        "Local native/Java and affected/wiring verified; final mirror/full gate required before publication.",
+        "ShootSpread is owned separately by N3022; Weapon/VM Turret loops, Runnable behavior and actual clone/copy remain open.",
         "Source-valid int32/float32 field writes and participating completion-aware callback overrides only; host faults are not Java THROW.",
         "Throwable identity skeleton only; full Throwable/catch/finally remain open."
       ]
     },
     "N3022": {
-      "status": "in-progress",
+      "status": "done",
       "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
       "java_class": "mindustry.entities.pattern.ShootSpread",
       "java_method": "ShootSpread.circle(int points); shoot(int totalShots,BulletHandler handler,Runnable barrelIncrementer)",
       "godot_owner": "ShootSpread.java_method_circle_0; ShootSpread.java_invoke_shoot__int_BulletHandler_Runnable",
-      "source_method_credit": 0,
+      "source_method_credit": 2,
       "planned_source_method_credit": 2,
       "prerequisite_method_credit": 0,
       "exact_exprs": [
@@ -128031,7 +128031,7 @@
         "Root-approved suppression of only unimplemented local java_method_shoot_1 stub; source AST index1 retained in own metadata.",
         "Inherited ShootPattern.java_method_shoot_1 remains historical Dictionary projection, never source ShootSpread.shoot binding/credit.",
         "Constructors/fields/inheritance/metadata are prerequisites with zero extra method credit.",
-        "Native GUI/MCP, Java differential, affected/wiring and final batch mirror/full gate required before acceptance.",
+        "Local native/Java and affected/wiring verified; final batch mirror/full gate required before publication.",
         "Source-valid int32/float32 writes and participating completion-aware overrides only. Host faults are not Java exceptions.",
         "Weapon/VM Turret loops, full Throwable/catch/finally, copy/clone and other ShootPattern subclasses remain open."
       ]

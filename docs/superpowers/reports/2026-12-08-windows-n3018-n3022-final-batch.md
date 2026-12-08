@@ -1,0 +1,81 @@
+# Windows N3018–N3022 — final publication candidate
+
+Status: **LOCAL CANDIDATE; final mirror/full gate pending; not published**.
+Latest integrated main: `c60060a6696d4b1c977022a6323827a2af1f7e2a`;
+the only intervening main change was the net Tier C handoff document.
+
+## Method acceptance scope
+
+| Slice | Actual source implementation | New method credit |
+| --- | --- | ---: |
+| N3018 | LVar.set(LVar) on the actual generated receiver | 1 |
+| N3019 | LExecutor.SetI.run(LExecutor), actual nested caller and virtual set | 1 |
+| N3020 | Actual BulletHandler default4→virtual5; integrates N734 | 0 |
+| N3021 | ShootPattern shoot3→virtual2; two-argument loop integrates N734 | 1 |
+| N3022 | ShootSpread.circle(int) and virtual three-argument shoot | 2 |
+| Total | Five previously unclaimed methods; no constructor/field credit | 5 |
+
+Ledger `done` and the five source credits describe this local publication
+candidate. They do not claim a passing full gate or remote publication.
+Publication is conditional on the frozen final candidate passing mirror and
+the complete fresh suite with zero failures, errors and skips. A failed gate
+must retain RED evidence and block publication; it cannot be waived by these
+local candidate labels.
+
+Only this batch's own records changed during adjudication: status/credit and
+deferred descriptions. Binding identity, runtime, assertions of behavior,
+source expressions, unrelated owners and existing N734 credit are preserved.
+Registration credit assertions now require the exact final method counts.
+The four selected ledger/registration checks first failed against provisional
+zero credits, then passed after the bounded transition. Prior local reports
+and their archives retain their original in-progress/zero-credit snapshots;
+this report records their subsequent batch adjudication.
+
+## Evidence carried into the final candidate
+
+Per-slice reports include exact source hashes, original RED, Java differential
+observations and actual native GUI/MCP results:
+
+- [N3018](2026-12-08-windows-n3018-lvar-set-local.md): 280 cases / 21 flags.
+- [N3019](2026-12-08-windows-n3019-seti-run-local.md): 80 cases / 24 flags.
+- [N3020](2026-12-08-windows-n3020-bullet-handler-local.md): 32 cases / 16 flags.
+- [N3021](2026-12-08-windows-n3021-shoot-pattern-local.md): 128 cases / 25 flags.
+- [N3022](2026-12-08-windows-n3022-shoot-spread-local.md): 108 cases / 29 flags.
+
+Godot build is 4.6.2.stable.official.71f334935. All five scenes had empty
+unexpected errors and owned engines were stopped. Native source/proof hashes
+are preserved; final bookkeeping does not change their runtime implementation.
+Linux OR Windows PASS is sufficient; no second-platform rerun is owed.
+
+Before adjudication, affected/emitter/binding/wiring passed 673 tests and 355
+subtests; legacy subset passed 12 tests and 10 subtests. These are targeted
+results, not a full-gate claim. Final candidate checks and full-gate evidence
+will be recorded separately on their exact source snapshot.
+
+## Limits and next work
+
+This batch does not close enclosing LExecutor load/runOnce/application
+lifecycle, SelectI, full Java Throwable/catch/finally, copy/clone, Weapon/VM
+Turret callers, other shooting subclasses or the gameplay backlog. Its
+completion transport requires participating generated callers/overrides;
+native host faults are not reclassified as Java exceptions.
+
+The [net Tier C receipt](../handoffs/2026-12-08-windows-net-tier-c-receipt.md)
+accepts only unported Tier C methods and preserves VM reservations. The
+reported inventory of 62 requires signature reconciliation; it is not 62
+allocated or completed methods. No work on that queue may edit source while
+this batch's gate is running.
+
+## Final candidate checks before freezing
+
+Final candidate emitter/affected/binding/native/wiring: **673 tests / 355
+subtests PASS**, 301.68 seconds, no failures/errors/skips. Six validators PASS,
+113 JSON modules, nine positive bindings; all five register scripts and
+--verify are byte-idempotent. Native hash audit covers all five original
+GUI/MCP scenes: 628 cases / 115 true flags, empty unexpected errors.
+The initial final-catalog RED exposed two stale status mirrors; only own
+N3020/N3021 status entries in shoot_pattern_slices were synchronized, then
+all six validators passed. Original RED is retained.
+
+[Candidate evidence](evidence/2026-12-08-windows-n3018-n3022-final-batch/candidate-evidence.zip)
+SHA256: `22cec70c619f5c57db7c49f0661f458a485f8ec71098edf1edb09f4f7352393a`. Final frozen mirror/full gate remains pending.

@@ -55,7 +55,7 @@ def records():
         symbols[key]=dict(common,java_method='ShootSpread.'+method['name']+'('+','.join(p['type']+' '+p['name'] for p in method['parameters'])+')',
             java_expr='return new ShootSpread(points, 360f / points);' if index==0 else 'handler.shoot(0, 0, angleOffset, firstShotDelay + shotDelay * i);',
             godot_owner=owner,generated_owner=owner,godot_symbol=key,generated_binding=binding,
-            receiver_state_schema='source_shoot_spread_actual_receiver',source_method_credit=0,planned_source_method_credit=1,
+            receiver_state_schema='source_shoot_spread_actual_receiver',source_method_credit=1,planned_source_method_credit=1,
             generated_adapter_temporaries={name:'Ephemeral Java expression or completion transport, no persistent state.' for name in
                 (['_java_points_float','_java_spread'] if index==0 else ['_java_left','_java_shots_minus_one','_java_right_product','_java_right','_java_first_delay','_java_shot_delay','_java_product','_java_delay','_java_handler_completion','_java_shoot_completion'])})
         if index==1:
@@ -79,14 +79,14 @@ def records():
         'for(int i = 0; i < shots; i++){','float angleOffset = i * spread - (shots - 1) * spread / 2f;',
         'handler.shoot(0, 0, angleOffset, firstShotDelay + shotDelay * i);']
     assert all(x in parsed['_source_text'] for x in exact)
-    ledger=dict(status='in-progress',java_source=JAVA,java_class=QUALIFIED,
+    ledger=dict(status='done',java_source=JAVA,java_class=QUALIFIED,
         java_method='ShootSpread.circle(int points); shoot(int totalShots,BulletHandler handler,Runnable barrelIncrementer)',
-        godot_owner='; '.join(owners),source_method_credit=0,planned_source_method_credit=2,prerequisite_method_credit=0,
+        godot_owner='; '.join(owners),source_method_credit=2,planned_source_method_credit=2,prerequisite_method_credit=0,
         exact_exprs=exact,source_symbols=list(symbols),tests=TESTS,runtime_proof=PROOF,rule=RULE,
         deferred_exprs=['Root-approved suppression of only unimplemented local java_method_shoot_1 stub; source AST index1 retained in own metadata.',
             'Inherited ShootPattern.java_method_shoot_1 remains historical Dictionary projection, never source ShootSpread.shoot binding/credit.',
             'Constructors/fields/inheritance/metadata are prerequisites with zero extra method credit.',
-            'Native GUI/MCP, Java differential, affected/wiring and final batch mirror/full gate required before acceptance.',
+            'Local native/Java and affected/wiring verified; final batch mirror/full gate required before publication.',
             'Source-valid int32/float32 writes and participating completion-aware overrides only. Host faults are not Java exceptions.',
             'Weapon/VM Turret loops, full Throwable/catch/finally, copy/clone and other ShootPattern subclasses remain open.'])
     return symbols,schema,ledger
@@ -115,7 +115,7 @@ def main():
             if entry.get('canonical_module') in ('registry','slice_ledger','state_schema'):
                 source_ssot.write_registered_json(GODOT,name,source_ssot.build_extension_shard(GODOT,name))
         for path,(original,root) in originals.items():preserve_json(path,original,root)
-    print(json.dumps({'N3022':'verified' if args.verify else 'registered','status':'in-progress','credit':0}))
+    print(json.dumps({'N3022':'verified' if args.verify else 'registered','status':'done','credit':2}))
 
 
 if __name__=='__main__':main()
