@@ -204650,6 +204650,262 @@
         "test_reference_graph_and_actual_c08_administration_get_whitelisted"
       ],
       "runtime_proof": "/root/C08AdministrationGetWhitelistedProof"
+    },
+    "source_mods_get_mod_strings_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_get_mod_strings_state",
+      "godot_symbol": "source_mods_get_mod_strings_state_input.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.getModStrings()",
+      "java_expr": "        return mods.select(l -> !l.meta.hidden && l.enabled()).map(l -> l.name + \":\" + l.meta.version);",
+      "rule": "The mods list the frame read (Mods.java:990-991): each entry is a Dictionary {hidden, enabled, name, version} -- hidden from meta.hidden, enabled from LoadedMod.enabled(), name from LoadedMod.name, version from meta.version.",
+      "tests": [
+        "test_c08_mods_get_mod_strings_registration",
+        "test_all_c08_mods_get_mod_strings_input_evidence_is_exact",
+        "test_mods_get_mod_strings_state",
+        "test_reference_graph_and_actual_c08_mods_get_mod_strings"
+      ],
+      "runtime_proof": "/root/C08ModsGetModStringsProof"
+    },
+    "source_mods_get_mod_strings_state_result.mod_strings": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_get_mod_strings_state",
+      "godot_symbol": "source_mods_get_mod_strings_state_result.mod_strings",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.getModStrings()",
+      "java_expr": "        return mods.select(l -> !l.meta.hidden && l.enabled()).map(l -> l.name + \":\" + l.meta.version);",
+      "rule": "The selected mods mapped to name:version strings (Mods.java:991), in list order -- real Strings in an Array.",
+      "tests": [
+        "test_c08_mods_get_mod_strings_registration",
+        "test_all_c08_mods_get_mod_strings_input_evidence_is_exact",
+        "test_mods_get_mod_strings_state",
+        "test_reference_graph_and_actual_c08_mods_get_mod_strings"
+      ],
+      "runtime_proof": "/root/C08ModsGetModStringsProof"
+    },
+    "source_loaded_mod_is_supported_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_supported_state",
+      "godot_symbol": "source_loaded_mod_is_supported_state_input.headless",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isSupported()",
+      "java_expr": "            if(headless) return true;",
+      "rule": "The Vars.headless static the frame read (Mods.java:1325): true on a dedicated server, where no mod is unsupported.",
+      "tests": [
+        "test_c08_loaded_mod_is_supported_registration",
+        "test_all_c08_loaded_mod_is_supported_input_evidence_is_exact",
+        "test_loaded_mod_is_supported_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_supported"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsSupportedProof"
+    },
+    "source_loaded_mod_is_supported_state_input.is_outdated": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_supported_state",
+      "godot_symbol": "source_loaded_mod_is_supported_state_input.is_outdated",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isSupported()",
+      "java_expr": "            if(isOutdated() || isBlacklisted()) return false;",
+      "rule": "The isOutdated() result the frame computed (Mods.java:1327) -- the N2615 sibling function source_loaded_mod_is_outdated_state in the same GD file.",
+      "tests": [
+        "test_c08_loaded_mod_is_supported_registration",
+        "test_all_c08_loaded_mod_is_supported_input_evidence_is_exact",
+        "test_loaded_mod_is_supported_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_supported"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsSupportedProof"
+    },
+    "source_loaded_mod_is_supported_state_input.is_blacklisted": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_supported_state",
+      "godot_symbol": "source_loaded_mod_is_supported_state_input.is_blacklisted",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isSupported()",
+      "java_expr": "            if(isOutdated() || isBlacklisted()) return false;",
+      "rule": "The isBlacklisted() result the frame computed (Mods.java:1327): LoadedMod.isBlacklisted() delegates to ModMeta.isBlacklisted().",
+      "tests": [
+        "test_c08_loaded_mod_is_supported_registration",
+        "test_all_c08_loaded_mod_is_supported_input_evidence_is_exact",
+        "test_loaded_mod_is_supported_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_supported"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsSupportedProof"
+    },
+    "source_loaded_mod_is_supported_state_input.min_game_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_supported_state",
+      "godot_symbol": "source_loaded_mod_is_supported_state_input.min_game_version",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isSupported()",
+      "java_expr": "            return Version.isAtLeast(meta.minGameVersion);",
+      "rule": "The meta.minGameVersion the frame read (Mods.java:1329): the minimum game version string the mod declares; may be null, which the Version.isAtLeast callee treats as satisfied.",
+      "tests": [
+        "test_c08_loaded_mod_is_supported_registration",
+        "test_all_c08_loaded_mod_is_supported_input_evidence_is_exact",
+        "test_loaded_mod_is_supported_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_supported"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsSupportedProof"
+    },
+    "source_loaded_mod_is_supported_state_input.game_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_supported_state",
+      "godot_symbol": "source_loaded_mod_is_supported_state_input.game_version",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "LoadedMod.isSupported()",
+      "java_expr": "        if(map.get(\"build\").contains(\".\")){",
+      "rule": "The current game version as the raw build String (the version.properties build value, e.g. 140.1) the frame read; Version.init() (Version.java:44-55) is the code that turns it into the (build, revision) pair Version.isAtLeast reads.",
+      "tests": [
+        "test_c08_loaded_mod_is_supported_registration",
+        "test_all_c08_loaded_mod_is_supported_input_evidence_is_exact",
+        "test_loaded_mod_is_supported_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_supported"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsSupportedProof"
+    },
+    "source_loaded_mod_is_supported_state_result.is_supported": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_supported_state",
+      "godot_symbol": "source_loaded_mod_is_supported_state_result.is_supported",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isSupported()",
+      "java_expr": "            return Version.isAtLeast(meta.minGameVersion);",
+      "rule": "Whether the mod is supported by the game version (Mods.java:1323-1329) -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_loaded_mod_is_supported_registration",
+        "test_all_c08_loaded_mod_is_supported_input_evidence_is_exact",
+        "test_loaded_mod_is_supported_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_supported"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsSupportedProof"
+    },
+    "source_loaded_mod_is_outdated_state_input.min_major": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_outdated_state",
+      "godot_symbol": "source_loaded_mod_is_outdated_state_input.min_major",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isOutdated()",
+      "java_expr": "            return getMinMajor() < (isJava() ? minJavaModGameVersion : minModGameVersion) && !meta.legacyCompatible;",
+      "rule": "The getMinMajor() result the frame computed (Mods.java:1339): the major component of meta.minGameVersion, via ModMeta.getMinMajor().",
+      "tests": [
+        "test_c08_loaded_mod_is_outdated_registration",
+        "test_all_c08_loaded_mod_is_outdated_input_evidence_is_exact",
+        "test_loaded_mod_is_outdated_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_outdated"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsOutdatedProof"
+    },
+    "source_loaded_mod_is_outdated_state_input.is_java": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_outdated_state",
+      "godot_symbol": "source_loaded_mod_is_outdated_state_input.is_java",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isOutdated()",
+      "java_expr": "            return getMinMajor() < (isJava() ? minJavaModGameVersion : minModGameVersion) && !meta.legacyCompatible;",
+      "rule": "The isJava() result the frame computed (Mods.java:1339): whether the mod is a Java mod, selecting the higher 154 threshold.",
+      "tests": [
+        "test_c08_loaded_mod_is_outdated_registration",
+        "test_all_c08_loaded_mod_is_outdated_input_evidence_is_exact",
+        "test_loaded_mod_is_outdated_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_outdated"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsOutdatedProof"
+    },
+    "source_loaded_mod_is_outdated_state_input.legacy_compatible": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_outdated_state",
+      "godot_symbol": "source_loaded_mod_is_outdated_state_input.legacy_compatible",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isOutdated()",
+      "java_expr": "            return getMinMajor() < (isJava() ? minJavaModGameVersion : minModGameVersion) && !meta.legacyCompatible;",
+      "rule": "The meta.legacyCompatible field the frame read (Mods.java:1339): a legacy-compatible mod is never outdated.",
+      "tests": [
+        "test_c08_loaded_mod_is_outdated_registration",
+        "test_all_c08_loaded_mod_is_outdated_input_evidence_is_exact",
+        "test_loaded_mod_is_outdated_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_outdated"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsOutdatedProof"
+    },
+    "source_loaded_mod_is_outdated_state_result.is_outdated": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_is_outdated_state",
+      "godot_symbol": "source_loaded_mod_is_outdated_state_result.is_outdated",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.isOutdated()",
+      "java_expr": "            return getMinMajor() < (isJava() ? minJavaModGameVersion : minModGameVersion) && !meta.legacyCompatible;",
+      "rule": "Whether the mod is outdated (Mods.java:1338-1339) -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_loaded_mod_is_outdated_registration",
+        "test_all_c08_loaded_mod_is_outdated_input_evidence_is_exact",
+        "test_loaded_mod_is_outdated_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_outdated"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsOutdatedProof"
+    },
+    "source_mod_meta_short_description_state_input.subtitle": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_short_description_state",
+      "godot_symbol": "source_mod_meta_short_description_state_input.subtitle",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.shortDescription()",
+      "java_expr": "            return Strings.truncate(subtitle == null ? (description == null || description.length() > maxModSubtitleLength ? \"\" : description) : subtitle, maxModSubtitleLength, \"...\");",
+      "rule": "The ModMeta subtitle field the frame read (Mods.java:1451): when non-null it is the short description source, even when empty.",
+      "tests": [
+        "test_c08_mod_meta_short_description_registration",
+        "test_all_c08_mod_meta_short_description_input_evidence_is_exact",
+        "test_mod_meta_short_description_state",
+        "test_reference_graph_and_actual_c08_mod_meta_short_description"
+      ],
+      "runtime_proof": "/root/C08ModMetaShortDescriptionProof"
+    },
+    "source_mod_meta_short_description_state_input.description": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_short_description_state",
+      "godot_symbol": "source_mod_meta_short_description_state_input.description",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.shortDescription()",
+      "java_expr": "            return Strings.truncate(subtitle == null ? (description == null || description.length() > maxModSubtitleLength ? \"\" : description) : subtitle, maxModSubtitleLength, \"...\");",
+      "rule": "The ModMeta description field the frame read (Mods.java:1451): the fallback source when subtitle is null, used only when non-null and not longer than max_len.",
+      "tests": [
+        "test_c08_mod_meta_short_description_registration",
+        "test_all_c08_mod_meta_short_description_input_evidence_is_exact",
+        "test_mod_meta_short_description_state",
+        "test_reference_graph_and_actual_c08_mod_meta_short_description"
+      ],
+      "runtime_proof": "/root/C08ModMetaShortDescriptionProof"
+    },
+    "source_mod_meta_short_description_state_input.max_len": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_short_description_state",
+      "godot_symbol": "source_mod_meta_short_description_state_input.max_len",
+      "java_source": "core/src/mindustry/Vars.java",
+      "java_method": "ModMeta.shortDescription()",
+      "java_expr": "    public static final int maxModSubtitleLength = 40;",
+      "rule": "The maxModSubtitleLength the frame read (Mods.java:1451): the Vars constant 40 (Vars.java:177), the maximum subtitle length before truncation / fallback rejection.",
+      "tests": [
+        "test_c08_mod_meta_short_description_registration",
+        "test_all_c08_mod_meta_short_description_input_evidence_is_exact",
+        "test_mod_meta_short_description_state",
+        "test_reference_graph_and_actual_c08_mod_meta_short_description"
+      ],
+      "runtime_proof": "/root/C08ModMetaShortDescriptionProof"
+    },
+    "source_mod_meta_short_description_state_result.short_description": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_short_description_state",
+      "godot_symbol": "source_mod_meta_short_description_state_result.short_description",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.shortDescription()",
+      "java_expr": "            return Strings.truncate(subtitle == null ? (description == null || description.length() > maxModSubtitleLength ? \"\" : description) : subtitle, maxModSubtitleLength, \"...\");",
+      "rule": "The truncated short description (Mods.java:1450-1451) -- a real String.",
+      "tests": [
+        "test_c08_mod_meta_short_description_registration",
+        "test_all_c08_mod_meta_short_description_input_evidence_is_exact",
+        "test_mod_meta_short_description_state",
+        "test_reference_graph_and_actual_c08_mod_meta_short_description"
+      ],
+      "runtime_proof": "/root/C08ModMetaShortDescriptionProof"
     }
   },
   "version": 1

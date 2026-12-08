@@ -276699,6 +276699,238 @@
       },
       "runtime_proof": "/root/C08AdministrationGetWhitelistedProof",
       "rule": "Source-backed Administration.getWhitelisted() state from Administration.java."
+    },
+    "source_mods_get_mod_strings_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_mod_strings_state",
+      "source_slice": "N2615",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods.select(l -> !l.meta.hidden && l.enabled()).map(l -> l.name + \":\" + l.meta.version);",
+          "rule": "The mods list the frame read (Mods.java:990-991): each entry is a Dictionary {hidden, enabled, name, version} -- hidden from meta.hidden, enabled from LoadedMod.enabled(), name from LoadedMod.name, version from meta.version.",
+          "used_by": [
+            "SourceModsState.source_mods_get_mod_strings_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetModStringsProof",
+      "rule": "Source-backed Mods.getModStrings() state from Mods.java."
+    },
+    "source_mods_get_mod_strings_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_mod_strings_state",
+      "source_slice": "N2615",
+      "keys": {
+        "mod_strings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods.select(l -> !l.meta.hidden && l.enabled()).map(l -> l.name + \":\" + l.meta.version);",
+          "rule": "The selected mods mapped to name:version strings (Mods.java:991), in list order -- real Strings in an Array.",
+          "used_by": [
+            "SourceModsState.source_mods_get_mod_strings_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetModStringsProof",
+      "rule": "Source-backed Mods.getModStrings() state from Mods.java."
+    },
+    "source_loaded_mod_is_supported_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_is_supported_state",
+      "source_slice": "N2615",
+      "keys": {
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(headless) return true;",
+          "rule": "The Vars.headless static the frame read (Mods.java:1325): true on a dedicated server, where no mod is unsupported.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_supported_state"
+          ]
+        },
+        "is_outdated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(isOutdated() || isBlacklisted()) return false;",
+          "rule": "The isOutdated() result the frame computed (Mods.java:1327) -- the N2615 sibling function source_loaded_mod_is_outdated_state in the same GD file.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_supported_state"
+          ]
+        },
+        "is_blacklisted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(isOutdated() || isBlacklisted()) return false;",
+          "rule": "The isBlacklisted() result the frame computed (Mods.java:1327): LoadedMod.isBlacklisted() delegates to ModMeta.isBlacklisted().",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_supported_state"
+          ]
+        },
+        "min_game_version": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Version.isAtLeast(meta.minGameVersion);",
+          "rule": "The meta.minGameVersion the frame read (Mods.java:1329): the minimum game version string the mod declares; may be null, which the Version.isAtLeast callee treats as satisfied.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_supported_state"
+          ]
+        },
+        "game_version": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        if(map.get(\"build\").contains(\".\")){",
+          "rule": "The current game version as the raw build String (the version.properties build value, e.g. 140.1) the frame read; Version.init() (Version.java:44-55) is the code that turns it into the (build, revision) pair Version.isAtLeast reads.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_supported_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModIsSupportedProof",
+      "rule": "Source-backed LoadedMod.isSupported() state from Mods.java."
+    },
+    "source_loaded_mod_is_supported_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_is_supported_state",
+      "source_slice": "N2615",
+      "keys": {
+        "is_supported": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Version.isAtLeast(meta.minGameVersion);",
+          "rule": "Whether the mod is supported by the game version (Mods.java:1323-1329) -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_supported_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModIsSupportedProof",
+      "rule": "Source-backed LoadedMod.isSupported() state from Mods.java."
+    },
+    "source_loaded_mod_is_outdated_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_is_outdated_state",
+      "source_slice": "N2615",
+      "keys": {
+        "min_major": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return getMinMajor() < (isJava() ? minJavaModGameVersion : minModGameVersion) && !meta.legacyCompatible;",
+          "rule": "The getMinMajor() result the frame computed (Mods.java:1339): the major component of meta.minGameVersion, via ModMeta.getMinMajor().",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_outdated_state"
+          ]
+        },
+        "is_java": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return getMinMajor() < (isJava() ? minJavaModGameVersion : minModGameVersion) && !meta.legacyCompatible;",
+          "rule": "The isJava() result the frame computed (Mods.java:1339): whether the mod is a Java mod, selecting the higher 154 threshold.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_outdated_state"
+          ]
+        },
+        "legacy_compatible": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return getMinMajor() < (isJava() ? minJavaModGameVersion : minModGameVersion) && !meta.legacyCompatible;",
+          "rule": "The meta.legacyCompatible field the frame read (Mods.java:1339): a legacy-compatible mod is never outdated.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_outdated_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModIsOutdatedProof",
+      "rule": "Source-backed LoadedMod.isOutdated() state from Mods.java."
+    },
+    "source_loaded_mod_is_outdated_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_is_outdated_state",
+      "source_slice": "N2615",
+      "keys": {
+        "is_outdated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return getMinMajor() < (isJava() ? minJavaModGameVersion : minModGameVersion) && !meta.legacyCompatible;",
+          "rule": "Whether the mod is outdated (Mods.java:1338-1339) -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_is_outdated_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModIsOutdatedProof",
+      "rule": "Source-backed LoadedMod.isOutdated() state from Mods.java."
+    },
+    "source_mod_meta_short_description_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_short_description_state",
+      "source_slice": "N2615",
+      "keys": {
+        "subtitle": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Strings.truncate(subtitle == null ? (description == null || description.length() > maxModSubtitleLength ? \"\" : description) : subtitle, maxModSubtitleLength, \"...\");",
+          "rule": "The ModMeta subtitle field the frame read (Mods.java:1451): when non-null it is the short description source, even when empty.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_short_description_state"
+          ]
+        },
+        "description": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Strings.truncate(subtitle == null ? (description == null || description.length() > maxModSubtitleLength ? \"\" : description) : subtitle, maxModSubtitleLength, \"...\");",
+          "rule": "The ModMeta description field the frame read (Mods.java:1451): the fallback source when subtitle is null, used only when non-null and not longer than max_len.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_short_description_state"
+          ]
+        },
+        "max_len": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/Vars.java",
+          "java_expr": "    public static final int maxModSubtitleLength = 40;",
+          "rule": "The maxModSubtitleLength the frame read (Mods.java:1451): the Vars constant 40 (Vars.java:177), the maximum subtitle length before truncation / fallback rejection.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_short_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaShortDescriptionProof",
+      "rule": "Source-backed ModMeta.shortDescription() state from Mods.java."
+    },
+    "source_mod_meta_short_description_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_short_description_state",
+      "source_slice": "N2615",
+      "keys": {
+        "short_description": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return Strings.truncate(subtitle == null ? (description == null || description.length() > maxModSubtitleLength ? \"\" : description) : subtitle, maxModSubtitleLength, \"...\");",
+          "rule": "The truncated short description (Mods.java:1450-1451) -- a real String.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_short_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaShortDescriptionProof",
+      "rule": "Source-backed ModMeta.shortDescription() state from Mods.java."
     }
   },
   "version": 1

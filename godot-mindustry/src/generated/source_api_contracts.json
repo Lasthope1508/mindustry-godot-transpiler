@@ -91768,6 +91768,146 @@
       ],
       "runtime_proof": "/root/C08AdministrationGetWhitelistedProof",
       "rule": "Source-backed Administration.getWhitelisted() state from Administration.java."
+    },
+    "SourceModsState.source_mods_get_mod_strings_state": {
+      "status": "active",
+      "source_slice": "N2615",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.getModStrings()",
+      "params": [
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_get_mod_strings_state_input.mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mod_strings"
+      ],
+      "tests": [
+        "test_c08_mods_get_mod_strings_registration",
+        "test_all_c08_mods_get_mod_strings_input_evidence_is_exact",
+        "test_mods_get_mod_strings_state",
+        "test_reference_graph_and_actual_c08_mods_get_mod_strings"
+      ],
+      "runtime_proof": "/root/C08ModsGetModStringsProof",
+      "rule": "Source-backed Mods.getModStrings() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_is_supported_state": {
+      "status": "active",
+      "source_slice": "N2615",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.isSupported()",
+      "params": [
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_loaded_mod_is_supported_state_input.headless"
+        },
+        {
+          "name": "is_outdated",
+          "type": "bool",
+          "schema": "source_loaded_mod_is_supported_state_input.is_outdated"
+        },
+        {
+          "name": "is_blacklisted",
+          "type": "bool",
+          "schema": "source_loaded_mod_is_supported_state_input.is_blacklisted"
+        },
+        {
+          "name": "min_game_version",
+          "type": "String",
+          "schema": "source_loaded_mod_is_supported_state_input.min_game_version"
+        },
+        {
+          "name": "game_version",
+          "type": "String",
+          "schema": "source_loaded_mod_is_supported_state_input.game_version"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_supported"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_is_supported_registration",
+        "test_all_c08_loaded_mod_is_supported_input_evidence_is_exact",
+        "test_loaded_mod_is_supported_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_supported"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsSupportedProof",
+      "rule": "Source-backed LoadedMod.isSupported() state from Mods.java."
+    },
+    "SourceModsState.source_loaded_mod_is_outdated_state": {
+      "status": "active",
+      "source_slice": "N2615",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "LoadedMod.isOutdated()",
+      "params": [
+        {
+          "name": "min_major",
+          "type": "int",
+          "schema": "source_loaded_mod_is_outdated_state_input.min_major"
+        },
+        {
+          "name": "is_java",
+          "type": "bool",
+          "schema": "source_loaded_mod_is_outdated_state_input.is_java"
+        },
+        {
+          "name": "legacy_compatible",
+          "type": "bool",
+          "schema": "source_loaded_mod_is_outdated_state_input.legacy_compatible"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_outdated"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_is_outdated_registration",
+        "test_all_c08_loaded_mod_is_outdated_input_evidence_is_exact",
+        "test_loaded_mod_is_outdated_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_is_outdated"
+      ],
+      "runtime_proof": "/root/C08LoadedModIsOutdatedProof",
+      "rule": "Source-backed LoadedMod.isOutdated() state from Mods.java."
+    },
+    "SourceModsState.source_mod_meta_short_description_state": {
+      "status": "active",
+      "source_slice": "N2615",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "ModMeta.shortDescription()",
+      "params": [
+        {
+          "name": "subtitle",
+          "type": "String",
+          "schema": "source_mod_meta_short_description_state_input.subtitle"
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "schema": "source_mod_meta_short_description_state_input.description"
+        },
+        {
+          "name": "max_len",
+          "type": "int",
+          "schema": "source_mod_meta_short_description_state_input.max_len"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "short_description"
+      ],
+      "tests": [
+        "test_c08_mod_meta_short_description_registration",
+        "test_all_c08_mod_meta_short_description_input_evidence_is_exact",
+        "test_mod_meta_short_description_state",
+        "test_reference_graph_and_actual_c08_mod_meta_short_description"
+      ],
+      "runtime_proof": "/root/C08ModMetaShortDescriptionProof",
+      "rule": "Source-backed ModMeta.shortDescription() state from Mods.java."
     }
   },
   "policy": {
