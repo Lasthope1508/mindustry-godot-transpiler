@@ -129777,6 +129777,78 @@
         "Bundled-slice note: this script registers ONLY TypeIO.readMarkerControl(Reads). The other five TypeIO read-decode methods of the N2622 bundle have their own register scripts and merge into the SAME N2622 ledger entry (combined java_method / godot_owner / runtime_proof joined with \"; \", the N1800/N2585 precedent); the merge is idempotent and order preserving, so the scripts run in bundle order and any single run leaves the entry coherent.",
         "read.ub() is UNSIGNED here (unlike readKick which uses read.b()); the frame passes ordinals 0..24. The enum params (e.g. pos(\"x\", \"y\")) are NOT part of the result -- only the control name."
       ]
+    },
+    "N2623": {
+      "status": "done",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_class": "mindustry.type.ItemSeq",
+      "java_method": "ItemSeq.copy(); ItemSeq.toSeq(); ItemSeq.toArray(); ItemSeq.has(ItemSeq)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_copy_state; SourceContentRegistryRuntimeState.source_item_seq_to_seq_state; SourceContentRegistryRuntimeState.source_item_seq_to_array_state; SourceContentRegistryRuntimeState.source_item_seq_has_seq_state",
+      "exact_exprs": [
+        "    public ItemSeq copy(){",
+        "        out.total = total;",
+        "        System.arraycopy(values, 0, out.values, 0, values.length);",
+        "public class ItemSeq implements Iterable<ItemStack>, JsonSerializable{",
+        "    public Seq<ItemStack> toSeq(){",
+        "        if(values[i] != 0) out.add(new ItemStack(Vars.content.item(i), values[i]));",
+        "    public ItemStack[] toArray(){",
+        "                result[index ++] = new ItemStack(Vars.content.item(i), values[i]);",
+        "    public boolean has(ItemSeq seq){",
+        "            if(seq.values[i] > values[i]){",
+        "                return false;"
+      ],
+      "source_symbols": [
+        "source_item_seq_copy_state_input.values",
+        "source_item_seq_copy_state_input.total",
+        "source_item_seq_copy_state_result.copy",
+        "source_item_seq_to_seq_state_input.values",
+        "source_item_seq_to_seq_state_input.item_names",
+        "source_item_seq_to_seq_state_result.seq",
+        "source_item_seq_to_array_state_input.values",
+        "source_item_seq_to_array_state_input.item_names",
+        "source_item_seq_to_array_state_result.array",
+        "source_item_seq_has_seq_state_input.values",
+        "source_item_seq_has_seq_state_input.other_values",
+        "source_item_seq_has_seq_state_result.has"
+      ],
+      "tests": [
+        "test_c08_item_seq_copy_registration",
+        "test_all_c08_item_seq_copy_input_evidence_is_exact",
+        "test_item_seq_copy_state",
+        "test_reference_graph_and_actual_c08_item_seq_copy",
+        "test_c08_item_seq_to_seq_registration",
+        "test_all_c08_item_seq_to_seq_input_evidence_is_exact",
+        "test_item_seq_to_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_seq",
+        "test_c08_item_seq_to_array_registration",
+        "test_all_c08_item_seq_to_array_input_evidence_is_exact",
+        "test_item_seq_to_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_array",
+        "test_c08_item_seq_has_seq_registration",
+        "test_all_c08_item_seq_has_seq_input_evidence_is_exact",
+        "test_item_seq_has_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCopyProof; /root/C08ItemSeqToSeqProof; /root/C08ItemSeqToArrayProof; /root/C08ItemSeqHasSeqProof",
+      "deferred_exprs": [
+        "ItemSeq.copy() Windows Godot proof -- debt in GOAL.md section 5: the N2623 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "ItemSeq.copy() is CLEAN, verified by the main thread (2026-12-08), no twin-register needed: java_method `ItemSeq.copy()` is 0-hit (whitespace-normalized), the decl+arraycopy pair (`public ItemSeq copy(){` + `System.arraycopy(values, 0, out.values, 0, values.length);`) is 0-hit in ledger exact_exprs, and the registry has 0 `source_item_seq_copy_state` symbols before this slice. No GD function copies an ItemSeq yet.",
+        "The other three ItemSeq methods of the N2623 bundle (ItemSeq.toSeq(), ItemSeq.toArray(), ItemSeq.has(ItemSeq)) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the ItemSeq copy.",
+        "The frame carries the per-item amounts as an Array indexed by item id (field `values`, ItemSeq.java:14) plus the held total (field `total`, ItemSeq.java:15) -- the live ItemSeq is never carried into the frame. The copy duplicates the values Array (Array.duplicate()) so mutating the copy never touches the source -- the proof pins mutation independence (the N2585 precedent).",
+        "ItemSeq.total() is NOT ported here (a twin, draft section 4) and this slice holds no claim on it; the ItemSeq has/get reads already ported in N2609 stay untouched.",
+        "ItemSeq.toSeq() Windows Godot proof -- debt in GOAL.md section 5: the N2623 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "ItemSeq.toSeq() is CLEAN, verified by the main thread (2026-12-08), no twin-register needed: java_method `ItemSeq.toSeq()` is 0-hit (whitespace-normalized), the decl+filter pair (`public Seq<ItemStack> toSeq(){` + `if(values[i] != 0) out.add(new ItemStack(Vars.content.item(i), values[i]));`) is 0-hit in ledger exact_exprs, and the registry has 0 `source_item_seq_to_seq_state` symbols before this slice. No GD function builds an ItemSeq Seq yet.",
+        "The other three ItemSeq methods of the N2623 bundle (ItemSeq.copy(), ItemSeq.toArray(), ItemSeq.has(ItemSeq)) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the ItemSeq toSeq.",
+        "The frame carries the per-item amounts as an Array indexed by item id (field `values`, ItemSeq.java:14) plus the item names by id (item_names[i] is the precomputed name of Vars.content.item(i)) -- the live ItemSeq and the live Items are never carried into the frame. Only nonzero amounts become stacks (the N2585 stack model: Dictionary {\"item\": name, \"amount\": int}), in id order.",
+        "ItemSeq.toArray() Windows Godot proof -- debt in GOAL.md section 5: the N2623 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "ItemSeq.toArray() is CLEAN, verified by the main thread (2026-12-08), no twin-register needed: java_method `ItemSeq.toArray()` is 0-hit (whitespace-normalized), the decl+store pair (`public ItemStack[] toArray(){` + `result[index ++] = new ItemStack(Vars.content.item(i), values[i]);`) is 0-hit in ledger exact_exprs, and the registry has 0 `source_item_seq_to_array_state` symbols before this slice. It is not a twin of ItemSeq.toSeq() (different decl, different counting pre-pass) even though the GD frame shape coincides.",
+        "The other three ItemSeq methods of the N2623 bundle (ItemSeq.copy(), ItemSeq.toSeq(), ItemSeq.has(ItemSeq)) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the ItemSeq toArray.",
+        "The frame carries the per-item amounts as an Array indexed by item id (field `values`, ItemSeq.java:14) plus the item names by id (item_names[i] is the precomputed name of Vars.content.item(i)) -- the live ItemSeq and the live Items are never carried into the frame. Only nonzero amounts become stacks (the N2585 stack model: Dictionary {\"item\": name, \"amount\": int}), in id order, keyed \"array\" (the GD frame does not distinguish Seq from a plain array).",
+        "ItemSeq.has(ItemSeq) Windows Godot proof -- debt in GOAL.md section 5: the N2623 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "ItemSeq.has(ItemSeq) is CLEAN, verified by the main thread (2026-12-08), no twin-register needed: java_method `ItemSeq.has(ItemSeq)` is 0-hit (whitespace-normalized), the decl+comparison pair (`public boolean has(ItemSeq seq){` + `if(seq.values[i] > values[i]){`) is 0-hit in ledger exact_exprs, and the registry has 0 `source_item_seq_has_seq_state` symbols before this slice. It is not a twin of the N2609 ItemSeq.has(Item) / has(Item, int) (different decls, different bodies).",
+        "The other three ItemSeq methods of the N2623 bundle (ItemSeq.copy(), ItemSeq.toSeq(), ItemSeq.toArray()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the ItemSeq has(ItemSeq).",
+        "The frame carries the held amounts as an Array indexed by item id (field `values`, ItemSeq.java:14) plus the requested amounts as a second Array by the same ids (other_values, the `seq.values` of the argument) -- the live ItemSeqs are never carried into the frame. The frame assumes both arrays are sized by the number of items, as Java sizes both by Vars.content.items() -- a shorter other_values would index out of range, exactly as Java would on a mismatched ItemSeq. Holding exactly the requested amount passes (>, not >=) -- the proof pins the exact-amount boundary."
+      ]
     }
   },
   "version": 1

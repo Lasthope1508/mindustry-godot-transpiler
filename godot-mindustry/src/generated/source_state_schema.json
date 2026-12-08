@@ -280088,6 +280088,198 @@
       },
       "runtime_proof": "/root/C08TypeIOReadMarkerControlProof",
       "rule": "Source-backed TypeIO.readMarkerControl(Reads) state from TypeIO.java."
+    },
+    "source_item_seq_copy_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_copy_state",
+      "source_slice": "N2623",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_copy_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The held total (ItemSeq.java:15, `public int total;`): the sum of the held amounts, carried over into the copy unchanged.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqCopyProof",
+      "rule": "Source-backed ItemSeq.copy() state from ItemSeq.java."
+    },
+    "source_item_seq_copy_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_copy_state",
+      "source_slice": "N2623",
+      "keys": {
+        "copy": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        System.arraycopy(values, 0, out.values, 0, values.length);",
+          "rule": "The copied ItemSeq frame model (ItemSeq.java:30-35, `System.arraycopy(values, 0, out.values, 0, values.length);`): a Dictionary {\"values\": duplicated Array, \"total\": total} -- an independent copy, not an alias of the source.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqCopyProof",
+      "rule": "Source-backed ItemSeq.copy() state from ItemSeq.java."
+    },
+    "source_item_seq_to_seq_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_to_seq_state",
+      "source_slice": "N2623",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_to_seq_state"
+          ]
+        },
+        "item_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        if(values[i] != 0) out.add(new ItemStack(Vars.content.item(i), values[i]));",
+          "rule": "The item names by id (ItemSeq.java:53, `new ItemStack(Vars.content.item(i), values[i])`): item_names[i] is the precomputed name of Vars.content.item(i) -- the live Item is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_to_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqToSeqProof",
+      "rule": "Source-backed ItemSeq.toSeq() state from ItemSeq.java."
+    },
+    "source_item_seq_to_seq_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_to_seq_state",
+      "source_slice": "N2623",
+      "keys": {
+        "seq": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        if(values[i] != 0) out.add(new ItemStack(Vars.content.item(i), values[i]));",
+          "rule": "The ItemStack Seq as an Array of Dictionaries (ItemSeq.java:50-56, `if(values[i] != 0) out.add(new ItemStack(Vars.content.item(i), values[i]));`): one {\"item\": name, \"amount\": int} Dictionary per nonzero amount, in id order -- zero amounts produce no stack.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_to_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqToSeqProof",
+      "rule": "Source-backed ItemSeq.toSeq() state from ItemSeq.java."
+    },
+    "source_item_seq_to_array_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_to_array_state",
+      "source_slice": "N2623",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_to_array_state"
+          ]
+        },
+        "item_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "                result[index ++] = new ItemStack(Vars.content.item(i), values[i]);",
+          "rule": "The item names by id (ItemSeq.java:67, `result[index ++] = new ItemStack(Vars.content.item(i), values[i]);`): item_names[i] is the precomputed name of Vars.content.item(i) -- the live Item is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_to_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqToArrayProof",
+      "rule": "Source-backed ItemSeq.toArray() state from ItemSeq.java."
+    },
+    "source_item_seq_to_array_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_to_array_state",
+      "source_slice": "N2623",
+      "keys": {
+        "array": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "                result[index ++] = new ItemStack(Vars.content.item(i), values[i]);",
+          "rule": "The ItemStack array as an Array of Dictionaries (ItemSeq.java:58-71, `result[index ++] = new ItemStack(Vars.content.item(i), values[i]);`): one {\"item\": name, \"amount\": int} Dictionary per nonzero amount, in id order -- zero amounts produce no stack.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_to_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqToArrayProof",
+      "rule": "Source-backed ItemSeq.toArray() state from ItemSeq.java."
+    },
+    "source_item_seq_has_seq_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_has_seq_state",
+      "source_slice": "N2623",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The held per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_has_seq_state"
+          ]
+        },
+        "other_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "            if(seq.values[i] > values[i]){",
+          "rule": "The requested per-item amounts by item id (ItemSeq.java:85, `if(seq.values[i] > values[i]){`): the `seq.values` of the argument ItemSeq, by the same item ids -- the live argument ItemSeq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_has_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqHasSeqProof",
+      "rule": "Source-backed ItemSeq.has(ItemSeq) state from ItemSeq.java."
+    },
+    "source_item_seq_has_seq_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_has_seq_state",
+      "source_slice": "N2623",
+      "keys": {
+        "has": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        return true;",
+          "rule": "Whether every requested amount is covered (ItemSeq.java:83-90, `return true;` after the loop): true only when no requested amount exceeds the held amount -- holding exactly the requested amount passes (the comparison is >, not >=).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_has_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqHasSeqProof",
+      "rule": "Source-backed ItemSeq.has(ItemSeq) state from ItemSeq.java."
     }
   },
   "version": 1

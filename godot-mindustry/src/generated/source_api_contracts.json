@@ -93961,6 +93961,201 @@
       ],
       "runtime_proof": "/root/C08TypeIOReadMarkerControlProof",
       "rule": "Source-backed TypeIO.readMarkerControl(Reads) state from TypeIO.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_copy_state": {
+      "status": "active",
+      "source_slice": "N2623",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.copy()",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_copy_state_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_copy_state_input.total"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy"
+      ],
+      "tests": [
+        "test_c08_item_seq_copy_registration",
+        "test_all_c08_item_seq_copy_input_evidence_is_exact",
+        "test_item_seq_copy_state",
+        "test_reference_graph_and_actual_c08_item_seq_copy"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCopyProof",
+      "rule": "Source-backed ItemSeq.copy() state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_to_seq_state": {
+      "status": "active",
+      "source_slice": "N2623",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.toSeq()",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_to_seq_state_input.values"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_to_seq_state_input.item_names"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "seq"
+      ],
+      "tests": [
+        "test_c08_item_seq_to_seq_registration",
+        "test_all_c08_item_seq_to_seq_input_evidence_is_exact",
+        "test_item_seq_to_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqToSeqProof",
+      "rule": "Source-backed ItemSeq.toSeq() state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_to_array_state": {
+      "status": "active",
+      "source_slice": "N2623",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.toArray()",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_to_array_state_input.values"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_to_array_state_input.item_names"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "array"
+      ],
+      "tests": [
+        "test_c08_item_seq_to_array_registration",
+        "test_all_c08_item_seq_to_array_input_evidence_is_exact",
+        "test_item_seq_to_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_array"
+      ],
+      "runtime_proof": "/root/C08ItemSeqToArrayProof",
+      "rule": "Source-backed ItemSeq.toArray() state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_has_seq_state": {
+      "status": "active",
+      "source_slice": "N2623",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.has(ItemSeq)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_seq_state_input.values"
+        },
+        {
+          "name": "other_values",
+          "type": "Array",
+          "schema": "source_item_seq_has_seq_state_input.other_values"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has"
+      ],
+      "tests": [
+        "test_c08_item_seq_has_seq_registration",
+        "test_all_c08_item_seq_has_seq_input_evidence_is_exact",
+        "test_item_seq_has_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasSeqProof",
+      "rule": "Source-backed ItemSeq.has(ItemSeq) state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_copy_state; SourceContentRegistryRuntimeState.source_item_seq_to_seq_state; SourceContentRegistryRuntimeState.source_item_seq_to_array_state; SourceContentRegistryRuntimeState.source_item_seq_has_seq_state": {
+      "status": "active",
+      "source_slice": "N2623",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.copy(); ItemSeq.toSeq(); ItemSeq.toArray(); ItemSeq.has(ItemSeq)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_copy_state_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_copy_state_input.total"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_to_seq_state_input.values"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_to_seq_state_input.item_names"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_to_array_state_input.values"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_to_array_state_input.item_names"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_seq_state_input.values"
+        },
+        {
+          "name": "other_values",
+          "type": "Array",
+          "schema": "source_item_seq_has_seq_state_input.other_values"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy",
+        "seq",
+        "array",
+        "has"
+      ],
+      "tests": [
+        "test_c08_item_seq_copy_registration",
+        "test_all_c08_item_seq_copy_input_evidence_is_exact",
+        "test_item_seq_copy_state",
+        "test_reference_graph_and_actual_c08_item_seq_copy",
+        "test_c08_item_seq_to_seq_registration",
+        "test_all_c08_item_seq_to_seq_input_evidence_is_exact",
+        "test_item_seq_to_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_seq",
+        "test_c08_item_seq_to_array_registration",
+        "test_all_c08_item_seq_to_array_input_evidence_is_exact",
+        "test_item_seq_to_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_array",
+        "test_c08_item_seq_has_seq_registration",
+        "test_all_c08_item_seq_has_seq_input_evidence_is_exact",
+        "test_item_seq_has_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCopyProof; /root/C08ItemSeqToSeqProof; /root/C08ItemSeqToArrayProof; /root/C08ItemSeqHasSeqProof",
+      "rule": "Source-backed ItemSeq.copy()/ItemSeq.toSeq()/ItemSeq.toArray()/ItemSeq.has(ItemSeq) state from ItemSeq.java (N2623 bundled)."
     }
   },
   "policy": {

@@ -1071,6 +1071,46 @@
       ],
       "runtime_proof": "/root/C08GenerateFilterSimpleNameProof; /root/C08GenerateFilterNameProof; /root/C08WorldFilterContextProof; /root/C08WorldMakeSectorContextProof; /root/C08TechTreeContextProof; /root/C08UnlockableContentGetLogicIdProof; /root/C08PlanetGetSectorProof; /root/C08UIGetIconProof; /root/C08UIGetIconStringProof; /root/C08MirrorFilterLeftProof; /root/C08MapGetHightScoreProof"
     },
+    "N2623": {
+      "canonical_ledger": "source_slice_ledger.N2623",
+      "status": "done",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.copy(); ItemSeq.toSeq(); ItemSeq.toArray(); ItemSeq.has(ItemSeq)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_copy_state; SourceContentRegistryRuntimeState.source_item_seq_to_seq_state; SourceContentRegistryRuntimeState.source_item_seq_to_array_state; SourceContentRegistryRuntimeState.source_item_seq_has_seq_state",
+      "source_symbols": [
+        "source_item_seq_copy_state_input.values",
+        "source_item_seq_copy_state_input.total",
+        "source_item_seq_copy_state_result.copy",
+        "source_item_seq_to_seq_state_input.values",
+        "source_item_seq_to_seq_state_input.item_names",
+        "source_item_seq_to_seq_state_result.seq",
+        "source_item_seq_to_array_state_input.values",
+        "source_item_seq_to_array_state_input.item_names",
+        "source_item_seq_to_array_state_result.array",
+        "source_item_seq_has_seq_state_input.values",
+        "source_item_seq_has_seq_state_input.other_values",
+        "source_item_seq_has_seq_state_result.has"
+      ],
+      "tests": [
+        "test_c08_item_seq_copy_registration",
+        "test_all_c08_item_seq_copy_input_evidence_is_exact",
+        "test_item_seq_copy_state",
+        "test_reference_graph_and_actual_c08_item_seq_copy",
+        "test_c08_item_seq_to_seq_registration",
+        "test_all_c08_item_seq_to_seq_input_evidence_is_exact",
+        "test_item_seq_to_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_seq",
+        "test_c08_item_seq_to_array_registration",
+        "test_all_c08_item_seq_to_array_input_evidence_is_exact",
+        "test_item_seq_to_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_array",
+        "test_c08_item_seq_has_seq_registration",
+        "test_all_c08_item_seq_has_seq_input_evidence_is_exact",
+        "test_item_seq_has_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCopyProof; /root/C08ItemSeqToSeqProof; /root/C08ItemSeqToArrayProof; /root/C08ItemSeqHasSeqProof"
+    },
     "N779": {
       "canonical_ledger": "source_slice_ledger.N779",
       "status": "done",

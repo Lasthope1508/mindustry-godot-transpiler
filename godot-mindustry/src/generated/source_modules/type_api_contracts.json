@@ -2886,6 +2886,82 @@
       "rule": "Source-backed Item.isHidden() state from Item.java.; Source-backed Liquid.isHidden() state from Liquid.java.; Source-backed StatusEffect.isHidden() state from StatusEffect.java.; Source-backed UnitType.isHidden() state from UnitType.java.; Source-backed Weather.isHidden() state from Weather.java.; Source-backed SectorPreset.isHidden() state from SectorPreset.java.; Source-backed Planet.isHidden() state from Planet.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_item_seq_copy_state; SourceContentRegistryRuntimeState.source_item_seq_to_seq_state; SourceContentRegistryRuntimeState.source_item_seq_to_array_state; SourceContentRegistryRuntimeState.source_item_seq_has_seq_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_seq_copy_state; SourceContentRegistryRuntimeState.source_item_seq_to_seq_state; SourceContentRegistryRuntimeState.source_item_seq_to_array_state; SourceContentRegistryRuntimeState.source_item_seq_has_seq_state",
+      "status": "active",
+      "source_slice": "N2623",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.copy(); ItemSeq.toSeq(); ItemSeq.toArray(); ItemSeq.has(ItemSeq)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_copy_state_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_copy_state_input.total"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_to_seq_state_input.values"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_to_seq_state_input.item_names"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_to_array_state_input.values"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_to_array_state_input.item_names"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_seq_state_input.values"
+        },
+        {
+          "name": "other_values",
+          "type": "Array",
+          "schema": "source_item_seq_has_seq_state_input.other_values"
+        }
+      ],
+      "return_keys": [
+        "copy",
+        "seq",
+        "array",
+        "has"
+      ],
+      "tests": [
+        "test_c08_item_seq_copy_registration",
+        "test_all_c08_item_seq_copy_input_evidence_is_exact",
+        "test_item_seq_copy_state",
+        "test_reference_graph_and_actual_c08_item_seq_copy",
+        "test_c08_item_seq_to_seq_registration",
+        "test_all_c08_item_seq_to_seq_input_evidence_is_exact",
+        "test_item_seq_to_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_seq",
+        "test_c08_item_seq_to_array_registration",
+        "test_all_c08_item_seq_to_array_input_evidence_is_exact",
+        "test_item_seq_to_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_array",
+        "test_c08_item_seq_has_seq_registration",
+        "test_all_c08_item_seq_has_seq_input_evidence_is_exact",
+        "test_item_seq_has_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCopyProof; /root/C08ItemSeqToSeqProof; /root/C08ItemSeqToArrayProof; /root/C08ItemSeqHasSeqProof",
+      "rule": "Source-backed ItemSeq.copy()/ItemSeq.toSeq()/ItemSeq.toArray()/ItemSeq.has(ItemSeq) state from ItemSeq.java (N2623 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_item_stack_copy_state; SourceContentRegistryRuntimeState.source_item_stack_equals_state; SourceContentRegistryRuntimeState.source_liquid_stack_copy_state; SourceContentRegistryRuntimeState.source_liquid_stack_equals_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_stack_copy_state; SourceContentRegistryRuntimeState.source_item_stack_equals_state; SourceContentRegistryRuntimeState.source_liquid_stack_copy_state; SourceContentRegistryRuntimeState.source_liquid_stack_equals_state",
       "status": "active",

@@ -207898,6 +207898,198 @@
         "test_reference_graph_and_actual_c08_type_io_read_marker_control"
       ],
       "runtime_proof": "/root/C08TypeIOReadMarkerControlProof"
+    },
+    "source_item_seq_copy_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_copy_state",
+      "godot_symbol": "source_item_seq_copy_state_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.copy()",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_copy_registration",
+        "test_all_c08_item_seq_copy_input_evidence_is_exact",
+        "test_item_seq_copy_state",
+        "test_reference_graph_and_actual_c08_item_seq_copy"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCopyProof"
+    },
+    "source_item_seq_copy_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_copy_state",
+      "godot_symbol": "source_item_seq_copy_state_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.copy()",
+      "java_expr": "    public int total;",
+      "rule": "The held total (ItemSeq.java:15, `public int total;`): the sum of the held amounts, carried over into the copy unchanged.",
+      "tests": [
+        "test_c08_item_seq_copy_registration",
+        "test_all_c08_item_seq_copy_input_evidence_is_exact",
+        "test_item_seq_copy_state",
+        "test_reference_graph_and_actual_c08_item_seq_copy"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCopyProof"
+    },
+    "source_item_seq_copy_state_result.copy": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_copy_state",
+      "godot_symbol": "source_item_seq_copy_state_result.copy",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.copy()",
+      "java_expr": "        System.arraycopy(values, 0, out.values, 0, values.length);",
+      "rule": "The copied ItemSeq frame model (ItemSeq.java:30-35, `System.arraycopy(values, 0, out.values, 0, values.length);`): a Dictionary {\"values\": duplicated Array, \"total\": total} -- an independent copy, not an alias of the source.",
+      "tests": [
+        "test_c08_item_seq_copy_registration",
+        "test_all_c08_item_seq_copy_input_evidence_is_exact",
+        "test_item_seq_copy_state",
+        "test_reference_graph_and_actual_c08_item_seq_copy"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCopyProof"
+    },
+    "source_item_seq_to_seq_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_to_seq_state",
+      "godot_symbol": "source_item_seq_to_seq_state_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.toSeq()",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_to_seq_registration",
+        "test_all_c08_item_seq_to_seq_input_evidence_is_exact",
+        "test_item_seq_to_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqToSeqProof"
+    },
+    "source_item_seq_to_seq_state_input.item_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_to_seq_state",
+      "godot_symbol": "source_item_seq_to_seq_state_input.item_names",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.toSeq()",
+      "java_expr": "        if(values[i] != 0) out.add(new ItemStack(Vars.content.item(i), values[i]));",
+      "rule": "The item names by id (ItemSeq.java:53, `new ItemStack(Vars.content.item(i), values[i])`): item_names[i] is the precomputed name of Vars.content.item(i) -- the live Item is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_to_seq_registration",
+        "test_all_c08_item_seq_to_seq_input_evidence_is_exact",
+        "test_item_seq_to_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqToSeqProof"
+    },
+    "source_item_seq_to_seq_state_result.seq": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_to_seq_state",
+      "godot_symbol": "source_item_seq_to_seq_state_result.seq",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.toSeq()",
+      "java_expr": "        if(values[i] != 0) out.add(new ItemStack(Vars.content.item(i), values[i]));",
+      "rule": "The ItemStack Seq as an Array of Dictionaries (ItemSeq.java:50-56, `if(values[i] != 0) out.add(new ItemStack(Vars.content.item(i), values[i]));`): one {\"item\": name, \"amount\": int} Dictionary per nonzero amount, in id order -- zero amounts produce no stack.",
+      "tests": [
+        "test_c08_item_seq_to_seq_registration",
+        "test_all_c08_item_seq_to_seq_input_evidence_is_exact",
+        "test_item_seq_to_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqToSeqProof"
+    },
+    "source_item_seq_to_array_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_to_array_state",
+      "godot_symbol": "source_item_seq_to_array_state_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.toArray()",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_to_array_registration",
+        "test_all_c08_item_seq_to_array_input_evidence_is_exact",
+        "test_item_seq_to_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_array"
+      ],
+      "runtime_proof": "/root/C08ItemSeqToArrayProof"
+    },
+    "source_item_seq_to_array_state_input.item_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_to_array_state",
+      "godot_symbol": "source_item_seq_to_array_state_input.item_names",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.toArray()",
+      "java_expr": "                result[index ++] = new ItemStack(Vars.content.item(i), values[i]);",
+      "rule": "The item names by id (ItemSeq.java:67, `result[index ++] = new ItemStack(Vars.content.item(i), values[i]);`): item_names[i] is the precomputed name of Vars.content.item(i) -- the live Item is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_to_array_registration",
+        "test_all_c08_item_seq_to_array_input_evidence_is_exact",
+        "test_item_seq_to_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_array"
+      ],
+      "runtime_proof": "/root/C08ItemSeqToArrayProof"
+    },
+    "source_item_seq_to_array_state_result.array": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_to_array_state",
+      "godot_symbol": "source_item_seq_to_array_state_result.array",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.toArray()",
+      "java_expr": "                result[index ++] = new ItemStack(Vars.content.item(i), values[i]);",
+      "rule": "The ItemStack array as an Array of Dictionaries (ItemSeq.java:58-71, `result[index ++] = new ItemStack(Vars.content.item(i), values[i]);`): one {\"item\": name, \"amount\": int} Dictionary per nonzero amount, in id order -- zero amounts produce no stack.",
+      "tests": [
+        "test_c08_item_seq_to_array_registration",
+        "test_all_c08_item_seq_to_array_input_evidence_is_exact",
+        "test_item_seq_to_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_array"
+      ],
+      "runtime_proof": "/root/C08ItemSeqToArrayProof"
+    },
+    "source_item_seq_has_seq_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_seq_state",
+      "godot_symbol": "source_item_seq_has_seq_state_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(ItemSeq)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The held per-item amounts by item id (ItemSeq.java:14, `protected final int[] values = new int[Vars.content.items().size];`): an Array indexed by item id, the frame model of the int[] -- the live ItemSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_has_seq_registration",
+        "test_all_c08_item_seq_has_seq_input_evidence_is_exact",
+        "test_item_seq_has_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasSeqProof"
+    },
+    "source_item_seq_has_seq_state_input.other_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_seq_state",
+      "godot_symbol": "source_item_seq_has_seq_state_input.other_values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(ItemSeq)",
+      "java_expr": "            if(seq.values[i] > values[i]){",
+      "rule": "The requested per-item amounts by item id (ItemSeq.java:85, `if(seq.values[i] > values[i]){`): the `seq.values` of the argument ItemSeq, by the same item ids -- the live argument ItemSeq is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_has_seq_registration",
+        "test_all_c08_item_seq_has_seq_input_evidence_is_exact",
+        "test_item_seq_has_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasSeqProof"
+    },
+    "source_item_seq_has_seq_state_result.has": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_has_seq_state",
+      "godot_symbol": "source_item_seq_has_seq_state_result.has",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.has(ItemSeq)",
+      "java_expr": "        return true;",
+      "rule": "Whether every requested amount is covered (ItemSeq.java:83-90, `return true;` after the loop): true only when no requested amount exceeds the held amount -- holding exactly the requested amount passes (the comparison is >, not >=).",
+      "tests": [
+        "test_c08_item_seq_has_seq_registration",
+        "test_all_c08_item_seq_has_seq_input_evidence_is_exact",
+        "test_item_seq_has_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqHasSeqProof"
     }
   },
   "version": 1

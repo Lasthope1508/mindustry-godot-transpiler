@@ -951,6 +951,75 @@ static func source_payload_seq_contains_block_state(payloads: Dictionary, block_
 static func source_payload_seq_contains_stack_state(payloads: Dictionary, stack: Dictionary) -> Dictionary:
 	return {"contains": source_payload_seq_get_state(payloads, str(stack.get("item", "")))["amount"] >= int(stack.get("amount", 0))}
 
+# ItemSeq.copy() (N2623, ItemSeq.java:30-35):
+#     public ItemSeq copy(){
+#         ItemSeq out = new ItemSeq();
+#         out.total = total;
+#         System.arraycopy(values, 0, out.values, 0, values.length);
+#         return out;
+#     }
+# A pure copy of the frame model: the values Array is duplicated and
+# the total carried over -- the copy is independent of the source
+# (mutation of one never touches the other, the N2585 precedent).
+# First of the four N2623 bundled methods, in Java order
+# copy (30) -> toSeq (50).
+# TRAP (duplicate, not alias): Array.duplicate() copies the slots, so
+# mutating the copy's values never touches the source -- the proof
+# pins mutation independence.
+static func source_item_seq_copy_state(values: Array, total: int) -> Dictionary:
+	return {"copy": {"values": values.duplicate(), "total": total}}
+
+# ItemSeq.toSeq() (N2623, ItemSeq.java:50-56):
+#     public Seq<ItemStack> toSeq(){
+#         Seq<ItemStack> out = new Seq<>();
+#         for(int i = 0; i < values.length; i++){
+#             if(values[i] != 0) out.add(new ItemStack(Vars.content.item(i), values[i]));
+#         }
+#         return out;
+#     }
+# A pure filter of the frame model: only items with a nonzero amount
+# become ItemStack Dictionaries (the N2585 stack model: item name +
+# amount int), in id order -- the item name is the precomputed
+# item_names[i] for Vars.content.item(i). Second of the four N2623
+# bundled methods, in Java order toSeq (50) -> toArray (58).
+# TRAP (zero skipped, not kept): an item with amount 0 produces no
+# stack at all -- the proof pins the skipped slot and the order.
+static func source_item_seq_to_seq_state(values: Array, item_names: Array) -> Dictionary:
+	var seq: Array = []
+	for i in range(values.size()):
+		if values[i] != 0:
+			seq.append({"item": item_names[i], "amount": values[i]})
+	return {"seq": seq}
+
+# ItemSeq.toArray() (N2623, ItemSeq.java:58-71):
+#     public ItemStack[] toArray(){
+#         int count = 0;
+#         for(int value : values){
+#             if(value != 0) count++;
+#         }
+#         ItemStack[] result = new ItemStack[count];
+#         int index = 0;
+#         for(int i = 0; i < values.length; i++){
+#             if(values[i] != 0){
+#                 result[index ++] = new ItemStack(Vars.content.item(i), values[i]);
+#             }
+#         }
+#         return result;
+#     }
+# A pure filter of the frame model: the same shape as toSeq (the GD
+# frame does not distinguish Seq from a plain array), under the
+# "array" key -- a separate Java method, so a separate register
+# script and GD function. Third of the four N2623 bundled methods,
+# in Java order toArray (58) -> has (79).
+# TRAP (same filter, different key): the result is identical to toSeq
+# but keyed "array" -- the proof pins the key, not just the stacks.
+static func source_item_seq_to_array_state(values: Array, item_names: Array) -> Dictionary:
+	var array: Array = []
+	for i in range(values.size()):
+		if values[i] != 0:
+			array.append({"item": item_names[i], "amount": values[i]})
+	return {"array": array}
+
 # ItemSeq.has(Item) (N2609, ItemSeq.java:79-81):
 #     public boolean has(Item item){
 #         return values[item.id] > 0;
@@ -962,6 +1031,30 @@ static func source_payload_seq_contains_stack_state(payloads: Dictionary, stack:
 # out-of-range id too.
 static func source_item_seq_has_state(values: Array, item_id: int) -> Dictionary:
 	return {"has": values[item_id] > 0}
+
+# ItemSeq.has(ItemSeq) (N2623, ItemSeq.java:83-90):
+#     public boolean has(ItemSeq seq){
+#         for(int i = 0; i < values.length; i++){
+#             if(seq.values[i] > values[i]){
+#                 return false;
+#             }
+#         }
+#         return true;
+#     }
+# A pure Array comparison: every requested amount must be covered by
+# the held amount -- one excess fails the whole check. Fourth of the
+# four N2623 bundled methods, in Java order has (83) -> has (92).
+# TRAP (>, not >=): holding exactly the requested amount passes --
+# the proof pins the exact-amount boundary. TRAP (same length): the
+# frame assumes both arrays are sized by the number of items, as
+# Java sizes both by Vars.content.items() -- a shorter other_values
+# would index out of range, exactly as Java would on a mismatched
+# ItemSeq.
+static func source_item_seq_has_seq_state(values: Array, other_values: Array) -> Dictionary:
+	for i in range(values.size()):
+		if other_values[i] > values[i]:
+			return {"has": false}
+	return {"has": true}
 
 # ItemSeq.has(Item, int) (N2609, ItemSeq.java:92-94):
 #     public boolean has(Item item, int amount){
