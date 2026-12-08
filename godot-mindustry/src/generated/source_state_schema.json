@@ -275203,6 +275203,520 @@
       },
       "runtime_proof": "/root/C08TypeIOReadTraceInfoProof",
       "rule": "Source-backed TypeIO.readTraceInfo(Reads) state from TypeIO.java."
+    },
+    "source_renderer_is_cutscene_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_is_cutscene_state",
+      "source_slice": "N2612",
+      "keys": {
+        "land_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return landTime > 0;",
+          "rule": "The Renderer landTime field value the frame read (Renderer.java:257-258): the cutscene is playing exactly while this is positive.",
+          "used_by": [
+            "SourceRendererState.source_renderer_is_cutscene_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererIsCutsceneProof",
+      "rule": "Source-backed Renderer.isCutscene() state from Renderer.java."
+    },
+    "source_renderer_is_cutscene_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_is_cutscene_state",
+      "source_slice": "N2612",
+      "keys": {
+        "is_cutscene": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return landTime > 0;",
+          "rule": "Whether a launch/land cutscene is playing (Renderer.java:258, `return landTime > 0;`): a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceRendererState.source_renderer_is_cutscene_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererIsCutsceneProof",
+      "rule": "Source-backed Renderer.isCutscene() state from Renderer.java."
+    },
+    "source_renderer_land_scale_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_land_scale_state",
+      "source_slice": "N2612",
+      "keys": {
+        "land_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return landTime > 0 ? camerascale : 1f;",
+          "rule": "The Renderer landTime field value the frame read (Renderer.java:261-262): selects which branch of the ternary applies.",
+          "used_by": [
+            "SourceRendererState.source_renderer_land_scale_state"
+          ]
+        },
+        "camera_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return landTime > 0 ? camerascale : 1f;",
+          "rule": "The Renderer camerascale field value the frame read (Renderer.java:262): the result while a cutscene is playing.",
+          "used_by": [
+            "SourceRendererState.source_renderer_land_scale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererLandScaleProof",
+      "rule": "Source-backed Renderer.landScale() state from Renderer.java."
+    },
+    "source_renderer_land_scale_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_land_scale_state",
+      "source_slice": "N2612",
+      "keys": {
+        "land_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return landTime > 0 ? camerascale : 1f;",
+          "rule": "The landing scale factor (Renderer.java:262): camerascale while landTime > 0, otherwise the constant 1f.",
+          "used_by": [
+            "SourceRendererState.source_renderer_land_scale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererLandScaleProof",
+      "rule": "Source-backed Renderer.landScale() state from Renderer.java."
+    },
+    "source_renderer_get_display_scale_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_get_display_scale_state",
+      "source_slice": "N2612",
+      "keys": {
+        "camera_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return camerascale;",
+          "rule": "The Renderer camerascale field value the frame read (Renderer.java:517-518): returned untouched.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_display_scale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererGetDisplayScaleProof",
+      "rule": "Source-backed Renderer.getDisplayScale() state from Renderer.java."
+    },
+    "source_renderer_get_display_scale_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_get_display_scale_state",
+      "source_slice": "N2612",
+      "keys": {
+        "display_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return camerascale;",
+          "rule": "The display scale (Renderer.java:518, `return camerascale;`): the camerascale field itself, no clamping or rounding.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_display_scale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererGetDisplayScaleProof",
+      "rule": "Source-backed Renderer.getDisplayScale() state from Renderer.java."
+    },
+    "source_renderer_get_scale_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_get_scale_state",
+      "source_slice": "N2612",
+      "keys": {
+        "target_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return targetscale;",
+          "rule": "The Renderer targetscale field value the frame read (Renderer.java:531-532): returned untouched.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_scale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererGetScaleProof",
+      "rule": "Source-backed Renderer.getScale() state from Renderer.java."
+    },
+    "source_renderer_get_scale_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_get_scale_state",
+      "source_slice": "N2612",
+      "keys": {
+        "scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return targetscale;",
+          "rule": "The scale (Renderer.java:532, `return targetscale;`): the targetscale field itself -- the target the camera scale eases toward.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_scale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererGetScaleProof",
+      "rule": "Source-backed Renderer.getScale() state from Renderer.java."
+    },
+    "source_renderer_is_launching_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_is_launching_state",
+      "source_slice": "N2612",
+      "keys": {
+        "launching": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return launching;",
+          "rule": "The Renderer launching field value the frame read (Renderer.java:540-541): returned untouched as a real bool.",
+          "used_by": [
+            "SourceRendererState.source_renderer_is_launching_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererIsLaunchingProof",
+      "rule": "Source-backed Renderer.isLaunching() state from Renderer.java."
+    },
+    "source_renderer_is_launching_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_is_launching_state",
+      "source_slice": "N2612",
+      "keys": {
+        "is_launching": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return launching;",
+          "rule": "Whether a sector launch is in progress (Renderer.java:541, `return launching;`): a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceRendererState.source_renderer_is_launching_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererIsLaunchingProof",
+      "rule": "Source-backed Renderer.isLaunching() state from Renderer.java."
+    },
+    "source_renderer_get_land_time_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_get_land_time_state",
+      "source_slice": "N2612",
+      "keys": {
+        "land_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return landTime;",
+          "rule": "The Renderer landTime field value the frame read (Renderer.java:544-545): returned untouched.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_land_time_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererGetLandTimeProof",
+      "rule": "Source-backed Renderer.getLandTime() state from Renderer.java."
+    },
+    "source_renderer_get_land_time_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_get_land_time_state",
+      "source_slice": "N2612",
+      "keys": {
+        "land_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return landTime;",
+          "rule": "The remaining land/cutscene time (Renderer.java:545, `return landTime;`): the landTime field itself.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_land_time_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererGetLandTimeProof",
+      "rule": "Source-backed Renderer.getLandTime() state from Renderer.java."
+    },
+    "source_net_client_is_connecting_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_is_connecting_state",
+      "source_slice": "N2612",
+      "keys": {
+        "connecting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        return connecting;",
+          "rule": "The NetClient connecting field value the frame read (NetClient.java:675-676): returned untouched as a real bool.",
+          "used_by": [
+            "SourceNetState.source_net_client_is_connecting_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientIsConnectingProof",
+      "rule": "Source-backed NetClient.isConnecting() state from NetClient.java."
+    },
+    "source_net_client_is_connecting_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_is_connecting_state",
+      "source_slice": "N2612",
+      "keys": {
+        "is_connecting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        return connecting;",
+          "rule": "Whether the client is still connecting (NetClient.java:676, `return connecting;`): a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceNetState.source_net_client_is_connecting_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientIsConnectingProof",
+      "rule": "Source-backed NetClient.isConnecting() state from NetClient.java."
+    },
+    "source_net_client_get_ping_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_get_ping_state",
+      "source_slice": "N2612",
+      "keys": {
+        "ping": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        return (int)ping;",
+          "rule": "The NetClient ping field value the frame read (NetClient.java:679-680): a float in Java, narrowed by the body cast.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_ping_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientGetPingProof",
+      "rule": "Source-backed NetClient.getPing() state from NetClient.java."
+    },
+    "source_net_client_get_ping_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_get_ping_state",
+      "source_slice": "N2612",
+      "keys": {
+        "ping": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        return (int)ping;",
+          "rule": "The ping in milliseconds (NetClient.java:680, `return (int)ping;`): the Java (int) cast of the float field -- truncation toward zero, a real int (TYPE_INT).",
+          "used_by": [
+            "SourceNetState.source_net_client_get_ping_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientGetPingProof",
+      "rule": "Source-backed NetClient.getPing() state from NetClient.java."
+    },
+    "source_net_client_is_entity_used_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_is_entity_used_state",
+      "source_slice": "N2612",
+      "keys": {
+        "removed_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        return removed.contains(id);",
+          "rule": "The contents of the NetClient removed id set the frame read (NetClient.java:738-739): the ids removed this session, as an array of ints.",
+          "used_by": [
+            "SourceNetState.source_net_client_is_entity_used_state"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        return removed.contains(id);",
+          "rule": "The entity id argument (NetClient.java:738): the id whose membership is tested.",
+          "used_by": [
+            "SourceNetState.source_net_client_is_entity_used_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientIsEntityUsedProof",
+      "rule": "Source-backed NetClient.isEntityUsed(int) state from NetClient.java."
+    },
+    "source_net_client_is_entity_used_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_is_entity_used_state",
+      "source_slice": "N2612",
+      "keys": {
+        "is_used": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        return removed.contains(id);",
+          "rule": "Whether the id is in the removed set (NetClient.java:739, `return removed.contains(id);`): a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceNetState.source_net_client_is_entity_used_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientIsEntityUsedProof",
+      "rule": "Source-backed NetClient.isEntityUsed(int) state from NetClient.java."
+    },
+    "source_net_server_votes_required_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_votes_required_state",
+      "source_slice": "N2612",
+      "keys": {
+        "player_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return 2 + (Groups.player.size() > 4 ? 1 : 0);",
+          "rule": "The Groups.player.size() value the frame read (NetServer.java:515-516): the current player count on the server.",
+          "used_by": [
+            "SourceNetState.source_net_server_votes_required_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerVotesRequiredProof",
+      "rule": "Source-backed NetServer.votesRequired() state from NetServer.java."
+    },
+    "source_net_server_votes_required_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_votes_required_state",
+      "source_slice": "N2612",
+      "keys": {
+        "votes_required": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return 2 + (Groups.player.size() > 4 ? 1 : 0);",
+          "rule": "The votes required to pass a vote (NetServer.java:516): 2, plus 1 once the player count exceeds 4 -- a real int (TYPE_INT).",
+          "used_by": [
+            "SourceNetState.source_net_server_votes_required_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerVotesRequiredProof",
+      "rule": "Source-backed NetServer.votesRequired() state from NetServer.java."
+    },
+    "source_net_server_assign_team_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_assign_team_state",
+      "source_slice": "N2612",
+      "keys": {
+        "assigned_team": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return assigner.assign(current, Groups.player);",
+          "rule": "The team the TeamAssigner strategy returned, as the frame resolved it (NetServer.java:519-520): carried by team id, the Team id/ordinal model of the N-series Team slices.",
+          "used_by": [
+            "SourceNetState.source_net_server_assign_team_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerAssignTeamProof",
+      "rule": "Source-backed NetServer.assignTeam(Player) state from NetServer.java."
+    },
+    "source_net_server_assign_team_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_assign_team_state",
+      "source_slice": "N2612",
+      "keys": {
+        "team": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return assigner.assign(current, Groups.player);",
+          "rule": "The assigned team (NetServer.java:520): the assigner result itself, carried by its id -- no team object is constructed.",
+          "used_by": [
+            "SourceNetState.source_net_server_assign_team_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerAssignTeamProof",
+      "rule": "Source-backed NetServer.assignTeam(Player) state from NetServer.java."
+    },
+    "source_net_server_assign_team_iterable_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_assign_team_iterable_state",
+      "source_slice": "N2612",
+      "keys": {
+        "assigned_team": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return assigner.assign(current, players);",
+          "rule": "The team the TeamAssigner strategy returned for the given player iterable, as the frame resolved it (NetServer.java:523-524): carried by team id.",
+          "used_by": [
+            "SourceNetState.source_net_server_assign_team_iterable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerAssignTeamIterableProof",
+      "rule": "Source-backed NetServer.assignTeam(Player, Iterable) state from NetServer.java."
+    },
+    "source_net_server_assign_team_iterable_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_assign_team_iterable_state",
+      "source_slice": "N2612",
+      "keys": {
+        "team": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return assigner.assign(current, players);",
+          "rule": "The assigned team (NetServer.java:524): the assigner result itself, carried by its id -- no team object is constructed.",
+          "used_by": [
+            "SourceNetState.source_net_server_assign_team_iterable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerAssignTeamIterableProof",
+      "rule": "Source-backed NetServer.assignTeam(Player, Iterable) state from NetServer.java."
+    },
+    "source_net_server_invalid_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_invalid_state",
+      "source_slice": "N2612",
+      "keys": {
+        "f": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return Float.isInfinite(f) || Float.isNaN(f);",
+          "rule": "The float argument (NetServer.java:667-668): the value whose validity is tested.",
+          "used_by": [
+            "SourceNetState.source_net_server_invalid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerInvalidProof",
+      "rule": "Source-backed NetServer.invalid(float) state from NetServer.java."
+    },
+    "source_net_server_invalid_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_invalid_state",
+      "source_slice": "N2612",
+      "keys": {
+        "invalid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return Float.isInfinite(f) || Float.isNaN(f);",
+          "rule": "Whether the float is invalid (NetServer.java:668, `return Float.isInfinite(f) || Float.isNaN(f);`): true for +/-infinity and NaN -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceNetState.source_net_server_invalid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerInvalidProof",
+      "rule": "Source-backed NetServer.invalid(float) state from NetServer.java."
     }
   },
   "version": 1

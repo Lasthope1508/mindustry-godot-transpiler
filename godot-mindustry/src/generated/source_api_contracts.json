@@ -90616,6 +90616,341 @@
       ],
       "runtime_proof": "/root/C08TypeIOReadTraceInfoProof",
       "rule": "Source-backed TypeIO.readTraceInfo(Reads) state from TypeIO.java."
+    },
+    "SourceRendererState.source_renderer_is_cutscene_state": {
+      "status": "active",
+      "source_slice": "N2612",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.isCutscene()",
+      "params": [
+        {
+          "name": "land_time",
+          "type": "float",
+          "schema": "source_renderer_is_cutscene_state_input.land_time"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_cutscene"
+      ],
+      "tests": [
+        "test_c08_renderer_is_cutscene_registration",
+        "test_all_c08_renderer_is_cutscene_input_evidence_is_exact",
+        "test_renderer_is_cutscene_state",
+        "test_reference_graph_and_actual_c08_renderer_is_cutscene"
+      ],
+      "runtime_proof": "/root/C08RendererIsCutsceneProof",
+      "rule": "Source-backed Renderer.isCutscene() state from Renderer.java."
+    },
+    "SourceRendererState.source_renderer_land_scale_state": {
+      "status": "active",
+      "source_slice": "N2612",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.landScale()",
+      "params": [
+        {
+          "name": "land_time",
+          "type": "float",
+          "schema": "source_renderer_land_scale_state_input.land_time"
+        },
+        {
+          "name": "camera_scale",
+          "type": "float",
+          "schema": "source_renderer_land_scale_state_input.camera_scale"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "land_scale"
+      ],
+      "tests": [
+        "test_c08_renderer_land_scale_registration",
+        "test_all_c08_renderer_land_scale_input_evidence_is_exact",
+        "test_renderer_land_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_land_scale"
+      ],
+      "runtime_proof": "/root/C08RendererLandScaleProof",
+      "rule": "Source-backed Renderer.landScale() state from Renderer.java."
+    },
+    "SourceRendererState.source_renderer_get_display_scale_state": {
+      "status": "active",
+      "source_slice": "N2612",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.getDisplayScale()",
+      "params": [
+        {
+          "name": "camera_scale",
+          "type": "float",
+          "schema": "source_renderer_get_display_scale_state_input.camera_scale"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "display_scale"
+      ],
+      "tests": [
+        "test_c08_renderer_get_display_scale_registration",
+        "test_all_c08_renderer_get_display_scale_input_evidence_is_exact",
+        "test_renderer_get_display_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_get_display_scale"
+      ],
+      "runtime_proof": "/root/C08RendererGetDisplayScaleProof",
+      "rule": "Source-backed Renderer.getDisplayScale() state from Renderer.java."
+    },
+    "SourceRendererState.source_renderer_get_scale_state": {
+      "status": "active",
+      "source_slice": "N2612",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.getScale()",
+      "params": [
+        {
+          "name": "target_scale",
+          "type": "float",
+          "schema": "source_renderer_get_scale_state_input.target_scale"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "scale"
+      ],
+      "tests": [
+        "test_c08_renderer_get_scale_registration",
+        "test_all_c08_renderer_get_scale_input_evidence_is_exact",
+        "test_renderer_get_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_get_scale"
+      ],
+      "runtime_proof": "/root/C08RendererGetScaleProof",
+      "rule": "Source-backed Renderer.getScale() state from Renderer.java."
+    },
+    "SourceRendererState.source_renderer_is_launching_state": {
+      "status": "active",
+      "source_slice": "N2612",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.isLaunching()",
+      "params": [
+        {
+          "name": "launching",
+          "type": "bool",
+          "schema": "source_renderer_is_launching_state_input.launching"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_launching"
+      ],
+      "tests": [
+        "test_c08_renderer_is_launching_registration",
+        "test_all_c08_renderer_is_launching_input_evidence_is_exact",
+        "test_renderer_is_launching_state",
+        "test_reference_graph_and_actual_c08_renderer_is_launching"
+      ],
+      "runtime_proof": "/root/C08RendererIsLaunchingProof",
+      "rule": "Source-backed Renderer.isLaunching() state from Renderer.java."
+    },
+    "SourceRendererState.source_renderer_get_land_time_state": {
+      "status": "active",
+      "source_slice": "N2612",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.getLandTime()",
+      "params": [
+        {
+          "name": "land_time",
+          "type": "float",
+          "schema": "source_renderer_get_land_time_state_input.land_time"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "land_time"
+      ],
+      "tests": [
+        "test_c08_renderer_get_land_time_registration",
+        "test_all_c08_renderer_get_land_time_input_evidence_is_exact",
+        "test_renderer_get_land_time_state",
+        "test_reference_graph_and_actual_c08_renderer_get_land_time"
+      ],
+      "runtime_proof": "/root/C08RendererGetLandTimeProof",
+      "rule": "Source-backed Renderer.getLandTime() state from Renderer.java."
+    },
+    "SourceNetState.source_net_client_is_connecting_state": {
+      "status": "active",
+      "source_slice": "N2612",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.isConnecting()",
+      "params": [
+        {
+          "name": "connecting",
+          "type": "bool",
+          "schema": "source_net_client_is_connecting_state_input.connecting"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_connecting"
+      ],
+      "tests": [
+        "test_c08_net_client_is_connecting_registration",
+        "test_all_c08_net_client_is_connecting_input_evidence_is_exact",
+        "test_net_client_is_connecting_state",
+        "test_reference_graph_and_actual_c08_net_client_is_connecting"
+      ],
+      "runtime_proof": "/root/C08NetClientIsConnectingProof",
+      "rule": "Source-backed NetClient.isConnecting() state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_get_ping_state": {
+      "status": "active",
+      "source_slice": "N2612",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.getPing()",
+      "params": [
+        {
+          "name": "ping",
+          "type": "float",
+          "schema": "source_net_client_get_ping_state_input.ping"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ping"
+      ],
+      "tests": [
+        "test_c08_net_client_get_ping_registration",
+        "test_all_c08_net_client_get_ping_input_evidence_is_exact",
+        "test_net_client_get_ping_state",
+        "test_reference_graph_and_actual_c08_net_client_get_ping"
+      ],
+      "runtime_proof": "/root/C08NetClientGetPingProof",
+      "rule": "Source-backed NetClient.getPing() state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_is_entity_used_state": {
+      "status": "active",
+      "source_slice": "N2612",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.isEntityUsed(int)",
+      "params": [
+        {
+          "name": "removed_ids",
+          "type": "Array",
+          "schema": "source_net_client_is_entity_used_state_input.removed_ids"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_net_client_is_entity_used_state_input.id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_used"
+      ],
+      "tests": [
+        "test_c08_net_client_is_entity_used_registration",
+        "test_all_c08_net_client_is_entity_used_input_evidence_is_exact",
+        "test_net_client_is_entity_used_state",
+        "test_reference_graph_and_actual_c08_net_client_is_entity_used"
+      ],
+      "runtime_proof": "/root/C08NetClientIsEntityUsedProof",
+      "rule": "Source-backed NetClient.isEntityUsed(int) state from NetClient.java."
+    },
+    "SourceNetState.source_net_server_votes_required_state": {
+      "status": "active",
+      "source_slice": "N2612",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.votesRequired()",
+      "params": [
+        {
+          "name": "player_count",
+          "type": "int",
+          "schema": "source_net_server_votes_required_state_input.player_count"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "votes_required"
+      ],
+      "tests": [
+        "test_c08_net_server_votes_required_registration",
+        "test_all_c08_net_server_votes_required_input_evidence_is_exact",
+        "test_net_server_votes_required_state",
+        "test_reference_graph_and_actual_c08_net_server_votes_required"
+      ],
+      "runtime_proof": "/root/C08NetServerVotesRequiredProof",
+      "rule": "Source-backed NetServer.votesRequired() state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_assign_team_state": {
+      "status": "active",
+      "source_slice": "N2612",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.assignTeam(Player)",
+      "params": [
+        {
+          "name": "assigned_team",
+          "type": "int",
+          "schema": "source_net_server_assign_team_state_input.assigned_team"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "team"
+      ],
+      "tests": [
+        "test_c08_net_server_assign_team_registration",
+        "test_all_c08_net_server_assign_team_input_evidence_is_exact",
+        "test_net_server_assign_team_state",
+        "test_reference_graph_and_actual_c08_net_server_assign_team"
+      ],
+      "runtime_proof": "/root/C08NetServerAssignTeamProof",
+      "rule": "Source-backed NetServer.assignTeam(Player) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_assign_team_iterable_state": {
+      "status": "active",
+      "source_slice": "N2612",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.assignTeam(Player, Iterable)",
+      "params": [
+        {
+          "name": "assigned_team",
+          "type": "int",
+          "schema": "source_net_server_assign_team_iterable_state_input.assigned_team"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "team"
+      ],
+      "tests": [
+        "test_c08_net_server_assign_team_iterable_registration",
+        "test_all_c08_net_server_assign_team_iterable_input_evidence_is_exact",
+        "test_net_server_assign_team_iterable_state",
+        "test_reference_graph_and_actual_c08_net_server_assign_team_iterable"
+      ],
+      "runtime_proof": "/root/C08NetServerAssignTeamIterableProof",
+      "rule": "Source-backed NetServer.assignTeam(Player, Iterable) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_invalid_state": {
+      "status": "active",
+      "source_slice": "N2612",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.invalid(float)",
+      "params": [
+        {
+          "name": "f",
+          "type": "float",
+          "schema": "source_net_server_invalid_state_input.f"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "invalid"
+      ],
+      "tests": [
+        "test_c08_net_server_invalid_registration",
+        "test_all_c08_net_server_invalid_input_evidence_is_exact",
+        "test_net_server_invalid_state",
+        "test_reference_graph_and_actual_c08_net_server_invalid"
+      ],
+      "runtime_proof": "/root/C08NetServerInvalidProof",
+      "rule": "Source-backed NetServer.invalid(float) state from NetServer.java."
     }
   },
   "policy": {

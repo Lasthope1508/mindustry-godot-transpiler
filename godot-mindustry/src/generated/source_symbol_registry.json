@@ -203178,6 +203178,454 @@
         "test_reference_graph_and_actual_c08_type_io_read_trace_info"
       ],
       "runtime_proof": "/root/C08TypeIOReadTraceInfoProof"
+    },
+    "source_renderer_is_cutscene_state_input.land_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_is_cutscene_state",
+      "godot_symbol": "source_renderer_is_cutscene_state_input.land_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.isCutscene()",
+      "java_expr": "        return landTime > 0;",
+      "rule": "The Renderer landTime field value the frame read (Renderer.java:257-258): the cutscene is playing exactly while this is positive.",
+      "tests": [
+        "test_c08_renderer_is_cutscene_registration",
+        "test_all_c08_renderer_is_cutscene_input_evidence_is_exact",
+        "test_renderer_is_cutscene_state",
+        "test_reference_graph_and_actual_c08_renderer_is_cutscene"
+      ],
+      "runtime_proof": "/root/C08RendererIsCutsceneProof"
+    },
+    "source_renderer_is_cutscene_state_result.is_cutscene": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_is_cutscene_state",
+      "godot_symbol": "source_renderer_is_cutscene_state_result.is_cutscene",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.isCutscene()",
+      "java_expr": "        return landTime > 0;",
+      "rule": "Whether a launch/land cutscene is playing (Renderer.java:258, `return landTime > 0;`): a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_renderer_is_cutscene_registration",
+        "test_all_c08_renderer_is_cutscene_input_evidence_is_exact",
+        "test_renderer_is_cutscene_state",
+        "test_reference_graph_and_actual_c08_renderer_is_cutscene"
+      ],
+      "runtime_proof": "/root/C08RendererIsCutsceneProof"
+    },
+    "source_renderer_land_scale_state_input.land_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_land_scale_state",
+      "godot_symbol": "source_renderer_land_scale_state_input.land_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.landScale()",
+      "java_expr": "        return landTime > 0 ? camerascale : 1f;",
+      "rule": "The Renderer landTime field value the frame read (Renderer.java:261-262): selects which branch of the ternary applies.",
+      "tests": [
+        "test_c08_renderer_land_scale_registration",
+        "test_all_c08_renderer_land_scale_input_evidence_is_exact",
+        "test_renderer_land_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_land_scale"
+      ],
+      "runtime_proof": "/root/C08RendererLandScaleProof"
+    },
+    "source_renderer_land_scale_state_input.camera_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_land_scale_state",
+      "godot_symbol": "source_renderer_land_scale_state_input.camera_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.landScale()",
+      "java_expr": "        return landTime > 0 ? camerascale : 1f;",
+      "rule": "The Renderer camerascale field value the frame read (Renderer.java:262): the result while a cutscene is playing.",
+      "tests": [
+        "test_c08_renderer_land_scale_registration",
+        "test_all_c08_renderer_land_scale_input_evidence_is_exact",
+        "test_renderer_land_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_land_scale"
+      ],
+      "runtime_proof": "/root/C08RendererLandScaleProof"
+    },
+    "source_renderer_land_scale_state_result.land_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_land_scale_state",
+      "godot_symbol": "source_renderer_land_scale_state_result.land_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.landScale()",
+      "java_expr": "        return landTime > 0 ? camerascale : 1f;",
+      "rule": "The landing scale factor (Renderer.java:262): camerascale while landTime > 0, otherwise the constant 1f.",
+      "tests": [
+        "test_c08_renderer_land_scale_registration",
+        "test_all_c08_renderer_land_scale_input_evidence_is_exact",
+        "test_renderer_land_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_land_scale"
+      ],
+      "runtime_proof": "/root/C08RendererLandScaleProof"
+    },
+    "source_renderer_get_display_scale_state_input.camera_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_display_scale_state",
+      "godot_symbol": "source_renderer_get_display_scale_state_input.camera_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getDisplayScale()",
+      "java_expr": "        return camerascale;",
+      "rule": "The Renderer camerascale field value the frame read (Renderer.java:517-518): returned untouched.",
+      "tests": [
+        "test_c08_renderer_get_display_scale_registration",
+        "test_all_c08_renderer_get_display_scale_input_evidence_is_exact",
+        "test_renderer_get_display_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_get_display_scale"
+      ],
+      "runtime_proof": "/root/C08RendererGetDisplayScaleProof"
+    },
+    "source_renderer_get_display_scale_state_result.display_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_display_scale_state",
+      "godot_symbol": "source_renderer_get_display_scale_state_result.display_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getDisplayScale()",
+      "java_expr": "        return camerascale;",
+      "rule": "The display scale (Renderer.java:518, `return camerascale;`): the camerascale field itself, no clamping or rounding.",
+      "tests": [
+        "test_c08_renderer_get_display_scale_registration",
+        "test_all_c08_renderer_get_display_scale_input_evidence_is_exact",
+        "test_renderer_get_display_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_get_display_scale"
+      ],
+      "runtime_proof": "/root/C08RendererGetDisplayScaleProof"
+    },
+    "source_renderer_get_scale_state_input.target_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_scale_state",
+      "godot_symbol": "source_renderer_get_scale_state_input.target_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getScale()",
+      "java_expr": "        return targetscale;",
+      "rule": "The Renderer targetscale field value the frame read (Renderer.java:531-532): returned untouched.",
+      "tests": [
+        "test_c08_renderer_get_scale_registration",
+        "test_all_c08_renderer_get_scale_input_evidence_is_exact",
+        "test_renderer_get_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_get_scale"
+      ],
+      "runtime_proof": "/root/C08RendererGetScaleProof"
+    },
+    "source_renderer_get_scale_state_result.scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_scale_state",
+      "godot_symbol": "source_renderer_get_scale_state_result.scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getScale()",
+      "java_expr": "        return targetscale;",
+      "rule": "The scale (Renderer.java:532, `return targetscale;`): the targetscale field itself -- the target the camera scale eases toward.",
+      "tests": [
+        "test_c08_renderer_get_scale_registration",
+        "test_all_c08_renderer_get_scale_input_evidence_is_exact",
+        "test_renderer_get_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_get_scale"
+      ],
+      "runtime_proof": "/root/C08RendererGetScaleProof"
+    },
+    "source_renderer_is_launching_state_input.launching": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_is_launching_state",
+      "godot_symbol": "source_renderer_is_launching_state_input.launching",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.isLaunching()",
+      "java_expr": "        return launching;",
+      "rule": "The Renderer launching field value the frame read (Renderer.java:540-541): returned untouched as a real bool.",
+      "tests": [
+        "test_c08_renderer_is_launching_registration",
+        "test_all_c08_renderer_is_launching_input_evidence_is_exact",
+        "test_renderer_is_launching_state",
+        "test_reference_graph_and_actual_c08_renderer_is_launching"
+      ],
+      "runtime_proof": "/root/C08RendererIsLaunchingProof"
+    },
+    "source_renderer_is_launching_state_result.is_launching": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_is_launching_state",
+      "godot_symbol": "source_renderer_is_launching_state_result.is_launching",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.isLaunching()",
+      "java_expr": "        return launching;",
+      "rule": "Whether a sector launch is in progress (Renderer.java:541, `return launching;`): a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_renderer_is_launching_registration",
+        "test_all_c08_renderer_is_launching_input_evidence_is_exact",
+        "test_renderer_is_launching_state",
+        "test_reference_graph_and_actual_c08_renderer_is_launching"
+      ],
+      "runtime_proof": "/root/C08RendererIsLaunchingProof"
+    },
+    "source_renderer_get_land_time_state_input.land_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_land_time_state",
+      "godot_symbol": "source_renderer_get_land_time_state_input.land_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getLandTime()",
+      "java_expr": "        return landTime;",
+      "rule": "The Renderer landTime field value the frame read (Renderer.java:544-545): returned untouched.",
+      "tests": [
+        "test_c08_renderer_get_land_time_registration",
+        "test_all_c08_renderer_get_land_time_input_evidence_is_exact",
+        "test_renderer_get_land_time_state",
+        "test_reference_graph_and_actual_c08_renderer_get_land_time"
+      ],
+      "runtime_proof": "/root/C08RendererGetLandTimeProof"
+    },
+    "source_renderer_get_land_time_state_result.land_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_land_time_state",
+      "godot_symbol": "source_renderer_get_land_time_state_result.land_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getLandTime()",
+      "java_expr": "        return landTime;",
+      "rule": "The remaining land/cutscene time (Renderer.java:545, `return landTime;`): the landTime field itself.",
+      "tests": [
+        "test_c08_renderer_get_land_time_registration",
+        "test_all_c08_renderer_get_land_time_input_evidence_is_exact",
+        "test_renderer_get_land_time_state",
+        "test_reference_graph_and_actual_c08_renderer_get_land_time"
+      ],
+      "runtime_proof": "/root/C08RendererGetLandTimeProof"
+    },
+    "source_net_client_is_connecting_state_input.connecting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_is_connecting_state",
+      "godot_symbol": "source_net_client_is_connecting_state_input.connecting",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.isConnecting()",
+      "java_expr": "        return connecting;",
+      "rule": "The NetClient connecting field value the frame read (NetClient.java:675-676): returned untouched as a real bool.",
+      "tests": [
+        "test_c08_net_client_is_connecting_registration",
+        "test_all_c08_net_client_is_connecting_input_evidence_is_exact",
+        "test_net_client_is_connecting_state",
+        "test_reference_graph_and_actual_c08_net_client_is_connecting"
+      ],
+      "runtime_proof": "/root/C08NetClientIsConnectingProof"
+    },
+    "source_net_client_is_connecting_state_result.is_connecting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_is_connecting_state",
+      "godot_symbol": "source_net_client_is_connecting_state_result.is_connecting",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.isConnecting()",
+      "java_expr": "        return connecting;",
+      "rule": "Whether the client is still connecting (NetClient.java:676, `return connecting;`): a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_net_client_is_connecting_registration",
+        "test_all_c08_net_client_is_connecting_input_evidence_is_exact",
+        "test_net_client_is_connecting_state",
+        "test_reference_graph_and_actual_c08_net_client_is_connecting"
+      ],
+      "runtime_proof": "/root/C08NetClientIsConnectingProof"
+    },
+    "source_net_client_get_ping_state_input.ping": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_ping_state",
+      "godot_symbol": "source_net_client_get_ping_state_input.ping",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getPing()",
+      "java_expr": "        return (int)ping;",
+      "rule": "The NetClient ping field value the frame read (NetClient.java:679-680): a float in Java, narrowed by the body cast.",
+      "tests": [
+        "test_c08_net_client_get_ping_registration",
+        "test_all_c08_net_client_get_ping_input_evidence_is_exact",
+        "test_net_client_get_ping_state",
+        "test_reference_graph_and_actual_c08_net_client_get_ping"
+      ],
+      "runtime_proof": "/root/C08NetClientGetPingProof"
+    },
+    "source_net_client_get_ping_state_result.ping": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_ping_state",
+      "godot_symbol": "source_net_client_get_ping_state_result.ping",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getPing()",
+      "java_expr": "        return (int)ping;",
+      "rule": "The ping in milliseconds (NetClient.java:680, `return (int)ping;`): the Java (int) cast of the float field -- truncation toward zero, a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_net_client_get_ping_registration",
+        "test_all_c08_net_client_get_ping_input_evidence_is_exact",
+        "test_net_client_get_ping_state",
+        "test_reference_graph_and_actual_c08_net_client_get_ping"
+      ],
+      "runtime_proof": "/root/C08NetClientGetPingProof"
+    },
+    "source_net_client_is_entity_used_state_input.removed_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_is_entity_used_state",
+      "godot_symbol": "source_net_client_is_entity_used_state_input.removed_ids",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.isEntityUsed(int)",
+      "java_expr": "        return removed.contains(id);",
+      "rule": "The contents of the NetClient removed id set the frame read (NetClient.java:738-739): the ids removed this session, as an array of ints.",
+      "tests": [
+        "test_c08_net_client_is_entity_used_registration",
+        "test_all_c08_net_client_is_entity_used_input_evidence_is_exact",
+        "test_net_client_is_entity_used_state",
+        "test_reference_graph_and_actual_c08_net_client_is_entity_used"
+      ],
+      "runtime_proof": "/root/C08NetClientIsEntityUsedProof"
+    },
+    "source_net_client_is_entity_used_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_is_entity_used_state",
+      "godot_symbol": "source_net_client_is_entity_used_state_input.id",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.isEntityUsed(int)",
+      "java_expr": "        return removed.contains(id);",
+      "rule": "The entity id argument (NetClient.java:738): the id whose membership is tested.",
+      "tests": [
+        "test_c08_net_client_is_entity_used_registration",
+        "test_all_c08_net_client_is_entity_used_input_evidence_is_exact",
+        "test_net_client_is_entity_used_state",
+        "test_reference_graph_and_actual_c08_net_client_is_entity_used"
+      ],
+      "runtime_proof": "/root/C08NetClientIsEntityUsedProof"
+    },
+    "source_net_client_is_entity_used_state_result.is_used": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_is_entity_used_state",
+      "godot_symbol": "source_net_client_is_entity_used_state_result.is_used",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.isEntityUsed(int)",
+      "java_expr": "        return removed.contains(id);",
+      "rule": "Whether the id is in the removed set (NetClient.java:739, `return removed.contains(id);`): a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_net_client_is_entity_used_registration",
+        "test_all_c08_net_client_is_entity_used_input_evidence_is_exact",
+        "test_net_client_is_entity_used_state",
+        "test_reference_graph_and_actual_c08_net_client_is_entity_used"
+      ],
+      "runtime_proof": "/root/C08NetClientIsEntityUsedProof"
+    },
+    "source_net_server_votes_required_state_input.player_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_votes_required_state",
+      "godot_symbol": "source_net_server_votes_required_state_input.player_count",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.votesRequired()",
+      "java_expr": "        return 2 + (Groups.player.size() > 4 ? 1 : 0);",
+      "rule": "The Groups.player.size() value the frame read (NetServer.java:515-516): the current player count on the server.",
+      "tests": [
+        "test_c08_net_server_votes_required_registration",
+        "test_all_c08_net_server_votes_required_input_evidence_is_exact",
+        "test_net_server_votes_required_state",
+        "test_reference_graph_and_actual_c08_net_server_votes_required"
+      ],
+      "runtime_proof": "/root/C08NetServerVotesRequiredProof"
+    },
+    "source_net_server_votes_required_state_result.votes_required": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_votes_required_state",
+      "godot_symbol": "source_net_server_votes_required_state_result.votes_required",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.votesRequired()",
+      "java_expr": "        return 2 + (Groups.player.size() > 4 ? 1 : 0);",
+      "rule": "The votes required to pass a vote (NetServer.java:516): 2, plus 1 once the player count exceeds 4 -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_net_server_votes_required_registration",
+        "test_all_c08_net_server_votes_required_input_evidence_is_exact",
+        "test_net_server_votes_required_state",
+        "test_reference_graph_and_actual_c08_net_server_votes_required"
+      ],
+      "runtime_proof": "/root/C08NetServerVotesRequiredProof"
+    },
+    "source_net_server_assign_team_state_input.assigned_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_assign_team_state",
+      "godot_symbol": "source_net_server_assign_team_state_input.assigned_team",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.assignTeam(Player)",
+      "java_expr": "        return assigner.assign(current, Groups.player);",
+      "rule": "The team the TeamAssigner strategy returned, as the frame resolved it (NetServer.java:519-520): carried by team id, the Team id/ordinal model of the N-series Team slices.",
+      "tests": [
+        "test_c08_net_server_assign_team_registration",
+        "test_all_c08_net_server_assign_team_input_evidence_is_exact",
+        "test_net_server_assign_team_state",
+        "test_reference_graph_and_actual_c08_net_server_assign_team"
+      ],
+      "runtime_proof": "/root/C08NetServerAssignTeamProof"
+    },
+    "source_net_server_assign_team_state_result.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_assign_team_state",
+      "godot_symbol": "source_net_server_assign_team_state_result.team",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.assignTeam(Player)",
+      "java_expr": "        return assigner.assign(current, Groups.player);",
+      "rule": "The assigned team (NetServer.java:520): the assigner result itself, carried by its id -- no team object is constructed.",
+      "tests": [
+        "test_c08_net_server_assign_team_registration",
+        "test_all_c08_net_server_assign_team_input_evidence_is_exact",
+        "test_net_server_assign_team_state",
+        "test_reference_graph_and_actual_c08_net_server_assign_team"
+      ],
+      "runtime_proof": "/root/C08NetServerAssignTeamProof"
+    },
+    "source_net_server_assign_team_iterable_state_input.assigned_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_assign_team_iterable_state",
+      "godot_symbol": "source_net_server_assign_team_iterable_state_input.assigned_team",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.assignTeam(Player, Iterable)",
+      "java_expr": "        return assigner.assign(current, players);",
+      "rule": "The team the TeamAssigner strategy returned for the given player iterable, as the frame resolved it (NetServer.java:523-524): carried by team id.",
+      "tests": [
+        "test_c08_net_server_assign_team_iterable_registration",
+        "test_all_c08_net_server_assign_team_iterable_input_evidence_is_exact",
+        "test_net_server_assign_team_iterable_state",
+        "test_reference_graph_and_actual_c08_net_server_assign_team_iterable"
+      ],
+      "runtime_proof": "/root/C08NetServerAssignTeamIterableProof"
+    },
+    "source_net_server_assign_team_iterable_state_result.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_assign_team_iterable_state",
+      "godot_symbol": "source_net_server_assign_team_iterable_state_result.team",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.assignTeam(Player, Iterable)",
+      "java_expr": "        return assigner.assign(current, players);",
+      "rule": "The assigned team (NetServer.java:524): the assigner result itself, carried by its id -- no team object is constructed.",
+      "tests": [
+        "test_c08_net_server_assign_team_iterable_registration",
+        "test_all_c08_net_server_assign_team_iterable_input_evidence_is_exact",
+        "test_net_server_assign_team_iterable_state",
+        "test_reference_graph_and_actual_c08_net_server_assign_team_iterable"
+      ],
+      "runtime_proof": "/root/C08NetServerAssignTeamIterableProof"
+    },
+    "source_net_server_invalid_state_input.f": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_invalid_state",
+      "godot_symbol": "source_net_server_invalid_state_input.f",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.invalid(float)",
+      "java_expr": "        return Float.isInfinite(f) || Float.isNaN(f);",
+      "rule": "The float argument (NetServer.java:667-668): the value whose validity is tested.",
+      "tests": [
+        "test_c08_net_server_invalid_registration",
+        "test_all_c08_net_server_invalid_input_evidence_is_exact",
+        "test_net_server_invalid_state",
+        "test_reference_graph_and_actual_c08_net_server_invalid"
+      ],
+      "runtime_proof": "/root/C08NetServerInvalidProof"
+    },
+    "source_net_server_invalid_state_result.invalid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_invalid_state",
+      "godot_symbol": "source_net_server_invalid_state_result.invalid",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.invalid(float)",
+      "java_expr": "        return Float.isInfinite(f) || Float.isNaN(f);",
+      "rule": "Whether the float is invalid (NetServer.java:668, `return Float.isInfinite(f) || Float.isNaN(f);`): true for +/-infinity and NaN -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_net_server_invalid_registration",
+        "test_all_c08_net_server_invalid_input_evidence_is_exact",
+        "test_net_server_invalid_state",
+        "test_reference_graph_and_actual_c08_net_server_invalid"
+      ],
+      "runtime_proof": "/root/C08NetServerInvalidProof"
     }
   },
   "version": 1
