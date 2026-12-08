@@ -96795,6 +96795,341 @@
       ],
       "runtime_proof": "/root/C08SavesSaveSlotGetWaveProof",
       "rule": "Source-backed Saves.SaveSlot.getWave() state from core/src/mindustry/game/Saves.java."
+    },
+    "SourceSavesState.source_saves_get_last_sector_state": {
+      "status": "active",
+      "source_slice": "N2633",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.getLastSector()",
+      "params": [
+        {
+          "name": "last_sector_id",
+          "type": "Variant",
+          "schema": "source_saves_get_last_sector_input.last_sector_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "last_sector"
+      ],
+      "tests": [
+        "test_c08_saves_get_last_sector_registration",
+        "test_all_c08_saves_get_last_sector_input_evidence_is_exact",
+        "test_saves_get_last_sector_state",
+        "test_reference_graph_and_actual_c08_saves_get_last_sector"
+      ],
+      "runtime_proof": "/root/C08SavesGetLastSectorProof",
+      "rule": "Source-backed Saves.getLastSector() state from core/src/mindustry/game/Saves.java."
+    },
+    "SourceSavesState.source_saves_get_current_state": {
+      "status": "active",
+      "source_slice": "N2633",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.getCurrent()",
+      "params": [
+        {
+          "name": "current_id",
+          "type": "Variant",
+          "schema": "source_saves_get_current_input.current_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "current"
+      ],
+      "tests": [
+        "test_c08_saves_get_current_registration",
+        "test_all_c08_saves_get_current_input_evidence_is_exact",
+        "test_saves_get_current_state",
+        "test_reference_graph_and_actual_c08_saves_get_current"
+      ],
+      "runtime_proof": "/root/C08SavesGetCurrentProof",
+      "rule": "Source-backed Saves.getCurrent() state from core/src/mindustry/game/Saves.java."
+    },
+    "SourceSavesState.source_saves_get_total_playtime_state": {
+      "status": "active",
+      "source_slice": "N2633",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.getTotalPlaytime()",
+      "params": [
+        {
+          "name": "total_playtime",
+          "type": "int",
+          "schema": "source_saves_get_total_playtime_input.total_playtime"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "total_playtime"
+      ],
+      "tests": [
+        "test_c08_saves_get_total_playtime_registration",
+        "test_all_c08_saves_get_total_playtime_input_evidence_is_exact",
+        "test_saves_get_total_playtime_state",
+        "test_reference_graph_and_actual_c08_saves_get_total_playtime"
+      ],
+      "runtime_proof": "/root/C08SavesGetTotalPlaytimeProof",
+      "rule": "Source-backed Saves.getTotalPlaytime() state from core/src/mindustry/game/Saves.java."
+    },
+    "SourceSavesState.source_saves_is_saving_state": {
+      "status": "active",
+      "source_slice": "N2633",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.isSaving()",
+      "params": [
+        {
+          "name": "saving",
+          "type": "bool",
+          "schema": "source_saves_is_saving_input.saving"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_saving"
+      ],
+      "tests": [
+        "test_c08_saves_is_saving_registration",
+        "test_all_c08_saves_is_saving_input_evidence_is_exact",
+        "test_saves_is_saving_state",
+        "test_reference_graph_and_actual_c08_saves_is_saving"
+      ],
+      "runtime_proof": "/root/C08SavesIsSavingProof",
+      "rule": "Source-backed Saves.isSaving() state from core/src/mindustry/game/Saves.java."
+    },
+    "SourceSavesState.source_saves_get_sector_file_state": {
+      "status": "active",
+      "source_slice": "N2633",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.getSectorFile(Sector)",
+      "params": [
+        {
+          "name": "save_dir",
+          "type": "String",
+          "schema": "source_saves_get_sector_file_input.save_dir"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_saves_get_sector_file_input.planet_name"
+        },
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_saves_get_sector_file_input.sector_id"
+        },
+        {
+          "name": "extension",
+          "type": "String",
+          "schema": "source_saves_get_sector_file_input.extension"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "sector_file"
+      ],
+      "tests": [
+        "test_c08_saves_get_sector_file_registration",
+        "test_all_c08_saves_get_sector_file_input_evidence_is_exact",
+        "test_saves_get_sector_file_state",
+        "test_reference_graph_and_actual_c08_saves_get_sector_file"
+      ],
+      "runtime_proof": "/root/C08SavesGetSectorFileProof",
+      "rule": "Source-backed Saves.getSectorFile(Sector) state from core/src/mindustry/game/Saves.java."
+    },
+    "SourceSavesState.source_saves_get_save_slots_state": {
+      "status": "active",
+      "source_slice": "N2633",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.getSaveSlots()",
+      "params": [
+        {
+          "name": "save_slot_ids",
+          "type": "Array",
+          "schema": "source_saves_get_save_slots_input.save_slot_ids"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "save_slots"
+      ],
+      "tests": [
+        "test_c08_saves_get_save_slots_registration",
+        "test_all_c08_saves_get_save_slots_input_evidence_is_exact",
+        "test_saves_get_save_slots_state",
+        "test_reference_graph_and_actual_c08_saves_get_save_slots"
+      ],
+      "runtime_proof": "/root/C08SavesGetSaveSlotsProof",
+      "rule": "Source-backed Saves.getSaveSlots() state from core/src/mindustry/game/Saves.java."
+    },
+    "SourceSavesState.source_saves_save_slot_is_autosave_state": {
+      "status": "active",
+      "source_slice": "N2633",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.SaveSlot.isAutosave()",
+      "params": [
+        {
+          "name": "stored_present",
+          "type": "bool",
+          "schema": "source_saves_save_slot_is_autosave_input.stored_present"
+        },
+        {
+          "name": "stored_value",
+          "type": "bool",
+          "schema": "source_saves_save_slot_is_autosave_input.stored_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_autosave"
+      ],
+      "tests": [
+        "test_c08_saves_save_slot_is_autosave_registration",
+        "test_all_c08_saves_save_slot_is_autosave_input_evidence_is_exact",
+        "test_saves_save_slot_is_autosave_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_is_autosave"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotIsAutosaveProof",
+      "rule": "Source-backed Saves.SaveSlot.isAutosave() state from core/src/mindustry/game/Saves.java."
+    },
+    "SourceSavesState.source_saves_save_slot_is_being_played_state": {
+      "status": "active",
+      "source_slice": "N2633",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.SaveSlot.isBeingPlayed()",
+      "params": [
+        {
+          "name": "is_current",
+          "type": "bool",
+          "schema": "source_saves_save_slot_is_being_played_input.is_current"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_being_played"
+      ],
+      "tests": [
+        "test_c08_saves_save_slot_is_being_played_registration",
+        "test_all_c08_saves_save_slot_is_being_played_input_evidence_is_exact",
+        "test_saves_save_slot_is_being_played_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_is_being_played"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotIsBeingPlayedProof",
+      "rule": "Source-backed Saves.SaveSlot.isBeingPlayed() state from core/src/mindustry/game/Saves.java."
+    },
+    "SourceSavesState.source_saves_save_slot_has_external_assets_state": {
+      "status": "active",
+      "source_slice": "N2633",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.SaveSlot.hasExternalAssets()",
+      "params": [
+        {
+          "name": "has_external",
+          "type": "bool",
+          "schema": "source_saves_save_slot_has_external_assets_input.has_external"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_external_assets"
+      ],
+      "tests": [
+        "test_c08_saves_save_slot_has_external_assets_registration",
+        "test_all_c08_saves_save_slot_has_external_assets_input_evidence_is_exact",
+        "test_saves_save_slot_has_external_assets_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_has_external_assets"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotHasExternalAssetsProof",
+      "rule": "Source-backed Saves.SaveSlot.hasExternalAssets() state from core/src/mindustry/game/Saves.java."
+    },
+    "SourceUniverseState.source_universe_turn_state": {
+      "status": "active",
+      "source_slice": "N2633",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.turn()",
+      "params": [
+        {
+          "name": "turn",
+          "type": "int",
+          "schema": "source_universe_turn_input.turn"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "turn"
+      ],
+      "tests": [
+        "test_c08_universe_turn_registration",
+        "test_all_c08_universe_turn_input_evidence_is_exact",
+        "test_universe_turn_state",
+        "test_reference_graph_and_actual_c08_universe_turn"
+      ],
+      "runtime_proof": "/root/C08UniverseTurnProof",
+      "rule": "Source-backed Universe.turn() state from core/src/mindustry/game/Universe.java."
+    },
+    "SourceUniverseState.source_universe_seconds_mod_state": {
+      "status": "active",
+      "source_slice": "N2633",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.secondsMod(float, float)",
+      "params": [
+        {
+          "name": "seconds",
+          "type": "int",
+          "schema": "source_universe_seconds_mod_input.seconds"
+        },
+        {
+          "name": "mod",
+          "type": "float",
+          "schema": "source_universe_seconds_mod_input.mod"
+        },
+        {
+          "name": "scale",
+          "type": "float",
+          "schema": "source_universe_seconds_mod_input.scale"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "seconds_mod"
+      ],
+      "tests": [
+        "test_c08_universe_seconds_mod_registration",
+        "test_all_c08_universe_seconds_mod_input_evidence_is_exact",
+        "test_universe_seconds_mod_state",
+        "test_reference_graph_and_actual_c08_universe_seconds_mod"
+      ],
+      "runtime_proof": "/root/C08UniverseSecondsModProof",
+      "rule": "Source-backed Universe.secondsMod(float, float) state from core/src/mindustry/game/Universe.java."
+    },
+    "SourceUniverseState.source_universe_secondsf_state": {
+      "status": "active",
+      "source_slice": "N2633",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.secondsf()",
+      "params": [
+        {
+          "name": "seconds",
+          "type": "int",
+          "schema": "source_universe_secondsf_input.seconds"
+        },
+        {
+          "name": "second_counter",
+          "type": "float",
+          "schema": "source_universe_secondsf_input.second_counter"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "secondsf"
+      ],
+      "tests": [
+        "test_c08_universe_secondsf_registration",
+        "test_all_c08_universe_secondsf_input_evidence_is_exact",
+        "test_universe_secondsf_state",
+        "test_reference_graph_and_actual_c08_universe_secondsf"
+      ],
+      "runtime_proof": "/root/C08UniverseSecondsfProof",
+      "rule": "Source-backed Universe.secondsf() state from core/src/mindustry/game/Universe.java."
     }
   },
   "policy": {

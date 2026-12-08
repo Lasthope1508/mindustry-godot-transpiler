@@ -2,6 +2,71 @@ extends RefCounted
 class_name SourceSavesState
 
 
+# Saves family (N2633, batch C8-31
+# SLOT-A15 -- Tier A). Six accessors of
+# mindustry.game.Saves (Saves.java):
+# getLastSector (196), getCurrent (200),
+# getTotalPlaytime (237), isSaving (245),
+# getSectorFile (249), getSaveSlots (293).
+# All inputs are precomputed frame values -- no live
+# save object is read. Function order follows
+# the Java order within the family.
+
+
+# Saves.getLastSector() (Saves.java.java:196-198):
+#     public @Nullable SaveSlot getLastSector(){
+#         return lastSectorSave;
+# Frame: @Nullable -- the frame hands the slot id as a Variant, null when there is no last sector save.
+# Frame: SaveSlot is represented by id (Variant); GD does not model the live SaveSlot object.
+static func source_saves_get_last_sector_state(last_sector_id: Variant) -> Dictionary:
+	return {"last_sector": last_sector_id}
+
+
+# Saves.getCurrent() (Saves.java.java:200-202):
+#     public @Nullable SaveSlot getCurrent(){
+#         return current;
+# Frame: @Nullable -- the frame hands the slot id as a Variant, null when no save is current.
+# Frame: SaveSlot is represented by id (Variant); GD does not model the live SaveSlot object.
+static func source_saves_get_current_state(current_id: Variant) -> Dictionary:
+	return {"current": current_id}
+
+
+# Saves.getTotalPlaytime() (Saves.java.java:237-239):
+#     public long getTotalPlaytime(){
+#         return totalPlaytime;
+# Frame: Java long maps to GD int (64-bit); the proof pins a value above 2^31 to catch 32-bit truncation.
+# Frame: totalPlaytime is a plain field read; no live tick is involved.
+static func source_saves_get_total_playtime_state(total_playtime: int) -> Dictionary:
+	return {"total_playtime": total_playtime}
+
+
+# Saves.isSaving() (Saves.java.java:245-247):
+#     public boolean isSaving(){
+#         return saving;
+# Frame: saving is a plain field read; the async save task that clears it is outside the frame.
+# Frame: GD only echoes the precomputed boolean.
+static func source_saves_is_saving_state(saving: bool) -> Dictionary:
+	return {"is_saving": saving}
+
+
+# Saves.getSectorFile(Sector) (Saves.java.java:249-251):
+#     public Fi getSectorFile(Sector sector){
+#         return saveDirectory.child("sector-" + sector.planet.name + "-" + sector.id + "." + saveExtension);
+# Frame: Fi.child() is modeled by plain path concatenation; saveDirectory and saveExtension arrive precomputed.
+# Frame: Sector is represented by planet name + id; GD does not model the live Sector object.
+static func source_saves_get_sector_file_state(save_dir: String, planet_name: String, sector_id: int, extension: String) -> Dictionary:
+	return {"sector_file": save_dir + "/sector-" + planet_name + "-" + str(sector_id) + "." + extension}
+
+
+# Saves.getSaveSlots() (Saves.java.java:293-295):
+#     public Seq<SaveSlot> getSaveSlots(){
+#         return saves;
+# Frame: Java Seq<SaveSlot> maps to GD Array of ids (the getBy/list precedent).
+# Frame: saves is a plain field read; GD returns the same Array without copying or sorting.
+static func source_saves_get_save_slots_state(save_slot_ids: Array) -> Dictionary:
+	return {"save_slots": save_slot_ids}
+
+
 # Saves.SaveSlot family (N2632, batch C8-31
 # SLOT-A14 -- Tier A). Fifteen accessors of
 # mindustry.game.Saves.SaveSlot (Saves.java:305):
@@ -149,3 +214,30 @@ static func source_saves_save_slot_get_build_state(build: int) -> Dictionary:
 # Frame: Java int maps to GD int (64-bit).
 static func source_saves_save_slot_get_wave_state(wave: int) -> Dictionary:
 	return {"wave": wave}
+
+
+# Saves.SaveSlot.isAutosave() (Saves.java.java:445-447):
+#         public boolean isAutosave(){
+#             return Core.settings.getBool("save-" + index() + "-autosave", true);
+# Frame: Settings frame: the settings lookup is resolved by the frame (stored_present / stored_value); the default is the literal true.
+# Frame: The key is save-<index>-autosave; index() is A14.1 in N2632.
+static func source_saves_save_slot_is_autosave_state(stored_present: bool, stored_value: bool) -> Dictionary:
+	return {"is_autosave": stored_value if stored_present else true}
+
+
+# Saves.SaveSlot.isBeingPlayed() (Saves.java.java:453-455):
+#         public boolean isBeingPlayed(){
+#             return getCurrent() == this;
+# Frame: Identity comparison getCurrent() == this is resolved by the frame to a boolean; GD never compares objects.
+# Frame: getCurrent() is A15.2 in the same slice.
+static func source_saves_save_slot_is_being_played_state(is_current: bool) -> Dictionary:
+	return {"is_being_played": is_current}
+
+
+# Saves.SaveSlot.hasExternalAssets() (Saves.java.java:457-459):
+#         public boolean hasExternalAssets(){
+#             return meta.tags.getBool("hasExternalAssets");
+# Frame: The tag lookup meta.tags.getBool("hasExternalAssets") is resolved by the frame; GD echoes the boolean.
+# Frame: meta.tags is a plain tag map read; no live meta object is read.
+static func source_saves_save_slot_has_external_assets_state(has_external: bool) -> Dictionary:
+	return {"has_external_assets": has_external}
