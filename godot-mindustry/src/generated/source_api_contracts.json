@@ -97130,6 +97130,391 @@
       ],
       "runtime_proof": "/root/C08UniverseSecondsfProof",
       "rule": "Source-backed Universe.secondsf() state from core/src/mindustry/game/Universe.java."
+    },
+    "SourceGameState.source_difficulty_localized_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "source_method": "Difficulty.localized()",
+      "params": [
+        {
+          "name": "difficulty_name",
+          "type": "String",
+          "schema": "source_difficulty_localized_input.difficulty_name"
+        },
+        {
+          "name": "localized",
+          "type": "String",
+          "schema": "source_difficulty_localized_input.localized"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "localized"
+      ],
+      "tests": [
+        "test_c08_difficulty_localized_registration",
+        "test_all_c08_difficulty_localized_input_evidence_is_exact",
+        "test_difficulty_localized_state",
+        "test_reference_graph_and_actual_c08_difficulty_localized"
+      ],
+      "runtime_proof": "/root/C08DifficultyLocalizedProof",
+      "rule": "Source-backed Difficulty.localized() state from core/src/mindustry/game/Difficulty.java."
+    },
+    "SourceGameState.source_difficulty_percent_stat_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "source_method": "Difficulty.percentStat(float)",
+      "params": [
+        {
+          "name": "val",
+          "type": "float",
+          "schema": "source_difficulty_percent_stat_input.val"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stat"
+      ],
+      "tests": [
+        "test_c08_difficulty_percent_stat_registration",
+        "test_all_c08_difficulty_percent_stat_input_evidence_is_exact",
+        "test_difficulty_percent_stat_state",
+        "test_reference_graph_and_actual_c08_difficulty_percent_stat"
+      ],
+      "runtime_proof": "/root/C08DifficultyPercentStatProof",
+      "rule": "Source-backed Difficulty.percentStat(float) state from core/src/mindustry/game/Difficulty.java."
+    },
+    "SourceGameState.source_difficulty_percent_stat_neg_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "source_method": "Difficulty.percentStatNeg(float)",
+      "params": [
+        {
+          "name": "val",
+          "type": "float",
+          "schema": "source_difficulty_percent_stat_neg_input.val"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stat"
+      ],
+      "tests": [
+        "test_c08_difficulty_percent_stat_neg_registration",
+        "test_all_c08_difficulty_percent_stat_neg_input_evidence_is_exact",
+        "test_difficulty_percent_stat_neg_state",
+        "test_reference_graph_and_actual_c08_difficulty_percent_stat_neg"
+      ],
+      "runtime_proof": "/root/C08DifficultyPercentStatNegProof",
+      "rule": "Source-backed Difficulty.percentStatNeg(float) state from core/src/mindustry/game/Difficulty.java."
+    },
+    "SourceGameState.source_gamemode_valid_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "source_method": "Gamemode.valid(Map)",
+      "params": [
+        {
+          "name": "valid",
+          "type": "bool",
+          "schema": "source_gamemode_valid_input.valid"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "valid"
+      ],
+      "tests": [
+        "test_c08_gamemode_valid_registration",
+        "test_all_c08_gamemode_valid_input_evidence_is_exact",
+        "test_gamemode_valid_state",
+        "test_reference_graph_and_actual_c08_gamemode_valid"
+      ],
+      "runtime_proof": "/root/C08GamemodeValidProof",
+      "rule": "Source-backed Gamemode.valid(Map) state from core/src/mindustry/game/Gamemode.java."
+    },
+    "SourceGameState.source_gamemode_description_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "source_method": "Gamemode.description()",
+      "params": [
+        {
+          "name": "mode_name",
+          "type": "String",
+          "schema": "source_gamemode_description_input.mode_name"
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "schema": "source_gamemode_description_input.description"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "description"
+      ],
+      "tests": [
+        "test_c08_gamemode_description_registration",
+        "test_all_c08_gamemode_description_input_evidence_is_exact",
+        "test_gamemode_description_state",
+        "test_reference_graph_and_actual_c08_gamemode_description"
+      ],
+      "runtime_proof": "/root/C08GamemodeDescriptionProof",
+      "rule": "Source-backed Gamemode.description() state from core/src/mindustry/game/Gamemode.java."
+    },
+    "SourceGameState.source_gamemode_to_string_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "source_method": "Gamemode.toString()",
+      "params": [
+        {
+          "name": "mode_name",
+          "type": "String",
+          "schema": "source_gamemode_to_string_input.mode_name"
+        },
+        {
+          "name": "display_name",
+          "type": "String",
+          "schema": "source_gamemode_to_string_input.display_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_gamemode_to_string_registration",
+        "test_all_c08_gamemode_to_string_input_evidence_is_exact",
+        "test_gamemode_to_string_state",
+        "test_reference_graph_and_actual_c08_gamemode_to_string"
+      ],
+      "runtime_proof": "/root/C08GamemodeToStringProof",
+      "rule": "Source-backed Gamemode.toString() state from core/src/mindustry/game/Gamemode.java."
+    },
+    "SourceMapObjectivesState.source_map_markers_get_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "source_method": "MapMarkers.get(int)",
+      "params": [
+        {
+          "name": "marker_present",
+          "type": "bool",
+          "schema": "source_map_markers_get_input.marker_present"
+        },
+        {
+          "name": "marker",
+          "type": "Variant",
+          "schema": "source_map_markers_get_input.marker"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_markers_get_registration",
+        "test_all_c08_map_markers_get_input_evidence_is_exact",
+        "test_map_markers_get_state",
+        "test_reference_graph_and_actual_c08_map_markers_get"
+      ],
+      "runtime_proof": "/root/C08MapMarkersGetProof",
+      "rule": "Source-backed MapMarkers.get(int) state from core/src/mindustry/game/MapMarkers.java."
+    },
+    "SourceMapObjectivesState.source_map_markers_has_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "source_method": "MapMarkers.has(int)",
+      "params": [
+        {
+          "name": "marker_present",
+          "type": "bool",
+          "schema": "source_map_markers_has_input.marker_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has"
+      ],
+      "tests": [
+        "test_c08_map_markers_has_registration",
+        "test_all_c08_map_markers_has_input_evidence_is_exact",
+        "test_map_markers_has_state",
+        "test_reference_graph_and_actual_c08_map_markers_has"
+      ],
+      "runtime_proof": "/root/C08MapMarkersHasProof",
+      "rule": "Source-backed MapMarkers.has(int) state from core/src/mindustry/game/MapMarkers.java."
+    },
+    "SourceMapObjectivesState.source_map_markers_size_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "source_method": "MapMarkers.size()",
+      "params": [
+        {
+          "name": "count",
+          "type": "int",
+          "schema": "source_map_markers_size_input.count"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "size"
+      ],
+      "tests": [
+        "test_c08_map_markers_size_registration",
+        "test_all_c08_map_markers_size_input_evidence_is_exact",
+        "test_map_markers_size_state",
+        "test_reference_graph_and_actual_c08_map_markers_size"
+      ],
+      "runtime_proof": "/root/C08MapMarkersSizeProof",
+      "rule": "Source-backed MapMarkers.size() state from core/src/mindustry/game/MapMarkers.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_get_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.get(int)",
+      "params": [
+        {
+          "name": "index",
+          "type": "int",
+          "schema": "source_map_objectives_get_input.index"
+        },
+        {
+          "name": "size",
+          "type": "int",
+          "schema": "source_map_objectives_get_input.size"
+        },
+        {
+          "name": "objective",
+          "type": "Variant",
+          "schema": "source_map_objectives_get_input.objective"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "objective"
+      ],
+      "tests": [
+        "test_c08_map_objectives_get_registration",
+        "test_all_c08_map_objectives_get_input_evidence_is_exact",
+        "test_map_objectives_get_state",
+        "test_reference_graph_and_actual_c08_map_objectives_get"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesGetProof",
+      "rule": "Source-backed MapObjectives.get(int) state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_any_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.any()",
+      "params": [
+        {
+          "name": "qualified_count",
+          "type": "int",
+          "schema": "source_map_objectives_any_input.qualified_count"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "any"
+      ],
+      "tests": [
+        "test_c08_map_objectives_any_registration",
+        "test_all_c08_map_objectives_any_input_evidence_is_exact",
+        "test_map_objectives_any_state",
+        "test_reference_graph_and_actual_c08_map_objectives_any"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesAnyProof",
+      "rule": "Source-backed MapObjectives.any() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceGameState.source_attack_indicators_list_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "source_method": "AttackIndicators.list()",
+      "params": [
+        {
+          "name": "indicators",
+          "type": "Array",
+          "schema": "source_attack_indicators_list_input.indicators"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "indicators"
+      ],
+      "tests": [
+        "test_c08_attack_indicators_list_registration",
+        "test_all_c08_attack_indicators_list_input_evidence_is_exact",
+        "test_attack_indicators_list_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_list"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsListProof",
+      "rule": "Source-backed AttackIndicators.list() state from core/src/mindustry/game/AttackIndicators.java."
+    },
+    "SourceSectorInfoState.source_sector_info_get_export_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.getExport(Item)",
+      "params": [
+        {
+          "name": "mean",
+          "type": "float",
+          "schema": "source_sector_info_get_export_input.mean"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "export"
+      ],
+      "tests": [
+        "test_c08_sector_info_get_export_registration",
+        "test_all_c08_sector_info_get_export_input_evidence_is_exact",
+        "test_sector_info_get_export_state",
+        "test_reference_graph_and_actual_c08_sector_info_get_export"
+      ],
+      "runtime_proof": "/root/C08SectorInfoGetExportProof",
+      "rule": "Source-backed SectorInfo.getExport(Item) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "SourceSectorInfoState.source_sector_info_get_import_rate_state": {
+      "status": "active",
+      "source_slice": "N2634",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.getImportRate(Planet, Item)",
+      "params": [
+        {
+          "name": "import_rates",
+          "type": "Array",
+          "schema": "source_sector_info_get_import_rate_input.import_rates"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_sector_info_get_import_rate_input.item_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "import_rate"
+      ],
+      "tests": [
+        "test_c08_sector_info_get_import_rate_registration",
+        "test_all_c08_sector_info_get_import_rate_input_evidence_is_exact",
+        "test_sector_info_get_import_rate_state",
+        "test_reference_graph_and_actual_c08_sector_info_get_import_rate"
+      ],
+      "runtime_proof": "/root/C08SectorInfoGetImportRateProof",
+      "rule": "Source-backed SectorInfo.getImportRate(Planet, Item) state from core/src/mindustry/game/SectorInfo.java."
     }
   },
   "policy": {

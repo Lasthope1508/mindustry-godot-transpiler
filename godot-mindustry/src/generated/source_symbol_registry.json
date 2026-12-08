@@ -211786,6 +211786,566 @@
         "test_reference_graph_and_actual_c08_universe_secondsf"
       ],
       "runtime_proof": "/root/C08UniverseSecondsfProof"
+    },
+    "source_difficulty_localized_input.difficulty_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_localized_state",
+      "godot_symbol": "source_difficulty_localized_input.difficulty_name",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.localized()",
+      "java_expr": "name()",
+      "rule": "The enum constant name (Difficulty.java:33).",
+      "tests": [
+        "test_c08_difficulty_localized_registration",
+        "test_all_c08_difficulty_localized_input_evidence_is_exact",
+        "test_difficulty_localized_state",
+        "test_reference_graph_and_actual_c08_difficulty_localized"
+      ],
+      "runtime_proof": "/root/C08DifficultyLocalizedProof"
+    },
+    "source_difficulty_localized_input.localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_localized_state",
+      "godot_symbol": "source_difficulty_localized_input.localized",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.localized()",
+      "java_expr": "\"difficulty.\" + name()",
+      "rule": "The bundle value for the difficulty key (Difficulty.java:33).",
+      "tests": [
+        "test_c08_difficulty_localized_registration",
+        "test_all_c08_difficulty_localized_input_evidence_is_exact",
+        "test_difficulty_localized_state",
+        "test_reference_graph_and_actual_c08_difficulty_localized"
+      ],
+      "runtime_proof": "/root/C08DifficultyLocalizedProof"
+    },
+    "source_difficulty_localized_result.localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_localized_state",
+      "godot_symbol": "source_difficulty_localized_result.localized",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.localized()",
+      "java_expr": "        return Core.bundle.get(\"difficulty.\" + name());",
+      "rule": "The localized difficulty name (Difficulty.java:32-34).",
+      "tests": [
+        "test_c08_difficulty_localized_registration",
+        "test_all_c08_difficulty_localized_input_evidence_is_exact",
+        "test_difficulty_localized_state",
+        "test_reference_graph_and_actual_c08_difficulty_localized"
+      ],
+      "runtime_proof": "/root/C08DifficultyLocalizedProof"
+    },
+    "source_difficulty_percent_stat_input.val": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_percent_stat_state",
+      "godot_symbol": "source_difficulty_percent_stat_input.val",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.percentStat(float)",
+      "java_expr": "float val",
+      "rule": "The multiplier value (Difficulty.java:36).",
+      "tests": [
+        "test_c08_difficulty_percent_stat_registration",
+        "test_all_c08_difficulty_percent_stat_input_evidence_is_exact",
+        "test_difficulty_percent_stat_state",
+        "test_reference_graph_and_actual_c08_difficulty_percent_stat"
+      ],
+      "runtime_proof": "/root/C08DifficultyPercentStatProof"
+    },
+    "source_difficulty_percent_stat_result.stat": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_percent_stat_state",
+      "godot_symbol": "source_difficulty_percent_stat_result.stat",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.percentStat(float)",
+      "java_expr": "        return ((int)(val * 100 - 100) > 0 ? \"[negstat]+\" : \"[stat]\") + (int)(val * 100 - 100) + \"%[]\";",
+      "rule": "The formatted percent stat string (Difficulty.java:36-38).",
+      "tests": [
+        "test_c08_difficulty_percent_stat_registration",
+        "test_all_c08_difficulty_percent_stat_input_evidence_is_exact",
+        "test_difficulty_percent_stat_state",
+        "test_reference_graph_and_actual_c08_difficulty_percent_stat"
+      ],
+      "runtime_proof": "/root/C08DifficultyPercentStatProof"
+    },
+    "source_difficulty_percent_stat_neg_input.val": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_percent_stat_neg_state",
+      "godot_symbol": "source_difficulty_percent_stat_neg_input.val",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.percentStatNeg(float)",
+      "java_expr": "float val",
+      "rule": "The multiplier value (Difficulty.java:40).",
+      "tests": [
+        "test_c08_difficulty_percent_stat_neg_registration",
+        "test_all_c08_difficulty_percent_stat_neg_input_evidence_is_exact",
+        "test_difficulty_percent_stat_neg_state",
+        "test_reference_graph_and_actual_c08_difficulty_percent_stat_neg"
+      ],
+      "runtime_proof": "/root/C08DifficultyPercentStatNegProof"
+    },
+    "source_difficulty_percent_stat_neg_result.stat": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_percent_stat_neg_state",
+      "godot_symbol": "source_difficulty_percent_stat_neg_result.stat",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.percentStatNeg(float)",
+      "java_expr": "        return ((int)(val * 100 - 100) > 0 ? \"[stat]+\" : \"[negstat]\") + (int)(val * 100 - 100) + \"%[]\";",
+      "rule": "The formatted percent stat string with swapped tags (Difficulty.java:40-42).",
+      "tests": [
+        "test_c08_difficulty_percent_stat_neg_registration",
+        "test_all_c08_difficulty_percent_stat_neg_input_evidence_is_exact",
+        "test_difficulty_percent_stat_neg_state",
+        "test_reference_graph_and_actual_c08_difficulty_percent_stat_neg"
+      ],
+      "runtime_proof": "/root/C08DifficultyPercentStatNegProof"
+    },
+    "source_gamemode_valid_input.valid": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_gamemode_valid_state",
+      "godot_symbol": "source_gamemode_valid_input.valid",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "java_method": "Gamemode.valid(Map)",
+      "java_expr": "validator.get(map)",
+      "rule": "The validator result for the map (Gamemode.java:75).",
+      "tests": [
+        "test_c08_gamemode_valid_registration",
+        "test_all_c08_gamemode_valid_input_evidence_is_exact",
+        "test_gamemode_valid_state",
+        "test_reference_graph_and_actual_c08_gamemode_valid"
+      ],
+      "runtime_proof": "/root/C08GamemodeValidProof"
+    },
+    "source_gamemode_valid_result.valid": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_gamemode_valid_state",
+      "godot_symbol": "source_gamemode_valid_result.valid",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "java_method": "Gamemode.valid(Map)",
+      "java_expr": "        return validator.get(map);",
+      "rule": "Whether this mode can be played on the map (Gamemode.java:74-76).",
+      "tests": [
+        "test_c08_gamemode_valid_registration",
+        "test_all_c08_gamemode_valid_input_evidence_is_exact",
+        "test_gamemode_valid_state",
+        "test_reference_graph_and_actual_c08_gamemode_valid"
+      ],
+      "runtime_proof": "/root/C08GamemodeValidProof"
+    },
+    "source_gamemode_description_input.mode_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_gamemode_description_state",
+      "godot_symbol": "source_gamemode_description_input.mode_name",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "java_method": "Gamemode.description()",
+      "java_expr": "name()",
+      "rule": "The enum constant name (Gamemode.java:79).",
+      "tests": [
+        "test_c08_gamemode_description_registration",
+        "test_all_c08_gamemode_description_input_evidence_is_exact",
+        "test_gamemode_description_state",
+        "test_reference_graph_and_actual_c08_gamemode_description"
+      ],
+      "runtime_proof": "/root/C08GamemodeDescriptionProof"
+    },
+    "source_gamemode_description_input.description": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_gamemode_description_state",
+      "godot_symbol": "source_gamemode_description_input.description",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "java_method": "Gamemode.description()",
+      "java_expr": "\"mode.\" + name() + \".description\"",
+      "rule": "The bundle value for the mode description key (Gamemode.java:79).",
+      "tests": [
+        "test_c08_gamemode_description_registration",
+        "test_all_c08_gamemode_description_input_evidence_is_exact",
+        "test_gamemode_description_state",
+        "test_reference_graph_and_actual_c08_gamemode_description"
+      ],
+      "runtime_proof": "/root/C08GamemodeDescriptionProof"
+    },
+    "source_gamemode_description_result.description": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_gamemode_description_state",
+      "godot_symbol": "source_gamemode_description_result.description",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "java_method": "Gamemode.description()",
+      "java_expr": "        return Core.bundle.get(\"mode.\" + name() + \".description\");",
+      "rule": "The mode description (Gamemode.java:78-80).",
+      "tests": [
+        "test_c08_gamemode_description_registration",
+        "test_all_c08_gamemode_description_input_evidence_is_exact",
+        "test_gamemode_description_state",
+        "test_reference_graph_and_actual_c08_gamemode_description"
+      ],
+      "runtime_proof": "/root/C08GamemodeDescriptionProof"
+    },
+    "source_gamemode_to_string_input.mode_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_gamemode_to_string_state",
+      "godot_symbol": "source_gamemode_to_string_input.mode_name",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "java_method": "Gamemode.toString()",
+      "java_expr": "name()",
+      "rule": "The enum constant name (Gamemode.java:84).",
+      "tests": [
+        "test_c08_gamemode_to_string_registration",
+        "test_all_c08_gamemode_to_string_input_evidence_is_exact",
+        "test_gamemode_to_string_state",
+        "test_reference_graph_and_actual_c08_gamemode_to_string"
+      ],
+      "runtime_proof": "/root/C08GamemodeToStringProof"
+    },
+    "source_gamemode_to_string_input.display_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_gamemode_to_string_state",
+      "godot_symbol": "source_gamemode_to_string_input.display_name",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "java_method": "Gamemode.toString()",
+      "java_expr": "\"mode.\" + name() + \".name\"",
+      "rule": "The bundle value for the mode name key (Gamemode.java:84).",
+      "tests": [
+        "test_c08_gamemode_to_string_registration",
+        "test_all_c08_gamemode_to_string_input_evidence_is_exact",
+        "test_gamemode_to_string_state",
+        "test_reference_graph_and_actual_c08_gamemode_to_string"
+      ],
+      "runtime_proof": "/root/C08GamemodeToStringProof"
+    },
+    "source_gamemode_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_gamemode_to_string_state",
+      "godot_symbol": "source_gamemode_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "java_method": "Gamemode.toString()",
+      "java_expr": "        return Core.bundle.get(\"mode.\" + name() + \".name\");",
+      "rule": "The display name of the mode (Gamemode.java:83-85).",
+      "tests": [
+        "test_c08_gamemode_to_string_registration",
+        "test_all_c08_gamemode_to_string_input_evidence_is_exact",
+        "test_gamemode_to_string_state",
+        "test_reference_graph_and_actual_c08_gamemode_to_string"
+      ],
+      "runtime_proof": "/root/C08GamemodeToStringProof"
+    },
+    "source_map_markers_get_input.marker_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_get_state",
+      "godot_symbol": "source_map_markers_get_input.marker_present",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.get(int)",
+      "java_expr": "get(id) != null",
+      "rule": "Whether a marker exists for the id (MapMarkers.java:49).",
+      "tests": [
+        "test_c08_map_markers_get_registration",
+        "test_all_c08_map_markers_get_input_evidence_is_exact",
+        "test_map_markers_get_state",
+        "test_reference_graph_and_actual_c08_map_markers_get"
+      ],
+      "runtime_proof": "/root/C08MapMarkersGetProof"
+    },
+    "source_map_markers_get_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_get_state",
+      "godot_symbol": "source_map_markers_get_input.marker",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.get(int)",
+      "java_expr": "map.get(id)",
+      "rule": "The marker for the id, or null when absent (MapMarkers.java:45).",
+      "tests": [
+        "test_c08_map_markers_get_registration",
+        "test_all_c08_map_markers_get_input_evidence_is_exact",
+        "test_map_markers_get_state",
+        "test_reference_graph_and_actual_c08_map_markers_get"
+      ],
+      "runtime_proof": "/root/C08MapMarkersGetProof"
+    },
+    "source_map_markers_get_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_get_state",
+      "godot_symbol": "source_map_markers_get_result.marker",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.get(int)",
+      "java_expr": "        return map.get(id);",
+      "rule": "The marker for the id, or null (MapMarkers.java:44-46).",
+      "tests": [
+        "test_c08_map_markers_get_registration",
+        "test_all_c08_map_markers_get_input_evidence_is_exact",
+        "test_map_markers_get_state",
+        "test_reference_graph_and_actual_c08_map_markers_get"
+      ],
+      "runtime_proof": "/root/C08MapMarkersGetProof"
+    },
+    "source_map_markers_has_input.marker_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_has_state",
+      "godot_symbol": "source_map_markers_has_input.marker_present",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.has(int)",
+      "java_expr": "get(id) != null",
+      "rule": "Whether a marker exists for the id (MapMarkers.java:49).",
+      "tests": [
+        "test_c08_map_markers_has_registration",
+        "test_all_c08_map_markers_has_input_evidence_is_exact",
+        "test_map_markers_has_state",
+        "test_reference_graph_and_actual_c08_map_markers_has"
+      ],
+      "runtime_proof": "/root/C08MapMarkersHasProof"
+    },
+    "source_map_markers_has_result.has": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_has_state",
+      "godot_symbol": "source_map_markers_has_result.has",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.has(int)",
+      "java_expr": "        return get(id) != null;",
+      "rule": "Whether a marker exists for the id (MapMarkers.java:48-50).",
+      "tests": [
+        "test_c08_map_markers_has_registration",
+        "test_all_c08_map_markers_has_input_evidence_is_exact",
+        "test_map_markers_has_state",
+        "test_reference_graph_and_actual_c08_map_markers_has"
+      ],
+      "runtime_proof": "/root/C08MapMarkersHasProof"
+    },
+    "source_map_markers_size_input.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_size_state",
+      "godot_symbol": "source_map_markers_size_input.count",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.size()",
+      "java_expr": "all.size",
+      "rule": "The sequential-list size (MapMarkers.java:53).",
+      "tests": [
+        "test_c08_map_markers_size_registration",
+        "test_all_c08_map_markers_size_input_evidence_is_exact",
+        "test_map_markers_size_state",
+        "test_reference_graph_and_actual_c08_map_markers_size"
+      ],
+      "runtime_proof": "/root/C08MapMarkersSizeProof"
+    },
+    "source_map_markers_size_result.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_size_state",
+      "godot_symbol": "source_map_markers_size_result.size",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.size()",
+      "java_expr": "        return all.size;",
+      "rule": "The number of markers (MapMarkers.java:52-54).",
+      "tests": [
+        "test_c08_map_markers_size_registration",
+        "test_all_c08_map_markers_size_input_evidence_is_exact",
+        "test_map_markers_size_state",
+        "test_reference_graph_and_actual_c08_map_markers_size"
+      ],
+      "runtime_proof": "/root/C08MapMarkersSizeProof"
+    },
+    "source_map_objectives_get_input.index": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_get_state",
+      "godot_symbol": "source_map_objectives_get_input.index",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.get(int)",
+      "java_expr": "int index",
+      "rule": "The objective index (MapObjectives.java:146).",
+      "tests": [
+        "test_c08_map_objectives_get_registration",
+        "test_all_c08_map_objectives_get_input_evidence_is_exact",
+        "test_map_objectives_get_state",
+        "test_reference_graph_and_actual_c08_map_objectives_get"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesGetProof"
+    },
+    "source_map_objectives_get_input.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_get_state",
+      "godot_symbol": "source_map_objectives_get_input.size",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.get(int)",
+      "java_expr": "all.size",
+      "rule": "The number of objectives (MapObjectives.java:147).",
+      "tests": [
+        "test_c08_map_objectives_get_registration",
+        "test_all_c08_map_objectives_get_input_evidence_is_exact",
+        "test_map_objectives_get_state",
+        "test_reference_graph_and_actual_c08_map_objectives_get"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesGetProof"
+    },
+    "source_map_objectives_get_input.objective": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_get_state",
+      "godot_symbol": "source_map_objectives_get_input.objective",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.get(int)",
+      "java_expr": "all.get(index)",
+      "rule": "The objective at the index, when in bounds (MapObjectives.java:147).",
+      "tests": [
+        "test_c08_map_objectives_get_registration",
+        "test_all_c08_map_objectives_get_input_evidence_is_exact",
+        "test_map_objectives_get_state",
+        "test_reference_graph_and_actual_c08_map_objectives_get"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesGetProof"
+    },
+    "source_map_objectives_get_result.objective": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_get_state",
+      "godot_symbol": "source_map_objectives_get_result.objective",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.get(int)",
+      "java_expr": "        return index < 0 || index >= all.size ? null : all.get(index);",
+      "rule": "The objective at the index, or null out of bounds (MapObjectives.java:146-148).",
+      "tests": [
+        "test_c08_map_objectives_get_registration",
+        "test_all_c08_map_objectives_get_input_evidence_is_exact",
+        "test_map_objectives_get_state",
+        "test_reference_graph_and_actual_c08_map_objectives_get"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesGetProof"
+    },
+    "source_map_objectives_any_input.qualified_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_any_state",
+      "godot_symbol": "source_map_objectives_any_input.qualified_count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.any()",
+      "java_expr": "all.count(MapObjective::qualified)",
+      "rule": "The number of qualified objectives (MapObjectives.java:152).",
+      "tests": [
+        "test_c08_map_objectives_any_registration",
+        "test_all_c08_map_objectives_any_input_evidence_is_exact",
+        "test_map_objectives_any_state",
+        "test_reference_graph_and_actual_c08_map_objectives_any"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesAnyProof"
+    },
+    "source_map_objectives_any_result.any": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_any_state",
+      "godot_symbol": "source_map_objectives_any_result.any",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.any()",
+      "java_expr": "        return all.count(MapObjective::qualified) > 0;",
+      "rule": "Whether any qualified objectives exist (MapObjectives.java:151-153).",
+      "tests": [
+        "test_c08_map_objectives_any_registration",
+        "test_all_c08_map_objectives_any_input_evidence_is_exact",
+        "test_map_objectives_any_state",
+        "test_reference_graph_and_actual_c08_map_objectives_any"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesAnyProof"
+    },
+    "source_attack_indicators_list_input.indicators": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_list_state",
+      "godot_symbol": "source_attack_indicators_list_input.indicators",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.list()",
+      "java_expr": "indicators",
+      "rule": "The packed position/time indicators (AttackIndicators.java:17).",
+      "tests": [
+        "test_c08_attack_indicators_list_registration",
+        "test_all_c08_attack_indicators_list_input_evidence_is_exact",
+        "test_attack_indicators_list_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_list"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsListProof"
+    },
+    "source_attack_indicators_list_result.indicators": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_list_state",
+      "godot_symbol": "source_attack_indicators_list_result.indicators",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.list()",
+      "java_expr": "        return indicators;",
+      "rule": "The attack indicators (AttackIndicators.java:16-18).",
+      "tests": [
+        "test_c08_attack_indicators_list_registration",
+        "test_all_c08_attack_indicators_list_input_evidence_is_exact",
+        "test_attack_indicators_list_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_list"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsListProof"
+    },
+    "source_sector_info_get_export_input.mean": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_get_export_state",
+      "godot_symbol": "source_sector_info_get_export_input.mean",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.getExport(Item)",
+      "java_expr": ".mean",
+      "rule": "The export mean for the item (SectorInfo.java:133).",
+      "tests": [
+        "test_c08_sector_info_get_export_registration",
+        "test_all_c08_sector_info_get_export_input_evidence_is_exact",
+        "test_sector_info_get_export_state",
+        "test_reference_graph_and_actual_c08_sector_info_get_export"
+      ],
+      "runtime_proof": "/root/C08SectorInfoGetExportProof"
+    },
+    "source_sector_info_get_export_result.export": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_get_export_state",
+      "godot_symbol": "source_sector_info_get_export_result.export",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.getExport(Item)",
+      "java_expr": "        return export.get(item, ExportStat::new).mean;",
+      "rule": "The export mean of the item (SectorInfo.java:132-134).",
+      "tests": [
+        "test_c08_sector_info_get_export_registration",
+        "test_all_c08_sector_info_get_export_input_evidence_is_exact",
+        "test_sector_info_get_export_state",
+        "test_reference_graph_and_actual_c08_sector_info_get_export"
+      ],
+      "runtime_proof": "/root/C08SectorInfoGetExportProof"
+    },
+    "source_sector_info_get_import_rate_input.import_rates": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_get_import_rate_state",
+      "godot_symbol": "source_sector_info_get_import_rate_input.import_rates",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.getImportRate(Planet, Item)",
+      "java_expr": "getImportRates(planet)",
+      "rule": "The per-item import rates array (SectorInfo.java:161).",
+      "tests": [
+        "test_c08_sector_info_get_import_rate_registration",
+        "test_all_c08_sector_info_get_import_rate_input_evidence_is_exact",
+        "test_sector_info_get_import_rate_state",
+        "test_reference_graph_and_actual_c08_sector_info_get_import_rate"
+      ],
+      "runtime_proof": "/root/C08SectorInfoGetImportRateProof"
+    },
+    "source_sector_info_get_import_rate_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_get_import_rate_state",
+      "godot_symbol": "source_sector_info_get_import_rate_input.item_id",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.getImportRate(Planet, Item)",
+      "java_expr": "item.id",
+      "rule": "The item id used as the array index (SectorInfo.java:161).",
+      "tests": [
+        "test_c08_sector_info_get_import_rate_registration",
+        "test_all_c08_sector_info_get_import_rate_input_evidence_is_exact",
+        "test_sector_info_get_import_rate_state",
+        "test_reference_graph_and_actual_c08_sector_info_get_import_rate"
+      ],
+      "runtime_proof": "/root/C08SectorInfoGetImportRateProof"
+    },
+    "source_sector_info_get_import_rate_result.import_rate": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_get_import_rate_state",
+      "godot_symbol": "source_sector_info_get_import_rate_result.import_rate",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.getImportRate(Planet, Item)",
+      "java_expr": "        return getImportRates(planet)[item.id];",
+      "rule": "The import rate of the item as item/second (SectorInfo.java:160-162).",
+      "tests": [
+        "test_c08_sector_info_get_import_rate_registration",
+        "test_all_c08_sector_info_get_import_rate_input_evidence_is_exact",
+        "test_sector_info_get_import_rate_state",
+        "test_reference_graph_and_actual_c08_sector_info_get_import_rate"
+      ],
+      "runtime_proof": "/root/C08SectorInfoGetImportRateProof"
     }
   },
   "version": 1

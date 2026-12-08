@@ -284174,6 +284174,608 @@
       },
       "runtime_proof": "/root/C08UniverseSecondsfProof",
       "rule": "Source-backed Universe.secondsf() state from core/src/mindustry/game/Universe.java."
+    },
+    "source_difficulty_localized_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_difficulty_localized_state",
+      "source_slice": "N2634",
+      "keys": {
+        "difficulty_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "name()",
+          "rule": "The enum constant name (Difficulty.java:33).",
+          "used_by": [
+            "SourceGameState.source_difficulty_localized_state"
+          ]
+        },
+        "localized": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "\"difficulty.\" + name()",
+          "rule": "The bundle value for the difficulty key (Difficulty.java:33).",
+          "used_by": [
+            "SourceGameState.source_difficulty_localized_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DifficultyLocalizedProof",
+      "rule": "Source-backed Difficulty.localized() state from core/src/mindustry/game/Difficulty.java."
+    },
+    "source_difficulty_localized_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_difficulty_localized_state",
+      "source_slice": "N2634",
+      "keys": {
+        "localized": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "        return Core.bundle.get(\"difficulty.\" + name());",
+          "rule": "The localized difficulty name (Difficulty.java:32-34).",
+          "used_by": [
+            "SourceGameState.source_difficulty_localized_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DifficultyLocalizedProof",
+      "rule": "Source-backed Difficulty.localized() state from core/src/mindustry/game/Difficulty.java."
+    },
+    "source_difficulty_percent_stat_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_difficulty_percent_stat_state",
+      "source_slice": "N2634",
+      "keys": {
+        "val": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "float val",
+          "rule": "The multiplier value (Difficulty.java:36).",
+          "used_by": [
+            "SourceGameState.source_difficulty_percent_stat_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DifficultyPercentStatProof",
+      "rule": "Source-backed Difficulty.percentStat(float) state from core/src/mindustry/game/Difficulty.java."
+    },
+    "source_difficulty_percent_stat_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_difficulty_percent_stat_state",
+      "source_slice": "N2634",
+      "keys": {
+        "stat": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "        return ((int)(val * 100 - 100) > 0 ? \"[negstat]+\" : \"[stat]\") + (int)(val * 100 - 100) + \"%[]\";",
+          "rule": "The formatted percent stat string (Difficulty.java:36-38).",
+          "used_by": [
+            "SourceGameState.source_difficulty_percent_stat_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DifficultyPercentStatProof",
+      "rule": "Source-backed Difficulty.percentStat(float) state from core/src/mindustry/game/Difficulty.java."
+    },
+    "source_difficulty_percent_stat_neg_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_difficulty_percent_stat_neg_state",
+      "source_slice": "N2634",
+      "keys": {
+        "val": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "float val",
+          "rule": "The multiplier value (Difficulty.java:40).",
+          "used_by": [
+            "SourceGameState.source_difficulty_percent_stat_neg_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DifficultyPercentStatNegProof",
+      "rule": "Source-backed Difficulty.percentStatNeg(float) state from core/src/mindustry/game/Difficulty.java."
+    },
+    "source_difficulty_percent_stat_neg_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_difficulty_percent_stat_neg_state",
+      "source_slice": "N2634",
+      "keys": {
+        "stat": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "        return ((int)(val * 100 - 100) > 0 ? \"[stat]+\" : \"[negstat]\") + (int)(val * 100 - 100) + \"%[]\";",
+          "rule": "The formatted percent stat string with swapped tags (Difficulty.java:40-42).",
+          "used_by": [
+            "SourceGameState.source_difficulty_percent_stat_neg_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DifficultyPercentStatNegProof",
+      "rule": "Source-backed Difficulty.percentStatNeg(float) state from core/src/mindustry/game/Difficulty.java."
+    },
+    "source_gamemode_valid_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_gamemode_valid_state",
+      "source_slice": "N2634",
+      "keys": {
+        "valid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Gamemode.java",
+          "java_expr": "validator.get(map)",
+          "rule": "The validator result for the map (Gamemode.java:75).",
+          "used_by": [
+            "SourceGameState.source_gamemode_valid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GamemodeValidProof",
+      "rule": "Source-backed Gamemode.valid(Map) state from core/src/mindustry/game/Gamemode.java."
+    },
+    "source_gamemode_valid_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_gamemode_valid_state",
+      "source_slice": "N2634",
+      "keys": {
+        "valid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Gamemode.java",
+          "java_expr": "        return validator.get(map);",
+          "rule": "Whether this mode can be played on the map (Gamemode.java:74-76).",
+          "used_by": [
+            "SourceGameState.source_gamemode_valid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GamemodeValidProof",
+      "rule": "Source-backed Gamemode.valid(Map) state from core/src/mindustry/game/Gamemode.java."
+    },
+    "source_gamemode_description_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_gamemode_description_state",
+      "source_slice": "N2634",
+      "keys": {
+        "mode_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Gamemode.java",
+          "java_expr": "name()",
+          "rule": "The enum constant name (Gamemode.java:79).",
+          "used_by": [
+            "SourceGameState.source_gamemode_description_state"
+          ]
+        },
+        "description": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Gamemode.java",
+          "java_expr": "\"mode.\" + name() + \".description\"",
+          "rule": "The bundle value for the mode description key (Gamemode.java:79).",
+          "used_by": [
+            "SourceGameState.source_gamemode_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GamemodeDescriptionProof",
+      "rule": "Source-backed Gamemode.description() state from core/src/mindustry/game/Gamemode.java."
+    },
+    "source_gamemode_description_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_gamemode_description_state",
+      "source_slice": "N2634",
+      "keys": {
+        "description": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Gamemode.java",
+          "java_expr": "        return Core.bundle.get(\"mode.\" + name() + \".description\");",
+          "rule": "The mode description (Gamemode.java:78-80).",
+          "used_by": [
+            "SourceGameState.source_gamemode_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GamemodeDescriptionProof",
+      "rule": "Source-backed Gamemode.description() state from core/src/mindustry/game/Gamemode.java."
+    },
+    "source_gamemode_to_string_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_gamemode_to_string_state",
+      "source_slice": "N2634",
+      "keys": {
+        "mode_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Gamemode.java",
+          "java_expr": "name()",
+          "rule": "The enum constant name (Gamemode.java:84).",
+          "used_by": [
+            "SourceGameState.source_gamemode_to_string_state"
+          ]
+        },
+        "display_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Gamemode.java",
+          "java_expr": "\"mode.\" + name() + \".name\"",
+          "rule": "The bundle value for the mode name key (Gamemode.java:84).",
+          "used_by": [
+            "SourceGameState.source_gamemode_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GamemodeToStringProof",
+      "rule": "Source-backed Gamemode.toString() state from core/src/mindustry/game/Gamemode.java."
+    },
+    "source_gamemode_to_string_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_gamemode_to_string_state",
+      "source_slice": "N2634",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Gamemode.java",
+          "java_expr": "        return Core.bundle.get(\"mode.\" + name() + \".name\");",
+          "rule": "The display name of the mode (Gamemode.java:83-85).",
+          "used_by": [
+            "SourceGameState.source_gamemode_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GamemodeToStringProof",
+      "rule": "Source-backed Gamemode.toString() state from core/src/mindustry/game/Gamemode.java."
+    },
+    "source_map_markers_get_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_get_state",
+      "source_slice": "N2634",
+      "keys": {
+        "marker_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "get(id) != null",
+          "rule": "Whether a marker exists for the id (MapMarkers.java:49).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_get_state"
+          ]
+        },
+        "marker": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "map.get(id)",
+          "rule": "The marker for the id, or null when absent (MapMarkers.java:45).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersGetProof",
+      "rule": "Source-backed MapMarkers.get(int) state from core/src/mindustry/game/MapMarkers.java."
+    },
+    "source_map_markers_get_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_get_state",
+      "source_slice": "N2634",
+      "keys": {
+        "marker": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        return map.get(id);",
+          "rule": "The marker for the id, or null (MapMarkers.java:44-46).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersGetProof",
+      "rule": "Source-backed MapMarkers.get(int) state from core/src/mindustry/game/MapMarkers.java."
+    },
+    "source_map_markers_has_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_has_state",
+      "source_slice": "N2634",
+      "keys": {
+        "marker_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "get(id) != null",
+          "rule": "Whether a marker exists for the id (MapMarkers.java:49).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_has_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersHasProof",
+      "rule": "Source-backed MapMarkers.has(int) state from core/src/mindustry/game/MapMarkers.java."
+    },
+    "source_map_markers_has_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_has_state",
+      "source_slice": "N2634",
+      "keys": {
+        "has": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        return get(id) != null;",
+          "rule": "Whether a marker exists for the id (MapMarkers.java:48-50).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_has_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersHasProof",
+      "rule": "Source-backed MapMarkers.has(int) state from core/src/mindustry/game/MapMarkers.java."
+    },
+    "source_map_markers_size_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_size_state",
+      "source_slice": "N2634",
+      "keys": {
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "all.size",
+          "rule": "The sequential-list size (MapMarkers.java:53).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_size_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersSizeProof",
+      "rule": "Source-backed MapMarkers.size() state from core/src/mindustry/game/MapMarkers.java."
+    },
+    "source_map_markers_size_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_size_state",
+      "source_slice": "N2634",
+      "keys": {
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        return all.size;",
+          "rule": "The number of markers (MapMarkers.java:52-54).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_size_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersSizeProof",
+      "rule": "Source-backed MapMarkers.size() state from core/src/mindustry/game/MapMarkers.java."
+    },
+    "source_map_objectives_get_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_get_state",
+      "source_slice": "N2634",
+      "keys": {
+        "index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "int index",
+          "rule": "The objective index (MapObjectives.java:146).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_get_state"
+          ]
+        },
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "all.size",
+          "rule": "The number of objectives (MapObjectives.java:147).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_get_state"
+          ]
+        },
+        "objective": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "all.get(index)",
+          "rule": "The objective at the index, when in bounds (MapObjectives.java:147).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesGetProof",
+      "rule": "Source-backed MapObjectives.get(int) state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objectives_get_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_get_state",
+      "source_slice": "N2634",
+      "keys": {
+        "objective": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        return index < 0 || index >= all.size ? null : all.get(index);",
+          "rule": "The objective at the index, or null out of bounds (MapObjectives.java:146-148).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesGetProof",
+      "rule": "Source-backed MapObjectives.get(int) state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objectives_any_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_any_state",
+      "source_slice": "N2634",
+      "keys": {
+        "qualified_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "all.count(MapObjective::qualified)",
+          "rule": "The number of qualified objectives (MapObjectives.java:152).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_any_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesAnyProof",
+      "rule": "Source-backed MapObjectives.any() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objectives_any_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_any_state",
+      "source_slice": "N2634",
+      "keys": {
+        "any": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        return all.count(MapObjective::qualified) > 0;",
+          "rule": "Whether any qualified objectives exist (MapObjectives.java:151-153).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_any_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesAnyProof",
+      "rule": "Source-backed MapObjectives.any() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_attack_indicators_list_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_attack_indicators_list_state",
+      "source_slice": "N2634",
+      "keys": {
+        "indicators": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "indicators",
+          "rule": "The packed position/time indicators (AttackIndicators.java:17).",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_list_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AttackIndicatorsListProof",
+      "rule": "Source-backed AttackIndicators.list() state from core/src/mindustry/game/AttackIndicators.java."
+    },
+    "source_attack_indicators_list_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_attack_indicators_list_state",
+      "source_slice": "N2634",
+      "keys": {
+        "indicators": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "        return indicators;",
+          "rule": "The attack indicators (AttackIndicators.java:16-18).",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_list_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AttackIndicatorsListProof",
+      "rule": "Source-backed AttackIndicators.list() state from core/src/mindustry/game/AttackIndicators.java."
+    },
+    "source_sector_info_get_export_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_get_export_state",
+      "source_slice": "N2634",
+      "keys": {
+        "mean": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": ".mean",
+          "rule": "The export mean for the item (SectorInfo.java:133).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_get_export_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoGetExportProof",
+      "rule": "Source-backed SectorInfo.getExport(Item) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_get_export_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_get_export_state",
+      "source_slice": "N2634",
+      "keys": {
+        "export": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return export.get(item, ExportStat::new).mean;",
+          "rule": "The export mean of the item (SectorInfo.java:132-134).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_get_export_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoGetExportProof",
+      "rule": "Source-backed SectorInfo.getExport(Item) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_get_import_rate_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_get_import_rate_state",
+      "source_slice": "N2634",
+      "keys": {
+        "import_rates": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "getImportRates(planet)",
+          "rule": "The per-item import rates array (SectorInfo.java:161).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_get_import_rate_state"
+          ]
+        },
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "item.id",
+          "rule": "The item id used as the array index (SectorInfo.java:161).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_get_import_rate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoGetImportRateProof",
+      "rule": "Source-backed SectorInfo.getImportRate(Planet, Item) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_get_import_rate_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_get_import_rate_state",
+      "source_slice": "N2634",
+      "keys": {
+        "import_rate": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return getImportRates(planet)[item.id];",
+          "rule": "The import rate of the item as item/second (SectorInfo.java:160-162).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_get_import_rate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoGetImportRateProof",
+      "rule": "Source-backed SectorInfo.getImportRate(Planet, Item) state from core/src/mindustry/game/SectorInfo.java."
     }
   },
   "version": 1
