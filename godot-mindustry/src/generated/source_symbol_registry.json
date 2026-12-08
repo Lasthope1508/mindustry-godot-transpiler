@@ -212346,6 +212346,486 @@
         "test_reference_graph_and_actual_c08_sector_info_get_import_rate"
       ],
       "runtime_proof": "/root/C08SectorInfoGetImportRateProof"
+    },
+    "source_objectives_research_complete_input.complete": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_research_complete_state",
+      "godot_symbol": "source_objectives_research_complete_input.complete",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Research.complete()",
+      "java_expr": "content.unlockedHost()",
+      "rule": "The unlockedHost() predicate is live (reads net.client and researched); the frame hands the resolved bool.",
+      "tests": [
+        "test_c08_objectives_research_complete_registration",
+        "test_all_c08_objectives_research_complete_input_evidence_is_exact",
+        "test_c08_objectives_research_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_research_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesResearchCompleteProof"
+    },
+    "source_objectives_research_complete_result.complete": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_research_complete_state",
+      "godot_symbol": "source_objectives_research_complete_result.complete",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Research.complete()",
+      "java_expr": "            return content.unlockedHost();",
+      "rule": "The complete() result (Objectives.java:21-36).",
+      "tests": [
+        "test_c08_objectives_research_complete_registration",
+        "test_all_c08_objectives_research_complete_input_evidence_is_exact",
+        "test_c08_objectives_research_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_research_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesResearchCompleteProof"
+    },
+    "source_objectives_research_display_input.display_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_research_display_state",
+      "godot_symbol": "source_objectives_research_display_input.display_text",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Research.display()",
+      "java_expr": "Core.bundle.format(\"requirement.research\",",
+      "rule": "The bundle.format call is precomputed; the frame hands the formatted display string. TODO from Java: broken for multi tech nodes.",
+      "tests": [
+        "test_c08_objectives_research_display_registration",
+        "test_all_c08_objectives_research_display_input_evidence_is_exact",
+        "test_c08_objectives_research_display_state",
+        "test_reference_graph_and_actual_c08_objectives_research_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesResearchDisplayProof"
+    },
+    "source_objectives_research_display_result.display": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_research_display_state",
+      "godot_symbol": "source_objectives_research_display_result.display",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Research.display()",
+      "java_expr": "            return Core.bundle.format(\"requirement.research\",",
+      "rule": "The display() result (Objectives.java:21-36).",
+      "tests": [
+        "test_c08_objectives_research_display_registration",
+        "test_all_c08_objectives_research_display_input_evidence_is_exact",
+        "test_c08_objectives_research_display_state",
+        "test_reference_graph_and_actual_c08_objectives_research_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesResearchDisplayProof"
+    },
+    "source_objectives_research_to_string_input.content_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_research_to_string_state",
+      "godot_symbol": "source_objectives_research_to_string_input.content_name",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Research.toString()",
+      "java_expr": "\"research: \" + content",
+      "rule": "The content is passed as its display string; UnlockableContent.toString is NOT ported here (MappableContent.toString twin, N1784).",
+      "tests": [
+        "test_c08_objectives_research_to_string_registration",
+        "test_all_c08_objectives_research_to_string_input_evidence_is_exact",
+        "test_c08_objectives_research_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_research_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesResearchToStringProof"
+    },
+    "source_objectives_research_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_research_to_string_state",
+      "godot_symbol": "source_objectives_research_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Research.toString()",
+      "java_expr": "            return \"research: \" + content;",
+      "rule": "The toString() result (Objectives.java:21-36).",
+      "tests": [
+        "test_c08_objectives_research_to_string_registration",
+        "test_all_c08_objectives_research_to_string_input_evidence_is_exact",
+        "test_c08_objectives_research_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_research_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesResearchToStringProof"
+    },
+    "source_objectives_produce_complete_input.complete": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_produce_complete_state",
+      "godot_symbol": "source_objectives_produce_complete_input.complete",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Produce.complete()",
+      "java_expr": "content.unlockedHost()",
+      "rule": "The unlockedHost() predicate is live (reads net.client and researched); the frame hands the resolved bool.",
+      "tests": [
+        "test_c08_objectives_produce_complete_registration",
+        "test_all_c08_objectives_produce_complete_input_evidence_is_exact",
+        "test_c08_objectives_produce_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_produce_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesProduceCompleteProof"
+    },
+    "source_objectives_produce_complete_result.complete": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_produce_complete_state",
+      "godot_symbol": "source_objectives_produce_complete_result.complete",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Produce.complete()",
+      "java_expr": "            return content.unlockedHost();",
+      "rule": "The complete() result (Objectives.java:49-62).",
+      "tests": [
+        "test_c08_objectives_produce_complete_registration",
+        "test_all_c08_objectives_produce_complete_input_evidence_is_exact",
+        "test_c08_objectives_produce_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_produce_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesProduceCompleteProof"
+    },
+    "source_objectives_produce_display_input.display_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_produce_display_state",
+      "godot_symbol": "source_objectives_produce_display_input.display_text",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Produce.display()",
+      "java_expr": "Core.bundle.format(\"requirement.produce\",",
+      "rule": "The bundle.format call is precomputed; the frame hands the formatted display string.",
+      "tests": [
+        "test_c08_objectives_produce_display_registration",
+        "test_all_c08_objectives_produce_display_input_evidence_is_exact",
+        "test_c08_objectives_produce_display_state",
+        "test_reference_graph_and_actual_c08_objectives_produce_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesProduceDisplayProof"
+    },
+    "source_objectives_produce_display_result.display": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_produce_display_state",
+      "godot_symbol": "source_objectives_produce_display_result.display",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Produce.display()",
+      "java_expr": "            return Core.bundle.format(\"requirement.produce\",",
+      "rule": "The display() result (Objectives.java:49-62).",
+      "tests": [
+        "test_c08_objectives_produce_display_registration",
+        "test_all_c08_objectives_produce_display_input_evidence_is_exact",
+        "test_c08_objectives_produce_display_state",
+        "test_reference_graph_and_actual_c08_objectives_produce_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesProduceDisplayProof"
+    },
+    "source_objectives_produce_to_string_input.content_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_produce_to_string_state",
+      "godot_symbol": "source_objectives_produce_to_string_input.content_name",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Produce.toString()",
+      "java_expr": "\"produce: \" + content",
+      "rule": "The content is passed as its display string; UnlockableContent.toString is NOT ported here (MappableContent.toString twin, N1784).",
+      "tests": [
+        "test_c08_objectives_produce_to_string_registration",
+        "test_all_c08_objectives_produce_to_string_input_evidence_is_exact",
+        "test_c08_objectives_produce_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_produce_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesProduceToStringProof"
+    },
+    "source_objectives_produce_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_produce_to_string_state",
+      "godot_symbol": "source_objectives_produce_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Produce.toString()",
+      "java_expr": "            return \"produce: \" + content;",
+      "rule": "The toString() result (Objectives.java:49-62).",
+      "tests": [
+        "test_c08_objectives_produce_to_string_registration",
+        "test_all_c08_objectives_produce_to_string_input_evidence_is_exact",
+        "test_c08_objectives_produce_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_produce_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesProduceToStringProof"
+    },
+    "source_objectives_sectorcomplete_complete_input.complete": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_sectorcomplete_complete_state",
+      "godot_symbol": "source_objectives_sectorcomplete_complete_input.complete",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.SectorComplete.complete()",
+      "java_expr": "preset.sector.save != null && preset.sector.isCaptured() && preset.sector.hasBase()",
+      "rule": "All three conditions (save present, isCaptured, hasBase) are live; the frame folds them into one precomputed bool.",
+      "tests": [
+        "test_c08_objectives_sectorcomplete_complete_registration",
+        "test_all_c08_objectives_sectorcomplete_complete_input_evidence_is_exact",
+        "test_c08_objectives_sectorcomplete_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_sectorcomplete_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteCompleteProof"
+    },
+    "source_objectives_sectorcomplete_complete_result.complete": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_sectorcomplete_complete_state",
+      "godot_symbol": "source_objectives_sectorcomplete_complete_result.complete",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.SectorComplete.complete()",
+      "java_expr": "            return preset.sector.save != null && preset.sector.isCaptured() && preset.sector.hasBase();",
+      "rule": "The complete() result (Objectives.java:75-87).",
+      "tests": [
+        "test_c08_objectives_sectorcomplete_complete_registration",
+        "test_all_c08_objectives_sectorcomplete_complete_input_evidence_is_exact",
+        "test_c08_objectives_sectorcomplete_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_sectorcomplete_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteCompleteProof"
+    },
+    "source_objectives_sectorcomplete_display_input.display_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_sectorcomplete_display_state",
+      "godot_symbol": "source_objectives_sectorcomplete_display_input.display_text",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.SectorComplete.display()",
+      "java_expr": "Core.bundle.format(\"requirement.capture\",",
+      "rule": "The bundle.format call is precomputed; the frame hands the formatted display string.",
+      "tests": [
+        "test_c08_objectives_sectorcomplete_display_registration",
+        "test_all_c08_objectives_sectorcomplete_display_input_evidence_is_exact",
+        "test_c08_objectives_sectorcomplete_display_state",
+        "test_reference_graph_and_actual_c08_objectives_sectorcomplete_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteDisplayProof"
+    },
+    "source_objectives_sectorcomplete_display_result.display": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_sectorcomplete_display_state",
+      "godot_symbol": "source_objectives_sectorcomplete_display_result.display",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.SectorComplete.display()",
+      "java_expr": "            return Core.bundle.format(\"requirement.capture\", preset.localizedName);",
+      "rule": "The display() result (Objectives.java:75-87).",
+      "tests": [
+        "test_c08_objectives_sectorcomplete_display_registration",
+        "test_all_c08_objectives_sectorcomplete_display_input_evidence_is_exact",
+        "test_c08_objectives_sectorcomplete_display_state",
+        "test_reference_graph_and_actual_c08_objectives_sectorcomplete_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteDisplayProof"
+    },
+    "source_objectives_sectorcomplete_to_string_input.preset_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_sectorcomplete_to_string_state",
+      "godot_symbol": "source_objectives_sectorcomplete_to_string_input.preset_name",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.SectorComplete.toString()",
+      "java_expr": "\"sectorComplete: \" + preset",
+      "rule": "The preset is passed as its display string; SectorPreset.toString is NOT ported here.",
+      "tests": [
+        "test_c08_objectives_sectorcomplete_to_string_registration",
+        "test_all_c08_objectives_sectorcomplete_to_string_input_evidence_is_exact",
+        "test_c08_objectives_sectorcomplete_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_sectorcomplete_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteToStringProof"
+    },
+    "source_objectives_sectorcomplete_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_sectorcomplete_to_string_state",
+      "godot_symbol": "source_objectives_sectorcomplete_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.SectorComplete.toString()",
+      "java_expr": "            return \"sectorComplete: \" + preset;",
+      "rule": "The toString() result (Objectives.java:75-87).",
+      "tests": [
+        "test_c08_objectives_sectorcomplete_to_string_registration",
+        "test_all_c08_objectives_sectorcomplete_to_string_input_evidence_is_exact",
+        "test_c08_objectives_sectorcomplete_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_sectorcomplete_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteToStringProof"
+    },
+    "source_objectives_onsector_complete_input.complete": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_onsector_complete_state",
+      "godot_symbol": "source_objectives_onsector_complete_input.complete",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.OnSector.complete()",
+      "java_expr": "preset.sector.hasBase()",
+      "rule": "The hasBase() predicate is live; the frame hands the resolved bool.",
+      "tests": [
+        "test_c08_objectives_onsector_complete_registration",
+        "test_all_c08_objectives_onsector_complete_input_evidence_is_exact",
+        "test_c08_objectives_onsector_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_onsector_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnSectorCompleteProof"
+    },
+    "source_objectives_onsector_complete_result.complete": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_onsector_complete_state",
+      "godot_symbol": "source_objectives_onsector_complete_result.complete",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.OnSector.complete()",
+      "java_expr": "            return preset.sector.hasBase();",
+      "rule": "The complete() result (Objectives.java:100-112).",
+      "tests": [
+        "test_c08_objectives_onsector_complete_registration",
+        "test_all_c08_objectives_onsector_complete_input_evidence_is_exact",
+        "test_c08_objectives_onsector_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_onsector_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnSectorCompleteProof"
+    },
+    "source_objectives_onsector_display_input.display_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_onsector_display_state",
+      "godot_symbol": "source_objectives_onsector_display_input.display_text",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.OnSector.display()",
+      "java_expr": "Core.bundle.format(\"requirement.onsector\",",
+      "rule": "The bundle.format call is precomputed; the frame hands the formatted display string.",
+      "tests": [
+        "test_c08_objectives_onsector_display_registration",
+        "test_all_c08_objectives_onsector_display_input_evidence_is_exact",
+        "test_c08_objectives_onsector_display_state",
+        "test_reference_graph_and_actual_c08_objectives_onsector_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnSectorDisplayProof"
+    },
+    "source_objectives_onsector_display_result.display": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_onsector_display_state",
+      "godot_symbol": "source_objectives_onsector_display_result.display",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.OnSector.display()",
+      "java_expr": "            return Core.bundle.format(\"requirement.onsector\", preset.localizedName);",
+      "rule": "The display() result (Objectives.java:100-112).",
+      "tests": [
+        "test_c08_objectives_onsector_display_registration",
+        "test_all_c08_objectives_onsector_display_input_evidence_is_exact",
+        "test_c08_objectives_onsector_display_state",
+        "test_reference_graph_and_actual_c08_objectives_onsector_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnSectorDisplayProof"
+    },
+    "source_objectives_onsector_to_string_input.preset_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_onsector_to_string_state",
+      "godot_symbol": "source_objectives_onsector_to_string_input.preset_name",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.OnSector.toString()",
+      "java_expr": "\"onSector: \" + preset",
+      "rule": "The preset is passed as its display string; SectorPreset.toString is NOT ported here.",
+      "tests": [
+        "test_c08_objectives_onsector_to_string_registration",
+        "test_all_c08_objectives_onsector_to_string_input_evidence_is_exact",
+        "test_c08_objectives_onsector_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_onsector_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnSectorToStringProof"
+    },
+    "source_objectives_onsector_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_onsector_to_string_state",
+      "godot_symbol": "source_objectives_onsector_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.OnSector.toString()",
+      "java_expr": "            return \"onSector: \" + preset;",
+      "rule": "The toString() result (Objectives.java:100-112).",
+      "tests": [
+        "test_c08_objectives_onsector_to_string_registration",
+        "test_all_c08_objectives_onsector_to_string_input_evidence_is_exact",
+        "test_c08_objectives_onsector_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_onsector_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnSectorToStringProof"
+    },
+    "source_objectives_onplanet_complete_input.complete": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_onplanet_complete_state",
+      "godot_symbol": "source_objectives_onplanet_complete_input.complete",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.OnPlanet.complete()",
+      "java_expr": "planet.sectors.contains(Sector::hasBase)",
+      "rule": "The any-sector-has-base scan is live; the frame hands the resolved bool.",
+      "tests": [
+        "test_c08_objectives_onplanet_complete_registration",
+        "test_all_c08_objectives_onplanet_complete_input_evidence_is_exact",
+        "test_c08_objectives_onplanet_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_onplanet_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnPlanetCompleteProof"
+    },
+    "source_objectives_onplanet_complete_result.complete": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_onplanet_complete_state",
+      "godot_symbol": "source_objectives_onplanet_complete_result.complete",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.OnPlanet.complete()",
+      "java_expr": "            return planet.sectors.contains(Sector::hasBase);",
+      "rule": "The complete() result (Objectives.java:125-137).",
+      "tests": [
+        "test_c08_objectives_onplanet_complete_registration",
+        "test_all_c08_objectives_onplanet_complete_input_evidence_is_exact",
+        "test_c08_objectives_onplanet_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_onplanet_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnPlanetCompleteProof"
+    },
+    "source_objectives_onplanet_display_input.display_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_onplanet_display_state",
+      "godot_symbol": "source_objectives_onplanet_display_input.display_text",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.OnPlanet.display()",
+      "java_expr": "Core.bundle.format(\"requirement.onplanet\",",
+      "rule": "The bundle.format call is precomputed; the frame hands the formatted display string.",
+      "tests": [
+        "test_c08_objectives_onplanet_display_registration",
+        "test_all_c08_objectives_onplanet_display_input_evidence_is_exact",
+        "test_c08_objectives_onplanet_display_state",
+        "test_reference_graph_and_actual_c08_objectives_onplanet_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnPlanetDisplayProof"
+    },
+    "source_objectives_onplanet_display_result.display": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_onplanet_display_state",
+      "godot_symbol": "source_objectives_onplanet_display_result.display",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.OnPlanet.display()",
+      "java_expr": "            return Core.bundle.format(\"requirement.onplanet\", planet.localizedName);",
+      "rule": "The display() result (Objectives.java:125-137).",
+      "tests": [
+        "test_c08_objectives_onplanet_display_registration",
+        "test_all_c08_objectives_onplanet_display_input_evidence_is_exact",
+        "test_c08_objectives_onplanet_display_state",
+        "test_reference_graph_and_actual_c08_objectives_onplanet_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnPlanetDisplayProof"
+    },
+    "source_objectives_onplanet_to_string_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_onplanet_to_string_state",
+      "godot_symbol": "source_objectives_onplanet_to_string_input.planet_name",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.OnPlanet.toString()",
+      "java_expr": "\"onPlanet: \" + planet",
+      "rule": "The planet is passed as its display string; Planet.toString is NOT ported here.",
+      "tests": [
+        "test_c08_objectives_onplanet_to_string_registration",
+        "test_all_c08_objectives_onplanet_to_string_input_evidence_is_exact",
+        "test_c08_objectives_onplanet_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_onplanet_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnPlanetToStringProof"
+    },
+    "source_objectives_onplanet_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objectives_onplanet_to_string_state",
+      "godot_symbol": "source_objectives_onplanet_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.OnPlanet.toString()",
+      "java_expr": "            return \"onPlanet: \" + planet;",
+      "rule": "The toString() result (Objectives.java:125-137).",
+      "tests": [
+        "test_c08_objectives_onplanet_to_string_registration",
+        "test_all_c08_objectives_onplanet_to_string_input_evidence_is_exact",
+        "test_c08_objectives_onplanet_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_onplanet_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnPlanetToStringProof"
     }
   },
   "version": 1

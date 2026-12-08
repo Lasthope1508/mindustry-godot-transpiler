@@ -97515,6 +97515,381 @@
       ],
       "runtime_proof": "/root/C08SectorInfoGetImportRateProof",
       "rule": "Source-backed SectorInfo.getImportRate(Planet, Item) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "SourceObjectivesState.source_objectives_research_complete_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.Research.complete()",
+      "params": [
+        {
+          "name": "complete",
+          "type": "bool",
+          "schema": "source_objectives_research_complete_input.complete"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "complete"
+      ],
+      "tests": [
+        "test_c08_objectives_research_complete_registration",
+        "test_all_c08_objectives_research_complete_input_evidence_is_exact",
+        "test_c08_objectives_research_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_research_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesResearchCompleteProof",
+      "rule": "Source-backed Objectives.Research.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_research_display_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.Research.display()",
+      "params": [
+        {
+          "name": "display_text",
+          "type": "String",
+          "schema": "source_objectives_research_display_input.display_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "display"
+      ],
+      "tests": [
+        "test_c08_objectives_research_display_registration",
+        "test_all_c08_objectives_research_display_input_evidence_is_exact",
+        "test_c08_objectives_research_display_state",
+        "test_reference_graph_and_actual_c08_objectives_research_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesResearchDisplayProof",
+      "rule": "Source-backed Objectives.Research.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_research_to_string_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.Research.toString()",
+      "params": [
+        {
+          "name": "content_name",
+          "type": "String",
+          "schema": "source_objectives_research_to_string_input.content_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_objectives_research_to_string_registration",
+        "test_all_c08_objectives_research_to_string_input_evidence_is_exact",
+        "test_c08_objectives_research_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_research_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesResearchToStringProof",
+      "rule": "Source-backed Objectives.Research.toString() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_produce_complete_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.Produce.complete()",
+      "params": [
+        {
+          "name": "complete",
+          "type": "bool",
+          "schema": "source_objectives_produce_complete_input.complete"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "complete"
+      ],
+      "tests": [
+        "test_c08_objectives_produce_complete_registration",
+        "test_all_c08_objectives_produce_complete_input_evidence_is_exact",
+        "test_c08_objectives_produce_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_produce_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesProduceCompleteProof",
+      "rule": "Source-backed Objectives.Produce.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_produce_display_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.Produce.display()",
+      "params": [
+        {
+          "name": "display_text",
+          "type": "String",
+          "schema": "source_objectives_produce_display_input.display_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "display"
+      ],
+      "tests": [
+        "test_c08_objectives_produce_display_registration",
+        "test_all_c08_objectives_produce_display_input_evidence_is_exact",
+        "test_c08_objectives_produce_display_state",
+        "test_reference_graph_and_actual_c08_objectives_produce_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesProduceDisplayProof",
+      "rule": "Source-backed Objectives.Produce.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_produce_to_string_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.Produce.toString()",
+      "params": [
+        {
+          "name": "content_name",
+          "type": "String",
+          "schema": "source_objectives_produce_to_string_input.content_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_objectives_produce_to_string_registration",
+        "test_all_c08_objectives_produce_to_string_input_evidence_is_exact",
+        "test_c08_objectives_produce_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_produce_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesProduceToStringProof",
+      "rule": "Source-backed Objectives.Produce.toString() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_sectorcomplete_complete_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.SectorComplete.complete()",
+      "params": [
+        {
+          "name": "complete",
+          "type": "bool",
+          "schema": "source_objectives_sectorcomplete_complete_input.complete"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "complete"
+      ],
+      "tests": [
+        "test_c08_objectives_sectorcomplete_complete_registration",
+        "test_all_c08_objectives_sectorcomplete_complete_input_evidence_is_exact",
+        "test_c08_objectives_sectorcomplete_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_sectorcomplete_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteCompleteProof",
+      "rule": "Source-backed Objectives.SectorComplete.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_sectorcomplete_display_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.SectorComplete.display()",
+      "params": [
+        {
+          "name": "display_text",
+          "type": "String",
+          "schema": "source_objectives_sectorcomplete_display_input.display_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "display"
+      ],
+      "tests": [
+        "test_c08_objectives_sectorcomplete_display_registration",
+        "test_all_c08_objectives_sectorcomplete_display_input_evidence_is_exact",
+        "test_c08_objectives_sectorcomplete_display_state",
+        "test_reference_graph_and_actual_c08_objectives_sectorcomplete_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteDisplayProof",
+      "rule": "Source-backed Objectives.SectorComplete.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_sectorcomplete_to_string_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.SectorComplete.toString()",
+      "params": [
+        {
+          "name": "preset_name",
+          "type": "String",
+          "schema": "source_objectives_sectorcomplete_to_string_input.preset_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_objectives_sectorcomplete_to_string_registration",
+        "test_all_c08_objectives_sectorcomplete_to_string_input_evidence_is_exact",
+        "test_c08_objectives_sectorcomplete_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_sectorcomplete_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteToStringProof",
+      "rule": "Source-backed Objectives.SectorComplete.toString() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_onsector_complete_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.OnSector.complete()",
+      "params": [
+        {
+          "name": "complete",
+          "type": "bool",
+          "schema": "source_objectives_onsector_complete_input.complete"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "complete"
+      ],
+      "tests": [
+        "test_c08_objectives_onsector_complete_registration",
+        "test_all_c08_objectives_onsector_complete_input_evidence_is_exact",
+        "test_c08_objectives_onsector_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_onsector_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnSectorCompleteProof",
+      "rule": "Source-backed Objectives.OnSector.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_onsector_display_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.OnSector.display()",
+      "params": [
+        {
+          "name": "display_text",
+          "type": "String",
+          "schema": "source_objectives_onsector_display_input.display_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "display"
+      ],
+      "tests": [
+        "test_c08_objectives_onsector_display_registration",
+        "test_all_c08_objectives_onsector_display_input_evidence_is_exact",
+        "test_c08_objectives_onsector_display_state",
+        "test_reference_graph_and_actual_c08_objectives_onsector_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnSectorDisplayProof",
+      "rule": "Source-backed Objectives.OnSector.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_onsector_to_string_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.OnSector.toString()",
+      "params": [
+        {
+          "name": "preset_name",
+          "type": "String",
+          "schema": "source_objectives_onsector_to_string_input.preset_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_objectives_onsector_to_string_registration",
+        "test_all_c08_objectives_onsector_to_string_input_evidence_is_exact",
+        "test_c08_objectives_onsector_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_onsector_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnSectorToStringProof",
+      "rule": "Source-backed Objectives.OnSector.toString() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_onplanet_complete_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.OnPlanet.complete()",
+      "params": [
+        {
+          "name": "complete",
+          "type": "bool",
+          "schema": "source_objectives_onplanet_complete_input.complete"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "complete"
+      ],
+      "tests": [
+        "test_c08_objectives_onplanet_complete_registration",
+        "test_all_c08_objectives_onplanet_complete_input_evidence_is_exact",
+        "test_c08_objectives_onplanet_complete_state",
+        "test_reference_graph_and_actual_c08_objectives_onplanet_complete"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnPlanetCompleteProof",
+      "rule": "Source-backed Objectives.OnPlanet.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_onplanet_display_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.OnPlanet.display()",
+      "params": [
+        {
+          "name": "display_text",
+          "type": "String",
+          "schema": "source_objectives_onplanet_display_input.display_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "display"
+      ],
+      "tests": [
+        "test_c08_objectives_onplanet_display_registration",
+        "test_all_c08_objectives_onplanet_display_input_evidence_is_exact",
+        "test_c08_objectives_onplanet_display_state",
+        "test_reference_graph_and_actual_c08_objectives_onplanet_display"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnPlanetDisplayProof",
+      "rule": "Source-backed Objectives.OnPlanet.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "SourceObjectivesState.source_objectives_onplanet_to_string_state": {
+      "status": "active",
+      "source_slice": "N2635",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.OnPlanet.toString()",
+      "params": [
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_objectives_onplanet_to_string_input.planet_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_objectives_onplanet_to_string_registration",
+        "test_all_c08_objectives_onplanet_to_string_input_evidence_is_exact",
+        "test_c08_objectives_onplanet_to_string_state",
+        "test_reference_graph_and_actual_c08_objectives_onplanet_to_string"
+      ],
+      "runtime_proof": "/root/C08ObjectivesOnPlanetToStringProof",
+      "rule": "Source-backed Objectives.OnPlanet.toString() state from core/src/mindustry/game/Objectives.java."
     }
   },
   "policy": {

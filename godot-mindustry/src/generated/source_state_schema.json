@@ -284776,6 +284776,576 @@
       },
       "runtime_proof": "/root/C08SectorInfoGetImportRateProof",
       "rule": "Source-backed SectorInfo.getImportRate(Planet, Item) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_objectives_research_complete_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_research_complete_state",
+      "source_slice": "N2635",
+      "keys": {
+        "complete": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "content.unlockedHost()",
+          "rule": "The unlockedHost() predicate is live (reads net.client and researched); the frame hands the resolved bool.",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_research_complete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesResearchCompleteProof",
+      "rule": "Source-backed Objectives.Research.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_research_complete_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_research_complete_state",
+      "source_slice": "N2635",
+      "keys": {
+        "complete": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return content.unlockedHost();",
+          "rule": "The complete() result (Objectives.java:21-36).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_research_complete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesResearchCompleteProof",
+      "rule": "Source-backed Objectives.Research.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_research_display_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_research_display_state",
+      "source_slice": "N2635",
+      "keys": {
+        "display_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "Core.bundle.format(\"requirement.research\",",
+          "rule": "The bundle.format call is precomputed; the frame hands the formatted display string. TODO from Java: broken for multi tech nodes.",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_research_display_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesResearchDisplayProof",
+      "rule": "Source-backed Objectives.Research.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_research_display_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_research_display_state",
+      "source_slice": "N2635",
+      "keys": {
+        "display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return Core.bundle.format(\"requirement.research\",",
+          "rule": "The display() result (Objectives.java:21-36).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_research_display_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesResearchDisplayProof",
+      "rule": "Source-backed Objectives.Research.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_research_to_string_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_research_to_string_state",
+      "source_slice": "N2635",
+      "keys": {
+        "content_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "\"research: \" + content",
+          "rule": "The content is passed as its display string; UnlockableContent.toString is NOT ported here (MappableContent.toString twin, N1784).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_research_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesResearchToStringProof",
+      "rule": "Source-backed Objectives.Research.toString() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_research_to_string_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_research_to_string_state",
+      "source_slice": "N2635",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return \"research: \" + content;",
+          "rule": "The toString() result (Objectives.java:21-36).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_research_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesResearchToStringProof",
+      "rule": "Source-backed Objectives.Research.toString() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_produce_complete_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_produce_complete_state",
+      "source_slice": "N2635",
+      "keys": {
+        "complete": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "content.unlockedHost()",
+          "rule": "The unlockedHost() predicate is live (reads net.client and researched); the frame hands the resolved bool.",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_produce_complete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesProduceCompleteProof",
+      "rule": "Source-backed Objectives.Produce.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_produce_complete_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_produce_complete_state",
+      "source_slice": "N2635",
+      "keys": {
+        "complete": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return content.unlockedHost();",
+          "rule": "The complete() result (Objectives.java:49-62).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_produce_complete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesProduceCompleteProof",
+      "rule": "Source-backed Objectives.Produce.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_produce_display_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_produce_display_state",
+      "source_slice": "N2635",
+      "keys": {
+        "display_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "Core.bundle.format(\"requirement.produce\",",
+          "rule": "The bundle.format call is precomputed; the frame hands the formatted display string.",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_produce_display_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesProduceDisplayProof",
+      "rule": "Source-backed Objectives.Produce.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_produce_display_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_produce_display_state",
+      "source_slice": "N2635",
+      "keys": {
+        "display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return Core.bundle.format(\"requirement.produce\",",
+          "rule": "The display() result (Objectives.java:49-62).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_produce_display_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesProduceDisplayProof",
+      "rule": "Source-backed Objectives.Produce.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_produce_to_string_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_produce_to_string_state",
+      "source_slice": "N2635",
+      "keys": {
+        "content_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "\"produce: \" + content",
+          "rule": "The content is passed as its display string; UnlockableContent.toString is NOT ported here (MappableContent.toString twin, N1784).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_produce_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesProduceToStringProof",
+      "rule": "Source-backed Objectives.Produce.toString() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_produce_to_string_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_produce_to_string_state",
+      "source_slice": "N2635",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return \"produce: \" + content;",
+          "rule": "The toString() result (Objectives.java:49-62).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_produce_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesProduceToStringProof",
+      "rule": "Source-backed Objectives.Produce.toString() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_sectorcomplete_complete_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_sectorcomplete_complete_state",
+      "source_slice": "N2635",
+      "keys": {
+        "complete": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "preset.sector.save != null && preset.sector.isCaptured() && preset.sector.hasBase()",
+          "rule": "All three conditions (save present, isCaptured, hasBase) are live; the frame folds them into one precomputed bool.",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_sectorcomplete_complete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteCompleteProof",
+      "rule": "Source-backed Objectives.SectorComplete.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_sectorcomplete_complete_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_sectorcomplete_complete_state",
+      "source_slice": "N2635",
+      "keys": {
+        "complete": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return preset.sector.save != null && preset.sector.isCaptured() && preset.sector.hasBase();",
+          "rule": "The complete() result (Objectives.java:75-87).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_sectorcomplete_complete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteCompleteProof",
+      "rule": "Source-backed Objectives.SectorComplete.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_sectorcomplete_display_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_sectorcomplete_display_state",
+      "source_slice": "N2635",
+      "keys": {
+        "display_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "Core.bundle.format(\"requirement.capture\",",
+          "rule": "The bundle.format call is precomputed; the frame hands the formatted display string.",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_sectorcomplete_display_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteDisplayProof",
+      "rule": "Source-backed Objectives.SectorComplete.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_sectorcomplete_display_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_sectorcomplete_display_state",
+      "source_slice": "N2635",
+      "keys": {
+        "display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return Core.bundle.format(\"requirement.capture\", preset.localizedName);",
+          "rule": "The display() result (Objectives.java:75-87).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_sectorcomplete_display_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteDisplayProof",
+      "rule": "Source-backed Objectives.SectorComplete.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_sectorcomplete_to_string_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_sectorcomplete_to_string_state",
+      "source_slice": "N2635",
+      "keys": {
+        "preset_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "\"sectorComplete: \" + preset",
+          "rule": "The preset is passed as its display string; SectorPreset.toString is NOT ported here.",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_sectorcomplete_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteToStringProof",
+      "rule": "Source-backed Objectives.SectorComplete.toString() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_sectorcomplete_to_string_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_sectorcomplete_to_string_state",
+      "source_slice": "N2635",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return \"sectorComplete: \" + preset;",
+          "rule": "The toString() result (Objectives.java:75-87).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_sectorcomplete_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesSectorCompleteToStringProof",
+      "rule": "Source-backed Objectives.SectorComplete.toString() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_onsector_complete_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_onsector_complete_state",
+      "source_slice": "N2635",
+      "keys": {
+        "complete": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "preset.sector.hasBase()",
+          "rule": "The hasBase() predicate is live; the frame hands the resolved bool.",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_onsector_complete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesOnSectorCompleteProof",
+      "rule": "Source-backed Objectives.OnSector.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_onsector_complete_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_onsector_complete_state",
+      "source_slice": "N2635",
+      "keys": {
+        "complete": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return preset.sector.hasBase();",
+          "rule": "The complete() result (Objectives.java:100-112).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_onsector_complete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesOnSectorCompleteProof",
+      "rule": "Source-backed Objectives.OnSector.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_onsector_display_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_onsector_display_state",
+      "source_slice": "N2635",
+      "keys": {
+        "display_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "Core.bundle.format(\"requirement.onsector\",",
+          "rule": "The bundle.format call is precomputed; the frame hands the formatted display string.",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_onsector_display_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesOnSectorDisplayProof",
+      "rule": "Source-backed Objectives.OnSector.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_onsector_display_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_onsector_display_state",
+      "source_slice": "N2635",
+      "keys": {
+        "display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return Core.bundle.format(\"requirement.onsector\", preset.localizedName);",
+          "rule": "The display() result (Objectives.java:100-112).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_onsector_display_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesOnSectorDisplayProof",
+      "rule": "Source-backed Objectives.OnSector.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_onsector_to_string_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_onsector_to_string_state",
+      "source_slice": "N2635",
+      "keys": {
+        "preset_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "\"onSector: \" + preset",
+          "rule": "The preset is passed as its display string; SectorPreset.toString is NOT ported here.",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_onsector_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesOnSectorToStringProof",
+      "rule": "Source-backed Objectives.OnSector.toString() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_onsector_to_string_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_onsector_to_string_state",
+      "source_slice": "N2635",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return \"onSector: \" + preset;",
+          "rule": "The toString() result (Objectives.java:100-112).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_onsector_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesOnSectorToStringProof",
+      "rule": "Source-backed Objectives.OnSector.toString() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_onplanet_complete_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_onplanet_complete_state",
+      "source_slice": "N2635",
+      "keys": {
+        "complete": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "planet.sectors.contains(Sector::hasBase)",
+          "rule": "The any-sector-has-base scan is live; the frame hands the resolved bool.",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_onplanet_complete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesOnPlanetCompleteProof",
+      "rule": "Source-backed Objectives.OnPlanet.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_onplanet_complete_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_onplanet_complete_state",
+      "source_slice": "N2635",
+      "keys": {
+        "complete": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return planet.sectors.contains(Sector::hasBase);",
+          "rule": "The complete() result (Objectives.java:125-137).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_onplanet_complete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesOnPlanetCompleteProof",
+      "rule": "Source-backed Objectives.OnPlanet.complete() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_onplanet_display_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_onplanet_display_state",
+      "source_slice": "N2635",
+      "keys": {
+        "display_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "Core.bundle.format(\"requirement.onplanet\",",
+          "rule": "The bundle.format call is precomputed; the frame hands the formatted display string.",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_onplanet_display_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesOnPlanetDisplayProof",
+      "rule": "Source-backed Objectives.OnPlanet.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_onplanet_display_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_onplanet_display_state",
+      "source_slice": "N2635",
+      "keys": {
+        "display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return Core.bundle.format(\"requirement.onplanet\", planet.localizedName);",
+          "rule": "The display() result (Objectives.java:125-137).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_onplanet_display_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesOnPlanetDisplayProof",
+      "rule": "Source-backed Objectives.OnPlanet.display() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_onplanet_to_string_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_onplanet_to_string_state",
+      "source_slice": "N2635",
+      "keys": {
+        "planet_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "\"onPlanet: \" + planet",
+          "rule": "The planet is passed as its display string; Planet.toString is NOT ported here.",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_onplanet_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesOnPlanetToStringProof",
+      "rule": "Source-backed Objectives.OnPlanet.toString() state from core/src/mindustry/game/Objectives.java."
+    },
+    "source_objectives_onplanet_to_string_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objectives_onplanet_to_string_state",
+      "source_slice": "N2635",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "            return \"onPlanet: \" + planet;",
+          "rule": "The toString() result (Objectives.java:125-137).",
+          "used_by": [
+            "SourceObjectivesState.source_objectives_onplanet_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectivesOnPlanetToStringProof",
+      "rule": "Source-backed Objectives.OnPlanet.toString() state from core/src/mindustry/game/Objectives.java."
     }
   },
   "version": 1
