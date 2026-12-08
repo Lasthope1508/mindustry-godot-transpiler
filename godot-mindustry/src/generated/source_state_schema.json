@@ -276315,6 +276315,390 @@
       },
       "runtime_proof": "/root/C08MapGetHightScoreProof",
       "rule": "Source-backed Map.getHightScore() state from Map.java."
+    },
+    "source_net_get_packet_class_id_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_get_packet_class_id_state",
+      "source_slice": "N2614",
+      "keys": {
+        "packet_class": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public static byte getPacketClassId(Class<?> c){",
+          "rule": "The Class<?> argument (Net.java:68): the packet class whose registered id is wanted, carried by name.",
+          "used_by": [
+            "SourceNetState.source_net_get_packet_class_id_state"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return (byte)packetToId.get(c, -1);",
+          "rule": "The packetToId.get(c, -1) value the frame read (Net.java:69): the registered packet id, or -1 when the class is not registered.",
+          "used_by": [
+            "SourceNetState.source_net_get_packet_class_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetGetPacketClassIdProof",
+      "rule": "Source-backed Net.getPacketClassId(Class) state from Net.java."
+    },
+    "source_net_get_packet_class_id_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_get_packet_class_id_state",
+      "source_slice": "N2614",
+      "keys": {
+        "packet_class_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return (byte)packetToId.get(c, -1);",
+          "rule": "The (byte)packetToId.get(c, -1) result (Net.java:69): the packet id as a Java byte -- values wrap outside -128..127 -- a real int (TYPE_INT).",
+          "used_by": [
+            "SourceNetState.source_net_get_packet_class_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetGetPacketClassIdProof",
+      "rule": "Source-backed Net.getPacketClassId(Class) state from Net.java."
+    },
+    "source_net_new_packet_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_new_packet_state",
+      "source_slice": "N2614",
+      "keys": {
+        "packet_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return ((Prov<T>)packetProvs.get(id & 0xff)).get();",
+          "rule": "The raw byte id argument (Net.java:78-79), passed unmasked: the GD function applies the body mask id & 0xff itself.",
+          "used_by": [
+            "SourceNetState.source_net_new_packet_state"
+          ]
+        },
+        "packet_types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return ((Prov<T>)packetProvs.get(id & 0xff)).get();",
+          "rule": "The packetProvs provider type names by packet index (Net.java:79), precomputed by the frame: packet_types[i] is the type name of the packet registered with id i.",
+          "used_by": [
+            "SourceNetState.source_net_new_packet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetNewPacketProof",
+      "rule": "Source-backed Net.newPacket(byte) state from Net.java."
+    },
+    "source_net_new_packet_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_new_packet_state",
+      "source_slice": "N2614",
+      "keys": {
+        "packet": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return ((Prov<T>)packetProvs.get(id & 0xff)).get();",
+          "rule": "The packet-dict frame for ((Prov<T>)packetProvs.get(id & 0xff)).get() (Net.java:79): {\"type\": the type name at the masked index} -- no live packet object.",
+          "used_by": [
+            "SourceNetState.source_net_new_packet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetNewPacketProof",
+      "rule": "Source-backed Net.newPacket(byte) state from Net.java."
+    },
+    "source_net_active_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_active_state",
+      "source_slice": "N2614",
+      "keys": {
+        "active": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return active;",
+          "rule": "The active field value the frame read (Net.java:390-391): whether the net is active, e.g. whether this is a multiplayer game.",
+          "used_by": [
+            "SourceNetState.source_net_active_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetActiveProof",
+      "rule": "Source-backed Net.active() state from Net.java."
+    },
+    "source_net_active_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_active_state",
+      "source_slice": "N2614",
+      "keys": {
+        "active": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return active;",
+          "rule": "The active field itself (Net.java:391) -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceNetState.source_net_active_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetActiveProof",
+      "rule": "Source-backed Net.active() state from Net.java."
+    },
+    "source_net_server_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_state",
+      "source_slice": "N2614",
+      "keys": {
+        "server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return server && active;",
+          "rule": "The server field value the frame read (Net.java:397-398): whether this side hosts the game.",
+          "used_by": [
+            "SourceNetState.source_net_server_state"
+          ]
+        },
+        "active": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return server && active;",
+          "rule": "The active field value the frame read (Net.java:397-398): whether the net is active.",
+          "used_by": [
+            "SourceNetState.source_net_server_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetIsServerProof",
+      "rule": "Source-backed Net.server() state from Net.java."
+    },
+    "source_net_server_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_state",
+      "source_slice": "N2614",
+      "keys": {
+        "server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return server && active;",
+          "rule": "server && active (Net.java:398): true only on a server that is also active -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceNetState.source_net_server_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetIsServerProof",
+      "rule": "Source-backed Net.server() state from Net.java."
+    },
+    "source_data_manager_has_asset_path_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_has_asset_path_state",
+      "source_slice": "N2614",
+      "keys": {
+        "asset_paths": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(type).contains(a -> a.path.equals(path));",
+          "rule": "The a.path values of getAssets(type) the frame read (DataManager.java:251-252), in asset order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_has_asset_path_state"
+          ]
+        },
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(type).contains(a -> a.path.equals(path));",
+          "rule": "The path argument (DataManager.java:251): the asset path to look for.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_has_asset_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerHasAssetPathProof",
+      "rule": "Source-backed DataManager.hasAssetPath(DataAssetType, String) state from DataManager.java."
+    },
+    "source_data_manager_has_asset_path_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_has_asset_path_state",
+      "source_slice": "N2614",
+      "keys": {
+        "has": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(type).contains(a -> a.path.equals(path));",
+          "rule": "getAssets(type).contains(a -> a.path.equals(path)) (DataManager.java:252): true when any asset of the type has exactly this path -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_has_asset_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerHasAssetPathProof",
+      "rule": "Source-backed DataManager.hasAssetPath(DataAssetType, String) state from DataManager.java."
+    },
+    "source_data_manager_has_asset_name_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_has_asset_name_state",
+      "source_slice": "N2614",
+      "keys": {
+        "asset_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name));",
+          "rule": "The a.name values of getAssets(type) the frame read (DataManager.java:255-256), in asset order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_has_asset_name_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name));",
+          "rule": "The name argument (DataManager.java:255): the asset name to look for.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_has_asset_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerHasAssetNameProof",
+      "rule": "Source-backed DataManager.hasAssetName(DataAssetType, String) state from DataManager.java."
+    },
+    "source_data_manager_has_asset_name_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_has_asset_name_state",
+      "source_slice": "N2614",
+      "keys": {
+        "has": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name));",
+          "rule": "getAssets(type).contains(a -> a.name.equals(name)) (DataManager.java:256): true when any asset of the type has exactly this name -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_has_asset_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerHasAssetNameProof",
+      "rule": "Source-backed DataManager.hasAssetName(DataAssetType, String) state from DataManager.java."
+    },
+    "source_data_manager_has_asset_name_or_path_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_has_asset_name_or_path_state",
+      "source_slice": "N2614",
+      "keys": {
+        "asset_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name) || a.path.equals(path));",
+          "rule": "The a.name values of getAssets(type) the frame read (DataManager.java:259-260), in asset order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_has_asset_name_or_path_state"
+          ]
+        },
+        "asset_paths": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name) || a.path.equals(path));",
+          "rule": "The a.path values of getAssets(type) the frame read (DataManager.java:259-260), parallel to asset_names.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_has_asset_name_or_path_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name) || a.path.equals(path));",
+          "rule": "The name argument (DataManager.java:259): the asset name to look for.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_has_asset_name_or_path_state"
+          ]
+        },
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name) || a.path.equals(path));",
+          "rule": "The path argument (DataManager.java:259): the asset path to look for.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_has_asset_name_or_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerHasAssetNameOrPathProof",
+      "rule": "Source-backed DataManager.hasAssetNameOrPath(DataAssetType, String, String) state from DataManager.java."
+    },
+    "source_data_manager_has_asset_name_or_path_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_has_asset_name_or_path_state",
+      "source_slice": "N2614",
+      "keys": {
+        "has": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name) || a.path.equals(path));",
+          "rule": "getAssets(type).contains(a -> a.name.equals(name) || a.path.equals(path)) (DataManager.java:260): true when any asset matches by name or by path -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_has_asset_name_or_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerHasAssetNameOrPathProof",
+      "rule": "Source-backed DataManager.hasAssetNameOrPath(DataAssetType, String, String) state from DataManager.java."
+    },
+    "source_administration_get_whitelisted_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_whitelisted_state",
+      "source_slice": "N2614",
+      "keys": {
+        "player_infos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return playerInfo.values().toSeq().select(p -> isWhitelisted(p.id, p.adminUsid));",
+          "rule": "The playerInfo.values() snapshot the frame read (Administration.java:455-456): each entry is a Dictionary carrying at least its id and the precomputed whitelisted flag.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_whitelisted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetWhitelistedProof",
+      "rule": "Source-backed Administration.getWhitelisted() state from Administration.java."
+    },
+    "source_administration_get_whitelisted_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_whitelisted_state",
+      "source_slice": "N2614",
+      "keys": {
+        "whitelisted": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return playerInfo.values().toSeq().select(p -> isWhitelisted(p.id, p.adminUsid));",
+          "rule": "playerInfo.values().toSeq().select(p -> isWhitelisted(p.id, p.adminUsid)) (Administration.java:456): the entries whose whitelisted flag is set, in snapshot order.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_whitelisted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetWhitelistedProof",
+      "rule": "Source-backed Administration.getWhitelisted() state from Administration.java."
     }
   },
   "version": 1

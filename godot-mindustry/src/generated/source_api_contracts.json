@@ -91528,6 +91528,246 @@
       ],
       "runtime_proof": "/root/C08GenerateFilterSimpleNameProof; /root/C08GenerateFilterNameProof; /root/C08WorldFilterContextProof; /root/C08WorldMakeSectorContextProof; /root/C08TechTreeContextProof; /root/C08UnlockableContentGetLogicIdProof; /root/C08PlanetGetSectorProof; /root/C08UIGetIconProof; /root/C08UIGetIconStringProof; /root/C08MirrorFilterLeftProof; /root/C08MapGetHightScoreProof",
       "rule": "Source-backed GenerateFilter.simpleName()/name() + World.filterContext(Map)/makeSectorContext(Sector) + TechTree.context() + UnlockableContent.getLogicId() + Planet.getSector(Ptile) + UI.getIcon(String)/getIcon(String, String) + MirrorFilter.left(Vec2, Vec2, Vec2) + Map.getHightScore() state from GenerateFilter.java, World.java, TechTree.java, UnlockableContent.java, Planet.java, UI.java, MirrorFilter.java and Map.java (N2613 bundled)."
+    },
+    "SourceNetState.source_net_get_packet_class_id_state": {
+      "status": "active",
+      "source_slice": "N2614",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.getPacketClassId(Class)",
+      "params": [
+        {
+          "name": "packet_class",
+          "type": "String",
+          "schema": "source_net_get_packet_class_id_state_input.packet_class"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_net_get_packet_class_id_state_input.id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "packet_class_id"
+      ],
+      "tests": [
+        "test_c08_net_get_packet_class_id_registration",
+        "test_all_c08_net_get_packet_class_id_input_evidence_is_exact",
+        "test_net_get_packet_class_id_state",
+        "test_reference_graph_and_actual_c08_net_get_packet_class_id"
+      ],
+      "runtime_proof": "/root/C08NetGetPacketClassIdProof",
+      "rule": "Source-backed Net.getPacketClassId(Class) state from Net.java."
+    },
+    "SourceNetState.source_net_new_packet_state": {
+      "status": "active",
+      "source_slice": "N2614",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.newPacket(byte)",
+      "params": [
+        {
+          "name": "packet_id",
+          "type": "int",
+          "schema": "source_net_new_packet_state_input.packet_id"
+        },
+        {
+          "name": "packet_types",
+          "type": "Array",
+          "schema": "source_net_new_packet_state_input.packet_types"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "packet"
+      ],
+      "tests": [
+        "test_c08_net_new_packet_registration",
+        "test_all_c08_net_new_packet_input_evidence_is_exact",
+        "test_net_new_packet_state",
+        "test_reference_graph_and_actual_c08_net_new_packet"
+      ],
+      "runtime_proof": "/root/C08NetNewPacketProof",
+      "rule": "Source-backed Net.newPacket(byte) state from Net.java."
+    },
+    "SourceNetState.source_net_active_state": {
+      "status": "active",
+      "source_slice": "N2614",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.active()",
+      "params": [
+        {
+          "name": "active",
+          "type": "bool",
+          "schema": "source_net_active_state_input.active"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "active"
+      ],
+      "tests": [
+        "test_c08_net_active_registration",
+        "test_all_c08_net_active_input_evidence_is_exact",
+        "test_net_active_state",
+        "test_reference_graph_and_actual_c08_net_active"
+      ],
+      "runtime_proof": "/root/C08NetActiveProof",
+      "rule": "Source-backed Net.active() state from Net.java."
+    },
+    "SourceNetState.source_net_server_state": {
+      "status": "active",
+      "source_slice": "N2614",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.server()",
+      "params": [
+        {
+          "name": "server",
+          "type": "bool",
+          "schema": "source_net_server_state_input.server"
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "schema": "source_net_server_state_input.active"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "server"
+      ],
+      "tests": [
+        "test_c08_net_server_registration",
+        "test_all_c08_net_server_input_evidence_is_exact",
+        "test_net_server_state",
+        "test_reference_graph_and_actual_c08_net_server"
+      ],
+      "runtime_proof": "/root/C08NetIsServerProof",
+      "rule": "Source-backed Net.server() state from Net.java."
+    },
+    "SourceDataManagerState.source_data_manager_has_asset_path_state": {
+      "status": "active",
+      "source_slice": "N2614",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.hasAssetPath(DataAssetType, String)",
+      "params": [
+        {
+          "name": "asset_paths",
+          "type": "Array",
+          "schema": "source_data_manager_has_asset_path_state_input.asset_paths"
+        },
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_data_manager_has_asset_path_state_input.path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has"
+      ],
+      "tests": [
+        "test_c08_data_manager_has_asset_path_registration",
+        "test_all_c08_data_manager_has_asset_path_input_evidence_is_exact",
+        "test_data_manager_has_asset_path_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_path"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetPathProof",
+      "rule": "Source-backed DataManager.hasAssetPath(DataAssetType, String) state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_has_asset_name_state": {
+      "status": "active",
+      "source_slice": "N2614",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.hasAssetName(DataAssetType, String)",
+      "params": [
+        {
+          "name": "asset_names",
+          "type": "Array",
+          "schema": "source_data_manager_has_asset_name_state_input.asset_names"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_data_manager_has_asset_name_state_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has"
+      ],
+      "tests": [
+        "test_c08_data_manager_has_asset_name_registration",
+        "test_all_c08_data_manager_has_asset_name_input_evidence_is_exact",
+        "test_data_manager_has_asset_name_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_name"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetNameProof",
+      "rule": "Source-backed DataManager.hasAssetName(DataAssetType, String) state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_has_asset_name_or_path_state": {
+      "status": "active",
+      "source_slice": "N2614",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.hasAssetNameOrPath(DataAssetType, String, String)",
+      "params": [
+        {
+          "name": "asset_names",
+          "type": "Array",
+          "schema": "source_data_manager_has_asset_name_or_path_state_input.asset_names"
+        },
+        {
+          "name": "asset_paths",
+          "type": "Array",
+          "schema": "source_data_manager_has_asset_name_or_path_state_input.asset_paths"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_data_manager_has_asset_name_or_path_state_input.name"
+        },
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_data_manager_has_asset_name_or_path_state_input.path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has"
+      ],
+      "tests": [
+        "test_c08_data_manager_has_asset_name_or_path_registration",
+        "test_all_c08_data_manager_has_asset_name_or_path_input_evidence_is_exact",
+        "test_data_manager_has_asset_name_or_path_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_name_or_path"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetNameOrPathProof",
+      "rule": "Source-backed DataManager.hasAssetNameOrPath(DataAssetType, String, String) state from DataManager.java."
+    },
+    "SourceAdministrationState.source_administration_get_whitelisted_state": {
+      "status": "active",
+      "source_slice": "N2614",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.getWhitelisted()",
+      "params": [
+        {
+          "name": "player_infos",
+          "type": "Array",
+          "schema": "source_administration_get_whitelisted_state_input.player_infos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "whitelisted"
+      ],
+      "tests": [
+        "test_c08_administration_get_whitelisted_registration",
+        "test_all_c08_administration_get_whitelisted_input_evidence_is_exact",
+        "test_administration_get_whitelisted_state",
+        "test_reference_graph_and_actual_c08_administration_get_whitelisted"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetWhitelistedProof",
+      "rule": "Source-backed Administration.getWhitelisted() state from Administration.java."
     }
   },
   "policy": {

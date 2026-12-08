@@ -204266,6 +204266,390 @@
         "test_reference_graph_and_actual_c08_generate_filter_simple_name"
       ],
       "runtime_proof": "/root/C08GenerateFilterSimpleNameProof"
+    },
+    "source_net_get_packet_class_id_state_input.packet_class": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_get_packet_class_id_state",
+      "godot_symbol": "source_net_get_packet_class_id_state_input.packet_class",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.getPacketClassId(Class)",
+      "java_expr": "    public static byte getPacketClassId(Class<?> c){",
+      "rule": "The Class<?> argument (Net.java:68): the packet class whose registered id is wanted, carried by name.",
+      "tests": [
+        "test_c08_net_get_packet_class_id_registration",
+        "test_all_c08_net_get_packet_class_id_input_evidence_is_exact",
+        "test_net_get_packet_class_id_state",
+        "test_reference_graph_and_actual_c08_net_get_packet_class_id"
+      ],
+      "runtime_proof": "/root/C08NetGetPacketClassIdProof"
+    },
+    "source_net_get_packet_class_id_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_get_packet_class_id_state",
+      "godot_symbol": "source_net_get_packet_class_id_state_input.id",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.getPacketClassId(Class)",
+      "java_expr": "        return (byte)packetToId.get(c, -1);",
+      "rule": "The packetToId.get(c, -1) value the frame read (Net.java:69): the registered packet id, or -1 when the class is not registered.",
+      "tests": [
+        "test_c08_net_get_packet_class_id_registration",
+        "test_all_c08_net_get_packet_class_id_input_evidence_is_exact",
+        "test_net_get_packet_class_id_state",
+        "test_reference_graph_and_actual_c08_net_get_packet_class_id"
+      ],
+      "runtime_proof": "/root/C08NetGetPacketClassIdProof"
+    },
+    "source_net_get_packet_class_id_state_result.packet_class_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_get_packet_class_id_state",
+      "godot_symbol": "source_net_get_packet_class_id_state_result.packet_class_id",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.getPacketClassId(Class)",
+      "java_expr": "        return (byte)packetToId.get(c, -1);",
+      "rule": "The (byte)packetToId.get(c, -1) result (Net.java:69): the packet id as a Java byte -- values wrap outside -128..127 -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_net_get_packet_class_id_registration",
+        "test_all_c08_net_get_packet_class_id_input_evidence_is_exact",
+        "test_net_get_packet_class_id_state",
+        "test_reference_graph_and_actual_c08_net_get_packet_class_id"
+      ],
+      "runtime_proof": "/root/C08NetGetPacketClassIdProof"
+    },
+    "source_net_new_packet_state_input.packet_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_new_packet_state",
+      "godot_symbol": "source_net_new_packet_state_input.packet_id",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.newPacket(byte)",
+      "java_expr": "        return ((Prov<T>)packetProvs.get(id & 0xff)).get();",
+      "rule": "The raw byte id argument (Net.java:78-79), passed unmasked: the GD function applies the body mask id & 0xff itself.",
+      "tests": [
+        "test_c08_net_new_packet_registration",
+        "test_all_c08_net_new_packet_input_evidence_is_exact",
+        "test_net_new_packet_state",
+        "test_reference_graph_and_actual_c08_net_new_packet"
+      ],
+      "runtime_proof": "/root/C08NetNewPacketProof"
+    },
+    "source_net_new_packet_state_input.packet_types": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_new_packet_state",
+      "godot_symbol": "source_net_new_packet_state_input.packet_types",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.newPacket(byte)",
+      "java_expr": "        return ((Prov<T>)packetProvs.get(id & 0xff)).get();",
+      "rule": "The packetProvs provider type names by packet index (Net.java:79), precomputed by the frame: packet_types[i] is the type name of the packet registered with id i.",
+      "tests": [
+        "test_c08_net_new_packet_registration",
+        "test_all_c08_net_new_packet_input_evidence_is_exact",
+        "test_net_new_packet_state",
+        "test_reference_graph_and_actual_c08_net_new_packet"
+      ],
+      "runtime_proof": "/root/C08NetNewPacketProof"
+    },
+    "source_net_new_packet_state_result.packet": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_new_packet_state",
+      "godot_symbol": "source_net_new_packet_state_result.packet",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.newPacket(byte)",
+      "java_expr": "        return ((Prov<T>)packetProvs.get(id & 0xff)).get();",
+      "rule": "The packet-dict frame for ((Prov<T>)packetProvs.get(id & 0xff)).get() (Net.java:79): {\"type\": the type name at the masked index} -- no live packet object.",
+      "tests": [
+        "test_c08_net_new_packet_registration",
+        "test_all_c08_net_new_packet_input_evidence_is_exact",
+        "test_net_new_packet_state",
+        "test_reference_graph_and_actual_c08_net_new_packet"
+      ],
+      "runtime_proof": "/root/C08NetNewPacketProof"
+    },
+    "source_net_active_state_input.active": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_active_state",
+      "godot_symbol": "source_net_active_state_input.active",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.active()",
+      "java_expr": "        return active;",
+      "rule": "The active field value the frame read (Net.java:390-391): whether the net is active, e.g. whether this is a multiplayer game.",
+      "tests": [
+        "test_c08_net_active_registration",
+        "test_all_c08_net_active_input_evidence_is_exact",
+        "test_net_active_state",
+        "test_reference_graph_and_actual_c08_net_active"
+      ],
+      "runtime_proof": "/root/C08NetActiveProof"
+    },
+    "source_net_active_state_result.active": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_active_state",
+      "godot_symbol": "source_net_active_state_result.active",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.active()",
+      "java_expr": "        return active;",
+      "rule": "The active field itself (Net.java:391) -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_net_active_registration",
+        "test_all_c08_net_active_input_evidence_is_exact",
+        "test_net_active_state",
+        "test_reference_graph_and_actual_c08_net_active"
+      ],
+      "runtime_proof": "/root/C08NetActiveProof"
+    },
+    "source_net_server_state_input.server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_state",
+      "godot_symbol": "source_net_server_state_input.server",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.server()",
+      "java_expr": "        return server && active;",
+      "rule": "The server field value the frame read (Net.java:397-398): whether this side hosts the game.",
+      "tests": [
+        "test_c08_net_server_registration",
+        "test_all_c08_net_server_input_evidence_is_exact",
+        "test_net_server_state",
+        "test_reference_graph_and_actual_c08_net_server"
+      ],
+      "runtime_proof": "/root/C08NetIsServerProof"
+    },
+    "source_net_server_state_input.active": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_state",
+      "godot_symbol": "source_net_server_state_input.active",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.server()",
+      "java_expr": "        return server && active;",
+      "rule": "The active field value the frame read (Net.java:397-398): whether the net is active.",
+      "tests": [
+        "test_c08_net_server_registration",
+        "test_all_c08_net_server_input_evidence_is_exact",
+        "test_net_server_state",
+        "test_reference_graph_and_actual_c08_net_server"
+      ],
+      "runtime_proof": "/root/C08NetIsServerProof"
+    },
+    "source_net_server_state_result.server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_state",
+      "godot_symbol": "source_net_server_state_result.server",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.server()",
+      "java_expr": "        return server && active;",
+      "rule": "server && active (Net.java:398): true only on a server that is also active -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_net_server_registration",
+        "test_all_c08_net_server_input_evidence_is_exact",
+        "test_net_server_state",
+        "test_reference_graph_and_actual_c08_net_server"
+      ],
+      "runtime_proof": "/root/C08NetIsServerProof"
+    },
+    "source_data_manager_has_asset_path_state_input.asset_paths": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_has_asset_path_state",
+      "godot_symbol": "source_data_manager_has_asset_path_state_input.asset_paths",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.hasAssetPath(DataAssetType, String)",
+      "java_expr": "        return getAssets(type).contains(a -> a.path.equals(path));",
+      "rule": "The a.path values of getAssets(type) the frame read (DataManager.java:251-252), in asset order.",
+      "tests": [
+        "test_c08_data_manager_has_asset_path_registration",
+        "test_all_c08_data_manager_has_asset_path_input_evidence_is_exact",
+        "test_data_manager_has_asset_path_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_path"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetPathProof"
+    },
+    "source_data_manager_has_asset_path_state_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_has_asset_path_state",
+      "godot_symbol": "source_data_manager_has_asset_path_state_input.path",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.hasAssetPath(DataAssetType, String)",
+      "java_expr": "        return getAssets(type).contains(a -> a.path.equals(path));",
+      "rule": "The path argument (DataManager.java:251): the asset path to look for.",
+      "tests": [
+        "test_c08_data_manager_has_asset_path_registration",
+        "test_all_c08_data_manager_has_asset_path_input_evidence_is_exact",
+        "test_data_manager_has_asset_path_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_path"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetPathProof"
+    },
+    "source_data_manager_has_asset_path_state_result.has": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_has_asset_path_state",
+      "godot_symbol": "source_data_manager_has_asset_path_state_result.has",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.hasAssetPath(DataAssetType, String)",
+      "java_expr": "        return getAssets(type).contains(a -> a.path.equals(path));",
+      "rule": "getAssets(type).contains(a -> a.path.equals(path)) (DataManager.java:252): true when any asset of the type has exactly this path -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_data_manager_has_asset_path_registration",
+        "test_all_c08_data_manager_has_asset_path_input_evidence_is_exact",
+        "test_data_manager_has_asset_path_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_path"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetPathProof"
+    },
+    "source_data_manager_has_asset_name_state_input.asset_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_has_asset_name_state",
+      "godot_symbol": "source_data_manager_has_asset_name_state_input.asset_names",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.hasAssetName(DataAssetType, String)",
+      "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name));",
+      "rule": "The a.name values of getAssets(type) the frame read (DataManager.java:255-256), in asset order.",
+      "tests": [
+        "test_c08_data_manager_has_asset_name_registration",
+        "test_all_c08_data_manager_has_asset_name_input_evidence_is_exact",
+        "test_data_manager_has_asset_name_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_name"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetNameProof"
+    },
+    "source_data_manager_has_asset_name_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_has_asset_name_state",
+      "godot_symbol": "source_data_manager_has_asset_name_state_input.name",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.hasAssetName(DataAssetType, String)",
+      "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name));",
+      "rule": "The name argument (DataManager.java:255): the asset name to look for.",
+      "tests": [
+        "test_c08_data_manager_has_asset_name_registration",
+        "test_all_c08_data_manager_has_asset_name_input_evidence_is_exact",
+        "test_data_manager_has_asset_name_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_name"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetNameProof"
+    },
+    "source_data_manager_has_asset_name_state_result.has": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_has_asset_name_state",
+      "godot_symbol": "source_data_manager_has_asset_name_state_result.has",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.hasAssetName(DataAssetType, String)",
+      "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name));",
+      "rule": "getAssets(type).contains(a -> a.name.equals(name)) (DataManager.java:256): true when any asset of the type has exactly this name -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_data_manager_has_asset_name_registration",
+        "test_all_c08_data_manager_has_asset_name_input_evidence_is_exact",
+        "test_data_manager_has_asset_name_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_name"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetNameProof"
+    },
+    "source_data_manager_has_asset_name_or_path_state_input.asset_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_has_asset_name_or_path_state",
+      "godot_symbol": "source_data_manager_has_asset_name_or_path_state_input.asset_names",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.hasAssetNameOrPath(DataAssetType, String, String)",
+      "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name) || a.path.equals(path));",
+      "rule": "The a.name values of getAssets(type) the frame read (DataManager.java:259-260), in asset order.",
+      "tests": [
+        "test_c08_data_manager_has_asset_name_or_path_registration",
+        "test_all_c08_data_manager_has_asset_name_or_path_input_evidence_is_exact",
+        "test_data_manager_has_asset_name_or_path_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_name_or_path"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetNameOrPathProof"
+    },
+    "source_data_manager_has_asset_name_or_path_state_input.asset_paths": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_has_asset_name_or_path_state",
+      "godot_symbol": "source_data_manager_has_asset_name_or_path_state_input.asset_paths",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.hasAssetNameOrPath(DataAssetType, String, String)",
+      "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name) || a.path.equals(path));",
+      "rule": "The a.path values of getAssets(type) the frame read (DataManager.java:259-260), parallel to asset_names.",
+      "tests": [
+        "test_c08_data_manager_has_asset_name_or_path_registration",
+        "test_all_c08_data_manager_has_asset_name_or_path_input_evidence_is_exact",
+        "test_data_manager_has_asset_name_or_path_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_name_or_path"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetNameOrPathProof"
+    },
+    "source_data_manager_has_asset_name_or_path_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_has_asset_name_or_path_state",
+      "godot_symbol": "source_data_manager_has_asset_name_or_path_state_input.name",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.hasAssetNameOrPath(DataAssetType, String, String)",
+      "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name) || a.path.equals(path));",
+      "rule": "The name argument (DataManager.java:259): the asset name to look for.",
+      "tests": [
+        "test_c08_data_manager_has_asset_name_or_path_registration",
+        "test_all_c08_data_manager_has_asset_name_or_path_input_evidence_is_exact",
+        "test_data_manager_has_asset_name_or_path_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_name_or_path"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetNameOrPathProof"
+    },
+    "source_data_manager_has_asset_name_or_path_state_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_has_asset_name_or_path_state",
+      "godot_symbol": "source_data_manager_has_asset_name_or_path_state_input.path",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.hasAssetNameOrPath(DataAssetType, String, String)",
+      "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name) || a.path.equals(path));",
+      "rule": "The path argument (DataManager.java:259): the asset path to look for.",
+      "tests": [
+        "test_c08_data_manager_has_asset_name_or_path_registration",
+        "test_all_c08_data_manager_has_asset_name_or_path_input_evidence_is_exact",
+        "test_data_manager_has_asset_name_or_path_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_name_or_path"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetNameOrPathProof"
+    },
+    "source_data_manager_has_asset_name_or_path_state_result.has": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_has_asset_name_or_path_state",
+      "godot_symbol": "source_data_manager_has_asset_name_or_path_state_result.has",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.hasAssetNameOrPath(DataAssetType, String, String)",
+      "java_expr": "        return getAssets(type).contains(a -> a.name.equals(name) || a.path.equals(path));",
+      "rule": "getAssets(type).contains(a -> a.name.equals(name) || a.path.equals(path)) (DataManager.java:260): true when any asset matches by name or by path -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_data_manager_has_asset_name_or_path_registration",
+        "test_all_c08_data_manager_has_asset_name_or_path_input_evidence_is_exact",
+        "test_data_manager_has_asset_name_or_path_state",
+        "test_reference_graph_and_actual_c08_data_manager_has_asset_name_or_path"
+      ],
+      "runtime_proof": "/root/C08DataManagerHasAssetNameOrPathProof"
+    },
+    "source_administration_get_whitelisted_state_input.player_infos": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_get_whitelisted_state",
+      "godot_symbol": "source_administration_get_whitelisted_state_input.player_infos",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.getWhitelisted()",
+      "java_expr": "        return playerInfo.values().toSeq().select(p -> isWhitelisted(p.id, p.adminUsid));",
+      "rule": "The playerInfo.values() snapshot the frame read (Administration.java:455-456): each entry is a Dictionary carrying at least its id and the precomputed whitelisted flag.",
+      "tests": [
+        "test_c08_administration_get_whitelisted_registration",
+        "test_all_c08_administration_get_whitelisted_input_evidence_is_exact",
+        "test_administration_get_whitelisted_state",
+        "test_reference_graph_and_actual_c08_administration_get_whitelisted"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetWhitelistedProof"
+    },
+    "source_administration_get_whitelisted_state_result.whitelisted": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_get_whitelisted_state",
+      "godot_symbol": "source_administration_get_whitelisted_state_result.whitelisted",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.getWhitelisted()",
+      "java_expr": "        return playerInfo.values().toSeq().select(p -> isWhitelisted(p.id, p.adminUsid));",
+      "rule": "playerInfo.values().toSeq().select(p -> isWhitelisted(p.id, p.adminUsid)) (Administration.java:456): the entries whose whitelisted flag is set, in snapshot order.",
+      "tests": [
+        "test_c08_administration_get_whitelisted_registration",
+        "test_all_c08_administration_get_whitelisted_input_evidence_is_exact",
+        "test_administration_get_whitelisted_state",
+        "test_reference_graph_and_actual_c08_administration_get_whitelisted"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetWhitelistedProof"
     }
   },
   "version": 1

@@ -147,3 +147,67 @@ static func source_net_server_assign_team_iterable_state(assigned_team: int) -> 
 # and NaN.
 static func source_net_server_invalid_state(f: float) -> Dictionary:
 	return {"invalid": is_inf(f) or is_nan(f)}
+
+# Net class packet registry delegates and
+# field reads (N2614, batch C8-27 SLOT-A4 --
+# Tier A), appended after the NetClient +
+# NetServer section above. The four methods
+# of Net.java follow Java order:
+# getPacketClassId (68), newPacket (78),
+# active (390), server (397). Net is a live
+# object, but these methods only read the
+# packet registry maps and the active/server
+# fields -- the frame supplies the map
+# contents and the field values already read.
+
+# Net.getPacketClassId(Class) (Net.java:68-69):
+#     public static byte getPacketClassId(Class<?> c){
+#         return (byte)packetToId.get(c, -1);
+#     }
+# packetToId maps a packet class to the id it
+# was registered with; an unregistered class
+# defaults to -1. The frame supplies the class
+# name and the map value (or -1) already
+# looked up; GD applies the Java byte cast,
+# which wraps values outside -128..127.
+static func source_net_get_packet_class_id_state(packet_class: String, id: int) -> Dictionary:
+	var byte_id: int = id & 0xff
+	if byte_id >= 128:
+		byte_id -= 256
+	return {"packet_class_id": byte_id}
+
+# Net.newPacket(byte) (Net.java:78-79):
+#     public static <T extends Packet> T newPacket(byte id){
+#         return ((Prov<T>)packetProvs.get(id & 0xff)).get();
+#     }
+# packetProvs holds one provider per packet
+# id; the byte id is masked with 0xff before
+# indexing, so 257 reads index 1 and -254
+# reads index 2. No live packet is created in
+# GD: the frame supplies the provider type
+# names by index (packet_types) and GD
+# applies the mask and the lookup, returning
+# the packet-dict frame for that type.
+static func source_net_new_packet_state(packet_id: int, packet_types: Array) -> Dictionary:
+	return {"packet": {"type": packet_types[packet_id & 0xff]}}
+
+# Net.active() (Net.java:390-391):
+#     public boolean active(){
+#         return active;
+#     }
+# The active field, flipped by the live
+# connection lifecycle (not ported); this is
+# only the field read.
+static func source_net_active_state(active: bool) -> Dictionary:
+	return {"active": active}
+
+# Net.server() (Net.java:397-398):
+#     public boolean server(){
+#         return server && active;
+#     }
+# True only on a server that is also active.
+# This is the Net class method -- not the
+# NetServer class above: the frame supplies
+# both fields already read.
+static func source_net_server_state(server: bool, active: bool) -> Dictionary:
+	return {"server": server and active}
