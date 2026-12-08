@@ -3256,6 +3256,92 @@
       "rule": "Source-backed Liquid.canExtinguish() state from Liquid.java.; Source-backed Liquid.barColor() state from Liquid.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_liquid_stack_set_state; SourceContentRegistryRuntimeState.source_liquid_stack_mult_state; SourceContentRegistryRuntimeState.source_liquid_stack_with_state; SourceContentRegistryRuntimeState.source_liquid_stack_list_state; SourceContentRegistryRuntimeState.source_payload_stack_with_state; SourceContentRegistryRuntimeState.source_payload_stack_list_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_liquid_stack_set_state; SourceContentRegistryRuntimeState.source_liquid_stack_mult_state; SourceContentRegistryRuntimeState.source_liquid_stack_with_state; SourceContentRegistryRuntimeState.source_liquid_stack_list_state; SourceContentRegistryRuntimeState.source_payload_stack_with_state; SourceContentRegistryRuntimeState.source_payload_stack_list_state",
+      "status": "active",
+      "source_slice": "N2625",
+      "java_source": "core/src/mindustry/type/LiquidStack.java; core/src/mindustry/type/PayloadStack.java",
+      "source_method": "LiquidStack.set(Liquid, float); LiquidStack.mult(LiquidStack[], float); LiquidStack.with(Object...); LiquidStack.list(Object...); PayloadStack.with(Object...); PayloadStack.list(Object...)",
+      "params": [
+        {
+          "name": "liquid_name",
+          "type": "String",
+          "schema": "source_liquid_stack_set_state_input.liquid_name"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "schema": "source_liquid_stack_set_state_input.amount"
+        },
+        {
+          "name": "stacks",
+          "type": "Array",
+          "schema": "source_liquid_stack_mult_state_input.stacks"
+        },
+        {
+          "name": "factor",
+          "type": "float",
+          "schema": "source_liquid_stack_mult_state_input.factor"
+        },
+        {
+          "name": "pairs",
+          "type": "Array",
+          "schema": "source_liquid_stack_with_state_input.pairs"
+        },
+        {
+          "name": "pairs",
+          "type": "Array",
+          "schema": "source_liquid_stack_list_state_input.pairs"
+        },
+        {
+          "name": "pairs",
+          "type": "Array",
+          "schema": "source_payload_stack_with_state_input.pairs"
+        },
+        {
+          "name": "pairs",
+          "type": "Array",
+          "schema": "source_payload_stack_list_state_input.pairs"
+        }
+      ],
+      "return_keys": [
+        "stack",
+        "stacks",
+        "stacks",
+        "stacks",
+        "stacks",
+        "stacks"
+      ],
+      "tests": [
+        "test_c08_liquid_stack_set_registration",
+        "test_all_c08_liquid_stack_set_input_evidence_is_exact",
+        "test_liquid_stack_set_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_set",
+        "test_c08_liquid_stack_mult_registration",
+        "test_all_c08_liquid_stack_mult_input_evidence_is_exact",
+        "test_liquid_stack_mult_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_mult",
+        "test_c08_liquid_stack_with_registration",
+        "test_all_c08_liquid_stack_with_input_evidence_is_exact",
+        "test_liquid_stack_with_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_with",
+        "test_c08_liquid_stack_list_registration",
+        "test_all_c08_liquid_stack_list_input_evidence_is_exact",
+        "test_liquid_stack_list_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_list",
+        "test_c08_payload_stack_with_registration",
+        "test_all_c08_payload_stack_with_input_evidence_is_exact",
+        "test_payload_stack_with_state",
+        "test_reference_graph_and_actual_c08_payload_stack_with",
+        "test_c08_payload_stack_list_registration",
+        "test_all_c08_payload_stack_list_input_evidence_is_exact",
+        "test_payload_stack_list_state",
+        "test_reference_graph_and_actual_c08_payload_stack_list"
+      ],
+      "runtime_proof": "/root/C08LiquidStackSetProof; /root/C08LiquidStackMultProof; /root/C08LiquidStackWithProof; /root/C08LiquidStackListProof; /root/C08PayloadStackWithProof; /root/C08PayloadStackListProof",
+      "rule": "Source-backed LiquidStack.set(Liquid, float)/LiquidStack.mult(LiquidStack[], float)/LiquidStack.with(Object...)/LiquidStack.list(Object...)/PayloadStack.with(Object...)/PayloadStack.list(Object...) state from LiquidStack.java and PayloadStack.java (N2625 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state; SourceContentRegistryRuntimeState.source_payload_seq_any_state; SourceContentRegistryRuntimeState.source_payload_seq_get_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state; SourceContentRegistryRuntimeState.source_item_seq_has_state; SourceContentRegistryRuntimeState.source_item_seq_has_amount_state; SourceContentRegistryRuntimeState.source_item_seq_get_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state; SourceContentRegistryRuntimeState.source_payload_seq_any_state; SourceContentRegistryRuntimeState.source_payload_seq_get_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state; SourceContentRegistryRuntimeState.source_item_seq_has_state; SourceContentRegistryRuntimeState.source_item_seq_has_amount_state; SourceContentRegistryRuntimeState.source_item_seq_get_state",
       "status": "active",

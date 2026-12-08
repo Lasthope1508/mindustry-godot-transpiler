@@ -280490,6 +280490,254 @@
       },
       "runtime_proof": "/root/C08ItemStackCopyArrayProof",
       "rule": "Source-backed ItemStack.copy(ItemStack[]) state from ItemStack.java."
+    },
+    "source_liquid_stack_set_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_set_state",
+      "source_slice": "N2625",
+      "keys": {
+        "liquid_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        this.liquid = liquid;",
+          "rule": "The liquid being set (LiquidStack.java:24, `this.liquid = liquid;`): the precomputed content name -- the live Liquid object is never carried into the frame (content is unique by name).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_set_state"
+          ]
+        },
+        "amount": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        this.amount = amount;",
+          "rule": "The amount being set (LiquidStack.java:25, `this.amount = amount;`): a real float, kept verbatim (a negative amount is legal here -- Java sets it with no guard).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackSetProof",
+      "rule": "Source-backed LiquidStack.set(Liquid, float) state from LiquidStack.java."
+    },
+    "source_liquid_stack_set_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_set_state",
+      "source_slice": "N2625",
+      "keys": {
+        "stack": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        return this;",
+          "rule": "The set stack (LiquidStack.java:23-27, `return this;`): a fresh top-level Dictionary {\"liquid\": liquid_name, \"amount\": amount} -- both fields replaced at once; the Java mutation is unobservable in the value frame (the C8-25 G5 decision).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackSetProof",
+      "rule": "Source-backed LiquidStack.set(Liquid, float) state from LiquidStack.java."
+    },
+    "source_liquid_stack_mult_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_mult_state",
+      "source_slice": "N2625",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "    public static LiquidStack[] mult(LiquidStack[] stacks, float amount){",
+          "rule": "The stacks being scaled (LiquidStack.java:37, `public static LiquidStack[] mult(LiquidStack[] stacks, float amount){`): an Array of Dictionaries {\"liquid\": <name>, \"amount\": <float>} (the N2457/N2498 Dictionary model) -- the live LiquidStack[] is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_mult_state"
+          ]
+        },
+        "factor": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "            copy[i] = new LiquidStack(stacks[i].liquid, stacks[i].amount * amount);",
+          "rule": "The scale factor (LiquidStack.java:40, `copy[i] = new LiquidStack(stacks[i].liquid, stacks[i].amount * amount);`): a real float multiplying every amount -- with NO rounding (the plain float product is kept verbatim).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_mult_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackMultProof",
+      "rule": "Source-backed LiquidStack.mult(LiquidStack[], float) state from LiquidStack.java."
+    },
+    "source_liquid_stack_mult_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_mult_state",
+      "source_slice": "N2625",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        return copy;",
+          "rule": "The scaled stacks (LiquidStack.java:37-43, `return copy;`): a NEW Array of fresh Dictionaries {\"liquid\": <name>, \"amount\": <float>} with each amount scaled by the plain float product -- the input array is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_mult_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackMultProof",
+      "rule": "Source-backed LiquidStack.mult(LiquidStack[], float) state from LiquidStack.java."
+    },
+    "source_liquid_stack_with_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_with_state",
+      "source_slice": "N2625",
+      "keys": {
+        "pairs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        LiquidStack[] stacks = new LiquidStack[items.length / 2];",
+          "rule": "The flat (liquid, amount) pairs (LiquidStack.java:46, `LiquidStack[] stacks = new LiquidStack[items.length / 2];`): a flat Array [name, amount, ...] precomputed from the Object... varargs -- the live Liquid objects and Number amounts are never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_with_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackWithProof",
+      "rule": "Source-backed LiquidStack.with(Object...) state from LiquidStack.java."
+    },
+    "source_liquid_stack_with_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_with_state",
+      "source_slice": "N2625",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        return stacks;",
+          "rule": "The built stacks (LiquidStack.java:45-51, `return stacks;`): a NEW Array of fresh Dictionaries {\"liquid\": <name>, \"amount\": <float>} in pair order -- the input Array is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_with_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackWithProof",
+      "rule": "Source-backed LiquidStack.with(Object...) state from LiquidStack.java."
+    },
+    "source_liquid_stack_list_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_list_state",
+      "source_slice": "N2625",
+      "keys": {
+        "pairs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        Seq<LiquidStack> stacks = new Seq<>(items.length / 2);",
+          "rule": "The flat (liquid, amount) pairs (LiquidStack.java:54, `Seq<LiquidStack> stacks = new Seq<>(items.length / 2);`): a flat Array [name, amount, ...] precomputed from the Object... varargs -- the live Liquid objects and Number amounts are never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_list_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackListProof",
+      "rule": "Source-backed LiquidStack.list(Object...) state from LiquidStack.java."
+    },
+    "source_liquid_stack_list_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_list_state",
+      "source_slice": "N2625",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        return stacks;",
+          "rule": "The built stacks (LiquidStack.java:53-59, `return stacks;`): a NEW Array of fresh Dictionaries {\"liquid\": <name>, \"amount\": <float>} in pair order -- the input Array is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_list_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackListProof",
+      "rule": "Source-backed LiquidStack.list(Object...) state from LiquidStack.java."
+    },
+    "source_payload_stack_with_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_stack_with_state",
+      "source_slice": "N2625",
+      "keys": {
+        "pairs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "        var stacks = new PayloadStack[items.length / 2];",
+          "rule": "The flat (item, amount) pairs (PayloadStack.java:24, `var stacks = new PayloadStack[items.length / 2];`): a flat Array [name, amount, ...] precomputed from the Object... varargs -- the live UnlockableContent objects and Number amounts are never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_with_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadStackWithProof",
+      "rule": "Source-backed PayloadStack.with(Object...) state from PayloadStack.java."
+    },
+    "source_payload_stack_with_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_stack_with_state",
+      "source_slice": "N2625",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "        return stacks;",
+          "rule": "The built stacks (PayloadStack.java:23-29, `return stacks;`): a NEW Array of fresh Dictionaries {\"item\": <name>, \"amount\": <int>} in pair order -- the input Array is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_with_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadStackWithProof",
+      "rule": "Source-backed PayloadStack.with(Object...) state from PayloadStack.java."
+    },
+    "source_payload_stack_list_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_stack_list_state",
+      "source_slice": "N2625",
+      "keys": {
+        "pairs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "        Seq<PayloadStack> stacks = new Seq<>(items.length / 2);",
+          "rule": "The flat (item, amount) pairs (PayloadStack.java:32, `Seq<PayloadStack> stacks = new Seq<>(items.length / 2);`): a flat Array [name, amount, ...] precomputed from the Object... varargs -- the live UnlockableContent objects and Number amounts are never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_list_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadStackListProof",
+      "rule": "Source-backed PayloadStack.list(Object...) state from PayloadStack.java."
+    },
+    "source_payload_stack_list_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_stack_list_state",
+      "source_slice": "N2625",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "        return stacks;",
+          "rule": "The built stacks (PayloadStack.java:31-37, `return stacks;`): a NEW Array of fresh Dictionaries {\"item\": <name>, \"amount\": <int>} in pair order -- the input Array is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_list_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadStackListProof",
+      "rule": "Source-backed PayloadStack.list(Object...) state from PayloadStack.java."
     }
   },
   "version": 1

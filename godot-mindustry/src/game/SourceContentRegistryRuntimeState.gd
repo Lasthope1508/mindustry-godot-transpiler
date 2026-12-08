@@ -721,6 +721,36 @@ static func source_item_stack_equals_state(stack: Dictionary, other: Variant) ->
 	var other_stack: Dictionary = other
 	return {"equals": stack.get("item", "") == other_stack.get("item", "") and int(stack.get("amount", 0)) == int(other_stack.get("amount", 0))}
 
+# LiquidStack.set(Liquid, float) (N2625, LiquidStack.java:23-27):
+#     public LiquidStack set(Liquid liquid, float amount){
+#         this.liquid = liquid;
+#         this.amount = amount;
+#         return this;
+#     }
+# Java MUTATES the receiver and returns this; GD
+# returns a NEW top-level Dictionary {"liquid":
+# <name>, "amount": <float>} built from the two
+# precomputed inputs (the N2457/N2498 Dictionary
+# model: liquid is the content name, amount is a
+# real float). The mutation is unobservable in the
+# value frame (the C8-25 G5 decision), so set takes
+# no stack input at all: both fields are replaced
+# at once. First of the six N2625 bundled
+# LiquidStack + PayloadStack helpers, before
+# LiquidStack.copy (Java order: set is the first
+# LiquidStack method).
+# TRAP (float, not int): Dictionary equality in
+# Godot 4 is type-strict -- the amount is a real
+# float. This function ports ONLY set: it does not
+# touch equals(Object) (LiquidStack.java:67-71, a
+# different method).
+static func source_liquid_stack_set_state(liquid_name: String, amount: float) -> Dictionary:
+	var stack: Dictionary = {
+		"liquid": liquid_name,
+		"amount": amount,
+	}
+	return {"stack": stack}
+
 # LiquidStack.copy() (N2585, LiquidStack.java:29-31):
 #     public LiquidStack copy(){
 #         return new LiquidStack(liquid, amount);
@@ -780,6 +810,105 @@ static func source_liquid_stack_equals_state(stack: Dictionary, other: Variant) 
 		return {"equals": false}
 	var other_stack: Dictionary = other
 	return {"equals": stack.get("liquid", "") == other_stack.get("liquid", "") and float(stack.get("amount", 0.0)) == float(other_stack.get("amount", 0.0))}
+
+# LiquidStack.mult(LiquidStack[], float) (N2625, LiquidStack.java:37-43):
+#     public static LiquidStack[] mult(LiquidStack[] stacks, float amount){
+#         LiquidStack[] copy = new LiquidStack[stacks.length];
+#         for(int i = 0; i < copy.length; i++){
+#             copy[i] = new LiquidStack(stacks[i].liquid, stacks[i].amount * amount);
+#         }
+#         return copy;
+#     }
+# A NEW array of fresh stack Dictionaries, each
+# amount scaled by the factor with a PLAIN float
+# multiplication -- NO rounding (unlike the
+# ItemStack.mult of N2624, which uses arc
+# Mathf.round on int amounts). Second of the six
+# N2625 bundled helpers, after LiquidStack.equals
+# (Java order).
+# TRAP (float, not int): Dictionary equality in
+# Godot 4 is type-strict -- every amount is a real
+# float, so the proof compares amounts with
+# is_equal_approx, never ==. This function ports
+# ONLY mult: it does not touch equals(Object)
+# (LiquidStack.java:67-71, a different method).
+static func source_liquid_stack_mult_state(stacks: Array, factor: float) -> Dictionary:
+	var scaled: Array = []
+	for stack in stacks:
+		var stack_dict: Dictionary = stack
+		scaled.append({
+			"liquid": str(stack_dict.get("liquid", "")),
+			"amount": float(stack_dict.get("amount", 0.0)) * factor,
+		})
+	return {"stacks": scaled}
+
+# LiquidStack.with(Object...) (N2625, LiquidStack.java:45-51):
+#     public static LiquidStack[] with(Object... items){
+#         LiquidStack[] stacks = new LiquidStack[items.length / 2];
+#         for(int i = 0; i < items.length; i += 2){
+#             stacks[i / 2] = new LiquidStack((Liquid)items[i], ((Number)items[i + 1]).floatValue());
+#         }
+#         return stacks;
+#     }
+# The varargs arrive precomputed as a flat Array
+# [name, amount, ...] and come out as an Array of
+# fresh stack Dictionaries {"liquid": <name>,
+# "amount": <float>} (the N2457/N2498 Dictionary
+# model). Third of the six N2625 bundled helpers,
+# after LiquidStack.mult (Java order).
+# TRAP (flat pairs): the frame carries the pairs
+# flattened -- an odd-length input has no last
+# amount and is out of frame (Java would throw
+# IndexOutOfBounds). TRAP (float, not int): every
+# amount is a real float (Number.floatValue).
+# This function ports ONLY with: list
+# (LiquidStack.java:53-59) is its own GD function
+# in the same slice.
+static func source_liquid_stack_with_state(pairs: Array) -> Dictionary:
+	var stacks: Array = []
+	var index: int = 0
+	while index + 1 < pairs.size():
+		stacks.append({
+			"liquid": str(pairs[index]),
+			"amount": float(pairs[index + 1]),
+		})
+		index += 2
+	return {"stacks": stacks}
+
+# LiquidStack.list(Object...) (N2625, LiquidStack.java:53-59):
+#     public static Seq<LiquidStack> list(Object... items){
+#         Seq<LiquidStack> stacks = new Seq<>(items.length / 2);
+#         for(int i = 0; i < items.length; i += 2){
+#             stacks.add(new LiquidStack((Liquid)items[i], ((Number)items[i + 1]).floatValue()));
+#         }
+#         return stacks;
+#     }
+# The GD frame does not distinguish Seq from a plain
+# array, so list has the same shape as with -- the
+# varargs arrive precomputed as a flat Array [name,
+# amount, ...] and come out as an Array of fresh
+# stack Dictionaries {"liquid": <name>, "amount":
+# <float>} (the N2457/N2498 Dictionary model) -- but
+# it is a separate GD function because it is a
+# different Java method. Fourth of the six N2625
+# bundled helpers, after LiquidStack.with (Java
+# order).
+# TRAP (flat pairs): the frame carries the pairs
+# flattened -- an odd-length input has no last
+# amount and is out of frame (Java would throw
+# IndexOutOfBounds). TRAP (float, not int): every
+# amount is a real float (Number.floatValue).
+# This function ports ONLY list.
+static func source_liquid_stack_list_state(pairs: Array) -> Dictionary:
+	var stacks: Array = []
+	var index: int = 0
+	while index + 1 < pairs.size():
+		stacks.append({
+			"liquid": str(pairs[index]),
+			"amount": float(pairs[index + 1]),
+		})
+		index += 2
+	return {"stacks": stacks}
 
 # ItemStack.mult(ItemStack[], float) (N2624, ItemStack.java:39-45):
 #     public static ItemStack[] mult(ItemStack[] stacks, float amount){
@@ -958,6 +1087,77 @@ static func source_item_stack_to_string_state(item_name: String, amount: int) ->
 # ordinary values where both agree.
 static func source_liquid_stack_to_string_state(liquid_name: String, amount: float) -> Dictionary:
 	return {"to_string": "LiquidStack{liquid=" + liquid_name + ", amount=" + str(amount) + "}"}
+
+# PayloadStack.with(Object...) (N2625, PayloadStack.java:23-29):
+#     public static PayloadStack[] with(Object... items){
+#         var stacks = new PayloadStack[items.length / 2];
+#         for(int i = 0; i < items.length; i += 2){
+#             stacks[i / 2] = new PayloadStack((UnlockableContent)items[i], ((Number)items[i + 1]).intValue());
+#         }
+#         return stacks;
+#     }
+# The varargs arrive precomputed as a flat Array
+# [name, amount, ...] and come out as an Array of
+# fresh stack Dictionaries {"item": <name>,
+# "amount": <int>} (the N2457/N2498 Dictionary
+# model: the item is an UnlockableContent name).
+# Fifth of the six N2625 bundled helpers, before
+# PayloadStack.toString (Java order).
+# TRAP (flat pairs): the frame carries the pairs
+# flattened -- an odd-length input has no last
+# amount and is out of frame (Java would throw
+# IndexOutOfBounds). TRAP (int, not float): the
+# amount is a real int (Number.intValue truncates
+# toward zero, like GD int()). This function ports
+# ONLY with: list (PayloadStack.java:31-37) is its
+# own GD function in the same slice.
+static func source_payload_stack_with_state(pairs: Array) -> Dictionary:
+	var stacks: Array = []
+	var index: int = 0
+	while index + 1 < pairs.size():
+		stacks.append({
+			"item": str(pairs[index]),
+			"amount": int(pairs[index + 1]),
+		})
+		index += 2
+	return {"stacks": stacks}
+
+# PayloadStack.list(Object...) (N2625, PayloadStack.java:31-37):
+#     public static Seq<PayloadStack> list(Object... items){
+#         Seq<PayloadStack> stacks = new Seq<>(items.length / 2);
+#         for(int i = 0; i < items.length; i += 2){
+#             stacks.add(new PayloadStack((UnlockableContent)items[i], ((Number)items[i + 1]).intValue()));
+#         }
+#         return stacks;
+#     }
+# The GD frame does not distinguish Seq from a plain
+# array, so list has the same shape as with -- the
+# varargs arrive precomputed as a flat Array [name,
+# amount, ...] and come out as an Array of fresh
+# stack Dictionaries {"item": <name>, "amount":
+# <int>} (the N2457/N2498 Dictionary model) -- but
+# it is a separate GD function because it is a
+# different Java method. Sixth of the six N2625
+# bundled helpers, after PayloadStack.with (Java
+# order) -- N2625 closes the LiquidStack +
+# PayloadStack helpers family.
+# TRAP (flat pairs): the frame carries the pairs
+# flattened -- an odd-length input has no last
+# amount and is out of frame (Java would throw
+# IndexOutOfBounds). TRAP (int, not float): the
+# amount is a real int (Number.intValue truncates
+# toward zero, like GD int()). This function ports
+# ONLY list.
+static func source_payload_stack_list_state(pairs: Array) -> Dictionary:
+	var stacks: Array = []
+	var index: int = 0
+	while index + 1 < pairs.size():
+		stacks.append({
+			"item": str(pairs[index]),
+			"amount": int(pairs[index + 1]),
+		})
+		index += 2
+	return {"stacks": stacks}
 
 # PayloadStack.toString() (N2601, PayloadStack.java:50-55):
 #     public String toString(){
