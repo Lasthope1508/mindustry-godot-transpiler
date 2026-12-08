@@ -3,6 +3,9 @@
 # Do not edit by hand.
 extends RefCounted
 
+const JAVA_QUALIFIED_NAME := "mindustry.entities.pattern.ShootPattern"
+const JAVA_ENCLOSING_TYPE := ""
+const JAVA_RESOLVED_SIGNATURES := [{"method": "java_invoke_shoot__int_BulletHandler_Runnable", "resolved_parameter_types": ["int", "mindustry.entities.pattern.ShootPattern.BulletHandler", "java.lang.Runnable"], "source_descriptor": "mindustry.entities.pattern.ShootPattern.shoot(int,mindustry.entities.pattern.ShootPattern.BulletHandler,java.lang.Runnable)"}, {"method": "java_invoke_shoot__int_BulletHandler", "resolved_parameter_types": ["int", "mindustry.entities.pattern.ShootPattern.BulletHandler"], "source_descriptor": "mindustry.entities.pattern.ShootPattern.shoot(int,mindustry.entities.pattern.ShootPattern.BulletHandler)"}]
 const JAVA_PACKAGE := "mindustry.entities.pattern"
 const JAVA_KIND := "class"
 const JAVA_NAME := "ShootPattern"
@@ -16,6 +19,10 @@ const source_shoot_pattern_defaults := preload("res://src/game/SourceShootPatter
 const SOURCE_SHOOT_PATTERN_SHOTS_DEFAULT := source_shoot_pattern_defaults.SHOTS_DEFAULT
 const SOURCE_SHOOT_PATTERN_FIRST_SHOT_DELAY_DEFAULT := source_shoot_pattern_defaults.FIRST_SHOT_DELAY_DEFAULT
 const SOURCE_SHOOT_PATTERN_SHOT_DELAY_DEFAULT := source_shoot_pattern_defaults.SHOT_DELAY_DEFAULT
+
+var shots: int = 1
+var firstShotDelay: float = 0.0
+var shotDelay: float = 0.0
 
 func java_method_shoot_0(_args: Array = []) -> Variant:
 	var total_shots: int = int(_args[0] if _args.size() > 0 else 0)
@@ -101,3 +108,34 @@ func java_method_copy_3(_args: Array = []) -> Variant:
 		"copy": copy_state,
 		"same_reference": false,
 	}
+
+func java_invoke_shoot__int_BulletHandler_Runnable(_args: Array = []) -> Variant:
+	assert(_args.size() == 3, "ShootPattern.shoot requires three source arguments")
+	assert(typeof(_args[0]) == TYPE_INT and _args[0] >= -2147483648 and _args[0] <= 2147483647, "ShootPattern.totalShots requires int32")
+	var totalShots: int = _args[0]
+	var handler: Object = _args[1]
+	var _java_shoot_completion = java_invoke_shoot__int_BulletHandler([totalShots, handler])
+	if _java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+		return _java_shoot_completion
+	assert(_java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.NORMAL_VOID, "ShootPattern requires a participating source void override")
+	return load("res://src/runtime/JavaCompletion.gd").normal_void()
+
+func java_invoke_shoot__int_BulletHandler(_args: Array = []) -> Variant:
+	assert(_args.size() == 2, "ShootPattern.shoot requires two source arguments")
+	assert(typeof(_args[0]) == TYPE_INT and _args[0] >= -2147483648 and _args[0] <= 2147483647, "ShootPattern.totalShots requires int32")
+	var handler: Object = _args[1]
+	var i: int = 0
+	while i < shots:
+		var _java_first_delay: float = PackedFloat32Array([firstShotDelay])[0]
+		var _java_shot_delay: float = PackedFloat32Array([shotDelay])[0]
+		var _java_product: float = PackedFloat32Array([_java_shot_delay * PackedFloat32Array([i])[0]])[0]
+		var _java_delay: float = PackedFloat32Array([_java_first_delay + _java_product])[0]
+		var _java_handler_completion = load("res://src/runtime/JavaReferenceOperations.gd").require_receiver(handler)
+		if _java_handler_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+			return _java_handler_completion
+		var _java_shoot_completion = handler.java_invoke_shoot__float_float_float_float([0.0, 0.0, 0.0, _java_delay])
+		if _java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+			return _java_shoot_completion
+		assert(_java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.NORMAL_VOID, "BulletHandler requires a participating source void override")
+		i += 1
+	return load("res://src/runtime/JavaCompletion.gd").normal_void()

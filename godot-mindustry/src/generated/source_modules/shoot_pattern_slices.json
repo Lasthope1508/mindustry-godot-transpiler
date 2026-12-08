@@ -16,6 +16,25 @@
       ],
       "runtime_proof": "/root/C08BulletHandlerDefaultProof.get_proof_state"
     },
+    "N3021": {
+      "canonical_ledger": "source_slice_ledger.N3021",
+      "status": "in-progress",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "java_method": "ShootPattern.shoot(int totalShots,BulletHandler handler,Runnable barrelIncrementer); shoot(int totalShots,BulletHandler handler)",
+      "godot_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable; ShootPattern.java_invoke_shoot__int_BulletHandler",
+      "source_symbols": [
+        "source_shoot_pattern_actual.shoot3",
+        "source_shoot_pattern_actual.shoot2",
+        "source_shoot_pattern_actual_receiver.shots",
+        "source_shoot_pattern_actual_receiver.firstShotDelay",
+        "source_shoot_pattern_actual_receiver.shotDelay"
+      ],
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state"
+    },
     "N734": {
       "canonical_ledger": "source_slice_ledger.N734",
       "status": "done",
