@@ -283038,6 +283038,616 @@
       },
       "runtime_proof": "/root/C08ImageAssetIsGeneratedProof",
       "rule": "Source-backed ImageAsset.isGenerated() state from core/src/mindustry/mod/data/ImageAsset.java."
+    },
+    "source_saves_save_slot_index_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_index_state",
+      "source_slice": "N2632",
+      "keys": {
+        "file_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "file.nameWithoutExtension()",
+          "rule": "The Fi path whose file name without extension is the index (Saves.java:370).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_index_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotIndexProof",
+      "rule": "Source-backed Saves.SaveSlot.index() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_index_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_index_state",
+      "source_slice": "N2632",
+      "keys": {
+        "index": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return file.nameWithoutExtension();",
+          "rule": "The save file name without extension (Saves.java:369-371).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_index_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotIndexProof",
+      "rule": "Source-backed Saves.SaveSlot.index() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_preview_file_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_preview_file_state",
+      "source_slice": "N2632",
+      "keys": {
+        "preview_dir": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "mapPreviewDirectory",
+          "rule": "The mapPreviewDirectory path, precomputed as a String (Saves.java:374).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_preview_file_state"
+          ]
+        },
+        "index": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "index()",
+          "rule": "The slot index from index() in the same slice (Saves.java:374).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_preview_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewFileProof",
+      "rule": "Source-backed Saves.SaveSlot.previewFile() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_preview_file_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_preview_file_state",
+      "source_slice": "N2632",
+      "keys": {
+        "preview_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return mapPreviewDirectory.child(\"save_slot_\" + index() + \".png\");",
+          "rule": "The preview png path for this slot (Saves.java:373-375).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_preview_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewFileProof",
+      "rule": "Source-backed Saves.SaveSlot.previewFile() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_load_preview_file_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_load_preview_file_state",
+      "source_slice": "N2632",
+      "keys": {
+        "preview_file_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "previewFile()",
+          "rule": "The preview file path from previewFile() in the same slice (Saves.java:378).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_preview_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotLoadPreviewFileProof",
+      "rule": "Source-backed Saves.SaveSlot.loadPreviewFile() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_load_preview_file_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_load_preview_file_state",
+      "source_slice": "N2632",
+      "keys": {
+        "load_preview_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return previewFile().sibling(previewFile().name() + \".spreview\");",
+          "rule": "The .spreview sibling path of the preview file (Saves.java:377-379).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_preview_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotLoadPreviewFileProof",
+      "rule": "Source-backed Saves.SaveSlot.loadPreviewFile() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_is_hidden_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_is_hidden_state",
+      "source_slice": "N2632",
+      "keys": {
+        "is_sector": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "isSector()",
+          "rule": "The isSector() result from the same slice (Saves.java:382).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotIsHiddenProof",
+      "rule": "Source-backed Saves.SaveSlot.isHidden() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_is_hidden_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_is_hidden_state",
+      "source_slice": "N2632",
+      "keys": {
+        "is_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return isSector();",
+          "rule": "Whether the slot is hidden, i.e. a sector save (Saves.java:381-383).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_is_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotIsHiddenProof",
+      "rule": "Source-backed Saves.SaveSlot.isHidden() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_play_time_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_play_time_state",
+      "source_slice": "N2632",
+      "keys": {
+        "formatted_time": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "Strings.formatMillis(current == this ? totalPlaytime : meta.timePlayed)",
+          "rule": "The already-formatted play time (Saves.java:386).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_play_time_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetPlayTimeProof",
+      "rule": "Source-backed Saves.SaveSlot.getPlayTime() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_play_time_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_play_time_state",
+      "source_slice": "N2632",
+      "keys": {
+        "play_time": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return Strings.formatMillis(current == this ? totalPlaytime : meta.timePlayed);",
+          "rule": "The formatted play time of this slot (Saves.java:385-387).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_play_time_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetPlayTimeProof",
+      "rule": "Source-backed Saves.SaveSlot.getPlayTime() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_timestamp_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_timestamp_state",
+      "source_slice": "N2632",
+      "keys": {
+        "timestamp": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "meta.timestamp",
+          "rule": "The meta timestamp (Saves.java:390).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_timestamp_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetTimestampProof",
+      "rule": "Source-backed Saves.SaveSlot.getTimestamp() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_timestamp_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_timestamp_state",
+      "source_slice": "N2632",
+      "keys": {
+        "timestamp": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return meta.timestamp;",
+          "rule": "The save timestamp (Saves.java:389-391).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_timestamp_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetTimestampProof",
+      "rule": "Source-backed Saves.SaveSlot.getTimestamp() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_date_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_date_state",
+      "source_slice": "N2632",
+      "keys": {
+        "formatted_date": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "dateFormat.format(new Date(meta.timestamp))",
+          "rule": "The already-formatted date (Saves.java:394).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_date_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetDateProof",
+      "rule": "Source-backed Saves.SaveSlot.getDate() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_date_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_date_state",
+      "source_slice": "N2632",
+      "keys": {
+        "date": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return dateFormat.format(new Date(meta.timestamp));",
+          "rule": "The formatted save date (Saves.java:393-395).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_date_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetDateProof",
+      "rule": "Source-backed Saves.SaveSlot.getDate() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_map_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_map_state",
+      "source_slice": "N2632",
+      "keys": {
+        "map_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "meta.map",
+          "rule": "The meta map, represented by name/id (Saves.java:398).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetMapProof",
+      "rule": "Source-backed Saves.SaveSlot.getMap() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_map_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_map_state",
+      "source_slice": "N2632",
+      "keys": {
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return meta.map;",
+          "rule": "The map of this save (Saves.java:397-399).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetMapProof",
+      "rule": "Source-backed Saves.SaveSlot.getMap() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_name_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_name_state",
+      "source_slice": "N2632",
+      "keys": {
+        "stored_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "\"save-\" + index() + \"-name\"",
+          "rule": "Whether a stored name exists for this slot (Saves.java:413).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_name_state"
+          ]
+        },
+        "stored_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "Core.settings.getString(\"save-\" + index() + \"-name\", \"untitled\")",
+          "rule": "The stored name value (Saves.java:413).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetNameProof",
+      "rule": "Source-backed Saves.SaveSlot.getName() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_name_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_name_state",
+      "source_slice": "N2632",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return Core.settings.getString(\"save-\" + index() + \"-name\", \"untitled\");",
+          "rule": "The save display name, or untitled when unset (Saves.java:412-414).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetNameProof",
+      "rule": "Source-backed Saves.SaveSlot.getName() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_mods_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_mods_state",
+      "source_slice": "N2632",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "meta.mods",
+          "rule": "The meta mods String[] as an Array of Strings (Saves.java:421).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_mods_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetModsProof",
+      "rule": "Source-backed Saves.SaveSlot.getMods() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_mods_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_mods_state",
+      "source_slice": "N2632",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return meta.mods;",
+          "rule": "The mods of this save (Saves.java:420-422).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_mods_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetModsProof",
+      "rule": "Source-backed Saves.SaveSlot.getMods() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_sector_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_sector_state",
+      "source_slice": "N2632",
+      "keys": {
+        "meta_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "meta == null",
+          "rule": "Whether meta is present (Saves.java:426).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_sector_state"
+          ]
+        },
+        "rules_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "meta.rules == null",
+          "rule": "Whether meta.rules is present (Saves.java:426).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_sector_state"
+          ]
+        },
+        "sector_id": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "meta.rules.sector",
+          "rule": "The sector id when both are present (Saves.java:426).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetSectorProof",
+      "rule": "Source-backed Saves.SaveSlot.getSector() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_sector_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_sector_state",
+      "source_slice": "N2632",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return meta == null || meta.rules == null ? null : meta.rules.sector;",
+          "rule": "The sector of this save, or null (Saves.java:424-427).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetSectorProof",
+      "rule": "Source-backed Saves.SaveSlot.getSector() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_is_sector_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_is_sector_state",
+      "source_slice": "N2632",
+      "keys": {
+        "sector_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "getSector() != null",
+          "rule": "Whether getSector() in the same slice is non-null (Saves.java:430).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_is_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotIsSectorProof",
+      "rule": "Source-backed Saves.SaveSlot.isSector() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_is_sector_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_is_sector_state",
+      "source_slice": "N2632",
+      "keys": {
+        "is_sector": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return getSector() != null;",
+          "rule": "Whether this slot is a sector save (Saves.java:429-431).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_is_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotIsSectorProof",
+      "rule": "Source-backed Saves.SaveSlot.isSector() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_mode_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_mode_state",
+      "source_slice": "N2632",
+      "keys": {
+        "mode_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "meta.rules.mode()",
+          "rule": "The Rules.mode() result, resolved to a Gamemode name (Saves.java:434).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_mode_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotModeProof",
+      "rule": "Source-backed Saves.SaveSlot.mode() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_mode_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_mode_state",
+      "source_slice": "N2632",
+      "keys": {
+        "mode": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return meta.rules.mode();",
+          "rule": "The gamemode of this save (Saves.java:433-435).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_mode_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotModeProof",
+      "rule": "Source-backed Saves.SaveSlot.mode() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_build_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_build_state",
+      "source_slice": "N2632",
+      "keys": {
+        "build": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "meta.build",
+          "rule": "The meta build number (Saves.java:438).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetBuildProof",
+      "rule": "Source-backed Saves.SaveSlot.getBuild() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_build_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_build_state",
+      "source_slice": "N2632",
+      "keys": {
+        "build": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return meta.build;",
+          "rule": "The build number of this save (Saves.java:437-439).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetBuildProof",
+      "rule": "Source-backed Saves.SaveSlot.getBuild() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_wave_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_wave_state",
+      "source_slice": "N2632",
+      "keys": {
+        "wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "meta.wave",
+          "rule": "The meta wave number (Saves.java:442).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_wave_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetWaveProof",
+      "rule": "Source-backed Saves.SaveSlot.getWave() state from core/src/mindustry/game/Saves.java."
+    },
+    "source_saves_save_slot_get_wave_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_get_wave_state",
+      "source_slice": "N2632",
+      "keys": {
+        "wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            return meta.wave;",
+          "rule": "The wave number of this save (Saves.java:441-443).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_get_wave_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotGetWaveProof",
+      "rule": "Source-backed Saves.SaveSlot.getWave() state from core/src/mindustry/game/Saves.java."
     }
   },
   "version": 1

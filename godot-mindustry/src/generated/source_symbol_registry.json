@@ -210746,6 +210746,550 @@
         "test_reference_graph_and_actual_c08_image_asset_is_generated"
       ],
       "runtime_proof": "/root/C08ImageAssetIsGeneratedProof"
+    },
+    "source_saves_save_slot_index_input.file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_index_state",
+      "godot_symbol": "source_saves_save_slot_index_input.file_path",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.index()",
+      "java_expr": "file.nameWithoutExtension()",
+      "rule": "The Fi path whose file name without extension is the index (Saves.java:370).",
+      "tests": [
+        "test_c08_saves_save_slot_index_registration",
+        "test_all_c08_saves_save_slot_index_input_evidence_is_exact",
+        "test_saves_save_slot_index_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_index"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotIndexProof"
+    },
+    "source_saves_save_slot_index_result.index": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_index_state",
+      "godot_symbol": "source_saves_save_slot_index_result.index",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.index()",
+      "java_expr": "            return file.nameWithoutExtension();",
+      "rule": "The save file name without extension (Saves.java:369-371).",
+      "tests": [
+        "test_c08_saves_save_slot_index_registration",
+        "test_all_c08_saves_save_slot_index_input_evidence_is_exact",
+        "test_saves_save_slot_index_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_index"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotIndexProof"
+    },
+    "source_saves_save_slot_preview_file_input.preview_dir": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_preview_file_state",
+      "godot_symbol": "source_saves_save_slot_preview_file_input.preview_dir",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.previewFile()",
+      "java_expr": "mapPreviewDirectory",
+      "rule": "The mapPreviewDirectory path, precomputed as a String (Saves.java:374).",
+      "tests": [
+        "test_c08_saves_save_slot_preview_file_registration",
+        "test_all_c08_saves_save_slot_preview_file_input_evidence_is_exact",
+        "test_saves_save_slot_preview_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_preview_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewFileProof"
+    },
+    "source_saves_save_slot_preview_file_input.index": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_preview_file_state",
+      "godot_symbol": "source_saves_save_slot_preview_file_input.index",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.previewFile()",
+      "java_expr": "index()",
+      "rule": "The slot index from index() in the same slice (Saves.java:374).",
+      "tests": [
+        "test_c08_saves_save_slot_preview_file_registration",
+        "test_all_c08_saves_save_slot_preview_file_input_evidence_is_exact",
+        "test_saves_save_slot_preview_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_preview_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewFileProof"
+    },
+    "source_saves_save_slot_preview_file_result.preview_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_preview_file_state",
+      "godot_symbol": "source_saves_save_slot_preview_file_result.preview_file",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.previewFile()",
+      "java_expr": "            return mapPreviewDirectory.child(\"save_slot_\" + index() + \".png\");",
+      "rule": "The preview png path for this slot (Saves.java:373-375).",
+      "tests": [
+        "test_c08_saves_save_slot_preview_file_registration",
+        "test_all_c08_saves_save_slot_preview_file_input_evidence_is_exact",
+        "test_saves_save_slot_preview_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_preview_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewFileProof"
+    },
+    "source_saves_save_slot_load_preview_file_input.preview_file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_preview_file_state",
+      "godot_symbol": "source_saves_save_slot_load_preview_file_input.preview_file_path",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.loadPreviewFile()",
+      "java_expr": "previewFile()",
+      "rule": "The preview file path from previewFile() in the same slice (Saves.java:378).",
+      "tests": [
+        "test_c08_saves_save_slot_load_preview_file_registration",
+        "test_all_c08_saves_save_slot_load_preview_file_input_evidence_is_exact",
+        "test_saves_save_slot_load_preview_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_preview_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadPreviewFileProof"
+    },
+    "source_saves_save_slot_load_preview_file_result.load_preview_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_preview_file_state",
+      "godot_symbol": "source_saves_save_slot_load_preview_file_result.load_preview_file",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.loadPreviewFile()",
+      "java_expr": "            return previewFile().sibling(previewFile().name() + \".spreview\");",
+      "rule": "The .spreview sibling path of the preview file (Saves.java:377-379).",
+      "tests": [
+        "test_c08_saves_save_slot_load_preview_file_registration",
+        "test_all_c08_saves_save_slot_load_preview_file_input_evidence_is_exact",
+        "test_saves_save_slot_load_preview_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_preview_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadPreviewFileProof"
+    },
+    "source_saves_save_slot_is_hidden_input.is_sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_is_hidden_state",
+      "godot_symbol": "source_saves_save_slot_is_hidden_input.is_sector",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.isHidden()",
+      "java_expr": "isSector()",
+      "rule": "The isSector() result from the same slice (Saves.java:382).",
+      "tests": [
+        "test_c08_saves_save_slot_is_hidden_registration",
+        "test_all_c08_saves_save_slot_is_hidden_input_evidence_is_exact",
+        "test_saves_save_slot_is_hidden_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_is_hidden"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotIsHiddenProof"
+    },
+    "source_saves_save_slot_is_hidden_result.is_hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_is_hidden_state",
+      "godot_symbol": "source_saves_save_slot_is_hidden_result.is_hidden",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.isHidden()",
+      "java_expr": "            return isSector();",
+      "rule": "Whether the slot is hidden, i.e. a sector save (Saves.java:381-383).",
+      "tests": [
+        "test_c08_saves_save_slot_is_hidden_registration",
+        "test_all_c08_saves_save_slot_is_hidden_input_evidence_is_exact",
+        "test_saves_save_slot_is_hidden_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_is_hidden"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotIsHiddenProof"
+    },
+    "source_saves_save_slot_get_play_time_input.formatted_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_play_time_state",
+      "godot_symbol": "source_saves_save_slot_get_play_time_input.formatted_time",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getPlayTime()",
+      "java_expr": "Strings.formatMillis(current == this ? totalPlaytime : meta.timePlayed)",
+      "rule": "The already-formatted play time (Saves.java:386).",
+      "tests": [
+        "test_c08_saves_save_slot_get_play_time_registration",
+        "test_all_c08_saves_save_slot_get_play_time_input_evidence_is_exact",
+        "test_saves_save_slot_get_play_time_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_play_time"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetPlayTimeProof"
+    },
+    "source_saves_save_slot_get_play_time_result.play_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_play_time_state",
+      "godot_symbol": "source_saves_save_slot_get_play_time_result.play_time",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getPlayTime()",
+      "java_expr": "            return Strings.formatMillis(current == this ? totalPlaytime : meta.timePlayed);",
+      "rule": "The formatted play time of this slot (Saves.java:385-387).",
+      "tests": [
+        "test_c08_saves_save_slot_get_play_time_registration",
+        "test_all_c08_saves_save_slot_get_play_time_input_evidence_is_exact",
+        "test_saves_save_slot_get_play_time_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_play_time"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetPlayTimeProof"
+    },
+    "source_saves_save_slot_get_timestamp_input.timestamp": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_timestamp_state",
+      "godot_symbol": "source_saves_save_slot_get_timestamp_input.timestamp",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getTimestamp()",
+      "java_expr": "meta.timestamp",
+      "rule": "The meta timestamp (Saves.java:390).",
+      "tests": [
+        "test_c08_saves_save_slot_get_timestamp_registration",
+        "test_all_c08_saves_save_slot_get_timestamp_input_evidence_is_exact",
+        "test_saves_save_slot_get_timestamp_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_timestamp"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetTimestampProof"
+    },
+    "source_saves_save_slot_get_timestamp_result.timestamp": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_timestamp_state",
+      "godot_symbol": "source_saves_save_slot_get_timestamp_result.timestamp",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getTimestamp()",
+      "java_expr": "            return meta.timestamp;",
+      "rule": "The save timestamp (Saves.java:389-391).",
+      "tests": [
+        "test_c08_saves_save_slot_get_timestamp_registration",
+        "test_all_c08_saves_save_slot_get_timestamp_input_evidence_is_exact",
+        "test_saves_save_slot_get_timestamp_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_timestamp"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetTimestampProof"
+    },
+    "source_saves_save_slot_get_date_input.formatted_date": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_date_state",
+      "godot_symbol": "source_saves_save_slot_get_date_input.formatted_date",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getDate()",
+      "java_expr": "dateFormat.format(new Date(meta.timestamp))",
+      "rule": "The already-formatted date (Saves.java:394).",
+      "tests": [
+        "test_c08_saves_save_slot_get_date_registration",
+        "test_all_c08_saves_save_slot_get_date_input_evidence_is_exact",
+        "test_saves_save_slot_get_date_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_date"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetDateProof"
+    },
+    "source_saves_save_slot_get_date_result.date": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_date_state",
+      "godot_symbol": "source_saves_save_slot_get_date_result.date",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getDate()",
+      "java_expr": "            return dateFormat.format(new Date(meta.timestamp));",
+      "rule": "The formatted save date (Saves.java:393-395).",
+      "tests": [
+        "test_c08_saves_save_slot_get_date_registration",
+        "test_all_c08_saves_save_slot_get_date_input_evidence_is_exact",
+        "test_saves_save_slot_get_date_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_date"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetDateProof"
+    },
+    "source_saves_save_slot_get_map_input.map_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_map_state",
+      "godot_symbol": "source_saves_save_slot_get_map_input.map_name",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getMap()",
+      "java_expr": "meta.map",
+      "rule": "The meta map, represented by name/id (Saves.java:398).",
+      "tests": [
+        "test_c08_saves_save_slot_get_map_registration",
+        "test_all_c08_saves_save_slot_get_map_input_evidence_is_exact",
+        "test_saves_save_slot_get_map_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_map"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetMapProof"
+    },
+    "source_saves_save_slot_get_map_result.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_map_state",
+      "godot_symbol": "source_saves_save_slot_get_map_result.map",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getMap()",
+      "java_expr": "            return meta.map;",
+      "rule": "The map of this save (Saves.java:397-399).",
+      "tests": [
+        "test_c08_saves_save_slot_get_map_registration",
+        "test_all_c08_saves_save_slot_get_map_input_evidence_is_exact",
+        "test_saves_save_slot_get_map_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_map"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetMapProof"
+    },
+    "source_saves_save_slot_get_name_input.stored_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_name_state",
+      "godot_symbol": "source_saves_save_slot_get_name_input.stored_present",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getName()",
+      "java_expr": "\"save-\" + index() + \"-name\"",
+      "rule": "Whether a stored name exists for this slot (Saves.java:413).",
+      "tests": [
+        "test_c08_saves_save_slot_get_name_registration",
+        "test_all_c08_saves_save_slot_get_name_input_evidence_is_exact",
+        "test_saves_save_slot_get_name_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_name"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetNameProof"
+    },
+    "source_saves_save_slot_get_name_input.stored_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_name_state",
+      "godot_symbol": "source_saves_save_slot_get_name_input.stored_value",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getName()",
+      "java_expr": "Core.settings.getString(\"save-\" + index() + \"-name\", \"untitled\")",
+      "rule": "The stored name value (Saves.java:413).",
+      "tests": [
+        "test_c08_saves_save_slot_get_name_registration",
+        "test_all_c08_saves_save_slot_get_name_input_evidence_is_exact",
+        "test_saves_save_slot_get_name_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_name"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetNameProof"
+    },
+    "source_saves_save_slot_get_name_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_name_state",
+      "godot_symbol": "source_saves_save_slot_get_name_result.name",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getName()",
+      "java_expr": "            return Core.settings.getString(\"save-\" + index() + \"-name\", \"untitled\");",
+      "rule": "The save display name, or untitled when unset (Saves.java:412-414).",
+      "tests": [
+        "test_c08_saves_save_slot_get_name_registration",
+        "test_all_c08_saves_save_slot_get_name_input_evidence_is_exact",
+        "test_saves_save_slot_get_name_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_name"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetNameProof"
+    },
+    "source_saves_save_slot_get_mods_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_mods_state",
+      "godot_symbol": "source_saves_save_slot_get_mods_input.mods",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getMods()",
+      "java_expr": "meta.mods",
+      "rule": "The meta mods String[] as an Array of Strings (Saves.java:421).",
+      "tests": [
+        "test_c08_saves_save_slot_get_mods_registration",
+        "test_all_c08_saves_save_slot_get_mods_input_evidence_is_exact",
+        "test_saves_save_slot_get_mods_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_mods"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetModsProof"
+    },
+    "source_saves_save_slot_get_mods_result.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_mods_state",
+      "godot_symbol": "source_saves_save_slot_get_mods_result.mods",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getMods()",
+      "java_expr": "            return meta.mods;",
+      "rule": "The mods of this save (Saves.java:420-422).",
+      "tests": [
+        "test_c08_saves_save_slot_get_mods_registration",
+        "test_all_c08_saves_save_slot_get_mods_input_evidence_is_exact",
+        "test_saves_save_slot_get_mods_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_mods"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetModsProof"
+    },
+    "source_saves_save_slot_get_sector_input.meta_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_sector_state",
+      "godot_symbol": "source_saves_save_slot_get_sector_input.meta_present",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getSector()",
+      "java_expr": "meta == null",
+      "rule": "Whether meta is present (Saves.java:426).",
+      "tests": [
+        "test_c08_saves_save_slot_get_sector_registration",
+        "test_all_c08_saves_save_slot_get_sector_input_evidence_is_exact",
+        "test_saves_save_slot_get_sector_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_sector"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetSectorProof"
+    },
+    "source_saves_save_slot_get_sector_input.rules_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_sector_state",
+      "godot_symbol": "source_saves_save_slot_get_sector_input.rules_present",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getSector()",
+      "java_expr": "meta.rules == null",
+      "rule": "Whether meta.rules is present (Saves.java:426).",
+      "tests": [
+        "test_c08_saves_save_slot_get_sector_registration",
+        "test_all_c08_saves_save_slot_get_sector_input_evidence_is_exact",
+        "test_saves_save_slot_get_sector_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_sector"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetSectorProof"
+    },
+    "source_saves_save_slot_get_sector_input.sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_sector_state",
+      "godot_symbol": "source_saves_save_slot_get_sector_input.sector_id",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getSector()",
+      "java_expr": "meta.rules.sector",
+      "rule": "The sector id when both are present (Saves.java:426).",
+      "tests": [
+        "test_c08_saves_save_slot_get_sector_registration",
+        "test_all_c08_saves_save_slot_get_sector_input_evidence_is_exact",
+        "test_saves_save_slot_get_sector_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_sector"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetSectorProof"
+    },
+    "source_saves_save_slot_get_sector_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_sector_state",
+      "godot_symbol": "source_saves_save_slot_get_sector_result.sector",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getSector()",
+      "java_expr": "            return meta == null || meta.rules == null ? null : meta.rules.sector;",
+      "rule": "The sector of this save, or null (Saves.java:424-427).",
+      "tests": [
+        "test_c08_saves_save_slot_get_sector_registration",
+        "test_all_c08_saves_save_slot_get_sector_input_evidence_is_exact",
+        "test_saves_save_slot_get_sector_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_sector"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetSectorProof"
+    },
+    "source_saves_save_slot_is_sector_input.sector_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_is_sector_state",
+      "godot_symbol": "source_saves_save_slot_is_sector_input.sector_present",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.isSector()",
+      "java_expr": "getSector() != null",
+      "rule": "Whether getSector() in the same slice is non-null (Saves.java:430).",
+      "tests": [
+        "test_c08_saves_save_slot_is_sector_registration",
+        "test_all_c08_saves_save_slot_is_sector_input_evidence_is_exact",
+        "test_saves_save_slot_is_sector_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_is_sector"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotIsSectorProof"
+    },
+    "source_saves_save_slot_is_sector_result.is_sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_is_sector_state",
+      "godot_symbol": "source_saves_save_slot_is_sector_result.is_sector",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.isSector()",
+      "java_expr": "            return getSector() != null;",
+      "rule": "Whether this slot is a sector save (Saves.java:429-431).",
+      "tests": [
+        "test_c08_saves_save_slot_is_sector_registration",
+        "test_all_c08_saves_save_slot_is_sector_input_evidence_is_exact",
+        "test_saves_save_slot_is_sector_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_is_sector"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotIsSectorProof"
+    },
+    "source_saves_save_slot_mode_input.mode_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_mode_state",
+      "godot_symbol": "source_saves_save_slot_mode_input.mode_name",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.mode()",
+      "java_expr": "meta.rules.mode()",
+      "rule": "The Rules.mode() result, resolved to a Gamemode name (Saves.java:434).",
+      "tests": [
+        "test_c08_saves_save_slot_mode_registration",
+        "test_all_c08_saves_save_slot_mode_input_evidence_is_exact",
+        "test_saves_save_slot_mode_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_mode"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotModeProof"
+    },
+    "source_saves_save_slot_mode_result.mode": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_mode_state",
+      "godot_symbol": "source_saves_save_slot_mode_result.mode",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.mode()",
+      "java_expr": "            return meta.rules.mode();",
+      "rule": "The gamemode of this save (Saves.java:433-435).",
+      "tests": [
+        "test_c08_saves_save_slot_mode_registration",
+        "test_all_c08_saves_save_slot_mode_input_evidence_is_exact",
+        "test_saves_save_slot_mode_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_mode"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotModeProof"
+    },
+    "source_saves_save_slot_get_build_input.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_build_state",
+      "godot_symbol": "source_saves_save_slot_get_build_input.build",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getBuild()",
+      "java_expr": "meta.build",
+      "rule": "The meta build number (Saves.java:438).",
+      "tests": [
+        "test_c08_saves_save_slot_get_build_registration",
+        "test_all_c08_saves_save_slot_get_build_input_evidence_is_exact",
+        "test_saves_save_slot_get_build_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_build"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetBuildProof"
+    },
+    "source_saves_save_slot_get_build_result.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_build_state",
+      "godot_symbol": "source_saves_save_slot_get_build_result.build",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getBuild()",
+      "java_expr": "            return meta.build;",
+      "rule": "The build number of this save (Saves.java:437-439).",
+      "tests": [
+        "test_c08_saves_save_slot_get_build_registration",
+        "test_all_c08_saves_save_slot_get_build_input_evidence_is_exact",
+        "test_saves_save_slot_get_build_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_build"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetBuildProof"
+    },
+    "source_saves_save_slot_get_wave_input.wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_wave_state",
+      "godot_symbol": "source_saves_save_slot_get_wave_input.wave",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getWave()",
+      "java_expr": "meta.wave",
+      "rule": "The meta wave number (Saves.java:442).",
+      "tests": [
+        "test_c08_saves_save_slot_get_wave_registration",
+        "test_all_c08_saves_save_slot_get_wave_input_evidence_is_exact",
+        "test_saves_save_slot_get_wave_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_wave"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetWaveProof"
+    },
+    "source_saves_save_slot_get_wave_result.wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_get_wave_state",
+      "godot_symbol": "source_saves_save_slot_get_wave_result.wave",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.getWave()",
+      "java_expr": "            return meta.wave;",
+      "rule": "The wave number of this save (Saves.java:441-443).",
+      "tests": [
+        "test_c08_saves_save_slot_get_wave_registration",
+        "test_all_c08_saves_save_slot_get_wave_input_evidence_is_exact",
+        "test_saves_save_slot_get_wave_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_get_wave"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotGetWaveProof"
     }
   },
   "version": 1

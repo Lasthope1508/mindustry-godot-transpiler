@@ -1,0 +1,151 @@
+extends RefCounted
+class_name SourceSavesState
+
+
+# Saves.SaveSlot family (N2632, batch C8-31
+# SLOT-A14 -- Tier A). Fifteen accessors of
+# mindustry.game.Saves.SaveSlot (Saves.java:305):
+# index (Saves.java:369), previewFile (373),
+# loadPreviewFile (377), isHidden (381),
+# getPlayTime (385), getTimestamp (389),
+# getDate (393), getMap (397), getName (412),
+# getMods (420), getSector (424), isSector (429),
+# mode (433), getBuild (437), getWave (441).
+# All inputs are precomputed frame values -- no live
+# save object is read. Function order follows
+# the Java order within the family.
+
+
+# Saves.SaveSlot.index() (Saves.java:369-371):
+#     private String index(){
+#         return file.nameWithoutExtension();
+# Frame: index() is PRIVATE (Saves.java:369) -- register it as a private accessor, the Administration.debug / GameService.campaign precedent.
+# Frame: Fi.nameWithoutExtension() is modeled by GD get_file().get_basename(): the frame hands the full Fi path as a String.
+static func source_saves_save_slot_index_state(file_path: String) -> Dictionary:
+	return {"index": file_path.get_file().get_basename()}
+
+
+# Saves.SaveSlot.previewFile() (Saves.java:373-375):
+#     private Fi previewFile(){
+#         return mapPreviewDirectory.child("save_slot_" + index() + ".png");
+# Frame: previewFile() is PRIVATE (Saves.java:373) -- register it as a private accessor.
+# Frame: mapPreviewDirectory is a directory Fi; the frame hands its path precomputed. Fi.child() is modeled by plain path concatenation.
+static func source_saves_save_slot_preview_file_state(preview_dir: String, index: String) -> Dictionary:
+	return {"preview_file": preview_dir + "/save_slot_" + index + ".png"}
+
+
+# Saves.SaveSlot.loadPreviewFile() (Saves.java:377-379):
+#     private Fi loadPreviewFile(){
+#         return previewFile().sibling(previewFile().name() + ".spreview");
+# Frame: loadPreviewFile() is PRIVATE (Saves.java:377) -- register it as a private accessor.
+# Frame: Fi.sibling() keeps the same directory and replaces the name; the frame hands the full preview path, so GD only appends the suffix.
+static func source_saves_save_slot_load_preview_file_state(preview_file_path: String) -> Dictionary:
+	return {"load_preview_file": preview_file_path + ".spreview"}
+
+
+# Saves.SaveSlot.isHidden() (Saves.java:381-383):
+#     public boolean isHidden(){
+#         return isSector();
+# Frame: isHidden() delegates to isSector() in the same slice (A14.12) -- the frame hands the delegate result precomputed.
+# Frame: A sector save is hidden from the normal save list; GD only echoes the precomputed delegate.
+static func source_saves_save_slot_is_hidden_state(is_sector: bool) -> Dictionary:
+	return {"is_hidden": is_sector}
+
+
+# Saves.SaveSlot.getPlayTime() (Saves.java:385-387):
+#     public String getPlayTime(){
+#         return Strings.formatMillis(current == this ? totalPlaytime : meta.timePlayed);
+# Frame: GD does NOT re-format: Strings.formatMillis (arc util, not ported) is received as a precomputed formatted string.
+# Frame: The current==this branch is resolved by the frame; GD echoes the chosen formatted time.
+static func source_saves_save_slot_get_play_time_state(formatted_time: String) -> Dictionary:
+	return {"play_time": formatted_time}
+
+
+# Saves.SaveSlot.getTimestamp() (Saves.java:389-391):
+#     public long getTimestamp(){
+#         return meta.timestamp;
+# Frame: Java long maps to GD int (64-bit); the proof pins a value above 2^31 to catch 32-bit truncation.
+# Frame: meta.timestamp is a plain field read; no live tick is involved.
+static func source_saves_save_slot_get_timestamp_state(timestamp: int) -> Dictionary:
+	return {"timestamp": timestamp}
+
+
+# Saves.SaveSlot.getDate() (Saves.java:393-395):
+#     public String getDate(){
+#         return dateFormat.format(new Date(meta.timestamp));
+# Frame: GD does NOT re-format: dateFormat is SimpleDateFormat.getDateTimeInstance() (locale-dependent, no exact GD equivalent) -- the frame hands the formatted string.
+# Frame: The Date construction from meta.timestamp is resolved by the frame.
+static func source_saves_save_slot_get_date_state(formatted_date: String) -> Dictionary:
+	return {"date": formatted_date}
+
+
+# Saves.SaveSlot.getMap() (Saves.java:397-399):
+#     public Map getMap(){
+#         return meta.map;
+# Frame: Map is represented by name/id (Variant) -- GD does not model the live Map object.
+# Frame: meta.map is a plain field read; a null meta map stays null.
+static func source_saves_save_slot_get_map_state(map_name: Variant) -> Dictionary:
+	return {"map": map_name}
+
+
+# Saves.SaveSlot.getName() (Saves.java:412-414):
+#     public String getName(){
+#         return Core.settings.getString("save-" + index() + "-name", "untitled");
+# Frame: Settings frame: the settings lookup is resolved by the frame (stored_present / stored_value); the default is the literal untitled.
+# Frame: The key is save-<index>-name; index() is A14.1 in the same slice.
+static func source_saves_save_slot_get_name_state(stored_present: bool, stored_value: String) -> Dictionary:
+	return {"name": stored_value if stored_present else "untitled"}
+
+
+# Saves.SaveSlot.getMods() (Saves.java:420-422):
+#     public String[] getMods(){
+#         return meta.mods;
+# Frame: Java String[] maps to GD Array of Strings (the getBy/list precedent).
+# Frame: meta.mods is a plain field read; GD returns the same Array without copying or sorting.
+static func source_saves_save_slot_get_mods_state(mods: Array) -> Dictionary:
+	return {"mods": mods}
+
+
+# Saves.SaveSlot.getSector() (Saves.java:424-427):
+#     public @Nullable Sector getSector(){
+#         return meta == null || meta.rules == null ? null : meta.rules.sector;
+# Frame: Nullable on both levels: meta null OR rules null yields null; the TODO remap sectors comment in Java is recorded here.
+# Frame: Sector is represented by id (Variant); GD does not model the live Sector object.
+static func source_saves_save_slot_get_sector_state(meta_present: bool, rules_present: bool, sector_id: Variant) -> Dictionary:
+	return {"sector": sector_id if (meta_present and rules_present) else null}
+
+
+# Saves.SaveSlot.isSector() (Saves.java:429-431):
+#     public boolean isSector(){
+#         return getSector() != null;
+# Frame: isSector() delegates to getSector() in the same slice (A14.11) -- the frame hands the null-ness precomputed.
+# Frame: isHidden() (A14.4) delegates to this method in turn.
+static func source_saves_save_slot_is_sector_state(sector_present: bool) -> Dictionary:
+	return {"is_sector": sector_present}
+
+
+# Saves.SaveSlot.mode() (Saves.java:433-435):
+#     public Gamemode mode(){
+#         return meta.rules.mode();
+# Frame: Rules.mode() is resolved by the frame to a Gamemode name; GD echoes it.
+# Frame: Gamemode is represented by name (String); GD does not model the live Gamemode enum.
+static func source_saves_save_slot_mode_state(mode_name: String) -> Dictionary:
+	return {"mode": mode_name}
+
+
+# Saves.SaveSlot.getBuild() (Saves.java:437-439):
+#     public int getBuild(){
+#         return meta.build;
+# Frame: meta.build is a plain field read; no live tick is involved.
+# Frame: Java int maps to GD int (64-bit); the proof pins a value above 2^31 via getTimestamp, same family.
+static func source_saves_save_slot_get_build_state(build: int) -> Dictionary:
+	return {"build": build}
+
+
+# Saves.SaveSlot.getWave() (Saves.java:441-443):
+#     public int getWave(){
+#         return meta.wave;
+# Frame: meta.wave is a plain field read; no live tick is involved.
+# Frame: Java int maps to GD int (64-bit).
+static func source_saves_save_slot_get_wave_state(wave: int) -> Dictionary:
+	return {"wave": wave}
