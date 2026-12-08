@@ -1287,6 +1287,24 @@ static func source_payload_seq_any_state(total: int) -> Dictionary:
 static func source_payload_seq_get_state(payloads: Dictionary, block_name: String) -> Dictionary:
 	return {"amount": payloads.get(block_name, 0)}
 
+# PayloadSeq.contains(Seq) (N2627, PayloadSeq.java:70-72):
+#     public boolean contains(Seq<PayloadStack> stacks){
+#         return !stacks.contains(b -> get(b.item) < b.amount);
+#     }
+# A pure delegate into the get callee above: true iff no stack asks
+# for more than is held. Third of the six N2627 bundled methods, in
+# Java order get (66) -> contains (70) -> contains (74).
+# TRAP (>=, not >): holding exactly the requested amount passes --
+# the check fails only when get < amount.
+# TRAP (stack Dictionary): each stack is a Dictionary (item name +
+# amount, the N2585 model); a missing item reads as "" and a missing
+# amount reads as 0.
+static func source_payload_seq_contains_seq_state(payloads: Dictionary, stacks: Array) -> Dictionary:
+	for stack in stacks:
+		if source_payload_seq_get_state(payloads, str(stack.get("item", "")))["amount"] < int(stack.get("amount", 0)):
+			return {"contains": false}
+	return {"contains": true}
+
 # PayloadSeq.contains(UnlockableContent, int) (N2609, PayloadSeq.java:74-76):
 #     public boolean contains(UnlockableContent block, int amount){
 #         return get(block) >= amount;
@@ -1474,6 +1492,28 @@ static func source_item_seq_get_state(values: Array, item_id: int) -> Dictionary
 static func source_planet_get_start_sector_state(sectors_size: int, start_sector_id: Variant) -> Dictionary:
 	return {"start_sector": start_sector_id if sectors_size > 0 else null}
 
+# Planet.getLastSector() (N2627, Planet.java:312-317):
+#     public @Nullable Sector getLastSector(){
+#         if(sectors.isEmpty()){
+#             return null;
+#         }
+#         return sectors.get(Math.min(Core.settings.getInt(name + "-last-sector", startSector), sectors.size - 1));
+#     }
+# The frame carries the sector count, the stored setting (present +
+# value, defaulting to startSector) and the start sector; the GD
+# function returns the INDEX of the last sector (the frame model of
+# the Sector, as in getStartSector), or null when there are no
+# sectors. Second of the six N2627 bundled methods, in Java order
+# getStartSector (287) -> getLastSector (312) -> hasGrid (328).
+# TRAP (null, not -1): the empty branch returns null (TYPE_NIL),
+# never a sentinel index.
+# TRAP (clamp): the stored value is clamped to sectors.size - 1 --
+# a stored value past the end still returns the last sector.
+static func source_planet_get_last_sector_state(sectors_size: int, stored_present: bool, stored_value: int, start_sector: int) -> Dictionary:
+	if sectors_size == 0:
+		return {"last_sector": null}
+	return {"last_sector": mini(stored_value if stored_present else start_sector, sectors_size - 1)}
+
 # Planet.hasGrid() (N2586, Planet.java:328-330):
 #     public boolean hasGrid(){
 #         return grid != null && generator != null && sectors.size > 0;
@@ -1609,6 +1649,35 @@ static func source_sector_allow_launch_schematics_state(preset_present: bool, pr
 # y`), never the C-style form.
 static func source_sector_allow_launch_loadout_state(preset_present: bool, preset_override_launch_defaults: bool, preset_allow_launch_loadout: bool, planet_allow_launch_loadout: bool) -> Dictionary:
 	return {"allow_launch_loadout": preset_allow_launch_loadout if preset_present and preset_override_launch_defaults else planet_allow_launch_loadout}
+
+# Sector.name() (N2627, Sector.java:153-162):
+#     public String name(){
+#         if(preset != null && info.name == null && (preset.requireUnlock || preset.showHidden)){
+#             return preset.localizedName;
+#         }
+#         //single-sector "planets" use their own name for the sector name.
+#         if(info.name == null && planet.sectors.size == 1){
+#             return planet.localizedName;
+#         }
+#         return info.name == null ? id + "" : info.name;
+#     }
+# Three branches in Java order: the preset branch wins when the info
+# has no name and the preset requires unlock or is hidden; a
+# single-sector planet lends its own name; otherwise the info name,
+# or the id as a string when the info has no name. First of the six
+# N2627 bundled methods, in Java order allowLaunchLoadout (97) ->
+# name (153) -> hasSave (186).
+# TRAP (branch order): the preset branch is checked before the
+# single-sector branch, and the info-name check comes last -- the
+# proof pins each branch in isolation.
+# TRAP (lazy ternary): the final return is a Java ternary; the GD
+# port uses the lazy GD ternary form (`x if cond else y`).
+static func source_sector_name_state(preset_present: bool, info_name, preset_require_unlock: bool, preset_show_hidden: bool, preset_localized_name: String, planet_sectors_size: int, planet_localized_name: String, id: int) -> Dictionary:
+	if preset_present and info_name == null and (preset_require_unlock or preset_show_hidden):
+		return {"name": preset_localized_name}
+	if info_name == null and planet_sectors_size == 1:
+		return {"name": planet_localized_name}
+	return {"name": str(id) if info_name == null else info_name}
 
 # Sector.hasSave() (N2604, Sector.java:186-188):
 #     public boolean hasSave(){

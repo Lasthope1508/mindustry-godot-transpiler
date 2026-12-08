@@ -280890,6 +280890,464 @@
       },
       "runtime_proof": "/root/C08PlayerInfoPlainLastNameProof",
       "rule": "Source-backed PlayerInfo.plainLastName() state from Administration.java."
+    },
+    "source_sector_name_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_name_state",
+      "source_slice": "N2627",
+      "keys": {
+        "preset_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(preset != null && info.name == null && (preset.requireUnlock || preset.showHidden)){",
+          "rule": "Whether the sector has a preset (Sector.java:154, `preset != null`): the preset presence, precomputed -- the live SectorPreset is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_name_state"
+          ]
+        },
+        "info_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return info.name == null ? id + \"\" : info.name;",
+          "rule": "The info name (Sector.java:162, `info.name`): the sector info name String, or null when the info has no name -- Variant because it may be null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_name_state"
+          ]
+        },
+        "preset_require_unlock": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(preset != null && info.name == null && (preset.requireUnlock || preset.showHidden)){",
+          "rule": "Whether the preset requires unlock (Sector.java:154, `preset.requireUnlock`): precomputed from the preset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_name_state"
+          ]
+        },
+        "preset_show_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(preset != null && info.name == null && (preset.requireUnlock || preset.showHidden)){",
+          "rule": "Whether the preset is shown hidden (Sector.java:154, `preset.showHidden`): precomputed from the preset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_name_state"
+          ]
+        },
+        "preset_localized_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            return preset.localizedName;",
+          "rule": "The preset localized name (Sector.java:155, `preset.localizedName`): returned by the preset branch, precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_name_state"
+          ]
+        },
+        "planet_sectors_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(info.name == null && planet.sectors.size == 1){",
+          "rule": "The number of sectors on the planet (Sector.java:158, `planet.sectors.size`): the planet sector count, precomputed -- the live sectors Seq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_name_state"
+          ]
+        },
+        "planet_localized_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            return planet.localizedName;",
+          "rule": "The planet localized name (Sector.java:159, `planet.localizedName`): returned by the single-sector branch, precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_name_state"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return info.name == null ? id + \"\" : info.name;",
+          "rule": "The sector id (Sector.java:162, `id`): the fallback name when the info has no name, rendered as a string -- a real int.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorNameProof",
+      "rule": "Source-backed Sector.name() state from Sector.java."
+    },
+    "source_sector_name_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_name_state",
+      "source_slice": "N2627",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return info.name == null ? id + \"\" : info.name;",
+          "rule": "The sector name (Sector.java:153-162): the preset localized name, the planet localized name, the info name, or the id as a string -- a real String (TYPE_STRING).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorNameProof",
+      "rule": "Source-backed Sector.name() state from Sector.java."
+    },
+    "source_planet_get_last_sector_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_last_sector_state",
+      "source_slice": "N2627",
+      "keys": {
+        "sectors_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(sectors.isEmpty()){",
+          "rule": "The number of sectors on the planet (Planet.java:313, `sectors.isEmpty()`): the sector count, precomputed -- the live sectors Seq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_last_sector_state"
+          ]
+        },
+        "stored_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return sectors.get(Math.min(Core.settings.getInt(name + \"-last-sector\", startSector), sectors.size - 1));",
+          "rule": "Whether a last-sector setting is stored (Planet.java:316, `Core.settings.getInt(name + \"-last-sector\", startSector)`): the stored-setting presence, precomputed -- the live Core.settings map is never read from GD.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_last_sector_state"
+          ]
+        },
+        "stored_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return sectors.get(Math.min(Core.settings.getInt(name + \"-last-sector\", startSector), sectors.size - 1));",
+          "rule": "The stored last-sector index (Planet.java:316, `Core.settings.getInt(name + \"-last-sector\", startSector)`): the stored value when present, precomputed -- clamped to sectors.size - 1 by the GD function.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_last_sector_state"
+          ]
+        },
+        "start_sector": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return sectors.get(Math.min(Core.settings.getInt(name + \"-last-sector\", startSector), sectors.size - 1));",
+          "rule": "The start sector index (Planet.java:316, `startSector`): the default when no setting is stored -- the field startSector (Planet.java:95), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_last_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetLastSectorProof",
+      "rule": "Source-backed Planet.getLastSector() state from Planet.java."
+    },
+    "source_planet_get_last_sector_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_last_sector_state",
+      "source_slice": "N2627",
+      "keys": {
+        "last_sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return sectors.get(Math.min(Core.settings.getInt(name + \"-last-sector\", startSector), sectors.size - 1));",
+          "rule": "The last sector of this planet (Planet.java:312-317): the index of the last sector, or null when the planet has no sectors -- an int index or null (TYPE_NIL), never a live Sector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_last_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetLastSectorProof",
+      "rule": "Source-backed Planet.getLastSector() state from Planet.java."
+    },
+    "source_world_get_quad_bounds_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_get_quad_bounds_state",
+      "source_slice": "N2627",
+      "keys": {
+        "tiles_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);",
+          "rule": "The world width in tiles (World.java:240-242, `width()`): the tile width, precomputed -- the live World is never read from GD.",
+          "used_by": [
+            "SourceWorldState.source_world_get_quad_bounds_state"
+          ]
+        },
+        "tiles_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);",
+          "rule": "The world height in tiles (World.java:240-242, `height()`): the tile height, precomputed -- the live World is never read from GD.",
+          "used_by": [
+            "SourceWorldState.source_world_get_quad_bounds_state"
+          ]
+        },
+        "tilesize": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);",
+          "rule": "The tile size in pixels (World.java:240-242, `tilesize`): the pixels per tile, precomputed.",
+          "used_by": [
+            "SourceWorldState.source_world_get_quad_bounds_state"
+          ]
+        },
+        "final_world_bounds": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);",
+          "rule": "The final-world-bounds margin (World.java:240-242, `finalWorldBounds`): the bounds margin in pixels, precomputed -- a real float.",
+          "used_by": [
+            "SourceWorldState.source_world_get_quad_bounds_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldGetQuadBoundsProof",
+      "rule": "Source-backed World.getQuadBounds(Rect) state from World.java."
+    },
+    "source_world_get_quad_bounds_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_get_quad_bounds_state",
+      "source_slice": "N2627",
+      "keys": {
+        "quad_bounds": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);",
+          "rule": "The quad bounds (World.java:240-242, `in.set(...)`): a NEW 4-float Array [x, y, w, h] -- the Rect as [x, y, width, height], all slots real floats (the margin makes every slot a float).",
+          "used_by": [
+            "SourceWorldState.source_world_get_quad_bounds_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldGetQuadBoundsProof",
+      "rule": "Source-backed World.getQuadBounds(Rect) state from World.java."
+    },
+    "source_payload_seq_contains_seq_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state",
+      "source_slice": "N2627",
+      "keys": {
+        "payloads": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+          "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model, name keys like the N2129 assembler frame) -- the live ObjectIntMap is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state"
+          ]
+        },
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    public boolean contains(Seq<PayloadStack> stacks){",
+          "rule": "The requested stacks (PayloadSeq.java:70, the parameter `stacks` of contains(Seq)): an Array of stack Dictionaries (item name + amount, the N2585 model) -- the live Seq is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqContainsSeqProof",
+      "rule": "Source-backed PayloadSeq.contains(Seq) state from PayloadSeq.java."
+    },
+    "source_payload_seq_contains_seq_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state",
+      "source_slice": "N2627",
+      "keys": {
+        "contains": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        return !stacks.contains(b -> get(b.item) < b.amount);",
+          "rule": "Whether every requested stack is covered (PayloadSeq.java:70-72, `return !stacks.contains(b -> get(b.item) < b.amount);`): true iff no stack asks for more than is held -- holding exactly the requested amount passes -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqContainsSeqProof",
+      "rule": "Source-backed PayloadSeq.contains(Seq) state from PayloadSeq.java."
+    },
+    "source_mod_meta_get_min_major_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_get_min_major_state",
+      "source_slice": "N2627",
+      "keys": {
+        "min_game_version": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        public String minGameVersion = \"0\";",
+          "rule": "The minimum game version (Mods.java:1426, `public String minGameVersion = \"0\";`): the version String, or null when unset -- Variant because it may be null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_get_min_major_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaGetMinMajorProof",
+      "rule": "Source-backed ModMeta.getMinMajor() state from Mods.java."
+    },
+    "source_mod_meta_get_min_major_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_get_min_major_state",
+      "source_slice": "N2627",
+      "keys": {
+        "min_major": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return dot != -1 ? Strings.parseInt(ver.substring(0, dot), 0) : Strings.parseInt(ver, 0);",
+          "rule": "The major version number (Mods.java:1466-1470, `return dot != -1 ? Strings.parseInt(ver.substring(0, dot), 0) : Strings.parseInt(ver, 0);`): the integer before the first dot, or 0 when the head is not a pure integer -- a real int (TYPE_INT).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_get_min_major_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaGetMinMajorProof",
+      "rule": "Source-backed ModMeta.getMinMajor() state from Mods.java."
+    },
+    "source_mod_listing_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_listing_to_string_state",
+      "source_slice": "N2627",
+      "keys": {
+        "repo": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModListing.java",
+          "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+          "rule": "The mod repo (ModListing.java:5, `repo`): the repository String, precomputed.",
+          "used_by": [
+            "SourceModsState.source_mod_listing_to_string_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModListing.java",
+          "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+          "rule": "The mod name (ModListing.java:5, `name`): the display name String, precomputed.",
+          "used_by": [
+            "SourceModsState.source_mod_listing_to_string_state"
+          ]
+        },
+        "internal_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModListing.java",
+          "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+          "rule": "The mod internal name (ModListing.java:5, `internalName`): the internal name String, precomputed.",
+          "used_by": [
+            "SourceModsState.source_mod_listing_to_string_state"
+          ]
+        },
+        "author": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModListing.java",
+          "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+          "rule": "The mod author (ModListing.java:5, `author`): the author String, precomputed.",
+          "used_by": [
+            "SourceModsState.source_mod_listing_to_string_state"
+          ]
+        },
+        "last_updated": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModListing.java",
+          "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+          "rule": "The last-updated stamp (ModListing.java:5, `lastUpdated`): the update stamp String, precomputed.",
+          "used_by": [
+            "SourceModsState.source_mod_listing_to_string_state"
+          ]
+        },
+        "description": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModListing.java",
+          "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+          "rule": "The mod description (ModListing.java:5, `description`): the description String, precomputed.",
+          "used_by": [
+            "SourceModsState.source_mod_listing_to_string_state"
+          ]
+        },
+        "min_game_version": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModListing.java",
+          "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+          "rule": "The minimum game version (ModListing.java:5, `minGameVersion`): the version String, precomputed.",
+          "used_by": [
+            "SourceModsState.source_mod_listing_to_string_state"
+          ]
+        },
+        "has_scripts": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModListing.java",
+          "java_expr": "    public boolean hasScripts, hasJava, iosCompatible, legacyCompatible;",
+          "rule": "Whether the mod has scripts (ModListing.java:6, `hasScripts`): precomputed.",
+          "used_by": [
+            "SourceModsState.source_mod_listing_to_string_state"
+          ]
+        },
+        "has_java": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModListing.java",
+          "java_expr": "    public boolean hasScripts, hasJava, iosCompatible, legacyCompatible;",
+          "rule": "Whether the mod has Java code (ModListing.java:6, `hasJava`): precomputed.",
+          "used_by": [
+            "SourceModsState.source_mod_listing_to_string_state"
+          ]
+        },
+        "stars": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModListing.java",
+          "java_expr": "    public int stars;",
+          "rule": "The star count (ModListing.java:8, `public int stars;`): the star count, precomputed -- a real int.",
+          "used_by": [
+            "SourceModsState.source_mod_listing_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModListingToStringProof",
+      "rule": "Source-backed ModListing.toString() state from ModListing.java."
+    },
+    "source_mod_listing_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_listing_to_string_state",
+      "source_slice": "N2627",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModListing.java",
+          "java_expr": "        return \"ModListing{\" +",
+          "rule": "The mod listing string (ModListing.java:11-24): the ten fields concatenated in Java order -- a real String (TYPE_STRING).",
+          "used_by": [
+            "SourceModsState.source_mod_listing_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModListingToStringProof",
+      "rule": "Source-backed ModListing.toString() state from ModListing.java."
     }
   },
   "version": 1

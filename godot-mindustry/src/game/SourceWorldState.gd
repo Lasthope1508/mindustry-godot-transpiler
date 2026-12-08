@@ -208,6 +208,22 @@ static func source_world_unconv_state(coord: float, tilesize: float) -> Dictiona
 static func source_world_pack_array_state(x: int, y: int, tiles_width: int) -> Dictionary:
 	return {"index": x + y * tiles_width}
 
+# World.getQuadBounds(Rect) (N2627, World.java:240-242):
+#     public Rect getQuadBounds(Rect in){
+#         return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);
+#     }
+# The frame carries the tile width/height, the tilesize and the
+# final-world-bounds margin as precomputed inputs; the GD function
+# returns a NEW 4-float Array [x, y, w, h] -- Java mutates the `in`
+# Rect, GD never mutates an input. Fourth of the six N2627 bundled
+# methods, in Java order packArray (178) -> getQuadBounds (240) ->
+# isGenerating (248).
+# TRAP (floats, not ints): the bounds are floats -- width * tilesize
+# is int arithmetic, but adding the float margin makes every slot a
+# float; the proof pins typeof == TYPE_FLOAT on all four slots.
+static func source_world_get_quad_bounds_state(tiles_width: int, tiles_height: int, tilesize: int, final_world_bounds: float) -> Dictionary:
+	return {"quad_bounds": [-final_world_bounds, -final_world_bounds, tiles_width * tilesize + final_world_bounds * 2.0, tiles_height * tilesize + final_world_bounds * 2.0]}
+
 # World.isGenerating() (N2580, World.java:248-250):
 #     public boolean isGenerating(){
 #         return generating;

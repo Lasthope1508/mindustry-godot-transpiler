@@ -476,3 +476,54 @@ static func source_mod_meta_short_description_state(subtitle, description, max_l
 	elif description != null and description.length() <= max_len:
 		base = description
 	return {"short_description": _strings_truncate(base, max_len, "...")}
+
+# ModMeta.getMinMajor() (N2627, Mods.java:1466-1470):
+#     public int getMinMajor(){
+#         String ver = minGameVersion == null ? "0" : minGameVersion;
+#         int dot = ver.indexOf(".");
+#         return dot != -1 ? Strings.parseInt(ver.substring(0, dot), 0) : Strings.parseInt(ver, 0);
+#     }
+# The frame carries minGameVersion as-is (null or String). Fifth of
+# the six N2627 bundled methods, after shortDescription (1450) in
+# Java order.
+# TRAP (parseInt, not to_int): arc Strings.parseInt returns the
+# default 0 for ANY string that is not a pure integer (with an
+# optional sign), while GD to_int() reads a numeric prefix ("12a"
+# -> 12). The GD port validates the whole head with is_valid_int()
+# first -- is_valid_int() was checked against arc Strings.parseInt
+# (arc-core Strings.java:506-515) in a headless Godot run: it
+# accepts an optional sign and digits only, and rejects "", "abc",
+# "12a", "8.1" and " 8" exactly like arc. The head is the part
+# before the first dot, or the whole version when there is no dot.
+static func source_mod_meta_get_min_major_state(min_game_version: Variant) -> Dictionary:
+	var ver: String = "0" if min_game_version == null else str(min_game_version)
+	var dot: int = ver.find(".")
+	var head: String = ver.substr(0, dot) if dot != -1 else ver
+	return {"min_major": int(head) if head.is_valid_int() else 0}
+
+# ModListing.toString() (N2627, ModListing.java:11-24):
+#     public String toString(){
+#         return "ModListing{" +
+#         "repo='" + repo + '\'' +
+#         ", name='" + name + '\'' +
+#         ", internalName='" + internalName + '\'' +
+#         ", author='" + author + '\'' +
+#         ", lastUpdated='" + lastUpdated + '\'' +
+#         ", description='" + description + '\'' +
+#         ", minGameVersion='" + minGameVersion + '\'' +
+#         ", hasScripts=" + hasScripts +
+#         ", hasJava=" + hasJava +
+#         ", stars=" + stars +
+#         '}';
+#     }
+# A pure concatenation of the ten toString fields in Java order
+# (repo/name/internalName/author/lastUpdated/description/
+# minGameVersion + hasScripts/hasJava + stars); the other ModListing
+# fields (iosCompatible, legacyCompatible, contentTypes) are NOT in
+# the Java body and are never read here. Sixth of the six N2627
+# bundled methods, after getMinMajor in the Mods family file.
+# TRAP (bools as "true"/"false"): Java prints booleans as
+# "true"/"false"; GD str(bool) does the same -- the proof pins the
+# exact full string (the Map.toString N2595 precedent).
+static func source_mod_listing_to_string_state(repo: String, name: String, internal_name: String, author: String, last_updated: String, description: String, min_game_version: String, has_scripts: bool, has_java: bool, stars: int) -> Dictionary:
+	return {"to_string": "ModListing{repo='" + repo + "', name='" + name + "', internalName='" + internal_name + "', author='" + author + "', lastUpdated='" + last_updated + "', description='" + description + "', minGameVersion='" + min_game_version + "', hasScripts=" + str(has_scripts).to_lower() + ", hasJava=" + str(has_java).to_lower() + ", stars=" + str(stars) + "}"}

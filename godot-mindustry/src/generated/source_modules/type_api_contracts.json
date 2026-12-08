@@ -3791,6 +3791,197 @@
       "rule": "Source-backed Sector.allowLaunchSchematics()/Sector.allowLaunchLoadout()/Sector.hasSave() state from Sector.java (N2604 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_sector_name_state; SourceContentRegistryRuntimeState.source_planet_get_last_sector_state; SourceWorldState.source_world_get_quad_bounds_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state; SourceModsState.source_mod_meta_get_min_major_state; SourceModsState.source_mod_listing_to_string_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_name_state; SourceContentRegistryRuntimeState.source_planet_get_last_sector_state; SourceWorldState.source_world_get_quad_bounds_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state; SourceModsState.source_mod_meta_get_min_major_state; SourceModsState.source_mod_listing_to_string_state",
+      "status": "active",
+      "source_slice": "N2627",
+      "java_source": "core/src/mindustry/type/Sector.java; core/src/mindustry/type/Planet.java; core/src/mindustry/core/World.java; core/src/mindustry/type/PayloadSeq.java; core/src/mindustry/mod/Mods.java; core/src/mindustry/mod/ModListing.java",
+      "source_method": "Sector.name(); Planet.getLastSector(); World.getQuadBounds(Rect); PayloadSeq.contains(Seq); ModMeta.getMinMajor(); ModListing.toString()",
+      "params": [
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_sector_name_state_input.preset_present"
+        },
+        {
+          "name": "info_name",
+          "type": "Variant",
+          "schema": "source_sector_name_state_input.info_name"
+        },
+        {
+          "name": "preset_require_unlock",
+          "type": "bool",
+          "schema": "source_sector_name_state_input.preset_require_unlock"
+        },
+        {
+          "name": "preset_show_hidden",
+          "type": "bool",
+          "schema": "source_sector_name_state_input.preset_show_hidden"
+        },
+        {
+          "name": "preset_localized_name",
+          "type": "String",
+          "schema": "source_sector_name_state_input.preset_localized_name"
+        },
+        {
+          "name": "planet_sectors_size",
+          "type": "int",
+          "schema": "source_sector_name_state_input.planet_sectors_size"
+        },
+        {
+          "name": "planet_localized_name",
+          "type": "String",
+          "schema": "source_sector_name_state_input.planet_localized_name"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_sector_name_state_input.id"
+        },
+        {
+          "name": "sectors_size",
+          "type": "int",
+          "schema": "source_planet_get_last_sector_state_input.sectors_size"
+        },
+        {
+          "name": "stored_present",
+          "type": "bool",
+          "schema": "source_planet_get_last_sector_state_input.stored_present"
+        },
+        {
+          "name": "stored_value",
+          "type": "int",
+          "schema": "source_planet_get_last_sector_state_input.stored_value"
+        },
+        {
+          "name": "start_sector",
+          "type": "int",
+          "schema": "source_planet_get_last_sector_state_input.start_sector"
+        },
+        {
+          "name": "tiles_width",
+          "type": "int",
+          "schema": "source_world_get_quad_bounds_state_input.tiles_width"
+        },
+        {
+          "name": "tiles_height",
+          "type": "int",
+          "schema": "source_world_get_quad_bounds_state_input.tiles_height"
+        },
+        {
+          "name": "tilesize",
+          "type": "int",
+          "schema": "source_world_get_quad_bounds_state_input.tilesize"
+        },
+        {
+          "name": "final_world_bounds",
+          "type": "float",
+          "schema": "source_world_get_quad_bounds_state_input.final_world_bounds"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_seq_state_input.payloads"
+        },
+        {
+          "name": "stacks",
+          "type": "Array",
+          "schema": "source_payload_seq_contains_seq_state_input.stacks"
+        },
+        {
+          "name": "min_game_version",
+          "type": "Variant",
+          "schema": "source_mod_meta_get_min_major_state_input.min_game_version"
+        },
+        {
+          "name": "repo",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.repo"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.name"
+        },
+        {
+          "name": "internal_name",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.internal_name"
+        },
+        {
+          "name": "author",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.author"
+        },
+        {
+          "name": "last_updated",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.last_updated"
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.description"
+        },
+        {
+          "name": "min_game_version",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.min_game_version"
+        },
+        {
+          "name": "has_scripts",
+          "type": "bool",
+          "schema": "source_mod_listing_to_string_state_input.has_scripts"
+        },
+        {
+          "name": "has_java",
+          "type": "bool",
+          "schema": "source_mod_listing_to_string_state_input.has_java"
+        },
+        {
+          "name": "stars",
+          "type": "int",
+          "schema": "source_mod_listing_to_string_state_input.stars"
+        }
+      ],
+      "return_keys": [
+        "name",
+        "last_sector",
+        "quad_bounds",
+        "contains",
+        "min_major",
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_sector_name_registration",
+        "test_all_c08_sector_name_input_evidence_is_exact",
+        "test_sector_name_state",
+        "test_reference_graph_and_actual_c08_sector_name",
+        "test_c08_planet_get_last_sector_registration",
+        "test_all_c08_planet_get_last_sector_input_evidence_is_exact",
+        "test_planet_get_last_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_last_sector",
+        "test_c08_world_get_quad_bounds_registration",
+        "test_all_c08_world_get_quad_bounds_input_evidence_is_exact",
+        "test_world_get_quad_bounds_state",
+        "test_reference_graph_and_actual_c08_world_get_quad_bounds",
+        "test_c08_payload_seq_contains_seq_registration",
+        "test_all_c08_payload_seq_contains_seq_input_evidence_is_exact",
+        "test_payload_seq_contains_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_seq",
+        "test_c08_mod_meta_get_min_major_registration",
+        "test_all_c08_mod_meta_get_min_major_input_evidence_is_exact",
+        "test_mod_meta_get_min_major_state",
+        "test_reference_graph_and_actual_c08_mod_meta_get_min_major",
+        "test_c08_mod_listing_to_string_registration",
+        "test_all_c08_mod_listing_to_string_input_evidence_is_exact",
+        "test_mod_listing_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_listing_to_string"
+      ],
+      "runtime_proof": "/root/C08SectorNameProof; /root/C08PlanetGetLastSectorProof; /root/C08WorldGetQuadBoundsProof; /root/C08PayloadSeqContainsSeqProof; /root/C08ModMetaGetMinMajorProof; /root/C08ModListingToStringProof",
+      "rule": "Source-backed Sector.name()/Planet.getLastSector()/World.getQuadBounds(Rect)/PayloadSeq.contains(Seq)/ModMeta.getMinMajor()/ModListing.toString() state from Sector.java, Planet.java, World.java, PayloadSeq.java, Mods.java and ModListing.java (N2627 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state; SourceContentRegistryRuntimeState.source_error_content_get_content_type_state; SourceContentRegistryRuntimeState.source_planet_get_content_type_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state; SourceContentRegistryRuntimeState.source_error_content_get_content_type_state; SourceContentRegistryRuntimeState.source_planet_get_content_type_state",
       "status": "active",

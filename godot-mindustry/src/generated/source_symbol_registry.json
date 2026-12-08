@@ -208634,6 +208634,566 @@
         "test_reference_graph_and_actual_c08_player_info_plain_last_name"
       ],
       "runtime_proof": "/root/C08PlayerInfoPlainLastNameProof"
+    },
+    "source_sector_name_state_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_name_state",
+      "godot_symbol": "source_sector_name_state_input.preset_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.name()",
+      "java_expr": "        if(preset != null && info.name == null && (preset.requireUnlock || preset.showHidden)){",
+      "rule": "Whether the sector has a preset (Sector.java:154, `preset != null`): the preset presence, precomputed -- the live SectorPreset is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_name_registration",
+        "test_all_c08_sector_name_input_evidence_is_exact",
+        "test_sector_name_state",
+        "test_reference_graph_and_actual_c08_sector_name"
+      ],
+      "runtime_proof": "/root/C08SectorNameProof"
+    },
+    "source_sector_name_state_input.info_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_name_state",
+      "godot_symbol": "source_sector_name_state_input.info_name",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.name()",
+      "java_expr": "        return info.name == null ? id + \"\" : info.name;",
+      "rule": "The info name (Sector.java:162, `info.name`): the sector info name String, or null when the info has no name -- Variant because it may be null.",
+      "tests": [
+        "test_c08_sector_name_registration",
+        "test_all_c08_sector_name_input_evidence_is_exact",
+        "test_sector_name_state",
+        "test_reference_graph_and_actual_c08_sector_name"
+      ],
+      "runtime_proof": "/root/C08SectorNameProof"
+    },
+    "source_sector_name_state_input.preset_require_unlock": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_name_state",
+      "godot_symbol": "source_sector_name_state_input.preset_require_unlock",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.name()",
+      "java_expr": "        if(preset != null && info.name == null && (preset.requireUnlock || preset.showHidden)){",
+      "rule": "Whether the preset requires unlock (Sector.java:154, `preset.requireUnlock`): precomputed from the preset.",
+      "tests": [
+        "test_c08_sector_name_registration",
+        "test_all_c08_sector_name_input_evidence_is_exact",
+        "test_sector_name_state",
+        "test_reference_graph_and_actual_c08_sector_name"
+      ],
+      "runtime_proof": "/root/C08SectorNameProof"
+    },
+    "source_sector_name_state_input.preset_show_hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_name_state",
+      "godot_symbol": "source_sector_name_state_input.preset_show_hidden",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.name()",
+      "java_expr": "        if(preset != null && info.name == null && (preset.requireUnlock || preset.showHidden)){",
+      "rule": "Whether the preset is shown hidden (Sector.java:154, `preset.showHidden`): precomputed from the preset.",
+      "tests": [
+        "test_c08_sector_name_registration",
+        "test_all_c08_sector_name_input_evidence_is_exact",
+        "test_sector_name_state",
+        "test_reference_graph_and_actual_c08_sector_name"
+      ],
+      "runtime_proof": "/root/C08SectorNameProof"
+    },
+    "source_sector_name_state_input.preset_localized_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_name_state",
+      "godot_symbol": "source_sector_name_state_input.preset_localized_name",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.name()",
+      "java_expr": "            return preset.localizedName;",
+      "rule": "The preset localized name (Sector.java:155, `preset.localizedName`): returned by the preset branch, precomputed.",
+      "tests": [
+        "test_c08_sector_name_registration",
+        "test_all_c08_sector_name_input_evidence_is_exact",
+        "test_sector_name_state",
+        "test_reference_graph_and_actual_c08_sector_name"
+      ],
+      "runtime_proof": "/root/C08SectorNameProof"
+    },
+    "source_sector_name_state_input.planet_sectors_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_name_state",
+      "godot_symbol": "source_sector_name_state_input.planet_sectors_size",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.name()",
+      "java_expr": "        if(info.name == null && planet.sectors.size == 1){",
+      "rule": "The number of sectors on the planet (Sector.java:158, `planet.sectors.size`): the planet sector count, precomputed -- the live sectors Seq is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_name_registration",
+        "test_all_c08_sector_name_input_evidence_is_exact",
+        "test_sector_name_state",
+        "test_reference_graph_and_actual_c08_sector_name"
+      ],
+      "runtime_proof": "/root/C08SectorNameProof"
+    },
+    "source_sector_name_state_input.planet_localized_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_name_state",
+      "godot_symbol": "source_sector_name_state_input.planet_localized_name",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.name()",
+      "java_expr": "            return planet.localizedName;",
+      "rule": "The planet localized name (Sector.java:159, `planet.localizedName`): returned by the single-sector branch, precomputed.",
+      "tests": [
+        "test_c08_sector_name_registration",
+        "test_all_c08_sector_name_input_evidence_is_exact",
+        "test_sector_name_state",
+        "test_reference_graph_and_actual_c08_sector_name"
+      ],
+      "runtime_proof": "/root/C08SectorNameProof"
+    },
+    "source_sector_name_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_name_state",
+      "godot_symbol": "source_sector_name_state_input.id",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.name()",
+      "java_expr": "        return info.name == null ? id + \"\" : info.name;",
+      "rule": "The sector id (Sector.java:162, `id`): the fallback name when the info has no name, rendered as a string -- a real int.",
+      "tests": [
+        "test_c08_sector_name_registration",
+        "test_all_c08_sector_name_input_evidence_is_exact",
+        "test_sector_name_state",
+        "test_reference_graph_and_actual_c08_sector_name"
+      ],
+      "runtime_proof": "/root/C08SectorNameProof"
+    },
+    "source_sector_name_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_name_state",
+      "godot_symbol": "source_sector_name_state_result.name",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.name()",
+      "java_expr": "        return info.name == null ? id + \"\" : info.name;",
+      "rule": "The sector name (Sector.java:153-162): the preset localized name, the planet localized name, the info name, or the id as a string -- a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_sector_name_registration",
+        "test_all_c08_sector_name_input_evidence_is_exact",
+        "test_sector_name_state",
+        "test_reference_graph_and_actual_c08_sector_name"
+      ],
+      "runtime_proof": "/root/C08SectorNameProof"
+    },
+    "source_planet_get_last_sector_state_input.sectors_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_last_sector_state",
+      "godot_symbol": "source_planet_get_last_sector_state_input.sectors_size",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getLastSector()",
+      "java_expr": "        if(sectors.isEmpty()){",
+      "rule": "The number of sectors on the planet (Planet.java:313, `sectors.isEmpty()`): the sector count, precomputed -- the live sectors Seq is never carried into the frame.",
+      "tests": [
+        "test_c08_planet_get_last_sector_registration",
+        "test_all_c08_planet_get_last_sector_input_evidence_is_exact",
+        "test_planet_get_last_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_last_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGetLastSectorProof"
+    },
+    "source_planet_get_last_sector_state_input.stored_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_last_sector_state",
+      "godot_symbol": "source_planet_get_last_sector_state_input.stored_present",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getLastSector()",
+      "java_expr": "        return sectors.get(Math.min(Core.settings.getInt(name + \"-last-sector\", startSector), sectors.size - 1));",
+      "rule": "Whether a last-sector setting is stored (Planet.java:316, `Core.settings.getInt(name + \"-last-sector\", startSector)`): the stored-setting presence, precomputed -- the live Core.settings map is never read from GD.",
+      "tests": [
+        "test_c08_planet_get_last_sector_registration",
+        "test_all_c08_planet_get_last_sector_input_evidence_is_exact",
+        "test_planet_get_last_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_last_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGetLastSectorProof"
+    },
+    "source_planet_get_last_sector_state_input.stored_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_last_sector_state",
+      "godot_symbol": "source_planet_get_last_sector_state_input.stored_value",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getLastSector()",
+      "java_expr": "        return sectors.get(Math.min(Core.settings.getInt(name + \"-last-sector\", startSector), sectors.size - 1));",
+      "rule": "The stored last-sector index (Planet.java:316, `Core.settings.getInt(name + \"-last-sector\", startSector)`): the stored value when present, precomputed -- clamped to sectors.size - 1 by the GD function.",
+      "tests": [
+        "test_c08_planet_get_last_sector_registration",
+        "test_all_c08_planet_get_last_sector_input_evidence_is_exact",
+        "test_planet_get_last_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_last_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGetLastSectorProof"
+    },
+    "source_planet_get_last_sector_state_input.start_sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_last_sector_state",
+      "godot_symbol": "source_planet_get_last_sector_state_input.start_sector",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getLastSector()",
+      "java_expr": "        return sectors.get(Math.min(Core.settings.getInt(name + \"-last-sector\", startSector), sectors.size - 1));",
+      "rule": "The start sector index (Planet.java:316, `startSector`): the default when no setting is stored -- the field startSector (Planet.java:95), precomputed.",
+      "tests": [
+        "test_c08_planet_get_last_sector_registration",
+        "test_all_c08_planet_get_last_sector_input_evidence_is_exact",
+        "test_planet_get_last_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_last_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGetLastSectorProof"
+    },
+    "source_planet_get_last_sector_state_result.last_sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_last_sector_state",
+      "godot_symbol": "source_planet_get_last_sector_state_result.last_sector",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getLastSector()",
+      "java_expr": "        return sectors.get(Math.min(Core.settings.getInt(name + \"-last-sector\", startSector), sectors.size - 1));",
+      "rule": "The last sector of this planet (Planet.java:312-317): the index of the last sector, or null when the planet has no sectors -- an int index or null (TYPE_NIL), never a live Sector.",
+      "tests": [
+        "test_c08_planet_get_last_sector_registration",
+        "test_all_c08_planet_get_last_sector_input_evidence_is_exact",
+        "test_planet_get_last_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_last_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGetLastSectorProof"
+    },
+    "source_world_get_quad_bounds_state_input.tiles_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_quad_bounds_state",
+      "godot_symbol": "source_world_get_quad_bounds_state_input.tiles_width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getQuadBounds(Rect)",
+      "java_expr": "        return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);",
+      "rule": "The world width in tiles (World.java:240-242, `width()`): the tile width, precomputed -- the live World is never read from GD.",
+      "tests": [
+        "test_c08_world_get_quad_bounds_registration",
+        "test_all_c08_world_get_quad_bounds_input_evidence_is_exact",
+        "test_world_get_quad_bounds_state",
+        "test_reference_graph_and_actual_c08_world_get_quad_bounds"
+      ],
+      "runtime_proof": "/root/C08WorldGetQuadBoundsProof"
+    },
+    "source_world_get_quad_bounds_state_input.tiles_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_quad_bounds_state",
+      "godot_symbol": "source_world_get_quad_bounds_state_input.tiles_height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getQuadBounds(Rect)",
+      "java_expr": "        return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);",
+      "rule": "The world height in tiles (World.java:240-242, `height()`): the tile height, precomputed -- the live World is never read from GD.",
+      "tests": [
+        "test_c08_world_get_quad_bounds_registration",
+        "test_all_c08_world_get_quad_bounds_input_evidence_is_exact",
+        "test_world_get_quad_bounds_state",
+        "test_reference_graph_and_actual_c08_world_get_quad_bounds"
+      ],
+      "runtime_proof": "/root/C08WorldGetQuadBoundsProof"
+    },
+    "source_world_get_quad_bounds_state_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_quad_bounds_state",
+      "godot_symbol": "source_world_get_quad_bounds_state_input.tilesize",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getQuadBounds(Rect)",
+      "java_expr": "        return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);",
+      "rule": "The tile size in pixels (World.java:240-242, `tilesize`): the pixels per tile, precomputed.",
+      "tests": [
+        "test_c08_world_get_quad_bounds_registration",
+        "test_all_c08_world_get_quad_bounds_input_evidence_is_exact",
+        "test_world_get_quad_bounds_state",
+        "test_reference_graph_and_actual_c08_world_get_quad_bounds"
+      ],
+      "runtime_proof": "/root/C08WorldGetQuadBoundsProof"
+    },
+    "source_world_get_quad_bounds_state_input.final_world_bounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_quad_bounds_state",
+      "godot_symbol": "source_world_get_quad_bounds_state_input.final_world_bounds",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getQuadBounds(Rect)",
+      "java_expr": "        return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);",
+      "rule": "The final-world-bounds margin (World.java:240-242, `finalWorldBounds`): the bounds margin in pixels, precomputed -- a real float.",
+      "tests": [
+        "test_c08_world_get_quad_bounds_registration",
+        "test_all_c08_world_get_quad_bounds_input_evidence_is_exact",
+        "test_world_get_quad_bounds_state",
+        "test_reference_graph_and_actual_c08_world_get_quad_bounds"
+      ],
+      "runtime_proof": "/root/C08WorldGetQuadBoundsProof"
+    },
+    "source_world_get_quad_bounds_state_result.quad_bounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_quad_bounds_state",
+      "godot_symbol": "source_world_get_quad_bounds_state_result.quad_bounds",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getQuadBounds(Rect)",
+      "java_expr": "        return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);",
+      "rule": "The quad bounds (World.java:240-242, `in.set(...)`): a NEW 4-float Array [x, y, w, h] -- the Rect as [x, y, width, height], all slots real floats (the margin makes every slot a float).",
+      "tests": [
+        "test_c08_world_get_quad_bounds_registration",
+        "test_all_c08_world_get_quad_bounds_input_evidence_is_exact",
+        "test_world_get_quad_bounds_state",
+        "test_reference_graph_and_actual_c08_world_get_quad_bounds"
+      ],
+      "runtime_proof": "/root/C08WorldGetQuadBoundsProof"
+    },
+    "source_payload_seq_contains_seq_state_input.payloads": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state",
+      "godot_symbol": "source_payload_seq_contains_seq_state_input.payloads",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(Seq)",
+      "java_expr": "    private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();",
+      "rule": "The payload amounts by content (PayloadSeq.java:11, `private ObjectIntMap<UnlockableContent> payloads = new ObjectIntMap<>();`): a Dictionary of content name -> amount (the C8-25 G6 model, name keys like the N2129 assembler frame) -- the live ObjectIntMap is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_contains_seq_registration",
+        "test_all_c08_payload_seq_contains_seq_input_evidence_is_exact",
+        "test_payload_seq_contains_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_seq"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsSeqProof"
+    },
+    "source_payload_seq_contains_seq_state_input.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state",
+      "godot_symbol": "source_payload_seq_contains_seq_state_input.stacks",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(Seq)",
+      "java_expr": "    public boolean contains(Seq<PayloadStack> stacks){",
+      "rule": "The requested stacks (PayloadSeq.java:70, the parameter `stacks` of contains(Seq)): an Array of stack Dictionaries (item name + amount, the N2585 model) -- the live Seq is never carried into the frame.",
+      "tests": [
+        "test_c08_payload_seq_contains_seq_registration",
+        "test_all_c08_payload_seq_contains_seq_input_evidence_is_exact",
+        "test_payload_seq_contains_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_seq"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsSeqProof"
+    },
+    "source_payload_seq_contains_seq_state_result.contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state",
+      "godot_symbol": "source_payload_seq_contains_seq_state_result.contains",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.contains(Seq)",
+      "java_expr": "        return !stacks.contains(b -> get(b.item) < b.amount);",
+      "rule": "Whether every requested stack is covered (PayloadSeq.java:70-72, `return !stacks.contains(b -> get(b.item) < b.amount);`): true iff no stack asks for more than is held -- holding exactly the requested amount passes -- a real bool (TYPE_BOOL).",
+      "tests": [
+        "test_c08_payload_seq_contains_seq_registration",
+        "test_all_c08_payload_seq_contains_seq_input_evidence_is_exact",
+        "test_payload_seq_contains_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_seq"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqContainsSeqProof"
+    },
+    "source_mod_meta_get_min_major_state_input.min_game_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_get_min_major_state",
+      "godot_symbol": "source_mod_meta_get_min_major_state_input.min_game_version",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.getMinMajor()",
+      "java_expr": "        public String minGameVersion = \"0\";",
+      "rule": "The minimum game version (Mods.java:1426, `public String minGameVersion = \"0\";`): the version String, or null when unset -- Variant because it may be null.",
+      "tests": [
+        "test_c08_mod_meta_get_min_major_registration",
+        "test_all_c08_mod_meta_get_min_major_input_evidence_is_exact",
+        "test_mod_meta_get_min_major_state",
+        "test_reference_graph_and_actual_c08_mod_meta_get_min_major"
+      ],
+      "runtime_proof": "/root/C08ModMetaGetMinMajorProof"
+    },
+    "source_mod_meta_get_min_major_state_result.min_major": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_get_min_major_state",
+      "godot_symbol": "source_mod_meta_get_min_major_state_result.min_major",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.getMinMajor()",
+      "java_expr": "            return dot != -1 ? Strings.parseInt(ver.substring(0, dot), 0) : Strings.parseInt(ver, 0);",
+      "rule": "The major version number (Mods.java:1466-1470, `return dot != -1 ? Strings.parseInt(ver.substring(0, dot), 0) : Strings.parseInt(ver, 0);`): the integer before the first dot, or 0 when the head is not a pure integer -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_mod_meta_get_min_major_registration",
+        "test_all_c08_mod_meta_get_min_major_input_evidence_is_exact",
+        "test_mod_meta_get_min_major_state",
+        "test_reference_graph_and_actual_c08_mod_meta_get_min_major"
+      ],
+      "runtime_proof": "/root/C08ModMetaGetMinMajorProof"
+    },
+    "source_mod_listing_to_string_state_input.repo": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_listing_to_string_state",
+      "godot_symbol": "source_mod_listing_to_string_state_input.repo",
+      "java_source": "core/src/mindustry/mod/ModListing.java",
+      "java_method": "ModListing.toString()",
+      "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+      "rule": "The mod repo (ModListing.java:5, `repo`): the repository String, precomputed.",
+      "tests": [
+        "test_c08_mod_listing_to_string_registration",
+        "test_all_c08_mod_listing_to_string_input_evidence_is_exact",
+        "test_mod_listing_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_listing_to_string"
+      ],
+      "runtime_proof": "/root/C08ModListingToStringProof"
+    },
+    "source_mod_listing_to_string_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_listing_to_string_state",
+      "godot_symbol": "source_mod_listing_to_string_state_input.name",
+      "java_source": "core/src/mindustry/mod/ModListing.java",
+      "java_method": "ModListing.toString()",
+      "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+      "rule": "The mod name (ModListing.java:5, `name`): the display name String, precomputed.",
+      "tests": [
+        "test_c08_mod_listing_to_string_registration",
+        "test_all_c08_mod_listing_to_string_input_evidence_is_exact",
+        "test_mod_listing_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_listing_to_string"
+      ],
+      "runtime_proof": "/root/C08ModListingToStringProof"
+    },
+    "source_mod_listing_to_string_state_input.internal_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_listing_to_string_state",
+      "godot_symbol": "source_mod_listing_to_string_state_input.internal_name",
+      "java_source": "core/src/mindustry/mod/ModListing.java",
+      "java_method": "ModListing.toString()",
+      "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+      "rule": "The mod internal name (ModListing.java:5, `internalName`): the internal name String, precomputed.",
+      "tests": [
+        "test_c08_mod_listing_to_string_registration",
+        "test_all_c08_mod_listing_to_string_input_evidence_is_exact",
+        "test_mod_listing_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_listing_to_string"
+      ],
+      "runtime_proof": "/root/C08ModListingToStringProof"
+    },
+    "source_mod_listing_to_string_state_input.author": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_listing_to_string_state",
+      "godot_symbol": "source_mod_listing_to_string_state_input.author",
+      "java_source": "core/src/mindustry/mod/ModListing.java",
+      "java_method": "ModListing.toString()",
+      "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+      "rule": "The mod author (ModListing.java:5, `author`): the author String, precomputed.",
+      "tests": [
+        "test_c08_mod_listing_to_string_registration",
+        "test_all_c08_mod_listing_to_string_input_evidence_is_exact",
+        "test_mod_listing_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_listing_to_string"
+      ],
+      "runtime_proof": "/root/C08ModListingToStringProof"
+    },
+    "source_mod_listing_to_string_state_input.last_updated": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_listing_to_string_state",
+      "godot_symbol": "source_mod_listing_to_string_state_input.last_updated",
+      "java_source": "core/src/mindustry/mod/ModListing.java",
+      "java_method": "ModListing.toString()",
+      "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+      "rule": "The last-updated stamp (ModListing.java:5, `lastUpdated`): the update stamp String, precomputed.",
+      "tests": [
+        "test_c08_mod_listing_to_string_registration",
+        "test_all_c08_mod_listing_to_string_input_evidence_is_exact",
+        "test_mod_listing_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_listing_to_string"
+      ],
+      "runtime_proof": "/root/C08ModListingToStringProof"
+    },
+    "source_mod_listing_to_string_state_input.description": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_listing_to_string_state",
+      "godot_symbol": "source_mod_listing_to_string_state_input.description",
+      "java_source": "core/src/mindustry/mod/ModListing.java",
+      "java_method": "ModListing.toString()",
+      "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+      "rule": "The mod description (ModListing.java:5, `description`): the description String, precomputed.",
+      "tests": [
+        "test_c08_mod_listing_to_string_registration",
+        "test_all_c08_mod_listing_to_string_input_evidence_is_exact",
+        "test_mod_listing_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_listing_to_string"
+      ],
+      "runtime_proof": "/root/C08ModListingToStringProof"
+    },
+    "source_mod_listing_to_string_state_input.min_game_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_listing_to_string_state",
+      "godot_symbol": "source_mod_listing_to_string_state_input.min_game_version",
+      "java_source": "core/src/mindustry/mod/ModListing.java",
+      "java_method": "ModListing.toString()",
+      "java_expr": "    public String repo, name, internalName, author, lastUpdated, description, minGameVersion;",
+      "rule": "The minimum game version (ModListing.java:5, `minGameVersion`): the version String, precomputed.",
+      "tests": [
+        "test_c08_mod_listing_to_string_registration",
+        "test_all_c08_mod_listing_to_string_input_evidence_is_exact",
+        "test_mod_listing_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_listing_to_string"
+      ],
+      "runtime_proof": "/root/C08ModListingToStringProof"
+    },
+    "source_mod_listing_to_string_state_input.has_scripts": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_listing_to_string_state",
+      "godot_symbol": "source_mod_listing_to_string_state_input.has_scripts",
+      "java_source": "core/src/mindustry/mod/ModListing.java",
+      "java_method": "ModListing.toString()",
+      "java_expr": "    public boolean hasScripts, hasJava, iosCompatible, legacyCompatible;",
+      "rule": "Whether the mod has scripts (ModListing.java:6, `hasScripts`): precomputed.",
+      "tests": [
+        "test_c08_mod_listing_to_string_registration",
+        "test_all_c08_mod_listing_to_string_input_evidence_is_exact",
+        "test_mod_listing_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_listing_to_string"
+      ],
+      "runtime_proof": "/root/C08ModListingToStringProof"
+    },
+    "source_mod_listing_to_string_state_input.has_java": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_listing_to_string_state",
+      "godot_symbol": "source_mod_listing_to_string_state_input.has_java",
+      "java_source": "core/src/mindustry/mod/ModListing.java",
+      "java_method": "ModListing.toString()",
+      "java_expr": "    public boolean hasScripts, hasJava, iosCompatible, legacyCompatible;",
+      "rule": "Whether the mod has Java code (ModListing.java:6, `hasJava`): precomputed.",
+      "tests": [
+        "test_c08_mod_listing_to_string_registration",
+        "test_all_c08_mod_listing_to_string_input_evidence_is_exact",
+        "test_mod_listing_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_listing_to_string"
+      ],
+      "runtime_proof": "/root/C08ModListingToStringProof"
+    },
+    "source_mod_listing_to_string_state_input.stars": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_listing_to_string_state",
+      "godot_symbol": "source_mod_listing_to_string_state_input.stars",
+      "java_source": "core/src/mindustry/mod/ModListing.java",
+      "java_method": "ModListing.toString()",
+      "java_expr": "    public int stars;",
+      "rule": "The star count (ModListing.java:8, `public int stars;`): the star count, precomputed -- a real int.",
+      "tests": [
+        "test_c08_mod_listing_to_string_registration",
+        "test_all_c08_mod_listing_to_string_input_evidence_is_exact",
+        "test_mod_listing_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_listing_to_string"
+      ],
+      "runtime_proof": "/root/C08ModListingToStringProof"
+    },
+    "source_mod_listing_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_listing_to_string_state",
+      "godot_symbol": "source_mod_listing_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/mod/ModListing.java",
+      "java_method": "ModListing.toString()",
+      "java_expr": "        return \"ModListing{\" +",
+      "rule": "The mod listing string (ModListing.java:11-24): the ten fields concatenated in Java order -- a real String (TYPE_STRING).",
+      "tests": [
+        "test_c08_mod_listing_to_string_registration",
+        "test_all_c08_mod_listing_to_string_input_evidence_is_exact",
+        "test_mod_listing_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_listing_to_string"
+      ],
+      "runtime_proof": "/root/C08ModListingToStringProof"
     }
   },
   "version": 1
