@@ -205562,6 +205562,502 @@
         "test_reference_graph_and_actual_c08_administration_get_info_optional"
       ],
       "runtime_proof": "/root/C08AdministrationGetInfoOptionalProof"
+    },
+    "source_administration_config_is_num_state_input.default_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_is_num_state",
+      "godot_symbol": "source_administration_config_is_num_state_input.default_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.isNum()",
+      "java_expr": "            return defaultValue instanceof Integer;",
+      "rule": "The defaultValue the frame supplied (Administration.java:575): the instanceof check reads the default's runtime type.",
+      "tests": [
+        "test_c08_administration_config_is_num_registration",
+        "test_all_c08_administration_config_is_num_input_evidence_is_exact",
+        "test_administration_config_is_num_state",
+        "test_reference_graph_and_actual_c08_administration_config_is_num"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigIsNumProof"
+    },
+    "source_administration_config_is_num_state_result.is_num": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_is_num_state",
+      "godot_symbol": "source_administration_config_is_num_state_result.is_num",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.isNum()",
+      "java_expr": "            return defaultValue instanceof Integer;",
+      "rule": "defaultValue instanceof Integer (Administration.java:575): whether the default is an Integer.",
+      "tests": [
+        "test_c08_administration_config_is_num_registration",
+        "test_all_c08_administration_config_is_num_input_evidence_is_exact",
+        "test_administration_config_is_num_state",
+        "test_reference_graph_and_actual_c08_administration_config_is_num"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigIsNumProof"
+    },
+    "source_administration_config_is_bool_state_input.default_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_is_bool_state",
+      "godot_symbol": "source_administration_config_is_bool_state_input.default_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.isBool()",
+      "java_expr": "            return defaultValue instanceof Boolean;",
+      "rule": "The defaultValue the frame supplied (Administration.java:579): the instanceof check reads the default's runtime type.",
+      "tests": [
+        "test_c08_administration_config_is_bool_registration",
+        "test_all_c08_administration_config_is_bool_input_evidence_is_exact",
+        "test_administration_config_is_bool_state",
+        "test_reference_graph_and_actual_c08_administration_config_is_bool"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigIsBoolProof"
+    },
+    "source_administration_config_is_bool_state_result.is_bool": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_is_bool_state",
+      "godot_symbol": "source_administration_config_is_bool_state_result.is_bool",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.isBool()",
+      "java_expr": "            return defaultValue instanceof Boolean;",
+      "rule": "defaultValue instanceof Boolean (Administration.java:579): whether the default is a Boolean.",
+      "tests": [
+        "test_c08_administration_config_is_bool_registration",
+        "test_all_c08_administration_config_is_bool_input_evidence_is_exact",
+        "test_administration_config_is_bool_state",
+        "test_reference_graph_and_actual_c08_administration_config_is_bool"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigIsBoolProof"
+    },
+    "source_administration_config_is_string_state_input.default_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_is_string_state",
+      "godot_symbol": "source_administration_config_is_string_state_input.default_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.isString()",
+      "java_expr": "            return defaultValue instanceof String;",
+      "rule": "The defaultValue the frame supplied (Administration.java:583): the instanceof check reads the default's runtime type.",
+      "tests": [
+        "test_c08_administration_config_is_string_registration",
+        "test_all_c08_administration_config_is_string_input_evidence_is_exact",
+        "test_administration_config_is_string_state",
+        "test_reference_graph_and_actual_c08_administration_config_is_string"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigIsStringProof"
+    },
+    "source_administration_config_is_string_state_result.is_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_is_string_state",
+      "godot_symbol": "source_administration_config_is_string_state_result.is_string",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.isString()",
+      "java_expr": "            return defaultValue instanceof String;",
+      "rule": "defaultValue instanceof String (Administration.java:583): whether the default is a String.",
+      "tests": [
+        "test_c08_administration_config_is_string_registration",
+        "test_all_c08_administration_config_is_string_input_evidence_is_exact",
+        "test_administration_config_is_string_state",
+        "test_reference_graph_and_actual_c08_administration_config_is_string"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigIsStringProof"
+    },
+    "source_administration_config_get_state_input.stored_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_get_state",
+      "godot_symbol": "source_administration_config_get_state_input.stored_present",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.get()",
+      "java_expr": "            return Core.settings.get(key, defaultValue);",
+      "rule": "Whether a value is stored for key in Core.settings (Administration.java:587): the settings lookup is precomputed by the frame.",
+      "tests": [
+        "test_c08_administration_config_get_registration",
+        "test_all_c08_administration_config_get_input_evidence_is_exact",
+        "test_administration_config_get_state",
+        "test_reference_graph_and_actual_c08_administration_config_get"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigGetProof"
+    },
+    "source_administration_config_get_state_input.stored_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_get_state",
+      "godot_symbol": "source_administration_config_get_state_input.stored_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.get()",
+      "java_expr": "            return Core.settings.get(key, defaultValue);",
+      "rule": "The stored value for key, already looked up by the frame (Administration.java:587).",
+      "tests": [
+        "test_c08_administration_config_get_registration",
+        "test_all_c08_administration_config_get_input_evidence_is_exact",
+        "test_administration_config_get_state",
+        "test_reference_graph_and_actual_c08_administration_config_get"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigGetProof"
+    },
+    "source_administration_config_get_state_input.default_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_get_state",
+      "godot_symbol": "source_administration_config_get_state_input.default_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.get()",
+      "java_expr": "            return Core.settings.get(key, defaultValue);",
+      "rule": "The Config defaultValue (Administration.java:587): returned when nothing is stored.",
+      "tests": [
+        "test_c08_administration_config_get_registration",
+        "test_all_c08_administration_config_get_input_evidence_is_exact",
+        "test_administration_config_get_state",
+        "test_reference_graph_and_actual_c08_administration_config_get"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigGetProof"
+    },
+    "source_administration_config_get_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_get_state",
+      "godot_symbol": "source_administration_config_get_state_result.value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.get()",
+      "java_expr": "            return Core.settings.get(key, defaultValue);",
+      "rule": "Core.settings.get(key, defaultValue) (Administration.java:587): the stored value when present, the default otherwise.",
+      "tests": [
+        "test_c08_administration_config_get_registration",
+        "test_all_c08_administration_config_get_input_evidence_is_exact",
+        "test_administration_config_get_state",
+        "test_reference_graph_and_actual_c08_administration_config_get"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigGetProof"
+    },
+    "source_administration_config_bool_state_input.stored_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_bool_state",
+      "godot_symbol": "source_administration_config_bool_state_input.stored_present",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.bool()",
+      "java_expr": "            return Core.settings.getBool(key, (Boolean)defaultValue);",
+      "rule": "Whether a bool value is stored for key in Core.settings (Administration.java:591): the settings lookup is precomputed by the frame.",
+      "tests": [
+        "test_c08_administration_config_bool_registration",
+        "test_all_c08_administration_config_bool_input_evidence_is_exact",
+        "test_administration_config_bool_state",
+        "test_reference_graph_and_actual_c08_administration_config_bool"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigBoolProof"
+    },
+    "source_administration_config_bool_state_input.stored_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_bool_state",
+      "godot_symbol": "source_administration_config_bool_state_input.stored_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.bool()",
+      "java_expr": "            return Core.settings.getBool(key, (Boolean)defaultValue);",
+      "rule": "The stored bool for key, already looked up by the frame (Administration.java:591).",
+      "tests": [
+        "test_c08_administration_config_bool_registration",
+        "test_all_c08_administration_config_bool_input_evidence_is_exact",
+        "test_administration_config_bool_state",
+        "test_reference_graph_and_actual_c08_administration_config_bool"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigBoolProof"
+    },
+    "source_administration_config_bool_state_input.default_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_bool_state",
+      "godot_symbol": "source_administration_config_bool_state_input.default_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.bool()",
+      "java_expr": "            return Core.settings.getBool(key, (Boolean)defaultValue);",
+      "rule": "The Config defaultValue cast to Boolean (Administration.java:591): returned when nothing is stored.",
+      "tests": [
+        "test_c08_administration_config_bool_registration",
+        "test_all_c08_administration_config_bool_input_evidence_is_exact",
+        "test_administration_config_bool_state",
+        "test_reference_graph_and_actual_c08_administration_config_bool"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigBoolProof"
+    },
+    "source_administration_config_bool_state_result.bool_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_bool_state",
+      "godot_symbol": "source_administration_config_bool_state_result.bool_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.bool()",
+      "java_expr": "            return Core.settings.getBool(key, (Boolean)defaultValue);",
+      "rule": "Core.settings.getBool(key, (Boolean)defaultValue) (Administration.java:591): the stored bool when present, the default otherwise.",
+      "tests": [
+        "test_c08_administration_config_bool_registration",
+        "test_all_c08_administration_config_bool_input_evidence_is_exact",
+        "test_administration_config_bool_state",
+        "test_reference_graph_and_actual_c08_administration_config_bool"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigBoolProof"
+    },
+    "source_administration_config_num_state_input.stored_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_num_state",
+      "godot_symbol": "source_administration_config_num_state_input.stored_present",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.num()",
+      "java_expr": "            return Core.settings.getInt(key, (Integer)defaultValue);",
+      "rule": "Whether an int value is stored for key in Core.settings (Administration.java:595): the settings lookup is precomputed by the frame.",
+      "tests": [
+        "test_c08_administration_config_num_registration",
+        "test_all_c08_administration_config_num_input_evidence_is_exact",
+        "test_administration_config_num_state",
+        "test_reference_graph_and_actual_c08_administration_config_num"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigNumProof"
+    },
+    "source_administration_config_num_state_input.stored_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_num_state",
+      "godot_symbol": "source_administration_config_num_state_input.stored_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.num()",
+      "java_expr": "            return Core.settings.getInt(key, (Integer)defaultValue);",
+      "rule": "The stored int for key, already looked up by the frame (Administration.java:595).",
+      "tests": [
+        "test_c08_administration_config_num_registration",
+        "test_all_c08_administration_config_num_input_evidence_is_exact",
+        "test_administration_config_num_state",
+        "test_reference_graph_and_actual_c08_administration_config_num"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigNumProof"
+    },
+    "source_administration_config_num_state_input.default_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_num_state",
+      "godot_symbol": "source_administration_config_num_state_input.default_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.num()",
+      "java_expr": "            return Core.settings.getInt(key, (Integer)defaultValue);",
+      "rule": "The Config defaultValue cast to Integer (Administration.java:595): returned when nothing is stored.",
+      "tests": [
+        "test_c08_administration_config_num_registration",
+        "test_all_c08_administration_config_num_input_evidence_is_exact",
+        "test_administration_config_num_state",
+        "test_reference_graph_and_actual_c08_administration_config_num"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigNumProof"
+    },
+    "source_administration_config_num_state_result.num_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_num_state",
+      "godot_symbol": "source_administration_config_num_state_result.num_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.num()",
+      "java_expr": "            return Core.settings.getInt(key, (Integer)defaultValue);",
+      "rule": "Core.settings.getInt(key, (Integer)defaultValue) (Administration.java:595): the stored int when present, the default otherwise.",
+      "tests": [
+        "test_c08_administration_config_num_registration",
+        "test_all_c08_administration_config_num_input_evidence_is_exact",
+        "test_administration_config_num_state",
+        "test_reference_graph_and_actual_c08_administration_config_num"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigNumProof"
+    },
+    "source_administration_config_string_state_input.stored_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_string_state",
+      "godot_symbol": "source_administration_config_string_state_input.stored_present",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.string()",
+      "java_expr": "            return Core.settings.getString(key, (String)defaultValue);",
+      "rule": "Whether a String value is stored for key in Core.settings (Administration.java:599): the settings lookup is precomputed by the frame.",
+      "tests": [
+        "test_c08_administration_config_string_registration",
+        "test_all_c08_administration_config_string_input_evidence_is_exact",
+        "test_administration_config_string_state",
+        "test_reference_graph_and_actual_c08_administration_config_string"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigStringProof"
+    },
+    "source_administration_config_string_state_input.stored_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_string_state",
+      "godot_symbol": "source_administration_config_string_state_input.stored_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.string()",
+      "java_expr": "            return Core.settings.getString(key, (String)defaultValue);",
+      "rule": "The stored String for key, already looked up by the frame (Administration.java:599).",
+      "tests": [
+        "test_c08_administration_config_string_registration",
+        "test_all_c08_administration_config_string_input_evidence_is_exact",
+        "test_administration_config_string_state",
+        "test_reference_graph_and_actual_c08_administration_config_string"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigStringProof"
+    },
+    "source_administration_config_string_state_input.default_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_string_state",
+      "godot_symbol": "source_administration_config_string_state_input.default_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.string()",
+      "java_expr": "            return Core.settings.getString(key, (String)defaultValue);",
+      "rule": "The Config defaultValue cast to String (Administration.java:599): returned when nothing is stored.",
+      "tests": [
+        "test_c08_administration_config_string_registration",
+        "test_all_c08_administration_config_string_input_evidence_is_exact",
+        "test_administration_config_string_state",
+        "test_reference_graph_and_actual_c08_administration_config_string"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigStringProof"
+    },
+    "source_administration_config_string_state_result.string_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_string_state",
+      "godot_symbol": "source_administration_config_string_state_result.string_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.string()",
+      "java_expr": "            return Core.settings.getString(key, (String)defaultValue);",
+      "rule": "Core.settings.getString(key, (String)defaultValue) (Administration.java:599): the stored String when present, the default otherwise.",
+      "tests": [
+        "test_c08_administration_config_string_registration",
+        "test_all_c08_administration_config_string_input_evidence_is_exact",
+        "test_administration_config_string_state",
+        "test_reference_graph_and_actual_c08_administration_config_string"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigStringProof"
+    },
+    "source_administration_config_is_default_state_input.current_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_is_default_state",
+      "godot_symbol": "source_administration_config_is_default_state_input.current_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.isDefault()",
+      "java_expr": "            return Structs.eq(get(), defaultValue);",
+      "rule": "The get() result the frame resolved (Administration.java:608): the current settings value for the key.",
+      "tests": [
+        "test_c08_administration_config_is_default_registration",
+        "test_all_c08_administration_config_is_default_input_evidence_is_exact",
+        "test_administration_config_is_default_state",
+        "test_reference_graph_and_actual_c08_administration_config_is_default"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigIsDefaultProof"
+    },
+    "source_administration_config_is_default_state_input.default_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_is_default_state",
+      "godot_symbol": "source_administration_config_is_default_state_input.default_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.isDefault()",
+      "java_expr": "            return Structs.eq(get(), defaultValue);",
+      "rule": "The Config defaultValue (Administration.java:608).",
+      "tests": [
+        "test_c08_administration_config_is_default_registration",
+        "test_all_c08_administration_config_is_default_input_evidence_is_exact",
+        "test_administration_config_is_default_state",
+        "test_reference_graph_and_actual_c08_administration_config_is_default"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigIsDefaultProof"
+    },
+    "source_administration_config_is_default_state_result.is_default": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_is_default_state",
+      "godot_symbol": "source_administration_config_is_default_state_result.is_default",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.isDefault()",
+      "java_expr": "            return Structs.eq(get(), defaultValue);",
+      "rule": "Structs.eq(get(), defaultValue) (Administration.java:608): whether the current value equals the default.",
+      "tests": [
+        "test_c08_administration_config_is_default_registration",
+        "test_all_c08_administration_config_is_default_input_evidence_is_exact",
+        "test_administration_config_is_default_state",
+        "test_reference_graph_and_actual_c08_administration_config_is_default"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigIsDefaultProof"
+    },
+    "source_stream_builder_progress_state_input.received": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_stream_builder_progress_state",
+      "godot_symbol": "source_stream_builder_progress_state_input.received",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.progress()",
+      "java_expr": "            return (float)received / total;",
+      "rule": "The received field (Streamable.java:36): bytes received so far.",
+      "tests": [
+        "test_c08_stream_builder_progress_registration",
+        "test_all_c08_stream_builder_progress_input_evidence_is_exact",
+        "test_stream_builder_progress_state",
+        "test_reference_graph_and_actual_c08_stream_builder_progress"
+      ],
+      "runtime_proof": "/root/C08StreamBuilderProgressProof"
+    },
+    "source_stream_builder_progress_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_stream_builder_progress_state",
+      "godot_symbol": "source_stream_builder_progress_state_input.total",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.progress()",
+      "java_expr": "            return (float)received / total;",
+      "rule": "The total field (Streamable.java:30): expected stream size.",
+      "tests": [
+        "test_c08_stream_builder_progress_registration",
+        "test_all_c08_stream_builder_progress_input_evidence_is_exact",
+        "test_stream_builder_progress_state",
+        "test_reference_graph_and_actual_c08_stream_builder_progress"
+      ],
+      "runtime_proof": "/root/C08StreamBuilderProgressProof"
+    },
+    "source_stream_builder_progress_state_result.progress": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_stream_builder_progress_state",
+      "godot_symbol": "source_stream_builder_progress_state_result.progress",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.progress()",
+      "java_expr": "            return (float)received / total;",
+      "rule": "(float)received / total (Streamable.java:52): the fraction of the stream received.",
+      "tests": [
+        "test_c08_stream_builder_progress_registration",
+        "test_all_c08_stream_builder_progress_input_evidence_is_exact",
+        "test_stream_builder_progress_state",
+        "test_reference_graph_and_actual_c08_stream_builder_progress"
+      ],
+      "runtime_proof": "/root/C08StreamBuilderProgressProof"
+    },
+    "source_stream_builder_is_done_state_input.received": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_stream_builder_is_done_state",
+      "godot_symbol": "source_stream_builder_is_done_state_input.received",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.isDone()",
+      "java_expr": "            return received >= total;",
+      "rule": "The received field (Streamable.java:36): bytes received so far.",
+      "tests": [
+        "test_c08_stream_builder_is_done_registration",
+        "test_all_c08_stream_builder_is_done_input_evidence_is_exact",
+        "test_stream_builder_is_done_state",
+        "test_reference_graph_and_actual_c08_stream_builder_is_done"
+      ],
+      "runtime_proof": "/root/C08StreamBuilderIsDoneProof"
+    },
+    "source_stream_builder_is_done_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_stream_builder_is_done_state",
+      "godot_symbol": "source_stream_builder_is_done_state_input.total",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.isDone()",
+      "java_expr": "            return received >= total;",
+      "rule": "The total field (Streamable.java:30): expected stream size.",
+      "tests": [
+        "test_c08_stream_builder_is_done_registration",
+        "test_all_c08_stream_builder_is_done_input_evidence_is_exact",
+        "test_stream_builder_is_done_state",
+        "test_reference_graph_and_actual_c08_stream_builder_is_done"
+      ],
+      "runtime_proof": "/root/C08StreamBuilderIsDoneProof"
+    },
+    "source_stream_builder_is_done_state_result.is_done": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_stream_builder_is_done_state",
+      "godot_symbol": "source_stream_builder_is_done_state_result.is_done",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.isDone()",
+      "java_expr": "            return received >= total;",
+      "rule": "received >= total (Streamable.java:75): whether the stream is fully received.",
+      "tests": [
+        "test_c08_stream_builder_is_done_registration",
+        "test_all_c08_stream_builder_is_done_input_evidence_is_exact",
+        "test_stream_builder_is_done_state",
+        "test_reference_graph_and_actual_c08_stream_builder_is_done"
+      ],
+      "runtime_proof": "/root/C08StreamBuilderIsDoneProof"
     }
   },
   "version": 1

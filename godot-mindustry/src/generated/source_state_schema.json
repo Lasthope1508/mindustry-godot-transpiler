@@ -277611,6 +277611,496 @@
       },
       "runtime_proof": "/root/C08AdministrationGetInfoOptionalProof",
       "rule": "Source-backed Administration.getInfoOptional(String) state from Administration.java."
+    },
+    "source_administration_config_is_num_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_is_num_state",
+      "source_slice": "N2617",
+      "keys": {
+        "default_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return defaultValue instanceof Integer;",
+          "rule": "The defaultValue the frame supplied (Administration.java:575): the instanceof check reads the default's runtime type.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_is_num_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigIsNumProof",
+      "rule": "Source-backed Administration.Config.isNum() state from Administration.java."
+    },
+    "source_administration_config_is_num_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_is_num_state",
+      "source_slice": "N2617",
+      "keys": {
+        "is_num": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return defaultValue instanceof Integer;",
+          "rule": "defaultValue instanceof Integer (Administration.java:575): whether the default is an Integer.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_is_num_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigIsNumProof",
+      "rule": "Source-backed Administration.Config.isNum() state from Administration.java."
+    },
+    "source_administration_config_is_bool_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_is_bool_state",
+      "source_slice": "N2617",
+      "keys": {
+        "default_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return defaultValue instanceof Boolean;",
+          "rule": "The defaultValue the frame supplied (Administration.java:579): the instanceof check reads the default's runtime type.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_is_bool_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigIsBoolProof",
+      "rule": "Source-backed Administration.Config.isBool() state from Administration.java."
+    },
+    "source_administration_config_is_bool_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_is_bool_state",
+      "source_slice": "N2617",
+      "keys": {
+        "is_bool": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return defaultValue instanceof Boolean;",
+          "rule": "defaultValue instanceof Boolean (Administration.java:579): whether the default is a Boolean.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_is_bool_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigIsBoolProof",
+      "rule": "Source-backed Administration.Config.isBool() state from Administration.java."
+    },
+    "source_administration_config_is_string_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_is_string_state",
+      "source_slice": "N2617",
+      "keys": {
+        "default_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return defaultValue instanceof String;",
+          "rule": "The defaultValue the frame supplied (Administration.java:583): the instanceof check reads the default's runtime type.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_is_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigIsStringProof",
+      "rule": "Source-backed Administration.Config.isString() state from Administration.java."
+    },
+    "source_administration_config_is_string_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_is_string_state",
+      "source_slice": "N2617",
+      "keys": {
+        "is_string": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return defaultValue instanceof String;",
+          "rule": "defaultValue instanceof String (Administration.java:583): whether the default is a String.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_is_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigIsStringProof",
+      "rule": "Source-backed Administration.Config.isString() state from Administration.java."
+    },
+    "source_administration_config_get_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_get_state",
+      "source_slice": "N2617",
+      "keys": {
+        "stored_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.get(key, defaultValue);",
+          "rule": "Whether a value is stored for key in Core.settings (Administration.java:587): the settings lookup is precomputed by the frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_get_state"
+          ]
+        },
+        "stored_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.get(key, defaultValue);",
+          "rule": "The stored value for key, already looked up by the frame (Administration.java:587).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_get_state"
+          ]
+        },
+        "default_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.get(key, defaultValue);",
+          "rule": "The Config defaultValue (Administration.java:587): returned when nothing is stored.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigGetProof",
+      "rule": "Source-backed Administration.Config.get() state from Administration.java."
+    },
+    "source_administration_config_get_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_get_state",
+      "source_slice": "N2617",
+      "keys": {
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.get(key, defaultValue);",
+          "rule": "Core.settings.get(key, defaultValue) (Administration.java:587): the stored value when present, the default otherwise.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigGetProof",
+      "rule": "Source-backed Administration.Config.get() state from Administration.java."
+    },
+    "source_administration_config_bool_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_bool_state",
+      "source_slice": "N2617",
+      "keys": {
+        "stored_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.getBool(key, (Boolean)defaultValue);",
+          "rule": "Whether a bool value is stored for key in Core.settings (Administration.java:591): the settings lookup is precomputed by the frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_bool_state"
+          ]
+        },
+        "stored_value": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.getBool(key, (Boolean)defaultValue);",
+          "rule": "The stored bool for key, already looked up by the frame (Administration.java:591).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_bool_state"
+          ]
+        },
+        "default_value": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.getBool(key, (Boolean)defaultValue);",
+          "rule": "The Config defaultValue cast to Boolean (Administration.java:591): returned when nothing is stored.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_bool_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigBoolProof",
+      "rule": "Source-backed Administration.Config.bool() state from Administration.java."
+    },
+    "source_administration_config_bool_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_bool_state",
+      "source_slice": "N2617",
+      "keys": {
+        "bool_value": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.getBool(key, (Boolean)defaultValue);",
+          "rule": "Core.settings.getBool(key, (Boolean)defaultValue) (Administration.java:591): the stored bool when present, the default otherwise.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_bool_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigBoolProof",
+      "rule": "Source-backed Administration.Config.bool() state from Administration.java."
+    },
+    "source_administration_config_num_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_num_state",
+      "source_slice": "N2617",
+      "keys": {
+        "stored_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.getInt(key, (Integer)defaultValue);",
+          "rule": "Whether an int value is stored for key in Core.settings (Administration.java:595): the settings lookup is precomputed by the frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_num_state"
+          ]
+        },
+        "stored_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.getInt(key, (Integer)defaultValue);",
+          "rule": "The stored int for key, already looked up by the frame (Administration.java:595).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_num_state"
+          ]
+        },
+        "default_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.getInt(key, (Integer)defaultValue);",
+          "rule": "The Config defaultValue cast to Integer (Administration.java:595): returned when nothing is stored.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_num_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigNumProof",
+      "rule": "Source-backed Administration.Config.num() state from Administration.java."
+    },
+    "source_administration_config_num_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_num_state",
+      "source_slice": "N2617",
+      "keys": {
+        "num_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.getInt(key, (Integer)defaultValue);",
+          "rule": "Core.settings.getInt(key, (Integer)defaultValue) (Administration.java:595): the stored int when present, the default otherwise.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_num_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigNumProof",
+      "rule": "Source-backed Administration.Config.num() state from Administration.java."
+    },
+    "source_administration_config_string_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_string_state",
+      "source_slice": "N2617",
+      "keys": {
+        "stored_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.getString(key, (String)defaultValue);",
+          "rule": "Whether a String value is stored for key in Core.settings (Administration.java:599): the settings lookup is precomputed by the frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_string_state"
+          ]
+        },
+        "stored_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.getString(key, (String)defaultValue);",
+          "rule": "The stored String for key, already looked up by the frame (Administration.java:599).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_string_state"
+          ]
+        },
+        "default_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.getString(key, (String)defaultValue);",
+          "rule": "The Config defaultValue cast to String (Administration.java:599): returned when nothing is stored.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigStringProof",
+      "rule": "Source-backed Administration.Config.string() state from Administration.java."
+    },
+    "source_administration_config_string_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_string_state",
+      "source_slice": "N2617",
+      "keys": {
+        "string_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Core.settings.getString(key, (String)defaultValue);",
+          "rule": "Core.settings.getString(key, (String)defaultValue) (Administration.java:599): the stored String when present, the default otherwise.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigStringProof",
+      "rule": "Source-backed Administration.Config.string() state from Administration.java."
+    },
+    "source_administration_config_is_default_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_is_default_state",
+      "source_slice": "N2617",
+      "keys": {
+        "current_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Structs.eq(get(), defaultValue);",
+          "rule": "The get() result the frame resolved (Administration.java:608): the current settings value for the key.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_is_default_state"
+          ]
+        },
+        "default_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Structs.eq(get(), defaultValue);",
+          "rule": "The Config defaultValue (Administration.java:608).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_is_default_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigIsDefaultProof",
+      "rule": "Source-backed Administration.Config.isDefault() state from Administration.java."
+    },
+    "source_administration_config_is_default_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_is_default_state",
+      "source_slice": "N2617",
+      "keys": {
+        "is_default": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Structs.eq(get(), defaultValue);",
+          "rule": "Structs.eq(get(), defaultValue) (Administration.java:608): whether the current value equals the default.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_is_default_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigIsDefaultProof",
+      "rule": "Source-backed Administration.Config.isDefault() state from Administration.java."
+    },
+    "source_stream_builder_progress_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_stream_builder_progress_state",
+      "source_slice": "N2617",
+      "keys": {
+        "received": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            return (float)received / total;",
+          "rule": "The received field (Streamable.java:36): bytes received so far.",
+          "used_by": [
+            "SourceNetState.source_stream_builder_progress_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            return (float)received / total;",
+          "rule": "The total field (Streamable.java:30): expected stream size.",
+          "used_by": [
+            "SourceNetState.source_stream_builder_progress_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StreamBuilderProgressProof",
+      "rule": "Source-backed Streamable.StreamBuilder.progress() state from Streamable.java."
+    },
+    "source_stream_builder_progress_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_stream_builder_progress_state",
+      "source_slice": "N2617",
+      "keys": {
+        "progress": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            return (float)received / total;",
+          "rule": "(float)received / total (Streamable.java:52): the fraction of the stream received.",
+          "used_by": [
+            "SourceNetState.source_stream_builder_progress_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StreamBuilderProgressProof",
+      "rule": "Source-backed Streamable.StreamBuilder.progress() state from Streamable.java."
+    },
+    "source_stream_builder_is_done_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_stream_builder_is_done_state",
+      "source_slice": "N2617",
+      "keys": {
+        "received": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            return received >= total;",
+          "rule": "The received field (Streamable.java:36): bytes received so far.",
+          "used_by": [
+            "SourceNetState.source_stream_builder_is_done_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            return received >= total;",
+          "rule": "The total field (Streamable.java:30): expected stream size.",
+          "used_by": [
+            "SourceNetState.source_stream_builder_is_done_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StreamBuilderIsDoneProof",
+      "rule": "Source-backed Streamable.StreamBuilder.isDone() state from Streamable.java."
+    },
+    "source_stream_builder_is_done_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_stream_builder_is_done_state",
+      "source_slice": "N2617",
+      "keys": {
+        "is_done": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            return received >= total;",
+          "rule": "received >= total (Streamable.java:75): whether the stream is fully received.",
+          "used_by": [
+            "SourceNetState.source_stream_builder_is_done_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StreamBuilderIsDoneProof",
+      "rule": "Source-backed Streamable.StreamBuilder.isDone() state from Streamable.java."
     }
   },
   "version": 1

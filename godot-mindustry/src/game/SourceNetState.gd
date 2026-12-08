@@ -8,8 +8,10 @@ class_name SourceNetState
 # follow Java order. Only the pure accessors are
 # ported here: Packet.read/write/handle* and
 # Streamable.read/add/close/finish are live IO
-# and stay unported, as does the inner
-# StreamBuilder class.
+# and stay unported. The inner StreamBuilder
+# class keeps only its pure field reads here
+# (progress/isDone, N2617); add/build/close
+# stay unported.
 
 # Packet.allow(boolean) (Packet.java:25-27):
 #     public boolean allow(boolean server){
@@ -64,6 +66,23 @@ static func source_streamable_allow_state(server: bool) -> Dictionary:
 # once when received, not incrementally.
 static func source_streamable_incremental_state() -> Dictionary:
 	return {"incremental": false}
+
+# Streamable.StreamBuilder.progress() (Streamable.java:51-53):
+#         public float progress(){
+#             return (float)received / total;
+# Frame (C8-26 SLOT-A7): VALUE-FRAME -- the frame supplies the received
+# and total fields; GD applies the float division. total = 0 gives
+# inf/NaN on both sides; proofs pin ordinary values only.
+static func source_stream_builder_progress_state(received: int, total: int) -> Dictionary:
+	return {"progress": float(received) / total}
+
+# Streamable.StreamBuilder.isDone() (Streamable.java:74-76):
+#         public boolean isDone(){
+#             return received >= total;
+# Frame (C8-26 SLOT-A7): VALUE-FRAME -- the frame supplies the received
+# and total fields; GD applies the >= comparison.
+static func source_stream_builder_is_done_state(received: int, total: int) -> Dictionary:
+	return {"is_done": received >= total}
 
 # NetClient + NetServer field reads (N2612,
 # batch C8-27 SLOT-A2 -- Tier A), appended

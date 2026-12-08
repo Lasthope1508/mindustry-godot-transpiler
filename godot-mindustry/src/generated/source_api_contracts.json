@@ -92338,6 +92338,311 @@
       ],
       "runtime_proof": "/root/C08AdministrationGetInfoOptionalProof",
       "rule": "Source-backed Administration.getInfoOptional(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_config_is_num_state": {
+      "status": "active",
+      "source_slice": "N2617",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.Config.isNum()",
+      "params": [
+        {
+          "name": "default_value",
+          "type": "Variant",
+          "schema": "source_administration_config_is_num_state_input.default_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_num"
+      ],
+      "tests": [
+        "test_c08_administration_config_is_num_registration",
+        "test_all_c08_administration_config_is_num_input_evidence_is_exact",
+        "test_administration_config_is_num_state",
+        "test_reference_graph_and_actual_c08_administration_config_is_num"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigIsNumProof",
+      "rule": "Source-backed Administration.Config.isNum() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_config_is_bool_state": {
+      "status": "active",
+      "source_slice": "N2617",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.Config.isBool()",
+      "params": [
+        {
+          "name": "default_value",
+          "type": "Variant",
+          "schema": "source_administration_config_is_bool_state_input.default_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_bool"
+      ],
+      "tests": [
+        "test_c08_administration_config_is_bool_registration",
+        "test_all_c08_administration_config_is_bool_input_evidence_is_exact",
+        "test_administration_config_is_bool_state",
+        "test_reference_graph_and_actual_c08_administration_config_is_bool"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigIsBoolProof",
+      "rule": "Source-backed Administration.Config.isBool() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_config_is_string_state": {
+      "status": "active",
+      "source_slice": "N2617",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.Config.isString()",
+      "params": [
+        {
+          "name": "default_value",
+          "type": "Variant",
+          "schema": "source_administration_config_is_string_state_input.default_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_string"
+      ],
+      "tests": [
+        "test_c08_administration_config_is_string_registration",
+        "test_all_c08_administration_config_is_string_input_evidence_is_exact",
+        "test_administration_config_is_string_state",
+        "test_reference_graph_and_actual_c08_administration_config_is_string"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigIsStringProof",
+      "rule": "Source-backed Administration.Config.isString() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_config_get_state": {
+      "status": "active",
+      "source_slice": "N2617",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.Config.get()",
+      "params": [
+        {
+          "name": "stored_present",
+          "type": "bool",
+          "schema": "source_administration_config_get_state_input.stored_present"
+        },
+        {
+          "name": "stored_value",
+          "type": "Variant",
+          "schema": "source_administration_config_get_state_input.stored_value"
+        },
+        {
+          "name": "default_value",
+          "type": "Variant",
+          "schema": "source_administration_config_get_state_input.default_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value"
+      ],
+      "tests": [
+        "test_c08_administration_config_get_registration",
+        "test_all_c08_administration_config_get_input_evidence_is_exact",
+        "test_administration_config_get_state",
+        "test_reference_graph_and_actual_c08_administration_config_get"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigGetProof",
+      "rule": "Source-backed Administration.Config.get() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_config_bool_state": {
+      "status": "active",
+      "source_slice": "N2617",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.Config.bool()",
+      "params": [
+        {
+          "name": "stored_present",
+          "type": "bool",
+          "schema": "source_administration_config_bool_state_input.stored_present"
+        },
+        {
+          "name": "stored_value",
+          "type": "bool",
+          "schema": "source_administration_config_bool_state_input.stored_value"
+        },
+        {
+          "name": "default_value",
+          "type": "bool",
+          "schema": "source_administration_config_bool_state_input.default_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "bool_value"
+      ],
+      "tests": [
+        "test_c08_administration_config_bool_registration",
+        "test_all_c08_administration_config_bool_input_evidence_is_exact",
+        "test_administration_config_bool_state",
+        "test_reference_graph_and_actual_c08_administration_config_bool"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigBoolProof",
+      "rule": "Source-backed Administration.Config.bool() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_config_num_state": {
+      "status": "active",
+      "source_slice": "N2617",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.Config.num()",
+      "params": [
+        {
+          "name": "stored_present",
+          "type": "bool",
+          "schema": "source_administration_config_num_state_input.stored_present"
+        },
+        {
+          "name": "stored_value",
+          "type": "int",
+          "schema": "source_administration_config_num_state_input.stored_value"
+        },
+        {
+          "name": "default_value",
+          "type": "int",
+          "schema": "source_administration_config_num_state_input.default_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "num_value"
+      ],
+      "tests": [
+        "test_c08_administration_config_num_registration",
+        "test_all_c08_administration_config_num_input_evidence_is_exact",
+        "test_administration_config_num_state",
+        "test_reference_graph_and_actual_c08_administration_config_num"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigNumProof",
+      "rule": "Source-backed Administration.Config.num() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_config_string_state": {
+      "status": "active",
+      "source_slice": "N2617",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.Config.string()",
+      "params": [
+        {
+          "name": "stored_present",
+          "type": "bool",
+          "schema": "source_administration_config_string_state_input.stored_present"
+        },
+        {
+          "name": "stored_value",
+          "type": "String",
+          "schema": "source_administration_config_string_state_input.stored_value"
+        },
+        {
+          "name": "default_value",
+          "type": "String",
+          "schema": "source_administration_config_string_state_input.default_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "string_value"
+      ],
+      "tests": [
+        "test_c08_administration_config_string_registration",
+        "test_all_c08_administration_config_string_input_evidence_is_exact",
+        "test_administration_config_string_state",
+        "test_reference_graph_and_actual_c08_administration_config_string"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigStringProof",
+      "rule": "Source-backed Administration.Config.string() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_config_is_default_state": {
+      "status": "active",
+      "source_slice": "N2617",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.Config.isDefault()",
+      "params": [
+        {
+          "name": "current_value",
+          "type": "Variant",
+          "schema": "source_administration_config_is_default_state_input.current_value"
+        },
+        {
+          "name": "default_value",
+          "type": "Variant",
+          "schema": "source_administration_config_is_default_state_input.default_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_default"
+      ],
+      "tests": [
+        "test_c08_administration_config_is_default_registration",
+        "test_all_c08_administration_config_is_default_input_evidence_is_exact",
+        "test_administration_config_is_default_state",
+        "test_reference_graph_and_actual_c08_administration_config_is_default"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigIsDefaultProof",
+      "rule": "Source-backed Administration.Config.isDefault() state from Administration.java."
+    },
+    "SourceNetState.source_stream_builder_progress_state": {
+      "status": "active",
+      "source_slice": "N2617",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "source_method": "Streamable.StreamBuilder.progress()",
+      "params": [
+        {
+          "name": "received",
+          "type": "int",
+          "schema": "source_stream_builder_progress_state_input.received"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_stream_builder_progress_state_input.total"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "progress"
+      ],
+      "tests": [
+        "test_c08_stream_builder_progress_registration",
+        "test_all_c08_stream_builder_progress_input_evidence_is_exact",
+        "test_stream_builder_progress_state",
+        "test_reference_graph_and_actual_c08_stream_builder_progress"
+      ],
+      "runtime_proof": "/root/C08StreamBuilderProgressProof",
+      "rule": "Source-backed Streamable.StreamBuilder.progress() state from Streamable.java."
+    },
+    "SourceNetState.source_stream_builder_is_done_state": {
+      "status": "active",
+      "source_slice": "N2617",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "source_method": "Streamable.StreamBuilder.isDone()",
+      "params": [
+        {
+          "name": "received",
+          "type": "int",
+          "schema": "source_stream_builder_is_done_state_input.received"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_stream_builder_is_done_state_input.total"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_done"
+      ],
+      "tests": [
+        "test_c08_stream_builder_is_done_registration",
+        "test_all_c08_stream_builder_is_done_input_evidence_is_exact",
+        "test_stream_builder_is_done_state",
+        "test_reference_graph_and_actual_c08_stream_builder_is_done"
+      ],
+      "runtime_proof": "/root/C08StreamBuilderIsDoneProof",
+      "rule": "Source-backed Streamable.StreamBuilder.isDone() state from Streamable.java."
     }
   },
   "policy": {

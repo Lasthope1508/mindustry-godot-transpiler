@@ -185,3 +185,84 @@ static func source_administration_get_whitelisted_state(player_infos: Array) -> 
 		if info.get("whitelisted", false):
 			whitelisted.append(info)
 	return {"whitelisted": whitelisted}
+
+# Administration.Config.isNum() (Administration.java:574-576):
+#         public boolean isNum(){
+#             return defaultValue instanceof Integer;
+# Frame (C8-26 SLOT-A7): VALUE-FRAME -- the frame supplies defaultValue;
+# GD applies the instanceof check. GD `is int` does NOT match a bool
+# (typeof separates the two), so Boolean defaults are correctly not
+# numbers.
+static func source_administration_config_is_num_state(default_value: Variant) -> Dictionary:
+	return {"is_num": default_value is int}
+
+# Administration.Config.isBool() (Administration.java:578-580):
+#         public boolean isBool(){
+#             return defaultValue instanceof Boolean;
+# Frame (C8-26 SLOT-A7): VALUE-FRAME -- the frame supplies defaultValue;
+# GD applies the instanceof check (`is bool`).
+static func source_administration_config_is_bool_state(default_value: Variant) -> Dictionary:
+	return {"is_bool": default_value is bool}
+
+# Administration.Config.isString() (Administration.java:582-584):
+#         public boolean isString(){
+#             return defaultValue instanceof String;
+# Frame (C8-26 SLOT-A7): VALUE-FRAME -- the frame supplies defaultValue;
+# GD applies the instanceof check (`is String`).
+static func source_administration_config_is_string_state(default_value: Variant) -> Dictionary:
+	return {"is_string": default_value is String}
+
+# Administration.Config.get() (Administration.java:586-588):
+#         public Object get(){
+#             return Core.settings.get(key, defaultValue);
+# Frame (C8-26 SLOT-A7): SETTINGS-FRAME -- the frame supplies whether a
+# value is stored for key, the stored value, and defaultValue; GD only
+# applies the stored-or-default selection. The key itself never crosses
+# the frame.
+static func source_administration_config_get_state(stored_present: bool, stored_value: Variant, default_value: Variant) -> Dictionary:
+	return {"value": stored_value if stored_present else default_value}
+
+# Administration.Config.bool() (Administration.java:590-592):
+#         public boolean bool(){
+#             return Core.settings.getBool(key, (Boolean)defaultValue);
+# Frame (C8-26 SLOT-A7): SETTINGS-FRAME -- the frame supplies whether a
+# bool is stored for key, the stored bool, and defaultValue; GD only
+# applies the stored-or-default selection. The (Boolean) cast on
+# defaultValue is assumed by the frame -- Java would ClassCastException
+# on a wrong-typed default; that is out of frame.
+static func source_administration_config_bool_state(stored_present: bool, stored_value: bool, default_value: bool) -> Dictionary:
+	return {"bool_value": stored_value if stored_present else default_value}
+
+# Administration.Config.num() (Administration.java:594-596):
+#         public int num(){
+#             return Core.settings.getInt(key, (Integer)defaultValue);
+# Frame (C8-26 SLOT-A7): SETTINGS-FRAME -- the frame supplies whether an
+# int is stored for key, the stored int, and defaultValue; GD only
+# applies the stored-or-default selection. The (Integer) cast on
+# defaultValue is assumed by the frame -- Java would ClassCastException
+# on a wrong-typed default; that is out of frame.
+static func source_administration_config_num_state(stored_present: bool, stored_value: int, default_value: int) -> Dictionary:
+	return {"num_value": stored_value if stored_present else default_value}
+
+# Administration.Config.string() (Administration.java:598-600):
+#         public String string(){
+#             return Core.settings.getString(key, (String)defaultValue);
+# Frame (C8-26 SLOT-A7): SETTINGS-FRAME -- the frame supplies whether a
+# String is stored for key, the stored String, and defaultValue; GD only
+# applies the stored-or-default selection. The (String) cast on
+# defaultValue is assumed by the frame -- Java would ClassCastException
+# on a wrong-typed default; that is out of frame.
+static func source_administration_config_string_state(stored_present: bool, stored_value: String, default_value: String) -> Dictionary:
+	return {"string_value": stored_value if stored_present else default_value}
+
+# Administration.Config.isDefault() (Administration.java:607-609):
+#         public boolean isDefault(){
+#             return Structs.eq(get(), defaultValue);
+# Frame (C8-26 SLOT-A7): VALUE-FRAME -- Structs.eq is a null-safe
+# equals; the frame supplies the current resolved value (get() applied
+# to the stored settings) and defaultValue. The frame only pins
+# scalar/String pairs of the same declared type -- GD == on Dictionaries
+# compares by value, and GD == across bool/int differs from Java
+# .equals, so those are out of frame.
+static func source_administration_config_is_default_state(current_value: Variant, default_value: Variant) -> Dictionary:
+	return {"is_default": current_value == default_value}
