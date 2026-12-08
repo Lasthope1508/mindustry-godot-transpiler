@@ -93542,6 +93542,245 @@
       ],
       "runtime_proof": "/root/C08ModMetaIsBlacklistedProof",
       "rule": "Source-backed ModMeta.isBlacklisted() state from Mods.java."
+    },
+    "SourceDataAssetState.source_bundle_asset_get_type_state": {
+      "status": "active",
+      "source_slice": "N2621",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "source_method": "BundleAsset.getType()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "type"
+      ],
+      "tests": [
+        "test_c08_bundle_asset_get_type_registration",
+        "test_all_c08_bundle_asset_get_type_input_evidence_is_exact",
+        "test_bundle_asset_get_type_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_get_type"
+      ],
+      "runtime_proof": "/root/C08BundleAssetGetTypeProof",
+      "rule": "Source-backed BundleAsset.getType() state from core/src/mindustry/mod/data/BundleAsset.java."
+    },
+    "SourceDataAssetState.source_content_asset_get_type_state": {
+      "status": "active",
+      "source_slice": "N2621",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "source_method": "ContentAsset.getType()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "type"
+      ],
+      "tests": [
+        "test_c08_content_asset_get_type_registration",
+        "test_all_c08_content_asset_get_type_input_evidence_is_exact",
+        "test_content_asset_get_type_state",
+        "test_reference_graph_and_actual_c08_content_asset_get_type"
+      ],
+      "runtime_proof": "/root/C08ContentAssetGetTypeProof",
+      "rule": "Source-backed ContentAsset.getType() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "SourceDataAssetState.source_image_asset_get_type_state": {
+      "status": "active",
+      "source_slice": "N2621",
+      "java_source": "core/src/mindustry/mod/data/ImageAsset.java",
+      "source_method": "ImageAsset.getType()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "type"
+      ],
+      "tests": [
+        "test_c08_image_asset_get_type_registration",
+        "test_all_c08_image_asset_get_type_input_evidence_is_exact",
+        "test_image_asset_get_type_state",
+        "test_reference_graph_and_actual_c08_image_asset_get_type"
+      ],
+      "runtime_proof": "/root/C08ImageAssetGetTypeProof",
+      "rule": "Source-backed ImageAsset.getType() state from core/src/mindustry/mod/data/ImageAsset.java."
+    },
+    "SourceDataAssetState.source_music_asset_get_type_state": {
+      "status": "active",
+      "source_slice": "N2621",
+      "java_source": "core/src/mindustry/mod/data/MusicAsset.java",
+      "source_method": "MusicAsset.getType()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "type"
+      ],
+      "tests": [
+        "test_c08_music_asset_get_type_registration",
+        "test_all_c08_music_asset_get_type_input_evidence_is_exact",
+        "test_music_asset_get_type_state",
+        "test_reference_graph_and_actual_c08_music_asset_get_type"
+      ],
+      "runtime_proof": "/root/C08MusicAssetGetTypeProof",
+      "rule": "Source-backed MusicAsset.getType() state from core/src/mindustry/mod/data/MusicAsset.java."
+    },
+    "SourceDataAssetState.source_patch_asset_get_type_state": {
+      "status": "active",
+      "source_slice": "N2621",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "source_method": "PatchAsset.getType()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "type"
+      ],
+      "tests": [
+        "test_c08_patch_asset_get_type_registration",
+        "test_all_c08_patch_asset_get_type_input_evidence_is_exact",
+        "test_patch_asset_get_type_state",
+        "test_reference_graph_and_actual_c08_patch_asset_get_type"
+      ],
+      "runtime_proof": "/root/C08PatchAssetGetTypeProof",
+      "rule": "Source-backed PatchAsset.getType() state from core/src/mindustry/mod/data/PatchAsset.java."
+    },
+    "SourceDataAssetState.source_sound_asset_get_type_state": {
+      "status": "active",
+      "source_slice": "N2621",
+      "java_source": "core/src/mindustry/mod/data/SoundAsset.java",
+      "source_method": "SoundAsset.getType()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "type"
+      ],
+      "tests": [
+        "test_c08_sound_asset_get_type_registration",
+        "test_all_c08_sound_asset_get_type_input_evidence_is_exact",
+        "test_sound_asset_get_type_state",
+        "test_reference_graph_and_actual_c08_sound_asset_get_type"
+      ],
+      "runtime_proof": "/root/C08SoundAssetGetTypeProof",
+      "rule": "Source-backed SoundAsset.getType() state from core/src/mindustry/mod/data/SoundAsset.java."
+    },
+    "SourceDataAssetState.source_data_asset_get_full_path_state": {
+      "status": "active",
+      "source_slice": "N2621",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "source_method": "DataAsset.getFullPath()",
+      "params": [
+        {
+          "name": "type_folder",
+          "type": "String",
+          "schema": "source_data_asset_get_full_path_state_input.type_folder"
+        },
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_data_asset_get_full_path_state_input.path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "full_path"
+      ],
+      "tests": [
+        "test_c08_data_asset_get_full_path_registration",
+        "test_all_c08_data_asset_get_full_path_input_evidence_is_exact",
+        "test_data_asset_get_full_path_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_full_path"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetFullPathProof",
+      "rule": "Source-backed DataAsset.getFullPath() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "SourceDataAssetState.source_data_asset_is_always_embedded_state": {
+      "status": "active",
+      "source_slice": "N2621",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "source_method": "DataAsset.isAlwaysEmbedded()",
+      "params": [
+        {
+          "name": "type_embedded",
+          "type": "bool",
+          "schema": "source_data_asset_is_always_embedded_state_input.type_embedded"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_always_embedded"
+      ],
+      "tests": [
+        "test_c08_data_asset_is_always_embedded_registration",
+        "test_all_c08_data_asset_is_always_embedded_input_evidence_is_exact",
+        "test_data_asset_is_always_embedded_state",
+        "test_reference_graph_and_actual_c08_data_asset_is_always_embedded"
+      ],
+      "runtime_proof": "/root/C08DataAssetIsAlwaysEmbeddedProof",
+      "rule": "Source-backed DataAsset.isAlwaysEmbedded() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "SourceDataAssetState.source_data_asset_to_string_state": {
+      "status": "active",
+      "source_slice": "N2621",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "source_method": "DataAsset.toString()",
+      "params": [
+        {
+          "name": "class_name_value",
+          "type": "String",
+          "schema": "source_data_asset_to_string_state_input.class_name_value"
+        },
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_data_asset_to_string_state_input.path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_data_asset_to_string_registration",
+        "test_all_c08_data_asset_to_string_input_evidence_is_exact",
+        "test_data_asset_to_string_state",
+        "test_reference_graph_and_actual_c08_data_asset_to_string"
+      ],
+      "runtime_proof": "/root/C08DataAssetToStringProof",
+      "rule": "Source-backed DataAsset.toString() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "SourceDataAssetState.source_data_asset_compare_to_state": {
+      "status": "active",
+      "source_slice": "N2621",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "source_method": "DataAsset.compareTo(DataAsset)",
+      "params": [
+        {
+          "name": "type_ordinal",
+          "type": "int",
+          "schema": "source_data_asset_compare_to_state_input.type_ordinal"
+        },
+        {
+          "name": "other_type_ordinal",
+          "type": "int",
+          "schema": "source_data_asset_compare_to_state_input.other_type_ordinal"
+        },
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_data_asset_compare_to_state_input.path"
+        },
+        {
+          "name": "other_path",
+          "type": "String",
+          "schema": "source_data_asset_compare_to_state_input.other_path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "compare_to"
+      ],
+      "tests": [
+        "test_c08_data_asset_compare_to_registration",
+        "test_all_c08_data_asset_compare_to_input_evidence_is_exact",
+        "test_data_asset_compare_to_state",
+        "test_reference_graph_and_actual_c08_data_asset_compare_to"
+      ],
+      "runtime_proof": "/root/C08DataAssetCompareToProof",
+      "rule": "Source-backed DataAsset.compareTo(DataAsset) state from core/src/mindustry/mod/data/DataAsset.java."
     }
   },
   "policy": {

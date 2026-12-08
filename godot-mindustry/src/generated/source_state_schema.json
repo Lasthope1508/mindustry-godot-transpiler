@@ -279484,6 +279484,322 @@
       },
       "runtime_proof": "/root/C08ModMetaIsBlacklistedProof",
       "rule": "Source-backed ModMeta.isBlacklisted() state from Mods.java."
+    },
+    "source_bundle_asset_get_type_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_bundle_asset_get_type_state",
+      "source_slice": "N2621",
+      "keys": {
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "        return DataAssetType.bundle;",
+          "rule": "The DataAssetType of a BundleAsset as the enum name String (the N2493 ContentType precedent): \"DataAssetType.bundle\".",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_get_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BundleAssetGetTypeProof",
+      "rule": "Source-backed BundleAsset.getType() state from core/src/mindustry/mod/data/BundleAsset.java."
+    },
+    "source_content_asset_get_type_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_get_type_state",
+      "source_slice": "N2621",
+      "keys": {
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        return DataAssetType.content;",
+          "rule": "The DataAssetType of a ContentAsset as the enum name String (the N2493 ContentType precedent): \"DataAssetType.content\".",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_get_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetGetTypeProof",
+      "rule": "Source-backed ContentAsset.getType() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "source_image_asset_get_type_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_image_asset_get_type_state",
+      "source_slice": "N2621",
+      "keys": {
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ImageAsset.java",
+          "java_expr": "        return DataAssetType.image;",
+          "rule": "The DataAssetType of a ImageAsset as the enum name String (the N2493 ContentType precedent): \"DataAssetType.image\".",
+          "used_by": [
+            "SourceDataAssetState.source_image_asset_get_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ImageAssetGetTypeProof",
+      "rule": "Source-backed ImageAsset.getType() state from core/src/mindustry/mod/data/ImageAsset.java."
+    },
+    "source_music_asset_get_type_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_music_asset_get_type_state",
+      "source_slice": "N2621",
+      "keys": {
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/MusicAsset.java",
+          "java_expr": "        return DataAssetType.music;",
+          "rule": "The DataAssetType of a MusicAsset as the enum name String (the N2493 ContentType precedent): \"DataAssetType.music\".",
+          "used_by": [
+            "SourceDataAssetState.source_music_asset_get_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MusicAssetGetTypeProof",
+      "rule": "Source-backed MusicAsset.getType() state from core/src/mindustry/mod/data/MusicAsset.java."
+    },
+    "source_patch_asset_get_type_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_get_type_state",
+      "source_slice": "N2621",
+      "keys": {
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        return DataAssetType.patch;",
+          "rule": "The DataAssetType of a PatchAsset as the enum name String (the N2493 ContentType precedent): \"DataAssetType.patch\".",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_get_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetGetTypeProof",
+      "rule": "Source-backed PatchAsset.getType() state from core/src/mindustry/mod/data/PatchAsset.java."
+    },
+    "source_sound_asset_get_type_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_sound_asset_get_type_state",
+      "source_slice": "N2621",
+      "keys": {
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/SoundAsset.java",
+          "java_expr": "        return DataAssetType.sound;",
+          "rule": "The DataAssetType of a SoundAsset as the enum name String (the N2493 ContentType precedent): \"DataAssetType.sound\".",
+          "used_by": [
+            "SourceDataAssetState.source_sound_asset_get_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SoundAssetGetTypeProof",
+      "rule": "Source-backed SoundAsset.getType() state from core/src/mindustry/mod/data/SoundAsset.java."
+    },
+    "source_data_asset_get_full_path_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_get_full_path_state",
+      "source_slice": "N2621",
+      "keys": {
+        "type_folder": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return getType().folder + \"/\" + path;",
+          "rule": "The getType().folder of the asset type the frame read (DataAssetType.folder, e.g. \"sprites\" for image, \"music\" for music).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_get_full_path_state"
+          ]
+        },
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return getType().folder + \"/\" + path;",
+          "rule": "The asset path field (DataAsset.java:18): file path including name and extension, excluding the base folder prefix.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_get_full_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetGetFullPathProof",
+      "rule": "Source-backed DataAsset.getFullPath() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "source_data_asset_get_full_path_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_get_full_path_state",
+      "source_slice": "N2621",
+      "keys": {
+        "full_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return getType().folder + \"/\" + path;",
+          "rule": "The full path: type folder + \"/\" + path (DataAsset.java:44-46).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_get_full_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetGetFullPathProof",
+      "rule": "Source-backed DataAsset.getFullPath() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "source_data_asset_is_always_embedded_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_is_always_embedded_state",
+      "source_slice": "N2621",
+      "keys": {
+        "type_embedded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return getType().embedded;",
+          "rule": "The getType().embedded flag the frame read (DataAssetType.embedded: patch and content true, bundle/image/sound/music false, DataAssetType.java:8-13).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_is_always_embedded_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetIsAlwaysEmbeddedProof",
+      "rule": "Source-backed DataAsset.isAlwaysEmbedded() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "source_data_asset_is_always_embedded_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_is_always_embedded_state",
+      "source_slice": "N2621",
+      "keys": {
+        "is_always_embedded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return getType().embedded;",
+          "rule": "Whether the asset type is always embedded (DataAsset.java:53-55) -- a real bool (TYPE_BOOL).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_is_always_embedded_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetIsAlwaysEmbeddedProof",
+      "rule": "Source-backed DataAsset.isAlwaysEmbedded() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "source_data_asset_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_to_string_state",
+      "source_slice": "N2621",
+      "keys": {
+        "class_name_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return getClass().getSimpleName() + \"{\" + path + \"}\";",
+          "rule": "The effective runtime class simple name the frame read (getClass().getSimpleName(): \"BundleAsset\", \"ImageAsset\", ... -- the subclass name, never the literal \"DataAsset\").",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_to_string_state"
+          ]
+        },
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return getClass().getSimpleName() + \"{\" + path + \"}\";",
+          "rule": "The asset path field (DataAsset.java:18).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetToStringProof",
+      "rule": "Source-backed DataAsset.toString() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "source_data_asset_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_to_string_state",
+      "source_slice": "N2621",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return getClass().getSimpleName() + \"{\" + path + \"}\";",
+          "rule": "The \"ClassName{path}\" rendering (DataAsset.java:118-120).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetToStringProof",
+      "rule": "Source-backed DataAsset.toString() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "source_data_asset_compare_to_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_compare_to_state",
+      "source_slice": "N2621",
+      "keys": {
+        "type_ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        int cmp = getType().compareTo(asset.getType());",
+          "rule": "The ordinal of this asset type the frame read (DataAssetType enum order: patch 0, content 1, bundle 2, image 3, sound 4, music 5).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_compare_to_state"
+          ]
+        },
+        "other_type_ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        int cmp = getType().compareTo(asset.getType());",
+          "rule": "The ordinal of the other asset type the frame read.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_compare_to_state"
+          ]
+        },
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return path.compareTo(asset.path);",
+          "rule": "This asset path field (DataAsset.java:18).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_compare_to_state"
+          ]
+        },
+        "other_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return path.compareTo(asset.path);",
+          "rule": "The other asset path field.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCompareToProof",
+      "rule": "Source-backed DataAsset.compareTo(DataAsset) state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "source_data_asset_compare_to_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_compare_to_state",
+      "source_slice": "N2621",
+      "keys": {
+        "compare_to": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return path.compareTo(asset.path);",
+          "rule": "The ordering sign: type-ordinal sign first, then the path String.compareTo sign (DataAsset.java:123-127) -- a real int (TYPE_INT).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCompareToProof",
+      "rule": "Source-backed DataAsset.compareTo(DataAsset) state from core/src/mindustry/mod/data/DataAsset.java."
     }
   },
   "version": 1
