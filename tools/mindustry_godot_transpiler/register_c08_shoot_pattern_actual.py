@@ -56,7 +56,7 @@ def records():
         symbols[key] = dict(common, java_method='ShootPattern.shoot(' + ','.join(p['type'] + ' ' + p['name'] for p in method['parameters']) + ')',
             java_expr='shoot(totalShots, handler);' if index == 0 else 'handler.shoot(0, 0, 0, firstShotDelay + shotDelay * i);',
             godot_owner=owner, generated_owner=owner, godot_symbol=key, generated_binding=binding,
-            receiver_state_schema='source_shoot_pattern_actual_receiver', source_method_credit=0,
+            receiver_state_schema='source_shoot_pattern_actual_receiver', source_method_credit=1 if index == 0 else 0,
             planned_source_method_credit=1 if index == 0 else 0,
             generated_adapter_temporaries={name: 'Ephemeral source expression or completion transport; no persistent state.' for name in
                 (['_java_shoot_completion'] if index == 0 else ['_java_first_delay', '_java_shot_delay', '_java_product', '_java_delay', '_java_handler_completion', '_java_shoot_completion'])})
@@ -77,16 +77,16 @@ def records():
         'shoot(totalShots, handler);', 'public void shoot(int totalShots, BulletHandler handler){',
         'for(int i = 0; i < shots; i++){', 'handler.shoot(0, 0, 0, firstShotDelay + shotDelay * i);']
     assert all(x in parsed['_source_text'] for x in exact)
-    ledger = dict(status='in-progress', java_source=JAVA, java_class=QUALIFIED,
+    ledger = dict(status='done', java_source=JAVA, java_class=QUALIFIED,
         java_method='ShootPattern.shoot(int totalShots,BulletHandler handler,Runnable barrelIncrementer); shoot(int totalShots,BulletHandler handler)',
-        godot_owner='; '.join(owners), source_method_credit=0, planned_source_method_credit=1, integration_of='N734',
+        godot_owner='; '.join(owners), source_method_credit=1, planned_source_method_credit=1, integration_of='N734',
         prerequisite_method_credit=0, generated_fields=list(keys), exact_exprs=exact,
         source_symbols=list(symbols), tests=TESTS, runtime_proof=PROOF, rule=RULE,
         deferred_exprs=['Root-approved dependency/twin actual receiver integration of N734 two-argument body; zero duplicate credit.',
-            'Only previously unclaimed three-argument entry has planned credit1 after final batch acceptance.',
+            'Only the previously unclaimed three-argument entry earns credit1; original N734 body earns zero duplicate credit.',
             'Legacy java_method_shoot_0/1 and flip/copy remain historical projections, not source completion bindings.',
-            'Native GUI/MCP, Java differential, affected/wiring and final mirror/full gate required before acceptance.',
-            'ShootSpread, Weapon/VM Turret loops, Runnable behavior and actual clone/copy remain open.',
+            'Local native/Java and affected/wiring verified; final mirror/full gate required before publication.',
+            'ShootSpread is owned separately by N3022; Weapon/VM Turret loops, Runnable behavior and actual clone/copy remain open.',
             'Source-valid int32/float32 field writes and participating completion-aware callback overrides only; host faults are not Java THROW.',
             'Throwable identity skeleton only; full Throwable/catch/finally remain open.'])
     return symbols, schema, ledger
@@ -119,7 +119,7 @@ def main():
             if entry.get('canonical_module') in ('registry', 'slice_ledger', 'state_schema'):
                 source_ssot.write_registered_json(GODOT, name, source_ssot.build_extension_shard(GODOT, name))
         for path, (original, root) in originals.items():preserve_json(path, original, root)
-    print(json.dumps({'N3021': 'verified' if args.verify else 'registered', 'status': 'in-progress', 'credit': 0}))
+    print(json.dumps({'N3021': 'verified' if args.verify else 'registered', 'status': 'done', 'credit': 1}))
 
 
 if __name__ == '__main__':

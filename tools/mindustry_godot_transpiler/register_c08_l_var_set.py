@@ -36,7 +36,7 @@ def records():
         godot_owner="LVar.java_method_set_14", godot_symbol=KEY,
         generated_owner="LVar.java_method_set_14", generated_return_type="Variant", generated_static=False,
         source_params=[{"name": "other", "type": "LVar", "nullable": True}],
-        source_method_credit=0, planned_source_method_credit=1,
+        source_method_credit=1, planned_source_method_credit=1,
         receiver_prerequisite_slice="N3014", receiver_state_schema="source_l_var_receiver",
         generated_completion_contract={"normal": "JavaCompletion.NORMAL_VOID", "abrupt": "JavaCompletion.THROW(same Throwable object)",
             "source_return": "void", "caller_obligation": "Propagate THROW before subsequent source statements; only instrumented callers are accepted.",
@@ -44,11 +44,11 @@ def records():
         generated_adapter_temporaries={"_java_other_completion": "Checked first dereference result; no persistent source state.",
             "_java_other_script": "Host binding validation walks real Script ancestry; no fake marker or gameplay state."},
         tests=["test_c08_l_var_set"], runtime_proof="/root/C08LVarSetProof.get_proof_state", rule=rule)
-    ledger = dict(status="in-progress", java_source=JAVA, java_class="mindustry.logic.LVar",
+    ledger = dict(status="done", java_source=JAVA, java_class="mindustry.logic.LVar",
         java_method="LVar.set(LVar other)", godot_owner="LVar.java_method_set_14",
-        source_method_credit=0, planned_source_method_credit=1, exact_exprs=exact,
+        source_method_credit=1, planned_source_method_credit=1, exact_exprs=exact,
         source_symbols=[KEY], tests=["test_c08_l_var_set"], runtime_proof=symbol["runtime_proof"], rule=rule,
-        deferred_exprs=["Native GUI/MCP, affected/wiring and final batch gate required before acceptance/credit.",
+        deferred_exprs=["Local source proof verified; final batch mirror/full gate remains required before publication.",
             "SetI.run/SelectI.run and LExecutor live callers not implemented by this leaf binding.",
             "Full Throwable messages/causes/stack traces/suppression and Java catch/finally remain open.",
             "Host malformed argument-array/type assertions are binding preconditions, not source Java exceptions."])
@@ -83,7 +83,7 @@ def main():
                 source_ssot.write_registered_json(GODOT, name, source_ssot.build_extension_shard(GODOT, name))
         for path, (original, root) in originals.items():
             preserve_json(path, original, root)
-    print(json.dumps({"N3018": "verified" if args.verify else "registered", "status": "in-progress", "credit": 0}))
+    print(json.dumps({"N3018": "verified" if args.verify else "registered", "status": "done", "credit": 1}))
 
 
 if __name__ == "__main__":

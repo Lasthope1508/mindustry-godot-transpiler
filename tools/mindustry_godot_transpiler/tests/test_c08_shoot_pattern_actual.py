@@ -25,7 +25,7 @@ class C08ShootPatternActualTests(unittest.TestCase):
     def test_actual_overloads_have_registered_source_ownership(self):
         ledger = json.loads((PROJECT / 'src/generated/source_slice_ledger.json').read_text(encoding='utf8'))['slices']
         self.assertIn('N3021', ledger)
-        self.assertEqual(ledger['N3021']['source_method_credit'], 0)
+        self.assertEqual(ledger['N3021']['source_method_credit'], 1)
         self.assertEqual(ledger['N3021']['integration_of'], 'N734')
         self.assertEqual(ledger['N3021']['planned_source_method_credit'], 1)
 

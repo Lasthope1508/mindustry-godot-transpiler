@@ -91,7 +91,7 @@ class GeneratedInheritedBindingTests(unittest.TestCase):
             self.assertEqual(symbols['source_shoot_spread_actual.'+suffix]['generated_binding'],binding_record(index)['generated_binding'])
         selected=registry();selected['symbols'].pop('circle');selected['symbols'].pop('shoot');selected['symbols'].update(symbols)
         self.assertEqual(validate_generated_bindings(PROJECT,selected),{'errors':[],'validated_methods':3})
-        self.assertEqual(ledger['source_method_credit'],0)
+        self.assertEqual(ledger['source_method_credit'],2)
         self.assertEqual(ledger['planned_source_method_credit'],2)
 
     def test_dependency_container_fields_and_dispatch_cannot_be_forged(self):

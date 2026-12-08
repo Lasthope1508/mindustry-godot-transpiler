@@ -37,7 +37,7 @@ class GeneratedPatternBindingTests(unittest.TestCase):
         for index, suffix in enumerate(['shoot3', 'shoot2']):
             self.assertEqual(symbols['source_shoot_pattern_actual.' + suffix]['generated_binding'],
                              binding_record(index)['generated_binding'])
-        self.assertEqual(ledger['source_method_credit'], 0)
+        self.assertEqual(ledger['source_method_credit'], 1)
         self.assertEqual(ledger['planned_source_method_credit'], 1)
         self.assertEqual(ledger['integration_of'], 'N734')
         self.assertEqual(validate_generated_bindings(PROJECT, {'symbols': symbols}),
