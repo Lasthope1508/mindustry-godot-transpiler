@@ -475,6 +475,19 @@ static func source_unlockable_content_is_banned_state() -> Dictionary:
 static func source_unlockable_content_is_on_planet_state(planet_present: bool, planet_is_sun: bool, shown_planets_empty: bool, shown_planets_contains_planet: bool) -> Dictionary:
 	return {"is_on_planet": not planet_present or planet_is_sun or shown_planets_empty or shown_planets_contains_planet}
 
+# UnlockableContent.getLogicId() (N2613, UnlockableContent.java:136-137):
+#     public int getLogicId(){
+#         return logicVars.lookupLogicId(this);
+#     }
+# The logicVars lookup is precomputed: the
+# frame carries the resolved logic id and the
+# GD function is the identity on it. Between
+# isOnPlanet (132) and displayDescription
+# (140) in Java order. This function ports
+# ONLY getLogicId.
+static func source_unlockable_content_get_logic_id_state(logic_id: int) -> Dictionary:
+	return {"logic_id": logic_id}
+
 # UnlockableContent.displayDescription() (N2607, UnlockableContent.java:140-142):
 #     public String displayDescription(){
 #         return minfo.mod == null ? description : description + "\n" + Core.bundle.format("mod.display", minfo.mod.meta.displayName);
@@ -1047,6 +1060,20 @@ static func source_planet_is_landable_state(sectors_size: int) -> Dictionary:
 # coincident positions give Vector3.ZERO.
 static func source_planet_get_light_normal_state(solar_system_position: Vector3, position: Vector3) -> Dictionary:
 	return {"light_normal": (solar_system_position - position).normalized()}
+
+# Planet.getSector(Ptile) (N2613, Planet.java:494-495):
+#     public Sector getSector(Ptile tile){
+#         return sectors.get(tile.id);
+#     }
+# A pure Seq index read: the frame carries
+# the sectors Seq contents as sector id ints
+# (the C8-25 F19 design) and tile.id as the
+# index. This ports ONLY the Ptile overload
+# -- getSector(Ray) is a different method.
+# Between getLightNormal (345) and visible
+# (529) in Java order.
+static func source_planet_get_sector_state(sectors: Array, tile_id: int) -> Dictionary:
+	return {"sector": sectors[tile_id]}
 
 # Planet.visible() (N2586, Planet.java:529-531):
 #     public boolean visible(){

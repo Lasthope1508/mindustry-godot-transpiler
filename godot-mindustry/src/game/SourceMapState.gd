@@ -1,6 +1,20 @@
 extends RefCounted
 class_name SourceMapState
 
+# Map.getHightScore() (N2613, Map.java:66-67):
+#     public int getHightScore(){
+#         return Core.settings.getInt("hiscore" + file.nameWithoutExtension() + tags.get("steamid", ""), 0);
+#     }
+# The settings read is precomputed: the frame
+# carries the built key ("hiscore" + the file
+# name without extension + the steamid tag)
+# and the resolved getInt value with its 0
+# default applied. The upstream "Hight"
+# spelling is kept verbatim. Before name()
+# (128) in Java order.
+static func source_map_get_hight_score_state(settings_key: String, value: int) -> Dictionary:
+	return {"hight_score": value}
+
 # Map.name() (N2589, Map.java:128-130):
 #     public String name(){
 #         return tag("name");

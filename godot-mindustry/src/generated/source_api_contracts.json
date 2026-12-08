@@ -90951,6 +90951,583 @@
       ],
       "runtime_proof": "/root/C08NetServerInvalidProof",
       "rule": "Source-backed NetServer.invalid(float) state from NetServer.java."
+    },
+    "SourceGenerateFilterState.source_generate_filter_simple_name_state": {
+      "status": "active",
+      "source_slice": "N2613",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.simpleName()",
+      "params": [
+        {
+          "name": "class_name_value",
+          "type": "String",
+          "schema": "source_generate_filter_simple_name_state_input.class_name_value"
+        },
+        {
+          "name": "is_anonymous",
+          "type": "bool",
+          "schema": "source_generate_filter_simple_name_state_input.is_anonymous"
+        },
+        {
+          "name": "superclass_name",
+          "type": "String",
+          "schema": "source_generate_filter_simple_name_state_input.superclass_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "simple_name"
+      ],
+      "tests": [
+        "test_c08_generate_filter_simple_name_registration",
+        "test_all_c08_generate_filter_simple_name_input_evidence_is_exact",
+        "test_generate_filter_simple_name_state",
+        "test_reference_graph_and_actual_c08_generate_filter_simple_name"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterSimpleNameProof",
+      "rule": "Source-backed GenerateFilter.simpleName() state from GenerateFilter.java."
+    },
+    "SourceGenerateFilterState.source_generate_filter_name_state": {
+      "status": "active",
+      "source_slice": "N2613",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.name()",
+      "params": [
+        {
+          "name": "simple_name",
+          "type": "String",
+          "schema": "source_generate_filter_name_state_input.simple_name"
+        },
+        {
+          "name": "localized",
+          "type": "String",
+          "schema": "source_generate_filter_name_state_input.localized"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "name"
+      ],
+      "tests": [
+        "test_c08_generate_filter_name_registration",
+        "test_all_c08_generate_filter_name_input_evidence_is_exact",
+        "test_generate_filter_name_state",
+        "test_reference_graph_and_actual_c08_generate_filter_name"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterNameProof",
+      "rule": "Source-backed GenerateFilter.name() state from GenerateFilter.java."
+    },
+    "SourceWorldState.source_world_filter_context_state": {
+      "status": "active",
+      "source_slice": "N2613",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.filterContext(Map)",
+      "params": [
+        {
+          "name": "map_id",
+          "type": "int",
+          "schema": "source_world_filter_context_state_input.map_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "context"
+      ],
+      "tests": [
+        "test_c08_world_filter_context_registration",
+        "test_all_c08_world_filter_context_input_evidence_is_exact",
+        "test_world_filter_context_state",
+        "test_reference_graph_and_actual_c08_world_filter_context"
+      ],
+      "runtime_proof": "/root/C08WorldFilterContextProof",
+      "rule": "Source-backed World.filterContext(Map) state from World.java."
+    },
+    "SourceWorldState.source_world_make_sector_context_state": {
+      "status": "active",
+      "source_slice": "N2613",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.makeSectorContext(Sector)",
+      "params": [
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_world_make_sector_context_state_input.sector_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "context"
+      ],
+      "tests": [
+        "test_c08_world_make_sector_context_registration",
+        "test_all_c08_world_make_sector_context_input_evidence_is_exact",
+        "test_world_make_sector_context_state",
+        "test_reference_graph_and_actual_c08_world_make_sector_context"
+      ],
+      "runtime_proof": "/root/C08WorldMakeSectorContextProof",
+      "rule": "Source-backed World.makeSectorContext(Sector) state from World.java."
+    },
+    "SourceTechTreeState.source_tech_tree_context_state": {
+      "status": "active",
+      "source_slice": "N2613",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "source_method": "TechTree.context()",
+      "params": [
+        {
+          "name": "context_present",
+          "type": "bool",
+          "schema": "source_tech_tree_context_state_input.context_present"
+        },
+        {
+          "name": "context_node",
+          "type": "Dictionary",
+          "schema": "source_tech_tree_context_state_input.context_node"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "context"
+      ],
+      "tests": [
+        "test_c08_tech_tree_context_registration",
+        "test_all_c08_tech_tree_context_input_evidence_is_exact",
+        "test_tech_tree_context_state",
+        "test_reference_graph_and_actual_c08_tech_tree_context"
+      ],
+      "runtime_proof": "/root/C08TechTreeContextProof",
+      "rule": "Source-backed TechTree.context() state from TechTree.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_get_logic_id_state": {
+      "status": "active",
+      "source_slice": "N2613",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.getLogicId()",
+      "params": [
+        {
+          "name": "logic_id",
+          "type": "int",
+          "schema": "source_unlockable_content_get_logic_id_state_input.logic_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "logic_id"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_get_logic_id_registration",
+        "test_all_c08_unlockable_content_get_logic_id_input_evidence_is_exact",
+        "test_unlockable_content_get_logic_id_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_get_logic_id"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentGetLogicIdProof",
+      "rule": "Source-backed UnlockableContent.getLogicId() state from UnlockableContent.java."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_get_sector_state": {
+      "status": "active",
+      "source_slice": "N2613",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.getSector(Ptile)",
+      "params": [
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_planet_get_sector_state_input.sectors"
+        },
+        {
+          "name": "tile_id",
+          "type": "int",
+          "schema": "source_planet_get_sector_state_input.tile_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "sector"
+      ],
+      "tests": [
+        "test_c08_planet_get_sector_registration",
+        "test_all_c08_planet_get_sector_input_evidence_is_exact",
+        "test_planet_get_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorProof",
+      "rule": "Source-backed Planet.getSector(Ptile) state from Planet.java."
+    },
+    "SourceUIState.source_ui_get_icon_state": {
+      "status": "active",
+      "source_slice": "N2613",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.getIcon(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_ui_get_icon_state_input.name"
+        },
+        {
+          "name": "icon_present",
+          "type": "bool",
+          "schema": "source_ui_get_icon_state_input.icon_present"
+        },
+        {
+          "name": "icon",
+          "type": "String",
+          "schema": "source_ui_get_icon_state_input.icon"
+        },
+        {
+          "name": "atlas_drawable",
+          "type": "String",
+          "schema": "source_ui_get_icon_state_input.atlas_drawable"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_ui_get_icon_registration",
+        "test_all_c08_ui_get_icon_input_evidence_is_exact",
+        "test_ui_get_icon_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon"
+      ],
+      "runtime_proof": "/root/C08UIGetIconProof",
+      "rule": "Source-backed UI.getIcon(String) state from UI.java."
+    },
+    "SourceUIState.source_ui_get_icon_string_state": {
+      "status": "active",
+      "source_slice": "N2613",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.getIcon(String, String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_ui_get_icon_string_state_input.name"
+        },
+        {
+          "name": "def",
+          "type": "String",
+          "schema": "source_ui_get_icon_string_state_input.def"
+        },
+        {
+          "name": "icon_present",
+          "type": "bool",
+          "schema": "source_ui_get_icon_string_state_input.icon_present"
+        },
+        {
+          "name": "icon",
+          "type": "String",
+          "schema": "source_ui_get_icon_string_state_input.icon"
+        },
+        {
+          "name": "fallback_icon",
+          "type": "String",
+          "schema": "source_ui_get_icon_string_state_input.fallback_icon"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_ui_get_icon_string_registration",
+        "test_all_c08_ui_get_icon_string_input_evidence_is_exact",
+        "test_ui_get_icon_string_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon_string"
+      ],
+      "runtime_proof": "/root/C08UIGetIconStringProof",
+      "rule": "Source-backed UI.getIcon(String, String) state from UI.java."
+    },
+    "SourceGenerateFilterState.source_mirror_filter_left_state": {
+      "status": "active",
+      "source_slice": "N2613",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "source_method": "MirrorFilter.left(Vec2, Vec2, Vec2)",
+      "params": [
+        {
+          "name": "ax",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.ax"
+        },
+        {
+          "name": "ay",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.ay"
+        },
+        {
+          "name": "bx",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.bx"
+        },
+        {
+          "name": "by",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.by"
+        },
+        {
+          "name": "cx",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.cx"
+        },
+        {
+          "name": "cy",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.cy"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "left"
+      ],
+      "tests": [
+        "test_c08_mirror_filter_left_registration",
+        "test_all_c08_mirror_filter_left_input_evidence_is_exact",
+        "test_mirror_filter_left_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_left"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterLeftProof",
+      "rule": "Source-backed MirrorFilter.left(Vec2, Vec2, Vec2) state from MirrorFilter.java."
+    },
+    "SourceMapState.source_map_get_hight_score_state": {
+      "status": "active",
+      "source_slice": "N2613",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.getHightScore()",
+      "params": [
+        {
+          "name": "settings_key",
+          "type": "String",
+          "schema": "source_map_get_hight_score_state_input.settings_key"
+        },
+        {
+          "name": "value",
+          "type": "int",
+          "schema": "source_map_get_hight_score_state_input.value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "hight_score"
+      ],
+      "tests": [
+        "test_c08_map_get_hight_score_registration",
+        "test_all_c08_map_get_hight_score_input_evidence_is_exact",
+        "test_map_get_hight_score_state",
+        "test_reference_graph_and_actual_c08_map_get_hight_score"
+      ],
+      "runtime_proof": "/root/C08MapGetHightScoreProof",
+      "rule": "Source-backed Map.getHightScore() state from Map.java."
+    },
+    "SourceGenerateFilterState.source_generate_filter_simple_name_state; SourceGenerateFilterState.source_generate_filter_name_state; SourceWorldState.source_world_filter_context_state; SourceWorldState.source_world_make_sector_context_state; SourceTechTreeState.source_tech_tree_context_state; SourceContentRegistryRuntimeState.source_unlockable_content_get_logic_id_state; SourceContentRegistryRuntimeState.source_planet_get_sector_state; SourceUIState.source_ui_get_icon_state; SourceUIState.source_ui_get_icon_string_state; SourceGenerateFilterState.source_mirror_filter_left_state; SourceMapState.source_map_get_hight_score_state": {
+      "status": "active",
+      "source_slice": "N2613",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java; core/src/mindustry/core/World.java; core/src/mindustry/content/TechTree.java; core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/type/Planet.java; core/src/mindustry/core/UI.java; core/src/mindustry/maps/filters/MirrorFilter.java; core/src/mindustry/maps/Map.java",
+      "source_method": "GenerateFilter.simpleName(); GenerateFilter.name(); World.filterContext(Map); World.makeSectorContext(Sector); TechTree.context(); UnlockableContent.getLogicId(); Planet.getSector(Ptile); UI.getIcon(String); UI.getIcon(String, String); MirrorFilter.left(Vec2, Vec2, Vec2); Map.getHightScore()",
+      "params": [
+        {
+          "name": "class_name_value",
+          "type": "String",
+          "schema": "source_generate_filter_simple_name_state_input.class_name_value"
+        },
+        {
+          "name": "is_anonymous",
+          "type": "bool",
+          "schema": "source_generate_filter_simple_name_state_input.is_anonymous"
+        },
+        {
+          "name": "superclass_name",
+          "type": "String",
+          "schema": "source_generate_filter_simple_name_state_input.superclass_name"
+        },
+        {
+          "name": "simple_name",
+          "type": "String",
+          "schema": "source_generate_filter_name_state_input.simple_name"
+        },
+        {
+          "name": "localized",
+          "type": "String",
+          "schema": "source_generate_filter_name_state_input.localized"
+        },
+        {
+          "name": "map_id",
+          "type": "int",
+          "schema": "source_world_filter_context_state_input.map_id"
+        },
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_world_make_sector_context_state_input.sector_id"
+        },
+        {
+          "name": "context_present",
+          "type": "bool",
+          "schema": "source_tech_tree_context_state_input.context_present"
+        },
+        {
+          "name": "context_node",
+          "type": "Dictionary",
+          "schema": "source_tech_tree_context_state_input.context_node"
+        },
+        {
+          "name": "logic_id",
+          "type": "int",
+          "schema": "source_unlockable_content_get_logic_id_state_input.logic_id"
+        },
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_planet_get_sector_state_input.sectors"
+        },
+        {
+          "name": "tile_id",
+          "type": "int",
+          "schema": "source_planet_get_sector_state_input.tile_id"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_ui_get_icon_state_input.name"
+        },
+        {
+          "name": "icon_present",
+          "type": "bool",
+          "schema": "source_ui_get_icon_state_input.icon_present"
+        },
+        {
+          "name": "icon",
+          "type": "String",
+          "schema": "source_ui_get_icon_state_input.icon"
+        },
+        {
+          "name": "atlas_drawable",
+          "type": "String",
+          "schema": "source_ui_get_icon_state_input.atlas_drawable"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_ui_get_icon_string_state_input.name"
+        },
+        {
+          "name": "def",
+          "type": "String",
+          "schema": "source_ui_get_icon_string_state_input.def"
+        },
+        {
+          "name": "icon_present",
+          "type": "bool",
+          "schema": "source_ui_get_icon_string_state_input.icon_present"
+        },
+        {
+          "name": "icon",
+          "type": "String",
+          "schema": "source_ui_get_icon_string_state_input.icon"
+        },
+        {
+          "name": "fallback_icon",
+          "type": "String",
+          "schema": "source_ui_get_icon_string_state_input.fallback_icon"
+        },
+        {
+          "name": "ax",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.ax"
+        },
+        {
+          "name": "ay",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.ay"
+        },
+        {
+          "name": "bx",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.bx"
+        },
+        {
+          "name": "by",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.by"
+        },
+        {
+          "name": "cx",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.cx"
+        },
+        {
+          "name": "cy",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.cy"
+        },
+        {
+          "name": "settings_key",
+          "type": "String",
+          "schema": "source_map_get_hight_score_state_input.settings_key"
+        },
+        {
+          "name": "value",
+          "type": "int",
+          "schema": "source_map_get_hight_score_state_input.value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "simple_name",
+        "name",
+        "context",
+        "logic_id",
+        "sector",
+        "icon",
+        "left",
+        "hight_score"
+      ],
+      "tests": [
+        "test_c08_generate_filter_simple_name_registration",
+        "test_all_c08_generate_filter_simple_name_input_evidence_is_exact",
+        "test_generate_filter_simple_name_state",
+        "test_reference_graph_and_actual_c08_generate_filter_simple_name",
+        "test_c08_generate_filter_name_registration",
+        "test_all_c08_generate_filter_name_input_evidence_is_exact",
+        "test_generate_filter_name_state",
+        "test_reference_graph_and_actual_c08_generate_filter_name",
+        "test_c08_world_filter_context_registration",
+        "test_all_c08_world_filter_context_input_evidence_is_exact",
+        "test_world_filter_context_state",
+        "test_reference_graph_and_actual_c08_world_filter_context",
+        "test_c08_world_make_sector_context_registration",
+        "test_all_c08_world_make_sector_context_input_evidence_is_exact",
+        "test_world_make_sector_context_state",
+        "test_reference_graph_and_actual_c08_world_make_sector_context",
+        "test_c08_tech_tree_context_registration",
+        "test_all_c08_tech_tree_context_input_evidence_is_exact",
+        "test_tech_tree_context_state",
+        "test_reference_graph_and_actual_c08_tech_tree_context",
+        "test_c08_unlockable_content_get_logic_id_registration",
+        "test_all_c08_unlockable_content_get_logic_id_input_evidence_is_exact",
+        "test_unlockable_content_get_logic_id_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_get_logic_id",
+        "test_c08_planet_get_sector_registration",
+        "test_all_c08_planet_get_sector_input_evidence_is_exact",
+        "test_planet_get_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector",
+        "test_c08_ui_get_icon_registration",
+        "test_all_c08_ui_get_icon_input_evidence_is_exact",
+        "test_ui_get_icon_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon",
+        "test_c08_ui_get_icon_string_registration",
+        "test_all_c08_ui_get_icon_string_input_evidence_is_exact",
+        "test_ui_get_icon_string_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon_string",
+        "test_c08_mirror_filter_left_registration",
+        "test_all_c08_mirror_filter_left_input_evidence_is_exact",
+        "test_mirror_filter_left_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_left",
+        "test_c08_map_get_hight_score_registration",
+        "test_all_c08_map_get_hight_score_input_evidence_is_exact",
+        "test_map_get_hight_score_state",
+        "test_reference_graph_and_actual_c08_map_get_hight_score"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterSimpleNameProof; /root/C08GenerateFilterNameProof; /root/C08WorldFilterContextProof; /root/C08WorldMakeSectorContextProof; /root/C08TechTreeContextProof; /root/C08UnlockableContentGetLogicIdProof; /root/C08PlanetGetSectorProof; /root/C08UIGetIconProof; /root/C08UIGetIconStringProof; /root/C08MirrorFilterLeftProof; /root/C08MapGetHightScoreProof",
+      "rule": "Source-backed GenerateFilter.simpleName()/name() + World.filterContext(Map)/makeSectorContext(Sector) + TechTree.context() + UnlockableContent.getLogicId() + Planet.getSector(Ptile) + UI.getIcon(String)/getIcon(String, String) + MirrorFilter.left(Vec2, Vec2, Vec2) + Map.getHightScore() state from GenerateFilter.java, World.java, TechTree.java, UnlockableContent.java, Planet.java, UI.java, MirrorFilter.java and Map.java (N2613 bundled)."
     }
   },
   "policy": {

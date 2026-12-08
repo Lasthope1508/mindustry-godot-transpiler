@@ -275717,6 +275717,604 @@
       },
       "runtime_proof": "/root/C08NetServerInvalidProof",
       "rule": "Source-backed NetServer.invalid(float) state from NetServer.java."
+    },
+    "source_generate_filter_simple_name_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_simple_name_state",
+      "source_slice": "N2613",
+      "keys": {
+        "class_name_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return c.getSimpleName().toLowerCase().replace(\"filter\", \"\");",
+          "rule": "The simple name of the runtime class the frame read (GenerateFilter.java:76-79): getClass().getSimpleName() of the receiver, precomputed because GD has no Java reflection.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_simple_name_state"
+          ]
+        },
+        "is_anonymous": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return c.getSimpleName().toLowerCase().replace(\"filter\", \"\");",
+          "rule": "Whether the runtime class is anonymous (GenerateFilter.java:78): when true, the superclass simple name replaces the class name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_simple_name_state"
+          ]
+        },
+        "superclass_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return c.getSimpleName().toLowerCase().replace(\"filter\", \"\");",
+          "rule": "The simple name of the superclass the frame read (GenerateFilter.java:78): used only when the runtime class is anonymous.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_simple_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterSimpleNameProof",
+      "rule": "Source-backed GenerateFilter.simpleName() state from GenerateFilter.java."
+    },
+    "source_generate_filter_simple_name_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_simple_name_state",
+      "source_slice": "N2613",
+      "keys": {
+        "simple_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return c.getSimpleName().toLowerCase().replace(\"filter\", \"\");",
+          "rule": "The filter simple name (GenerateFilter.java:79): the class simple name lowercased with every \"filter\" occurrence removed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_simple_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterSimpleNameProof",
+      "rule": "Source-backed GenerateFilter.simpleName() state from GenerateFilter.java."
+    },
+    "source_generate_filter_name_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_name_state",
+      "source_slice": "N2613",
+      "keys": {
+        "simple_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Core.bundle.get(\"filter.\" + simpleName());",
+          "rule": "The simpleName() value of the receiver (GenerateFilter.java:83): the bundle key is \"filter.\" + this name; simpleName() itself is ported in the same N2613 bundle.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_name_state"
+          ]
+        },
+        "localized": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Core.bundle.get(\"filter.\" + simpleName());",
+          "rule": "The Core.bundle value for the key \"filter.\" + simple_name the frame resolved (GenerateFilter.java:83): the localized display name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterNameProof",
+      "rule": "Source-backed GenerateFilter.name() state from GenerateFilter.java."
+    },
+    "source_generate_filter_name_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_name_state",
+      "source_slice": "N2613",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Core.bundle.get(\"filter.\" + simpleName());",
+          "rule": "The localized filter display name (GenerateFilter.java:84, `return Core.bundle.get(\"filter.\" + simpleName());`).",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterNameProof",
+      "rule": "Source-backed GenerateFilter.name() state from GenerateFilter.java."
+    },
+    "source_world_filter_context_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_filter_context_state",
+      "source_slice": "N2613",
+      "keys": {
+        "map_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return new FilterContext(map);",
+          "rule": "The id of the Map argument the frame read (World.java:337-338): a Map is represented by its id int; the live Map is never carried into the frame.",
+          "used_by": [
+            "SourceWorldState.source_world_filter_context_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldFilterContextProof",
+      "rule": "Source-backed World.filterContext(Map) state from World.java."
+    },
+    "source_world_filter_context_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_filter_context_state",
+      "source_slice": "N2613",
+      "keys": {
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return new FilterContext(map);",
+          "rule": "The new FilterContext (World.java:338, `return new FilterContext(map);`) as a context dict {\"kind\": \"filter\", \"map\": map_id}: FilterContext extends Context (World.java:634) and adds the map.",
+          "used_by": [
+            "SourceWorldState.source_world_filter_context_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldFilterContextProof",
+      "rule": "Source-backed World.filterContext(Map) state from World.java."
+    },
+    "source_world_make_sector_context_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_make_sector_context_state",
+      "source_slice": "N2613",
+      "keys": {
+        "sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return new Context(sector);",
+          "rule": "The id of the Sector argument the frame read (World.java:581-582): a Sector is represented by its id int (the C8-25 F19 design); the live Sector is never carried into the frame.",
+          "used_by": [
+            "SourceWorldState.source_world_make_sector_context_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldMakeSectorContextProof",
+      "rule": "Source-backed World.makeSectorContext(Sector) state from World.java."
+    },
+    "source_world_make_sector_context_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_make_sector_context_state",
+      "source_slice": "N2613",
+      "keys": {
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return new Context(sector);",
+          "rule": "The new Context (World.java:582, `return new Context(sector);`) as a context dict {\"kind\": \"sector\", \"sector\": sector_id}: the base Context (World.java:585) holding the sector.",
+          "used_by": [
+            "SourceWorldState.source_world_make_sector_context_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldMakeSectorContextProof",
+      "rule": "Source-backed World.makeSectorContext(Sector) state from World.java."
+    },
+    "source_tech_tree_context_state_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_context_state",
+      "source_slice": "N2613",
+      "keys": {
+        "context_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return context;",
+          "rule": "Whether the static TechTree context field is non-null (TechTree.java:74-75): the field is @Nullable, so the frame carries its presence separately from the node value.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_context_state"
+          ]
+        },
+        "context_node": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return context;",
+          "rule": "The TechNode held by the static context field the frame read (TechTree.java:74-75), as a node dict: returned as-is when present.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_context_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeContextProof",
+      "rule": "Source-backed TechTree.context() state from TechTree.java."
+    },
+    "source_tech_tree_context_state_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_context_state",
+      "source_slice": "N2613",
+      "keys": {
+        "context": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return context;",
+          "rule": "The static context TechNode (TechTree.java:75, `return context;`): the node dict when the field is set, else null (TYPE_NIL) -- the @Nullable contract, never a sentinel.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_context_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeContextProof",
+      "rule": "Source-backed TechTree.context() state from TechTree.java."
+    },
+    "source_unlockable_content_get_logic_id_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_get_logic_id_state",
+      "source_slice": "N2613",
+      "keys": {
+        "logic_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return logicVars.lookupLogicId(this);",
+          "rule": "The logicVars.lookupLogicId(this) value the frame resolved (UnlockableContent.java:136-137): the logic id assigned to this content.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_get_logic_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentGetLogicIdProof",
+      "rule": "Source-backed UnlockableContent.getLogicId() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_get_logic_id_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_get_logic_id_state",
+      "source_slice": "N2613",
+      "keys": {
+        "logic_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return logicVars.lookupLogicId(this);",
+          "rule": "The logic id of this content (UnlockableContent.java:137, `return logicVars.lookupLogicId(this);`) -- a real int (TYPE_INT).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_get_logic_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentGetLogicIdProof",
+      "rule": "Source-backed UnlockableContent.getLogicId() state from UnlockableContent.java."
+    },
+    "source_planet_get_sector_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_state",
+      "source_slice": "N2613",
+      "keys": {
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return sectors.get(tile.id);",
+          "rule": "The contents of the Planet sectors Seq the frame read (Planet.java:494-495): sector ids as ints, in Seq order (a Sector is represented by its id int, the C8-25 F19 design).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_state"
+          ]
+        },
+        "tile_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return sectors.get(tile.id);",
+          "rule": "The Ptile.id argument (Planet.java:494): the index into the sectors Seq.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetSectorProof",
+      "rule": "Source-backed Planet.getSector(Ptile) state from Planet.java."
+    },
+    "source_planet_get_sector_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_state",
+      "source_slice": "N2613",
+      "keys": {
+        "sector": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return sectors.get(tile.id);",
+          "rule": "The sector at the tile index (Planet.java:495, `return sectors.get(tile.id);`): the sector id int stored at that index.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetSectorProof",
+      "rule": "Source-backed Planet.getSector(Ptile) state from Planet.java."
+    },
+    "source_ui_get_icon_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_get_icon_state",
+      "source_slice": "N2613",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return Core.atlas.getDrawable(\"error\");",
+          "rule": "The icon name argument (UI.java:278): the key tested against the Icon.icons map.",
+          "used_by": [
+            "SourceUIState.source_ui_get_icon_state"
+          ]
+        },
+        "icon_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return Core.atlas.getDrawable(\"error\");",
+          "rule": "Whether Icon.icons contains the name (UI.java:279): the frame resolved the map membership.",
+          "used_by": [
+            "SourceUIState.source_ui_get_icon_state"
+          ]
+        },
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return Core.atlas.getDrawable(\"error\");",
+          "rule": "The Icon.icons drawable for the name the frame resolved (UI.java:279), as a drawable name: returned when present.",
+          "used_by": [
+            "SourceUIState.source_ui_get_icon_state"
+          ]
+        },
+        "atlas_drawable": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return Core.atlas.getDrawable(\"error\");",
+          "rule": "The Core.atlas.getDrawable(\"error\") result the frame resolved (UI.java:279), as a drawable name: the fallback when the icon is absent.",
+          "used_by": [
+            "SourceUIState.source_ui_get_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIGetIconProof",
+      "rule": "Source-backed UI.getIcon(String) state from UI.java."
+    },
+    "source_ui_get_icon_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_get_icon_state",
+      "source_slice": "N2613",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return Core.atlas.getDrawable(\"error\");",
+          "rule": "The resolved icon drawable name (UI.java:279): the Icon.icons entry when present, else the atlas \"error\" drawable.",
+          "used_by": [
+            "SourceUIState.source_ui_get_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIGetIconProof",
+      "rule": "Source-backed UI.getIcon(String) state from UI.java."
+    },
+    "source_ui_get_icon_string_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_get_icon_string_state",
+      "source_slice": "N2613",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return getIcon(def);",
+          "rule": "The icon name argument (UI.java:283): the key tested against the Icon.icons map.",
+          "used_by": [
+            "SourceUIState.source_ui_get_icon_string_state"
+          ]
+        },
+        "def": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return getIcon(def);",
+          "rule": "The default icon name argument (UI.java:283): the name the fallback getIcon(def) call resolves when the icon is absent.",
+          "used_by": [
+            "SourceUIState.source_ui_get_icon_string_state"
+          ]
+        },
+        "icon_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return getIcon(def);",
+          "rule": "Whether Icon.icons contains the name (UI.java:284): the frame resolved the map membership.",
+          "used_by": [
+            "SourceUIState.source_ui_get_icon_string_state"
+          ]
+        },
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return getIcon(def);",
+          "rule": "The Icon.icons drawable for the name the frame resolved (UI.java:284), as a drawable name: returned when present.",
+          "used_by": [
+            "SourceUIState.source_ui_get_icon_string_state"
+          ]
+        },
+        "fallback_icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return getIcon(def);",
+          "rule": "The getIcon(def) result the frame resolved (UI.java:284), as a drawable name: the fallback when the icon is absent; getIcon(String) itself is ported in this same bundle.",
+          "used_by": [
+            "SourceUIState.source_ui_get_icon_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIGetIconStringProof",
+      "rule": "Source-backed UI.getIcon(String, String) state from UI.java."
+    },
+    "source_ui_get_icon_string_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_get_icon_string_state",
+      "source_slice": "N2613",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return getIcon(def);",
+          "rule": "The resolved icon drawable name (UI.java:284): the Icon.icons entry when present, else the getIcon(def) fallback.",
+          "used_by": [
+            "SourceUIState.source_ui_get_icon_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIGetIconStringProof",
+      "rule": "Source-backed UI.getIcon(String, String) state from UI.java."
+    },
+    "source_mirror_filter_left_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_mirror_filter_left_state",
+      "source_slice": "N2613",
+      "keys": {
+        "ax": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+          "rule": "The a.x component (MirrorFilter.java:92-93): the first point of the half-line test.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_left_state"
+          ]
+        },
+        "ay": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+          "rule": "The a.y component (MirrorFilter.java:92-93).",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_left_state"
+          ]
+        },
+        "bx": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+          "rule": "The b.x component (MirrorFilter.java:92-93): the second point, defining the line direction with a.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_left_state"
+          ]
+        },
+        "by": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+          "rule": "The b.y component (MirrorFilter.java:92-93).",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_left_state"
+          ]
+        },
+        "cx": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+          "rule": "The c.x component (MirrorFilter.java:92-93): the tested point.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_left_state"
+          ]
+        },
+        "cy": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+          "rule": "The c.y component (MirrorFilter.java:92-93).",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_left_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MirrorFilterLeftProof",
+      "rule": "Source-backed MirrorFilter.left(Vec2, Vec2, Vec2) state from MirrorFilter.java."
+    },
+    "source_mirror_filter_left_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_mirror_filter_left_state",
+      "source_slice": "N2613",
+      "keys": {
+        "left": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+          "rule": "Whether c lies strictly left of the directed line a->b (MirrorFilter.java:93): the 2D cross product comparison -- a real bool (TYPE_BOOL), not int 1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_left_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MirrorFilterLeftProof",
+      "rule": "Source-backed MirrorFilter.left(Vec2, Vec2, Vec2) state from MirrorFilter.java."
+    },
+    "source_map_get_hight_score_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_get_hight_score_state",
+      "source_slice": "N2613",
+      "keys": {
+        "settings_key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Core.settings.getInt(\"hiscore\" + file.nameWithoutExtension() + tags.get(\"steamid\", \"\"), 0);",
+          "rule": "The settings key the frame built (Map.java:66-67): \"hiscore\" + the map file name without extension + the \"steamid\" tag (or \"\" when absent).",
+          "used_by": [
+            "SourceMapState.source_map_get_hight_score_state"
+          ]
+        },
+        "value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Core.settings.getInt(\"hiscore\" + file.nameWithoutExtension() + tags.get(\"steamid\", \"\"), 0);",
+          "rule": "The Core.settings.getInt(settings_key, 0) value the frame read (Map.java:67): the stored high score, or the 0 default when the key is absent.",
+          "used_by": [
+            "SourceMapState.source_map_get_hight_score_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapGetHightScoreProof",
+      "rule": "Source-backed Map.getHightScore() state from Map.java."
+    },
+    "source_map_get_hight_score_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_get_hight_score_state",
+      "source_slice": "N2613",
+      "keys": {
+        "hight_score": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Core.settings.getInt(\"hiscore\" + file.nameWithoutExtension() + tags.get(\"steamid\", \"\"), 0);",
+          "rule": "The stored high score (Map.java:67) -- a real int (TYPE_INT). The result key keeps the upstream method spelling stem \"hight\".",
+          "used_by": [
+            "SourceMapState.source_map_get_hight_score_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapGetHightScoreProof",
+      "rule": "Source-backed Map.getHightScore() state from Map.java."
     }
   },
   "version": 1

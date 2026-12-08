@@ -246,3 +246,33 @@ static func source_world_pack_array_state(x: int, y: int, tiles_width: int) -> D
 # slice.
 static func source_world_is_generating_state(generating: bool) -> Dictionary:
 	return {"is_generating": generating}
+
+# World.filterContext(Map) (N2613, World.java:337-338):
+#     public Context filterContext(Map map){
+#         return new FilterContext(map);
+#     }
+# A pure factory: the frame carries the Map as
+# its id int and the GD function builds the
+# context dict model this slice defines --
+# {"kind": "filter", "map": id} for a
+# FilterContext (World.java:634, extends
+# Context and adds the map). The methods ON a
+# context are separate slices. After
+# isGenerating (248) in Java order.
+static func source_world_filter_context_state(map_id: int) -> Dictionary:
+	return {"context": {"kind": "filter", "map": map_id}}
+
+# World.makeSectorContext(Sector) (N2613, World.java:581-582):
+#     public WorldContext makeSectorContext(Sector sector){
+#         return new Context(sector);
+#     }
+# A pure factory: the declared return type is
+# the WorldContext interface but the body
+# builds the base Context (World.java:585) --
+# the dict model is {"kind": "sector",
+# "sector": id}, NOT the filter kind. The
+# frame carries the Sector as its id int (the
+# C8-25 F19 design). After filterContext
+# (337) in Java order.
+static func source_world_make_sector_context_state(sector_id: int) -> Dictionary:
+	return {"context": {"kind": "sector", "sector": sector_id}}

@@ -203626,6 +203626,646 @@
         "test_reference_graph_and_actual_c08_net_server_invalid"
       ],
       "runtime_proof": "/root/C08NetServerInvalidProof"
+    },
+    "source_generate_filter_simple_name_state_input.is_anonymous": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_simple_name_state",
+      "godot_symbol": "source_generate_filter_simple_name_state_input.is_anonymous",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.simpleName()",
+      "java_expr": "        return c.getSimpleName().toLowerCase().replace(\"filter\", \"\");",
+      "rule": "Whether the runtime class is anonymous (GenerateFilter.java:78): when true, the superclass simple name replaces the class name.",
+      "tests": [
+        "test_c08_generate_filter_simple_name_registration",
+        "test_all_c08_generate_filter_simple_name_input_evidence_is_exact",
+        "test_generate_filter_simple_name_state",
+        "test_reference_graph_and_actual_c08_generate_filter_simple_name"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterSimpleNameProof"
+    },
+    "source_generate_filter_simple_name_state_input.superclass_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_simple_name_state",
+      "godot_symbol": "source_generate_filter_simple_name_state_input.superclass_name",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.simpleName()",
+      "java_expr": "        return c.getSimpleName().toLowerCase().replace(\"filter\", \"\");",
+      "rule": "The simple name of the superclass the frame read (GenerateFilter.java:78): used only when the runtime class is anonymous.",
+      "tests": [
+        "test_c08_generate_filter_simple_name_registration",
+        "test_all_c08_generate_filter_simple_name_input_evidence_is_exact",
+        "test_generate_filter_simple_name_state",
+        "test_reference_graph_and_actual_c08_generate_filter_simple_name"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterSimpleNameProof"
+    },
+    "source_generate_filter_simple_name_state_result.simple_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_simple_name_state",
+      "godot_symbol": "source_generate_filter_simple_name_state_result.simple_name",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.simpleName()",
+      "java_expr": "        return c.getSimpleName().toLowerCase().replace(\"filter\", \"\");",
+      "rule": "The filter simple name (GenerateFilter.java:79): the class simple name lowercased with every \"filter\" occurrence removed.",
+      "tests": [
+        "test_c08_generate_filter_simple_name_registration",
+        "test_all_c08_generate_filter_simple_name_input_evidence_is_exact",
+        "test_generate_filter_simple_name_state",
+        "test_reference_graph_and_actual_c08_generate_filter_simple_name"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterSimpleNameProof"
+    },
+    "source_generate_filter_name_state_input.simple_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_name_state",
+      "godot_symbol": "source_generate_filter_name_state_input.simple_name",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.name()",
+      "java_expr": "        return Core.bundle.get(\"filter.\" + simpleName());",
+      "rule": "The simpleName() value of the receiver (GenerateFilter.java:83): the bundle key is \"filter.\" + this name; simpleName() itself is ported in the same N2613 bundle.",
+      "tests": [
+        "test_c08_generate_filter_name_registration",
+        "test_all_c08_generate_filter_name_input_evidence_is_exact",
+        "test_generate_filter_name_state",
+        "test_reference_graph_and_actual_c08_generate_filter_name"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterNameProof"
+    },
+    "source_generate_filter_name_state_input.localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_name_state",
+      "godot_symbol": "source_generate_filter_name_state_input.localized",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.name()",
+      "java_expr": "        return Core.bundle.get(\"filter.\" + simpleName());",
+      "rule": "The Core.bundle value for the key \"filter.\" + simple_name the frame resolved (GenerateFilter.java:83): the localized display name.",
+      "tests": [
+        "test_c08_generate_filter_name_registration",
+        "test_all_c08_generate_filter_name_input_evidence_is_exact",
+        "test_generate_filter_name_state",
+        "test_reference_graph_and_actual_c08_generate_filter_name"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterNameProof"
+    },
+    "source_generate_filter_name_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_name_state",
+      "godot_symbol": "source_generate_filter_name_state_result.name",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.name()",
+      "java_expr": "        return Core.bundle.get(\"filter.\" + simpleName());",
+      "rule": "The localized filter display name (GenerateFilter.java:84, `return Core.bundle.get(\"filter.\" + simpleName());`).",
+      "tests": [
+        "test_c08_generate_filter_name_registration",
+        "test_all_c08_generate_filter_name_input_evidence_is_exact",
+        "test_generate_filter_name_state",
+        "test_reference_graph_and_actual_c08_generate_filter_name"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterNameProof"
+    },
+    "source_world_filter_context_state_input.map_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_filter_context_state",
+      "godot_symbol": "source_world_filter_context_state_input.map_id",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.filterContext(Map)",
+      "java_expr": "        return new FilterContext(map);",
+      "rule": "The id of the Map argument the frame read (World.java:337-338): a Map is represented by its id int; the live Map is never carried into the frame.",
+      "tests": [
+        "test_c08_world_filter_context_registration",
+        "test_all_c08_world_filter_context_input_evidence_is_exact",
+        "test_world_filter_context_state",
+        "test_reference_graph_and_actual_c08_world_filter_context"
+      ],
+      "runtime_proof": "/root/C08WorldFilterContextProof"
+    },
+    "source_world_filter_context_state_result.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_filter_context_state",
+      "godot_symbol": "source_world_filter_context_state_result.context",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.filterContext(Map)",
+      "java_expr": "        return new FilterContext(map);",
+      "rule": "The new FilterContext (World.java:338, `return new FilterContext(map);`) as a context dict {\"kind\": \"filter\", \"map\": map_id}: FilterContext extends Context (World.java:634) and adds the map.",
+      "tests": [
+        "test_c08_world_filter_context_registration",
+        "test_all_c08_world_filter_context_input_evidence_is_exact",
+        "test_world_filter_context_state",
+        "test_reference_graph_and_actual_c08_world_filter_context"
+      ],
+      "runtime_proof": "/root/C08WorldFilterContextProof"
+    },
+    "source_world_make_sector_context_state_input.sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_make_sector_context_state",
+      "godot_symbol": "source_world_make_sector_context_state_input.sector_id",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.makeSectorContext(Sector)",
+      "java_expr": "        return new Context(sector);",
+      "rule": "The id of the Sector argument the frame read (World.java:581-582): a Sector is represented by its id int (the C8-25 F19 design); the live Sector is never carried into the frame.",
+      "tests": [
+        "test_c08_world_make_sector_context_registration",
+        "test_all_c08_world_make_sector_context_input_evidence_is_exact",
+        "test_world_make_sector_context_state",
+        "test_reference_graph_and_actual_c08_world_make_sector_context"
+      ],
+      "runtime_proof": "/root/C08WorldMakeSectorContextProof"
+    },
+    "source_world_make_sector_context_state_result.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_make_sector_context_state",
+      "godot_symbol": "source_world_make_sector_context_state_result.context",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.makeSectorContext(Sector)",
+      "java_expr": "        return new Context(sector);",
+      "rule": "The new Context (World.java:582, `return new Context(sector);`) as a context dict {\"kind\": \"sector\", \"sector\": sector_id}: the base Context (World.java:585) holding the sector.",
+      "tests": [
+        "test_c08_world_make_sector_context_registration",
+        "test_all_c08_world_make_sector_context_input_evidence_is_exact",
+        "test_world_make_sector_context_state",
+        "test_reference_graph_and_actual_c08_world_make_sector_context"
+      ],
+      "runtime_proof": "/root/C08WorldMakeSectorContextProof"
+    },
+    "source_tech_tree_context_state_input.context_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_context_state",
+      "godot_symbol": "source_tech_tree_context_state_input.context_present",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.context()",
+      "java_expr": "        return context;",
+      "rule": "Whether the static TechTree context field is non-null (TechTree.java:74-75): the field is @Nullable, so the frame carries its presence separately from the node value.",
+      "tests": [
+        "test_c08_tech_tree_context_registration",
+        "test_all_c08_tech_tree_context_input_evidence_is_exact",
+        "test_tech_tree_context_state",
+        "test_reference_graph_and_actual_c08_tech_tree_context"
+      ],
+      "runtime_proof": "/root/C08TechTreeContextProof"
+    },
+    "source_tech_tree_context_state_input.context_node": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_context_state",
+      "godot_symbol": "source_tech_tree_context_state_input.context_node",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.context()",
+      "java_expr": "        return context;",
+      "rule": "The TechNode held by the static context field the frame read (TechTree.java:74-75), as a node dict: returned as-is when present.",
+      "tests": [
+        "test_c08_tech_tree_context_registration",
+        "test_all_c08_tech_tree_context_input_evidence_is_exact",
+        "test_tech_tree_context_state",
+        "test_reference_graph_and_actual_c08_tech_tree_context"
+      ],
+      "runtime_proof": "/root/C08TechTreeContextProof"
+    },
+    "source_tech_tree_context_state_result.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_context_state",
+      "godot_symbol": "source_tech_tree_context_state_result.context",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.context()",
+      "java_expr": "        return context;",
+      "rule": "The static context TechNode (TechTree.java:75, `return context;`): the node dict when the field is set, else null (TYPE_NIL) -- the @Nullable contract, never a sentinel.",
+      "tests": [
+        "test_c08_tech_tree_context_registration",
+        "test_all_c08_tech_tree_context_input_evidence_is_exact",
+        "test_tech_tree_context_state",
+        "test_reference_graph_and_actual_c08_tech_tree_context"
+      ],
+      "runtime_proof": "/root/C08TechTreeContextProof"
+    },
+    "source_unlockable_content_get_logic_id_state_input.logic_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_get_logic_id_state",
+      "godot_symbol": "source_unlockable_content_get_logic_id_state_input.logic_id",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.getLogicId()",
+      "java_expr": "        return logicVars.lookupLogicId(this);",
+      "rule": "The logicVars.lookupLogicId(this) value the frame resolved (UnlockableContent.java:136-137): the logic id assigned to this content.",
+      "tests": [
+        "test_c08_unlockable_content_get_logic_id_registration",
+        "test_all_c08_unlockable_content_get_logic_id_input_evidence_is_exact",
+        "test_unlockable_content_get_logic_id_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_get_logic_id"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentGetLogicIdProof"
+    },
+    "source_unlockable_content_get_logic_id_state_result.logic_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_get_logic_id_state",
+      "godot_symbol": "source_unlockable_content_get_logic_id_state_result.logic_id",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.getLogicId()",
+      "java_expr": "        return logicVars.lookupLogicId(this);",
+      "rule": "The logic id of this content (UnlockableContent.java:137, `return logicVars.lookupLogicId(this);`) -- a real int (TYPE_INT).",
+      "tests": [
+        "test_c08_unlockable_content_get_logic_id_registration",
+        "test_all_c08_unlockable_content_get_logic_id_input_evidence_is_exact",
+        "test_unlockable_content_get_logic_id_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_get_logic_id"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentGetLogicIdProof"
+    },
+    "source_planet_get_sector_state_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_state",
+      "godot_symbol": "source_planet_get_sector_state_input.sectors",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ptile)",
+      "java_expr": "        return sectors.get(tile.id);",
+      "rule": "The contents of the Planet sectors Seq the frame read (Planet.java:494-495): sector ids as ints, in Seq order (a Sector is represented by its id int, the C8-25 F19 design).",
+      "tests": [
+        "test_c08_planet_get_sector_registration",
+        "test_all_c08_planet_get_sector_input_evidence_is_exact",
+        "test_planet_get_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorProof"
+    },
+    "source_planet_get_sector_state_input.tile_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_state",
+      "godot_symbol": "source_planet_get_sector_state_input.tile_id",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ptile)",
+      "java_expr": "        return sectors.get(tile.id);",
+      "rule": "The Ptile.id argument (Planet.java:494): the index into the sectors Seq.",
+      "tests": [
+        "test_c08_planet_get_sector_registration",
+        "test_all_c08_planet_get_sector_input_evidence_is_exact",
+        "test_planet_get_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorProof"
+    },
+    "source_planet_get_sector_state_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_state",
+      "godot_symbol": "source_planet_get_sector_state_result.sector",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ptile)",
+      "java_expr": "        return sectors.get(tile.id);",
+      "rule": "The sector at the tile index (Planet.java:495, `return sectors.get(tile.id);`): the sector id int stored at that index.",
+      "tests": [
+        "test_c08_planet_get_sector_registration",
+        "test_all_c08_planet_get_sector_input_evidence_is_exact",
+        "test_planet_get_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorProof"
+    },
+    "source_ui_get_icon_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_get_icon_state",
+      "godot_symbol": "source_ui_get_icon_state_input.name",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.getIcon(String)",
+      "java_expr": "        return Core.atlas.getDrawable(\"error\");",
+      "rule": "The icon name argument (UI.java:278): the key tested against the Icon.icons map.",
+      "tests": [
+        "test_c08_ui_get_icon_registration",
+        "test_all_c08_ui_get_icon_input_evidence_is_exact",
+        "test_ui_get_icon_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon"
+      ],
+      "runtime_proof": "/root/C08UIGetIconProof"
+    },
+    "source_ui_get_icon_state_input.icon_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_get_icon_state",
+      "godot_symbol": "source_ui_get_icon_state_input.icon_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.getIcon(String)",
+      "java_expr": "        return Core.atlas.getDrawable(\"error\");",
+      "rule": "Whether Icon.icons contains the name (UI.java:279): the frame resolved the map membership.",
+      "tests": [
+        "test_c08_ui_get_icon_registration",
+        "test_all_c08_ui_get_icon_input_evidence_is_exact",
+        "test_ui_get_icon_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon"
+      ],
+      "runtime_proof": "/root/C08UIGetIconProof"
+    },
+    "source_ui_get_icon_state_input.icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_get_icon_state",
+      "godot_symbol": "source_ui_get_icon_state_input.icon",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.getIcon(String)",
+      "java_expr": "        return Core.atlas.getDrawable(\"error\");",
+      "rule": "The Icon.icons drawable for the name the frame resolved (UI.java:279), as a drawable name: returned when present.",
+      "tests": [
+        "test_c08_ui_get_icon_registration",
+        "test_all_c08_ui_get_icon_input_evidence_is_exact",
+        "test_ui_get_icon_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon"
+      ],
+      "runtime_proof": "/root/C08UIGetIconProof"
+    },
+    "source_ui_get_icon_state_input.atlas_drawable": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_get_icon_state",
+      "godot_symbol": "source_ui_get_icon_state_input.atlas_drawable",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.getIcon(String)",
+      "java_expr": "        return Core.atlas.getDrawable(\"error\");",
+      "rule": "The Core.atlas.getDrawable(\"error\") result the frame resolved (UI.java:279), as a drawable name: the fallback when the icon is absent.",
+      "tests": [
+        "test_c08_ui_get_icon_registration",
+        "test_all_c08_ui_get_icon_input_evidence_is_exact",
+        "test_ui_get_icon_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon"
+      ],
+      "runtime_proof": "/root/C08UIGetIconProof"
+    },
+    "source_ui_get_icon_state_result.icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_get_icon_state",
+      "godot_symbol": "source_ui_get_icon_state_result.icon",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.getIcon(String)",
+      "java_expr": "        return Core.atlas.getDrawable(\"error\");",
+      "rule": "The resolved icon drawable name (UI.java:279): the Icon.icons entry when present, else the atlas \"error\" drawable.",
+      "tests": [
+        "test_c08_ui_get_icon_registration",
+        "test_all_c08_ui_get_icon_input_evidence_is_exact",
+        "test_ui_get_icon_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon"
+      ],
+      "runtime_proof": "/root/C08UIGetIconProof"
+    },
+    "source_ui_get_icon_string_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_get_icon_string_state",
+      "godot_symbol": "source_ui_get_icon_string_state_input.name",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.getIcon(String, String)",
+      "java_expr": "        return getIcon(def);",
+      "rule": "The icon name argument (UI.java:283): the key tested against the Icon.icons map.",
+      "tests": [
+        "test_c08_ui_get_icon_string_registration",
+        "test_all_c08_ui_get_icon_string_input_evidence_is_exact",
+        "test_ui_get_icon_string_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon_string"
+      ],
+      "runtime_proof": "/root/C08UIGetIconStringProof"
+    },
+    "source_ui_get_icon_string_state_input.def": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_get_icon_string_state",
+      "godot_symbol": "source_ui_get_icon_string_state_input.def",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.getIcon(String, String)",
+      "java_expr": "        return getIcon(def);",
+      "rule": "The default icon name argument (UI.java:283): the name the fallback getIcon(def) call resolves when the icon is absent.",
+      "tests": [
+        "test_c08_ui_get_icon_string_registration",
+        "test_all_c08_ui_get_icon_string_input_evidence_is_exact",
+        "test_ui_get_icon_string_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon_string"
+      ],
+      "runtime_proof": "/root/C08UIGetIconStringProof"
+    },
+    "source_ui_get_icon_string_state_input.icon_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_get_icon_string_state",
+      "godot_symbol": "source_ui_get_icon_string_state_input.icon_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.getIcon(String, String)",
+      "java_expr": "        return getIcon(def);",
+      "rule": "Whether Icon.icons contains the name (UI.java:284): the frame resolved the map membership.",
+      "tests": [
+        "test_c08_ui_get_icon_string_registration",
+        "test_all_c08_ui_get_icon_string_input_evidence_is_exact",
+        "test_ui_get_icon_string_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon_string"
+      ],
+      "runtime_proof": "/root/C08UIGetIconStringProof"
+    },
+    "source_ui_get_icon_string_state_input.icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_get_icon_string_state",
+      "godot_symbol": "source_ui_get_icon_string_state_input.icon",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.getIcon(String, String)",
+      "java_expr": "        return getIcon(def);",
+      "rule": "The Icon.icons drawable for the name the frame resolved (UI.java:284), as a drawable name: returned when present.",
+      "tests": [
+        "test_c08_ui_get_icon_string_registration",
+        "test_all_c08_ui_get_icon_string_input_evidence_is_exact",
+        "test_ui_get_icon_string_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon_string"
+      ],
+      "runtime_proof": "/root/C08UIGetIconStringProof"
+    },
+    "source_ui_get_icon_string_state_input.fallback_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_get_icon_string_state",
+      "godot_symbol": "source_ui_get_icon_string_state_input.fallback_icon",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.getIcon(String, String)",
+      "java_expr": "        return getIcon(def);",
+      "rule": "The getIcon(def) result the frame resolved (UI.java:284), as a drawable name: the fallback when the icon is absent; getIcon(String) itself is ported in this same bundle.",
+      "tests": [
+        "test_c08_ui_get_icon_string_registration",
+        "test_all_c08_ui_get_icon_string_input_evidence_is_exact",
+        "test_ui_get_icon_string_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon_string"
+      ],
+      "runtime_proof": "/root/C08UIGetIconStringProof"
+    },
+    "source_ui_get_icon_string_state_result.icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_get_icon_string_state",
+      "godot_symbol": "source_ui_get_icon_string_state_result.icon",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.getIcon(String, String)",
+      "java_expr": "        return getIcon(def);",
+      "rule": "The resolved icon drawable name (UI.java:284): the Icon.icons entry when present, else the getIcon(def) fallback.",
+      "tests": [
+        "test_c08_ui_get_icon_string_registration",
+        "test_all_c08_ui_get_icon_string_input_evidence_is_exact",
+        "test_ui_get_icon_string_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon_string"
+      ],
+      "runtime_proof": "/root/C08UIGetIconStringProof"
+    },
+    "source_mirror_filter_left_state_input.ax": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_left_state",
+      "godot_symbol": "source_mirror_filter_left_state_input.ax",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.left(Vec2, Vec2, Vec2)",
+      "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+      "rule": "The a.x component (MirrorFilter.java:92-93): the first point of the half-line test.",
+      "tests": [
+        "test_c08_mirror_filter_left_registration",
+        "test_all_c08_mirror_filter_left_input_evidence_is_exact",
+        "test_mirror_filter_left_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_left"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterLeftProof"
+    },
+    "source_mirror_filter_left_state_input.ay": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_left_state",
+      "godot_symbol": "source_mirror_filter_left_state_input.ay",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.left(Vec2, Vec2, Vec2)",
+      "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+      "rule": "The a.y component (MirrorFilter.java:92-93).",
+      "tests": [
+        "test_c08_mirror_filter_left_registration",
+        "test_all_c08_mirror_filter_left_input_evidence_is_exact",
+        "test_mirror_filter_left_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_left"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterLeftProof"
+    },
+    "source_mirror_filter_left_state_input.bx": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_left_state",
+      "godot_symbol": "source_mirror_filter_left_state_input.bx",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.left(Vec2, Vec2, Vec2)",
+      "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+      "rule": "The b.x component (MirrorFilter.java:92-93): the second point, defining the line direction with a.",
+      "tests": [
+        "test_c08_mirror_filter_left_registration",
+        "test_all_c08_mirror_filter_left_input_evidence_is_exact",
+        "test_mirror_filter_left_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_left"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterLeftProof"
+    },
+    "source_mirror_filter_left_state_input.by": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_left_state",
+      "godot_symbol": "source_mirror_filter_left_state_input.by",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.left(Vec2, Vec2, Vec2)",
+      "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+      "rule": "The b.y component (MirrorFilter.java:92-93).",
+      "tests": [
+        "test_c08_mirror_filter_left_registration",
+        "test_all_c08_mirror_filter_left_input_evidence_is_exact",
+        "test_mirror_filter_left_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_left"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterLeftProof"
+    },
+    "source_mirror_filter_left_state_input.cx": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_left_state",
+      "godot_symbol": "source_mirror_filter_left_state_input.cx",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.left(Vec2, Vec2, Vec2)",
+      "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+      "rule": "The c.x component (MirrorFilter.java:92-93): the tested point.",
+      "tests": [
+        "test_c08_mirror_filter_left_registration",
+        "test_all_c08_mirror_filter_left_input_evidence_is_exact",
+        "test_mirror_filter_left_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_left"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterLeftProof"
+    },
+    "source_mirror_filter_left_state_input.cy": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_left_state",
+      "godot_symbol": "source_mirror_filter_left_state_input.cy",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.left(Vec2, Vec2, Vec2)",
+      "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+      "rule": "The c.y component (MirrorFilter.java:92-93).",
+      "tests": [
+        "test_c08_mirror_filter_left_registration",
+        "test_all_c08_mirror_filter_left_input_evidence_is_exact",
+        "test_mirror_filter_left_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_left"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterLeftProof"
+    },
+    "source_mirror_filter_left_state_result.left": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_left_state",
+      "godot_symbol": "source_mirror_filter_left_state_result.left",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.left(Vec2, Vec2, Vec2)",
+      "java_expr": "        return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));",
+      "rule": "Whether c lies strictly left of the directed line a->b (MirrorFilter.java:93): the 2D cross product comparison -- a real bool (TYPE_BOOL), not int 1.",
+      "tests": [
+        "test_c08_mirror_filter_left_registration",
+        "test_all_c08_mirror_filter_left_input_evidence_is_exact",
+        "test_mirror_filter_left_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_left"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterLeftProof"
+    },
+    "source_map_get_hight_score_state_input.settings_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_get_hight_score_state",
+      "godot_symbol": "source_map_get_hight_score_state_input.settings_key",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.getHightScore()",
+      "java_expr": "        return Core.settings.getInt(\"hiscore\" + file.nameWithoutExtension() + tags.get(\"steamid\", \"\"), 0);",
+      "rule": "The settings key the frame built (Map.java:66-67): \"hiscore\" + the map file name without extension + the \"steamid\" tag (or \"\" when absent).",
+      "tests": [
+        "test_c08_map_get_hight_score_registration",
+        "test_all_c08_map_get_hight_score_input_evidence_is_exact",
+        "test_map_get_hight_score_state",
+        "test_reference_graph_and_actual_c08_map_get_hight_score"
+      ],
+      "runtime_proof": "/root/C08MapGetHightScoreProof"
+    },
+    "source_map_get_hight_score_state_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_get_hight_score_state",
+      "godot_symbol": "source_map_get_hight_score_state_input.value",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.getHightScore()",
+      "java_expr": "        return Core.settings.getInt(\"hiscore\" + file.nameWithoutExtension() + tags.get(\"steamid\", \"\"), 0);",
+      "rule": "The Core.settings.getInt(settings_key, 0) value the frame read (Map.java:67): the stored high score, or the 0 default when the key is absent.",
+      "tests": [
+        "test_c08_map_get_hight_score_registration",
+        "test_all_c08_map_get_hight_score_input_evidence_is_exact",
+        "test_map_get_hight_score_state",
+        "test_reference_graph_and_actual_c08_map_get_hight_score"
+      ],
+      "runtime_proof": "/root/C08MapGetHightScoreProof"
+    },
+    "source_map_get_hight_score_state_result.hight_score": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_get_hight_score_state",
+      "godot_symbol": "source_map_get_hight_score_state_result.hight_score",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.getHightScore()",
+      "java_expr": "        return Core.settings.getInt(\"hiscore\" + file.nameWithoutExtension() + tags.get(\"steamid\", \"\"), 0);",
+      "rule": "The stored high score (Map.java:67) -- a real int (TYPE_INT). The result key keeps the upstream method spelling stem \"hight\".",
+      "tests": [
+        "test_c08_map_get_hight_score_registration",
+        "test_all_c08_map_get_hight_score_input_evidence_is_exact",
+        "test_map_get_hight_score_state",
+        "test_reference_graph_and_actual_c08_map_get_hight_score"
+      ],
+      "runtime_proof": "/root/C08MapGetHightScoreProof"
+    },
+    "source_generate_filter_simple_name_state_input.class_name_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_simple_name_state",
+      "godot_symbol": "source_generate_filter_simple_name_state_input.class_name_value",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.simpleName()",
+      "java_expr": "        return c.getSimpleName().toLowerCase().replace(\"filter\", \"\");",
+      "rule": "The simple name of the runtime class the frame read (GenerateFilter.java:76-79): getClass().getSimpleName() of the receiver, precomputed because GD has no Java reflection.",
+      "tests": [
+        "test_c08_generate_filter_simple_name_registration",
+        "test_all_c08_generate_filter_simple_name_input_evidence_is_exact",
+        "test_generate_filter_simple_name_state",
+        "test_reference_graph_and_actual_c08_generate_filter_simple_name"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterSimpleNameProof"
     }
   },
   "version": 1
