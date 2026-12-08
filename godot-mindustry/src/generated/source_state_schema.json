@@ -276931,6 +276931,686 @@
       },
       "runtime_proof": "/root/C08ModMetaShortDescriptionProof",
       "rule": "Source-backed ModMeta.shortDescription() state from Mods.java."
+    },
+    "source_administration_is_dos_blacklisted_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_dos_blacklisted_state",
+      "source_slice": "N2616",
+      "keys": {
+        "dos_blacklisted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return dosBlacklist.contains(address);",
+          "rule": "The dosBlacklist.contains(address) result the frame precomputed (Administration.java:104): whether the address is in the dosBlacklist ObjectSet.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_dos_blacklisted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsDosBlacklistedProof",
+      "rule": "Source-backed Administration.isDosBlacklisted(String) state from Administration.java."
+    },
+    "source_administration_is_dos_blacklisted_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_dos_blacklisted_state",
+      "source_slice": "N2616",
+      "keys": {
+        "is_dos_blacklisted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return dosBlacklist.contains(address);",
+          "rule": "dosBlacklist.contains(address) (Administration.java:104): whether the address is dos-blacklisted.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_dos_blacklisted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsDosBlacklistedProof",
+      "rule": "Source-backed Administration.isDosBlacklisted(String) state from Administration.java."
+    },
+    "source_administration_get_kick_time_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_kick_time_state",
+      "source_slice": "N2616",
+      "keys": {
+        "last_kicked": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return Math.max(getInfo(uuid).lastKicked, kickedIPs.get(ip, 0L));",
+          "rule": "The getInfo(uuid).lastKicked value the frame precomputed (Administration.java:109): when the player was last kicked.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_kick_time_state"
+          ]
+        },
+        "kicked_ip_time": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return Math.max(getInfo(uuid).lastKicked, kickedIPs.get(ip, 0L));",
+          "rule": "The kickedIPs.get(ip, 0L) value the frame precomputed (Administration.java:109): the ObjectMap.get default 0 is already included.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_kick_time_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetKickTimeProof",
+      "rule": "Source-backed Administration.getKickTime(String, String) state from Administration.java."
+    },
+    "source_administration_get_kick_time_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_kick_time_state",
+      "source_slice": "N2616",
+      "keys": {
+        "kick_time": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return Math.max(getInfo(uuid).lastKicked, kickedIPs.get(ip, 0L));",
+          "rule": "Math.max(getInfo(uuid).lastKicked, kickedIPs.get(ip, 0L)) (Administration.java:109): the time at which the player would be pardoned for a kick (0 means never kicked).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_kick_time_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetKickTimeProof",
+      "rule": "Source-backed Administration.getKickTime(String, String) state from Administration.java."
+    },
+    "source_administration_get_subnet_bans_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_subnet_bans_state",
+      "source_slice": "N2616",
+      "keys": {
+        "subnet_bans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return subnetBans;",
+          "rule": "The subnetBans Seq the frame read (Administration.java:122), supplied as an Array of subnet prefix Strings.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_subnet_bans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetSubnetBansProof",
+      "rule": "Source-backed Administration.getSubnetBans() state from Administration.java."
+    },
+    "source_administration_get_subnet_bans_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_subnet_bans_state",
+      "source_slice": "N2616",
+      "keys": {
+        "subnet_bans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return subnetBans;",
+          "rule": "subnetBans (Administration.java:122): the subnet-ban prefixes, in frame order.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_subnet_bans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetSubnetBansProof",
+      "rule": "Source-backed Administration.getSubnetBans() state from Administration.java."
+    },
+    "source_administration_is_subnet_banned_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_subnet_banned_state",
+      "source_slice": "N2616",
+      "keys": {
+        "any_subnet_prefix_matches": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return subnetBans.contains(ip::startsWith);",
+          "rule": "The subnetBans.contains(ip::startsWith) predicate result the frame precomputed (Administration.java:136): whether any subnet-ban prefix is a prefix of the ip.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_subnet_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsSubnetBannedProof",
+      "rule": "Source-backed Administration.isSubnetBanned(String) state from Administration.java."
+    },
+    "source_administration_is_subnet_banned_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_subnet_banned_state",
+      "source_slice": "N2616",
+      "keys": {
+        "is_subnet_banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return subnetBans.contains(ip::startsWith);",
+          "rule": "subnetBans.contains(ip::startsWith) (Administration.java:136): whether the ip falls under a subnet ban.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_subnet_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsSubnetBannedProof",
+      "rule": "Source-backed Administration.isSubnetBanned(String) state from Administration.java."
+    },
+    "source_administration_get_player_limit_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_player_limit_state",
+      "source_slice": "N2616",
+      "keys": {
+        "stored_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return Core.settings.getInt(\"playerlimit\", headless ? 30 : 0);",
+          "rule": "Whether the frame found a stored \"playerlimit\" settings value (Administration.java:191).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_player_limit_state"
+          ]
+        },
+        "stored_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return Core.settings.getInt(\"playerlimit\", headless ? 30 : 0);",
+          "rule": "The stored \"playerlimit\" value when present (Administration.java:191).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_player_limit_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return Core.settings.getInt(\"playerlimit\", headless ? 30 : 0);",
+          "rule": "The headless flag the frame resolved (Administration.java:191): whether the server runs headless.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_player_limit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetPlayerLimitProof",
+      "rule": "Source-backed Administration.getPlayerLimit() state from Administration.java."
+    },
+    "source_administration_get_player_limit_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_player_limit_state",
+      "source_slice": "N2616",
+      "keys": {
+        "player_limit": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return Core.settings.getInt(\"playerlimit\", headless ? 30 : 0);",
+          "rule": "Core.settings.getInt(\"playerlimit\", headless ? 30 : 0) (Administration.java:191): the stored player limit, or 30 when headless / 0 otherwise when nothing is stored.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_player_limit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetPlayerLimitProof",
+      "rule": "Source-backed Administration.getPlayerLimit() state from Administration.java."
+    },
+    "source_administration_is_strict_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_strict_state",
+      "source_slice": "N2616",
+      "keys": {
+        "strict_value": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return Config.strict.bool();",
+          "rule": "The Config.strict.bool() value the frame already resolved (Administration.java:199).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_strict_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsStrictProof",
+      "rule": "Source-backed Administration.isStrict() state from Administration.java."
+    },
+    "source_administration_is_strict_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_strict_state",
+      "source_slice": "N2616",
+      "keys": {
+        "is_strict": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return Config.strict.bool();",
+          "rule": "Config.strict.bool() (Administration.java:199): whether strict mode is on.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_strict_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsStrictProof",
+      "rule": "Source-backed Administration.isStrict() state from Administration.java."
+    },
+    "source_administration_allows_custom_clients_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_allows_custom_clients_state",
+      "source_slice": "N2616",
+      "keys": {
+        "allow_custom_clients_value": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return Config.allowCustomClients.bool();",
+          "rule": "The Config.allowCustomClients.bool() value the frame already resolved (Administration.java:203).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allows_custom_clients_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAllowsCustomClientsProof",
+      "rule": "Source-backed Administration.allowsCustomClients() state from Administration.java."
+    },
+    "source_administration_allows_custom_clients_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_allows_custom_clients_state",
+      "source_slice": "N2616",
+      "keys": {
+        "allows_custom_clients": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return Config.allowCustomClients.bool();",
+          "rule": "Config.allowCustomClients.bool() (Administration.java:203): whether custom clients are allowed.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allows_custom_clients_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAllowsCustomClientsProof",
+      "rule": "Source-backed Administration.allowsCustomClients() state from Administration.java."
+    },
+    "source_administration_get_banned_ips_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_banned_ips_state",
+      "source_slice": "N2616",
+      "keys": {
+        "banned_ips": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return bannedIPs;",
+          "rule": "The bannedIPs Seq the frame read (Administration.java:321), supplied as an Array of banned ip Strings.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_banned_ips_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetBannedIPsProof",
+      "rule": "Source-backed Administration.getBannedIPs() state from Administration.java."
+    },
+    "source_administration_get_banned_ips_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_banned_ips_state",
+      "source_slice": "N2616",
+      "keys": {
+        "banned_ips": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return bannedIPs;",
+          "rule": "bannedIPs (Administration.java:321): the banned ips, in frame order. This does not include the IPs of ID-banned players.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_banned_ips_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetBannedIPsProof",
+      "rule": "Source-backed Administration.getBannedIPs() state from Administration.java."
+    },
+    "source_administration_is_whitelist_enabled_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_whitelist_enabled_state",
+      "source_slice": "N2616",
+      "keys": {
+        "whitelist_value": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return Config.whitelist.bool();",
+          "rule": "The Config.whitelist.bool() value the frame already resolved (Administration.java:356).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_whitelist_enabled_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsWhitelistEnabledProof",
+      "rule": "Source-backed Administration.isWhitelistEnabled() state from Administration.java."
+    },
+    "source_administration_is_whitelist_enabled_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_whitelist_enabled_state",
+      "source_slice": "N2616",
+      "keys": {
+        "is_whitelist_enabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return Config.whitelist.bool();",
+          "rule": "Config.whitelist.bool() (Administration.java:356): whether the whitelist is enabled.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_whitelist_enabled_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsWhitelistEnabledProof",
+      "rule": "Source-backed Administration.isWhitelistEnabled() state from Administration.java."
+    },
+    "source_administration_is_whitelisted_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_whitelisted_state",
+      "source_slice": "N2616",
+      "keys": {
+        "whitelist_enabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return !isWhitelistEnabled() || whitelist.contains(usid + id);",
+          "rule": "The isWhitelistEnabled() value the frame precomputed (Administration.java:360).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_whitelisted_state"
+          ]
+        },
+        "whitelist_contains": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return !isWhitelistEnabled() || whitelist.contains(usid + id);",
+          "rule": "The whitelist.contains(usid + id) result the frame precomputed (Administration.java:360): the contains key is usid + id, usid FIRST.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_whitelisted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsWhitelistedProof",
+      "rule": "Source-backed Administration.isWhitelisted(String, String) state from Administration.java."
+    },
+    "source_administration_is_whitelisted_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_whitelisted_state",
+      "source_slice": "N2616",
+      "keys": {
+        "is_whitelisted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return !isWhitelistEnabled() || whitelist.contains(usid + id);",
+          "rule": "!isWhitelistEnabled() || whitelist.contains(usid + id) (Administration.java:360): whether the player is whitelisted.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_whitelisted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsWhitelistedProof",
+      "rule": "Source-backed Administration.isWhitelisted(String, String) state from Administration.java."
+    },
+    "source_administration_is_ip_banned_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_ip_banned_state",
+      "source_slice": "N2616",
+      "keys": {
+        "banned_ips_contains": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return bannedIPs.contains(ip, false) || (findByIP(ip) != null && findByIP(ip).banned) || (steam && ip.startsWith(\"steam\") && SteamAdmin.isBanned(ip));",
+          "rule": "The bannedIPs.contains(ip, false) result the frame precomputed (Administration.java:382).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_ip_banned_state"
+          ]
+        },
+        "found_by_ip": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return bannedIPs.contains(ip, false) || (findByIP(ip) != null && findByIP(ip).banned) || (steam && ip.startsWith(\"steam\") && SteamAdmin.isBanned(ip));",
+          "rule": "The findByIP(ip) != null result the frame precomputed (Administration.java:382).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_ip_banned_state"
+          ]
+        },
+        "found_banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return bannedIPs.contains(ip, false) || (findByIP(ip) != null && findByIP(ip).banned) || (steam && ip.startsWith(\"steam\") && SteamAdmin.isBanned(ip));",
+          "rule": "The findByIP(ip).banned value the frame precomputed (Administration.java:382).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_ip_banned_state"
+          ]
+        },
+        "steam_branch_applies": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return bannedIPs.contains(ip, false) || (findByIP(ip) != null && findByIP(ip).banned) || (steam && ip.startsWith(\"steam\") && SteamAdmin.isBanned(ip));",
+          "rule": "The steam branch guard (steam && ip.startsWith(\"steam\")) the frame precomputed (Administration.java:382).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_ip_banned_state"
+          ]
+        },
+        "steam_banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return bannedIPs.contains(ip, false) || (findByIP(ip) != null && findByIP(ip).banned) || (steam && ip.startsWith(\"steam\") && SteamAdmin.isBanned(ip));",
+          "rule": "The SteamAdmin.isBanned(ip) result the frame precomputed (Administration.java:382); SteamAdmin itself is NOT modeled.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_ip_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsIPBannedProof",
+      "rule": "Source-backed Administration.isIPBanned(String) state from Administration.java."
+    },
+    "source_administration_is_ip_banned_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_ip_banned_state",
+      "source_slice": "N2616",
+      "keys": {
+        "is_ip_banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return bannedIPs.contains(ip, false) || (findByIP(ip) != null && findByIP(ip).banned) || (steam && ip.startsWith(\"steam\") && SteamAdmin.isBanned(ip));",
+          "rule": "bannedIPs.contains(ip, false) || (findByIP(ip) != null && findByIP(ip).banned) || (steam && ip.startsWith(\"steam\") && SteamAdmin.isBanned(ip)) (Administration.java:382): whether the ip is banned.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_ip_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsIPBannedProof",
+      "rule": "Source-backed Administration.isIPBanned(String) state from Administration.java."
+    },
+    "source_administration_is_id_banned_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_id_banned_state",
+      "source_slice": "N2616",
+      "keys": {
+        "banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return getCreateInfo(uuid).banned;",
+          "rule": "The getCreateInfo(uuid).banned field VALUE the frame supplied (Administration.java:386): only the value crosses the frame, the getCreateInfo allocation is not modeled.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_id_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsIDBannedProof",
+      "rule": "Source-backed Administration.isIDBanned(String) state from Administration.java."
+    },
+    "source_administration_is_id_banned_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_id_banned_state",
+      "source_slice": "N2616",
+      "keys": {
+        "is_id_banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return getCreateInfo(uuid).banned;",
+          "rule": "getCreateInfo(uuid).banned (Administration.java:386): whether the uuid is id-banned.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_id_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsIDBannedProof",
+      "rule": "Source-backed Administration.isIDBanned(String) state from Administration.java."
+    },
+    "source_administration_is_name_banned_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_name_banned_state",
+      "source_slice": "N2616",
+      "keys": {
+        "banned_names_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return bannedNames.size > 0 && bannedNames.contains(p -> p.matcher(name).find());",
+          "rule": "The bannedNames.size value the frame precomputed (Administration.java:390).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_name_banned_state"
+          ]
+        },
+        "any_pattern_matches": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return bannedNames.size > 0 && bannedNames.contains(p -> p.matcher(name).find());",
+          "rule": "The bannedNames.contains(p -> p.matcher(name).find()) result the frame precomputed (Administration.java:390): whether any ban pattern matches the name. The regex match itself is NOT modeled.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_name_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsNameBannedProof",
+      "rule": "Source-backed Administration.isNameBanned(String) state from Administration.java."
+    },
+    "source_administration_is_name_banned_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_name_banned_state",
+      "source_slice": "N2616",
+      "keys": {
+        "is_name_banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return bannedNames.size > 0 && bannedNames.contains(p -> p.matcher(name).find());",
+          "rule": "bannedNames.size > 0 && bannedNames.contains(p -> p.matcher(name).find()) (Administration.java:390): whether the name is banned.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_name_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsNameBannedProof",
+      "rule": "Source-backed Administration.isNameBanned(String) state from Administration.java."
+    },
+    "source_administration_is_admin_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_admin_state",
+      "source_slice": "N2616",
+      "keys": {
+        "admin": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return info.admin && usid.equals(info.adminUsid);",
+          "rule": "The getCreateInfo(id).admin field VALUE the frame supplied (Administration.java:394-395): only the value crosses the frame, the getCreateInfo allocation is not modeled.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_admin_state"
+          ]
+        },
+        "usid_matches": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return info.admin && usid.equals(info.adminUsid);",
+          "rule": "The usid.equals(info.adminUsid) result the frame precomputed (Administration.java:395).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_admin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsAdminProof",
+      "rule": "Source-backed Administration.isAdmin(String, String) state from Administration.java."
+    },
+    "source_administration_is_admin_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_is_admin_state",
+      "source_slice": "N2616",
+      "keys": {
+        "is_admin": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return info.admin && usid.equals(info.adminUsid);",
+          "rule": "info.admin && usid.equals(info.adminUsid) (Administration.java:395): whether the player is an admin with a matching usid.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_is_admin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationIsAdminProof",
+      "rule": "Source-backed Administration.isAdmin(String, String) state from Administration.java."
+    },
+    "source_administration_get_info_optional_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_info_optional_state",
+      "source_slice": "N2616",
+      "keys": {
+        "info_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return playerInfo.get(id);",
+          "rule": "Whether the frame found a PlayerInfo for the id in playerInfo (Administration.java:443).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_info_optional_state"
+          ]
+        },
+        "info_id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return playerInfo.get(id);",
+          "rule": "The id whose PlayerInfo was looked up (Administration.java:443): PlayerInfo is represented by its id String in this frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_info_optional_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetInfoOptionalProof",
+      "rule": "Source-backed Administration.getInfoOptional(String) state from Administration.java."
+    },
+    "source_administration_get_info_optional_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_info_optional_state",
+      "source_slice": "N2616",
+      "keys": {
+        "info": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return playerInfo.get(id);",
+          "rule": "playerInfo.get(id) (Administration.java:443): the id of the found PlayerInfo, or null when absent (ObjectMap.get returns null).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_info_optional_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetInfoOptionalProof",
+      "rule": "Source-backed Administration.getInfoOptional(String) state from Administration.java."
     }
   },
   "version": 1

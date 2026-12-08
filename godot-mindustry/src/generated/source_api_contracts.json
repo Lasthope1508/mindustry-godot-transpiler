@@ -91908,6 +91908,436 @@
       ],
       "runtime_proof": "/root/C08ModMetaShortDescriptionProof",
       "rule": "Source-backed ModMeta.shortDescription() state from Mods.java."
+    },
+    "SourceAdministrationState.source_administration_is_dos_blacklisted_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.isDosBlacklisted(String)",
+      "params": [
+        {
+          "name": "dos_blacklisted",
+          "type": "bool",
+          "schema": "source_administration_is_dos_blacklisted_state_input.dos_blacklisted"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_dos_blacklisted"
+      ],
+      "tests": [
+        "test_c08_administration_is_dos_blacklisted_registration",
+        "test_all_c08_administration_is_dos_blacklisted_input_evidence_is_exact",
+        "test_administration_is_dos_blacklisted_state",
+        "test_reference_graph_and_actual_c08_administration_is_dos_blacklisted"
+      ],
+      "runtime_proof": "/root/C08AdministrationIsDosBlacklistedProof",
+      "rule": "Source-backed Administration.isDosBlacklisted(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_get_kick_time_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.getKickTime(String, String)",
+      "params": [
+        {
+          "name": "last_kicked",
+          "type": "int",
+          "schema": "source_administration_get_kick_time_state_input.last_kicked"
+        },
+        {
+          "name": "kicked_ip_time",
+          "type": "int",
+          "schema": "source_administration_get_kick_time_state_input.kicked_ip_time"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "kick_time"
+      ],
+      "tests": [
+        "test_c08_administration_get_kick_time_registration",
+        "test_all_c08_administration_get_kick_time_input_evidence_is_exact",
+        "test_administration_get_kick_time_state",
+        "test_reference_graph_and_actual_c08_administration_get_kick_time"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetKickTimeProof",
+      "rule": "Source-backed Administration.getKickTime(String, String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_get_subnet_bans_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.getSubnetBans()",
+      "params": [
+        {
+          "name": "subnet_bans",
+          "type": "Array",
+          "schema": "source_administration_get_subnet_bans_state_input.subnet_bans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "subnet_bans"
+      ],
+      "tests": [
+        "test_c08_administration_get_subnet_bans_registration",
+        "test_all_c08_administration_get_subnet_bans_input_evidence_is_exact",
+        "test_administration_get_subnet_bans_state",
+        "test_reference_graph_and_actual_c08_administration_get_subnet_bans"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetSubnetBansProof",
+      "rule": "Source-backed Administration.getSubnetBans() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_is_subnet_banned_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.isSubnetBanned(String)",
+      "params": [
+        {
+          "name": "any_subnet_prefix_matches",
+          "type": "bool",
+          "schema": "source_administration_is_subnet_banned_state_input.any_subnet_prefix_matches"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_subnet_banned"
+      ],
+      "tests": [
+        "test_c08_administration_is_subnet_banned_registration",
+        "test_all_c08_administration_is_subnet_banned_input_evidence_is_exact",
+        "test_administration_is_subnet_banned_state",
+        "test_reference_graph_and_actual_c08_administration_is_subnet_banned"
+      ],
+      "runtime_proof": "/root/C08AdministrationIsSubnetBannedProof",
+      "rule": "Source-backed Administration.isSubnetBanned(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_get_player_limit_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.getPlayerLimit()",
+      "params": [
+        {
+          "name": "stored_present",
+          "type": "bool",
+          "schema": "source_administration_get_player_limit_state_input.stored_present"
+        },
+        {
+          "name": "stored_value",
+          "type": "int",
+          "schema": "source_administration_get_player_limit_state_input.stored_value"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_administration_get_player_limit_state_input.headless"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "player_limit"
+      ],
+      "tests": [
+        "test_c08_administration_get_player_limit_registration",
+        "test_all_c08_administration_get_player_limit_input_evidence_is_exact",
+        "test_administration_get_player_limit_state",
+        "test_reference_graph_and_actual_c08_administration_get_player_limit"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetPlayerLimitProof",
+      "rule": "Source-backed Administration.getPlayerLimit() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_is_strict_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.isStrict()",
+      "params": [
+        {
+          "name": "strict_value",
+          "type": "bool",
+          "schema": "source_administration_is_strict_state_input.strict_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_strict"
+      ],
+      "tests": [
+        "test_c08_administration_is_strict_registration",
+        "test_all_c08_administration_is_strict_input_evidence_is_exact",
+        "test_administration_is_strict_state",
+        "test_reference_graph_and_actual_c08_administration_is_strict"
+      ],
+      "runtime_proof": "/root/C08AdministrationIsStrictProof",
+      "rule": "Source-backed Administration.isStrict() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_allows_custom_clients_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.allowsCustomClients()",
+      "params": [
+        {
+          "name": "allow_custom_clients_value",
+          "type": "bool",
+          "schema": "source_administration_allows_custom_clients_state_input.allow_custom_clients_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "allows_custom_clients"
+      ],
+      "tests": [
+        "test_c08_administration_allows_custom_clients_registration",
+        "test_all_c08_administration_allows_custom_clients_input_evidence_is_exact",
+        "test_administration_allows_custom_clients_state",
+        "test_reference_graph_and_actual_c08_administration_allows_custom_clients"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowsCustomClientsProof",
+      "rule": "Source-backed Administration.allowsCustomClients() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_get_banned_ips_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.getBannedIPs()",
+      "params": [
+        {
+          "name": "banned_ips",
+          "type": "Array",
+          "schema": "source_administration_get_banned_ips_state_input.banned_ips"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "banned_ips"
+      ],
+      "tests": [
+        "test_c08_administration_get_banned_ips_registration",
+        "test_all_c08_administration_get_banned_ips_input_evidence_is_exact",
+        "test_administration_get_banned_ips_state",
+        "test_reference_graph_and_actual_c08_administration_get_banned_ips"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetBannedIPsProof",
+      "rule": "Source-backed Administration.getBannedIPs() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_is_whitelist_enabled_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.isWhitelistEnabled()",
+      "params": [
+        {
+          "name": "whitelist_value",
+          "type": "bool",
+          "schema": "source_administration_is_whitelist_enabled_state_input.whitelist_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_whitelist_enabled"
+      ],
+      "tests": [
+        "test_c08_administration_is_whitelist_enabled_registration",
+        "test_all_c08_administration_is_whitelist_enabled_input_evidence_is_exact",
+        "test_administration_is_whitelist_enabled_state",
+        "test_reference_graph_and_actual_c08_administration_is_whitelist_enabled"
+      ],
+      "runtime_proof": "/root/C08AdministrationIsWhitelistEnabledProof",
+      "rule": "Source-backed Administration.isWhitelistEnabled() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_is_whitelisted_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.isWhitelisted(String, String)",
+      "params": [
+        {
+          "name": "whitelist_enabled",
+          "type": "bool",
+          "schema": "source_administration_is_whitelisted_state_input.whitelist_enabled"
+        },
+        {
+          "name": "whitelist_contains",
+          "type": "bool",
+          "schema": "source_administration_is_whitelisted_state_input.whitelist_contains"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_whitelisted"
+      ],
+      "tests": [
+        "test_c08_administration_is_whitelisted_registration",
+        "test_all_c08_administration_is_whitelisted_input_evidence_is_exact",
+        "test_administration_is_whitelisted_state",
+        "test_reference_graph_and_actual_c08_administration_is_whitelisted"
+      ],
+      "runtime_proof": "/root/C08AdministrationIsWhitelistedProof",
+      "rule": "Source-backed Administration.isWhitelisted(String, String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_is_ip_banned_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.isIPBanned(String)",
+      "params": [
+        {
+          "name": "banned_ips_contains",
+          "type": "bool",
+          "schema": "source_administration_is_ip_banned_state_input.banned_ips_contains"
+        },
+        {
+          "name": "found_by_ip",
+          "type": "bool",
+          "schema": "source_administration_is_ip_banned_state_input.found_by_ip"
+        },
+        {
+          "name": "found_banned",
+          "type": "bool",
+          "schema": "source_administration_is_ip_banned_state_input.found_banned"
+        },
+        {
+          "name": "steam_branch_applies",
+          "type": "bool",
+          "schema": "source_administration_is_ip_banned_state_input.steam_branch_applies"
+        },
+        {
+          "name": "steam_banned",
+          "type": "bool",
+          "schema": "source_administration_is_ip_banned_state_input.steam_banned"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_ip_banned"
+      ],
+      "tests": [
+        "test_c08_administration_is_ip_banned_registration",
+        "test_all_c08_administration_is_ip_banned_input_evidence_is_exact",
+        "test_administration_is_ip_banned_state",
+        "test_reference_graph_and_actual_c08_administration_is_ip_banned"
+      ],
+      "runtime_proof": "/root/C08AdministrationIsIPBannedProof",
+      "rule": "Source-backed Administration.isIPBanned(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_is_id_banned_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.isIDBanned(String)",
+      "params": [
+        {
+          "name": "banned",
+          "type": "bool",
+          "schema": "source_administration_is_id_banned_state_input.banned"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_id_banned"
+      ],
+      "tests": [
+        "test_c08_administration_is_id_banned_registration",
+        "test_all_c08_administration_is_id_banned_input_evidence_is_exact",
+        "test_administration_is_id_banned_state",
+        "test_reference_graph_and_actual_c08_administration_is_id_banned"
+      ],
+      "runtime_proof": "/root/C08AdministrationIsIDBannedProof",
+      "rule": "Source-backed Administration.isIDBanned(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_is_name_banned_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.isNameBanned(String)",
+      "params": [
+        {
+          "name": "banned_names_size",
+          "type": "int",
+          "schema": "source_administration_is_name_banned_state_input.banned_names_size"
+        },
+        {
+          "name": "any_pattern_matches",
+          "type": "bool",
+          "schema": "source_administration_is_name_banned_state_input.any_pattern_matches"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_name_banned"
+      ],
+      "tests": [
+        "test_c08_administration_is_name_banned_registration",
+        "test_all_c08_administration_is_name_banned_input_evidence_is_exact",
+        "test_administration_is_name_banned_state",
+        "test_reference_graph_and_actual_c08_administration_is_name_banned"
+      ],
+      "runtime_proof": "/root/C08AdministrationIsNameBannedProof",
+      "rule": "Source-backed Administration.isNameBanned(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_is_admin_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.isAdmin(String, String)",
+      "params": [
+        {
+          "name": "admin",
+          "type": "bool",
+          "schema": "source_administration_is_admin_state_input.admin"
+        },
+        {
+          "name": "usid_matches",
+          "type": "bool",
+          "schema": "source_administration_is_admin_state_input.usid_matches"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_admin"
+      ],
+      "tests": [
+        "test_c08_administration_is_admin_registration",
+        "test_all_c08_administration_is_admin_input_evidence_is_exact",
+        "test_administration_is_admin_state",
+        "test_reference_graph_and_actual_c08_administration_is_admin"
+      ],
+      "runtime_proof": "/root/C08AdministrationIsAdminProof",
+      "rule": "Source-backed Administration.isAdmin(String, String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_get_info_optional_state": {
+      "status": "active",
+      "source_slice": "N2616",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.getInfoOptional(String)",
+      "params": [
+        {
+          "name": "info_present",
+          "type": "bool",
+          "schema": "source_administration_get_info_optional_state_input.info_present"
+        },
+        {
+          "name": "info_id",
+          "type": "String",
+          "schema": "source_administration_get_info_optional_state_input.info_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "info"
+      ],
+      "tests": [
+        "test_c08_administration_get_info_optional_registration",
+        "test_all_c08_administration_get_info_optional_input_evidence_is_exact",
+        "test_administration_get_info_optional_state",
+        "test_reference_graph_and_actual_c08_administration_get_info_optional"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetInfoOptionalProof",
+      "rule": "Source-backed Administration.getInfoOptional(String) state from Administration.java."
     }
   },
   "policy": {
