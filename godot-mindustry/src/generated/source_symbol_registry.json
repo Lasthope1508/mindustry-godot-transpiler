@@ -212826,6 +212826,646 @@
         "test_reference_graph_and_actual_c08_objectives_onplanet_to_string"
       ],
       "runtime_proof": "/root/C08ObjectivesOnPlanetToStringProof"
+    },
+    "source_map_objective_is_completed_input.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_is_completed_state",
+      "godot_symbol": "source_map_objective_is_completed_input.completed",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.isCompleted()",
+      "java_expr": "completed",
+      "rule": "The completed flag (MapObjectives.java:197).",
+      "tests": [
+        "test_c08_map_objective_is_completed_registration",
+        "test_all_c08_map_objective_is_completed_input_evidence_is_exact",
+        "test_map_objective_is_completed_state",
+        "test_reference_graph_and_actual_c08_map_objective_is_completed"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveIsCompletedProof"
+    },
+    "source_map_objective_is_completed_result.is_completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_is_completed_state",
+      "godot_symbol": "source_map_objective_is_completed_result.is_completed",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.isCompleted()",
+      "java_expr": "            return completed;",
+      "rule": "Whether the objective is done (MapObjectives.java:228-230).",
+      "tests": [
+        "test_c08_map_objective_is_completed_registration",
+        "test_all_c08_map_objective_is_completed_input_evidence_is_exact",
+        "test_map_objective_is_completed_state",
+        "test_reference_graph_and_actual_c08_map_objective_is_completed"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveIsCompletedProof"
+    },
+    "source_map_objective_qualified_input.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_qualified_state",
+      "godot_symbol": "source_map_objective_qualified_input.completed",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.qualified()",
+      "java_expr": "completed",
+      "rule": "The completed flag (MapObjectives.java:197).",
+      "tests": [
+        "test_c08_map_objective_qualified_registration",
+        "test_all_c08_map_objective_qualified_input_evidence_is_exact",
+        "test_map_objective_qualified_state",
+        "test_reference_graph_and_actual_c08_map_objective_qualified"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveQualifiedProof"
+    },
+    "source_map_objective_qualified_input.dependency_finished": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_qualified_state",
+      "godot_symbol": "source_map_objective_qualified_input.dependency_finished",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.qualified()",
+      "java_expr": "dependencyFinished()",
+      "rule": "Whether all parents are completed (MapObjectives.java:217-226).",
+      "tests": [
+        "test_c08_map_objective_qualified_registration",
+        "test_all_c08_map_objective_qualified_input_evidence_is_exact",
+        "test_map_objective_qualified_state",
+        "test_reference_graph_and_actual_c08_map_objective_qualified"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveQualifiedProof"
+    },
+    "source_map_objective_qualified_result.qualified": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_qualified_state",
+      "godot_symbol": "source_map_objective_qualified_result.qualified",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.qualified()",
+      "java_expr": "            return !completed && dependencyFinished();",
+      "rule": "Whether this objective should run at all (MapObjectives.java:233-235).",
+      "tests": [
+        "test_c08_map_objective_qualified_registration",
+        "test_all_c08_map_objective_qualified_input_evidence_is_exact",
+        "test_map_objective_qualified_state",
+        "test_reference_graph_and_actual_c08_map_objective_qualified"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveQualifiedProof"
+    },
+    "source_map_objective_text_result.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_text_state",
+      "godot_symbol": "source_map_objective_text_result.text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.text()",
+      "java_expr": "            return null;",
+      "rule": "The base text() returns null (MapObjectives.java:275-277).",
+      "tests": [
+        "test_c08_map_objective_text_registration",
+        "test_all_c08_map_objective_text_input_evidence_is_exact",
+        "test_map_objective_text_state",
+        "test_reference_graph_and_actual_c08_map_objective_text"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveTextProof"
+    },
+    "source_map_objective_details_input.details_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_details_state",
+      "godot_symbol": "source_map_objective_details_input.details_text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.details()",
+      "java_expr": "details",
+      "rule": "The details field (MapObjectives.java:182).",
+      "tests": [
+        "test_c08_map_objective_details_registration",
+        "test_all_c08_map_objective_details_input_evidence_is_exact",
+        "test_map_objective_details_state",
+        "test_reference_graph_and_actual_c08_map_objective_details"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveDetailsProof"
+    },
+    "source_map_objective_details_result.details": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_details_state",
+      "godot_symbol": "source_map_objective_details_result.details",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.details()",
+      "java_expr": "            return details;",
+      "rule": "Details that appear upon click (MapObjectives.java:280-282).",
+      "tests": [
+        "test_c08_map_objective_details_registration",
+        "test_all_c08_map_objective_details_input_evidence_is_exact",
+        "test_map_objective_details_state",
+        "test_reference_graph_and_actual_c08_map_objective_details"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveDetailsProof"
+    },
+    "source_map_objective_type_name_input.class_simple_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_type_name_state",
+      "godot_symbol": "source_map_objective_type_name_input.class_simple_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.typeName()",
+      "java_expr": "getClass().getSimpleName()",
+      "rule": "The runtime class simple name (MapObjectives.java:286).",
+      "tests": [
+        "test_c08_map_objective_type_name_registration",
+        "test_all_c08_map_objective_type_name_input_evidence_is_exact",
+        "test_map_objective_type_name_state",
+        "test_reference_graph_and_actual_c08_map_objective_type_name"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveTypeNameProof"
+    },
+    "source_map_objective_type_name_input.localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_type_name_state",
+      "godot_symbol": "source_map_objective_type_name_input.localized",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.typeName()",
+      "java_expr": "Core.bundle.get(\"objective.\" + className.toLowerCase() + \".name\", className)",
+      "rule": "The bundle-localized type name, or null when headless (MapObjectives.java:287).",
+      "tests": [
+        "test_c08_map_objective_type_name_registration",
+        "test_all_c08_map_objective_type_name_input_evidence_is_exact",
+        "test_map_objective_type_name_state",
+        "test_reference_graph_and_actual_c08_map_objective_type_name"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveTypeNameProof"
+    },
+    "source_map_objective_type_name_result.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_type_name_state",
+      "godot_symbol": "source_map_objective_type_name_result.type_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.typeName()",
+      "java_expr": "            return Core.bundle == null ? className : Core.bundle.get(\"objective.\" + className.toLowerCase() + \".name\", className);",
+      "rule": "The localized type-name of this objective (MapObjectives.java:285-288).",
+      "tests": [
+        "test_c08_map_objective_type_name_registration",
+        "test_all_c08_map_objective_type_name_input_evidence_is_exact",
+        "test_map_objective_type_name_state",
+        "test_reference_graph_and_actual_c08_map_objective_type_name"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveTypeNameProof"
+    },
+    "source_research_objective_to_string_input.content_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_research_objective_to_string_state",
+      "godot_symbol": "source_research_objective_to_string_input.content_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ResearchObjective.toString()",
+      "java_expr": "content",
+      "rule": "The researched content (MapObjectives.java:298).",
+      "tests": [
+        "test_c08_research_objective_to_string_registration",
+        "test_all_c08_research_objective_to_string_input_evidence_is_exact",
+        "test_research_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_research_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08ResearchObjectiveToStringProof"
+    },
+    "source_research_objective_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_research_objective_to_string_state",
+      "godot_symbol": "source_research_objective_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ResearchObjective.toString()",
+      "java_expr": "            return \"research: \" + content;",
+      "rule": "The research objective as \"research: <content>\" (MapObjectives.java:322-324).",
+      "tests": [
+        "test_c08_research_objective_to_string_registration",
+        "test_all_c08_research_objective_to_string_input_evidence_is_exact",
+        "test_research_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_research_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08ResearchObjectiveToStringProof"
+    },
+    "source_produce_objective_to_string_input.content_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_to_string_state",
+      "godot_symbol": "source_produce_objective_to_string_input.content_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ProduceObjective.toString()",
+      "java_expr": "content",
+      "rule": "The produced content (MapObjectives.java:329).",
+      "tests": [
+        "test_c08_produce_objective_to_string_registration",
+        "test_all_c08_produce_objective_to_string_input_evidence_is_exact",
+        "test_produce_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_produce_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08ProduceObjectiveToStringProof"
+    },
+    "source_produce_objective_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_to_string_state",
+      "godot_symbol": "source_produce_objective_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ProduceObjective.toString()",
+      "java_expr": "            return \"produce: \" + content;",
+      "rule": "The produce objective as \"produce: <content>\" (MapObjectives.java:353-355).",
+      "tests": [
+        "test_c08_produce_objective_to_string_registration",
+        "test_all_c08_produce_objective_to_string_input_evidence_is_exact",
+        "test_produce_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_produce_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08ProduceObjectiveToStringProof"
+    },
+    "source_item_objective_to_string_input.item_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_item_objective_to_string_state",
+      "godot_symbol": "source_item_objective_to_string_input.item_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ItemObjective.toString()",
+      "java_expr": "item",
+      "rule": "The item to have in the core (MapObjectives.java:360).",
+      "tests": [
+        "test_c08_item_objective_to_string_registration",
+        "test_all_c08_item_objective_to_string_input_evidence_is_exact",
+        "test_item_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_item_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemObjectiveToStringProof"
+    },
+    "source_item_objective_to_string_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_item_objective_to_string_state",
+      "godot_symbol": "source_item_objective_to_string_input.amount",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ItemObjective.toString()",
+      "java_expr": "amount",
+      "rule": "The required amount (MapObjectives.java:361).",
+      "tests": [
+        "test_c08_item_objective_to_string_registration",
+        "test_all_c08_item_objective_to_string_input_evidence_is_exact",
+        "test_item_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_item_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemObjectiveToStringProof"
+    },
+    "source_item_objective_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_item_objective_to_string_state",
+      "godot_symbol": "source_item_objective_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ItemObjective.toString()",
+      "java_expr": "            return \"item: \" + item + \" x\"  + amount;",
+      "rule": "The item objective as \"item: <item> x<amount>\" (MapObjectives.java:386-388).",
+      "tests": [
+        "test_c08_item_objective_to_string_registration",
+        "test_all_c08_item_objective_to_string_input_evidence_is_exact",
+        "test_item_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_item_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemObjectiveToStringProof"
+    },
+    "source_core_item_objective_to_string_input.item_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_to_string_state",
+      "godot_symbol": "source_core_item_objective_to_string_input.item_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.CoreItemObjective.toString()",
+      "java_expr": "item",
+      "rule": "The item to get in the core (MapObjectives.java:393).",
+      "tests": [
+        "test_c08_core_item_objective_to_string_registration",
+        "test_all_c08_core_item_objective_to_string_input_evidence_is_exact",
+        "test_core_item_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_core_item_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08CoreItemObjectiveToStringProof"
+    },
+    "source_core_item_objective_to_string_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_to_string_state",
+      "godot_symbol": "source_core_item_objective_to_string_input.amount",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.CoreItemObjective.toString()",
+      "java_expr": "amount",
+      "rule": "The required amount (MapObjectives.java:394).",
+      "tests": [
+        "test_c08_core_item_objective_to_string_registration",
+        "test_all_c08_core_item_objective_to_string_input_evidence_is_exact",
+        "test_core_item_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_core_item_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08CoreItemObjectiveToStringProof"
+    },
+    "source_core_item_objective_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_to_string_state",
+      "godot_symbol": "source_core_item_objective_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.CoreItemObjective.toString()",
+      "java_expr": "            return \"coreItem: \" + item + \" x\"  + amount;",
+      "rule": "The core-item objective as \"coreItem: <item> x<amount>\" (MapObjectives.java:419-421).",
+      "tests": [
+        "test_c08_core_item_objective_to_string_registration",
+        "test_all_c08_core_item_objective_to_string_input_evidence_is_exact",
+        "test_core_item_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_core_item_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08CoreItemObjectiveToStringProof"
+    },
+    "source_build_count_objective_to_string_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_to_string_state",
+      "godot_symbol": "source_build_count_objective_to_string_input.block_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.BuildCountObjective.toString()",
+      "java_expr": "block",
+      "rule": "The block to build (MapObjectives.java:426).",
+      "tests": [
+        "test_c08_build_count_objective_to_string_registration",
+        "test_all_c08_build_count_objective_to_string_input_evidence_is_exact",
+        "test_build_count_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_build_count_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08BuildCountObjectiveToStringProof"
+    },
+    "source_build_count_objective_to_string_input.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_to_string_state",
+      "godot_symbol": "source_build_count_objective_to_string_input.count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.BuildCountObjective.toString()",
+      "java_expr": "count",
+      "rule": "The required build count (MapObjectives.java:427).",
+      "tests": [
+        "test_c08_build_count_objective_to_string_registration",
+        "test_all_c08_build_count_objective_to_string_input_evidence_is_exact",
+        "test_build_count_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_build_count_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08BuildCountObjectiveToStringProof"
+    },
+    "source_build_count_objective_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_to_string_state",
+      "godot_symbol": "source_build_count_objective_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.BuildCountObjective.toString()",
+      "java_expr": "            return \"buildCount: \" + block + \" x\"  + count;",
+      "rule": "The build-count objective as \"buildCount: <block> x<count>\" (MapObjectives.java:452-454).",
+      "tests": [
+        "test_c08_build_count_objective_to_string_registration",
+        "test_all_c08_build_count_objective_to_string_input_evidence_is_exact",
+        "test_build_count_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_build_count_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08BuildCountObjectiveToStringProof"
+    },
+    "source_unit_count_objective_to_string_input.unit_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_to_string_state",
+      "godot_symbol": "source_unit_count_objective_to_string_input.unit_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.UnitCountObjective.toString()",
+      "java_expr": "unit",
+      "rule": "The unit to produce (MapObjectives.java:459).",
+      "tests": [
+        "test_c08_unit_count_objective_to_string_registration",
+        "test_all_c08_unit_count_objective_to_string_input_evidence_is_exact",
+        "test_unit_count_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_unit_count_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08UnitCountObjectiveToStringProof"
+    },
+    "source_unit_count_objective_to_string_input.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_to_string_state",
+      "godot_symbol": "source_unit_count_objective_to_string_input.count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.UnitCountObjective.toString()",
+      "java_expr": "count",
+      "rule": "The required unit count (MapObjectives.java:460).",
+      "tests": [
+        "test_c08_unit_count_objective_to_string_registration",
+        "test_all_c08_unit_count_objective_to_string_input_evidence_is_exact",
+        "test_unit_count_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_unit_count_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08UnitCountObjectiveToStringProof"
+    },
+    "source_unit_count_objective_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_to_string_state",
+      "godot_symbol": "source_unit_count_objective_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.UnitCountObjective.toString()",
+      "java_expr": "            return \"unitCount: \" + unit + \" x\"  + count;",
+      "rule": "The unit-count objective as \"unitCount: <unit> x<count>\" (MapObjectives.java:485-487).",
+      "tests": [
+        "test_c08_unit_count_objective_to_string_registration",
+        "test_all_c08_unit_count_objective_to_string_input_evidence_is_exact",
+        "test_unit_count_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_unit_count_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08UnitCountObjectiveToStringProof"
+    },
+    "source_destroy_units_objective_to_string_input.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_to_string_state",
+      "godot_symbol": "source_destroy_units_objective_to_string_input.count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyUnitsObjective.toString()",
+      "java_expr": "count",
+      "rule": "The number of units to destroy (MapObjectives.java:492).",
+      "tests": [
+        "test_c08_destroy_units_objective_to_string_registration",
+        "test_all_c08_destroy_units_objective_to_string_input_evidence_is_exact",
+        "test_destroy_units_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_destroy_units_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveToStringProof"
+    },
+    "source_destroy_units_objective_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_to_string_state",
+      "godot_symbol": "source_destroy_units_objective_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyUnitsObjective.toString()",
+      "java_expr": "            return \"destroyUnits: \" + count;",
+      "rule": "The destroy-units objective as \"destroyUnits: <count>\" (MapObjectives.java:511-513).",
+      "tests": [
+        "test_c08_destroy_units_objective_to_string_registration",
+        "test_all_c08_destroy_units_objective_to_string_input_evidence_is_exact",
+        "test_destroy_units_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_destroy_units_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveToStringProof"
+    },
+    "source_timer_objective_to_string_input.duration_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_to_string_state",
+      "godot_symbol": "source_timer_objective_to_string_input.duration_text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.toString()",
+      "java_expr": "duration",
+      "rule": "The timer duration as a Java Float.toString string (MapObjectives.java:518).",
+      "tests": [
+        "test_c08_timer_objective_to_string_registration",
+        "test_all_c08_timer_objective_to_string_input_evidence_is_exact",
+        "test_timer_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_timer_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveToStringProof"
+    },
+    "source_timer_objective_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_to_string_state",
+      "godot_symbol": "source_timer_objective_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.toString()",
+      "java_expr": "            return \"timer: \" + duration;",
+      "rule": "The timer objective as \"timer: <duration>\" (MapObjectives.java:583-585).",
+      "tests": [
+        "test_c08_timer_objective_to_string_registration",
+        "test_all_c08_timer_objective_to_string_input_evidence_is_exact",
+        "test_timer_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_timer_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveToStringProof"
+    },
+    "source_destroy_block_objective_to_string_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_to_string_state",
+      "godot_symbol": "source_destroy_block_objective_to_string_input.block_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.toString()",
+      "java_expr": "block",
+      "rule": "The block to destroy (MapObjectives.java:591).",
+      "tests": [
+        "test_c08_destroy_block_objective_to_string_registration",
+        "test_all_c08_destroy_block_objective_to_string_input_evidence_is_exact",
+        "test_destroy_block_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveToStringProof"
+    },
+    "source_destroy_block_objective_to_string_input.team_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_to_string_state",
+      "godot_symbol": "source_destroy_block_objective_to_string_input.team_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.toString()",
+      "java_expr": "team",
+      "rule": "The owning team (MapObjectives.java:590).",
+      "tests": [
+        "test_c08_destroy_block_objective_to_string_registration",
+        "test_all_c08_destroy_block_objective_to_string_input_evidence_is_exact",
+        "test_destroy_block_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveToStringProof"
+    },
+    "source_destroy_block_objective_to_string_input.pos_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_to_string_state",
+      "godot_symbol": "source_destroy_block_objective_to_string_input.pos_x",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.toString()",
+      "java_expr": "pos.x",
+      "rule": "The target tile x (MapObjectives.java:589).",
+      "tests": [
+        "test_c08_destroy_block_objective_to_string_registration",
+        "test_all_c08_destroy_block_objective_to_string_input_evidence_is_exact",
+        "test_destroy_block_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveToStringProof"
+    },
+    "source_destroy_block_objective_to_string_input.pos_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_to_string_state",
+      "godot_symbol": "source_destroy_block_objective_to_string_input.pos_y",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.toString()",
+      "java_expr": "pos.y",
+      "rule": "The target tile y (MapObjectives.java:589).",
+      "tests": [
+        "test_c08_destroy_block_objective_to_string_registration",
+        "test_all_c08_destroy_block_objective_to_string_input_evidence_is_exact",
+        "test_destroy_block_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveToStringProof"
+    },
+    "source_destroy_block_objective_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_to_string_state",
+      "godot_symbol": "source_destroy_block_objective_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.toString()",
+      "java_expr": "            return \"destroyBlock: \" + block  + \":\" + team + \" \" + pos;",
+      "rule": "The destroy-block objective as \"destroyBlock: <block>:<team> (x, y)\" (MapObjectives.java:618-620).",
+      "tests": [
+        "test_c08_destroy_block_objective_to_string_registration",
+        "test_all_c08_destroy_block_objective_to_string_input_evidence_is_exact",
+        "test_destroy_block_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveToStringProof"
+    },
+    "source_destroy_blocks_objective_to_string_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_to_string_state",
+      "godot_symbol": "source_destroy_blocks_objective_to_string_input.block_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.toString()",
+      "java_expr": "block",
+      "rule": "The block to destroy (MapObjectives.java:626).",
+      "tests": [
+        "test_c08_destroy_blocks_objective_to_string_registration",
+        "test_all_c08_destroy_blocks_objective_to_string_input_evidence_is_exact",
+        "test_destroy_blocks_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveToStringProof"
+    },
+    "source_destroy_blocks_objective_to_string_input.team_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_to_string_state",
+      "godot_symbol": "source_destroy_blocks_objective_to_string_input.team_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.toString()",
+      "java_expr": "team",
+      "rule": "The owning team (MapObjectives.java:625).",
+      "tests": [
+        "test_c08_destroy_blocks_objective_to_string_registration",
+        "test_all_c08_destroy_blocks_objective_to_string_input_evidence_is_exact",
+        "test_destroy_blocks_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveToStringProof"
+    },
+    "source_destroy_blocks_objective_to_string_input.positions_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_to_string_state",
+      "godot_symbol": "source_destroy_blocks_objective_to_string_input.positions_text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.toString()",
+      "java_expr": "Arrays.toString(positions)",
+      "rule": "The positions as a Java Arrays.toString string (MapObjectives.java:624).",
+      "tests": [
+        "test_c08_destroy_blocks_objective_to_string_registration",
+        "test_all_c08_destroy_blocks_objective_to_string_input_evidence_is_exact",
+        "test_destroy_blocks_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveToStringProof"
+    },
+    "source_destroy_blocks_objective_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_to_string_state",
+      "godot_symbol": "source_destroy_blocks_objective_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.toString()",
+      "java_expr": "            return \"destroyBlocks: \" + block + \":\" + team + \" \" + Arrays.toString(positions);",
+      "rule": "The destroy-blocks objective as \"destroyBlocks: <block>:<team> [(x, y), ...]\" (MapObjectives.java:663-665).",
+      "tests": [
+        "test_c08_destroy_blocks_objective_to_string_registration",
+        "test_all_c08_destroy_blocks_objective_to_string_input_evidence_is_exact",
+        "test_destroy_blocks_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveToStringProof"
     }
   },
   "version": 1
