@@ -99551,6 +99551,136 @@
       ],
       "runtime_proof": "/root/C08PatchAssetToStringProof",
       "rule": "Source-backed PatchAsset.toString() state from core/src/mindustry/mod/data/PatchAsset.java."
+    },
+    "SourceUIState.source_ui_format_icons_state": {
+      "status": "active",
+      "source_slice": "N2641",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.formatIcons(String)",
+      "params": [
+        {
+          "name": "s",
+          "type": "String",
+          "schema": "source_ui_format_icons_input.s"
+        },
+        {
+          "name": "icon_codes",
+          "type": "Dictionary",
+          "schema": "source_ui_format_icons_input.icon_codes"
+        },
+        {
+          "name": "unicode_strs",
+          "type": "Dictionary",
+          "schema": "source_ui_format_icons_input.unicode_strs"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "formatted"
+      ],
+      "tests": [
+        "test_c08_ui_format_icons_registration",
+        "test_all_c08_ui_format_icons_input_evidence_is_exact",
+        "test_ui_format_icons_state",
+        "test_reference_graph_and_actual_c08_ui_format_icons"
+      ],
+      "runtime_proof": "/root/C08UIFormatIconsProof",
+      "rule": "Source-backed UI.formatIcons(String) state from core/src/mindustry/core/UI.java."
+    },
+    "SourceUIState.source_ui_format_time_state": {
+      "status": "active",
+      "source_slice": "N2641",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.formatTime(float)",
+      "params": [
+        {
+          "name": "ticks",
+          "type": "float",
+          "schema": "source_ui_format_time_input.ticks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "formatted"
+      ],
+      "tests": [
+        "test_c08_ui_format_time_registration",
+        "test_all_c08_ui_format_time_input_evidence_is_exact",
+        "test_ui_format_time_state",
+        "test_reference_graph_and_actual_c08_ui_format_time"
+      ],
+      "runtime_proof": "/root/C08UIFormatTimeProof",
+      "rule": "Source-backed UI.formatTime(float) state from core/src/mindustry/core/UI.java."
+    },
+    "SourceUIState.source_ui_format_amount_state": {
+      "status": "active",
+      "source_slice": "N2641",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.formatAmount(long)",
+      "params": [
+        {
+          "name": "number",
+          "type": "int",
+          "schema": "source_ui_format_amount_input.number"
+        },
+        {
+          "name": "fixed_text",
+          "type": "String",
+          "schema": "source_ui_format_amount_input.fixed_text"
+        },
+        {
+          "name": "billions_text",
+          "type": "String",
+          "schema": "source_ui_format_amount_input.billions_text"
+        },
+        {
+          "name": "millions_text",
+          "type": "String",
+          "schema": "source_ui_format_amount_input.millions_text"
+        },
+        {
+          "name": "thousands_text",
+          "type": "String",
+          "schema": "source_ui_format_amount_input.thousands_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "formatted"
+      ],
+      "tests": [
+        "test_c08_ui_format_amount_registration",
+        "test_all_c08_ui_format_amount_input_evidence_is_exact",
+        "test_ui_format_amount_state",
+        "test_reference_graph_and_actual_c08_ui_format_amount"
+      ],
+      "runtime_proof": "/root/C08UIFormatAmountProof",
+      "rule": "Source-backed UI.formatAmount(long) state from core/src/mindustry/core/UI.java."
+    },
+    "SourceUIState.source_ui_round_amount_state": {
+      "status": "active",
+      "source_slice": "N2641",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.roundAmount(int)",
+      "params": [
+        {
+          "name": "number",
+          "type": "int",
+          "schema": "source_ui_round_amount_input.number"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "rounded"
+      ],
+      "tests": [
+        "test_c08_ui_round_amount_registration",
+        "test_all_c08_ui_round_amount_input_evidence_is_exact",
+        "test_ui_round_amount_state",
+        "test_reference_graph_and_actual_c08_ui_round_amount"
+      ],
+      "runtime_proof": "/root/C08UIRoundAmountProof",
+      "rule": "Source-backed UI.roundAmount(int) state from core/src/mindustry/core/UI.java."
     }
   },
   "policy": {

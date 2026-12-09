@@ -287920,6 +287920,218 @@
       },
       "runtime_proof": "/root/C08PatchAssetToStringProof",
       "rule": "Source-backed PatchAsset.toString() state from core/src/mindustry/mod/data/PatchAsset.java."
+    },
+    "source_ui_format_icons_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_format_icons_state",
+      "source_slice": "N2641",
+      "keys": {
+        "s": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "formatIcons(String s)",
+          "rule": "The input string (UI.java:736).",
+          "used_by": [
+            "SourceUIState.source_ui_format_icons_state"
+          ]
+        },
+        "icon_codes": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "Iconc.codes.containsKey(token)",
+          "rule": "Precomputed Iconc.codes map, token to char code (UI.java:745).",
+          "used_by": [
+            "SourceUIState.source_ui_format_icons_state"
+          ]
+        },
+        "unicode_strs": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "Fonts.hasUnicodeStr(token)",
+          "rule": "Precomputed unicode-name map for the Fonts fallback (UI.java:749).",
+          "used_by": [
+            "SourceUIState.source_ui_format_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIFormatIconsProof",
+      "rule": "Source-backed UI.formatIcons(String) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_format_icons_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_format_icons_state",
+      "source_slice": "N2641",
+      "keys": {
+        "formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return changed ? buffer.toString() : s;",
+          "rule": "The formatted string (UI.java:760).",
+          "used_by": [
+            "SourceUIState.source_ui_format_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIFormatIconsProof",
+      "rule": "Source-backed UI.formatIcons(String) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_format_time_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_format_time_state",
+      "source_slice": "N2641",
+      "keys": {
+        "ticks": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "formatTime(float ticks)",
+          "rule": "Ticks (UI.java:767).",
+          "used_by": [
+            "SourceUIState.source_ui_format_time_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIFormatTimeProof",
+      "rule": "Source-backed UI.formatTime(float) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_format_time_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_format_time_state",
+      "source_slice": "N2641",
+      "keys": {
+        "formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(seconds < 60) return \"0:\" + (seconds < 10 ? \"0\" : \"\") + seconds;",
+          "rule": "The formatted time (UI.java:769).",
+          "used_by": [
+            "SourceUIState.source_ui_format_time_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIFormatTimeProof",
+      "rule": "Source-backed UI.formatTime(float) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_format_amount_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_format_amount_state",
+      "source_slice": "N2641",
+      "keys": {
+        "number": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "formatAmount(long number)",
+          "rule": "The amount (UI.java:781).",
+          "used_by": [
+            "SourceUIState.source_ui_format_amount_state"
+          ]
+        },
+        "fixed_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "Strings.fixed(mag / 1_000_000_000f, 1)",
+          "rule": "Precomputed Strings.fixed for the applicable magnitude (UI.java:789).",
+          "used_by": [
+            "SourceUIState.source_ui_format_amount_state"
+          ]
+        },
+        "billions_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "\"[gray]\" + billions + \"[]\"",
+          "rule": "Precomputed bundle string unit.billions (UI.java:181, 789).",
+          "used_by": [
+            "SourceUIState.source_ui_format_amount_state"
+          ]
+        },
+        "millions_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "\"[gray]\" + millions + \"[]\"",
+          "rule": "Precomputed bundle string unit.millions (UI.java:182, 791).",
+          "used_by": [
+            "SourceUIState.source_ui_format_amount_state"
+          ]
+        },
+        "thousands_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "\"[gray]\" + thousands + \"[]\"",
+          "rule": "Precomputed bundle string unit.thousands (UI.java:183, 793).",
+          "used_by": [
+            "SourceUIState.source_ui_format_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIFormatAmountProof",
+      "rule": "Source-backed UI.formatAmount(long) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_format_amount_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_format_amount_state",
+      "source_slice": "N2641",
+      "keys": {
+        "formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            return sign + Strings.fixed(mag / 1_000_000_000f, 1) + \"[gray]\" + billions + \"[]\";",
+          "rule": "The formatted amount (UI.java:789).",
+          "used_by": [
+            "SourceUIState.source_ui_format_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIFormatAmountProof",
+      "rule": "Source-backed UI.formatAmount(long) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_round_amount_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_round_amount_state",
+      "source_slice": "N2641",
+      "keys": {
+        "number": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "roundAmount(int number)",
+          "rule": "The amount (UI.java:801).",
+          "used_by": [
+            "SourceUIState.source_ui_round_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIRoundAmountProof",
+      "rule": "Source-backed UI.roundAmount(int) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_round_amount_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_round_amount_state",
+      "source_slice": "N2641",
+      "keys": {
+        "rounded": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            return Mathf.round(number, 100_000_000);",
+          "rule": "The rounded amount (UI.java:803).",
+          "used_by": [
+            "SourceUIState.source_ui_round_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIRoundAmountProof",
+      "rule": "Source-backed UI.roundAmount(int) state from core/src/mindustry/core/UI.java."
     }
   },
   "version": 1

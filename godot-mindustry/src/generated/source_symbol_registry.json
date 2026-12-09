@@ -215274,6 +215274,230 @@
         "test_reference_graph_and_actual_c08_patch_asset_to_string"
       ],
       "runtime_proof": "/root/C08PatchAssetToStringProof"
+    },
+    "source_ui_format_icons_input.s": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_format_icons_state",
+      "godot_symbol": "source_ui_format_icons_input.s",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.formatIcons(String)",
+      "java_expr": "formatIcons(String s)",
+      "rule": "The input string (UI.java:736).",
+      "tests": [
+        "test_c08_ui_format_icons_registration",
+        "test_all_c08_ui_format_icons_input_evidence_is_exact",
+        "test_ui_format_icons_state",
+        "test_reference_graph_and_actual_c08_ui_format_icons"
+      ],
+      "runtime_proof": "/root/C08UIFormatIconsProof"
+    },
+    "source_ui_format_icons_input.icon_codes": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_format_icons_state",
+      "godot_symbol": "source_ui_format_icons_input.icon_codes",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.formatIcons(String)",
+      "java_expr": "Iconc.codes.containsKey(token)",
+      "rule": "Precomputed Iconc.codes map, token to char code (UI.java:745).",
+      "tests": [
+        "test_c08_ui_format_icons_registration",
+        "test_all_c08_ui_format_icons_input_evidence_is_exact",
+        "test_ui_format_icons_state",
+        "test_reference_graph_and_actual_c08_ui_format_icons"
+      ],
+      "runtime_proof": "/root/C08UIFormatIconsProof"
+    },
+    "source_ui_format_icons_input.unicode_strs": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_format_icons_state",
+      "godot_symbol": "source_ui_format_icons_input.unicode_strs",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.formatIcons(String)",
+      "java_expr": "Fonts.hasUnicodeStr(token)",
+      "rule": "Precomputed unicode-name map for the Fonts fallback (UI.java:749).",
+      "tests": [
+        "test_c08_ui_format_icons_registration",
+        "test_all_c08_ui_format_icons_input_evidence_is_exact",
+        "test_ui_format_icons_state",
+        "test_reference_graph_and_actual_c08_ui_format_icons"
+      ],
+      "runtime_proof": "/root/C08UIFormatIconsProof"
+    },
+    "source_ui_format_icons_result.formatted": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_format_icons_state",
+      "godot_symbol": "source_ui_format_icons_result.formatted",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.formatIcons(String)",
+      "java_expr": "        return changed ? buffer.toString() : s;",
+      "rule": "The formatted string (UI.java:760).",
+      "tests": [
+        "test_c08_ui_format_icons_registration",
+        "test_all_c08_ui_format_icons_input_evidence_is_exact",
+        "test_ui_format_icons_state",
+        "test_reference_graph_and_actual_c08_ui_format_icons"
+      ],
+      "runtime_proof": "/root/C08UIFormatIconsProof"
+    },
+    "source_ui_format_time_input.ticks": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_format_time_state",
+      "godot_symbol": "source_ui_format_time_input.ticks",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.formatTime(float)",
+      "java_expr": "formatTime(float ticks)",
+      "rule": "Ticks (UI.java:767).",
+      "tests": [
+        "test_c08_ui_format_time_registration",
+        "test_all_c08_ui_format_time_input_evidence_is_exact",
+        "test_ui_format_time_state",
+        "test_reference_graph_and_actual_c08_ui_format_time"
+      ],
+      "runtime_proof": "/root/C08UIFormatTimeProof"
+    },
+    "source_ui_format_time_result.formatted": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_format_time_state",
+      "godot_symbol": "source_ui_format_time_result.formatted",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.formatTime(float)",
+      "java_expr": "        if(seconds < 60) return \"0:\" + (seconds < 10 ? \"0\" : \"\") + seconds;",
+      "rule": "The formatted time (UI.java:769).",
+      "tests": [
+        "test_c08_ui_format_time_registration",
+        "test_all_c08_ui_format_time_input_evidence_is_exact",
+        "test_ui_format_time_state",
+        "test_reference_graph_and_actual_c08_ui_format_time"
+      ],
+      "runtime_proof": "/root/C08UIFormatTimeProof"
+    },
+    "source_ui_format_amount_input.number": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_format_amount_state",
+      "godot_symbol": "source_ui_format_amount_input.number",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.formatAmount(long)",
+      "java_expr": "formatAmount(long number)",
+      "rule": "The amount (UI.java:781).",
+      "tests": [
+        "test_c08_ui_format_amount_registration",
+        "test_all_c08_ui_format_amount_input_evidence_is_exact",
+        "test_ui_format_amount_state",
+        "test_reference_graph_and_actual_c08_ui_format_amount"
+      ],
+      "runtime_proof": "/root/C08UIFormatAmountProof"
+    },
+    "source_ui_format_amount_input.fixed_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_format_amount_state",
+      "godot_symbol": "source_ui_format_amount_input.fixed_text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.formatAmount(long)",
+      "java_expr": "Strings.fixed(mag / 1_000_000_000f, 1)",
+      "rule": "Precomputed Strings.fixed for the applicable magnitude (UI.java:789).",
+      "tests": [
+        "test_c08_ui_format_amount_registration",
+        "test_all_c08_ui_format_amount_input_evidence_is_exact",
+        "test_ui_format_amount_state",
+        "test_reference_graph_and_actual_c08_ui_format_amount"
+      ],
+      "runtime_proof": "/root/C08UIFormatAmountProof"
+    },
+    "source_ui_format_amount_input.billions_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_format_amount_state",
+      "godot_symbol": "source_ui_format_amount_input.billions_text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.formatAmount(long)",
+      "java_expr": "\"[gray]\" + billions + \"[]\"",
+      "rule": "Precomputed bundle string unit.billions (UI.java:181, 789).",
+      "tests": [
+        "test_c08_ui_format_amount_registration",
+        "test_all_c08_ui_format_amount_input_evidence_is_exact",
+        "test_ui_format_amount_state",
+        "test_reference_graph_and_actual_c08_ui_format_amount"
+      ],
+      "runtime_proof": "/root/C08UIFormatAmountProof"
+    },
+    "source_ui_format_amount_input.millions_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_format_amount_state",
+      "godot_symbol": "source_ui_format_amount_input.millions_text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.formatAmount(long)",
+      "java_expr": "\"[gray]\" + millions + \"[]\"",
+      "rule": "Precomputed bundle string unit.millions (UI.java:182, 791).",
+      "tests": [
+        "test_c08_ui_format_amount_registration",
+        "test_all_c08_ui_format_amount_input_evidence_is_exact",
+        "test_ui_format_amount_state",
+        "test_reference_graph_and_actual_c08_ui_format_amount"
+      ],
+      "runtime_proof": "/root/C08UIFormatAmountProof"
+    },
+    "source_ui_format_amount_input.thousands_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_format_amount_state",
+      "godot_symbol": "source_ui_format_amount_input.thousands_text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.formatAmount(long)",
+      "java_expr": "\"[gray]\" + thousands + \"[]\"",
+      "rule": "Precomputed bundle string unit.thousands (UI.java:183, 793).",
+      "tests": [
+        "test_c08_ui_format_amount_registration",
+        "test_all_c08_ui_format_amount_input_evidence_is_exact",
+        "test_ui_format_amount_state",
+        "test_reference_graph_and_actual_c08_ui_format_amount"
+      ],
+      "runtime_proof": "/root/C08UIFormatAmountProof"
+    },
+    "source_ui_format_amount_result.formatted": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_format_amount_state",
+      "godot_symbol": "source_ui_format_amount_result.formatted",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.formatAmount(long)",
+      "java_expr": "            return sign + Strings.fixed(mag / 1_000_000_000f, 1) + \"[gray]\" + billions + \"[]\";",
+      "rule": "The formatted amount (UI.java:789).",
+      "tests": [
+        "test_c08_ui_format_amount_registration",
+        "test_all_c08_ui_format_amount_input_evidence_is_exact",
+        "test_ui_format_amount_state",
+        "test_reference_graph_and_actual_c08_ui_format_amount"
+      ],
+      "runtime_proof": "/root/C08UIFormatAmountProof"
+    },
+    "source_ui_round_amount_input.number": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_round_amount_state",
+      "godot_symbol": "source_ui_round_amount_input.number",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.roundAmount(int)",
+      "java_expr": "roundAmount(int number)",
+      "rule": "The amount (UI.java:801).",
+      "tests": [
+        "test_c08_ui_round_amount_registration",
+        "test_all_c08_ui_round_amount_input_evidence_is_exact",
+        "test_ui_round_amount_state",
+        "test_reference_graph_and_actual_c08_ui_round_amount"
+      ],
+      "runtime_proof": "/root/C08UIRoundAmountProof"
+    },
+    "source_ui_round_amount_result.rounded": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_round_amount_state",
+      "godot_symbol": "source_ui_round_amount_result.rounded",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.roundAmount(int)",
+      "java_expr": "            return Mathf.round(number, 100_000_000);",
+      "rule": "The rounded amount (UI.java:803).",
+      "tests": [
+        "test_c08_ui_round_amount_registration",
+        "test_all_c08_ui_round_amount_input_evidence_is_exact",
+        "test_ui_round_amount_state",
+        "test_reference_graph_and_actual_c08_ui_round_amount"
+      ],
+      "runtime_proof": "/root/C08UIRoundAmountProof"
     }
   },
   "version": 1
