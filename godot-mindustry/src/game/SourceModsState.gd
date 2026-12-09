@@ -33,6 +33,11 @@ class_name SourceModsState
 # LoadedMod.createSteamPreview (1390),
 # ModMeta.isBlacklisted (1446),
 # ModMeta.shortDescription (1450).
+# (N2659, batch C8-36 SLOT-B8 -- Tier B, adds
+# Mods.getIncompatibility (1007) between
+# getModStrings and list, plus ModMeta.cleanup
+# (1455) between shortDescription and
+# getMinMajor, in Java order.)
 
 
 # Mods.mainLoader() — Mods.java:59-61:
@@ -171,6 +176,28 @@ static func source_mods_get_mod_strings_state(mods: Array) -> Dictionary:
 		if not entry["hidden"] and entry["enabled"]:
 			mod_strings.append(entry["name"] + ":" + entry["version"])
 	return {"mod_strings": mod_strings}
+
+
+# Mods.getIncompatibility(Seq) (Mods.java:1007-1016):
+#     public Seq<String> getIncompatibility(Seq<String> out){
+#         Seq<String> mods = getModStrings();
+#         Seq<String> result = mods.copy();
+#         for(String mod : mods){
+#             if(out.remove(mod)){
+#                 result.remove(mod);
+#             }
+#         }
+#         return result;
+#     }
+# Frame: getModStrings() arrives precomputed as `mods`; `out` arrives as a copy of the caller's Seq (Java mutates its out arg -- the mutation is NOT visible to the caller through the frame). GD copies both, removes each mod found in out from the result (first occurrence; the arc Seq.remove / GD Array.erase match), and returns the remainder.
+static func source_mods_get_incompatibility_state(mods: Array, out: Array) -> Dictionary:
+	var result: Array = mods.duplicate()
+	var out_copy: Array = out.duplicate()
+	for mod in mods:
+		if out_copy.has(mod):
+			out_copy.erase(mod)
+			result.erase(mod)
+	return {"incompatible": result}
 
 
 # Mods.list() — Mods.java:1018-1020:
@@ -533,6 +560,113 @@ static func source_mod_meta_short_description_state(subtitle, description, max_l
 	elif description != null and description.length() <= max_len:
 		base = description
 	return {"short_description": _strings_truncate(base, max_len, "...")}
+
+# arc Strings.stripColors (N2626, C8-28 SLOT-B5):
+# Strings.java:190-213 + parseColorMarkup
+# (arc Strings.java:228-256), frame decided in
+# C8-25 7.1 -- the same helper as SourceMapState
+# and SourceAdministrationState (one copy per
+# home, per the C8-28 SLOT-B5 draft). Scans one
+# char at a time; on "[" tries to parse a color
+# tag after it: "#" + 1-8 hex digits + "]" is
+# stripped; "[[" is an escape (keeps ONE "[" and
+# re-examines the second "[" as a new tag); "[]"
+# (pop) is stripped; a known color name + "]" is
+# stripped only when the name is in the
+# arc-default Colors table (Colors.java:55-103
+# reset(): 38 UPPER names plus the lowercase
+# no-underscore copy of each); an unknown name
+# keeps the whole "[name]" literally; a "["
+# at the end of the string is kept.
+# Colors.get is an exact map lookup, so the
+# match is case-sensitive. LIMIT: color names
+# registered by mods at runtime (outside the
+# arc-default table) are out of frame (C8-25 7.1).
+const _STRIP_COLOR_NAMES := {
+	"CLEAR": true, "BLACK": true, "WHITE": true, "LIGHT_GRAY": true, "GRAY": true, "DARK_GRAY": true, "LIGHT_GREY": true, "GREY": true, "DARK_GREY": true, "BLUE": true, "NAVY": true, "ROYAL": true, "SLATE": true, "SKY": true, "CYAN": true, "TEAL": true, "GREEN": true, "ACID": true, "LIME": true, "FOREST": true, "OLIVE": true, "YELLOW": true, "GOLD": true, "GOLDENROD": true, "ORANGE": true, "BROWN": true, "TAN": true, "BRICK": true, "RED": true, "SCARLET": true, "CRIMSON": true, "CORAL": true, "SALMON": true, "PINK": true, "MAGENTA": true, "PURPLE": true, "VIOLET": true, "MAROON": true,
+	"clear": true, "black": true, "white": true, "lightgray": true, "gray": true, "darkgray": true, "lightgrey": true, "grey": true, "darkgrey": true, "blue": true, "navy": true, "royal": true, "slate": true, "sky": true, "cyan": true, "teal": true, "green": true, "acid": true, "lime": true, "forest": true, "olive": true, "yellow": true, "gold": true, "goldenrod": true, "orange": true, "brown": true, "tan": true, "brick": true, "red": true, "scarlet": true, "crimson": true, "coral": true, "salmon": true, "pink": true, "magenta": true, "purple": true, "violet": true, "maroon": true,
+}
+
+
+static func _is_hex_digit(ch: String) -> bool:
+	return (ch >= "0" and ch <= "9") or (ch >= "a" and ch <= "f") or (ch >= "A" and ch <= "F")
+
+
+static func _parse_color_markup(text: String, start: int) -> int:
+	if start >= text.length():
+		return -1
+	var first: String = text.substr(start, 1)
+	if first == "#":
+		var j := start + 1
+		while j < text.length():
+			var ch: String = text.substr(j, 1)
+			if ch == "]":
+				if j < start + 2 or j > start + 9:
+					break
+				return j - start
+			if not _is_hex_digit(ch):
+				break
+			j += 1
+		return -1
+	if first == "[":
+		return -2
+	if first == "]":
+		return 0
+	var j := start + 1
+	while j < text.length():
+		var ch: String = text.substr(j, 1)
+		if ch != "]":
+			j += 1
+			continue
+		if not _STRIP_COLOR_NAMES.has(text.substr(start, j - start)):
+			return -1
+		return j - start
+	return -1
+
+
+static func _strip_colors(text: String) -> String:
+	var out := ""
+	var i := 0
+	while i < text.length():
+		var c: String = text.substr(i, 1)
+		if c == "[":
+			var length := _parse_color_markup(text, i + 1)
+			if length >= 0:
+				i += length + 2
+			else:
+				out += c
+				i += 1
+		else:
+			out += c
+			i += 1
+	return out
+
+
+# ModMeta.cleanup() (Mods.java:1455-1464):
+#     public void cleanup(){
+#         if(name != null) name = Strings.stripColors(name);
+#         if(displayName != null) displayName = Strings.stripColors(displayName);
+#         if(displayName == null) displayName = name;
+#         if(version == null) version = "0";
+#         if(author != null) author = Strings.stripColors(author);
+#         if(description != null) description = Strings.stripColors(description);
+#         if(subtitle != null) subtitle = Strings.stripColors(subtitle).replace("\n", "");
+#         if(name != null) internalName = name.toLowerCase(Locale.ROOT).replace(" ", "-");
+#     }
+# Frame: the six nullable text fields arrive as-is (Variant so null stays distinct from ""); GD strips colors with the per-home _strip_colors helper (the N2626 copy), applies the displayName fallback and the "0" version default in Java order, and returns the cleaned dict. VOID in Java -- GD returns the 7 mutated fields (the draft's "8 fields" counts the 8 assignment statements; displayName is assigned twice, in two branches). toLowerCase(Locale.ROOT) is ASCII-lower for mod names; GD to_lower() matches on ASCII input.
+static func source_mod_meta_cleanup_state(name, display_name, version, author, description, subtitle) -> Dictionary:
+	var clean_name = name if name == null else _strip_colors(name)
+	var clean_display = display_name if display_name == null else _strip_colors(display_name)
+	if clean_display == null:
+		clean_display = clean_name
+	var clean_version: String = "0" if version == null else str(version)
+	var clean_author = author if author == null else _strip_colors(author)
+	var clean_description = description if description == null else _strip_colors(description)
+	var clean_subtitle = subtitle if subtitle == null else _strip_colors(subtitle).replace("\n", "")
+	var internal_name = null
+	if clean_name != null:
+		internal_name = str(clean_name).to_lower().replace(" ", "-")
+	return {"name": clean_name, "display_name": clean_display, "version": clean_version, "author": clean_author, "description": clean_description, "subtitle": clean_subtitle, "internal_name": internal_name}
 
 # ModMeta.getMinMajor() (N2627, Mods.java:1466-1470):
 #     public int getMinMajor(){

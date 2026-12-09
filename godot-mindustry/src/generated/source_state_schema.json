@@ -293849,6 +293849,416 @@
       },
       "runtime_proof": "/root/C08SchematicsMapConfigProof",
       "rule": "Source-backed Schematics.mapConfig(Block, int, int) state from Schematics.java."
+    },
+    "source_schematics_to_plans_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_to_plans_state",
+      "source_slice": "N2659",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y){",
+          "rule": "The schematic tiles (Schematics.java:282): each a precomputed dict {x, y, rotation, block, config, is_visible, is_core_block, unlocked_now, schematic_priority}, in tile order.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return toPlans(schem, x, y, true);",
+          "rule": "The schematic width (Schematics.java:288, schem.width/2): the centering divisor is Java int division.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return toPlans(schem, x, y, true);",
+          "rule": "The schematic height (Schematics.java:288, schem.height/2): the centering divisor is Java int division.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y){",
+          "rule": "The center x coordinate (Schematics.java:282).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y){",
+          "rule": "The center y coordinate (Schematics.java:282).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsToPlansProof",
+      "rule": "Source-backed Schematics.toPlans(Schematic, int, int) state from Schematics.java."
+    },
+    "source_schematics_to_plans_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_to_plans_state",
+      "source_slice": "N2659",
+      "keys": {
+        "plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return toPlans(schem, x, y, true);",
+          "rule": "The build plans (Schematics.java:282-283): the 4-arg form with checkHidden=true -- fresh 12-field BuildPlan dicts, hidden non-core and locked plans removed, sorted descending by schematicPriority.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsToPlansProof",
+      "rule": "Source-backed Schematics.toPlans(Schematic, int, int) state from Schematics.java."
+    },
+    "source_schematics_to_plans_check_hidden_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_to_plans_check_hidden_state",
+      "source_slice": "N2659",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y, boolean checkHidden){",
+          "rule": "The schematic tiles (Schematics.java:287): each a precomputed dict {x, y, rotation, block, config, is_visible, is_core_block, unlocked_now, schematic_priority}, in tile order.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return schem.tiles.map(t -> new BuildPlan(t.x + x - schem.width/2, t.y + y - schem.height/2, t.rotation, t.block, t.config))",
+          "rule": "The schematic width (Schematics.java:288, schem.width/2): the centering divisor is Java int division.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return schem.tiles.map(t -> new BuildPlan(t.x + x - schem.width/2, t.y + y - schem.height/2, t.rotation, t.block, t.config))",
+          "rule": "The schematic height (Schematics.java:288, schem.height/2): the centering divisor is Java int division.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y, boolean checkHidden){",
+          "rule": "The center x coordinate (Schematics.java:287).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y, boolean checkHidden){",
+          "rule": "The center y coordinate (Schematics.java:287).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        },
+        "check_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            .removeAll(s -> (checkHidden && !s.block.isVisible() && !(s.block instanceof CoreBlock)) || !s.block.unlockedNow()).sort(Structs.comparingInt(s -> -s.block.schematicPriority));",
+          "rule": "The checkHidden flag (Schematics.java:287-289): when true, hidden non-core plans are removed.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsToPlansCheckHiddenProof",
+      "rule": "Source-backed Schematics.toPlans(Schematic, int, int, boolean) state from Schematics.java."
+    },
+    "source_schematics_to_plans_check_hidden_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_to_plans_check_hidden_state",
+      "source_slice": "N2659",
+      "keys": {
+        "plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            .removeAll(s -> (checkHidden && !s.block.isVisible() && !(s.block instanceof CoreBlock)) || !s.block.unlockedNow()).sort(Structs.comparingInt(s -> -s.block.schematicPriority));",
+          "rule": "The build plans (Schematics.java:288-289): fresh 12-field BuildPlan dicts, hidden (when checkHidden) non-core and locked plans removed, sorted descending by schematicPriority.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsToPlansCheckHiddenProof",
+      "rule": "Source-backed Schematics.toPlans(Schematic, int, int, boolean) state from Schematics.java."
+    },
+    "source_mod_meta_cleanup_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "source_slice": "N2659",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(name != null) name = Strings.stripColors(name);",
+          "rule": "The ModMeta name field (Mods.java:1456): the name String, or null -- Variant because it may be null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "display_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(displayName != null) displayName = Strings.stripColors(displayName);",
+          "rule": "The ModMeta displayName field (Mods.java:1457-1458): the display name String, or null -- Variant because it may be null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "version": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(version == null) version = \"0\";",
+          "rule": "The ModMeta version field (Mods.java:1459): the version String, or null -- Variant because it may be null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "author": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(author != null) author = Strings.stripColors(author);",
+          "rule": "The ModMeta author field (Mods.java:1460): the author String, or null -- Variant because it may be null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "description": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(description != null) description = Strings.stripColors(description);",
+          "rule": "The ModMeta description field (Mods.java:1461): the description String, or null -- Variant because it may be null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "subtitle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(subtitle != null) subtitle = Strings.stripColors(subtitle).replace(\"\\n\", \"\");",
+          "rule": "The ModMeta subtitle field (Mods.java:1462): the subtitle String, or null -- Variant because it may be null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaCleanupProof",
+      "rule": "Source-backed ModMeta.cleanup() state from Mods.java."
+    },
+    "source_mod_meta_cleanup_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "source_slice": "N2659",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(name != null) name = Strings.stripColors(name);",
+          "rule": "The cleaned name (Mods.java:1456): color-stripped, or null when the input was null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "display_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(displayName == null) displayName = name;",
+          "rule": "The cleaned displayName (Mods.java:1457-1458): color-stripped, or the cleaned name when the input was null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "version": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(version == null) version = \"0\";",
+          "rule": "The cleaned version (Mods.java:1459): \"0\" when the input was null, else unchanged -- never null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "author": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(author != null) author = Strings.stripColors(author);",
+          "rule": "The cleaned author (Mods.java:1460): color-stripped, or null when the input was null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "description": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(description != null) description = Strings.stripColors(description);",
+          "rule": "The cleaned description (Mods.java:1461): color-stripped, or null when the input was null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "subtitle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(subtitle != null) subtitle = Strings.stripColors(subtitle).replace(\"\\n\", \"\");",
+          "rule": "The cleaned subtitle (Mods.java:1462): color-stripped with newlines removed, or null when the input was null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "internal_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(name != null) internalName = name.toLowerCase(Locale.ROOT).replace(\" \", \"-\");",
+          "rule": "The cleaned internalName (Mods.java:1463): the lowercased, space-dashed cleaned name, or null when the name was null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaCleanupProof",
+      "rule": "Source-backed ModMeta.cleanup() state from Mods.java."
+    },
+    "source_data_patcher_copy_array_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_copy_array_state",
+      "source_slice": "N2659",
+      "keys": {
+        "kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    static Object copyArray(Object object){",
+          "rule": "The array kind (DataPatcher.java:815-825): one of \"int\", \"long\", \"short\", \"byte\", \"boolean\", \"char\", \"float\", \"double\", \"object\" -- the instanceof branch taken.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_copy_array_state"
+          ]
+        },
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(object instanceof int[] i) return i.clone();",
+          "rule": "The array values (DataPatcher.java:816-824): the elements to clone, in order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_copy_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherCopyArrayProof",
+      "rule": "Source-backed DataPatcher.copyArray(Object) state from DataPatcher.java."
+    },
+    "source_data_patcher_copy_array_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_copy_array_state",
+      "source_slice": "N2659",
+      "keys": {
+        "array": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        else return ((Object[])object).clone();",
+          "rule": "The cloned array (DataPatcher.java:816-824): a fresh Array with the same elements in the same order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_copy_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherCopyArrayProof",
+      "rule": "Source-backed DataPatcher.copyArray(Object) state from DataPatcher.java."
+    },
+    "source_mods_get_incompatibility_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_incompatibility_state",
+      "source_slice": "N2659",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        Seq<String> mods = getModStrings();",
+          "rule": "The getModStrings() result (Mods.java:1008-1010): the \"name:version\" strings of the enabled, non-hidden mods, in order.",
+          "used_by": [
+            "SourceModsState.source_mods_get_incompatibility_state"
+          ]
+        },
+        "out": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public Seq<String> getIncompatibility(Seq<String> out){",
+          "rule": "The caller out Seq (Mods.java:1007): a copy of the mods the other side has -- Java mutates it, so the frame hands a copy.",
+          "used_by": [
+            "SourceModsState.source_mods_get_incompatibility_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetIncompatibilityProof",
+      "rule": "Source-backed Mods.getIncompatibility(Seq) state from Mods.java."
+    },
+    "source_mods_get_incompatibility_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_incompatibility_state",
+      "source_slice": "N2659",
+      "keys": {
+        "incompatible": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return result;",
+          "rule": "The missing mods (Mods.java:1015): the getModStrings() entries not present in out, in original order.",
+          "used_by": [
+            "SourceModsState.source_mods_get_incompatibility_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetIncompatibilityProof",
+      "rule": "Source-backed Mods.getIncompatibility(Seq) state from Mods.java."
     }
   },
   "version": 1

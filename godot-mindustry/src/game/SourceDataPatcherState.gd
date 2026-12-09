@@ -10,6 +10,9 @@ class_name SourceDataPatcherState
 # All inputs are precomputed frame values -- no live
 # cache/patcher object is read. Function order follows
 # the Java order within the family.
+# (N2659, batch C8-36 SLOT-B8 -- Tier B, adds
+# DataPatcher.copyArray (815) between checkField
+# and FieldData.toString, in Java order.)
 
 
 # DataAssetCache.has() (DataAssetCache.java:38-39):
@@ -59,6 +62,22 @@ static func source_data_patcher_get_added_content_state(added_content: Array) ->
 # (DataPatcher.java:298) in Java order.
 static func source_data_patcher_check_field_state(field_has_no_patch: bool, declaring_class_has_no_patch: bool) -> Dictionary:
 	return {"cannot_edit": field_has_no_patch or declaring_class_has_no_patch}
+
+# DataPatcher.copyArray(Object) (DataPatcher.java:815-825):
+#     static Object copyArray(Object object){
+#         if(object instanceof int[] i) return i.clone();
+#         else if(object instanceof long[] i) return i.clone();
+#         else if(object instanceof short[] i) return i.clone();
+#         else if(object instanceof byte[] i) return i.clone();
+#         else if(object instanceof boolean[] i) return i.clone();
+#         else if(object instanceof char[] i) return i.clone();
+#         else if(object instanceof float[] i) return i.clone();
+#         else if(object instanceof double[] i) return i.clone();
+#         else return ((Object[])object).clone();
+#     }
+# Frame: the array kind arrives precomputed (one of "int", "long", "short", "byte", "boolean", "char", "float", "double", "object") and the values as an Array; every Java branch clones, so GD duplicates the array. Java clone() is shallow and so is GD duplicate() -- a fresh top-level array sharing element references.
+static func source_data_patcher_copy_array_state(kind: String, values: Array) -> Dictionary:
+	return {"array": values.duplicate()}
 
 # DataPatcher.FieldData.toString() (N2644, DataPatcher.java:841-846):
 #     public String toString(){

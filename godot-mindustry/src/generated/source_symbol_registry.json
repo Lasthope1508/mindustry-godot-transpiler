@@ -222010,6 +222010,518 @@
         "test_reference_graph_and_actual_c08_schematics_map_config"
       ],
       "runtime_proof": "/root/C08SchematicsMapConfigProof"
+    },
+    "source_schematics_to_plans_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_to_plans_state",
+      "godot_symbol": "source_schematics_to_plans_state_input.tiles",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.toPlans(Schematic, int, int)",
+      "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y){",
+      "rule": "The schematic tiles (Schematics.java:282): each a precomputed dict {x, y, rotation, block, config, is_visible, is_core_block, unlocked_now, schematic_priority}, in tile order.",
+      "tests": [
+        "test_c08_schematics_to_plans_registration",
+        "test_all_c08_schematics_to_plans_input_evidence_is_exact",
+        "test_schematics_to_plans_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansProof"
+    },
+    "source_schematics_to_plans_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_to_plans_state",
+      "godot_symbol": "source_schematics_to_plans_state_input.width",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.toPlans(Schematic, int, int)",
+      "java_expr": "        return toPlans(schem, x, y, true);",
+      "rule": "The schematic width (Schematics.java:288, schem.width/2): the centering divisor is Java int division.",
+      "tests": [
+        "test_c08_schematics_to_plans_registration",
+        "test_all_c08_schematics_to_plans_input_evidence_is_exact",
+        "test_schematics_to_plans_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansProof"
+    },
+    "source_schematics_to_plans_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_to_plans_state",
+      "godot_symbol": "source_schematics_to_plans_state_input.height",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.toPlans(Schematic, int, int)",
+      "java_expr": "        return toPlans(schem, x, y, true);",
+      "rule": "The schematic height (Schematics.java:288, schem.height/2): the centering divisor is Java int division.",
+      "tests": [
+        "test_c08_schematics_to_plans_registration",
+        "test_all_c08_schematics_to_plans_input_evidence_is_exact",
+        "test_schematics_to_plans_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansProof"
+    },
+    "source_schematics_to_plans_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_to_plans_state",
+      "godot_symbol": "source_schematics_to_plans_state_input.x",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.toPlans(Schematic, int, int)",
+      "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y){",
+      "rule": "The center x coordinate (Schematics.java:282).",
+      "tests": [
+        "test_c08_schematics_to_plans_registration",
+        "test_all_c08_schematics_to_plans_input_evidence_is_exact",
+        "test_schematics_to_plans_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansProof"
+    },
+    "source_schematics_to_plans_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_to_plans_state",
+      "godot_symbol": "source_schematics_to_plans_state_input.y",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.toPlans(Schematic, int, int)",
+      "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y){",
+      "rule": "The center y coordinate (Schematics.java:282).",
+      "tests": [
+        "test_c08_schematics_to_plans_registration",
+        "test_all_c08_schematics_to_plans_input_evidence_is_exact",
+        "test_schematics_to_plans_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansProof"
+    },
+    "source_schematics_to_plans_state_result.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_to_plans_state",
+      "godot_symbol": "source_schematics_to_plans_state_result.plans",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.toPlans(Schematic, int, int)",
+      "java_expr": "        return toPlans(schem, x, y, true);",
+      "rule": "The build plans (Schematics.java:282-283): the 4-arg form with checkHidden=true -- fresh 12-field BuildPlan dicts, hidden non-core and locked plans removed, sorted descending by schematicPriority.",
+      "tests": [
+        "test_c08_schematics_to_plans_registration",
+        "test_all_c08_schematics_to_plans_input_evidence_is_exact",
+        "test_schematics_to_plans_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansProof"
+    },
+    "source_schematics_to_plans_check_hidden_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_to_plans_check_hidden_state",
+      "godot_symbol": "source_schematics_to_plans_check_hidden_state_input.tiles",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.toPlans(Schematic, int, int, boolean)",
+      "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y, boolean checkHidden){",
+      "rule": "The schematic tiles (Schematics.java:287): each a precomputed dict {x, y, rotation, block, config, is_visible, is_core_block, unlocked_now, schematic_priority}, in tile order.",
+      "tests": [
+        "test_c08_schematics_to_plans_check_hidden_registration",
+        "test_all_c08_schematics_to_plans_check_hidden_input_evidence_is_exact",
+        "test_schematics_to_plans_check_hidden_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans_check_hidden"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansCheckHiddenProof"
+    },
+    "source_schematics_to_plans_check_hidden_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_to_plans_check_hidden_state",
+      "godot_symbol": "source_schematics_to_plans_check_hidden_state_input.width",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.toPlans(Schematic, int, int, boolean)",
+      "java_expr": "        return schem.tiles.map(t -> new BuildPlan(t.x + x - schem.width/2, t.y + y - schem.height/2, t.rotation, t.block, t.config))",
+      "rule": "The schematic width (Schematics.java:288, schem.width/2): the centering divisor is Java int division.",
+      "tests": [
+        "test_c08_schematics_to_plans_check_hidden_registration",
+        "test_all_c08_schematics_to_plans_check_hidden_input_evidence_is_exact",
+        "test_schematics_to_plans_check_hidden_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans_check_hidden"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansCheckHiddenProof"
+    },
+    "source_schematics_to_plans_check_hidden_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_to_plans_check_hidden_state",
+      "godot_symbol": "source_schematics_to_plans_check_hidden_state_input.height",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.toPlans(Schematic, int, int, boolean)",
+      "java_expr": "        return schem.tiles.map(t -> new BuildPlan(t.x + x - schem.width/2, t.y + y - schem.height/2, t.rotation, t.block, t.config))",
+      "rule": "The schematic height (Schematics.java:288, schem.height/2): the centering divisor is Java int division.",
+      "tests": [
+        "test_c08_schematics_to_plans_check_hidden_registration",
+        "test_all_c08_schematics_to_plans_check_hidden_input_evidence_is_exact",
+        "test_schematics_to_plans_check_hidden_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans_check_hidden"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansCheckHiddenProof"
+    },
+    "source_schematics_to_plans_check_hidden_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_to_plans_check_hidden_state",
+      "godot_symbol": "source_schematics_to_plans_check_hidden_state_input.x",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.toPlans(Schematic, int, int, boolean)",
+      "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y, boolean checkHidden){",
+      "rule": "The center x coordinate (Schematics.java:287).",
+      "tests": [
+        "test_c08_schematics_to_plans_check_hidden_registration",
+        "test_all_c08_schematics_to_plans_check_hidden_input_evidence_is_exact",
+        "test_schematics_to_plans_check_hidden_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans_check_hidden"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansCheckHiddenProof"
+    },
+    "source_schematics_to_plans_check_hidden_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_to_plans_check_hidden_state",
+      "godot_symbol": "source_schematics_to_plans_check_hidden_state_input.y",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.toPlans(Schematic, int, int, boolean)",
+      "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y, boolean checkHidden){",
+      "rule": "The center y coordinate (Schematics.java:287).",
+      "tests": [
+        "test_c08_schematics_to_plans_check_hidden_registration",
+        "test_all_c08_schematics_to_plans_check_hidden_input_evidence_is_exact",
+        "test_schematics_to_plans_check_hidden_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans_check_hidden"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansCheckHiddenProof"
+    },
+    "source_schematics_to_plans_check_hidden_state_input.check_hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_to_plans_check_hidden_state",
+      "godot_symbol": "source_schematics_to_plans_check_hidden_state_input.check_hidden",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.toPlans(Schematic, int, int, boolean)",
+      "java_expr": "            .removeAll(s -> (checkHidden && !s.block.isVisible() && !(s.block instanceof CoreBlock)) || !s.block.unlockedNow()).sort(Structs.comparingInt(s -> -s.block.schematicPriority));",
+      "rule": "The checkHidden flag (Schematics.java:287-289): when true, hidden non-core plans are removed.",
+      "tests": [
+        "test_c08_schematics_to_plans_check_hidden_registration",
+        "test_all_c08_schematics_to_plans_check_hidden_input_evidence_is_exact",
+        "test_schematics_to_plans_check_hidden_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans_check_hidden"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansCheckHiddenProof"
+    },
+    "source_schematics_to_plans_check_hidden_state_result.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_to_plans_check_hidden_state",
+      "godot_symbol": "source_schematics_to_plans_check_hidden_state_result.plans",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.toPlans(Schematic, int, int, boolean)",
+      "java_expr": "            .removeAll(s -> (checkHidden && !s.block.isVisible() && !(s.block instanceof CoreBlock)) || !s.block.unlockedNow()).sort(Structs.comparingInt(s -> -s.block.schematicPriority));",
+      "rule": "The build plans (Schematics.java:288-289): fresh 12-field BuildPlan dicts, hidden (when checkHidden) non-core and locked plans removed, sorted descending by schematicPriority.",
+      "tests": [
+        "test_c08_schematics_to_plans_check_hidden_registration",
+        "test_all_c08_schematics_to_plans_check_hidden_input_evidence_is_exact",
+        "test_schematics_to_plans_check_hidden_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans_check_hidden"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansCheckHiddenProof"
+    },
+    "source_mod_meta_cleanup_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "godot_symbol": "source_mod_meta_cleanup_state_input.name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.cleanup()",
+      "java_expr": "            if(name != null) name = Strings.stripColors(name);",
+      "rule": "The ModMeta name field (Mods.java:1456): the name String, or null -- Variant because it may be null.",
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof"
+    },
+    "source_mod_meta_cleanup_state_input.display_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "godot_symbol": "source_mod_meta_cleanup_state_input.display_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.cleanup()",
+      "java_expr": "            if(displayName != null) displayName = Strings.stripColors(displayName);",
+      "rule": "The ModMeta displayName field (Mods.java:1457-1458): the display name String, or null -- Variant because it may be null.",
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof"
+    },
+    "source_mod_meta_cleanup_state_input.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "godot_symbol": "source_mod_meta_cleanup_state_input.version",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.cleanup()",
+      "java_expr": "            if(version == null) version = \"0\";",
+      "rule": "The ModMeta version field (Mods.java:1459): the version String, or null -- Variant because it may be null.",
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof"
+    },
+    "source_mod_meta_cleanup_state_input.author": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "godot_symbol": "source_mod_meta_cleanup_state_input.author",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.cleanup()",
+      "java_expr": "            if(author != null) author = Strings.stripColors(author);",
+      "rule": "The ModMeta author field (Mods.java:1460): the author String, or null -- Variant because it may be null.",
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof"
+    },
+    "source_mod_meta_cleanup_state_input.description": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "godot_symbol": "source_mod_meta_cleanup_state_input.description",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.cleanup()",
+      "java_expr": "            if(description != null) description = Strings.stripColors(description);",
+      "rule": "The ModMeta description field (Mods.java:1461): the description String, or null -- Variant because it may be null.",
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof"
+    },
+    "source_mod_meta_cleanup_state_input.subtitle": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "godot_symbol": "source_mod_meta_cleanup_state_input.subtitle",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.cleanup()",
+      "java_expr": "            if(subtitle != null) subtitle = Strings.stripColors(subtitle).replace(\"\\n\", \"\");",
+      "rule": "The ModMeta subtitle field (Mods.java:1462): the subtitle String, or null -- Variant because it may be null.",
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof"
+    },
+    "source_mod_meta_cleanup_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "godot_symbol": "source_mod_meta_cleanup_state_result.name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.cleanup()",
+      "java_expr": "            if(name != null) name = Strings.stripColors(name);",
+      "rule": "The cleaned name (Mods.java:1456): color-stripped, or null when the input was null.",
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof"
+    },
+    "source_mod_meta_cleanup_state_result.display_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "godot_symbol": "source_mod_meta_cleanup_state_result.display_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.cleanup()",
+      "java_expr": "            if(displayName == null) displayName = name;",
+      "rule": "The cleaned displayName (Mods.java:1457-1458): color-stripped, or the cleaned name when the input was null.",
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof"
+    },
+    "source_mod_meta_cleanup_state_result.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "godot_symbol": "source_mod_meta_cleanup_state_result.version",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.cleanup()",
+      "java_expr": "            if(version == null) version = \"0\";",
+      "rule": "The cleaned version (Mods.java:1459): \"0\" when the input was null, else unchanged -- never null.",
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof"
+    },
+    "source_mod_meta_cleanup_state_result.author": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "godot_symbol": "source_mod_meta_cleanup_state_result.author",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.cleanup()",
+      "java_expr": "            if(author != null) author = Strings.stripColors(author);",
+      "rule": "The cleaned author (Mods.java:1460): color-stripped, or null when the input was null.",
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof"
+    },
+    "source_mod_meta_cleanup_state_result.description": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "godot_symbol": "source_mod_meta_cleanup_state_result.description",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.cleanup()",
+      "java_expr": "            if(description != null) description = Strings.stripColors(description);",
+      "rule": "The cleaned description (Mods.java:1461): color-stripped, or null when the input was null.",
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof"
+    },
+    "source_mod_meta_cleanup_state_result.subtitle": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "godot_symbol": "source_mod_meta_cleanup_state_result.subtitle",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.cleanup()",
+      "java_expr": "            if(subtitle != null) subtitle = Strings.stripColors(subtitle).replace(\"\\n\", \"\");",
+      "rule": "The cleaned subtitle (Mods.java:1462): color-stripped with newlines removed, or null when the input was null.",
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof"
+    },
+    "source_mod_meta_cleanup_state_result.internal_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "godot_symbol": "source_mod_meta_cleanup_state_result.internal_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "ModMeta.cleanup()",
+      "java_expr": "            if(name != null) internalName = name.toLowerCase(Locale.ROOT).replace(\" \", \"-\");",
+      "rule": "The cleaned internalName (Mods.java:1463): the lowercased, space-dashed cleaned name, or null when the name was null.",
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof"
+    },
+    "source_data_patcher_copy_array_state_input.kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_copy_array_state",
+      "godot_symbol": "source_data_patcher_copy_array_state_input.kind",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.copyArray(Object)",
+      "java_expr": "    static Object copyArray(Object object){",
+      "rule": "The array kind (DataPatcher.java:815-825): one of \"int\", \"long\", \"short\", \"byte\", \"boolean\", \"char\", \"float\", \"double\", \"object\" -- the instanceof branch taken.",
+      "tests": [
+        "test_c08_data_patcher_copy_array_registration",
+        "test_all_c08_data_patcher_copy_array_input_evidence_is_exact",
+        "test_data_patcher_copy_array_state",
+        "test_reference_graph_and_actual_c08_data_patcher_copy_array"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCopyArrayProof"
+    },
+    "source_data_patcher_copy_array_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_copy_array_state",
+      "godot_symbol": "source_data_patcher_copy_array_state_input.values",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.copyArray(Object)",
+      "java_expr": "        if(object instanceof int[] i) return i.clone();",
+      "rule": "The array values (DataPatcher.java:816-824): the elements to clone, in order.",
+      "tests": [
+        "test_c08_data_patcher_copy_array_registration",
+        "test_all_c08_data_patcher_copy_array_input_evidence_is_exact",
+        "test_data_patcher_copy_array_state",
+        "test_reference_graph_and_actual_c08_data_patcher_copy_array"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCopyArrayProof"
+    },
+    "source_data_patcher_copy_array_state_result.array": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_copy_array_state",
+      "godot_symbol": "source_data_patcher_copy_array_state_result.array",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.copyArray(Object)",
+      "java_expr": "        else return ((Object[])object).clone();",
+      "rule": "The cloned array (DataPatcher.java:816-824): a fresh Array with the same elements in the same order.",
+      "tests": [
+        "test_c08_data_patcher_copy_array_registration",
+        "test_all_c08_data_patcher_copy_array_input_evidence_is_exact",
+        "test_data_patcher_copy_array_state",
+        "test_reference_graph_and_actual_c08_data_patcher_copy_array"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCopyArrayProof"
+    },
+    "source_mods_get_incompatibility_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_get_incompatibility_state",
+      "godot_symbol": "source_mods_get_incompatibility_state_input.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.getIncompatibility(Seq)",
+      "java_expr": "        Seq<String> mods = getModStrings();",
+      "rule": "The getModStrings() result (Mods.java:1008-1010): the \"name:version\" strings of the enabled, non-hidden mods, in order.",
+      "tests": [
+        "test_c08_mods_get_incompatibility_registration",
+        "test_all_c08_mods_get_incompatibility_input_evidence_is_exact",
+        "test_mods_get_incompatibility_state",
+        "test_reference_graph_and_actual_c08_mods_get_incompatibility"
+      ],
+      "runtime_proof": "/root/C08ModsGetIncompatibilityProof"
+    },
+    "source_mods_get_incompatibility_state_input.out": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_get_incompatibility_state",
+      "godot_symbol": "source_mods_get_incompatibility_state_input.out",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.getIncompatibility(Seq)",
+      "java_expr": "    public Seq<String> getIncompatibility(Seq<String> out){",
+      "rule": "The caller out Seq (Mods.java:1007): a copy of the mods the other side has -- Java mutates it, so the frame hands a copy.",
+      "tests": [
+        "test_c08_mods_get_incompatibility_registration",
+        "test_all_c08_mods_get_incompatibility_input_evidence_is_exact",
+        "test_mods_get_incompatibility_state",
+        "test_reference_graph_and_actual_c08_mods_get_incompatibility"
+      ],
+      "runtime_proof": "/root/C08ModsGetIncompatibilityProof"
+    },
+    "source_mods_get_incompatibility_state_result.incompatible": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_get_incompatibility_state",
+      "godot_symbol": "source_mods_get_incompatibility_state_result.incompatible",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.getIncompatibility(Seq)",
+      "java_expr": "        return result;",
+      "rule": "The missing mods (Mods.java:1015): the getModStrings() entries not present in out, in original order.",
+      "tests": [
+        "test_c08_mods_get_incompatibility_registration",
+        "test_all_c08_mods_get_incompatibility_input_evidence_is_exact",
+        "test_mods_get_incompatibility_state",
+        "test_reference_graph_and_actual_c08_mods_get_incompatibility"
+      ],
+      "runtime_proof": "/root/C08ModsGetIncompatibilityProof"
     }
   },
   "version": 1

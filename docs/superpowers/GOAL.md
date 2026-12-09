@@ -889,6 +889,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2656 `C08MapLocalesCopyProof` + `C08MapLocalesGetPropertyProof` + `C08MapLocalesGetPropertyLocaleProof` + `C08MapLocalesGetFormattedProof` + `C08MapCompareToProof` + `C08SectorDisplayThreatProof` — Linux GREEN 2026-12-10 (8 key each). First commit: f3e5d1c0.
 - [ ] N2657 `C08SectorIconCharProof` + `C08PlanetAddParentOffsetProof` + `C08PlanetGetWorldPositionProof` + `C08PlanetIntersectProof` + `C08PlanetGeneratorGetLockedTextProof` + `C08SerpuloPlanetGeneratorGetLockedTextProof` — Linux GREEN 2026-12-10 (8 key each). First commit: 08884ce8.
 - [ ] N2658 `C08ObjectiveMarkerFetchTextProof` + `C08ObjectiveMarkerTypeNameProof` + `C08MapObjectiveDependencyFinishedProof` + `C08SchematicFindCoreProof` + `C08SchematicRequirementsProof` + `C08SchematicsMapConfigProof` — Linux GREEN 2026-12-10 (8 key each). First commit: d4669430.
+- [ ] N2659 `C08SchematicsToPlansProof` + `C08SchematicsToPlansCheckHiddenProof` + `C08ModMetaCleanupProof` + `C08DataPatcherCopyArrayProof` + `C08ModsGetIncompatibilityProof` — Linux GREEN 2026-12-10 (8 key each). First commit: 3b281414.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

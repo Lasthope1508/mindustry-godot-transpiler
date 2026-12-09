@@ -103762,6 +103762,217 @@
       ],
       "runtime_proof": "/root/C08SchematicsMapConfigProof",
       "rule": "Source-backed Schematics.mapConfig(Block, int, int) state from Schematics.java."
+    },
+    "SourceSchematicState.source_schematics_to_plans_state": {
+      "status": "active",
+      "source_slice": "N2659",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.toPlans(Schematic, int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_schematics_to_plans_state_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_schematics_to_plans_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_schematics_to_plans_state_input.height"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_schematics_to_plans_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_schematics_to_plans_state_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "plans"
+      ],
+      "tests": [
+        "test_c08_schematics_to_plans_registration",
+        "test_all_c08_schematics_to_plans_input_evidence_is_exact",
+        "test_schematics_to_plans_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansProof",
+      "rule": "Source-backed Schematics.toPlans(Schematic, int, int) state from Schematics.java."
+    },
+    "SourceSchematicState.source_schematics_to_plans_check_hidden_state": {
+      "status": "active",
+      "source_slice": "N2659",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.toPlans(Schematic, int, int, boolean)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_schematics_to_plans_check_hidden_state_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_schematics_to_plans_check_hidden_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_schematics_to_plans_check_hidden_state_input.height"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_schematics_to_plans_check_hidden_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_schematics_to_plans_check_hidden_state_input.y"
+        },
+        {
+          "name": "check_hidden",
+          "type": "bool",
+          "schema": "source_schematics_to_plans_check_hidden_state_input.check_hidden"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "plans"
+      ],
+      "tests": [
+        "test_c08_schematics_to_plans_check_hidden_registration",
+        "test_all_c08_schematics_to_plans_check_hidden_input_evidence_is_exact",
+        "test_schematics_to_plans_check_hidden_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans_check_hidden"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansCheckHiddenProof",
+      "rule": "Source-backed Schematics.toPlans(Schematic, int, int, boolean) state from Schematics.java."
+    },
+    "SourceModsState.source_mod_meta_cleanup_state": {
+      "status": "active",
+      "source_slice": "N2659",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "ModMeta.cleanup()",
+      "params": [
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_mod_meta_cleanup_state_input.name"
+        },
+        {
+          "name": "display_name",
+          "type": "Variant",
+          "schema": "source_mod_meta_cleanup_state_input.display_name"
+        },
+        {
+          "name": "version",
+          "type": "Variant",
+          "schema": "source_mod_meta_cleanup_state_input.version"
+        },
+        {
+          "name": "author",
+          "type": "Variant",
+          "schema": "source_mod_meta_cleanup_state_input.author"
+        },
+        {
+          "name": "description",
+          "type": "Variant",
+          "schema": "source_mod_meta_cleanup_state_input.description"
+        },
+        {
+          "name": "subtitle",
+          "type": "Variant",
+          "schema": "source_mod_meta_cleanup_state_input.subtitle"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "name",
+        "display_name",
+        "version",
+        "author",
+        "description",
+        "subtitle",
+        "internal_name"
+      ],
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof",
+      "rule": "Source-backed ModMeta.cleanup() state from Mods.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_copy_array_state": {
+      "status": "active",
+      "source_slice": "N2659",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.copyArray(Object)",
+      "params": [
+        {
+          "name": "kind",
+          "type": "String",
+          "schema": "source_data_patcher_copy_array_state_input.kind"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_data_patcher_copy_array_state_input.values"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "array"
+      ],
+      "tests": [
+        "test_c08_data_patcher_copy_array_registration",
+        "test_all_c08_data_patcher_copy_array_input_evidence_is_exact",
+        "test_data_patcher_copy_array_state",
+        "test_reference_graph_and_actual_c08_data_patcher_copy_array"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCopyArrayProof",
+      "rule": "Source-backed DataPatcher.copyArray(Object) state from DataPatcher.java."
+    },
+    "SourceModsState.source_mods_get_incompatibility_state": {
+      "status": "active",
+      "source_slice": "N2659",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.getIncompatibility(Seq)",
+      "params": [
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_get_incompatibility_state_input.mods"
+        },
+        {
+          "name": "out",
+          "type": "Array",
+          "schema": "source_mods_get_incompatibility_state_input.out"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "incompatible"
+      ],
+      "tests": [
+        "test_c08_mods_get_incompatibility_registration",
+        "test_all_c08_mods_get_incompatibility_input_evidence_is_exact",
+        "test_mods_get_incompatibility_state",
+        "test_reference_graph_and_actual_c08_mods_get_incompatibility"
+      ],
+      "runtime_proof": "/root/C08ModsGetIncompatibilityProof",
+      "rule": "Source-backed Mods.getIncompatibility(Seq) state from Mods.java."
     }
   },
   "policy": {

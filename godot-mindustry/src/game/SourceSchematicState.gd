@@ -21,6 +21,10 @@ class_name SourceSchematicState
 # requirements (41) and findCore (57) between
 # powerConsumption and name, plus Schematics
 # mapConfig (672) at the end, in Java order.)
+# (N2659, batch C8-36 SLOT-B8 -- Tier B, adds
+# Schematics toPlans (282) and toPlans (287)
+# between hasPreview and getLoadouts, in Java
+# order.)
 
 
 # Schematic.powerConsumption() (Schematic.java:37-39):
@@ -137,6 +141,49 @@ static func source_schematics_all_state(schematics: Array) -> Dictionary:
 # Frame: The frame hands the precomputed containsKey result; GD echoes the bool.
 static func source_schematics_has_preview_state(has_preview: bool) -> Dictionary:
 	return {"has_preview": has_preview}
+
+
+# Schematics.toPlans(Schematic, int, int) (Schematics.java:282-283):
+#     public Seq<BuildPlan> toPlans(Schematic schem, int x, int y){
+#         return toPlans(schem, x, y, true);
+#     }
+# Frame: delegates to the 4-arg form with checkHidden=true.
+static func source_schematics_to_plans_state(tiles: Array, width: int, height: int, x: int, y: int) -> Dictionary:
+	return source_schematics_to_plans_check_hidden_state(tiles, width, height, x, y, true)
+
+
+# Schematics.toPlans(Schematic, int, int, boolean) (Schematics.java:287-289):
+#     public Seq<BuildPlan> toPlans(Schematic schem, int x, int y, boolean checkHidden){
+#         return schem.tiles.map(t -> new BuildPlan(t.x + x - schem.width/2, t.y + y - schem.height/2, t.rotation, t.block, t.config))
+#             .removeAll(s -> (checkHidden && !s.block.isVisible() && !(s.block instanceof CoreBlock)) || !s.block.unlockedNow()).sort(Structs.comparingInt(s -> -s.block.schematicPriority));
+#     }
+# Frame: each tile arrives precomputed as a Dictionary {x, y, rotation, block, config, is_visible, is_core_block, unlocked_now, schematic_priority}; rotation is the final BuildPlan rotation after block.planRotation (BuildPlan.java:38-46), and schem.width/height arrive precomputed. GD maps each tile to a fresh 12-field BuildPlan dict (the SourceBuildPlanState copy() frame shape, constructor defaults: breaking false, progress 0.0, initialized false, animScale 0.0, stuck false, cachedValid false, worldContext true), drops hidden (when checkHidden) non-core or locked plans, and sorts descending by schematicPriority with the original tile order as the tie-break (arc Seq.sort is stable; GD sort_custom gets the tie-break explicitly).
+static func source_schematics_to_plans_check_hidden_state(tiles: Array, width: int, height: int, x: int, y: int, check_hidden: bool) -> Dictionary:
+	var ranked: Array = []
+	for index in tiles.size():
+		var t: Dictionary = tiles[index]
+		if (check_hidden and not t["is_visible"] and not t["is_core_block"]) or not t["unlocked_now"]:
+			continue
+		var plan: Dictionary = {
+			"x": int(t["x"]) + x - width / 2,
+			"y": int(t["y"]) + y - height / 2,
+			"rotation": t["rotation"],
+			"block": t["block"],
+			"breaking": false,
+			"config": t.get("config"),
+			"progress": 0.0,
+			"initialized": false,
+			"animScale": 0.0,
+			"stuck": false,
+			"cachedValid": false,
+			"worldContext": true,
+		}
+		ranked.append({"schematic_priority": int(t["schematic_priority"]), "index": index, "plan": plan})
+	ranked.sort_custom(func(a, b): return a["schematic_priority"] > b["schematic_priority"] if a["schematic_priority"] != b["schematic_priority"] else a["index"] < b["index"])
+	var plans: Array = []
+	for entry in ranked:
+		plans.append(entry["plan"])
+	return {"plans": plans}
 
 
 # Schematics.getLoadouts(CoreBlock) (Schematics.java:293-295):
