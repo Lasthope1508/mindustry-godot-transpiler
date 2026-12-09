@@ -1,7 +1,7 @@
 # N3018 actual generated receiver proof; caller graph is explicit fixture only.
 extends Node
 
-const LVar = preload("res://src/generated/classes/mindustry/logic/LVar.gd")
+const LVarScript = preload("res://src/generated/classes/mindustry/logic/LVar.gd")
 const Derived = preload("res://tools/runtime_proofs/C08LVarSetDerivedFixture.gd")
 const Completion = preload("res://src/runtime/JavaCompletion.gd")
 const Identity = preload("res://src/runtime/JavaExceptionIdentity.gd")
@@ -72,12 +72,12 @@ func _ready() -> void:
 			for hex_value in number_hex:
 				var value: float = hex_value.hex_decode().decode_double(0)
 				for payload in payloads:
-					var other = LVar.new("source", -17, true)
+					var other = LVarScript.new("source", -17, true)
 					other.isobj = true
 					other.objval = payload
 					other.numval = value
 					other.syncTime = 9223372036854775807
-					var target = LVar.new("target", 19, constant_value)
+					var target = LVarScript.new("target", 19, constant_value)
 					target.isobj = old_mode
 					target.objval = RefCounted.new()
 					target.numval = value
@@ -96,10 +96,10 @@ func _ready() -> void:
 					matches.dest_unrelated_preserved = matches.dest_unrelated_preserved and _unrelated(target) == unrelated
 					matches.constant_ignored = matches.constant_ignored and object_ok
 					cases += 1
-				var other = LVar.new("numeric", 2, true)
+				var other = LVarScript.new("numeric", 2, true)
 				other.numval = value
 				other.objval = RefCounted.new()
-				var target = LVar.new("target", 3, constant_value)
+				var target = LVarScript.new("target", 3, constant_value)
 				target.isobj = old_mode
 				target.objval = RefCounted.new()
 				target.numval = 7.0
@@ -122,7 +122,7 @@ func _ready() -> void:
 				else:
 					matches.finite_binary64 = matches.finite_binary64 and numeric_ok
 				cases += 1
-	var self_object = LVar.new("self", 4, true)
+	var self_object = LVarScript.new("self", 4, true)
 	self_object.isobj = true
 	self_object.objval = [1]
 	self_object.numval = NAN
@@ -130,7 +130,7 @@ func _ready() -> void:
 	self_object.java_method_set_14([self_object])
 	matches.self_object_alias = _same_snapshot(self_object, self_before)
 	for hex_value in number_hex:
-		var self_number = LVar.new("self", 5, true)
+		var self_number = LVarScript.new("self", 5, true)
 		self_number.numval = hex_value.hex_decode().decode_double(0)
 		var expected: String = "0000000000000000" if is_nan(self_number.numval) or is_inf(self_number.numval) else hex_value
 		self_number.objval = RefCounted.new()
@@ -153,8 +153,8 @@ func _ready() -> void:
 	matches.null_preserves_all_fields = _same_snapshot(derived, null_before)
 	matches.two_callers_stop = graph.events == ["outer_before", "middle_before"]
 	matches.same_throwable_through_callers = is_same(null_result, graph.leaf_result) and is_same(null_result.payload, graph.leaf_result.payload)
-	var transition_target = LVar.new("transitions")
-	var transition_source = LVar.new("source")
+	var transition_target = LVarScript.new("transitions")
+	var transition_source = LVarScript.new("source")
 	transition_source.isobj = true
 	transition_source.objval = [1]
 	transition_target.numval = -0.0
