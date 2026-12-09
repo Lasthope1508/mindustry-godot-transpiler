@@ -99931,6 +99931,310 @@
       ],
       "runtime_proof": "/root/C08NoiseFilterOptionsProof",
       "rule": "Source-backed NoiseFilter.options() state from core/src/mindustry/maps/filters/NoiseFilter.java."
+    },
+    "SourceGenerateFilterState.source_ore_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+      "source_method": "OreFilter.options()",
+      "params": [
+        {
+          "name": "scl",
+          "type": "Float",
+          "schema": "source_ore_filter_options_input.scl"
+        },
+        {
+          "name": "threshold",
+          "type": "Float",
+          "schema": "source_ore_filter_options_input.threshold"
+        },
+        {
+          "name": "octaves",
+          "type": "Float",
+          "schema": "source_ore_filter_options_input.octaves"
+        },
+        {
+          "name": "falloff",
+          "type": "Float",
+          "schema": "source_ore_filter_options_input.falloff"
+        },
+        {
+          "name": "tilt",
+          "type": "Float",
+          "schema": "source_ore_filter_options_input.tilt"
+        },
+        {
+          "name": "ore_name",
+          "type": "String",
+          "schema": "source_ore_filter_options_input.ore_name"
+        },
+        {
+          "name": "target_name",
+          "type": "String",
+          "schema": "source_ore_filter_options_input.target_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_ore_filter_options_registration",
+        "test_all_c08_ore_filter_options_input_evidence_is_exact",
+        "test_ore_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreFilterOptionsProof",
+      "rule": "Source-backed OreFilter.options() state from core/src/mindustry/maps/filters/OreFilter.java."
+    },
+    "SourceGenerateFilterState.source_ore_median_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+      "source_method": "OreMedianFilter.options()",
+      "params": [
+        {
+          "name": "radius",
+          "type": "Float",
+          "schema": "source_ore_median_filter_options_input.radius"
+        },
+        {
+          "name": "percentile",
+          "type": "Float",
+          "schema": "source_ore_median_filter_options_input.percentile"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_ore_median_filter_options_registration",
+        "test_all_c08_ore_median_filter_options_input_evidence_is_exact",
+        "test_ore_median_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreMedianFilterOptionsProof",
+      "rule": "Source-backed OreMedianFilter.options() state from core/src/mindustry/maps/filters/OreMedianFilter.java."
+    },
+    "SourceGenerateFilterState.source_random_item_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+      "source_method": "RandomItemFilter.options()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_random_item_filter_options_registration",
+        "test_all_c08_random_item_filter_options_input_evidence_is_exact",
+        "test_random_item_filter_options_state",
+        "test_reference_graph_and_actual_c08_random_item_filter_options"
+      ],
+      "runtime_proof": "/root/C08RandomItemFilterOptionsProof",
+      "rule": "Source-backed RandomItemFilter.options() state from core/src/mindustry/maps/filters/RandomItemFilter.java."
+    },
+    "SourceGenerateFilterState.source_river_noise_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "source_method": "RiverNoiseFilter.options()",
+      "params": [
+        {
+          "name": "scl",
+          "type": "Float",
+          "schema": "source_river_noise_filter_options_input.scl"
+        },
+        {
+          "name": "threshold",
+          "type": "Float",
+          "schema": "source_river_noise_filter_options_input.threshold"
+        },
+        {
+          "name": "threshold2",
+          "type": "Float",
+          "schema": "source_river_noise_filter_options_input.threshold2"
+        },
+        {
+          "name": "octaves",
+          "type": "Float",
+          "schema": "source_river_noise_filter_options_input.octaves"
+        },
+        {
+          "name": "falloff",
+          "type": "Float",
+          "schema": "source_river_noise_filter_options_input.falloff"
+        },
+        {
+          "name": "target_name",
+          "type": "String",
+          "schema": "source_river_noise_filter_options_input.target_name"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_river_noise_filter_options_input.block_name"
+        },
+        {
+          "name": "floor_name",
+          "type": "String",
+          "schema": "source_river_noise_filter_options_input.floor_name"
+        },
+        {
+          "name": "floor2_name",
+          "type": "String",
+          "schema": "source_river_noise_filter_options_input.floor2_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_river_noise_filter_options_registration",
+        "test_all_c08_river_noise_filter_options_input_evidence_is_exact",
+        "test_river_noise_filter_options_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_options"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof",
+      "rule": "Source-backed RiverNoiseFilter.options() state from core/src/mindustry/maps/filters/RiverNoiseFilter.java."
+    },
+    "SourceGenerateFilterState.source_scatter_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "source_method": "ScatterFilter.options()",
+      "params": [
+        {
+          "name": "chance",
+          "type": "Float",
+          "schema": "source_scatter_filter_options_input.chance"
+        },
+        {
+          "name": "flooronto_name",
+          "type": "String",
+          "schema": "source_scatter_filter_options_input.flooronto_name"
+        },
+        {
+          "name": "floor_name",
+          "type": "String",
+          "schema": "source_scatter_filter_options_input.floor_name"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_scatter_filter_options_input.block_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_scatter_filter_options_registration",
+        "test_all_c08_scatter_filter_options_input_evidence_is_exact",
+        "test_scatter_filter_options_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_options"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterOptionsProof",
+      "rule": "Source-backed ScatterFilter.options() state from core/src/mindustry/maps/filters/ScatterFilter.java."
+    },
+    "SourceGenerateFilterState.source_spawn_path_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+      "source_method": "SpawnPathFilter.options()",
+      "params": [
+        {
+          "name": "radius",
+          "type": "Integer",
+          "schema": "source_spawn_path_filter_options_input.radius"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_spawn_path_filter_options_input.block_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_spawn_path_filter_options_registration",
+        "test_all_c08_spawn_path_filter_options_input_evidence_is_exact",
+        "test_spawn_path_filter_options_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_options"
+      ],
+      "runtime_proof": "/root/C08SpawnPathFilterOptionsProof",
+      "rule": "Source-backed SpawnPathFilter.options() state from core/src/mindustry/maps/filters/SpawnPathFilter.java."
+    },
+    "SourceGenerateFilterState.source_terrain_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "source_method": "TerrainFilter.options()",
+      "params": [
+        {
+          "name": "scl",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.scl"
+        },
+        {
+          "name": "magnitude",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.magnitude"
+        },
+        {
+          "name": "threshold",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.threshold"
+        },
+        {
+          "name": "circle_scl",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.circle_scl"
+        },
+        {
+          "name": "octaves",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.octaves"
+        },
+        {
+          "name": "falloff",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.falloff"
+        },
+        {
+          "name": "tilt",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.tilt"
+        },
+        {
+          "name": "floor_name",
+          "type": "String",
+          "schema": "source_terrain_filter_options_input.floor_name"
+        },
+        {
+          "name": "wall_name",
+          "type": "String",
+          "schema": "source_terrain_filter_options_input.wall_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_terrain_filter_options_registration",
+        "test_all_c08_terrain_filter_options_input_evidence_is_exact",
+        "test_terrain_filter_options_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_options"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof",
+      "rule": "Source-backed TerrainFilter.options() state from core/src/mindustry/maps/filters/TerrainFilter.java."
     }
   },
   "policy": {

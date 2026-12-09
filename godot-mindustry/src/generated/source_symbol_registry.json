@@ -215962,6 +215962,646 @@
         "test_reference_graph_and_actual_c08_noise_filter_options"
       ],
       "runtime_proof": "/root/C08NoiseFilterOptionsProof"
+    },
+    "source_ore_filter_options_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_ore_filter_options_state",
+      "godot_symbol": "source_ore_filter_options_input.scl",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+      "java_method": "OreFilter.options()",
+      "java_expr": "    public float scl = 23, threshold = 0.81f, octaves = 2f, falloff = 0.3f, tilt = 0f;",
+      "rule": "The scl field (OreFilter.java:10).",
+      "tests": [
+        "test_c08_ore_filter_options_registration",
+        "test_all_c08_ore_filter_options_input_evidence_is_exact",
+        "test_ore_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreFilterOptionsProof"
+    },
+    "source_ore_filter_options_input.threshold": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_ore_filter_options_state",
+      "godot_symbol": "source_ore_filter_options_input.threshold",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+      "java_method": "OreFilter.options()",
+      "java_expr": "    public float scl = 23, threshold = 0.81f, octaves = 2f, falloff = 0.3f, tilt = 0f;",
+      "rule": "The threshold field (OreFilter.java:10).",
+      "tests": [
+        "test_c08_ore_filter_options_registration",
+        "test_all_c08_ore_filter_options_input_evidence_is_exact",
+        "test_ore_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreFilterOptionsProof"
+    },
+    "source_ore_filter_options_input.octaves": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_ore_filter_options_state",
+      "godot_symbol": "source_ore_filter_options_input.octaves",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+      "java_method": "OreFilter.options()",
+      "java_expr": "    public float scl = 23, threshold = 0.81f, octaves = 2f, falloff = 0.3f, tilt = 0f;",
+      "rule": "The octaves field (OreFilter.java:10).",
+      "tests": [
+        "test_c08_ore_filter_options_registration",
+        "test_all_c08_ore_filter_options_input_evidence_is_exact",
+        "test_ore_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreFilterOptionsProof"
+    },
+    "source_ore_filter_options_input.falloff": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_ore_filter_options_state",
+      "godot_symbol": "source_ore_filter_options_input.falloff",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+      "java_method": "OreFilter.options()",
+      "java_expr": "    public float scl = 23, threshold = 0.81f, octaves = 2f, falloff = 0.3f, tilt = 0f;",
+      "rule": "The falloff field (OreFilter.java:10).",
+      "tests": [
+        "test_c08_ore_filter_options_registration",
+        "test_all_c08_ore_filter_options_input_evidence_is_exact",
+        "test_ore_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreFilterOptionsProof"
+    },
+    "source_ore_filter_options_input.tilt": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_ore_filter_options_state",
+      "godot_symbol": "source_ore_filter_options_input.tilt",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+      "java_method": "OreFilter.options()",
+      "java_expr": "    public float scl = 23, threshold = 0.81f, octaves = 2f, falloff = 0.3f, tilt = 0f;",
+      "rule": "The tilt field (OreFilter.java:10).",
+      "tests": [
+        "test_c08_ore_filter_options_registration",
+        "test_all_c08_ore_filter_options_input_evidence_is_exact",
+        "test_ore_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreFilterOptionsProof"
+    },
+    "source_ore_filter_options_input.ore_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_ore_filter_options_state",
+      "godot_symbol": "source_ore_filter_options_input.ore_name",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+      "java_method": "OreFilter.options()",
+      "java_expr": "    public Block ore = Blocks.oreCopper, target = Blocks.air;",
+      "rule": "The ore field name (OreFilter.java:11).",
+      "tests": [
+        "test_c08_ore_filter_options_registration",
+        "test_all_c08_ore_filter_options_input_evidence_is_exact",
+        "test_ore_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreFilterOptionsProof"
+    },
+    "source_ore_filter_options_input.target_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_ore_filter_options_state",
+      "godot_symbol": "source_ore_filter_options_input.target_name",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+      "java_method": "OreFilter.options()",
+      "java_expr": "    public Block ore = Blocks.oreCopper, target = Blocks.air;",
+      "rule": "The target field name (OreFilter.java:11).",
+      "tests": [
+        "test_c08_ore_filter_options_registration",
+        "test_all_c08_ore_filter_options_input_evidence_is_exact",
+        "test_ore_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreFilterOptionsProof"
+    },
+    "source_ore_filter_options_result.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_ore_filter_options_state",
+      "godot_symbol": "source_ore_filter_options_result.options",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+      "java_method": "OreFilter.options()",
+      "java_expr": "        return new FilterOption[]{",
+      "rule": "The descriptor array (OreFilter.java:15).",
+      "tests": [
+        "test_c08_ore_filter_options_registration",
+        "test_all_c08_ore_filter_options_input_evidence_is_exact",
+        "test_ore_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreFilterOptionsProof"
+    },
+    "source_ore_median_filter_options_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_ore_median_filter_options_state",
+      "godot_symbol": "source_ore_median_filter_options_input.radius",
+      "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+      "java_method": "OreMedianFilter.options()",
+      "java_expr": "    public float radius = 2;",
+      "rule": "The radius field (OreMedianFilter.java:13).",
+      "tests": [
+        "test_c08_ore_median_filter_options_registration",
+        "test_all_c08_ore_median_filter_options_input_evidence_is_exact",
+        "test_ore_median_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreMedianFilterOptionsProof"
+    },
+    "source_ore_median_filter_options_input.percentile": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_ore_median_filter_options_state",
+      "godot_symbol": "source_ore_median_filter_options_input.percentile",
+      "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+      "java_method": "OreMedianFilter.options()",
+      "java_expr": "    public float percentile = 0.5f;",
+      "rule": "The percentile field (OreMedianFilter.java:14).",
+      "tests": [
+        "test_c08_ore_median_filter_options_registration",
+        "test_all_c08_ore_median_filter_options_input_evidence_is_exact",
+        "test_ore_median_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreMedianFilterOptionsProof"
+    },
+    "source_ore_median_filter_options_result.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_ore_median_filter_options_state",
+      "godot_symbol": "source_ore_median_filter_options_result.options",
+      "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+      "java_method": "OreMedianFilter.options()",
+      "java_expr": "        return new SliderOption[]{",
+      "rule": "The descriptor array (OreMedianFilter.java:19).",
+      "tests": [
+        "test_c08_ore_median_filter_options_registration",
+        "test_all_c08_ore_median_filter_options_input_evidence_is_exact",
+        "test_ore_median_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreMedianFilterOptionsProof"
+    },
+    "source_random_item_filter_options_result.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_random_item_filter_options_state",
+      "godot_symbol": "source_random_item_filter_options_result.options",
+      "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+      "java_method": "RandomItemFilter.options()",
+      "java_expr": "        return new FilterOption[0];",
+      "rule": "The empty descriptor array (RandomItemFilter.java:15).",
+      "tests": [
+        "test_c08_random_item_filter_options_registration",
+        "test_all_c08_random_item_filter_options_input_evidence_is_exact",
+        "test_random_item_filter_options_state",
+        "test_reference_graph_and_actual_c08_random_item_filter_options"
+      ],
+      "runtime_proof": "/root/C08RandomItemFilterOptionsProof"
+    },
+    "source_river_noise_filter_options_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_options_state",
+      "godot_symbol": "source_river_noise_filter_options_input.scl",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.options()",
+      "java_expr": "    public float scl = 40, threshold = 0f, threshold2 = 0.1f, octaves = 1, falloff = 0.5f;",
+      "rule": "The scl field (RiverNoiseFilter.java:10).",
+      "tests": [
+        "test_c08_river_noise_filter_options_registration",
+        "test_all_c08_river_noise_filter_options_input_evidence_is_exact",
+        "test_river_noise_filter_options_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_options"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof"
+    },
+    "source_river_noise_filter_options_input.threshold": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_options_state",
+      "godot_symbol": "source_river_noise_filter_options_input.threshold",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.options()",
+      "java_expr": "    public float scl = 40, threshold = 0f, threshold2 = 0.1f, octaves = 1, falloff = 0.5f;",
+      "rule": "The threshold field (RiverNoiseFilter.java:10).",
+      "tests": [
+        "test_c08_river_noise_filter_options_registration",
+        "test_all_c08_river_noise_filter_options_input_evidence_is_exact",
+        "test_river_noise_filter_options_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_options"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof"
+    },
+    "source_river_noise_filter_options_input.threshold2": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_options_state",
+      "godot_symbol": "source_river_noise_filter_options_input.threshold2",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.options()",
+      "java_expr": "    public float scl = 40, threshold = 0f, threshold2 = 0.1f, octaves = 1, falloff = 0.5f;",
+      "rule": "The threshold2 field (RiverNoiseFilter.java:10).",
+      "tests": [
+        "test_c08_river_noise_filter_options_registration",
+        "test_all_c08_river_noise_filter_options_input_evidence_is_exact",
+        "test_river_noise_filter_options_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_options"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof"
+    },
+    "source_river_noise_filter_options_input.octaves": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_options_state",
+      "godot_symbol": "source_river_noise_filter_options_input.octaves",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.options()",
+      "java_expr": "    public float scl = 40, threshold = 0f, threshold2 = 0.1f, octaves = 1, falloff = 0.5f;",
+      "rule": "The octaves field (RiverNoiseFilter.java:10).",
+      "tests": [
+        "test_c08_river_noise_filter_options_registration",
+        "test_all_c08_river_noise_filter_options_input_evidence_is_exact",
+        "test_river_noise_filter_options_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_options"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof"
+    },
+    "source_river_noise_filter_options_input.falloff": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_options_state",
+      "godot_symbol": "source_river_noise_filter_options_input.falloff",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.options()",
+      "java_expr": "    public float scl = 40, threshold = 0f, threshold2 = 0.1f, octaves = 1, falloff = 0.5f;",
+      "rule": "The falloff field (RiverNoiseFilter.java:10).",
+      "tests": [
+        "test_c08_river_noise_filter_options_registration",
+        "test_all_c08_river_noise_filter_options_input_evidence_is_exact",
+        "test_river_noise_filter_options_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_options"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof"
+    },
+    "source_river_noise_filter_options_input.target_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_options_state",
+      "godot_symbol": "source_river_noise_filter_options_input.target_name",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.options()",
+      "java_expr": "    public Block floor = Blocks.water, floor2 = Blocks.deepwater, block = Blocks.sandWall, target = Blocks.air;",
+      "rule": "The target field name (RiverNoiseFilter.java:11).",
+      "tests": [
+        "test_c08_river_noise_filter_options_registration",
+        "test_all_c08_river_noise_filter_options_input_evidence_is_exact",
+        "test_river_noise_filter_options_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_options"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof"
+    },
+    "source_river_noise_filter_options_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_options_state",
+      "godot_symbol": "source_river_noise_filter_options_input.block_name",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.options()",
+      "java_expr": "    public Block floor = Blocks.water, floor2 = Blocks.deepwater, block = Blocks.sandWall, target = Blocks.air;",
+      "rule": "The block field name (RiverNoiseFilter.java:11).",
+      "tests": [
+        "test_c08_river_noise_filter_options_registration",
+        "test_all_c08_river_noise_filter_options_input_evidence_is_exact",
+        "test_river_noise_filter_options_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_options"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof"
+    },
+    "source_river_noise_filter_options_input.floor_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_options_state",
+      "godot_symbol": "source_river_noise_filter_options_input.floor_name",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.options()",
+      "java_expr": "    public Block floor = Blocks.water, floor2 = Blocks.deepwater, block = Blocks.sandWall, target = Blocks.air;",
+      "rule": "The floor field name (RiverNoiseFilter.java:11).",
+      "tests": [
+        "test_c08_river_noise_filter_options_registration",
+        "test_all_c08_river_noise_filter_options_input_evidence_is_exact",
+        "test_river_noise_filter_options_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_options"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof"
+    },
+    "source_river_noise_filter_options_input.floor2_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_options_state",
+      "godot_symbol": "source_river_noise_filter_options_input.floor2_name",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.options()",
+      "java_expr": "    public Block floor = Blocks.water, floor2 = Blocks.deepwater, block = Blocks.sandWall, target = Blocks.air;",
+      "rule": "The floor2 field name (RiverNoiseFilter.java:11).",
+      "tests": [
+        "test_c08_river_noise_filter_options_registration",
+        "test_all_c08_river_noise_filter_options_input_evidence_is_exact",
+        "test_river_noise_filter_options_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_options"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof"
+    },
+    "source_river_noise_filter_options_result.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_options_state",
+      "godot_symbol": "source_river_noise_filter_options_result.options",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.options()",
+      "java_expr": "        return new FilterOption[]{",
+      "rule": "The descriptor array (RiverNoiseFilter.java:15).",
+      "tests": [
+        "test_c08_river_noise_filter_options_registration",
+        "test_all_c08_river_noise_filter_options_input_evidence_is_exact",
+        "test_river_noise_filter_options_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_options"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof"
+    },
+    "source_scatter_filter_options_input.chance": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_options_state",
+      "godot_symbol": "source_scatter_filter_options_input.chance",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.options()",
+      "java_expr": "    public float chance = 0.013f;",
+      "rule": "The chance field (ScatterFilter.java:10).",
+      "tests": [
+        "test_c08_scatter_filter_options_registration",
+        "test_all_c08_scatter_filter_options_input_evidence_is_exact",
+        "test_scatter_filter_options_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_options"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterOptionsProof"
+    },
+    "source_scatter_filter_options_input.flooronto_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_options_state",
+      "godot_symbol": "source_scatter_filter_options_input.flooronto_name",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.options()",
+      "java_expr": "    public Block flooronto = Blocks.air, floor = Blocks.air, block = Blocks.air;",
+      "rule": "The flooronto field name (ScatterFilter.java:11).",
+      "tests": [
+        "test_c08_scatter_filter_options_registration",
+        "test_all_c08_scatter_filter_options_input_evidence_is_exact",
+        "test_scatter_filter_options_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_options"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterOptionsProof"
+    },
+    "source_scatter_filter_options_input.floor_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_options_state",
+      "godot_symbol": "source_scatter_filter_options_input.floor_name",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.options()",
+      "java_expr": "    public Block flooronto = Blocks.air, floor = Blocks.air, block = Blocks.air;",
+      "rule": "The floor field name (ScatterFilter.java:11).",
+      "tests": [
+        "test_c08_scatter_filter_options_registration",
+        "test_all_c08_scatter_filter_options_input_evidence_is_exact",
+        "test_scatter_filter_options_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_options"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterOptionsProof"
+    },
+    "source_scatter_filter_options_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_options_state",
+      "godot_symbol": "source_scatter_filter_options_input.block_name",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.options()",
+      "java_expr": "    public Block flooronto = Blocks.air, floor = Blocks.air, block = Blocks.air;",
+      "rule": "The block field name (ScatterFilter.java:11).",
+      "tests": [
+        "test_c08_scatter_filter_options_registration",
+        "test_all_c08_scatter_filter_options_input_evidence_is_exact",
+        "test_scatter_filter_options_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_options"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterOptionsProof"
+    },
+    "source_scatter_filter_options_result.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_options_state",
+      "godot_symbol": "source_scatter_filter_options_result.options",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.options()",
+      "java_expr": "        return new FilterOption[]{",
+      "rule": "The descriptor array (ScatterFilter.java:15).",
+      "tests": [
+        "test_c08_scatter_filter_options_registration",
+        "test_all_c08_scatter_filter_options_input_evidence_is_exact",
+        "test_scatter_filter_options_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_options"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterOptionsProof"
+    },
+    "source_spawn_path_filter_options_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_spawn_path_filter_options_state",
+      "godot_symbol": "source_spawn_path_filter_options_input.radius",
+      "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+      "java_method": "SpawnPathFilter.options()",
+      "java_expr": "    public int radius = 3;",
+      "rule": "The radius field (SpawnPathFilter.java:24).",
+      "tests": [
+        "test_c08_spawn_path_filter_options_registration",
+        "test_all_c08_spawn_path_filter_options_input_evidence_is_exact",
+        "test_spawn_path_filter_options_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_options"
+      ],
+      "runtime_proof": "/root/C08SpawnPathFilterOptionsProof"
+    },
+    "source_spawn_path_filter_options_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_spawn_path_filter_options_state",
+      "godot_symbol": "source_spawn_path_filter_options_input.block_name",
+      "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+      "java_method": "SpawnPathFilter.options()",
+      "java_expr": "    public Block block = Blocks.air;",
+      "rule": "The block field name (SpawnPathFilter.java:25).",
+      "tests": [
+        "test_c08_spawn_path_filter_options_registration",
+        "test_all_c08_spawn_path_filter_options_input_evidence_is_exact",
+        "test_spawn_path_filter_options_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_options"
+      ],
+      "runtime_proof": "/root/C08SpawnPathFilterOptionsProof"
+    },
+    "source_spawn_path_filter_options_result.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_spawn_path_filter_options_state",
+      "godot_symbol": "source_spawn_path_filter_options_result.options",
+      "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+      "java_method": "SpawnPathFilter.options()",
+      "java_expr": "        return new FilterOption[]{",
+      "rule": "The descriptor array (SpawnPathFilter.java:23).",
+      "tests": [
+        "test_c08_spawn_path_filter_options_registration",
+        "test_all_c08_spawn_path_filter_options_input_evidence_is_exact",
+        "test_spawn_path_filter_options_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_options"
+      ],
+      "runtime_proof": "/root/C08SpawnPathFilterOptionsProof"
+    },
+    "source_terrain_filter_options_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_terrain_filter_options_state",
+      "godot_symbol": "source_terrain_filter_options_input.scl",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "java_method": "TerrainFilter.options()",
+      "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+      "rule": "The scl field (TerrainFilter.java:10).",
+      "tests": [
+        "test_c08_terrain_filter_options_registration",
+        "test_all_c08_terrain_filter_options_input_evidence_is_exact",
+        "test_terrain_filter_options_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_options"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof"
+    },
+    "source_terrain_filter_options_input.magnitude": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_terrain_filter_options_state",
+      "godot_symbol": "source_terrain_filter_options_input.magnitude",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "java_method": "TerrainFilter.options()",
+      "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+      "rule": "The magnitude field (TerrainFilter.java:10).",
+      "tests": [
+        "test_c08_terrain_filter_options_registration",
+        "test_all_c08_terrain_filter_options_input_evidence_is_exact",
+        "test_terrain_filter_options_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_options"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof"
+    },
+    "source_terrain_filter_options_input.threshold": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_terrain_filter_options_state",
+      "godot_symbol": "source_terrain_filter_options_input.threshold",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "java_method": "TerrainFilter.options()",
+      "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+      "rule": "The threshold field (TerrainFilter.java:10).",
+      "tests": [
+        "test_c08_terrain_filter_options_registration",
+        "test_all_c08_terrain_filter_options_input_evidence_is_exact",
+        "test_terrain_filter_options_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_options"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof"
+    },
+    "source_terrain_filter_options_input.circle_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_terrain_filter_options_state",
+      "godot_symbol": "source_terrain_filter_options_input.circle_scl",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "java_method": "TerrainFilter.options()",
+      "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+      "rule": "The circleScl field (TerrainFilter.java:10).",
+      "tests": [
+        "test_c08_terrain_filter_options_registration",
+        "test_all_c08_terrain_filter_options_input_evidence_is_exact",
+        "test_terrain_filter_options_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_options"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof"
+    },
+    "source_terrain_filter_options_input.octaves": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_terrain_filter_options_state",
+      "godot_symbol": "source_terrain_filter_options_input.octaves",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "java_method": "TerrainFilter.options()",
+      "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+      "rule": "The octaves field (TerrainFilter.java:10).",
+      "tests": [
+        "test_c08_terrain_filter_options_registration",
+        "test_all_c08_terrain_filter_options_input_evidence_is_exact",
+        "test_terrain_filter_options_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_options"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof"
+    },
+    "source_terrain_filter_options_input.falloff": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_terrain_filter_options_state",
+      "godot_symbol": "source_terrain_filter_options_input.falloff",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "java_method": "TerrainFilter.options()",
+      "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+      "rule": "The falloff field (TerrainFilter.java:10).",
+      "tests": [
+        "test_c08_terrain_filter_options_registration",
+        "test_all_c08_terrain_filter_options_input_evidence_is_exact",
+        "test_terrain_filter_options_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_options"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof"
+    },
+    "source_terrain_filter_options_input.tilt": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_terrain_filter_options_state",
+      "godot_symbol": "source_terrain_filter_options_input.tilt",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "java_method": "TerrainFilter.options()",
+      "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+      "rule": "The tilt field (TerrainFilter.java:10).",
+      "tests": [
+        "test_c08_terrain_filter_options_registration",
+        "test_all_c08_terrain_filter_options_input_evidence_is_exact",
+        "test_terrain_filter_options_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_options"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof"
+    },
+    "source_terrain_filter_options_input.floor_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_terrain_filter_options_state",
+      "godot_symbol": "source_terrain_filter_options_input.floor_name",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "java_method": "TerrainFilter.options()",
+      "java_expr": "    public Block floor = Blocks.air, block = Blocks.stoneWall;",
+      "rule": "The floor field name (TerrainFilter.java:11).",
+      "tests": [
+        "test_c08_terrain_filter_options_registration",
+        "test_all_c08_terrain_filter_options_input_evidence_is_exact",
+        "test_terrain_filter_options_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_options"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof"
+    },
+    "source_terrain_filter_options_input.wall_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_terrain_filter_options_state",
+      "godot_symbol": "source_terrain_filter_options_input.wall_name",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "java_method": "TerrainFilter.options()",
+      "java_expr": "    public Block floor = Blocks.air, block = Blocks.stoneWall;",
+      "rule": "The block field name (TerrainFilter.java:11).",
+      "tests": [
+        "test_c08_terrain_filter_options_registration",
+        "test_all_c08_terrain_filter_options_input_evidence_is_exact",
+        "test_terrain_filter_options_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_options"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof"
+    },
+    "source_terrain_filter_options_result.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_terrain_filter_options_state",
+      "godot_symbol": "source_terrain_filter_options_result.options",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "java_method": "TerrainFilter.options()",
+      "java_expr": "        return new FilterOption[]{",
+      "rule": "The descriptor array (TerrainFilter.java:16).",
+      "tests": [
+        "test_c08_terrain_filter_options_registration",
+        "test_all_c08_terrain_filter_options_input_evidence_is_exact",
+        "test_terrain_filter_options_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_options"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof"
     }
   },
   "version": 1
