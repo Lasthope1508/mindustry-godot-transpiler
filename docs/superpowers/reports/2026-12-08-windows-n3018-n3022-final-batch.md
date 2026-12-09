@@ -8,9 +8,33 @@ The focused canonical-catalog test passes with exact count805 and explicit
 membership checks for SetI and BulletHandler; no behavior assertion was removed.
 [Count RED archive](evidence/2026-12-09-windows-n3018-n3022-alias-repair/source-symbol-count-red-preserved.zip)
 SHA256: `1b8c18e2c7cc8624ed249d3cc4f6ec6fd00a577ba7edee2b85056dcfda12d356`.
-Latest integrated main: `505b78e7698728ab91cadff9a9b1eca132497479`;
-VM N2611–N2635 are preserved. The original gate RED, minimal alias repair,
+Latest integrated main: `aa5607e1955fcf730d1767101601832867719eb9`;
+VM N2611–N2640 are preserved. The original gate RED, minimal alias repair,
 and latest integrated checks are recorded in the 2026-12-09 sections below.
+
+## 2026-12-09: count RED resolved and main aa560 integrated
+
+The exact canonical-catalog assertion still expected803 after the two nested
+receivers raised the generated manifest to805. Its RED is archived above.
+The repair retains exact count equality and adds membership checks for both
+new source-backed nested resources. The canonical-catalog test passes on the
+integrated tree; it does not waive the failed full-gate attempt.
+
+Local merge `e72faf51f` integrates main `aa5607e19`. The three-way SSOT audit
+preserves every main entry and its map order, plus exactly five own ledger
+rows, three receiver schemas and eighteen own symbols; there are no conflicting
+leaves or discarded entries. N2636–N2640 remain unchanged.
+
+On this integrated tree, targeted/emitter/binding/alias/legacy/wiring passed
+**687 tests / 371 subtests**, 295.15 seconds, zero failures/errors/skips.
+Six validators passed across113 JSON modules; all five register scripts remain
+byte-idempotent. Re-audited native result files and implementation/proof hashes
+still match:628 cases /115 flags; no duplicate native execution was needed.
+
+[Integration evidence](evidence/2026-12-09-windows-n3018-n3022-alias-repair/mainaa560-count-integration-evidence.zip)
+SHA256: `362c3d04003971b5106b62ebbf0e039ab9d921a7ffc19f12012be528641eaf0d`.
+Fresh final mirror/full gate is required before publication. The prior8,637
+tests are RED evidence and are not reused as a passing gate for this tree.
 
 ## Method acceptance scope
 
