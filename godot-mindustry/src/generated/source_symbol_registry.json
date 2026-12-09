@@ -216602,6 +216602,454 @@
         "test_reference_graph_and_actual_c08_terrain_filter_options"
       ],
       "runtime_proof": "/root/C08TerrainFilterOptionsProof"
+    },
+    "source_building_box_to_string_input.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_building_box_to_string_state",
+      "godot_symbol": "source_building_box_to_string_input.pos",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.BuildingBox.toString()",
+      "java_expr": "            \"pos=\" + pos +",
+      "rule": "The pos field (TypeIO.java:1316).",
+      "tests": [
+        "test_c08_building_box_to_string_registration",
+        "test_all_c08_building_box_to_string_input_evidence_is_exact",
+        "test_building_box_to_string_state",
+        "test_reference_graph_and_actual_c08_building_box_to_string"
+      ],
+      "runtime_proof": "/root/C08BuildingBoxToStringProof"
+    },
+    "source_building_box_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_building_box_to_string_state",
+      "godot_symbol": "source_building_box_to_string_result.to_string",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.BuildingBox.toString()",
+      "java_expr": "            return \"BuildingBox{\" +",
+      "rule": "The toString result (TypeIO.java:1328-1331).",
+      "tests": [
+        "test_c08_building_box_to_string_registration",
+        "test_all_c08_building_box_to_string_input_evidence_is_exact",
+        "test_building_box_to_string_state",
+        "test_reference_graph_and_actual_c08_building_box_to_string"
+      ],
+      "runtime_proof": "/root/C08BuildingBoxToStringProof"
+    },
+    "source_unit_box_to_string_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_unit_box_to_string_state",
+      "godot_symbol": "source_unit_box_to_string_input.id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.UnitBox.toString()",
+      "java_expr": "            \"id=\" + id +",
+      "rule": "The id field (TypeIO.java:1337).",
+      "tests": [
+        "test_c08_unit_box_to_string_registration",
+        "test_all_c08_unit_box_to_string_input_evidence_is_exact",
+        "test_unit_box_to_string_state",
+        "test_reference_graph_and_actual_c08_unit_box_to_string"
+      ],
+      "runtime_proof": "/root/C08UnitBoxToStringProof"
+    },
+    "source_unit_box_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_unit_box_to_string_state",
+      "godot_symbol": "source_unit_box_to_string_result.to_string",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.UnitBox.toString()",
+      "java_expr": "            return \"UnitBox{\" +",
+      "rule": "The toString result (TypeIO.java:1349-1352).",
+      "tests": [
+        "test_c08_unit_box_to_string_registration",
+        "test_all_c08_unit_box_to_string_input_evidence_is_exact",
+        "test_unit_box_to_string_state",
+        "test_reference_graph_and_actual_c08_unit_box_to_string"
+      ],
+      "runtime_proof": "/root/C08UnitBoxToStringProof"
+    },
+    "source_field_data_to_string_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_field_data_to_string_state",
+      "godot_symbol": "source_field_data_to_string_input.type_name",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.FieldData.toString()",
+      "java_expr": "            \"type=\" + type +",
+      "rule": "The type Class simple name, or null (DataPatcher.java:828-841): Variant because a null Class prints \"null\".",
+      "tests": [
+        "test_c08_field_data_to_string_registration",
+        "test_all_c08_field_data_to_string_input_evidence_is_exact",
+        "test_field_data_to_string_state",
+        "test_reference_graph_and_actual_c08_field_data_to_string"
+      ],
+      "runtime_proof": "/root/C08FieldDataToStringProof"
+    },
+    "source_field_data_to_string_input.element_type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_field_data_to_string_state",
+      "godot_symbol": "source_field_data_to_string_input.element_type_name",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.FieldData.toString()",
+      "java_expr": "            \", elementType=\" + elementType +",
+      "rule": "The elementType Class simple name, or null (DataPatcher.java:828-843).",
+      "tests": [
+        "test_c08_field_data_to_string_registration",
+        "test_all_c08_field_data_to_string_input_evidence_is_exact",
+        "test_field_data_to_string_state",
+        "test_reference_graph_and_actual_c08_field_data_to_string"
+      ],
+      "runtime_proof": "/root/C08FieldDataToStringProof"
+    },
+    "source_field_data_to_string_input.key_type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_field_data_to_string_state",
+      "godot_symbol": "source_field_data_to_string_input.key_type_name",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.FieldData.toString()",
+      "java_expr": "            \", keyType=\" + keyType +",
+      "rule": "The keyType Class simple name, or null (DataPatcher.java:828-844).",
+      "tests": [
+        "test_c08_field_data_to_string_registration",
+        "test_all_c08_field_data_to_string_input_evidence_is_exact",
+        "test_field_data_to_string_state",
+        "test_reference_graph_and_actual_c08_field_data_to_string"
+      ],
+      "runtime_proof": "/root/C08FieldDataToStringProof"
+    },
+    "source_field_data_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_field_data_to_string_state",
+      "godot_symbol": "source_field_data_to_string_result.to_string",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.FieldData.toString()",
+      "java_expr": "            return \"FieldData{\" +",
+      "rule": "The toString result (DataPatcher.java:841-846).",
+      "tests": [
+        "test_c08_field_data_to_string_registration",
+        "test_all_c08_field_data_to_string_input_evidence_is_exact",
+        "test_field_data_to_string_state",
+        "test_reference_graph_and_actual_c08_field_data_to_string"
+      ],
+      "runtime_proof": "/root/C08FieldDataToStringProof"
+    },
+    "source_loaded_mod_to_string_input.file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_to_string_state",
+      "godot_symbol": "source_loaded_mod_to_string_input.file_path",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.toString()",
+      "java_expr": "            \"file=\" + file +",
+      "rule": "The file Fi path (Mods.java:1257).",
+      "tests": [
+        "test_c08_loaded_mod_to_string_registration",
+        "test_all_c08_loaded_mod_to_string_input_evidence_is_exact",
+        "test_loaded_mod_to_string_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_to_string"
+      ],
+      "runtime_proof": "/root/C08LoadedModToStringProof"
+    },
+    "source_loaded_mod_to_string_input.root_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_to_string_state",
+      "godot_symbol": "source_loaded_mod_to_string_input.root_path",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.toString()",
+      "java_expr": "            \", root=\" + root +",
+      "rule": "The root Fi path (Mods.java:1259).",
+      "tests": [
+        "test_c08_loaded_mod_to_string_registration",
+        "test_all_c08_loaded_mod_to_string_input_evidence_is_exact",
+        "test_loaded_mod_to_string_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_to_string"
+      ],
+      "runtime_proof": "/root/C08LoadedModToStringProof"
+    },
+    "source_loaded_mod_to_string_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_to_string_state",
+      "godot_symbol": "source_loaded_mod_to_string_input.name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.toString()",
+      "java_expr": "            \", name='\" + name + '\\'' +",
+      "rule": "The internal name (Mods.java:1264, 1280).",
+      "tests": [
+        "test_c08_loaded_mod_to_string_registration",
+        "test_all_c08_loaded_mod_to_string_input_evidence_is_exact",
+        "test_loaded_mod_to_string_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_to_string"
+      ],
+      "runtime_proof": "/root/C08LoadedModToStringProof"
+    },
+    "source_loaded_mod_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_to_string_state",
+      "godot_symbol": "source_loaded_mod_to_string_result.to_string",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.toString()",
+      "java_expr": "            return \"LoadedMod{\" +",
+      "rule": "The toString result (Mods.java:1410-1415).",
+      "tests": [
+        "test_c08_loaded_mod_to_string_registration",
+        "test_all_c08_loaded_mod_to_string_input_evidence_is_exact",
+        "test_loaded_mod_to_string_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_to_string"
+      ],
+      "runtime_proof": "/root/C08LoadedModToStringProof"
+    },
+    "source_mod_meta_to_string_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \"name='\" + name + '\\'' +",
+      "rule": "The name field (Mods.java:1422), or null.",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.min_game_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.min_game_version",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", minGameVersion='\" + minGameVersion + '\\'' +",
+      "rule": "The minGameVersion field (Mods.java:1426), or null.",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.display_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.display_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", displayName='\" + displayName + '\\'' +",
+      "rule": "The displayName field (Mods.java:1428), or null.",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.author": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.author",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", author='\" + author + '\\'' +",
+      "rule": "The author field (Mods.java:1428), or null.",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.description": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.description",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", description='\" + description + '\\'' +",
+      "rule": "The description field (Mods.java:1428), or null.",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.subtitle": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.subtitle",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", subtitle='\" + subtitle + '\\'' +",
+      "rule": "The subtitle field (Mods.java:1428), or null.",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.version",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", version='\" + version + '\\'' +",
+      "rule": "The version field (Mods.java:1428), or null.",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.main": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.main",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", main='\" + main + '\\'' +",
+      "rule": "The main field (Mods.java:1428), or null.",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.repo": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.repo",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", repo='\" + repo + '\\'' +",
+      "rule": "The repo field (Mods.java:1428), or null.",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.dependencies_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.dependencies_text",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", dependencies=\" + dependencies +",
+      "rule": "The dependencies Seq precomputed as its Java toString text (Mods.java:1429).",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.soft_dependencies_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.soft_dependencies_text",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", softDependencies=\" + softDependencies +",
+      "rule": "The softDependencies Seq precomputed as its Java toString text (Mods.java:1430).",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.hidden",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", hidden=\" + hidden +",
+      "rule": "The hidden field (Mods.java:1432).",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.java": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.java",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", java=\" + java +",
+      "rule": "The java field (Mods.java:1434).",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.texturescale_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.texturescale_text",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", texturescale=\" + texturescale +",
+      "rule": "The texturescale float preformatted as Java Float.toString text (Mods.java:1438).",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_input.pregenerated": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_input.pregenerated",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            \", pregenerated=\" + pregenerated +",
+      "rule": "The pregenerated field (Mods.java:1440).",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_mod_meta_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_meta_to_string_state",
+      "godot_symbol": "source_mod_meta_to_string_result.to_string",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.ModMeta.toString()",
+      "java_expr": "            return \"ModMeta{\" +",
+      "rule": "The toString result (Mods.java:1473-1491).",
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof"
     }
   },
   "version": 1

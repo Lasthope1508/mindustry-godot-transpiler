@@ -561,3 +561,52 @@ static func source_mod_meta_get_min_major_state(min_game_version: Variant) -> Di
 # exact full string (the Map.toString N2595 precedent).
 static func source_mod_listing_to_string_state(repo: String, name: String, internal_name: String, author: String, last_updated: String, description: String, min_game_version: String, has_scripts: bool, has_java: bool, stars: int) -> Dictionary:
 	return {"to_string": "ModListing{repo='" + repo + "', name='" + name + "', internalName='" + internal_name + "', author='" + author + "', lastUpdated='" + last_updated + "', description='" + description + "', minGameVersion='" + min_game_version + "', hasScripts=" + str(has_scripts).to_lower() + ", hasJava=" + str(has_java).to_lower() + ", stars=" + str(stars) + "}"}
+
+# Mods.LoadedMod.toString() (N2644, Mods.java:1410-1415):
+#     public String toString(){
+#         return "LoadedMod{" +
+#         "file=" + file +
+#         ", root=" + root +
+#         ", name='" + name + '\'' +
+#         '}';
+#     }
+# Frame: Fi file/root arrive precomputed as their path
+# Strings; name is the internal lower-case dash name
+# (Mods.java:1280, meta.name lower-cased with spaces
+# replaced by "-"). First of the two Mods toStrings, in
+# Java order (LoadedMod 1410 before ModMeta 1473).
+static func source_loaded_mod_to_string_state(file_path: String, root_path: String, name: String) -> Dictionary:
+	return {"to_string": "LoadedMod{file=" + file_path + ", root=" + root_path + ", name='" + name + "'}"}
+
+# Mods.ModMeta.toString() (N2644, Mods.java:1473-1491):
+#     public String toString(){
+#         return "ModMeta{" +
+#         "name='" + name + '\'' +
+#         ", minGameVersion='" + minGameVersion + '\'' +
+#         ", displayName='" + displayName + '\'' +
+#         ", author='" + author + '\'' +
+#         ", description='" + description + '\'' +
+#         ", subtitle='" + subtitle + '\'' +
+#         ", version='" + version + '\'' +
+#         ", main='" + main + '\'' +
+#         ", repo='" + repo + '\'' +
+#         ", dependencies=" + dependencies +
+#         ", softDependencies=" + softDependencies +
+#         ", hidden=" + hidden +
+#         ", java=" + java +
+#         ", texturescale=" + texturescale +
+#         ", pregenerated=" + pregenerated +
+#         '}';
+#     }
+# Frame: the nine String fields arrive as-is (any may be
+# null -- untyped so null passes through; Java concat prints
+# null as "null" but GD str(null) is "<null>" (verified
+# headless 2026-12-09), so each field gets an explicit null
+# ternary); dependencies/softDependencies arrive precomputed
+# as their Java Seq toString text; texturescale arrives
+# preformatted as Java Float.toString text (GD str(1.0) is
+# "1" but Java prints "1.0"). Bools print "true"/"false" on
+# both sides (the ModListing.toString N2627 precedent).
+# Second of the two Mods toStrings, after LoadedMod in Java order.
+static func source_mod_meta_to_string_state(name, min_game_version, display_name, author, description, subtitle, version, main, repo, dependencies_text: String, soft_dependencies_text: String, hidden: bool, java: bool, texturescale_text: String, pregenerated: bool) -> Dictionary:
+	return {"to_string": "ModMeta{name='" + ("null" if name == null else str(name)) + "', minGameVersion='" + ("null" if min_game_version == null else str(min_game_version)) + "', displayName='" + ("null" if display_name == null else str(display_name)) + "', author='" + ("null" if author == null else str(author)) + "', description='" + ("null" if description == null else str(description)) + "', subtitle='" + ("null" if subtitle == null else str(subtitle)) + "', version='" + ("null" if version == null else str(version)) + "', main='" + ("null" if main == null else str(main)) + "', repo='" + ("null" if repo == null else str(repo)) + "', dependencies=" + dependencies_text + ", softDependencies=" + soft_dependencies_text + ", hidden=" + str(hidden).to_lower() + ", java=" + str(java).to_lower() + ", texturescale=" + texturescale_text + ", pregenerated=" + str(pregenerated).to_lower() + "}"}

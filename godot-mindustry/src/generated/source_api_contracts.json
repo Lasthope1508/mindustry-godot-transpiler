@@ -100235,6 +100235,221 @@
       ],
       "runtime_proof": "/root/C08TerrainFilterOptionsProof",
       "rule": "Source-backed TerrainFilter.options() state from core/src/mindustry/maps/filters/TerrainFilter.java."
+    },
+    "SourceTypeIOState.source_building_box_to_string_state": {
+      "status": "active",
+      "source_slice": "N2644",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.BuildingBox.toString()",
+      "params": [
+        {
+          "name": "pos",
+          "type": "int",
+          "schema": "source_building_box_to_string_input.pos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_building_box_to_string_registration",
+        "test_all_c08_building_box_to_string_input_evidence_is_exact",
+        "test_building_box_to_string_state",
+        "test_reference_graph_and_actual_c08_building_box_to_string"
+      ],
+      "runtime_proof": "/root/C08BuildingBoxToStringProof",
+      "rule": "Source-backed TypeIO.BuildingBox.toString() state from core/src/mindustry/io/TypeIO.java."
+    },
+    "SourceTypeIOState.source_unit_box_to_string_state": {
+      "status": "active",
+      "source_slice": "N2644",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.UnitBox.toString()",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_unit_box_to_string_input.id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_unit_box_to_string_registration",
+        "test_all_c08_unit_box_to_string_input_evidence_is_exact",
+        "test_unit_box_to_string_state",
+        "test_reference_graph_and_actual_c08_unit_box_to_string"
+      ],
+      "runtime_proof": "/root/C08UnitBoxToStringProof",
+      "rule": "Source-backed TypeIO.UnitBox.toString() state from core/src/mindustry/io/TypeIO.java."
+    },
+    "SourceDataPatcherState.source_field_data_to_string_state": {
+      "status": "active",
+      "source_slice": "N2644",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.FieldData.toString()",
+      "params": [
+        {
+          "name": "type_name",
+          "type": "Variant",
+          "schema": "source_field_data_to_string_input.type_name"
+        },
+        {
+          "name": "element_type_name",
+          "type": "Variant",
+          "schema": "source_field_data_to_string_input.element_type_name"
+        },
+        {
+          "name": "key_type_name",
+          "type": "Variant",
+          "schema": "source_field_data_to_string_input.key_type_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_field_data_to_string_registration",
+        "test_all_c08_field_data_to_string_input_evidence_is_exact",
+        "test_field_data_to_string_state",
+        "test_reference_graph_and_actual_c08_field_data_to_string"
+      ],
+      "runtime_proof": "/root/C08FieldDataToStringProof",
+      "rule": "Source-backed DataPatcher.FieldData.toString() state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "SourceModsState.source_loaded_mod_to_string_state": {
+      "status": "active",
+      "source_slice": "N2644",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.LoadedMod.toString()",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_loaded_mod_to_string_input.file_path"
+        },
+        {
+          "name": "root_path",
+          "type": "String",
+          "schema": "source_loaded_mod_to_string_input.root_path"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_loaded_mod_to_string_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_to_string_registration",
+        "test_all_c08_loaded_mod_to_string_input_evidence_is_exact",
+        "test_loaded_mod_to_string_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_to_string"
+      ],
+      "runtime_proof": "/root/C08LoadedModToStringProof",
+      "rule": "Source-backed Mods.LoadedMod.toString() state from core/src/mindustry/mod/Mods.java."
+    },
+    "SourceModsState.source_mod_meta_to_string_state": {
+      "status": "active",
+      "source_slice": "N2644",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.ModMeta.toString()",
+      "params": [
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.name"
+        },
+        {
+          "name": "min_game_version",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.min_game_version"
+        },
+        {
+          "name": "display_name",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.display_name"
+        },
+        {
+          "name": "author",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.author"
+        },
+        {
+          "name": "description",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.description"
+        },
+        {
+          "name": "subtitle",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.subtitle"
+        },
+        {
+          "name": "version",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.version"
+        },
+        {
+          "name": "main",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.main"
+        },
+        {
+          "name": "repo",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.repo"
+        },
+        {
+          "name": "dependencies_text",
+          "type": "String",
+          "schema": "source_mod_meta_to_string_input.dependencies_text"
+        },
+        {
+          "name": "soft_dependencies_text",
+          "type": "String",
+          "schema": "source_mod_meta_to_string_input.soft_dependencies_text"
+        },
+        {
+          "name": "hidden",
+          "type": "bool",
+          "schema": "source_mod_meta_to_string_input.hidden"
+        },
+        {
+          "name": "java",
+          "type": "bool",
+          "schema": "source_mod_meta_to_string_input.java"
+        },
+        {
+          "name": "texturescale_text",
+          "type": "String",
+          "schema": "source_mod_meta_to_string_input.texturescale_text"
+        },
+        {
+          "name": "pregenerated",
+          "type": "bool",
+          "schema": "source_mod_meta_to_string_input.pregenerated"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof",
+      "rule": "Source-backed Mods.ModMeta.toString() state from core/src/mindustry/mod/Mods.java."
     }
   },
   "policy": {

@@ -238,3 +238,29 @@ static func source_type_io_read_sound_state(sound_name: String) -> Dictionary:
 # into real bools by the frame.
 static func source_type_io_read_trace_info_state(ip: String, uuid: String, locale: String, modded: bool, mobile: bool, times_joined: int, times_kicked: int, ips: Array, names: Array) -> Dictionary:
 	return {"ip": ip, "uuid": uuid, "locale": locale, "modded": modded, "mobile": mobile, "times_joined": times_joined, "times_kicked": times_kicked, "ips": ips, "names": names}
+
+# TypeIO.BuildingBox.toString() (N2644, TypeIO.java:1328-1331):
+#     public String toString(){
+#         return "BuildingBox{" +
+#         "pos=" + pos +
+#         '}';
+#     }
+# Frame: pure concatenation of the precomputed pos int.
+# First of the two TypeIO box toStrings, in Java order
+# (BuildingBox 1328 before UnitBox 1349). The boxes differ:
+# BuildingBox prints pos, UnitBox prints id -- do not copy
+# the wrong field (draft B11 trap).
+static func source_building_box_to_string_state(pos: int) -> Dictionary:
+	return {"to_string": "BuildingBox{pos=" + str(pos) + "}"}
+
+# TypeIO.UnitBox.toString() (N2644, TypeIO.java:1349-1352):
+#     public String toString(){
+#         return "UnitBox{" +
+#         "id=" + id +
+#         '}';
+#     }
+# Frame: pure concatenation of the precomputed id int.
+# Second of the two TypeIO box toStrings, after BuildingBox
+# in Java order.
+static func source_unit_box_to_string_state(id: int) -> Dictionary:
+	return {"to_string": "UnitBox{id=" + str(id) + "}"}

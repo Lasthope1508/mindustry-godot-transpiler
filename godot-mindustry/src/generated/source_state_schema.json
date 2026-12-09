@@ -289065,6 +289065,376 @@
       },
       "runtime_proof": "/root/C08TerrainFilterOptionsProof",
       "rule": "Source-backed TerrainFilter.options() state from core/src/mindustry/maps/filters/TerrainFilter.java."
+    },
+    "source_building_box_to_string_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_building_box_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            \"pos=\" + pos +",
+          "rule": "The pos field (TypeIO.java:1316).",
+          "used_by": [
+            "SourceTypeIOState.source_building_box_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildingBoxToStringProof",
+      "rule": "Source-backed TypeIO.BuildingBox.toString() state from core/src/mindustry/io/TypeIO.java."
+    },
+    "source_building_box_to_string_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_building_box_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return \"BuildingBox{\" +",
+          "rule": "The toString result (TypeIO.java:1328-1331).",
+          "used_by": [
+            "SourceTypeIOState.source_building_box_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildingBoxToStringProof",
+      "rule": "Source-backed TypeIO.BuildingBox.toString() state from core/src/mindustry/io/TypeIO.java."
+    },
+    "source_unit_box_to_string_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_unit_box_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            \"id=\" + id +",
+          "rule": "The id field (TypeIO.java:1337).",
+          "used_by": [
+            "SourceTypeIOState.source_unit_box_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitBoxToStringProof",
+      "rule": "Source-backed TypeIO.UnitBox.toString() state from core/src/mindustry/io/TypeIO.java."
+    },
+    "source_unit_box_to_string_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_unit_box_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return \"UnitBox{\" +",
+          "rule": "The toString result (TypeIO.java:1349-1352).",
+          "used_by": [
+            "SourceTypeIOState.source_unit_box_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitBoxToStringProof",
+      "rule": "Source-backed TypeIO.UnitBox.toString() state from core/src/mindustry/io/TypeIO.java."
+    },
+    "source_field_data_to_string_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_field_data_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "type_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            \"type=\" + type +",
+          "rule": "The type Class simple name, or null (DataPatcher.java:828-841): Variant because a null Class prints \"null\".",
+          "used_by": [
+            "SourceDataPatcherState.source_field_data_to_string_state"
+          ]
+        },
+        "element_type_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            \", elementType=\" + elementType +",
+          "rule": "The elementType Class simple name, or null (DataPatcher.java:828-843).",
+          "used_by": [
+            "SourceDataPatcherState.source_field_data_to_string_state"
+          ]
+        },
+        "key_type_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            \", keyType=\" + keyType +",
+          "rule": "The keyType Class simple name, or null (DataPatcher.java:828-844).",
+          "used_by": [
+            "SourceDataPatcherState.source_field_data_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FieldDataToStringProof",
+      "rule": "Source-backed DataPatcher.FieldData.toString() state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_field_data_to_string_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_field_data_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            return \"FieldData{\" +",
+          "rule": "The toString result (DataPatcher.java:841-846).",
+          "used_by": [
+            "SourceDataPatcherState.source_field_data_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FieldDataToStringProof",
+      "rule": "Source-backed DataPatcher.FieldData.toString() state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_loaded_mod_to_string_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "file_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \"file=\" + file +",
+          "rule": "The file Fi path (Mods.java:1257).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_to_string_state"
+          ]
+        },
+        "root_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", root=\" + root +",
+          "rule": "The root Fi path (Mods.java:1259).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_to_string_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", name='\" + name + '\\'' +",
+          "rule": "The internal name (Mods.java:1264, 1280).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModToStringProof",
+      "rule": "Source-backed Mods.LoadedMod.toString() state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_loaded_mod_to_string_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return \"LoadedMod{\" +",
+          "rule": "The toString result (Mods.java:1410-1415).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModToStringProof",
+      "rule": "Source-backed Mods.LoadedMod.toString() state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_mod_meta_to_string_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \"name='\" + name + '\\'' +",
+          "rule": "The name field (Mods.java:1422), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "min_game_version": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", minGameVersion='\" + minGameVersion + '\\'' +",
+          "rule": "The minGameVersion field (Mods.java:1426), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "display_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", displayName='\" + displayName + '\\'' +",
+          "rule": "The displayName field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "author": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", author='\" + author + '\\'' +",
+          "rule": "The author field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "description": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", description='\" + description + '\\'' +",
+          "rule": "The description field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "subtitle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", subtitle='\" + subtitle + '\\'' +",
+          "rule": "The subtitle field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "version": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", version='\" + version + '\\'' +",
+          "rule": "The version field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "main": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", main='\" + main + '\\'' +",
+          "rule": "The main field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "repo": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", repo='\" + repo + '\\'' +",
+          "rule": "The repo field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "dependencies_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", dependencies=\" + dependencies +",
+          "rule": "The dependencies Seq precomputed as its Java toString text (Mods.java:1429).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "soft_dependencies_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", softDependencies=\" + softDependencies +",
+          "rule": "The softDependencies Seq precomputed as its Java toString text (Mods.java:1430).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", hidden=\" + hidden +",
+          "rule": "The hidden field (Mods.java:1432).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "java": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", java=\" + java +",
+          "rule": "The java field (Mods.java:1434).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "texturescale_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", texturescale=\" + texturescale +",
+          "rule": "The texturescale float preformatted as Java Float.toString text (Mods.java:1438).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "pregenerated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", pregenerated=\" + pregenerated +",
+          "rule": "The pregenerated field (Mods.java:1440).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaToStringProof",
+      "rule": "Source-backed Mods.ModMeta.toString() state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_mod_meta_to_string_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return \"ModMeta{\" +",
+          "rule": "The toString result (Mods.java:1473-1491).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaToStringProof",
+      "rule": "Source-backed Mods.ModMeta.toString() state from core/src/mindustry/mod/Mods.java."
     }
   },
   "version": 1
