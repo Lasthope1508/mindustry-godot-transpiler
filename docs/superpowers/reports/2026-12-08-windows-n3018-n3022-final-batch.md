@@ -1,8 +1,9 @@
 # Windows N3018–N3022 — final publication candidate
 
 Status: **LOCAL CANDIDATE; final mirror/full gate pending; not published**.
-Latest integrated main: `c60060a6696d4b1c977022a6323827a2af1f7e2a`;
-the only intervening main change was the net Tier C handoff document.
+Latest integrated main: `505b78e7698728ab91cadff9a9b1eca132497479`;
+VM N2611–N2635 are preserved. The original gate RED, minimal alias repair,
+and latest integrated checks are recorded in the 2026-12-09 sections below.
 
 ## Method acceptance scope
 
@@ -128,3 +129,27 @@ before repairing; no other agent process was stopped.
 SHA256: `e4c89c4fcf854614f5b0c0f004f74cd323e31e4754e7ba1ecb500b03a848c909`. Main has advanced to `505b78e76` with VM N2611-N2635;
 reviewed integration and a fresh complete gate on the final tree remain
 pending. No old gate chunks are accepted for that changed publication tree.
+
+## 2026-12-09: refreshed main integration before a fresh final gate
+
+Own fixture repair commit: `79527e49d`. Main `505b78e76` was integrated in
+`c24ff24d6`; `937fed4a5` preserves main SSOT ordering without semantic change.
+The three-way JSON audit verifies every entry from both sides survives with
+identical values: main adds 25 slices/483 schemas/667 symbols; Windows adds
+only 5 slices/3 schemas/18 symbols. No shared leaf was overwritten. Final
+source diff is limited to this Windows batch; existing workspace noise is
+excluded. The extra EOF blank line in SourceObjectivesState is inherited
+unchanged from main and was not edited by Windows. Own diff --check is clean.
+
+On integrated source `937fed4a5`, actual targeted/emitter/binding/alias and
+all 9 wiring modules passed **687 tests / 371 subtests**, 0 failures/errors/skips
+in 298.64 seconds. These are one actual invocation, not old counts transferred
+to this source. Six validators/113 JSON modules and all 5 idempotent registers
+PASS; method credits remain [1,1,0,1,2]. Both repaired proof scenes have fresh
+GUI/MCP results; the other 3 original proof hashes still match and need no
+repeat engine run. The five scopes total 628 cases/115 true flags.
+
+[Integrated targeted/union evidence](evidence/2026-12-09-windows-n3018-n3022-alias-repair/main505-integration-evidence.zip)
+SHA256: `6a81ef0ce2ed364bb1ff0c3a67b90d407e24105a48d056a08a26f8096e4c9c10`. A new census, source freeze, mirror and complete full gate
+are still required before push; no chunk from the stopped 5,900-test attempt
+is reused. This report remains a local candidate, not a remote completion claim.
