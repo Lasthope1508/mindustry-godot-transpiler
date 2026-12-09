@@ -8,8 +8,10 @@ class_name SourceNetState
 # follow Java order. Only the pure accessors are
 # ported here: Packet.read/write/handle* and
 # Streamable.read/add/close/finish are live IO
-# and stay unported, as does the inner
-# StreamBuilder class.
+# and stay unported. The inner StreamBuilder
+# class keeps only its pure field reads here
+# (progress/isDone, N2617); add/build/close
+# stay unported.
 
 # Packet.allow(boolean) (Packet.java:25-27):
 #     public boolean allow(boolean server){
@@ -64,3 +66,286 @@ static func source_streamable_allow_state(server: bool) -> Dictionary:
 # once when received, not incrementally.
 static func source_streamable_incremental_state() -> Dictionary:
 	return {"incremental": false}
+
+# Streamable.StreamBuilder.progress() (Streamable.java:51-53):
+#         public float progress(){
+#             return (float)received / total;
+# Frame (C8-26 SLOT-A7): VALUE-FRAME -- the frame supplies the received
+# and total fields; GD applies the float division. total = 0 gives
+# inf/NaN on both sides; proofs pin ordinary values only.
+static func source_stream_builder_progress_state(received: int, total: int) -> Dictionary:
+	return {"progress": float(received) / total}
+
+# Streamable.StreamBuilder.isDone() (Streamable.java:74-76):
+#         public boolean isDone(){
+#             return received >= total;
+# Frame (C8-26 SLOT-A7): VALUE-FRAME -- the frame supplies the received
+# and total fields; GD applies the >= comparison.
+static func source_stream_builder_is_done_state(received: int, total: int) -> Dictionary:
+	return {"is_done": received >= total}
+
+# Packets.KickReason bundle reads (N2630,
+# batch C8-30 SLOT-A12 -- Tier A), appended
+# after the N2602 packet family above.
+# KickReason is the inner enum of Packets.java
+# (lines 17-40); toString/extraText read the
+# "server.kicked.<name>" bundle keys. The frame
+# supplies the already-resolved bundle string
+# (or null for extraText when the ".text" key
+# is absent); GD only wraps it in the envelope.
+# The six twin-pending Packets methods
+# (getPriority/allow/incremental, N2602) are
+# NOT in this slice.
+
+# Packets.KickReason.toString() (Packets.java:35-36):
+#     public String toString(){
+#         return Core.bundle.get("server.kicked." + name());
+#     }
+# Bundle lookup, precomputed by the frame as
+# localized; the enum name itself (reason_name)
+# only selects which bundle key was read.
+static func source_kick_reason_to_string_state(reason_name: String, localized: String) -> Dictionary:
+	return {"to_string": localized}
+
+# Packets.KickReason.extraText() (Packets.java:39-40):
+#     public String extraText(){
+#         return Core.bundle.getOrNull("server.kicked." + name() + ".text");
+#     }
+# getOrNull returns null when the ".text" key is
+# absent, so the frame value is Variant.
+static func source_kick_reason_extra_text_state(reason_name: String, localized_or_null: Variant) -> Dictionary:
+	return {"extra_text": localized_or_null}
+
+
+# NetClient + NetServer field reads (N2612,
+# batch C8-27 SLOT-A2 -- Tier A), appended
+# after the N2602 packet family above.
+# NetClient first, then NetServer; within
+# each class the functions follow Java
+# order. Both classes are live objects,
+# but these seven methods only read fields
+# or delegate to a strategy -- the frame
+# supplies the field values, the player
+# count, the removed-id set contents and
+# the assigned team already resolved.
+
+# NetClient.isConnecting() (NetClient.java:675-676):
+#    public boolean isConnecting(){
+#        return connecting;
+#     }
+# The connecting field, flipped by the live connection
+# lifecycle (not ported); this is only the field read.
+static func source_net_client_is_connecting_state(connecting: bool) -> Dictionary:
+	return {"is_connecting": connecting}
+
+# NetClient.getPing() (NetClient.java:679-680):
+#    public int getPing(){
+#        return (int)ping;
+#     }
+# The Java body casts the float ping field to int,
+# truncating toward zero (123.9 -> 123, -45.9 -> -45); GD
+# int() truncates the same way.
+static func source_net_client_get_ping_state(ping: float) -> Dictionary:
+	return {"ping": int(ping)}
+
+# NetClient.isEntityUsed(int) (NetClient.java:738-739):
+#    public boolean isEntityUsed(int id){
+#        return removed.contains(id);
+#     }
+# Despite the name, this tests the REMOVED id set: true
+# means the id was removed this session. The frame
+# supplies the set contents as removed_ids; the mutators
+# addRemovedEntity/clearRemovedEntity are not ported.
+static func source_net_client_is_entity_used_state(removed_ids: Array, id: int) -> Dictionary:
+	return {"is_used": removed_ids.has(id)}
+
+# NetServer.votesRequired() (NetServer.java:515-516):
+#    public int votesRequired(){
+#        return 2 + (Groups.player.size() > 4 ? 1 : 0);
+#     }
+# Two votes, plus one more once the player count exceeds
+# 4. The frame supplies Groups.player.size() as
+# player_count; the threshold is strict (4 players still
+# need 2).
+static func source_net_server_votes_required_state(player_count: int) -> Dictionary:
+	return {"votes_required": 2 + (1 if player_count > 4 else 0)}
+
+# NetServer.assignTeam(Player) (NetServer.java:519-520):
+#    public Team assignTeam(Player current){
+#        return assigner.assign(current, Groups.player);
+#     }
+# A pure delegate to the TeamAssigner strategy over
+# Groups.player. The frame supplies the team the strategy
+# assigned (by id); GD does not call the strategy.
+static func source_net_server_assign_team_state(assigned_team: int) -> Dictionary:
+	return {"team": assigned_team}
+
+# NetServer.assignTeam(Player, Iterable) (NetServer.java:523-524):
+#    public Team assignTeam(Player current, Iterable<Player> players){
+#        return assigner.assign(current, players);
+#     }
+# The Iterable overload of the same delegate: the frame
+# supplies the team the strategy assigned for the
+# explicit player iterable (by id).
+static func source_net_server_assign_team_iterable_state(assigned_team: int) -> Dictionary:
+	return {"team": assigned_team}
+
+# NetServer.invalid(float) (NetServer.java:667-668):
+#    private static boolean invalid(float f){
+#        return Float.isInfinite(f) || Float.isNaN(f);
+#     }
+# Private static in Java, ported as a GD helper (the
+# validClientPlanConfig precedent): true for +/-infinity
+# and NaN.
+static func source_net_server_invalid_state(f: float) -> Dictionary:
+	return {"invalid": is_inf(f) or is_nan(f)}
+
+# Net connection / BeControl / ServerGroup
+# reads (N2630, batch C8-30 SLOT-A12 -- Tier
+# A), appended after the NetClient + NetServer
+# section above and before the Net section.
+# Each class keeps its own functions in Java
+# order; the frame supplies every live value
+# already resolved.
+
+# NetConnection.isConnected() (NetConnection.java:95-96):
+#     public boolean isConnected(){
+#         return true;
+#     }
+# A trivial default of the abstract base class:
+# a base connection is always connected. The
+# ArcConnection override (below) delegates to
+# the live arc connection instead -- a different
+# method, registered separately.
+static func source_net_connection_is_connected_state() -> Dictionary:
+	return {"is_connected": true}
+
+# ArcNetProvider.ArcConnection.isConnected() (ArcNetProvider.java:365-366):
+#     public boolean isConnected(){
+#         return connection.isConnected();
+#     }
+# An override of the NetConnection base method:
+# the frame supplies the arc connection's
+# already-read connected flag.
+static func source_arc_connection_is_connected_state(connected: bool) -> Dictionary:
+	return {"is_connected": connected}
+
+# BeControl.active() (BeControl.java:33-34):
+#     public boolean active(){
+#         return Version.type.equals("bleeding-edge") && !steam;
+#     }
+# True only for a bleeding-edge build that is
+# not on Steam. The frame supplies the version
+# type string and the steam flag already read.
+static func source_be_control_active_state(version_type: String, steam: bool) -> Dictionary:
+	return {"active": version_type == "bleeding-edge" and not steam}
+
+# BeControl.isUpdateAvailable() (BeControl.java:91-92):
+#     public boolean isUpdateAvailable(){
+#         return updateAvailable;
+#     }
+# A plain field read; the update check itself
+# is live and not ported.
+static func source_be_control_is_update_available_state(update_available: bool) -> Dictionary:
+	return {"is_update_available": update_available}
+
+# ServerGroup.hidden() (ServerGroup.java:23-24):
+#     public boolean hidden(){
+#         return Core.settings.getBool(key() + "-hidden", false);
+#     }
+# Settings frame: the frame supplies whether a
+# "<key>-hidden" value is stored and its value;
+# GD only applies the getBool default (false).
+# key() is A12.10 in the same slice.
+static func source_server_group_hidden_state(stored_present: bool, stored_value: bool) -> Dictionary:
+	return {"hidden": stored_value if stored_present else false}
+
+# ServerGroup.favorite() (ServerGroup.java:27-28):
+#     public boolean favorite(){
+#         return Core.settings.getBool(key() + "-favorite", false);
+#     }
+# As hidden(), with the "-favorite" suffix.
+static func source_server_group_favorite_state(stored_present: bool, stored_value: bool) -> Dictionary:
+	return {"favorite": stored_value if stored_present else false}
+
+# ServerGroup.key() (ServerGroup.java:39-41):
+#     String key(){
+#         return "server-" + (name.isEmpty() ? addresses.length == 0 ? "" : addresses[0] : name);
+#     }
+# Package-private in Java. The nested ternary is
+# applied lazily, layer by layer: a non-empty
+# name wins; otherwise the first address, or
+# "" when there is none.
+static func source_server_group_key_state(name: String, first_address: String, addresses_size: int) -> Dictionary:
+	var suffix: String = name
+	if name == "":
+		if addresses_size == 0:
+			suffix = ""
+		else:
+			suffix = first_address
+	return {"key": "server-" + suffix}
+
+
+# Net class packet registry delegates and
+# field reads (N2614, batch C8-27 SLOT-A4 --
+# Tier A), appended after the NetClient +
+# NetServer section above. The four methods
+# of Net.java follow Java order:
+# getPacketClassId (68), newPacket (78),
+# active (390), server (397). Net is a live
+# object, but these methods only read the
+# packet registry maps and the active/server
+# fields -- the frame supplies the map
+# contents and the field values already read.
+
+# Net.getPacketClassId(Class) (Net.java:68-69):
+#     public static byte getPacketClassId(Class<?> c){
+#         return (byte)packetToId.get(c, -1);
+#     }
+# packetToId maps a packet class to the id it
+# was registered with; an unregistered class
+# defaults to -1. The frame supplies the class
+# name and the map value (or -1) already
+# looked up; GD applies the Java byte cast,
+# which wraps values outside -128..127.
+static func source_net_get_packet_class_id_state(packet_class: String, id: int) -> Dictionary:
+	var byte_id: int = id & 0xff
+	if byte_id >= 128:
+		byte_id -= 256
+	return {"packet_class_id": byte_id}
+
+# Net.newPacket(byte) (Net.java:78-79):
+#     public static <T extends Packet> T newPacket(byte id){
+#         return ((Prov<T>)packetProvs.get(id & 0xff)).get();
+#     }
+# packetProvs holds one provider per packet
+# id; the byte id is masked with 0xff before
+# indexing, so 257 reads index 1 and -254
+# reads index 2. No live packet is created in
+# GD: the frame supplies the provider type
+# names by index (packet_types) and GD
+# applies the mask and the lookup, returning
+# the packet-dict frame for that type.
+static func source_net_new_packet_state(packet_id: int, packet_types: Array) -> Dictionary:
+	return {"packet": {"type": packet_types[packet_id & 0xff]}}
+
+# Net.active() (Net.java:390-391):
+#     public boolean active(){
+#         return active;
+#     }
+# The active field, flipped by the live
+# connection lifecycle (not ported); this is
+# only the field read.
+static func source_net_active_state(active: bool) -> Dictionary:
+	return {"active": active}
+
+# Net.server() (Net.java:397-398):
+#     public boolean server(){
+#         return server && active;
+#     }
+# True only on a server that is also active.
+# This is the Net class method -- not the
+# NetServer class above: the frame supplies
+# both fields already read.
+static func source_net_server_state(server: bool, active: bool) -> Dictionary:
+	return {"server": server and active}

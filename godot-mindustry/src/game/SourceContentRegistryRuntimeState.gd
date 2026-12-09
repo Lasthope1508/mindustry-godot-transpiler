@@ -475,6 +475,19 @@ static func source_unlockable_content_is_banned_state() -> Dictionary:
 static func source_unlockable_content_is_on_planet_state(planet_present: bool, planet_is_sun: bool, shown_planets_empty: bool, shown_planets_contains_planet: bool) -> Dictionary:
 	return {"is_on_planet": not planet_present or planet_is_sun or shown_planets_empty or shown_planets_contains_planet}
 
+# UnlockableContent.getLogicId() (N2613, UnlockableContent.java:136-137):
+#     public int getLogicId(){
+#         return logicVars.lookupLogicId(this);
+#     }
+# The logicVars lookup is precomputed: the
+# frame carries the resolved logic id and the
+# GD function is the identity on it. Between
+# isOnPlanet (132) and displayDescription
+# (140) in Java order. This function ports
+# ONLY getLogicId.
+static func source_unlockable_content_get_logic_id_state(logic_id: int) -> Dictionary:
+	return {"logic_id": logic_id}
+
 # UnlockableContent.displayDescription() (N2607, UnlockableContent.java:140-142):
 #     public String displayDescription(){
 #         return minfo.mod == null ? description : description + "\n" + Core.bundle.format("mod.display", minfo.mod.meta.displayName);
@@ -594,6 +607,21 @@ static func source_item_to_string_state(localized_name: String) -> Dictionary:
 static func source_liquid_to_string_state(localized_name: String) -> Dictionary:
 	return {"to_string": localized_name}
 
+# StatusEffect.reactsWith(StatusEffect) (N2629, StatusEffect.java:211-212):
+#     public boolean reactsWith(StatusEffect effect){
+#         return transitions.containsKey(effect);
+#     }
+# A pure map-membership check on a precomputed
+# bool: the effect reacts with the given effect
+# exactly when a transition for it is registered
+# (transitions StatusEffect.java:71). The frame
+# carries the lookup result as has_transition --
+# the transitions map itself is never carried
+# in. Third of the seven N2629 bundled methods,
+# before toString (Java order 211 < 244).
+static func source_status_effect_reacts_with_state(has_transition: bool) -> Dictionary:
+	return {"reacts_with": has_transition}
+
 # StatusEffect.toString() (N2584, StatusEffect.java:244-246):
 #     public String toString(){
 #         return localizedName;
@@ -613,6 +641,40 @@ static func source_liquid_to_string_state(localized_name: String) -> Dictionary:
 # isHidden() (N2583, same file).
 static func source_status_effect_to_string_state(localized_name: String) -> Dictionary:
 	return {"to_string": localized_name}
+
+# ItemStack.set(Item, int) (N2624, ItemStack.java:25-29):
+#     public ItemStack set(Item item, int amount){
+#         this.item = item;
+#         this.amount = amount;
+#         return this;
+#     }
+# Java MUTATES the receiver and returns this -- in
+# the data frame, a FRESH top-level Dictionary
+# {"item": <name>, "amount": <int>} built from the
+# two precomputed inputs (the N2457/N2498
+# Dictionary model: item is the content name,
+# amount is a real int). The mutation is
+# unobservable in the value frame (the C8-25 G5
+# decision), so set takes no stack input at all:
+# both fields are replaced at once. First of the
+# five N2624 bundled ItemStack helpers, before
+# ItemStack.copy (Java order: set is the first
+# ItemStack method).
+# TRAP (ctor guard not modeled): the ItemStack ctor
+# null-guard (ItemStack.java:14, item null ->
+# Items.copper) does NOT fire in the set frame --
+# the input is a valid item name, so the guard is
+# never modeled here. TRAP (int, not float):
+# Dictionary equality in Godot 4 is type-strict --
+# the amount is a real int. This function ports
+# ONLY set: it does not touch equals(Object)
+# (ItemStack.java:77-79, a different method).
+static func source_item_stack_set_state(item_name: String, amount: int) -> Dictionary:
+	var stack: Dictionary = {
+		"item": item_name,
+		"amount": amount,
+	}
+	return {"stack": stack}
 
 # ItemStack.copy() (N2585, ItemStack.java:31-33):
 #     public ItemStack copy(){
@@ -674,6 +736,36 @@ static func source_item_stack_equals_state(stack: Dictionary, other: Variant) ->
 	var other_stack: Dictionary = other
 	return {"equals": stack.get("item", "") == other_stack.get("item", "") and int(stack.get("amount", 0)) == int(other_stack.get("amount", 0))}
 
+# LiquidStack.set(Liquid, float) (N2625, LiquidStack.java:23-27):
+#     public LiquidStack set(Liquid liquid, float amount){
+#         this.liquid = liquid;
+#         this.amount = amount;
+#         return this;
+#     }
+# Java MUTATES the receiver and returns this; GD
+# returns a NEW top-level Dictionary {"liquid":
+# <name>, "amount": <float>} built from the two
+# precomputed inputs (the N2457/N2498 Dictionary
+# model: liquid is the content name, amount is a
+# real float). The mutation is unobservable in the
+# value frame (the C8-25 G5 decision), so set takes
+# no stack input at all: both fields are replaced
+# at once. First of the six N2625 bundled
+# LiquidStack + PayloadStack helpers, before
+# LiquidStack.copy (Java order: set is the first
+# LiquidStack method).
+# TRAP (float, not int): Dictionary equality in
+# Godot 4 is type-strict -- the amount is a real
+# float. This function ports ONLY set: it does not
+# touch equals(Object) (LiquidStack.java:67-71, a
+# different method).
+static func source_liquid_stack_set_state(liquid_name: String, amount: float) -> Dictionary:
+	var stack: Dictionary = {
+		"liquid": liquid_name,
+		"amount": amount,
+	}
+	return {"stack": stack}
+
 # LiquidStack.copy() (N2585, LiquidStack.java:29-31):
 #     public LiquidStack copy(){
 #         return new LiquidStack(liquid, amount);
@@ -734,6 +826,247 @@ static func source_liquid_stack_equals_state(stack: Dictionary, other: Variant) 
 	var other_stack: Dictionary = other
 	return {"equals": stack.get("liquid", "") == other_stack.get("liquid", "") and float(stack.get("amount", 0.0)) == float(other_stack.get("amount", 0.0))}
 
+# LiquidStack.mult(LiquidStack[], float) (N2625, LiquidStack.java:37-43):
+#     public static LiquidStack[] mult(LiquidStack[] stacks, float amount){
+#         LiquidStack[] copy = new LiquidStack[stacks.length];
+#         for(int i = 0; i < copy.length; i++){
+#             copy[i] = new LiquidStack(stacks[i].liquid, stacks[i].amount * amount);
+#         }
+#         return copy;
+#     }
+# A NEW array of fresh stack Dictionaries, each
+# amount scaled by the factor with a PLAIN float
+# multiplication -- NO rounding (unlike the
+# ItemStack.mult of N2624, which uses arc
+# Mathf.round on int amounts). Second of the six
+# N2625 bundled helpers, after LiquidStack.equals
+# (Java order).
+# TRAP (float, not int): Dictionary equality in
+# Godot 4 is type-strict -- every amount is a real
+# float, so the proof compares amounts with
+# is_equal_approx, never ==. This function ports
+# ONLY mult: it does not touch equals(Object)
+# (LiquidStack.java:67-71, a different method).
+static func source_liquid_stack_mult_state(stacks: Array, factor: float) -> Dictionary:
+	var scaled: Array = []
+	for stack in stacks:
+		var stack_dict: Dictionary = stack
+		scaled.append({
+			"liquid": str(stack_dict.get("liquid", "")),
+			"amount": float(stack_dict.get("amount", 0.0)) * factor,
+		})
+	return {"stacks": scaled}
+
+# LiquidStack.with(Object...) (N2625, LiquidStack.java:45-51):
+#     public static LiquidStack[] with(Object... items){
+#         LiquidStack[] stacks = new LiquidStack[items.length / 2];
+#         for(int i = 0; i < items.length; i += 2){
+#             stacks[i / 2] = new LiquidStack((Liquid)items[i], ((Number)items[i + 1]).floatValue());
+#         }
+#         return stacks;
+#     }
+# The varargs arrive precomputed as a flat Array
+# [name, amount, ...] and come out as an Array of
+# fresh stack Dictionaries {"liquid": <name>,
+# "amount": <float>} (the N2457/N2498 Dictionary
+# model). Third of the six N2625 bundled helpers,
+# after LiquidStack.mult (Java order).
+# TRAP (flat pairs): the frame carries the pairs
+# flattened -- an odd-length input has no last
+# amount and is out of frame (Java would throw
+# IndexOutOfBounds). TRAP (float, not int): every
+# amount is a real float (Number.floatValue).
+# This function ports ONLY with: list
+# (LiquidStack.java:53-59) is its own GD function
+# in the same slice.
+static func source_liquid_stack_with_state(pairs: Array) -> Dictionary:
+	var stacks: Array = []
+	var index: int = 0
+	while index + 1 < pairs.size():
+		stacks.append({
+			"liquid": str(pairs[index]),
+			"amount": float(pairs[index + 1]),
+		})
+		index += 2
+	return {"stacks": stacks}
+
+# LiquidStack.list(Object...) (N2625, LiquidStack.java:53-59):
+#     public static Seq<LiquidStack> list(Object... items){
+#         Seq<LiquidStack> stacks = new Seq<>(items.length / 2);
+#         for(int i = 0; i < items.length; i += 2){
+#             stacks.add(new LiquidStack((Liquid)items[i], ((Number)items[i + 1]).floatValue()));
+#         }
+#         return stacks;
+#     }
+# The GD frame does not distinguish Seq from a plain
+# array, so list has the same shape as with -- the
+# varargs arrive precomputed as a flat Array [name,
+# amount, ...] and come out as an Array of fresh
+# stack Dictionaries {"liquid": <name>, "amount":
+# <float>} (the N2457/N2498 Dictionary model) -- but
+# it is a separate GD function because it is a
+# different Java method. Fourth of the six N2625
+# bundled helpers, after LiquidStack.with (Java
+# order).
+# TRAP (flat pairs): the frame carries the pairs
+# flattened -- an odd-length input has no last
+# amount and is out of frame (Java would throw
+# IndexOutOfBounds). TRAP (float, not int): every
+# amount is a real float (Number.floatValue).
+# This function ports ONLY list.
+static func source_liquid_stack_list_state(pairs: Array) -> Dictionary:
+	var stacks: Array = []
+	var index: int = 0
+	while index + 1 < pairs.size():
+		stacks.append({
+			"liquid": str(pairs[index]),
+			"amount": float(pairs[index + 1]),
+		})
+		index += 2
+	return {"stacks": stacks}
+
+# ItemStack.mult(ItemStack[], float) (N2624, ItemStack.java:39-45):
+#     public static ItemStack[] mult(ItemStack[] stacks, float amount){
+#         var copy = new ItemStack[stacks.length];
+#         for(int i = 0; i < copy.length; i++){
+#             copy[i] = new ItemStack(stacks[i].item, Mathf.round(stacks[i].amount * amount));
+#         }
+#         return copy;
+#     }
+# A NEW array of fresh stack Dictionaries, each
+# amount scaled by the factor and rounded with arc
+# Mathf.round -- in the data frame, GD roundi on the
+# float product (the N2457/N2498 Dictionary model:
+# item is the content name, amount is a real int).
+# Second of the five N2624 bundled ItemStack
+# helpers, after ItemStack.equals (Java order).
+# TRAP (round, not floor): arc Mathf.round rounds
+# half up, and GD roundi rounds half away from
+# zero -- the two agree for the positive amounts
+# the proof pins, and the frame carries ordinary
+# positive amounts only (negative products are out
+# of frame). TRAP (int, not float): Dictionary
+# equality in Godot 4 is type-strict -- every
+# amount is a real int. This function ports ONLY
+# mult: it does not touch equals(Object)
+# (ItemStack.java:77-79, a different method).
+static func source_item_stack_mult_state(stacks: Array, factor: float) -> Dictionary:
+	var scaled: Array = []
+	for stack in stacks:
+		var stack_dict: Dictionary = stack
+		scaled.append({
+			"item": str(stack_dict.get("item", "")),
+			"amount": roundi(int(stack_dict.get("amount", 0)) * factor),
+		})
+	return {"stacks": scaled}
+
+# ItemStack.with(Object...) (N2624, ItemStack.java:47-53):
+#     public static ItemStack[] with(Object... items){
+#         var stacks = new ItemStack[items.length / 2];
+#         for(int i = 0; i < items.length; i += 2){
+#             stacks[i / 2] = new ItemStack((Item)items[i], ((Number)items[i + 1]).intValue());
+#         }
+#         return stacks;
+#     }
+# The varargs arrive precomputed as a flat Array
+# [name, amount, ...] and come out as an Array of
+# fresh stack Dictionaries {"item": <name>,
+# "amount": <int>} (the N2457/N2498 Dictionary
+# model). Third of the five N2624 bundled ItemStack
+# helpers, after ItemStack.mult (Java order).
+# TRAP (flat pairs): the frame carries the pairs
+# flattened -- an odd-length input has no last
+# amount and is out of frame (Java would throw
+# IndexOutOfBounds). TRAP (ctor guard not
+# modeled): the ItemStack ctor null-guard
+# (ItemStack.java:14, item null -> Items.copper)
+# does NOT fire in the with frame -- the input
+# carries valid item names, so the guard is never
+# modeled here. This function ports ONLY with:
+# list (ItemStack.java:55-61) is its own GD
+# function in the same slice.
+static func source_item_stack_with_state(pairs: Array) -> Dictionary:
+	var stacks: Array = []
+	var index: int = 0
+	while index + 1 < pairs.size():
+		stacks.append({
+			"item": str(pairs[index]),
+			"amount": int(pairs[index + 1]),
+		})
+		index += 2
+	return {"stacks": stacks}
+
+# ItemStack.list(Object...) (N2624, ItemStack.java:55-61):
+#     public static Seq<ItemStack> list(Object... items){
+#         Seq<ItemStack> stacks = new Seq<>(items.length / 2);
+#         for(int i = 0; i < items.length; i += 2){
+#             stacks.add(new ItemStack((Item)items[i], ((Number)items[i + 1]).intValue()));
+#         }
+#         return stacks;
+#     }
+# The GD frame does not distinguish Seq from a plain
+# array, so list has the same shape as with -- the
+# varargs arrive precomputed as a flat Array [name,
+# amount, ...] and come out as an Array of fresh
+# stack Dictionaries {"item": <name>, "amount":
+# <int>} (the N2457/N2498 Dictionary model) -- but
+# it is a separate GD function because it is a
+# different Java method. Fourth of the five N2624
+# bundled ItemStack helpers, after ItemStack.with
+# (Java order).
+# TRAP (flat pairs): the frame carries the pairs
+# flattened -- an odd-length input has no last
+# amount and is out of frame (Java would throw
+# IndexOutOfBounds). TRAP (ctor guard not
+# modeled): the ItemStack ctor null-guard
+# (ItemStack.java:14, item null -> Items.copper)
+# does NOT fire in the list frame -- the input
+# carries valid item names, so the guard is never
+# modeled here. This function ports ONLY list.
+static func source_item_stack_list_state(pairs: Array) -> Dictionary:
+	var stacks: Array = []
+	var index: int = 0
+	while index + 1 < pairs.size():
+		stacks.append({
+			"item": str(pairs[index]),
+			"amount": int(pairs[index + 1]),
+		})
+		index += 2
+	return {"stacks": stacks}
+
+# ItemStack.copy(ItemStack[]) (N2624, ItemStack.java:63-69):
+#     public static ItemStack[] copy(ItemStack[] stacks){
+#         var out = new ItemStack[stacks.length];
+#         for(int i = 0; i < out.length; i++){
+#             out[i] = stacks[i].copy();
+#         }
+#         return out;
+#     }
+# A NEW array of fresh stack Dictionaries, each
+# element copied through the N2585 no-arg copy
+# (Dictionary duplicate) -- in the data frame, an
+# Array of Dictionaries {"item": <name>, "amount":
+# <int>} (the N2457/N2498 Dictionary model). The
+# GD name carries the _array suffix because
+# source_item_stack_copy_state is already taken by
+# the no-arg copy() (N2585). Fifth of the five
+# N2624 bundled ItemStack helpers, after
+# ItemStack.list (Java order) -- N2624 closes the
+# ItemStack helpers family.
+# TRAP (delegate, not rebuild): each element goes
+# through source_item_stack_copy_state, so the copy
+# logic lives in exactly one place. TRAP (int, not
+# float): Dictionary equality in Godot 4 is
+# type-strict -- every amount is a real int. This
+# function ports ONLY the array copy: the no-arg
+# copy() (ItemStack.java:31-33) already lives in
+# N2585.
+static func source_item_stack_copy_array_state(stacks: Array) -> Dictionary:
+	var copied: Array = []
+	for stack in stacks:
+		copied.append(source_item_stack_copy_state(stack).get("copy"))
+	return {"stacks": copied}
+
 # ItemStack.toString() (N2601, ItemStack.java:82-84):
 #     public String toString(){
 #         return item + ": " + amount;
@@ -769,6 +1102,77 @@ static func source_item_stack_to_string_state(item_name: String, amount: int) ->
 # ordinary values where both agree.
 static func source_liquid_stack_to_string_state(liquid_name: String, amount: float) -> Dictionary:
 	return {"to_string": "LiquidStack{liquid=" + liquid_name + ", amount=" + str(amount) + "}"}
+
+# PayloadStack.with(Object...) (N2625, PayloadStack.java:23-29):
+#     public static PayloadStack[] with(Object... items){
+#         var stacks = new PayloadStack[items.length / 2];
+#         for(int i = 0; i < items.length; i += 2){
+#             stacks[i / 2] = new PayloadStack((UnlockableContent)items[i], ((Number)items[i + 1]).intValue());
+#         }
+#         return stacks;
+#     }
+# The varargs arrive precomputed as a flat Array
+# [name, amount, ...] and come out as an Array of
+# fresh stack Dictionaries {"item": <name>,
+# "amount": <int>} (the N2457/N2498 Dictionary
+# model: the item is an UnlockableContent name).
+# Fifth of the six N2625 bundled helpers, before
+# PayloadStack.toString (Java order).
+# TRAP (flat pairs): the frame carries the pairs
+# flattened -- an odd-length input has no last
+# amount and is out of frame (Java would throw
+# IndexOutOfBounds). TRAP (int, not float): the
+# amount is a real int (Number.intValue truncates
+# toward zero, like GD int()). This function ports
+# ONLY with: list (PayloadStack.java:31-37) is its
+# own GD function in the same slice.
+static func source_payload_stack_with_state(pairs: Array) -> Dictionary:
+	var stacks: Array = []
+	var index: int = 0
+	while index + 1 < pairs.size():
+		stacks.append({
+			"item": str(pairs[index]),
+			"amount": int(pairs[index + 1]),
+		})
+		index += 2
+	return {"stacks": stacks}
+
+# PayloadStack.list(Object...) (N2625, PayloadStack.java:31-37):
+#     public static Seq<PayloadStack> list(Object... items){
+#         Seq<PayloadStack> stacks = new Seq<>(items.length / 2);
+#         for(int i = 0; i < items.length; i += 2){
+#             stacks.add(new PayloadStack((UnlockableContent)items[i], ((Number)items[i + 1]).intValue()));
+#         }
+#         return stacks;
+#     }
+# The GD frame does not distinguish Seq from a plain
+# array, so list has the same shape as with -- the
+# varargs arrive precomputed as a flat Array [name,
+# amount, ...] and come out as an Array of fresh
+# stack Dictionaries {"item": <name>, "amount":
+# <int>} (the N2457/N2498 Dictionary model) -- but
+# it is a separate GD function because it is a
+# different Java method. Sixth of the six N2625
+# bundled helpers, after PayloadStack.with (Java
+# order) -- N2625 closes the LiquidStack +
+# PayloadStack helpers family.
+# TRAP (flat pairs): the frame carries the pairs
+# flattened -- an odd-length input has no last
+# amount and is out of frame (Java would throw
+# IndexOutOfBounds). TRAP (int, not float): the
+# amount is a real int (Number.intValue truncates
+# toward zero, like GD int()). This function ports
+# ONLY list.
+static func source_payload_stack_list_state(pairs: Array) -> Dictionary:
+	var stacks: Array = []
+	var index: int = 0
+	while index + 1 < pairs.size():
+		stacks.append({
+			"item": str(pairs[index]),
+			"amount": int(pairs[index + 1]),
+		})
+		index += 2
+	return {"stacks": stacks}
 
 # PayloadStack.toString() (N2601, PayloadStack.java:50-55):
 #     public String toString(){
@@ -898,6 +1302,24 @@ static func source_payload_seq_any_state(total: int) -> Dictionary:
 static func source_payload_seq_get_state(payloads: Dictionary, block_name: String) -> Dictionary:
 	return {"amount": payloads.get(block_name, 0)}
 
+# PayloadSeq.contains(Seq) (N2627, PayloadSeq.java:70-72):
+#     public boolean contains(Seq<PayloadStack> stacks){
+#         return !stacks.contains(b -> get(b.item) < b.amount);
+#     }
+# A pure delegate into the get callee above: true iff no stack asks
+# for more than is held. Third of the six N2627 bundled methods, in
+# Java order get (66) -> contains (70) -> contains (74).
+# TRAP (>=, not >): holding exactly the requested amount passes --
+# the check fails only when get < amount.
+# TRAP (stack Dictionary): each stack is a Dictionary (item name +
+# amount, the N2585 model); a missing item reads as "" and a missing
+# amount reads as 0.
+static func source_payload_seq_contains_seq_state(payloads: Dictionary, stacks: Array) -> Dictionary:
+	for stack in stacks:
+		if source_payload_seq_get_state(payloads, str(stack.get("item", "")))["amount"] < int(stack.get("amount", 0)):
+			return {"contains": false}
+	return {"contains": true}
+
 # PayloadSeq.contains(UnlockableContent, int) (N2609, PayloadSeq.java:74-76):
 #     public boolean contains(UnlockableContent block, int amount){
 #         return get(block) >= amount;
@@ -938,6 +1360,75 @@ static func source_payload_seq_contains_block_state(payloads: Dictionary, block_
 static func source_payload_seq_contains_stack_state(payloads: Dictionary, stack: Dictionary) -> Dictionary:
 	return {"contains": source_payload_seq_get_state(payloads, str(stack.get("item", "")))["amount"] >= int(stack.get("amount", 0))}
 
+# ItemSeq.copy() (N2623, ItemSeq.java:30-35):
+#     public ItemSeq copy(){
+#         ItemSeq out = new ItemSeq();
+#         out.total = total;
+#         System.arraycopy(values, 0, out.values, 0, values.length);
+#         return out;
+#     }
+# A pure copy of the frame model: the values Array is duplicated and
+# the total carried over -- the copy is independent of the source
+# (mutation of one never touches the other, the N2585 precedent).
+# First of the four N2623 bundled methods, in Java order
+# copy (30) -> toSeq (50).
+# TRAP (duplicate, not alias): Array.duplicate() copies the slots, so
+# mutating the copy's values never touches the source -- the proof
+# pins mutation independence.
+static func source_item_seq_copy_state(values: Array, total: int) -> Dictionary:
+	return {"copy": {"values": values.duplicate(), "total": total}}
+
+# ItemSeq.toSeq() (N2623, ItemSeq.java:50-56):
+#     public Seq<ItemStack> toSeq(){
+#         Seq<ItemStack> out = new Seq<>();
+#         for(int i = 0; i < values.length; i++){
+#             if(values[i] != 0) out.add(new ItemStack(Vars.content.item(i), values[i]));
+#         }
+#         return out;
+#     }
+# A pure filter of the frame model: only items with a nonzero amount
+# become ItemStack Dictionaries (the N2585 stack model: item name +
+# amount int), in id order -- the item name is the precomputed
+# item_names[i] for Vars.content.item(i). Second of the four N2623
+# bundled methods, in Java order toSeq (50) -> toArray (58).
+# TRAP (zero skipped, not kept): an item with amount 0 produces no
+# stack at all -- the proof pins the skipped slot and the order.
+static func source_item_seq_to_seq_state(values: Array, item_names: Array) -> Dictionary:
+	var seq: Array = []
+	for i in range(values.size()):
+		if values[i] != 0:
+			seq.append({"item": item_names[i], "amount": values[i]})
+	return {"seq": seq}
+
+# ItemSeq.toArray() (N2623, ItemSeq.java:58-71):
+#     public ItemStack[] toArray(){
+#         int count = 0;
+#         for(int value : values){
+#             if(value != 0) count++;
+#         }
+#         ItemStack[] result = new ItemStack[count];
+#         int index = 0;
+#         for(int i = 0; i < values.length; i++){
+#             if(values[i] != 0){
+#                 result[index ++] = new ItemStack(Vars.content.item(i), values[i]);
+#             }
+#         }
+#         return result;
+#     }
+# A pure filter of the frame model: the same shape as toSeq (the GD
+# frame does not distinguish Seq from a plain array), under the
+# "array" key -- a separate Java method, so a separate register
+# script and GD function. Third of the four N2623 bundled methods,
+# in Java order toArray (58) -> has (79).
+# TRAP (same filter, different key): the result is identical to toSeq
+# but keyed "array" -- the proof pins the key, not just the stacks.
+static func source_item_seq_to_array_state(values: Array, item_names: Array) -> Dictionary:
+	var array: Array = []
+	for i in range(values.size()):
+		if values[i] != 0:
+			array.append({"item": item_names[i], "amount": values[i]})
+	return {"array": array}
+
 # ItemSeq.has(Item) (N2609, ItemSeq.java:79-81):
 #     public boolean has(Item item){
 #         return values[item.id] > 0;
@@ -949,6 +1440,30 @@ static func source_payload_seq_contains_stack_state(payloads: Dictionary, stack:
 # out-of-range id too.
 static func source_item_seq_has_state(values: Array, item_id: int) -> Dictionary:
 	return {"has": values[item_id] > 0}
+
+# ItemSeq.has(ItemSeq) (N2623, ItemSeq.java:83-90):
+#     public boolean has(ItemSeq seq){
+#         for(int i = 0; i < values.length; i++){
+#             if(seq.values[i] > values[i]){
+#                 return false;
+#             }
+#         }
+#         return true;
+#     }
+# A pure Array comparison: every requested amount must be covered by
+# the held amount -- one excess fails the whole check. Fourth of the
+# four N2623 bundled methods, in Java order has (83) -> has (92).
+# TRAP (>, not >=): holding exactly the requested amount passes --
+# the proof pins the exact-amount boundary. TRAP (same length): the
+# frame assumes both arrays are sized by the number of items, as
+# Java sizes both by Vars.content.items() -- a shorter other_values
+# would index out of range, exactly as Java would on a mismatched
+# ItemSeq.
+static func source_item_seq_has_seq_state(values: Array, other_values: Array) -> Dictionary:
+	for i in range(values.size()):
+		if other_values[i] > values[i]:
+			return {"has": false}
+	return {"has": true}
 
 # ItemSeq.has(Item, int) (N2609, ItemSeq.java:92-94):
 #     public boolean has(Item item, int amount){
@@ -991,6 +1506,28 @@ static func source_item_seq_get_state(values: Array, item_id: int) -> Dictionary
 # null (TYPE_NIL), never a sentinel id.
 static func source_planet_get_start_sector_state(sectors_size: int, start_sector_id: Variant) -> Dictionary:
 	return {"start_sector": start_sector_id if sectors_size > 0 else null}
+
+# Planet.getLastSector() (N2627, Planet.java:312-317):
+#     public @Nullable Sector getLastSector(){
+#         if(sectors.isEmpty()){
+#             return null;
+#         }
+#         return sectors.get(Math.min(Core.settings.getInt(name + "-last-sector", startSector), sectors.size - 1));
+#     }
+# The frame carries the sector count, the stored setting (present +
+# value, defaulting to startSector) and the start sector; the GD
+# function returns the INDEX of the last sector (the frame model of
+# the Sector, as in getStartSector), or null when there are no
+# sectors. Second of the six N2627 bundled methods, in Java order
+# getStartSector (287) -> getLastSector (312) -> hasGrid (328).
+# TRAP (null, not -1): the empty branch returns null (TYPE_NIL),
+# never a sentinel index.
+# TRAP (clamp): the stored value is clamped to sectors.size - 1 --
+# a stored value past the end still returns the last sector.
+static func source_planet_get_last_sector_state(sectors_size: int, stored_present: bool, stored_value: int, start_sector: int) -> Dictionary:
+	if sectors_size == 0:
+		return {"last_sector": null}
+	return {"last_sector": mini(stored_value if stored_present else start_sector, sectors_size - 1)}
 
 # Planet.hasGrid() (N2586, Planet.java:328-330):
 #     public boolean hasGrid(){
@@ -1047,6 +1584,20 @@ static func source_planet_is_landable_state(sectors_size: int) -> Dictionary:
 # coincident positions give Vector3.ZERO.
 static func source_planet_get_light_normal_state(solar_system_position: Vector3, position: Vector3) -> Dictionary:
 	return {"light_normal": (solar_system_position - position).normalized()}
+
+# Planet.getSector(Ptile) (N2613, Planet.java:494-495):
+#     public Sector getSector(Ptile tile){
+#         return sectors.get(tile.id);
+#     }
+# A pure Seq index read: the frame carries
+# the sectors Seq contents as sector id ints
+# (the C8-25 F19 design) and tile.id as the
+# index. This ports ONLY the Ptile overload
+# -- getSector(Ray) is a different method.
+# Between getLightNormal (345) and visible
+# (529) in Java order.
+static func source_planet_get_sector_state(sectors: Array, tile_id: int) -> Dictionary:
+	return {"sector": sectors[tile_id]}
 
 # Planet.visible() (N2586, Planet.java:529-531):
 #     public boolean visible(){
@@ -1113,6 +1664,35 @@ static func source_sector_allow_launch_schematics_state(preset_present: bool, pr
 # y`), never the C-style form.
 static func source_sector_allow_launch_loadout_state(preset_present: bool, preset_override_launch_defaults: bool, preset_allow_launch_loadout: bool, planet_allow_launch_loadout: bool) -> Dictionary:
 	return {"allow_launch_loadout": preset_allow_launch_loadout if preset_present and preset_override_launch_defaults else planet_allow_launch_loadout}
+
+# Sector.name() (N2627, Sector.java:153-162):
+#     public String name(){
+#         if(preset != null && info.name == null && (preset.requireUnlock || preset.showHidden)){
+#             return preset.localizedName;
+#         }
+#         //single-sector "planets" use their own name for the sector name.
+#         if(info.name == null && planet.sectors.size == 1){
+#             return planet.localizedName;
+#         }
+#         return info.name == null ? id + "" : info.name;
+#     }
+# Three branches in Java order: the preset branch wins when the info
+# has no name and the preset requires unlock or is hidden; a
+# single-sector planet lends its own name; otherwise the info name,
+# or the id as a string when the info has no name. First of the six
+# N2627 bundled methods, in Java order allowLaunchLoadout (97) ->
+# name (153) -> hasSave (186).
+# TRAP (branch order): the preset branch is checked before the
+# single-sector branch, and the info-name check comes last -- the
+# proof pins each branch in isolation.
+# TRAP (lazy ternary): the final return is a Java ternary; the GD
+# port uses the lazy GD ternary form (`x if cond else y`).
+static func source_sector_name_state(preset_present: bool, info_name, preset_require_unlock: bool, preset_show_hidden: bool, preset_localized_name: String, planet_sectors_size: int, planet_localized_name: String, id: int) -> Dictionary:
+	if preset_present and info_name == null and (preset_require_unlock or preset_show_hidden):
+		return {"name": preset_localized_name}
+	if info_name == null and planet_sectors_size == 1:
+		return {"name": planet_localized_name}
+	return {"name": str(id) if info_name == null else info_name}
 
 # Sector.hasSave() (N2604, Sector.java:186-188):
 #     public boolean hasSave(){
@@ -1255,6 +1835,26 @@ static func source_unit_type_needs_body_outline_state(always_create_outline: boo
 static func source_unit_type_shield_color_state(shield_color_present: bool, shield_color: Color, team_color: Color) -> Dictionary:
 	return {"shield_color": shield_color if shield_color_present else team_color}
 
+# Liquid.willBoil() (N2629, Liquid.java:111-112):
+#     public boolean willBoil(){
+#         return Attribute.heat.env() >= boilPoint;
+#     }
+# A pure comparison on two precomputed floats:
+# the liquid boils exactly when the heat
+# attribute of the world-gen context reaches
+# its boil point (boilPoint Liquid.java:62,
+# default 2f; -1 for some liquids). The frame
+# carries Attribute.heat.env() as heat_env
+# (Attribute.env() is world-gen context state,
+# never the live Attribute) and boilPoint as
+# boil_point -- never the live Liquid. First of
+# the seven N2629 bundled methods, before
+# canExtinguish (Java order 111 < 115).
+# TRAP (>=, not >): at exactly the boil point
+# the result is true.
+static func source_liquid_will_boil_state(heat_env: float, boil_point: float) -> Dictionary:
+	return {"will_boil": heat_env >= boil_point}
+
 # Liquid.canExtinguish() (N2587, Liquid.java:115-117):
 #     public boolean canExtinguish(){
 #         return flammability < 0.1f && temperature <= 0.5f;
@@ -1301,6 +1901,25 @@ static func source_liquid_can_extinguish_state(flammability: float, temperature:
 # the frame signals it with bar_color_present.
 static func source_liquid_bar_color_state(bar_color_present: bool, bar_color: Color, color: Color) -> Dictionary:
 	return {"bar_color": bar_color if bar_color_present else color}
+
+# MapLocales.containsProperty(String) (N2629, MapLocales.java:64-65):
+#     public boolean containsProperty(String key){
+#         return containsProperty(currentLocale(), key) || containsProperty("en", key);
+#     }
+# A pure OR over two precomputed bools: the key
+# is present either in the current locale or in
+# the English fallback. The frame carries the
+# two lookups (MapLocales.java:68, the 2-arg
+# containsProperty delegate, is a private
+# internal delegate -- NOT ported) as
+# in_current_locale and in_english -- never the
+# live MapLocales. Second of the seven N2629
+# bundled methods, the first MapLocales
+# function in this file.
+# TRAP (||, not &&): either bundle containing
+# the key is enough.
+static func source_map_locales_contains_property_state(in_current_locale: bool, in_english: bool) -> Dictionary:
+	return {"contains": in_current_locale or in_english}
 
 # ContentLoader.getLastAdded() (N2607, ContentLoader.java:161-163):
 #     public @Nullable Content getLastAdded(){

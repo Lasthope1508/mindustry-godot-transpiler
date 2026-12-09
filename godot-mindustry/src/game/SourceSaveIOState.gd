@@ -75,3 +75,29 @@ static func source_save_io_backup_file_for_state(parent_path: String, file_name:
 # SaveVersion.java:31).
 static func source_save_io_get_version_state(save_version: int) -> Dictionary:
 	return {"version": save_version}
+
+# SaveFileReader.CustomChunk.shouldWrite() (N2628, SaveFileReader.java:214-215):
+#     public interface CustomChunk{
+#         default boolean shouldWrite(){
+#             return true;
+#         }
+# Interface default: a chunk is written
+# unless a CustomChunk overrides it. Zero-param
+# constant (the N2583/N2602 trivial-default
+# precedent) -- no input, the result is always
+# true. After getVersion (182) in Java order.
+static func source_save_file_reader_custom_chunk_should_write_state() -> Dictionary:
+	return {"should_write": true}
+
+# SaveFileReader.CustomChunk.writeNet() (N2628, SaveFileReader.java:219-220):
+#     public interface CustomChunk{
+#         default boolean writeNet(){
+#             return true;
+#         }
+# Interface default, same shape as shouldWrite
+# above: the chunk is written to connecting
+# clients unless overridden. Zero-param
+# constant. After shouldWrite (214) in Java
+# order.
+static func source_save_file_reader_custom_chunk_write_net_state() -> Dictionary:
+	return {"write_net": true}

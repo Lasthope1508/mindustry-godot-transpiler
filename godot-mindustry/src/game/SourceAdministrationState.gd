@@ -1,0 +1,372 @@
+extends RefCounted
+class_name SourceAdministrationState
+
+# Administration queries (N2614, batch C8-27
+# SLOT-A4 -- Tier A). One select query over
+# the playerInfo map in Administration.java:
+# 455-456. Frame: playerInfo is live server
+# state; the frame supplies a snapshot of its
+# values as player_infos, each entry already
+# carrying the whitelisted flag that
+# isWhitelisted(id, adminUsid) would compute
+# (isWhitelisted itself is not ported) --
+# the GD function only applies the select.
+
+# Administration.isDosBlacklisted(String) (Administration.java:103-105):
+#     public synchronized boolean isDosBlacklisted(String address){
+#         return dosBlacklist.contains(address);
+#     }
+# The ObjectSet contains check is precomputed by the frame as
+# dos_blacklisted; the GD function only wraps it in the envelope.
+static func source_administration_is_dos_blacklisted_state(dos_blacklisted: bool) -> Dictionary:
+	return {"is_dos_blacklisted": dos_blacklisted}
+
+# Administration.getKickTime(String, String) (Administration.java:108-110):
+#     public long getKickTime(String uuid, String ip){
+#         return Math.max(getInfo(uuid).lastKicked, kickedIPs.get(ip, 0L));
+#     }
+# getInfo(uuid).lastKicked is precomputed as last_kicked and
+# kickedIPs.get(ip, 0L) as kicked_ip_time (the ObjectMap.get
+# default 0 is already included); the GD function only applies
+# Math.max via maxi().
+static func source_administration_get_kick_time_state(last_kicked: int, kicked_ip_time: int) -> Dictionary:
+	return {"kick_time": maxi(last_kicked, kicked_ip_time)}
+
+# Administration.getSubnetBans() (Administration.java:121-123):
+#     public Seq<String> getSubnetBans(){
+#         return subnetBans;
+#     }
+# Passthrough alias (the getBy precedent): the frame supplies
+# the subnetBans Seq as an Array; the GD function returns it
+# unchanged in the envelope.
+static func source_administration_get_subnet_bans_state(subnet_bans: Array) -> Dictionary:
+	return {"subnet_bans": subnet_bans}
+
+# Administration.isSubnetBanned(String) (Administration.java:135-137):
+#     public boolean isSubnetBanned(String ip){
+#         return subnetBans.contains(ip::startsWith);
+#     }
+# The subnetBans.contains(ip::startsWith) predicate is
+# precomputed by the frame as any_subnet_prefix_matches; no
+# Seq or method reference is modeled in GD.
+static func source_administration_is_subnet_banned_state(any_subnet_prefix_matches: bool) -> Dictionary:
+	return {"is_subnet_banned": any_subnet_prefix_matches}
+
+# Administration.getPlayerLimit() (Administration.java:190-192):
+#     public int getPlayerLimit(){
+#         return Core.settings.getInt("playerlimit", headless ? 30 : 0);
+#     }
+# Settings frame: the frame supplies whether a "playerlimit"
+# value is stored and its value, plus the headless flag; the
+# GD function only applies the getInt default (30 headless,
+# 0 otherwise).
+static func source_administration_get_player_limit_state(stored_present: bool, stored_value: int, headless: bool) -> Dictionary:
+	return {"player_limit": stored_value if stored_present else (30 if headless else 0)}
+
+# Administration.isStrict() (Administration.java:198-200):
+#     public boolean isStrict(){
+#         return Config.strict.bool();
+#     }
+# Config.bool() is a settings read; the frame supplies the
+# already-resolved bool directly -- this slice does NOT wait
+# for the A7 Config port.
+static func source_administration_is_strict_state(strict_value: bool) -> Dictionary:
+	return {"is_strict": strict_value}
+
+# Administration.allowsCustomClients() (Administration.java:202-204):
+#     public boolean allowsCustomClients(){
+#         return Config.allowCustomClients.bool();
+#     }
+# Config.bool() is a settings read; the frame supplies the
+# already-resolved bool directly -- this slice does NOT wait
+# for the A7 Config port.
+static func source_administration_allows_custom_clients_state(allow_custom_clients_value: bool) -> Dictionary:
+	return {"allows_custom_clients": allow_custom_clients_value}
+
+# Administration.getBannedIPs() (Administration.java:320-322):
+#     public Seq<String> getBannedIPs(){
+#         return bannedIPs;
+#     }
+# Passthrough alias (the getBy precedent): the frame supplies
+# the bannedIPs Seq as an Array; the GD function returns it
+# unchanged in the envelope. This does not include the IPs of
+# ID-banned players.
+static func source_administration_get_banned_ips_state(banned_ips: Array) -> Dictionary:
+	return {"banned_ips": banned_ips}
+
+# Administration.isWhitelistEnabled() (Administration.java:355-357):
+#     public boolean isWhitelistEnabled(){
+#         return Config.whitelist.bool();
+#     }
+# Config.bool() is a settings read; the frame supplies the
+# already-resolved bool directly -- this slice does NOT wait
+# for the A7 Config port.
+static func source_administration_is_whitelist_enabled_state(whitelist_value: bool) -> Dictionary:
+	return {"is_whitelist_enabled": whitelist_value}
+
+# Administration.isWhitelisted(String, String) (Administration.java:359-361):
+#     public boolean isWhitelisted(String id, String usid){
+#         return !isWhitelistEnabled() || whitelist.contains(usid + id);
+#     }
+# The whitelist.contains key is usid + id (usid FIRST) and
+# its result is precomputed as whitelist_contains;
+# isWhitelistEnabled() is precomputed as whitelist_enabled.
+static func source_administration_is_whitelisted_state(whitelist_enabled: bool, whitelist_contains: bool) -> Dictionary:
+	return {"is_whitelisted": not whitelist_enabled or whitelist_contains}
+
+# Administration.isIPBanned(String) (Administration.java:381-383):
+#     public boolean isIPBanned(String ip){
+#         return bannedIPs.contains(ip, false) || (findByIP(ip) != null && findByIP(ip).banned) || (steam && ip.startsWith("steam") && SteamAdmin.isBanned(ip));
+#     }
+# Five bools precomputed: bannedIPs.contains(ip, false),
+# findByIP(ip) != null, findByIP(ip).banned, the steam branch
+# guard (steam && ip.startsWith("steam")), and
+# SteamAdmin.isBanned(ip). SteamAdmin is NOT modeled.
+static func source_administration_is_ip_banned_state(banned_ips_contains: bool, found_by_ip: bool, found_banned: bool, steam_branch_applies: bool, steam_banned: bool) -> Dictionary:
+	return {"is_ip_banned": banned_ips_contains or (found_by_ip and found_banned) or (steam_branch_applies and steam_banned)}
+
+# Administration.isIDBanned(String) (Administration.java:385-387):
+#     public boolean isIDBanned(String uuid){
+#         return getCreateInfo(uuid).banned;
+#     }
+# VALUE-FRAME: getCreateInfo(uuid) has an allocation
+# side-effect (it creates a PlayerInfo when absent); the
+# frame supplies only the banned field VALUE, the allocation
+# is not modeled. getInfo(String) is NOT taken in this
+# slice (it calls getCreateInfo -- creating a new
+# PlayerInfo is a real side-effect).
+static func source_administration_is_id_banned_state(banned: bool) -> Dictionary:
+	return {"is_id_banned": banned}
+
+# Administration.isNameBanned(String) (Administration.java:389-391):
+#     public boolean isNameBanned(String name){
+#         return bannedNames.size > 0 && bannedNames.contains(p -> p.matcher(name).find());
+#     }
+# The regex match is NOT modeled: the frame supplies only
+# the bannedNames size and whether any pattern matches
+# the name.
+static func source_administration_is_name_banned_state(banned_names_size: int, any_pattern_matches: bool) -> Dictionary:
+	return {"is_name_banned": banned_names_size > 0 and any_pattern_matches}
+
+# Administration.isAdmin(String, String) (Administration.java:393-396):
+#     public boolean isAdmin(String id, String usid){
+#         PlayerInfo info = getCreateInfo(id);
+#         return info.admin && usid.equals(info.adminUsid);
+#     }
+# VALUE-FRAME: the two fields of getCreateInfo(id) are
+# precomputed (info.admin as admin, usid.equals(info.adminUsid)
+# as usid_matches); the getCreateInfo allocation is not
+# modeled.
+static func source_administration_is_admin_state(admin: bool, usid_matches: bool) -> Dictionary:
+	return {"is_admin": admin and usid_matches}
+
+# Administration.getInfoOptional(String) (Administration.java:442-444):
+#     public PlayerInfo getInfoOptional(String id){
+#         return playerInfo.get(id);
+#     }
+# PlayerInfo is represented by its id String; ObjectMap.get
+# absent returns null. Unlike getInfo, this creates nothing.
+# getInfo(String) is NOT taken in this slice (it calls
+# getCreateInfo -- creating a new PlayerInfo is a real
+# side-effect).
+static func source_administration_get_info_optional_state(info_present: bool, info_id: String) -> Dictionary:
+	return {"info": info_id if info_present else null}
+
+# Administration.getWhitelisted() (Administration.java:455-456):
+#     public Seq<PlayerInfo> getWhitelisted(){
+#         return playerInfo.values().toSeq().select(p -> isWhitelisted(p.id, p.adminUsid));
+#     }
+# The whitelisted player infos, in snapshot
+# order; entries without the flag are
+# dropped.
+static func source_administration_get_whitelisted_state(player_infos: Array) -> Dictionary:
+	var whitelisted: Array = []
+	for info in player_infos:
+		if info.get("whitelisted", false):
+			whitelisted.append(info)
+	return {"whitelisted": whitelisted}
+
+# Administration.Config.isNum() (Administration.java:574-576):
+#         public boolean isNum(){
+#             return defaultValue instanceof Integer;
+# Frame (C8-26 SLOT-A7): VALUE-FRAME -- the frame supplies defaultValue;
+# GD applies the instanceof check. GD `is int` does NOT match a bool
+# (typeof separates the two), so Boolean defaults are correctly not
+# numbers.
+static func source_administration_config_is_num_state(default_value: Variant) -> Dictionary:
+	return {"is_num": default_value is int}
+
+# Administration.Config.isBool() (Administration.java:578-580):
+#         public boolean isBool(){
+#             return defaultValue instanceof Boolean;
+# Frame (C8-26 SLOT-A7): VALUE-FRAME -- the frame supplies defaultValue;
+# GD applies the instanceof check (`is bool`).
+static func source_administration_config_is_bool_state(default_value: Variant) -> Dictionary:
+	return {"is_bool": default_value is bool}
+
+# Administration.Config.isString() (Administration.java:582-584):
+#         public boolean isString(){
+#             return defaultValue instanceof String;
+# Frame (C8-26 SLOT-A7): VALUE-FRAME -- the frame supplies defaultValue;
+# GD applies the instanceof check (`is String`).
+static func source_administration_config_is_string_state(default_value: Variant) -> Dictionary:
+	return {"is_string": default_value is String}
+
+# Administration.Config.get() (Administration.java:586-588):
+#         public Object get(){
+#             return Core.settings.get(key, defaultValue);
+# Frame (C8-26 SLOT-A7): SETTINGS-FRAME -- the frame supplies whether a
+# value is stored for key, the stored value, and defaultValue; GD only
+# applies the stored-or-default selection. The key itself never crosses
+# the frame.
+static func source_administration_config_get_state(stored_present: bool, stored_value: Variant, default_value: Variant) -> Dictionary:
+	return {"value": stored_value if stored_present else default_value}
+
+# Administration.Config.bool() (Administration.java:590-592):
+#         public boolean bool(){
+#             return Core.settings.getBool(key, (Boolean)defaultValue);
+# Frame (C8-26 SLOT-A7): SETTINGS-FRAME -- the frame supplies whether a
+# bool is stored for key, the stored bool, and defaultValue; GD only
+# applies the stored-or-default selection. The (Boolean) cast on
+# defaultValue is assumed by the frame -- Java would ClassCastException
+# on a wrong-typed default; that is out of frame.
+static func source_administration_config_bool_state(stored_present: bool, stored_value: bool, default_value: bool) -> Dictionary:
+	return {"bool_value": stored_value if stored_present else default_value}
+
+# Administration.Config.num() (Administration.java:594-596):
+#         public int num(){
+#             return Core.settings.getInt(key, (Integer)defaultValue);
+# Frame (C8-26 SLOT-A7): SETTINGS-FRAME -- the frame supplies whether an
+# int is stored for key, the stored int, and defaultValue; GD only
+# applies the stored-or-default selection. The (Integer) cast on
+# defaultValue is assumed by the frame -- Java would ClassCastException
+# on a wrong-typed default; that is out of frame.
+static func source_administration_config_num_state(stored_present: bool, stored_value: int, default_value: int) -> Dictionary:
+	return {"num_value": stored_value if stored_present else default_value}
+
+# Administration.Config.string() (Administration.java:598-600):
+#         public String string(){
+#             return Core.settings.getString(key, (String)defaultValue);
+# Frame (C8-26 SLOT-A7): SETTINGS-FRAME -- the frame supplies whether a
+# String is stored for key, the stored String, and defaultValue; GD only
+# applies the stored-or-default selection. The (String) cast on
+# defaultValue is assumed by the frame -- Java would ClassCastException
+# on a wrong-typed default; that is out of frame.
+static func source_administration_config_string_state(stored_present: bool, stored_value: String, default_value: String) -> Dictionary:
+	return {"string_value": stored_value if stored_present else default_value}
+
+# Administration.Config.isDefault() (Administration.java:607-609):
+#         public boolean isDefault(){
+#             return Structs.eq(get(), defaultValue);
+# Frame (C8-26 SLOT-A7): VALUE-FRAME -- Structs.eq is a null-safe
+# equals; the frame supplies the current resolved value (get() applied
+# to the stored settings) and defaultValue. The frame only pins
+# scalar/String pairs of the same declared type -- GD == on Dictionaries
+# compares by value, and GD == across bool/int differs from Java
+# .equals, so those are out of frame.
+static func source_administration_config_is_default_state(current_value: Variant, default_value: Variant) -> Dictionary:
+	return {"is_default": current_value == default_value}
+
+# Administration.debug() (Administration.java:611-612):
+#     private static boolean debug(){
+#         return Config.debug.bool();
+#     }
+# Private static in Java (the NetServer.invalid
+# private precedent of C8-27 A2). Config.bool()
+# is a settings read (the A2 Config family,
+# N2617); the frame supplies the already
+# resolved bool.
+static func source_administration_debug_state(debug_value: bool) -> Dictionary:
+	return {"debug": debug_value}
+
+# arc Strings.stripColors (N2626, C8-28 SLOT-B5):
+# Strings.java:190-213 + parseColorMarkup
+# (arc Strings.java:228-256), frame decided in
+# C8-25 7.1 -- the same helper as SourceMapState
+# (one copy per home, per the C8-28 SLOT-B5
+# draft). Scans one char at a time; on "["
+# tries to parse a color tag after it: "#"
+# + 1-8 hex digits + "]" is stripped; "[["
+# is an escape (keeps ONE "[" and re-examines
+# the second "[" as a new tag); "[]" (pop) is
+# stripped; a known color name + "]" is stripped
+# only when the name is in the arc-default
+# Colors table (Colors.java:55-103 reset():
+# 38 UPPER names plus the lowercase
+# no-underscore copy of each); an unknown name
+# keeps the whole "[name]" literally; a "["
+# at the end of the string is kept.
+# Colors.get is an exact map lookup, so the
+# match is case-sensitive. LIMIT: color names
+# registered by mods at runtime (outside the
+# arc-default table) are out of frame (C8-25 7.1).
+const _STRIP_COLOR_NAMES := {
+	"CLEAR": true, "BLACK": true, "WHITE": true, "LIGHT_GRAY": true, "GRAY": true, "DARK_GRAY": true, "LIGHT_GREY": true, "GREY": true, "DARK_GREY": true, "BLUE": true, "NAVY": true, "ROYAL": true, "SLATE": true, "SKY": true, "CYAN": true, "TEAL": true, "GREEN": true, "ACID": true, "LIME": true, "FOREST": true, "OLIVE": true, "YELLOW": true, "GOLD": true, "GOLDENROD": true, "ORANGE": true, "BROWN": true, "TAN": true, "BRICK": true, "RED": true, "SCARLET": true, "CRIMSON": true, "CORAL": true, "SALMON": true, "PINK": true, "MAGENTA": true, "PURPLE": true, "VIOLET": true, "MAROON": true,
+	"clear": true, "black": true, "white": true, "lightgray": true, "gray": true, "darkgray": true, "lightgrey": true, "grey": true, "darkgrey": true, "blue": true, "navy": true, "royal": true, "slate": true, "sky": true, "cyan": true, "teal": true, "green": true, "acid": true, "lime": true, "forest": true, "olive": true, "yellow": true, "gold": true, "goldenrod": true, "orange": true, "brown": true, "tan": true, "brick": true, "red": true, "scarlet": true, "crimson": true, "coral": true, "salmon": true, "pink": true, "magenta": true, "purple": true, "violet": true, "maroon": true,
+}
+
+
+static func _is_hex_digit(ch: String) -> bool:
+	return (ch >= "0" and ch <= "9") or (ch >= "a" and ch <= "f") or (ch >= "A" and ch <= "F")
+
+
+static func _parse_color_markup(text: String, start: int) -> int:
+	if start >= text.length():
+		return -1
+	var first: String = text.substr(start, 1)
+	if first == "#":
+		var j := start + 1
+		while j < text.length():
+			var ch: String = text.substr(j, 1)
+			if ch == "]":
+				if j < start + 2 or j > start + 9:
+					break
+				return j - start
+			if not _is_hex_digit(ch):
+				break
+			j += 1
+		return -1
+	if first == "[":
+		return -2
+	if first == "]":
+		return 0
+	var j := start + 1
+	while j < text.length():
+		var ch: String = text.substr(j, 1)
+		if ch != "]":
+			j += 1
+			continue
+		if not _STRIP_COLOR_NAMES.has(text.substr(start, j - start)):
+			return -1
+		return j - start
+	return -1
+
+
+static func _strip_colors(text: String) -> String:
+	var out := ""
+	var i := 0
+	while i < text.length():
+		var c: String = text.substr(i, 1)
+		if c == "[":
+			var length := _parse_color_markup(text, i + 1)
+			if length >= 0:
+				i += length + 2
+			else:
+				out += c
+				i += 1
+		else:
+			out += c
+			i += 1
+	return out
+
+# PlayerInfo.plainLastName() (N2626, Administration.java:640-642):
+#         public String plainLastName(){
+#             return Strings.stripColors(lastName);
+#         }
+# A pure delegate into _strip_colors(lastName);
+# the lastName field is precomputed by the frame.
+# PlayerInfo (Administration.java:616) comes
+# after Config (Administration.java:509), so
+# this function sits after the Config block.
+static func source_player_info_plain_last_name_state(last_name: String) -> Dictionary:
+	return {"plain_last_name": _strip_colors(last_name)}

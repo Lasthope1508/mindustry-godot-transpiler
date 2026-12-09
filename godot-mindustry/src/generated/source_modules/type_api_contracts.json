@@ -2886,6 +2886,82 @@
       "rule": "Source-backed Item.isHidden() state from Item.java.; Source-backed Liquid.isHidden() state from Liquid.java.; Source-backed StatusEffect.isHidden() state from StatusEffect.java.; Source-backed UnitType.isHidden() state from UnitType.java.; Source-backed Weather.isHidden() state from Weather.java.; Source-backed SectorPreset.isHidden() state from SectorPreset.java.; Source-backed Planet.isHidden() state from Planet.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_item_seq_copy_state; SourceContentRegistryRuntimeState.source_item_seq_to_seq_state; SourceContentRegistryRuntimeState.source_item_seq_to_array_state; SourceContentRegistryRuntimeState.source_item_seq_has_seq_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_seq_copy_state; SourceContentRegistryRuntimeState.source_item_seq_to_seq_state; SourceContentRegistryRuntimeState.source_item_seq_to_array_state; SourceContentRegistryRuntimeState.source_item_seq_has_seq_state",
+      "status": "active",
+      "source_slice": "N2623",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.copy(); ItemSeq.toSeq(); ItemSeq.toArray(); ItemSeq.has(ItemSeq)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_copy_state_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_copy_state_input.total"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_to_seq_state_input.values"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_to_seq_state_input.item_names"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_to_array_state_input.values"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_to_array_state_input.item_names"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_has_seq_state_input.values"
+        },
+        {
+          "name": "other_values",
+          "type": "Array",
+          "schema": "source_item_seq_has_seq_state_input.other_values"
+        }
+      ],
+      "return_keys": [
+        "copy",
+        "seq",
+        "array",
+        "has"
+      ],
+      "tests": [
+        "test_c08_item_seq_copy_registration",
+        "test_all_c08_item_seq_copy_input_evidence_is_exact",
+        "test_item_seq_copy_state",
+        "test_reference_graph_and_actual_c08_item_seq_copy",
+        "test_c08_item_seq_to_seq_registration",
+        "test_all_c08_item_seq_to_seq_input_evidence_is_exact",
+        "test_item_seq_to_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_seq",
+        "test_c08_item_seq_to_array_registration",
+        "test_all_c08_item_seq_to_array_input_evidence_is_exact",
+        "test_item_seq_to_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_array",
+        "test_c08_item_seq_has_seq_registration",
+        "test_all_c08_item_seq_has_seq_input_evidence_is_exact",
+        "test_item_seq_has_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_has_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCopyProof; /root/C08ItemSeqToSeqProof; /root/C08ItemSeqToArrayProof; /root/C08ItemSeqHasSeqProof",
+      "rule": "Source-backed ItemSeq.copy()/ItemSeq.toSeq()/ItemSeq.toArray()/ItemSeq.has(ItemSeq) state from ItemSeq.java (N2623 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_item_stack_copy_state; SourceContentRegistryRuntimeState.source_item_stack_equals_state; SourceContentRegistryRuntimeState.source_liquid_stack_copy_state; SourceContentRegistryRuntimeState.source_liquid_stack_equals_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_stack_copy_state; SourceContentRegistryRuntimeState.source_item_stack_equals_state; SourceContentRegistryRuntimeState.source_liquid_stack_copy_state; SourceContentRegistryRuntimeState.source_liquid_stack_equals_state",
       "status": "active",
@@ -2948,6 +3024,82 @@
       ],
       "runtime_proof": "/root/C08ItemStackCopyProof; /root/C08ItemStackEqualsProof; /root/C08LiquidStackCopyProof; /root/C08LiquidStackEqualsProof",
       "rule": "Source-backed ItemStack.copy() state from ItemStack.java.; Source-backed ItemStack.equals(ItemStack) state from ItemStack.java.; Source-backed LiquidStack.copy() state from LiquidStack.java.; Source-backed LiquidStack.equals(LiquidStack) state from LiquidStack.java.",
+      "return_type": "Dictionary"
+    },
+    "SourceContentRegistryRuntimeState.source_item_stack_set_state; SourceContentRegistryRuntimeState.source_item_stack_mult_state; SourceContentRegistryRuntimeState.source_item_stack_with_state; SourceContentRegistryRuntimeState.source_item_stack_list_state; SourceContentRegistryRuntimeState.source_item_stack_copy_array_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_stack_set_state; SourceContentRegistryRuntimeState.source_item_stack_mult_state; SourceContentRegistryRuntimeState.source_item_stack_with_state; SourceContentRegistryRuntimeState.source_item_stack_list_state; SourceContentRegistryRuntimeState.source_item_stack_copy_array_state",
+      "status": "active",
+      "source_slice": "N2624",
+      "java_source": "core/src/mindustry/type/ItemStack.java",
+      "source_method": "ItemStack.set(Item, int); ItemStack.mult(ItemStack[], float); ItemStack.with(Object...); ItemStack.list(Object...); ItemStack.copy(ItemStack[])",
+      "params": [
+        {
+          "name": "item_name",
+          "type": "String",
+          "schema": "source_item_stack_set_state_input.item_name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_stack_set_state_input.amount"
+        },
+        {
+          "name": "stacks",
+          "type": "Array",
+          "schema": "source_item_stack_mult_state_input.stacks"
+        },
+        {
+          "name": "factor",
+          "type": "float",
+          "schema": "source_item_stack_mult_state_input.factor"
+        },
+        {
+          "name": "pairs",
+          "type": "Array",
+          "schema": "source_item_stack_with_state_input.pairs"
+        },
+        {
+          "name": "pairs",
+          "type": "Array",
+          "schema": "source_item_stack_list_state_input.pairs"
+        },
+        {
+          "name": "stacks",
+          "type": "Array",
+          "schema": "source_item_stack_copy_array_state_input.stacks"
+        }
+      ],
+      "return_keys": [
+        "stack",
+        "stacks",
+        "stacks",
+        "stacks",
+        "stacks"
+      ],
+      "tests": [
+        "test_c08_item_stack_set_registration",
+        "test_all_c08_item_stack_set_input_evidence_is_exact",
+        "test_item_stack_set_state",
+        "test_reference_graph_and_actual_c08_item_stack_set",
+        "test_c08_item_stack_mult_registration",
+        "test_all_c08_item_stack_mult_input_evidence_is_exact",
+        "test_item_stack_mult_state",
+        "test_reference_graph_and_actual_c08_item_stack_mult",
+        "test_c08_item_stack_with_registration",
+        "test_all_c08_item_stack_with_input_evidence_is_exact",
+        "test_item_stack_with_state",
+        "test_reference_graph_and_actual_c08_item_stack_with",
+        "test_c08_item_stack_list_registration",
+        "test_all_c08_item_stack_list_input_evidence_is_exact",
+        "test_item_stack_list_state",
+        "test_reference_graph_and_actual_c08_item_stack_list",
+        "test_c08_item_stack_copy_array_registration",
+        "test_all_c08_item_stack_copy_array_input_evidence_is_exact",
+        "test_item_stack_copy_array_state",
+        "test_reference_graph_and_actual_c08_item_stack_copy_array"
+      ],
+      "runtime_proof": "/root/C08ItemStackSetProof; /root/C08ItemStackMultProof; /root/C08ItemStackWithProof; /root/C08ItemStackListProof; /root/C08ItemStackCopyArrayProof",
+      "rule": "Source-backed ItemStack.set(Item, int)/ItemStack.mult(ItemStack[], float)/ItemStack.with(Object...)/ItemStack.list(Object...)/ItemStack.copy(ItemStack[]) state from ItemStack.java (N2624 bundled).",
       "return_type": "Dictionary"
     },
     "SourceContentRegistryRuntimeState.source_item_stack_to_string_state; SourceContentRegistryRuntimeState.source_liquid_stack_to_string_state; SourceContentRegistryRuntimeState.source_payload_stack_to_string_state": {
@@ -3102,6 +3254,203 @@
       ],
       "runtime_proof": "/root/C08LiquidCanExtinguishProof; /root/C08LiquidBarColorProof",
       "rule": "Source-backed Liquid.canExtinguish() state from Liquid.java.; Source-backed Liquid.barColor() state from Liquid.java.",
+      "return_type": "Dictionary"
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_stack_set_state; SourceContentRegistryRuntimeState.source_liquid_stack_mult_state; SourceContentRegistryRuntimeState.source_liquid_stack_with_state; SourceContentRegistryRuntimeState.source_liquid_stack_list_state; SourceContentRegistryRuntimeState.source_payload_stack_with_state; SourceContentRegistryRuntimeState.source_payload_stack_list_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_liquid_stack_set_state; SourceContentRegistryRuntimeState.source_liquid_stack_mult_state; SourceContentRegistryRuntimeState.source_liquid_stack_with_state; SourceContentRegistryRuntimeState.source_liquid_stack_list_state; SourceContentRegistryRuntimeState.source_payload_stack_with_state; SourceContentRegistryRuntimeState.source_payload_stack_list_state",
+      "status": "active",
+      "source_slice": "N2625",
+      "java_source": "core/src/mindustry/type/LiquidStack.java; core/src/mindustry/type/PayloadStack.java",
+      "source_method": "LiquidStack.set(Liquid, float); LiquidStack.mult(LiquidStack[], float); LiquidStack.with(Object...); LiquidStack.list(Object...); PayloadStack.with(Object...); PayloadStack.list(Object...)",
+      "params": [
+        {
+          "name": "liquid_name",
+          "type": "String",
+          "schema": "source_liquid_stack_set_state_input.liquid_name"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "schema": "source_liquid_stack_set_state_input.amount"
+        },
+        {
+          "name": "stacks",
+          "type": "Array",
+          "schema": "source_liquid_stack_mult_state_input.stacks"
+        },
+        {
+          "name": "factor",
+          "type": "float",
+          "schema": "source_liquid_stack_mult_state_input.factor"
+        },
+        {
+          "name": "pairs",
+          "type": "Array",
+          "schema": "source_liquid_stack_with_state_input.pairs"
+        },
+        {
+          "name": "pairs",
+          "type": "Array",
+          "schema": "source_liquid_stack_list_state_input.pairs"
+        },
+        {
+          "name": "pairs",
+          "type": "Array",
+          "schema": "source_payload_stack_with_state_input.pairs"
+        },
+        {
+          "name": "pairs",
+          "type": "Array",
+          "schema": "source_payload_stack_list_state_input.pairs"
+        }
+      ],
+      "return_keys": [
+        "stack",
+        "stacks",
+        "stacks",
+        "stacks",
+        "stacks",
+        "stacks"
+      ],
+      "tests": [
+        "test_c08_liquid_stack_set_registration",
+        "test_all_c08_liquid_stack_set_input_evidence_is_exact",
+        "test_liquid_stack_set_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_set",
+        "test_c08_liquid_stack_mult_registration",
+        "test_all_c08_liquid_stack_mult_input_evidence_is_exact",
+        "test_liquid_stack_mult_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_mult",
+        "test_c08_liquid_stack_with_registration",
+        "test_all_c08_liquid_stack_with_input_evidence_is_exact",
+        "test_liquid_stack_with_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_with",
+        "test_c08_liquid_stack_list_registration",
+        "test_all_c08_liquid_stack_list_input_evidence_is_exact",
+        "test_liquid_stack_list_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_list",
+        "test_c08_payload_stack_with_registration",
+        "test_all_c08_payload_stack_with_input_evidence_is_exact",
+        "test_payload_stack_with_state",
+        "test_reference_graph_and_actual_c08_payload_stack_with",
+        "test_c08_payload_stack_list_registration",
+        "test_all_c08_payload_stack_list_input_evidence_is_exact",
+        "test_payload_stack_list_state",
+        "test_reference_graph_and_actual_c08_payload_stack_list"
+      ],
+      "runtime_proof": "/root/C08LiquidStackSetProof; /root/C08LiquidStackMultProof; /root/C08LiquidStackWithProof; /root/C08LiquidStackListProof; /root/C08PayloadStackWithProof; /root/C08PayloadStackListProof",
+      "rule": "Source-backed LiquidStack.set(Liquid, float)/LiquidStack.mult(LiquidStack[], float)/LiquidStack.with(Object...)/LiquidStack.list(Object...)/PayloadStack.with(Object...)/PayloadStack.list(Object...) state from LiquidStack.java and PayloadStack.java (N2625 bundled).",
+      "return_type": "Dictionary"
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_will_boil_state; SourceContentRegistryRuntimeState.source_map_locales_contains_property_state; SourceContentRegistryRuntimeState.source_status_effect_reacts_with_state; SourcePlanetGeneratorState.source_planet_generator_allow_landing_state; SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_landing_state; SourceMapsState.source_maps_shuffle_mode_next_state; SourceMapsState.source_map_preview_loader_get_dependencies_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_liquid_will_boil_state; SourceContentRegistryRuntimeState.source_map_locales_contains_property_state; SourceContentRegistryRuntimeState.source_status_effect_reacts_with_state; SourcePlanetGeneratorState.source_planet_generator_allow_landing_state; SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_landing_state; SourceMapsState.source_maps_shuffle_mode_next_state; SourceMapsState.source_map_preview_loader_get_dependencies_state",
+      "status": "active",
+      "source_slice": "N2629",
+      "java_source": "core/src/mindustry/type/Liquid.java; core/src/mindustry/type/MapLocales.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/maps/generators/PlanetGenerator.java; core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java; core/src/mindustry/maps/Maps.java; core/src/mindustry/maps/MapPreviewLoader.java",
+      "source_method": "Liquid.willBoil(); MapLocales.containsProperty(String); StatusEffect.reactsWith(StatusEffect); PlanetGenerator.allowLanding(Sector); SerpuloPlanetGenerator.allowLanding(Sector); Maps.ShuffleMode.next(Gamemode, Map); MapPreviewLoader.getDependencies(String, Fi, TextureParameter)",
+      "params": [
+        {
+          "name": "heat_env",
+          "type": "float",
+          "schema": "source_liquid_will_boil_state_input.heat_env"
+        },
+        {
+          "name": "boil_point",
+          "type": "float",
+          "schema": "source_liquid_will_boil_state_input.boil_point"
+        },
+        {
+          "name": "in_current_locale",
+          "type": "bool",
+          "schema": "source_map_locales_contains_property_state_input.in_current_locale"
+        },
+        {
+          "name": "in_english",
+          "type": "bool",
+          "schema": "source_map_locales_contains_property_state_input.in_english"
+        },
+        {
+          "name": "has_transition",
+          "type": "bool",
+          "schema": "source_status_effect_reacts_with_state_input.has_transition"
+        },
+        {
+          "name": "allow_launch_to_numbered",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_landing_state_input.allow_launch_to_numbered"
+        },
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_landing_state_input.has_base"
+        },
+        {
+          "name": "any_near_has_base",
+          "type": "bool",
+          "schema": "source_planet_generator_allow_landing_state_input.any_near_has_base"
+        },
+        {
+          "name": "allow_launch_to_numbered",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_landing_state_input.allow_launch_to_numbered"
+        },
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_landing_state_input.has_base"
+        },
+        {
+          "name": "any_near_allow_numbered_launch",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_landing_state_input.any_near_allow_numbered_launch"
+        },
+        {
+          "name": "chosen_map",
+          "type": "Variant",
+          "schema": "source_maps_shuffle_mode_next_state_input.chosen_map"
+        }
+      ],
+      "return_keys": [
+        "will_boil",
+        "contains",
+        "reacts_with",
+        "allow_landing",
+        "allow_landing",
+        "next",
+        "dependencies"
+      ],
+      "tests": [
+        "test_c08_liquid_will_boil_registration",
+        "test_all_c08_liquid_will_boil_input_evidence_is_exact",
+        "test_liquid_will_boil_state",
+        "test_reference_graph_and_actual_c08_liquid_will_boil",
+        "test_c08_map_locales_contains_property_registration",
+        "test_all_c08_map_locales_contains_property_input_evidence_is_exact",
+        "test_map_locales_contains_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_contains_property",
+        "test_c08_status_effect_reacts_with_registration",
+        "test_all_c08_status_effect_reacts_with_input_evidence_is_exact",
+        "test_status_effect_reacts_with_state",
+        "test_reference_graph_and_actual_c08_status_effect_reacts_with",
+        "test_c08_planet_generator_allow_landing_registration",
+        "test_all_c08_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_planet_generator_allow_landing",
+        "test_c08_serpulo_planet_generator_allow_landing_registration",
+        "test_all_c08_serpulo_planet_generator_allow_landing_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_landing_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_landing",
+        "test_c08_maps_shuffle_mode_next_registration",
+        "test_all_c08_maps_shuffle_mode_next_input_evidence_is_exact",
+        "test_maps_shuffle_mode_next_state",
+        "test_reference_graph_and_actual_c08_maps_shuffle_mode_next",
+        "test_c08_map_preview_loader_get_dependencies_registration",
+        "test_all_c08_map_preview_loader_get_dependencies_input_evidence_is_exact",
+        "test_map_preview_loader_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08LiquidWillBoilProof; /root/C08MapLocalesContainsPropertyProof; /root/C08StatusEffectReactsWithProof; /root/C08PlanetGeneratorAllowLandingProof; /root/C08SerpuloPlanetGeneratorAllowLandingProof; /root/C08MapsShuffleModeNextProof; /root/C08MapPreviewLoaderGetDependenciesProof",
+      "rule": "Source-backed Liquid.willBoil()/MapLocales.containsProperty(String)/StatusEffect.reactsWith(StatusEffect)/PlanetGenerator.allowLanding(Sector)/SerpuloPlanetGenerator.allowLanding(Sector)/Maps.ShuffleMode.next(Gamemode, Map)/MapPreviewLoader.getDependencies(String, Fi, TextureParameter) state from Liquid.java, MapLocales.java, StatusEffect.java, PlanetGenerator.java, SerpuloPlanetGenerator.java, Maps.java and MapPreviewLoader.java (N2629 bundled).",
       "return_type": "Dictionary"
     },
     "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state; SourceContentRegistryRuntimeState.source_payload_seq_any_state; SourceContentRegistryRuntimeState.source_payload_seq_get_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state; SourceContentRegistryRuntimeState.source_item_seq_has_state; SourceContentRegistryRuntimeState.source_item_seq_has_amount_state; SourceContentRegistryRuntimeState.source_item_seq_get_state": {
@@ -3553,6 +3902,197 @@
       "rule": "Source-backed Sector.allowLaunchSchematics()/Sector.allowLaunchLoadout()/Sector.hasSave() state from Sector.java (N2604 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_sector_name_state; SourceContentRegistryRuntimeState.source_planet_get_last_sector_state; SourceWorldState.source_world_get_quad_bounds_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state; SourceModsState.source_mod_meta_get_min_major_state; SourceModsState.source_mod_listing_to_string_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_name_state; SourceContentRegistryRuntimeState.source_planet_get_last_sector_state; SourceWorldState.source_world_get_quad_bounds_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state; SourceModsState.source_mod_meta_get_min_major_state; SourceModsState.source_mod_listing_to_string_state",
+      "status": "active",
+      "source_slice": "N2627",
+      "java_source": "core/src/mindustry/type/Sector.java; core/src/mindustry/type/Planet.java; core/src/mindustry/core/World.java; core/src/mindustry/type/PayloadSeq.java; core/src/mindustry/mod/Mods.java; core/src/mindustry/mod/ModListing.java",
+      "source_method": "Sector.name(); Planet.getLastSector(); World.getQuadBounds(Rect); PayloadSeq.contains(Seq); ModMeta.getMinMajor(); ModListing.toString()",
+      "params": [
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_sector_name_state_input.preset_present"
+        },
+        {
+          "name": "info_name",
+          "type": "Variant",
+          "schema": "source_sector_name_state_input.info_name"
+        },
+        {
+          "name": "preset_require_unlock",
+          "type": "bool",
+          "schema": "source_sector_name_state_input.preset_require_unlock"
+        },
+        {
+          "name": "preset_show_hidden",
+          "type": "bool",
+          "schema": "source_sector_name_state_input.preset_show_hidden"
+        },
+        {
+          "name": "preset_localized_name",
+          "type": "String",
+          "schema": "source_sector_name_state_input.preset_localized_name"
+        },
+        {
+          "name": "planet_sectors_size",
+          "type": "int",
+          "schema": "source_sector_name_state_input.planet_sectors_size"
+        },
+        {
+          "name": "planet_localized_name",
+          "type": "String",
+          "schema": "source_sector_name_state_input.planet_localized_name"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_sector_name_state_input.id"
+        },
+        {
+          "name": "sectors_size",
+          "type": "int",
+          "schema": "source_planet_get_last_sector_state_input.sectors_size"
+        },
+        {
+          "name": "stored_present",
+          "type": "bool",
+          "schema": "source_planet_get_last_sector_state_input.stored_present"
+        },
+        {
+          "name": "stored_value",
+          "type": "int",
+          "schema": "source_planet_get_last_sector_state_input.stored_value"
+        },
+        {
+          "name": "start_sector",
+          "type": "int",
+          "schema": "source_planet_get_last_sector_state_input.start_sector"
+        },
+        {
+          "name": "tiles_width",
+          "type": "int",
+          "schema": "source_world_get_quad_bounds_state_input.tiles_width"
+        },
+        {
+          "name": "tiles_height",
+          "type": "int",
+          "schema": "source_world_get_quad_bounds_state_input.tiles_height"
+        },
+        {
+          "name": "tilesize",
+          "type": "int",
+          "schema": "source_world_get_quad_bounds_state_input.tilesize"
+        },
+        {
+          "name": "final_world_bounds",
+          "type": "float",
+          "schema": "source_world_get_quad_bounds_state_input.final_world_bounds"
+        },
+        {
+          "name": "payloads",
+          "type": "Dictionary",
+          "schema": "source_payload_seq_contains_seq_state_input.payloads"
+        },
+        {
+          "name": "stacks",
+          "type": "Array",
+          "schema": "source_payload_seq_contains_seq_state_input.stacks"
+        },
+        {
+          "name": "min_game_version",
+          "type": "Variant",
+          "schema": "source_mod_meta_get_min_major_state_input.min_game_version"
+        },
+        {
+          "name": "repo",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.repo"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.name"
+        },
+        {
+          "name": "internal_name",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.internal_name"
+        },
+        {
+          "name": "author",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.author"
+        },
+        {
+          "name": "last_updated",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.last_updated"
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.description"
+        },
+        {
+          "name": "min_game_version",
+          "type": "String",
+          "schema": "source_mod_listing_to_string_state_input.min_game_version"
+        },
+        {
+          "name": "has_scripts",
+          "type": "bool",
+          "schema": "source_mod_listing_to_string_state_input.has_scripts"
+        },
+        {
+          "name": "has_java",
+          "type": "bool",
+          "schema": "source_mod_listing_to_string_state_input.has_java"
+        },
+        {
+          "name": "stars",
+          "type": "int",
+          "schema": "source_mod_listing_to_string_state_input.stars"
+        }
+      ],
+      "return_keys": [
+        "name",
+        "last_sector",
+        "quad_bounds",
+        "contains",
+        "min_major",
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_sector_name_registration",
+        "test_all_c08_sector_name_input_evidence_is_exact",
+        "test_sector_name_state",
+        "test_reference_graph_and_actual_c08_sector_name",
+        "test_c08_planet_get_last_sector_registration",
+        "test_all_c08_planet_get_last_sector_input_evidence_is_exact",
+        "test_planet_get_last_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_last_sector",
+        "test_c08_world_get_quad_bounds_registration",
+        "test_all_c08_world_get_quad_bounds_input_evidence_is_exact",
+        "test_world_get_quad_bounds_state",
+        "test_reference_graph_and_actual_c08_world_get_quad_bounds",
+        "test_c08_payload_seq_contains_seq_registration",
+        "test_all_c08_payload_seq_contains_seq_input_evidence_is_exact",
+        "test_payload_seq_contains_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_contains_seq",
+        "test_c08_mod_meta_get_min_major_registration",
+        "test_all_c08_mod_meta_get_min_major_input_evidence_is_exact",
+        "test_mod_meta_get_min_major_state",
+        "test_reference_graph_and_actual_c08_mod_meta_get_min_major",
+        "test_c08_mod_listing_to_string_registration",
+        "test_all_c08_mod_listing_to_string_input_evidence_is_exact",
+        "test_mod_listing_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_listing_to_string"
+      ],
+      "runtime_proof": "/root/C08SectorNameProof; /root/C08PlanetGetLastSectorProof; /root/C08WorldGetQuadBoundsProof; /root/C08PayloadSeqContainsSeqProof; /root/C08ModMetaGetMinMajorProof; /root/C08ModListingToStringProof",
+      "rule": "Source-backed Sector.name()/Planet.getLastSector()/World.getQuadBounds(Rect)/PayloadSeq.contains(Seq)/ModMeta.getMinMajor()/ModListing.toString() state from Sector.java, Planet.java, World.java, PayloadSeq.java, Mods.java and ModListing.java (N2627 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state; SourceContentRegistryRuntimeState.source_error_content_get_content_type_state; SourceContentRegistryRuntimeState.source_planet_get_content_type_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_preset_get_content_type_state; SourceContentRegistryRuntimeState.source_error_content_get_content_type_state; SourceContentRegistryRuntimeState.source_planet_get_content_type_state",
       "status": "active",
@@ -3599,6 +4139,219 @@
       ],
       "runtime_proof": "/root/C07TeamEntryGetContentTypeProof",
       "rule": "Source-backed TeamEntry.getContentType() state from TeamEntry.java.",
+      "return_type": "Dictionary"
+    },
+    "SourceGenerateFilterState.source_generate_filter_simple_name_state; SourceGenerateFilterState.source_generate_filter_name_state; SourceWorldState.source_world_filter_context_state; SourceWorldState.source_world_make_sector_context_state; SourceTechTreeState.source_tech_tree_context_state; SourceContentRegistryRuntimeState.source_unlockable_content_get_logic_id_state; SourceContentRegistryRuntimeState.source_planet_get_sector_state; SourceUIState.source_ui_get_icon_state; SourceUIState.source_ui_get_icon_string_state; SourceGenerateFilterState.source_mirror_filter_left_state; SourceMapState.source_map_get_hight_score_state": {
+      "canonical_contract": "source_api_contracts.SourceGenerateFilterState.source_generate_filter_simple_name_state; SourceGenerateFilterState.source_generate_filter_name_state; SourceWorldState.source_world_filter_context_state; SourceWorldState.source_world_make_sector_context_state; SourceTechTreeState.source_tech_tree_context_state; SourceContentRegistryRuntimeState.source_unlockable_content_get_logic_id_state; SourceContentRegistryRuntimeState.source_planet_get_sector_state; SourceUIState.source_ui_get_icon_state; SourceUIState.source_ui_get_icon_string_state; SourceGenerateFilterState.source_mirror_filter_left_state; SourceMapState.source_map_get_hight_score_state",
+      "status": "active",
+      "source_slice": "N2613",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java; core/src/mindustry/core/World.java; core/src/mindustry/content/TechTree.java; core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/type/Planet.java; core/src/mindustry/core/UI.java; core/src/mindustry/maps/filters/MirrorFilter.java; core/src/mindustry/maps/Map.java",
+      "source_method": "GenerateFilter.simpleName(); GenerateFilter.name(); World.filterContext(Map); World.makeSectorContext(Sector); TechTree.context(); UnlockableContent.getLogicId(); Planet.getSector(Ptile); UI.getIcon(String); UI.getIcon(String, String); MirrorFilter.left(Vec2, Vec2, Vec2); Map.getHightScore()",
+      "params": [
+        {
+          "name": "class_name_value",
+          "type": "String",
+          "schema": "source_generate_filter_simple_name_state_input.class_name_value"
+        },
+        {
+          "name": "is_anonymous",
+          "type": "bool",
+          "schema": "source_generate_filter_simple_name_state_input.is_anonymous"
+        },
+        {
+          "name": "superclass_name",
+          "type": "String",
+          "schema": "source_generate_filter_simple_name_state_input.superclass_name"
+        },
+        {
+          "name": "simple_name",
+          "type": "String",
+          "schema": "source_generate_filter_name_state_input.simple_name"
+        },
+        {
+          "name": "localized",
+          "type": "String",
+          "schema": "source_generate_filter_name_state_input.localized"
+        },
+        {
+          "name": "map_id",
+          "type": "int",
+          "schema": "source_world_filter_context_state_input.map_id"
+        },
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_world_make_sector_context_state_input.sector_id"
+        },
+        {
+          "name": "context_present",
+          "type": "bool",
+          "schema": "source_tech_tree_context_state_input.context_present"
+        },
+        {
+          "name": "context_node",
+          "type": "Dictionary",
+          "schema": "source_tech_tree_context_state_input.context_node"
+        },
+        {
+          "name": "logic_id",
+          "type": "int",
+          "schema": "source_unlockable_content_get_logic_id_state_input.logic_id"
+        },
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_planet_get_sector_state_input.sectors"
+        },
+        {
+          "name": "tile_id",
+          "type": "int",
+          "schema": "source_planet_get_sector_state_input.tile_id"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_ui_get_icon_state_input.name"
+        },
+        {
+          "name": "icon_present",
+          "type": "bool",
+          "schema": "source_ui_get_icon_state_input.icon_present"
+        },
+        {
+          "name": "icon",
+          "type": "String",
+          "schema": "source_ui_get_icon_state_input.icon"
+        },
+        {
+          "name": "atlas_drawable",
+          "type": "String",
+          "schema": "source_ui_get_icon_state_input.atlas_drawable"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_ui_get_icon_string_state_input.name"
+        },
+        {
+          "name": "def",
+          "type": "String",
+          "schema": "source_ui_get_icon_string_state_input.def"
+        },
+        {
+          "name": "icon_present",
+          "type": "bool",
+          "schema": "source_ui_get_icon_string_state_input.icon_present"
+        },
+        {
+          "name": "icon",
+          "type": "String",
+          "schema": "source_ui_get_icon_string_state_input.icon"
+        },
+        {
+          "name": "fallback_icon",
+          "type": "String",
+          "schema": "source_ui_get_icon_string_state_input.fallback_icon"
+        },
+        {
+          "name": "ax",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.ax"
+        },
+        {
+          "name": "ay",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.ay"
+        },
+        {
+          "name": "bx",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.bx"
+        },
+        {
+          "name": "by",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.by"
+        },
+        {
+          "name": "cx",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.cx"
+        },
+        {
+          "name": "cy",
+          "type": "float",
+          "schema": "source_mirror_filter_left_state_input.cy"
+        },
+        {
+          "name": "settings_key",
+          "type": "String",
+          "schema": "source_map_get_hight_score_state_input.settings_key"
+        },
+        {
+          "name": "value",
+          "type": "int",
+          "schema": "source_map_get_hight_score_state_input.value"
+        }
+      ],
+      "return_keys": [
+        "simple_name",
+        "name",
+        "context",
+        "logic_id",
+        "sector",
+        "icon",
+        "left",
+        "hight_score"
+      ],
+      "tests": [
+        "test_c08_generate_filter_simple_name_registration",
+        "test_all_c08_generate_filter_simple_name_input_evidence_is_exact",
+        "test_generate_filter_simple_name_state",
+        "test_reference_graph_and_actual_c08_generate_filter_simple_name",
+        "test_c08_generate_filter_name_registration",
+        "test_all_c08_generate_filter_name_input_evidence_is_exact",
+        "test_generate_filter_name_state",
+        "test_reference_graph_and_actual_c08_generate_filter_name",
+        "test_c08_world_filter_context_registration",
+        "test_all_c08_world_filter_context_input_evidence_is_exact",
+        "test_world_filter_context_state",
+        "test_reference_graph_and_actual_c08_world_filter_context",
+        "test_c08_world_make_sector_context_registration",
+        "test_all_c08_world_make_sector_context_input_evidence_is_exact",
+        "test_world_make_sector_context_state",
+        "test_reference_graph_and_actual_c08_world_make_sector_context",
+        "test_c08_tech_tree_context_registration",
+        "test_all_c08_tech_tree_context_input_evidence_is_exact",
+        "test_tech_tree_context_state",
+        "test_reference_graph_and_actual_c08_tech_tree_context",
+        "test_c08_unlockable_content_get_logic_id_registration",
+        "test_all_c08_unlockable_content_get_logic_id_input_evidence_is_exact",
+        "test_unlockable_content_get_logic_id_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_get_logic_id",
+        "test_c08_planet_get_sector_registration",
+        "test_all_c08_planet_get_sector_input_evidence_is_exact",
+        "test_planet_get_sector_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector",
+        "test_c08_ui_get_icon_registration",
+        "test_all_c08_ui_get_icon_input_evidence_is_exact",
+        "test_ui_get_icon_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon",
+        "test_c08_ui_get_icon_string_registration",
+        "test_all_c08_ui_get_icon_string_input_evidence_is_exact",
+        "test_ui_get_icon_string_state",
+        "test_reference_graph_and_actual_c08_ui_get_icon_string",
+        "test_c08_mirror_filter_left_registration",
+        "test_all_c08_mirror_filter_left_input_evidence_is_exact",
+        "test_mirror_filter_left_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_left",
+        "test_c08_map_get_hight_score_registration",
+        "test_all_c08_map_get_hight_score_input_evidence_is_exact",
+        "test_map_get_hight_score_state",
+        "test_reference_graph_and_actual_c08_map_get_hight_score"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterSimpleNameProof; /root/C08GenerateFilterNameProof; /root/C08WorldFilterContextProof; /root/C08WorldMakeSectorContextProof; /root/C08TechTreeContextProof; /root/C08UnlockableContentGetLogicIdProof; /root/C08PlanetGetSectorProof; /root/C08UIGetIconProof; /root/C08UIGetIconStringProof; /root/C08MirrorFilterLeftProof; /root/C08MapGetHightScoreProof",
+      "rule": "Source-backed GenerateFilter.simpleName()/name() + World.filterContext(Map)/makeSectorContext(Sector) + TechTree.context() + UnlockableContent.getLogicId() + Planet.getSector(Ptile) + UI.getIcon(String)/getIcon(String, String) + MirrorFilter.left(Vec2, Vec2, Vec2) + Map.getHightScore() state from GenerateFilter.java, World.java, TechTree.java, UnlockableContent.java, Planet.java, UI.java, MirrorFilter.java and Map.java (N2613 bundled).",
       "return_type": "Dictionary"
     },
     "SourceUnitTypeState.source_unit_type_estimate_dps_state": {

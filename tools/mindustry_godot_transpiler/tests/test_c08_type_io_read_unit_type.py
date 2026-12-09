@@ -1,0 +1,130 @@
+import json
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+TYPE_IO_STATE = ROOT / 'godot-mindustry/src/game/SourceTypeIOState.gd'
+PROOF_GD = ROOT / 'godot-mindustry/tools/runtime_proofs/C08TypeIOReadUnitTypeProof.gd'
+
+PROOF_KEYS = [
+    'unit_type_is_read_id',
+    'unit_type_is_int',
+    'unit_type_zero_is_valid',
+    'unit_type_returns_one_key_envelope',
+    'unit_type_result_has_unit_type_key',
+    'unit_type_deterministic',
+    'unit_type_stateless_across_calls',
+    'unit_type_not_null',
+]
+
+EXPECTED_EXPRS = [
+    '    public static UnitType readUnitType(Reads read){',
+    '        return content.getByID(ContentType.unit, read.s());',
+    'public class TypeIO{',
+]
+
+
+class C08TypeIoReadUnitTypeTests(unittest.TestCase):
+    def test_c08_type_io_read_unit_type_registration(self):
+        generated = ROOT / 'godot-mindustry/src/generated'
+        ledger = json.loads((generated / 'source_slice_ledger.json').read_text(encoding='utf-8'))['slices']
+        symbols = json.loads((generated / 'source_symbol_registry.json').read_text(encoding='utf-8'))['symbols']
+        # TypeIO.readUnitType(Reads) (TypeIO.java:1032-1033) is one of
+        # the thirteen bundled TypeIO read-decode
+        # delegates of N2611 (batch C8-27 SLOT-A1,
+        # Tier A). Frame: the GD function receives
+        # the values the Java Reads stream would
+        # have produced, already read -- there is
+        # no stream in GD.
+        self.assertIn(
+            'TypeIO.readUnitType(Reads)',
+            ledger['N2611']['java_method'],
+        )
+        for symbol_name in [
+            'source_type_io_read_unit_type_state_input.unit_id',
+            'source_type_io_read_unit_type_state_result.unit_type',
+        ]:
+            with self.subTest(symbol=symbol_name):
+                self.assertIn(
+                    symbol_name,
+                    ledger['N2611']['source_symbols'],
+                )
+        self.assertIn(
+            'SourceTypeIOState.source_type_io_read_unit_type_state',
+            ledger['N2611']['godot_owner'],
+        )
+        self.assertIn(
+            '/root/C08TypeIOReadUnitTypeProof',
+            ledger['N2611']['runtime_proof'],
+        )
+        for name in [
+            'test_c08_type_io_read_unit_type_registration',
+            'test_all_c08_type_io_read_unit_type_input_evidence_is_exact',
+            'test_type_io_read_unit_type_state',
+            'test_reference_graph_and_actual_c08_type_io_read_unit_type',
+        ]:
+            with self.subTest(test=name):
+                self.assertIn(name, ledger['N2611']['tests'])
+        for symbol_name in [
+            'source_type_io_read_unit_type_state_input.unit_id',
+            'source_type_io_read_unit_type_state_result.unit_type',
+        ]:
+            with self.subTest(symbol=symbol_name):
+                symbol = symbols[symbol_name]
+                self.assertTrue(symbol['godot_owner'].startswith('SourceTypeIOState.source_type_io_read_unit_type_state'))
+        self.assertTrue(ledger['N2611']['deferred_exprs'])
+
+    def test_all_c08_type_io_read_unit_type_input_evidence_is_exact(self):
+        generated = ROOT / 'godot-mindustry/src/generated'
+        ledger = json.loads((generated / 'source_slice_ledger.json').read_text(encoding='utf-8'))['slices']
+        symbols = json.loads((generated / 'source_symbol_registry.json').read_text(encoding='utf-8'))['symbols']
+        for symbol_name in [
+            'source_type_io_read_unit_type_state_input.unit_id',
+            'source_type_io_read_unit_type_state_result.unit_type',
+        ]:
+            with self.subTest(symbol=symbol_name):
+                symbol = symbols[symbol_name]
+                self.assertIn(symbol['java_expr'], (ROOT / 'mindustry-upstream' / symbol['java_source']).read_text(encoding='utf-8'))
+                self.assertTrue(symbol['godot_owner'].startswith('SourceTypeIOState.source_type_io_read_unit_type_state'))
+        upstream = (ROOT / 'mindustry-upstream' / 'core/src/mindustry/io/TypeIO.java').read_text(encoding='utf-8')
+        for expr in EXPECTED_EXPRS:
+            with self.subTest(expr=expr):
+                self.assertIn(expr, ledger['N2611']['exact_exprs'], expr)
+                self.assertIn(expr, upstream, expr)
+
+    def test_type_io_read_unit_type_state(self):
+        type_io_state = TYPE_IO_STATE.read_text(encoding='utf-8')
+        # TypeIO.readUnitType(Reads) (TypeIO.java:1032-1033):
+        # the GD function follows the frame of the
+        # C8-27 SLOT-A1 draft: precomputed read
+        # values in, result envelope out. Function
+        # order in the GD file follows the Java
+        # order (909 -> 1221).
+        self.assertIn('static func source_type_io_read_unit_type_state(unit_id: int) -> Dictionary:', type_io_state)
+        self.assertIn('return {"unit_type": unit_id}', type_io_state)
+        self.assertLess(type_io_state.index('static func source_type_io_read_action_state'), type_io_state.index('static func source_type_io_read_unit_type_state'))
+        self.assertLess(type_io_state.index('static func source_type_io_read_unit_type_state'), type_io_state.index('static func source_type_io_read_effect_state'))
+        proof = PROOF_GD.read_text(encoding='utf-8')
+        for key in PROOF_KEYS:
+            with self.subTest(key=key):
+                self.assertIn(key, proof)
+
+    def test_reference_graph_and_actual_c08_type_io_read_unit_type(self):
+        godot = shutil.which('Godot_v4.6.2-stable_win64_console.exe') or shutil.which('godot')
+        self.assertIsNotNone(godot)
+        result = subprocess.run([godot, '--headless', '--path', str(ROOT / 'godot-mindustry'), '--scene', 'tools/runtime_proofs/C08TypeIOReadUnitTypeProof.tscn', '--quit-after', '300'], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=180)
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, output)
+        self.assertNotIn('ERROR:', output)
+        proofs = [json.loads(line.split(' ', 1)[1]) for line in output.splitlines() if line.startswith('C_08_TYPE_IO_READ_UNIT_TYPE_PROOF ')]
+        self.assertEqual(len(proofs), 1, output)
+        self.assertTrue(proofs[0]['matches'], proofs[0])
+        for key in PROOF_KEYS:
+            with self.subTest(key=key):
+                self.assertTrue(proofs[0][key], proofs[0])
+
+
+if __name__ == '__main__':
+    unittest.main()

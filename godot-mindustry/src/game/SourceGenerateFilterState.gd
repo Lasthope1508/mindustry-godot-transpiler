@@ -1,6 +1,35 @@
 extends RefCounted
 class_name SourceGenerateFilterState
 
+# GenerateFilter.simpleName() (N2613, GenerateFilter.java:76-79):
+#     public String simpleName(){
+#         Class c = getClass();
+#         if(c.isAnonymousClass()) c = c.getSuperclass();
+#         return c.getSimpleName().toLowerCase().replace("filter", "");
+#     }
+# GD has no Java reflection: the frame carries
+# the runtime class simple name, the anonymous
+# flag and the superclass simple name already
+# read. Java String.replace removes EVERY
+# occurrence and GD String.replace does the
+# same. First of the two N2613 GenerateFilter
+# methods, before name() and isBuffered() in
+# Java order (76 < 83 < 97).
+static func source_generate_filter_simple_name_state(class_name_value: String, is_anonymous: bool, superclass_name: String) -> Dictionary:
+	return {"simple_name": (superclass_name if is_anonymous else class_name_value).to_lower().replace("filter", "")}
+
+# GenerateFilter.name() (N2613, GenerateFilter.java:83-84):
+#     public String name(){
+#         return Core.bundle.get("filter." + simpleName());
+#     }
+# The bundle lookup is precomputed: the frame
+# carries simpleName() (ported just above) and
+# the resolved bundle value. Second of the two
+# N2613 GenerateFilter methods, before
+# isBuffered() in Java order.
+static func source_generate_filter_name_state(simple_name: String, localized: String) -> Dictionary:
+	return {"name": localized}
+
 # GenerateFilter.isBuffered() (N2591, GenerateFilter.java:97-99):
 #     public boolean isBuffered(){
 #         return false;
@@ -171,4 +200,18 @@ static func source_random_item_filter_is_post_state() -> Dictionary:
 # GenerateFilter slices append after isPost in Java order.
 static func source_spawn_path_filter_is_post_state() -> Dictionary:
 	return {"is_post": true}
+
+# MirrorFilter.left(Vec2, Vec2, Vec2) (N2613, MirrorFilter.java:92-93):
+#     boolean left(Vec2 a, Vec2 b, Vec2 c){
+#         return ((b.x - a.x)*(c.y - a.y) > (b.y - a.y)*(c.x - a.x));
+#     }
+# A package-private pure cross-product test:
+# c is left of the directed line a->b exactly
+# when (b-a) x (c-a) > 0. The comparison is
+# strict -- a collinear c is NOT left. The
+# frame carries the six coordinates as floats.
+# MirrorFilter has no earlier function in this
+# file, so left() appends at the end.
+static func source_mirror_filter_left_state(ax: float, ay: float, bx: float, by: float, cx: float, cy: float) -> Dictionary:
+	return {"left": (bx - ax) * (cy - ay) > (by - ay) * (cx - ax)}
 

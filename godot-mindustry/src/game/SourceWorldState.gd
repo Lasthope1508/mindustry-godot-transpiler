@@ -208,6 +208,22 @@ static func source_world_unconv_state(coord: float, tilesize: float) -> Dictiona
 static func source_world_pack_array_state(x: int, y: int, tiles_width: int) -> Dictionary:
 	return {"index": x + y * tiles_width}
 
+# World.getQuadBounds(Rect) (N2627, World.java:240-242):
+#     public Rect getQuadBounds(Rect in){
+#         return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);
+#     }
+# The frame carries the tile width/height, the tilesize and the
+# final-world-bounds margin as precomputed inputs; the GD function
+# returns a NEW 4-float Array [x, y, w, h] -- Java mutates the `in`
+# Rect, GD never mutates an input. Fourth of the six N2627 bundled
+# methods, in Java order packArray (178) -> getQuadBounds (240) ->
+# isGenerating (248).
+# TRAP (floats, not ints): the bounds are floats -- width * tilesize
+# is int arithmetic, but adding the float margin makes every slot a
+# float; the proof pins typeof == TYPE_FLOAT on all four slots.
+static func source_world_get_quad_bounds_state(tiles_width: int, tiles_height: int, tilesize: int, final_world_bounds: float) -> Dictionary:
+	return {"quad_bounds": [-final_world_bounds, -final_world_bounds, tiles_width * tilesize + final_world_bounds * 2.0, tiles_height * tilesize + final_world_bounds * 2.0]}
+
 # World.isGenerating() (N2580, World.java:248-250):
 #     public boolean isGenerating(){
 #         return generating;
@@ -246,3 +262,69 @@ static func source_world_pack_array_state(x: int, y: int, tiles_width: int) -> D
 # slice.
 static func source_world_is_generating_state(generating: bool) -> Dictionary:
 	return {"is_generating": generating}
+
+# World.filterContext(Map) (N2613, World.java:337-338):
+#     public Context filterContext(Map map){
+#         return new FilterContext(map);
+#     }
+# A pure factory: the frame carries the Map as
+# its id int and the GD function builds the
+# context dict model this slice defines --
+# {"kind": "filter", "map": id} for a
+# FilterContext (World.java:634, extends
+# Context and adds the map). The methods ON a
+# context are separate slices. After
+# isGenerating (248) in Java order.
+static func source_world_filter_context_state(map_id: int) -> Dictionary:
+	return {"context": {"kind": "filter", "map": map_id}}
+
+# World.makeSectorContext(Sector) (N2613, World.java:581-582):
+#     public WorldContext makeSectorContext(Sector sector){
+#         return new Context(sector);
+#     }
+# A pure factory: the declared return type is
+# the WorldContext interface but the body
+# builds the base Context (World.java:585) --
+# the dict model is {"kind": "sector",
+# "sector": id}, NOT the filter kind. The
+# frame carries the Sector as its id int (the
+# C8-25 F19 design). After filterContext
+# (337) in Java order.
+static func source_world_make_sector_context_state(sector_id: int) -> Dictionary:
+	return {"context": {"kind": "sector", "sector": sector_id}}
+
+# World.Context.isGenerating() (N2628, World.java:612-613):
+#     private class Context implements WorldContext{
+#         @Override
+#         public boolean isGenerating(){
+#             return World.this.isGenerating();
+#         }
+# A method of the inner Context class
+# (World.java:585), NOT the outer
+# World.isGenerating() (World.java:248,
+# ported N2580) -- C8-18 decided the inner
+# method is its own slot with its own
+# java_method. The body delegates to the
+# outer isGenerating, so the frame carries
+# the generating bool precomputed. After
+# makeSectorContext (581) in Java order.
+static func source_world_context_is_generating_state(generating: bool) -> Dictionary:
+	return {"is_generating": generating}
+
+# World.Context.getSector() (N2628, World.java:628-629):
+#     private class Context implements WorldContext{
+#         @Nullable
+#         @Override
+#         public Sector getSector(){
+#             return sector;
+#         }
+# A field getter of the inner Context class:
+# the sector the context was built from (by
+# makeSectorContext/filterContext). The Sector
+# travels as its id int, or null when the
+# context has no sector (the @Nullable
+# contract) -- Variant because it may be
+# null. After Context.isGenerating (612)
+# in Java order.
+static func source_world_context_get_sector_state(sector_id) -> Dictionary:
+	return {"sector": sector_id}
