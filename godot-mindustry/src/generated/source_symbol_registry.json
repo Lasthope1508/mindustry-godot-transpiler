@@ -217530,6 +217530,198 @@
         "test_reference_graph_and_actual_c08_liquid_get_animation_frame"
       ],
       "runtime_proof": "/root/C08LiquidGetAnimationFrameProof"
+    },
+    "source_schematic_power_consumption_input.usages": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_power_consumption_state",
+      "godot_symbol": "source_schematic_power_consumption_input.usages",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.powerConsumption()",
+      "java_expr": "tiles.sumf(s -> s.block.consPower != null ? s.block.consPower.usage : 0f)",
+      "rule": "The per-tile consPower usage, precomputed (0.0 where a tile block has no consPower) (Schematic.java:37-39).",
+      "tests": [
+        "test_c08_schematic_power_consumption_registration",
+        "test_all_c08_schematic_power_consumption_input_evidence_is_exact",
+        "test_schematic_power_consumption_state",
+        "test_reference_graph_and_actual_c08_schematic_power_consumption"
+      ],
+      "runtime_proof": "/root/C08SchematicPowerConsumptionProof"
+    },
+    "source_schematic_power_consumption_result.power_consumption": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_power_consumption_state",
+      "godot_symbol": "source_schematic_power_consumption_result.power_consumption",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.powerConsumption()",
+      "java_expr": "        return tiles.sumf(s -> s.block.consPower != null ? s.block.consPower.usage : 0f);",
+      "rule": "The summed power consumption of the schematic tiles (Schematic.java:37-39).",
+      "tests": [
+        "test_c08_schematic_power_consumption_registration",
+        "test_all_c08_schematic_power_consumption_input_evidence_is_exact",
+        "test_schematic_power_consumption_state",
+        "test_reference_graph_and_actual_c08_schematic_power_consumption"
+      ],
+      "runtime_proof": "/root/C08SchematicPowerConsumptionProof"
+    },
+    "source_schematic_has_core_input.is_core": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_has_core_state",
+      "godot_symbol": "source_schematic_has_core_input.is_core",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.hasCore()",
+      "java_expr": "tiles.contains(s -> s.block instanceof CoreBlock)",
+      "rule": "The per-tile is-CoreBlock flags, precomputed (Schematic.java:53-55).",
+      "tests": [
+        "test_c08_schematic_has_core_registration",
+        "test_all_c08_schematic_has_core_input_evidence_is_exact",
+        "test_schematic_has_core_state",
+        "test_reference_graph_and_actual_c08_schematic_has_core"
+      ],
+      "runtime_proof": "/root/C08SchematicHasCoreProof"
+    },
+    "source_schematic_has_core_result.has_core": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_has_core_state",
+      "godot_symbol": "source_schematic_has_core_result.has_core",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.hasCore()",
+      "java_expr": "        return tiles.contains(s -> s.block instanceof CoreBlock);",
+      "rule": "Whether any schematic tile is a core block (Schematic.java:53-55).",
+      "tests": [
+        "test_c08_schematic_has_core_registration",
+        "test_all_c08_schematic_has_core_input_evidence_is_exact",
+        "test_schematic_has_core_state",
+        "test_reference_graph_and_actual_c08_schematic_has_core"
+      ],
+      "runtime_proof": "/root/C08SchematicHasCoreProof"
+    },
+    "source_difficulty_info_input.enemy_health_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.enemy_health_multiplier",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "enemyHealthMultiplier == 1f",
+      "rule": "The enemy health multiplier (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_input.enemy_spawn_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.enemy_spawn_multiplier",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "enemySpawnMultiplier == 1f",
+      "rule": "The enemy spawn multiplier (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_input.wave_time_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.wave_time_multiplier",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "waveTimeMultiplier == 1f",
+      "rule": "The wave time multiplier (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_input.health_line": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.health_line",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "Core.bundle.format(\"difficulty.enemyHealthMultiplier\", percentStat(enemyHealthMultiplier))",
+      "rule": "The precomputed bundle.format line for the enemy health multiplier (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_input.spawn_line": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.spawn_line",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "Core.bundle.format(\"difficulty.enemySpawnMultiplier\", percentStat(enemySpawnMultiplier))",
+      "rule": "The precomputed bundle.format line for the enemy spawn multiplier (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_input.wave_line": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.wave_line",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "Core.bundle.format(\"difficulty.waveTimeMultiplier\", percentStatNeg(waveTimeMultiplier))",
+      "rule": "The precomputed bundle.format line for the wave time multiplier (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_input.nomodifiers_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.nomodifiers_text",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "Core.bundle.get(\"difficulty.nomodifiers\")",
+      "rule": "The precomputed \"difficulty.nomodifiers\" bundle text (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_result.info": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_result.info",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "        return res.isEmpty() ? Core.bundle.get(\"difficulty.nomodifiers\") : res;",
+      "rule": "The difficulty info text: one formatted line per non-1.0 multiplier with a trailing newline each, or the nomodifiers text when empty (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
     }
   },
   "version": 1

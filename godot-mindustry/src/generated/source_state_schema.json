@@ -289843,6 +289843,180 @@
       },
       "runtime_proof": "/root/C08LiquidGetAnimationFrameProof",
       "rule": "Source-backed Liquid.getAnimationFrame() state from core/src/mindustry/type/Liquid.java."
+    },
+    "source_schematic_power_consumption_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_power_consumption_state",
+      "source_slice": "N2646",
+      "keys": {
+        "usages": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "tiles.sumf(s -> s.block.consPower != null ? s.block.consPower.usage : 0f)",
+          "rule": "The per-tile consPower usage, precomputed (0.0 where a tile block has no consPower) (Schematic.java:37-39).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_power_consumption_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicPowerConsumptionProof",
+      "rule": "Source-backed Schematic.powerConsumption() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_power_consumption_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_power_consumption_state",
+      "source_slice": "N2646",
+      "keys": {
+        "power_consumption": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return tiles.sumf(s -> s.block.consPower != null ? s.block.consPower.usage : 0f);",
+          "rule": "The summed power consumption of the schematic tiles (Schematic.java:37-39).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_power_consumption_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicPowerConsumptionProof",
+      "rule": "Source-backed Schematic.powerConsumption() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_has_core_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_has_core_state",
+      "source_slice": "N2646",
+      "keys": {
+        "is_core": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "tiles.contains(s -> s.block instanceof CoreBlock)",
+          "rule": "The per-tile is-CoreBlock flags, precomputed (Schematic.java:53-55).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_has_core_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicHasCoreProof",
+      "rule": "Source-backed Schematic.hasCore() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_has_core_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_has_core_state",
+      "source_slice": "N2646",
+      "keys": {
+        "has_core": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return tiles.contains(s -> s.block instanceof CoreBlock);",
+          "rule": "Whether any schematic tile is a core block (Schematic.java:53-55).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_has_core_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicHasCoreProof",
+      "rule": "Source-backed Schematic.hasCore() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_difficulty_info_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_difficulty_info_state",
+      "source_slice": "N2646",
+      "keys": {
+        "enemy_health_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "enemyHealthMultiplier == 1f",
+          "rule": "The enemy health multiplier (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        },
+        "enemy_spawn_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "enemySpawnMultiplier == 1f",
+          "rule": "The enemy spawn multiplier (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        },
+        "wave_time_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "waveTimeMultiplier == 1f",
+          "rule": "The wave time multiplier (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        },
+        "health_line": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "Core.bundle.format(\"difficulty.enemyHealthMultiplier\", percentStat(enemyHealthMultiplier))",
+          "rule": "The precomputed bundle.format line for the enemy health multiplier (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        },
+        "spawn_line": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "Core.bundle.format(\"difficulty.enemySpawnMultiplier\", percentStat(enemySpawnMultiplier))",
+          "rule": "The precomputed bundle.format line for the enemy spawn multiplier (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        },
+        "wave_line": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "Core.bundle.format(\"difficulty.waveTimeMultiplier\", percentStatNeg(waveTimeMultiplier))",
+          "rule": "The precomputed bundle.format line for the wave time multiplier (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        },
+        "nomodifiers_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "Core.bundle.get(\"difficulty.nomodifiers\")",
+          "rule": "The precomputed \"difficulty.nomodifiers\" bundle text (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DifficultyInfoProof",
+      "rule": "Source-backed Difficulty.info() state from core/src/mindustry/game/Difficulty.java."
+    },
+    "source_difficulty_info_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_difficulty_info_state",
+      "source_slice": "N2646",
+      "keys": {
+        "info": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "        return res.isEmpty() ? Core.bundle.get(\"difficulty.nomodifiers\") : res;",
+          "rule": "The difficulty info text: one formatted line per non-1.0 multiplier with a trailing newline each, or the nomodifiers text when empty (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DifficultyInfoProof",
+      "rule": "Source-backed Difficulty.info() state from core/src/mindustry/game/Difficulty.java."
     }
   },
   "version": 1

@@ -12,6 +12,29 @@ class_name SourceGameState
 # All inputs are precomputed frame values -- no live
 # game object is read. Function order follows
 # the draft order within the family.
+# (N2646, batch C8-34 SLOT-B13 -- Tier B, adds
+# Difficulty.info (23) ahead of localized (32),
+# in Java order.)
+
+
+# Difficulty.info() (Difficulty.java:23-30):
+#     public String info(){
+#         String res =
+#         (enemyHealthMultiplier == 1f ? "" : Core.bundle.format("difficulty.enemyHealthMultiplier", percentStat(enemyHealthMultiplier)) + "\n") +
+#         (enemySpawnMultiplier == 1f ? "" : Core.bundle.format("difficulty.enemySpawnMultiplier", percentStat(enemySpawnMultiplier)) + "\n") +
+#         (waveTimeMultiplier == 1f ? "" : Core.bundle.format("difficulty.waveTimeMultiplier", percentStatNeg(waveTimeMultiplier)) + "\n");
+#
+#         return res.isEmpty() ? Core.bundle.get("difficulty.nomodifiers") : res;
+# Frame: The frame hands the three multipliers plus the precomputed bundle.format line texts (one per multiplier) and the precomputed "difficulty.nomodifiers" text; GD includes a line only when its multiplier differs from 1.0, appends a trailing newline per line, and falls back to the nomodifiers text when no line applies.
+static func source_difficulty_info_state(enemy_health_multiplier: float, enemy_spawn_multiplier: float, wave_time_multiplier: float, health_line: String, spawn_line: String, wave_line: String, nomodifiers_text: String) -> Dictionary:
+	var res := ""
+	if enemy_health_multiplier != 1.0:
+		res += health_line + "\n"
+	if enemy_spawn_multiplier != 1.0:
+		res += spawn_line + "\n"
+	if wave_time_multiplier != 1.0:
+		res += wave_line + "\n"
+	return {"info": res if not res.is_empty() else nomodifiers_text}
 
 
 # Difficulty.localized() (Difficulty.java:32-34):

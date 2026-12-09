@@ -14,6 +14,28 @@ class_name SourceSchematicState
 # All inputs are precomputed frame values -- no live
 # game object is read. Function order follows
 # the Java order within each family.
+# (N2646, batch C8-34 SLOT-B13 -- Tier B, adds
+# powerConsumption (37) and hasCore (53) ahead of
+# name (63), in Java order.)
+
+
+# Schematic.powerConsumption() (Schematic.java:37-39):
+#     public float powerConsumption(){
+#         return tiles.sumf(s -> s.block.consPower != null ? s.block.consPower.usage : 0f);
+# Frame: The frame hands the precomputed per-tile consPower usage (0.0 where consPower is null); GD sums the array.
+static func source_schematic_power_consumption_state(usages: Array) -> Dictionary:
+	var total := 0.0
+	for usage in usages:
+		total += float(usage)
+	return {"power_consumption": total}
+
+
+# Schematic.hasCore() (Schematic.java:53-55):
+#     public boolean hasCore(){
+#         return tiles.contains(s -> s.block instanceof CoreBlock);
+# Frame: The frame hands the precomputed per-tile is-CoreBlock flags; GD checks whether any tile is a core.
+static func source_schematic_has_core_state(is_core: Array) -> Dictionary:
+	return {"has_core": is_core.has(true)}
 
 
 # Schematic.name() (Schematic.java:63-65):

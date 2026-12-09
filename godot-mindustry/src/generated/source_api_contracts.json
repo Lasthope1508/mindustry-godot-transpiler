@@ -100855,6 +100855,111 @@
       ],
       "runtime_proof": "/root/C08GenerateInputTileProof; /root/C08SectorDamageCostProof; /root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof; /root/C08ItemGetAllOresProof; /root/C08ContentAssetHashDataProof; /root/C08LiquidGetAnimationFrameProof",
       "rule": "Source-backed N2645 mixed singles x6 bundle (C8-29 SLOT-B12, Tier B): GenerateFilter.GenerateInput.tile(float, float), SectorDamage.cost(Tile), SerpuloPlanetGenerator.allowNumberedLaunch(Sector), Item.getAllOres(), ContentAsset.hashData(), Liquid.getAnimationFrame()."
+    },
+    "SourceSchematicState.source_schematic_power_consumption_state": {
+      "status": "active",
+      "source_slice": "N2646",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.powerConsumption()",
+      "params": [
+        {
+          "name": "usages",
+          "type": "Array",
+          "schema": "source_schematic_power_consumption_input.usages"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "power_consumption"
+      ],
+      "tests": [
+        "test_c08_schematic_power_consumption_registration",
+        "test_all_c08_schematic_power_consumption_input_evidence_is_exact",
+        "test_schematic_power_consumption_state",
+        "test_reference_graph_and_actual_c08_schematic_power_consumption"
+      ],
+      "runtime_proof": "/root/C08SchematicPowerConsumptionProof",
+      "rule": "Source-backed Schematic.powerConsumption() state from core/src/mindustry/game/Schematic.java."
+    },
+    "SourceSchematicState.source_schematic_has_core_state": {
+      "status": "active",
+      "source_slice": "N2646",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.hasCore()",
+      "params": [
+        {
+          "name": "is_core",
+          "type": "Array",
+          "schema": "source_schematic_has_core_input.is_core"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_core"
+      ],
+      "tests": [
+        "test_c08_schematic_has_core_registration",
+        "test_all_c08_schematic_has_core_input_evidence_is_exact",
+        "test_schematic_has_core_state",
+        "test_reference_graph_and_actual_c08_schematic_has_core"
+      ],
+      "runtime_proof": "/root/C08SchematicHasCoreProof",
+      "rule": "Source-backed Schematic.hasCore() state from core/src/mindustry/game/Schematic.java."
+    },
+    "SourceGameState.source_difficulty_info_state": {
+      "status": "active",
+      "source_slice": "N2646",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "source_method": "Difficulty.info()",
+      "params": [
+        {
+          "name": "enemy_health_multiplier",
+          "type": "float",
+          "schema": "source_difficulty_info_input.enemy_health_multiplier"
+        },
+        {
+          "name": "enemy_spawn_multiplier",
+          "type": "float",
+          "schema": "source_difficulty_info_input.enemy_spawn_multiplier"
+        },
+        {
+          "name": "wave_time_multiplier",
+          "type": "float",
+          "schema": "source_difficulty_info_input.wave_time_multiplier"
+        },
+        {
+          "name": "health_line",
+          "type": "String",
+          "schema": "source_difficulty_info_input.health_line"
+        },
+        {
+          "name": "spawn_line",
+          "type": "String",
+          "schema": "source_difficulty_info_input.spawn_line"
+        },
+        {
+          "name": "wave_line",
+          "type": "String",
+          "schema": "source_difficulty_info_input.wave_line"
+        },
+        {
+          "name": "nomodifiers_text",
+          "type": "String",
+          "schema": "source_difficulty_info_input.nomodifiers_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "info"
+      ],
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof",
+      "rule": "Source-backed Difficulty.info() state from core/src/mindustry/game/Difficulty.java."
     }
   },
   "policy": {

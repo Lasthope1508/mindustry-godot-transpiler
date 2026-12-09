@@ -133132,6 +133132,70 @@
         "Time.time arrives precomputed (pure arithmetic on the given time -- GD never reads a live clock); this is a presentation-adjacent arithmetic function, not a live animation tick, so it stays in this slice per the draft.",
         "(int) truncates toward zero BEFORE the % (Java and GD int() agree, and int % int keeps the dividend sign on both sides); no clamping, so a negative time can yield a negative frame (pinned in proof)."
       ]
+    },
+    "N2646": {
+      "status": "done",
+      "java_source": "core/src/mindustry/game/Schematic.java; core/src/mindustry/game/Difficulty.java",
+      "java_class": "mindustry.game.Schematic; mindustry.game.Difficulty",
+      "java_method": "Schematic.powerConsumption(); Schematic.hasCore(); Difficulty.info()",
+      "godot_owner": "SourceSchematicState.source_schematic_power_consumption_state; SourceSchematicState.source_schematic_has_core_state; SourceGameState.source_difficulty_info_state",
+      "exact_exprs": [
+        "    public float powerConsumption(){",
+        "        return tiles.sumf(s -> s.block.consPower != null ? s.block.consPower.usage : 0f);",
+        "public class Schematic implements Publishable, Comparable<Schematic>{",
+        "    public boolean hasCore(){",
+        "        return tiles.contains(s -> s.block instanceof CoreBlock);",
+        "    public String info(){",
+        "        (enemyHealthMultiplier == 1f ? \"\" : Core.bundle.format(\"difficulty.enemyHealthMultiplier\", percentStat(enemyHealthMultiplier)) + \"\\n\") +",
+        "        return res.isEmpty() ? Core.bundle.get(\"difficulty.nomodifiers\") : res;",
+        "public enum Difficulty{"
+      ],
+      "source_symbols": [
+        "source_schematic_power_consumption_input.usages",
+        "source_schematic_power_consumption_result.power_consumption",
+        "source_schematic_has_core_input.is_core",
+        "source_schematic_has_core_result.has_core",
+        "source_difficulty_info_input.enemy_health_multiplier",
+        "source_difficulty_info_input.enemy_spawn_multiplier",
+        "source_difficulty_info_input.wave_time_multiplier",
+        "source_difficulty_info_input.health_line",
+        "source_difficulty_info_input.spawn_line",
+        "source_difficulty_info_input.wave_line",
+        "source_difficulty_info_input.nomodifiers_text",
+        "source_difficulty_info_result.info"
+      ],
+      "tests": [
+        "test_c08_schematic_power_consumption_registration",
+        "test_all_c08_schematic_power_consumption_input_evidence_is_exact",
+        "test_schematic_power_consumption_state",
+        "test_reference_graph_and_actual_c08_schematic_power_consumption",
+        "test_c08_schematic_has_core_registration",
+        "test_all_c08_schematic_has_core_input_evidence_is_exact",
+        "test_schematic_has_core_state",
+        "test_reference_graph_and_actual_c08_schematic_has_core",
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08SchematicPowerConsumptionProof; /root/C08SchematicHasCoreProof; /root/C08DifficultyInfoProof",
+      "deferred_exprs": [
+        "Schematic.powerConsumption() Windows Godot proof -- debt in GOAL.md section 5: the N2646 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Schematic.powerConsumption() is CLEAN, verified by the main thread (2026-12-09), no twin-register needed: java_method `Schematic.powerConsumption()` is 0-hit (whitespace-normalized), the decl+return pair is 0-hit in ledger exact_exprs, and the registry has 0 `source_schematic_power_consumption_state` symbols before this slice. No GD function computes this yet.",
+        "The other two N2646 methods (Schematic.hasCore(), Difficulty.info()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Schematic.powerConsumption().",
+        "The frame hands the precomputed per-tile consPower usage (0.0 where consPower is null); GD sums the array, mirroring Arc Seq.sumf.",
+        "Schematic.powerProduction() is NOT in this slot -- it is twin-pending via N922 (evidence-only) and was not ported here.",
+        "Schematic.hasCore() Windows Godot proof -- debt in GOAL.md section 5: the N2646 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Schematic.hasCore() is CLEAN, verified by the main thread (2026-12-09), no twin-register needed: java_method `Schematic.hasCore()` is 0-hit (whitespace-normalized), the decl+return pair is 0-hit in ledger exact_exprs, and the registry has 0 `source_schematic_has_core_state` symbols before this slice. No GD function computes this yet. (The registry key `source_team_data_liveness_state_result.has_core` is a TeamData liveness result field, not a Schematic.hasCore port.)",
+        "The other two N2646 methods (Schematic.powerConsumption(), Difficulty.info()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Schematic.hasCore().",
+        "The frame hands the precomputed per-tile is-CoreBlock flags; GD checks whether any tile is a core, mirroring Arc Seq.contains with a predicate.",
+        "Schematic.findCore() is NOT in this slot -- it throws when no core exists and returns a live CoreBlock; only the boolean hasCore() is ported here.",
+        "Difficulty.info() Windows Godot proof -- debt in GOAL.md section 5: the N2646 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Difficulty.info() is CLEAN, verified by the main thread (2026-12-09), no twin-register needed: java_method `Difficulty.info()` is 0-hit (whitespace-normalized), the decl+return pair is 0-hit in ledger exact_exprs, and the registry has 0 `source_difficulty_info_state` symbols before this slice. No GD function computes this yet.",
+        "The other two N2646 methods (Schematic.powerConsumption(), Schematic.hasCore()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY the Difficulty.info().",
+        "The frame hands the three multipliers plus the precomputed bundle.format line texts (one per multiplier) and the precomputed \"difficulty.nomodifiers\" text; GD includes a line only when its multiplier differs from 1.0, appends a trailing newline per line, and falls back to the nomodifiers text when no line applies. percentStat/percentStatNeg are already ported as GD functions in SourceGameState.gd (N2634); the bundle.format step itself is frame-side, so info() takes the precomputed line texts.",
+        "Difficulty.localized() is already ported (N2634) and is NOT a candidate here; info() does not call localized()."
+      ]
     }
   },
   "version": 1
