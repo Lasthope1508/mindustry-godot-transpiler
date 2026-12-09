@@ -184,3 +184,35 @@ repeat engine run. The five scopes total 628 cases/115 true flags.
 SHA256: `6a81ef0ce2ed364bb1ff0c3a67b90d407e24105a48d056a08a26f8096e4c9c10`. A new census, source freeze, mirror and complete full gate
 are still required before push; no chunk from the stopped 5,900-test attempt
 is reused. This report remains a local candidate, not a remote completion claim.
+
+## 2026-12-09: ShootPattern mirror RED and generated receiver accounting
+
+The frozen `a1319348c` full gate stopped at **8,929/9,241 tests**, with
+**1 failure, 0 errors, 0 skips**. The failing test was
+`test_source_ssot_shoot_pattern_json_shards_declare_canonical_mirror_contracts`.
+All 6,310 frozen source files were unchanged. The driver/watchdog and their
+descendants were verified terminal, port 7777 free, and only matching dead
+own locks released. Complete RED evidence remains preserved locally with
+archive SHA256 `76b3d4ad094037e4b7f96295b7fde33b8c15b402dd564672f3c30da85f247a2e`.
+
+The fixture assumed every ledger owner was a dictionary API contract.
+N3020/N3021 instead register three positive actual generated method bindings;
+N3021 lists its two owners separated by `; `. The minimal fixture correction
+accounts for every owner: either an exact canonical API contract with matching
+source/slice, or exactly one positive generated binding from that slice with
+matching source, owner and method. All selected positive bindings must be
+accounted for and pass the real generated-binding validator. Existing exact
+slice, contract, schema and symbol mirror assertions remain in place.
+No gameplay, SSOT, ledger, credit or runtime proof changed for this repair.
+
+The original focused failure was reproduced, then the corrected focused test
+passed, including actual JSON-module validation. Four in-memory negative
+checks also reject a removed legacy contract, removed generated binding,
+wrong slice identity and nonexistent generated method (no unexpected errors).
+The negative runner caches the separately passing unrelated module audit;
+it does not claim another complete module-validation run for each mutation.
+
+[Focused RED/GREEN and negative evidence](evidence/2026-12-09-windows-n3018-n3022-shoot-mirror/shoot-mirror-repair-evidence.zip).
+Latest fetched main `8be32cfbd` still needs integration before a new source
+freeze, mirror and full gate. None of the stopped gate's chunks establish
+acceptance for this changed fixture. This batch remains **local and pending**.
