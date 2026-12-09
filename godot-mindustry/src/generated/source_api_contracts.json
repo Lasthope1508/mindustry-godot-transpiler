@@ -101125,6 +101125,81 @@
       ],
       "runtime_proof": "/root/C08TimerObjectiveTextProof",
       "rule": "Source-backed MapObjectives.TimerObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state": {
+      "status": "active",
+      "source_slice": "N2648",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "source_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_planets_make_asteroid_input.name"
+        },
+        {
+          "name": "parent_name",
+          "type": "String",
+          "schema": "source_planets_make_asteroid_input.parent_name"
+        },
+        {
+          "name": "base_name",
+          "type": "String",
+          "schema": "source_planets_make_asteroid_input.base_name"
+        },
+        {
+          "name": "tint_name",
+          "type": "String",
+          "schema": "source_planets_make_asteroid_input.tint_name"
+        },
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_planets_make_asteroid_input.seed"
+        },
+        {
+          "name": "tint_thresh",
+          "type": "float",
+          "schema": "source_planets_make_asteroid_input.tint_thresh"
+        },
+        {
+          "name": "pieces",
+          "type": "int",
+          "schema": "source_planets_make_asteroid_input.pieces"
+        },
+        {
+          "name": "scale",
+          "type": "float",
+          "schema": "source_planets_make_asteroid_input.scale"
+        },
+        {
+          "name": "tint_color",
+          "type": "Variant",
+          "schema": "source_planets_make_asteroid_input.tint_color"
+        },
+        {
+          "name": "base_color",
+          "type": "Variant",
+          "schema": "source_planets_make_asteroid_input.base_color"
+        },
+        {
+          "name": "generator_config",
+          "type": "Dictionary",
+          "schema": "source_planets_make_asteroid_input.generator_config"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "planet"
+      ],
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof",
+      "rule": "Source-backed Planets.makeAsteroid() state from core/src/mindustry/content/Planets.java."
     }
   },
   "policy": {

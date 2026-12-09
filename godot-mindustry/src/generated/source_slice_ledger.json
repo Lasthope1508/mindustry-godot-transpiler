@@ -133288,6 +133288,51 @@
         "The catch-mutation `text = \"\"` is NOT modeled -- proof only uses valid format strings; the three formatted results arrive precomputed for the same time string and GD only picks the branch.",
         "A null text returns null: GD returns null directly, never str(null) which would be \"<null>\" (the N2644 lesson). Java int cast truncates and Java % keeps the dividend sign -- GD int() and % behave the same."
       ]
+    },
+    "N2648": {
+      "status": "done",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_class": "mindustry.content.Planets",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "exact_exprs": [
+        "    private static Planet makeAsteroid(String name, Planet parent, Block base, Block tint, int seed, float tintThresh, int pieces, float scale, Cons<AsteroidGenerator> cgen){",
+        "        return new Planet(name, parent, 0.12f){{",
+        "            hasAtmosphere = false;",
+        "            camRadius = 0.68f * scale;",
+        "            icon = \"commandRally\";",
+        "            generator = new AsteroidGenerator();",
+        "            meshLoader = () -> {",
+        "public class Planets{"
+      ],
+      "source_symbols": [
+        "source_planets_make_asteroid_input.name",
+        "source_planets_make_asteroid_input.parent_name",
+        "source_planets_make_asteroid_input.base_name",
+        "source_planets_make_asteroid_input.tint_name",
+        "source_planets_make_asteroid_input.seed",
+        "source_planets_make_asteroid_input.tint_thresh",
+        "source_planets_make_asteroid_input.pieces",
+        "source_planets_make_asteroid_input.scale",
+        "source_planets_make_asteroid_input.tint_color",
+        "source_planets_make_asteroid_input.base_color",
+        "source_planets_make_asteroid_input.generator_config",
+        "source_planets_make_asteroid_result.planet"
+      ],
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof",
+      "deferred_exprs": [
+        "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons) Windows Godot proof -- debt in GOAL.md section 5: the N2648 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons) is CLEAN, verified by the main thread (2026-12-09), no twin-register needed: java_method `Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)` is 0-hit (whitespace-normalized), the decl+return pair is 0-hit in ledger exact_exprs, and the registry has 0 `source_planets_make_asteroid_state` symbols before this slice. No GD function computes this yet.",
+        "Frame deviation from the C8-28 draft signature (documented, main-thread decision): the draft omits the cgen effect, but `cgen.get((AsteroidGenerator)generator)` mutates the generator with call-site config (gier/notva/verilus set chances/min/max on AsteroidGenerator), so the frame carries it as precomputed `generator_config: Dictionary`, recorded verbatim under planet.generator.config. The Cons callback itself is NOT ported. Colors use schema type Variant (precedent: source_unit_type_shield_color_state / source_liquid_bar_color_state in the same GD file) while the GD params are typed Color.",
+        "meshLoader is a descriptor, not a build: GD records mesh_count = 1 + max(pieces, 0), the first NoiseMesh constructor args verbatim (seed, divisions 2, radius 0.12f, octaves 2, persistence 0.55f, scale 0.45f, mag 14f, coct 3, cper 0.6f, cscl 0.38f, cthresh tintThresh), and the per-piece NoiseMesh fixed args plus the random radius/translation ranges (0.022f + rand.random(0.039f) * scale; length rand.random(0.44f, 1.4f) * scale). The Rand(id + 2) draws are NOT reproduced -- the planet id is assigned by the content system, outside this frame. No mesh is constructed in GD.",
+        "The three makeAsteroid call sites (gier/notva/verilus, Planets.java:92-100/164-168) are data, not methods -- no separate port. The direct `new Planet(...)` construction of tantros (Planets.java:106+) is NOT in this slot."
+      ]
     }
   },
   "version": 1

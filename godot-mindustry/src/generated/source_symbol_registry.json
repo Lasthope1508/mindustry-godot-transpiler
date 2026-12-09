@@ -218010,6 +218010,198 @@
         "test_reference_graph_and_actual_c08_timer_objective_text"
       ],
       "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_planets_make_asteroid_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.name",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "String name",
+      "rule": "The asteroid planet name (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.parent_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.parent_name",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "Planet parent",
+      "rule": "The parent planet name, precomputed (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.base_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.base_name",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "Block base",
+      "rule": "The base block name, precomputed (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.tint_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.tint_name",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "Block tint",
+      "rule": "The tint block name, precomputed (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.seed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.seed",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "int seed",
+      "rule": "The mesh/generator seed (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.tint_thresh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.tint_thresh",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "float tintThresh",
+      "rule": "The NoiseMesh color threshold (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.pieces": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.pieces",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "int pieces",
+      "rule": "The number of extra MatMesh pieces (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.scale",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "float scale",
+      "rule": "The asteroid scale; camRadius is 0.68f * scale (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.tint_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.tint_color",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "tint.mapColor",
+      "rule": "The tint block mapColor, precomputed (Planets.java:186).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.base_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.base_color",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "base.mapColor",
+      "rule": "The base block mapColor, precomputed (Planets.java:189).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.generator_config": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.generator_config",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "cgen.get((AsteroidGenerator)generator);",
+      "rule": "The post-cgen AsteroidGenerator config, precomputed -- the Cons callback effect carried as data (Planets.java:183).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_result.planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_result.planet",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "        return new Planet(name, parent, 0.12f){{",
+      "rule": "The asteroid planet config dict: radius 0.12f plus the twelve init-block fields, generator descriptor and meshLoader descriptor (Planets.java:173-210).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
     }
   },
   "version": 1
