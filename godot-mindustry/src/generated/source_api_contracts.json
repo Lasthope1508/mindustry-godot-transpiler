@@ -102399,6 +102399,193 @@
       ],
       "runtime_proof": "/root/C08TypeIOReadVecNullableProof",
       "rule": "Source-backed TypeIO.readVecNullable(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_mounts_array_state": {
+      "status": "active",
+      "source_slice": "N2654",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readMounts(Reads, WeaponMount[])",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_mounts_array_state_input.length"
+        },
+        {
+          "name": "mounts",
+          "type": "Array",
+          "schema": "source_type_io_read_mounts_array_state_input.mounts"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_type_io_read_mounts_array_state_input.entries"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mounts"
+      ],
+      "tests": [
+        "test_c08_type_io_read_mounts_array_registration",
+        "test_all_c08_type_io_read_mounts_array_input_evidence_is_exact",
+        "test_type_io_read_mounts_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_mounts_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadMountsArrayProof",
+      "rule": "Source-backed TypeIO.readMounts(Reads, WeaponMount[]) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_mounts_state": {
+      "status": "active",
+      "source_slice": "N2654",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readMounts(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_mounts_state_input.length"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mounts"
+      ],
+      "tests": [
+        "test_c08_type_io_read_mounts_registration",
+        "test_all_c08_type_io_read_mounts_input_evidence_is_exact",
+        "test_type_io_read_mounts_state",
+        "test_reference_graph_and_actual_c08_type_io_read_mounts"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadMountsProof",
+      "rule": "Source-backed TypeIO.readMounts(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_abilities_array_state": {
+      "status": "active",
+      "source_slice": "N2654",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readAbilities(Reads, Ability[])",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_abilities_array_state_input.length"
+        },
+        {
+          "name": "abilities",
+          "type": "Array",
+          "schema": "source_type_io_read_abilities_array_state_input.abilities"
+        },
+        {
+          "name": "data_values",
+          "type": "Array",
+          "schema": "source_type_io_read_abilities_array_state_input.data_values"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "abilities"
+      ],
+      "tests": [
+        "test_c08_type_io_read_abilities_array_registration",
+        "test_all_c08_type_io_read_abilities_array_input_evidence_is_exact",
+        "test_type_io_read_abilities_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_abilities_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesArrayProof",
+      "rule": "Source-backed TypeIO.readAbilities(Reads, Ability[]) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_abilities_state": {
+      "status": "active",
+      "source_slice": "N2654",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readAbilities(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_abilities_state_input.length"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "abilities"
+      ],
+      "tests": [
+        "test_c08_type_io_read_abilities_registration",
+        "test_all_c08_type_io_read_abilities_input_evidence_is_exact",
+        "test_type_io_read_abilities_state",
+        "test_reference_graph_and_actual_c08_type_io_read_abilities"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesProof",
+      "rule": "Source-backed TypeIO.readAbilities(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_client_plans_state": {
+      "status": "active",
+      "source_slice": "N2654",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readClientPlans(Reads)",
+      "params": [
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_type_io_read_client_plans_state_input.amount"
+        },
+        {
+          "name": "max_player_preview_plans",
+          "type": "int",
+          "schema": "source_type_io_read_client_plans_state_input.max_player_preview_plans"
+        },
+        {
+          "name": "plans",
+          "type": "Array",
+          "schema": "source_type_io_read_client_plans_state_input.plans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "plans",
+        "error"
+      ],
+      "tests": [
+        "test_c08_type_io_read_client_plans_registration",
+        "test_all_c08_type_io_read_client_plans_input_evidence_is_exact",
+        "test_type_io_read_client_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_client_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadClientPlansProof",
+      "rule": "Source-backed TypeIO.readClientPlans(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_client_plan_config_state": {
+      "status": "active",
+      "source_slice": "N2654",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readClientPlanConfig(Reads)",
+      "params": [
+        {
+          "name": "type",
+          "type": "int",
+          "schema": "source_type_io_read_client_plan_config_state_input.type"
+        },
+        {
+          "name": "value",
+          "type": "Variant",
+          "schema": "source_type_io_read_client_plan_config_state_input.value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "config",
+        "error"
+      ],
+      "tests": [
+        "test_c08_type_io_read_client_plan_config_registration",
+        "test_all_c08_type_io_read_client_plan_config_input_evidence_is_exact",
+        "test_type_io_read_client_plan_config_state",
+        "test_reference_graph_and_actual_c08_type_io_read_client_plan_config"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadClientPlanConfigProof",
+      "rule": "Source-backed TypeIO.readClientPlanConfig(Reads) state from TypeIO.java."
     }
   },
   "policy": {

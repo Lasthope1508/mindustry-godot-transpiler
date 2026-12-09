@@ -292085,6 +292085,324 @@
       },
       "runtime_proof": "/root/C08TypeIOReadStringsProof",
       "rule": "Source-backed TypeIO.readStrings(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_mounts_array_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_mounts_array_state",
+      "source_slice": "N2654",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return mounts;",
+          "rule": "The already-read byte length (TypeIO.java:289): the entry count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_mounts_array_state"
+          ]
+        },
+        "mounts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return mounts;",
+          "rule": "The precomputed mount array the entries are written into (TypeIO.java:288).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_mounts_array_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return mounts;",
+          "rule": "The already-read per-entry (state, aimX, aimY) values, one dict per entry (TypeIO.java:291-292).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_mounts_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadMountsArrayProof",
+      "rule": "Source-backed TypeIO.readMounts(Reads, WeaponMount[]) state from TypeIO.java."
+    },
+    "source_type_io_read_mounts_array_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_mounts_array_state",
+      "source_slice": "N2654",
+      "keys": {
+        "mounts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return mounts;",
+          "rule": "The mounts with aimX/aimY/shoot/rotate updated for the in-range entries (TypeIO.java:294-300).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_mounts_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadMountsArrayProof",
+      "rule": "Source-backed TypeIO.readMounts(Reads, WeaponMount[]) state from TypeIO.java."
+    },
+    "source_type_io_read_mounts_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_mounts_state",
+      "source_slice": "N2654",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return noMounts;",
+          "rule": "The already-read byte length (TypeIO.java:310): the mount count the Java skip multiplies by 9 bytes.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_mounts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadMountsProof",
+      "rule": "Source-backed TypeIO.readMounts(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_mounts_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_mounts_state",
+      "source_slice": "N2654",
+      "keys": {
+        "mounts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return noMounts;",
+          "rule": "The empty noMounts array (TypeIO.java:312).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_mounts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadMountsProof",
+      "rule": "Source-backed TypeIO.readMounts(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_abilities_array_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_abilities_array_state",
+      "source_slice": "N2654",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return abilities;",
+          "rule": "The already-read byte length (TypeIO.java:316): the ability count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_abilities_array_state"
+          ]
+        },
+        "abilities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return abilities;",
+          "rule": "The precomputed ability array the data floats are written into (TypeIO.java:315).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_abilities_array_state"
+          ]
+        },
+        "data_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return abilities;",
+          "rule": "The already-read data floats, one per ability (TypeIO.java:324).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_abilities_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesArrayProof",
+      "rule": "Source-backed TypeIO.readAbilities(Reads, Ability[]) state from TypeIO.java."
+    },
+    "source_type_io_read_abilities_array_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_abilities_array_state",
+      "source_slice": "N2654",
+      "keys": {
+        "abilities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return abilities;",
+          "rule": "The abilities, reallocated as EmptyDataAbility entries when the length differs, else the same entries with overwritten data (TypeIO.java:318-329).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_abilities_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesArrayProof",
+      "rule": "Source-backed TypeIO.readAbilities(Reads, Ability[]) state from TypeIO.java."
+    },
+    "source_type_io_read_abilities_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_abilities_state",
+      "source_slice": "N2654",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return noAbilities;",
+          "rule": "The already-read byte length (TypeIO.java:342): the number of bytes the Java skip consumes.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_abilities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesProof",
+      "rule": "Source-backed TypeIO.readAbilities(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_abilities_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_abilities_state",
+      "source_slice": "N2654",
+      "keys": {
+        "abilities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return noAbilities;",
+          "rule": "The empty noAbilities array (TypeIO.java:343).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_abilities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesProof",
+      "rule": "Source-backed TypeIO.readAbilities(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_client_plans_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_client_plans_state",
+      "source_slice": "N2654",
+      "keys": {
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:622): the plan count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plans_state"
+          ]
+        },
+        "max_player_preview_plans": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The maxPlayerPreviewPlans cap (Vars.java:107, 1000) the throw compares against (TypeIO.java:625).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plans_state"
+          ]
+        },
+        "plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The fully decoded plan array the loop would build (TypeIO.java:627-639).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadClientPlansProof",
+      "rule": "Source-backed TypeIO.readClientPlans(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_client_plans_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_client_plans_state",
+      "source_slice": "N2654",
+      "keys": {
+        "plans": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The plans, or null when amount is 0 (TypeIO.java:624).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plans_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "Null on success; the \"Too many plans: N\" or \"Invalid block ID in block plans! ...\" message for the throw branches (TypeIO.java:625, 634).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadClientPlansProof",
+      "rule": "Source-backed TypeIO.readClientPlans(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_client_plan_config_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_client_plan_config_state",
+      "source_slice": "N2654",
+      "keys": {
+        "type": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return switch(type){",
+          "rule": "The already-read type byte (TypeIO.java:644): the switch selector.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plan_config_state"
+          ]
+        },
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return switch(type){",
+          "rule": "The precomputed resolved value for the selected branch (TypeIO.java:646-653): int, long, float, content name, bool or double; null for case 0.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plan_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadClientPlanConfigProof",
+      "rule": "Source-backed TypeIO.readClientPlanConfig(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_client_plan_config_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_client_plan_config_state",
+      "source_slice": "N2654",
+      "keys": {
+        "config": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return switch(type){",
+          "rule": "The decoded config value, or null for case 0 (TypeIO.java:646).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plan_config_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return switch(type){",
+          "rule": "Null on success; the \"Unknown plan config object type: N\" message for the default branch (TypeIO.java:654).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plan_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadClientPlanConfigProof",
+      "rule": "Source-backed TypeIO.readClientPlanConfig(Reads) state from TypeIO.java."
     }
   },
   "version": 1

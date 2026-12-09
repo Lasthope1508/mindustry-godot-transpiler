@@ -884,6 +884,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2651 `C08ItemIsOnPlanetProof` + `C08MapLocalesCurrentLocaleProof` + `C08MapsShuffleModeValidProof` + `C08MapExtraTagsProof` + `C08MapsByNameProof` + `C08ModsGetPageProof` + `C08ScriptsGetErrorProof` + `C08DataPatcherCheckFieldProof` + `C08DataAssetCacheGetProof` + `C08NetGetPacketIdProof` + `C08DataAssetIsCachedProof` + `C08SteamAdminIsAdminProof` + `C08SteamAdminIsBannedProof` — Linux GREEN 2026-12-09 (8 key each). First commit: b99f4244.
 - [ ] N2652 `C08TypeIOReadStringProof` + `C08TypeIOReadStringByteBufferProof` + `C08TypeIOReadBytesProof` + `C08TypeIOReadIntsProof` + `C08TypeIOReadShortsProof` + `C08TypeIOReadStringArrayProof` — Linux GREEN 2026-12-09 (8 key each). First commit: a1297ddd.
 - [ ] N2653 `C08TypeIOReadStringsProof` + `C08TypeIOReadIntSeqProof` + `C08TypeIOReadVecNullableProof` + `C08TypeIOReadStatusProof` + `C08TypeIOReadItemStacksProof` + `C08TypeIOReadLiquidStacksProof` — Linux GREEN 2026-12-09 (8 key each). First commit: c74d0c9e.
+- [ ] N2654 `C08TypeIOReadMountsArrayProof` + `C08TypeIOReadMountsProof` + `C08TypeIOReadAbilitiesArrayProof` + `C08TypeIOReadAbilitiesProof` + `C08TypeIOReadClientPlansProof` + `C08TypeIOReadClientPlanConfigProof` — Linux GREEN 2026-12-09 (8 key each). First commit: 2570f727.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

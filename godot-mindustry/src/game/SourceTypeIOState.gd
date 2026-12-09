@@ -24,6 +24,112 @@ class_name SourceTypeIOState
 # supplies their resolved values. Function
 # order follows the Java order (417 -> 1221).
 
+# TypeIO.readMounts(Reads, WeaponMount[]) (TypeIO.java:288-304):
+#     public static WeaponMount[] readMounts(Reads read, WeaponMount[] mounts){
+#         byte len = read.b();
+#         for(int i = 0; i < len; i++){
+#             byte state = read.b();
+#             float ax = read.f(), ay = read.f();
+#
+#             if(i <= mounts.length - 1){
+#                 WeaponMount m = mounts[i];
+#                 m.aimX = ax;
+#                 m.aimY = ay;
+#                 m.shoot = (state & 1) != 0;
+#                 m.rotate = (state & 2) != 0;
+#             }
+#         }
+#
+#         return mounts;
+#     }
+# Frame: the frame supplies the already-read byte
+# length, the precomputed mount array and the
+# already-read per-entry (state, aimX, aimY) values
+# as "entries" dicts -- there is no stream in GD.
+# Only entries whose index fits the array update a
+# mount (the Java `i <= mounts.length - 1` guard);
+# extra entries are consumed by the frame and
+# ignored. Each mount entry is an {"aim_x",
+# "aim_y", "shoot", "rotate"} dict. First function
+# in the file, in Java order (288 before 309
+# readMounts).
+static func source_type_io_read_mounts_array_state(length: int, mounts: Array, entries: Array) -> Dictionary:
+	var result: Array = mounts.duplicate(true)
+	for i in range(mini(length, result.size())):
+		var entry: Dictionary = entries[i]
+		result[i]["aim_x"] = entry.get("aim_x")
+		result[i]["aim_y"] = entry.get("aim_y")
+		result[i]["shoot"] = (int(entry.get("state")) & 1) != 0
+		result[i]["rotate"] = (int(entry.get("state")) & 2) != 0
+	return {"mounts": result}
+
+# TypeIO.readMounts(Reads) (TypeIO.java:309-313):
+#     public static WeaponMount[] readMounts(Reads read){
+#         read.skip(read.b() * (1 + 4 + 4));
+#
+#         return noMounts;
+#     }
+# Frame: the frame supplies the already-read byte
+# length; the Java skip consumes length * 9 bytes
+# (1 state byte + 4 + 4 aim floats per mount) and
+# the result is always the empty noMounts array --
+# the skipped bytes are never decoded.
+static func source_type_io_read_mounts_state(length: int) -> Dictionary:
+	return {"mounts": []}
+
+# TypeIO.readAbilities(Reads, Ability[]) (TypeIO.java:315-330):
+#     public static Ability[] readAbilities(Reads read, Ability[] abilities){
+#         byte len = read.b();
+#
+#         if(len != abilities.length){
+#             abilities = new Ability[len];
+#             for(int i = 0; i < len; i++) abilities[i] = new EmptyDataAbility();
+#         }
+#
+#         for(int i = 0; i < len; i++){
+#             float data = read.f();
+#             if(abilities.length > i){
+#                 abilities[i].data = data;
+#             }
+#         }
+#         return abilities;
+#     }
+# Frame: the frame supplies the already-read byte
+# length, the precomputed ability array (each entry
+# a {"kind", "data"} dict) and the already-read
+# data floats -- there is no stream in GD. When the
+# length differs from the array size the result is
+# a fresh array of EmptyDataAbility entries;
+# otherwise the existing entries keep their kind
+# and only their data is overwritten. The
+# `abilities.length > i` guard is dead in Java
+# (after the realloc the length always equals len)
+# and is not needed in GD.
+static func source_type_io_read_abilities_array_state(length: int, abilities: Array, data_values: Array) -> Dictionary:
+	var result: Array = []
+	if length != abilities.size():
+		for i in range(length):
+			result.append({"kind": "EmptyDataAbility", "data": data_values[i]})
+	else:
+		result = abilities.duplicate(true)
+		for i in range(length):
+			result[i]["data"] = data_values[i]
+	return {"abilities": result}
+
+# TypeIO.readAbilities(Reads) (TypeIO.java:341-344):
+#     public static Ability[] readAbilities(Reads read){
+#         read.skip(read.b());
+#         return noAbilities;
+#     }
+# Frame: the frame supplies the already-read byte
+# length (the number of bytes the Java skip
+# consumes) and the result is always the empty
+# noAbilities array -- the skipped bytes are never
+# decoded. The single-arg overload; the array
+# overload above is readAbilities_array.
+static func source_type_io_read_abilities_state(length: int) -> Dictionary:
+	return {"abilities": []}
+
 # TypeIO.readCommand(Reads) (TypeIO.java:417-420):
 #     public static @Nullable UnitCommand readCommand(Reads read){
 #         int val = read.ub();
@@ -64,6 +170,85 @@ static func source_type_io_read_stance_state(value: int, stance_names: Array) ->
 # block" and the result is null.
 static func source_type_io_read_block_state(id: int, block_name: Variant) -> Dictionary:
 	return {"block": null if id == -1 else block_name}
+
+# TypeIO.readClientPlans(Reads) (TypeIO.java:621-641):
+#     public static ClientBuildPlans readClientPlans(Reads read){
+#         short amount = read.s();
+#
+#         if(amount == 0) return null;
+#         if(amount > maxPlayerPreviewPlans) throw new RuntimeException("Too many plans: " + amount);
+#
+#         var result = new ClientBuildPlans();
+#         result.ensureCapacity(Math.min(amount, maxPlayerPreviewPlans));
+#         for(int i = 0; i < amount; i++){
+#             int x = read.us();
+#             int y = read.us();
+#             Block block = Vars.content.block(read.us());
+#             if(block == null) throw new ArcRuntimeException("Invalid block ID in block plans! Client is likely using an incorrectly configured mod.");
+#             int rotation = (block.rotate ? read.b() : 0);
+#             Object config = readClientPlanConfig(read);
+#             BuildPlan plan = new BuildPlan(x, y, rotation, block, config);
+#             result.add(plan);
+#         }
+#
+#         return result;
+#     }
+# Frame: the frame supplies the already-read short
+# amount, the maxPlayerPreviewPlans cap (Vars.java:107,
+# 1000) and the fully decoded plan array the loop
+# would have built, already read -- there is no
+# stream in GD. Each entry is an {"x", "y", "block",
+# "rotation", "config"} dict; the block name and the
+# config value are the frame-resolved callee results
+# (content.block and readClientPlanConfig, the latter
+# ported in this same slice). The two Java throws are
+# error envelopes, not throws (GD has no Java throw):
+# amount 0 returns null plans with a null error, too
+# many plans and a null block in any entry return null
+# plans with the Java message. A negative amount
+# returns the frame plans as-is (Java builds an empty
+# list and returns it).
+static func source_type_io_read_client_plans_state(amount: int, max_player_preview_plans: int, plans: Array) -> Dictionary:
+	if amount == 0:
+		return {"plans": null, "error": null}
+	if amount > max_player_preview_plans:
+		return {"plans": null, "error": "Too many plans: " + str(amount)}
+	for plan in plans:
+		if plan.get("block") == null:
+			return {"plans": null, "error": "Invalid block ID in block plans! Client is likely using an incorrectly configured mod."}
+	return {"plans": plans, "error": null}
+
+# TypeIO.readClientPlanConfig(Reads) (TypeIO.java:643-655):
+#     static @Nullable Object readClientPlanConfig(Reads read){
+#         byte type = read.b();
+#         return switch(type){
+#             case 0 -> null;
+#             case 1 -> read.i();
+#             case 2 -> read.l();
+#             case 3 -> read.f();
+#             case 5 -> content.getByID(ContentType.all[read.b()], read.s());
+#             case 10 -> read.bool();
+#             case 11 -> read.d();
+#             default -> throw new IllegalArgumentException("Unknown plan config object type: " + type);
+#         };
+#     }
+# Frame: the frame supplies the already-read type
+# byte and the precomputed resolved value for that
+# branch (the nested readXxx calls and the
+# content.getByID callee are NOT ported); type 0
+# carries no value and the result is null. There
+# is no case 4 -- it falls to the default throw,
+# which is an error envelope here, not a throw (GD
+# has no Java throw). The value is a Variant: int
+# (case 1), long-as-int (case 2, GD int is 64-bit),
+# float (case 3), content name (case 5), bool
+# (case 10) or double-as-float (case 11).
+static func source_type_io_read_client_plan_config_state(type: int, value: Variant) -> Dictionary:
+	match type:
+		0, 1, 2, 3, 5, 10, 11:
+			return {"config": null if type == 0 else value, "error": null}
+		_:
+			return {"config": null, "error": "Unknown plan config object type: " + str(type)}
 
 # TypeIO.validClientPlanConfig(Object) (TypeIO.java:658-660):
 #     static boolean validClientPlanConfig(Object o){
