@@ -314,6 +314,23 @@ static func source_net_get_packet_class_id_state(packet_class: String, id: int) 
 		byte_id -= 256
 	return {"packet_class_id": byte_id}
 
+# Net.getPacketId(Packet) (N2651, Net.java:72-76):
+#     public static byte getPacketId(Packet packet){
+#         int id = packetToId.get(packet.getClass(), -1);
+#         if(id == -1) throw new ArcRuntimeException("Unknown packet type: " + packet.getClass());
+#         return (byte)id;
+#     }
+# Frame: the packet class name and the packetToId
+# map are precomputed; GD returns the mapped id,
+# or -1 when unknown (the Java throw is NOT
+# modeled -- the caller checks the -1 sentinel).
+# Tenth of the thirteen N2651 bundled methods
+# (Net.java:72), between getPacketClassId
+# (Net.java:68) and newPacket (Net.java:78) in
+# Java order. NOT getPacketClassId (N2614).
+static func source_net_get_packet_id_state(packet_class_name: String, packet_to_id: Dictionary) -> Dictionary:
+	return {"packet_id": packet_to_id.get(packet_class_name, -1)}
+
 # Net.newPacket(byte) (Net.java:78-79):
 #     public static <T extends Packet> T newPacket(byte id){
 #         return ((Prov<T>)packetProvs.get(id & 0xff)).get();
@@ -349,3 +366,60 @@ static func source_net_active_state(active: bool) -> Dictionary:
 # both fields already read.
 static func source_net_server_state(server: bool, active: bool) -> Dictionary:
 	return {"server": server and active}
+
+# SteamAdmin.isBanned(String) (N2651, SteamAdmin.java:65-69):
+#     public static boolean isBanned(String id){
+#         //bans are ignored with private lobbies
+#         if(!id.startsWith("steam:") || !Core.settings.getBool("steampublichost2")) return false;
+#         return data.bans.contains(id.substring("steam:".length()));
+#     }
+# Frame: the id, the steampublichost2 setting and
+# the ban set are precomputed (the live
+# SteamAdminData is NOT read in GD); GD only checks
+# the prefix, the setting and the set membership.
+# Thirteenth of the thirteen N2651 bundled methods
+# (SteamAdmin.java:65), a new SteamAdmin cluster at
+# the end of this file, before isAdmin (SteamAdmin.java:71)
+# in Java order.
+static func source_steam_admin_is_banned_state(id: String, steampublichost2: bool, bans: Array) -> Dictionary:
+	if not id.begins_with("steam:") or not steampublichost2:
+		return {"is_banned": false}
+	return {"is_banned": bans.has(id.substr(6))}
+
+# SteamAdmin.isAdmin(String) (N2651, SteamAdmin.java:71-74):
+#     public static boolean isAdmin(String id){
+#         if(!id.startsWith("steam:")) return false;
+#         return data.admins.contains(id.substring("steam:".length()));
+#     }
+# Frame: the id and the admin set are precomputed
+# (the live SteamAdminData is NOT read in GD); GD
+# only checks the prefix and the set membership.
+# Twelfth of the thirteen N2651 bundled methods
+# (SteamAdmin.java:71), after isBanned
+# (SteamAdmin.java:65) in Java order.
+static func source_steam_admin_is_admin_state(id: String, admins: Array) -> Dictionary:
+	return {"is_admin": id.begins_with("steam:") and admins.has(id.substr(6))}
+
+# NetworkIO.readString(ByteBuffer) (N2655, NetworkIO.java:223-228):
+#     private static String readString(ByteBuffer buffer){
+#         short length = (short)(buffer.get() & 0xff);
+#         byte[] bytes = new byte[length];
+#         buffer.get(bytes);
+#         return new String(bytes, charset);
+#     }
+# Frame: the GD function receives the already-read
+# unsigned-byte length (0..255) and the length bytes
+# the ByteBuffer would have produced, already read --
+# there is no stream in GD. The bytes decode as UTF-8
+# (Vars.charset is UTF-8, Vars.java:75). Same shape as
+# TypeIO.readString(ByteBuffer) (N2652) but different
+# length semantics (unsigned byte vs short) and a
+# different class/file -- NOT a twin (the decl+return
+# pair is 0-hit: private + param name `buffer` vs
+# public + `read`). First NetworkIO function in the net
+# home (SourceNetState.gd holds no other NetworkIO
+# function yet), so it sits after the last SteamAdmin
+# function (isAdmin) at the end of the file. First of
+# the four N2655 bundled methods (NetworkIO.java:223).
+static func source_network_io_read_string_state(length: int, bytes: PackedByteArray) -> Dictionary:
+	return {"string": bytes.get_string_from_utf8()}

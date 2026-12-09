@@ -218459,6 +218459,2182 @@
       ],
       "runtime_proof": "/root/C08TypeIOReadWeatherProof"
     },
+    "source_item_is_on_planet_state_input.super_is_on_planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_is_on_planet_state",
+      "godot_symbol": "source_item_is_on_planet_state_input.super_is_on_planet",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.isOnPlanet(Planet)",
+      "java_expr": "        return super.isOnPlanet(planet) && !hidden;",
+      "rule": "The super call result (UnlockableContent.isOnPlanet, ported N2605), precomputed.",
+      "tests": [
+        "test_c08_item_is_on_planet_registration",
+        "test_all_c08_item_is_on_planet_input_evidence_is_exact",
+        "test_item_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_item_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08ItemIsOnPlanetProof"
+    },
+    "source_item_is_on_planet_state_input.hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_is_on_planet_state",
+      "godot_symbol": "source_item_is_on_planet_state_input.hidden",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.isOnPlanet(Planet)",
+      "java_expr": "        return super.isOnPlanet(planet) && !hidden;",
+      "rule": "The `hidden` field (Item.java:49, default false), precomputed.",
+      "tests": [
+        "test_c08_item_is_on_planet_registration",
+        "test_all_c08_item_is_on_planet_input_evidence_is_exact",
+        "test_item_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_item_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08ItemIsOnPlanetProof"
+    },
+    "source_item_is_on_planet_state_result.is_on_planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_is_on_planet_state",
+      "godot_symbol": "source_item_is_on_planet_state_result.is_on_planet",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.isOnPlanet(Planet)",
+      "java_expr": "        return super.isOnPlanet(planet) && !hidden;",
+      "rule": "Whether the item appears on the planet (Item.java:63): super result AND NOT hidden.",
+      "tests": [
+        "test_c08_item_is_on_planet_registration",
+        "test_all_c08_item_is_on_planet_input_evidence_is_exact",
+        "test_item_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_item_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08ItemIsOnPlanetProof"
+    },
+    "source_map_locales_current_locale_state_input.locale_setting": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state",
+      "godot_symbol": "source_map_locales_current_locale_state_input.locale_setting",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.currentLocale()",
+      "java_expr": "        String locale = settings.getString(\"locale\");",
+      "rule": "The `settings.getString(\"locale\")` value (MapLocales.java:98), precomputed; \"default\" means unset.",
+      "tests": [
+        "test_c08_map_locales_current_locale_registration",
+        "test_all_c08_map_locales_current_locale_input_evidence_is_exact",
+        "test_map_locales_current_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_current_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesCurrentLocaleProof"
+    },
+    "source_map_locales_current_locale_state_input.default_language": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state",
+      "godot_symbol": "source_map_locales_current_locale_state_input.default_language",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.currentLocale()",
+      "java_expr": "            locale = Locale.getDefault().getLanguage();",
+      "rule": "The `Locale.getDefault().getLanguage()` value (MapLocales.java:100), precomputed; no live Locale access in GD.",
+      "tests": [
+        "test_c08_map_locales_current_locale_registration",
+        "test_all_c08_map_locales_current_locale_input_evidence_is_exact",
+        "test_map_locales_current_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_current_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesCurrentLocaleProof"
+    },
+    "source_map_locales_current_locale_state_result.locale": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state",
+      "godot_symbol": "source_map_locales_current_locale_state_result.locale",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.currentLocale()",
+      "java_expr": "        return locale;",
+      "rule": "The current locale (MapLocales.java:102): the setting, or the default language when the setting is \"default\".",
+      "tests": [
+        "test_c08_map_locales_current_locale_registration",
+        "test_all_c08_map_locales_current_locale_input_evidence_is_exact",
+        "test_map_locales_current_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_current_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesCurrentLocaleProof"
+    },
+    "source_maps_shuffle_mode_valid_state_input.mode_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_shuffle_mode_valid_state",
+      "godot_symbol": "source_maps_shuffle_mode_valid_state_input.mode_name",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.ShuffleMode.valid(Gamemode, Map)",
+      "java_expr": "            if(mode == Gamemode.survival || mode == Gamemode.attack || mode == Gamemode.sandbox) return !pvp;",
+      "rule": "The Gamemode enum name (Maps.java:515-517), precomputed; GD compares names, not live enum values.",
+      "tests": [
+        "test_c08_maps_shuffle_mode_valid_registration",
+        "test_all_c08_maps_shuffle_mode_valid_input_evidence_is_exact",
+        "test_maps_shuffle_mode_valid_state",
+        "test_reference_graph_and_actual_c08_maps_shuffle_mode_valid"
+      ],
+      "runtime_proof": "/root/C08MapsShuffleModeValidProof"
+    },
+    "source_maps_shuffle_mode_valid_state_input.map_custom": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_shuffle_mode_valid_state",
+      "godot_symbol": "source_maps_shuffle_mode_valid_state_input.map_custom",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.ShuffleMode.valid(Gamemode, Map)",
+      "java_expr": "            boolean pvp = !map.custom && Structs.contains(pvpMaps, map.file.nameWithoutExtension());",
+      "rule": "The `map.custom` field (Maps.java:514), precomputed.",
+      "tests": [
+        "test_c08_maps_shuffle_mode_valid_registration",
+        "test_all_c08_maps_shuffle_mode_valid_input_evidence_is_exact",
+        "test_maps_shuffle_mode_valid_state",
+        "test_reference_graph_and_actual_c08_maps_shuffle_mode_valid"
+      ],
+      "runtime_proof": "/root/C08MapsShuffleModeValidProof"
+    },
+    "source_maps_shuffle_mode_valid_state_input.map_file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_shuffle_mode_valid_state",
+      "godot_symbol": "source_maps_shuffle_mode_valid_state_input.map_file_name",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.ShuffleMode.valid(Gamemode, Map)",
+      "java_expr": "            boolean pvp = !map.custom && Structs.contains(pvpMaps, map.file.nameWithoutExtension());",
+      "rule": "The `map.file.nameWithoutExtension()` value (Maps.java:514), precomputed.",
+      "tests": [
+        "test_c08_maps_shuffle_mode_valid_registration",
+        "test_all_c08_maps_shuffle_mode_valid_input_evidence_is_exact",
+        "test_maps_shuffle_mode_valid_state",
+        "test_reference_graph_and_actual_c08_maps_shuffle_mode_valid"
+      ],
+      "runtime_proof": "/root/C08MapsShuffleModeValidProof"
+    },
+    "source_maps_shuffle_mode_valid_state_input.pvp_maps": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_shuffle_mode_valid_state",
+      "godot_symbol": "source_maps_shuffle_mode_valid_state_input.pvp_maps",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.ShuffleMode.valid(Gamemode, Map)",
+      "java_expr": "            boolean pvp = !map.custom && Structs.contains(pvpMaps, map.file.nameWithoutExtension());",
+      "rule": "The `pvpMaps` name list (Maps.java:514), precomputed as an Array of Strings.",
+      "tests": [
+        "test_c08_maps_shuffle_mode_valid_registration",
+        "test_all_c08_maps_shuffle_mode_valid_input_evidence_is_exact",
+        "test_maps_shuffle_mode_valid_state",
+        "test_reference_graph_and_actual_c08_maps_shuffle_mode_valid"
+      ],
+      "runtime_proof": "/root/C08MapsShuffleModeValidProof"
+    },
+    "source_maps_shuffle_mode_valid_state_result.valid": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_shuffle_mode_valid_state",
+      "godot_symbol": "source_maps_shuffle_mode_valid_state_result.valid",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.ShuffleMode.valid(Gamemode, Map)",
+      "java_expr": "            if(mode == Gamemode.pvp) return map.custom || pvp;",
+      "rule": "Whether the map is valid for the mode (Maps.java:513-518): survival/attack/sandbox accept non-pvp maps, pvp accepts custom or pvp maps, any other mode accepts everything.",
+      "tests": [
+        "test_c08_maps_shuffle_mode_valid_registration",
+        "test_all_c08_maps_shuffle_mode_valid_input_evidence_is_exact",
+        "test_maps_shuffle_mode_valid_state",
+        "test_reference_graph_and_actual_c08_maps_shuffle_mode_valid"
+      ],
+      "runtime_proof": "/root/C08MapsShuffleModeValidProof"
+    },
+    "source_map_extra_tags_state_input.attack_valid": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_extra_tags_state",
+      "godot_symbol": "source_map_extra_tags_state_input.attack_valid",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.extraTags()",
+      "java_expr": "        Gamemode mode = Gamemode.attack.valid(this) ? Gamemode.attack : Gamemode.survival;",
+      "rule": "The `Gamemode.attack.valid(this)` result (Map.java:221), precomputed; the Gamemode validator lambda is NOT ported.",
+      "tests": [
+        "test_c08_map_extra_tags_registration",
+        "test_all_c08_map_extra_tags_input_evidence_is_exact",
+        "test_map_extra_tags_state",
+        "test_reference_graph_and_actual_c08_map_extra_tags"
+      ],
+      "runtime_proof": "/root/C08MapExtraTagsProof"
+    },
+    "source_map_extra_tags_state_result.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_extra_tags_state",
+      "godot_symbol": "source_map_extra_tags_state_result.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.extraTags()",
+      "java_expr": "        return Seq.with(mode.name());",
+      "rule": "The extra tags (Map.java:222): [\"attack\"] when attack is valid on this map, else [\"survival\"].",
+      "tests": [
+        "test_c08_map_extra_tags_registration",
+        "test_all_c08_map_extra_tags_input_evidence_is_exact",
+        "test_map_extra_tags_state",
+        "test_reference_graph_and_actual_c08_map_extra_tags"
+      ],
+      "runtime_proof": "/root/C08MapExtraTagsProof"
+    },
+    "source_maps_by_name_state_input.map_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_by_name_state",
+      "godot_symbol": "source_maps_by_name_state_input.map_name",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.byName(String)",
+      "java_expr": "        return maps.find(m -> m.name().equals(name));",
+      "rule": "The name to look up (Maps.java:106).",
+      "tests": [
+        "test_c08_maps_by_name_registration",
+        "test_all_c08_maps_by_name_input_evidence_is_exact",
+        "test_maps_by_name_state",
+        "test_reference_graph_and_actual_c08_maps_by_name"
+      ],
+      "runtime_proof": "/root/C08MapsByNameProof"
+    },
+    "source_maps_by_name_state_input.maps": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_by_name_state",
+      "godot_symbol": "source_maps_by_name_state_input.maps",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.byName(String)",
+      "java_expr": "        return maps.find(m -> m.name().equals(name));",
+      "rule": "The precomputed map list (Maps.java:106): an Array of Dictionaries with a \"name\" key each; the live `all()` list is NOT read in GD.",
+      "tests": [
+        "test_c08_maps_by_name_registration",
+        "test_all_c08_maps_by_name_input_evidence_is_exact",
+        "test_maps_by_name_state",
+        "test_reference_graph_and_actual_c08_maps_by_name"
+      ],
+      "runtime_proof": "/root/C08MapsByNameProof"
+    },
+    "source_maps_by_name_state_result.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_by_name_state",
+      "godot_symbol": "source_maps_by_name_state_result.map",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.byName(String)",
+      "java_expr": "        return maps.find(m -> m.name().equals(name));",
+      "rule": "The first map whose name equals the lookup (Maps.java:106), as its entry Dictionary, or null when no map matches.",
+      "tests": [
+        "test_c08_maps_by_name_registration",
+        "test_all_c08_maps_by_name_input_evidence_is_exact",
+        "test_maps_by_name_state",
+        "test_reference_graph_and_actual_c08_maps_by_name"
+      ],
+      "runtime_proof": "/root/C08MapsByNameProof"
+    },
+    "source_mods_get_page_state_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_get_page_state",
+      "godot_symbol": "source_mods_get_page_state_input.path",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.getPage(Fi)",
+      "java_expr": "        String path = file.path();",
+      "rule": "The `file.path()` value (Mods.java:435), precomputed.",
+      "tests": [
+        "test_c08_mods_get_page_registration",
+        "test_all_c08_mods_get_page_input_evidence_is_exact",
+        "test_mods_get_page_state",
+        "test_reference_graph_and_actual_c08_mods_get_page"
+      ],
+      "runtime_proof": "/root/C08ModsGetPageProof"
+    },
+    "source_mods_get_page_state_result.page": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_get_page_state",
+      "godot_symbol": "source_mods_get_page_state_result.page",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.getPage(Fi)",
+      "java_expr": "            path.contains(\"sprites/blocks/environment\") || path.contains(\"sprites-override/blocks/environment\") ? PageType.environment :",
+      "rule": "The PageType name (Mods.java:436-440): \"environment\", \"rubble\", \"ui\" or \"main\", in that priority order.",
+      "tests": [
+        "test_c08_mods_get_page_registration",
+        "test_all_c08_mods_get_page_input_evidence_is_exact",
+        "test_mods_get_page_state",
+        "test_reference_graph_and_actual_c08_mods_get_page"
+      ],
+      "runtime_proof": "/root/C08ModsGetPageProof"
+    },
+    "source_scripts_get_error_state_input.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_get_error_state",
+      "godot_symbol": "source_scripts_get_error_state_input.message",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.getError(Throwable, boolean)",
+      "java_expr": "        return t.getClass().getSimpleName() + (t.getMessage() == null ? \"\" : \": \" + t.getMessage());",
+      "rule": "The `t.getMessage()` value (Scripts.java:69), precomputed; null when the exception has no message.",
+      "tests": [
+        "test_c08_scripts_get_error_registration",
+        "test_all_c08_scripts_get_error_input_evidence_is_exact",
+        "test_scripts_get_error_state",
+        "test_reference_graph_and_actual_c08_scripts_get_error"
+      ],
+      "runtime_proof": "/root/C08ScriptsGetErrorProof"
+    },
+    "source_scripts_get_error_state_input.log": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_get_error_state",
+      "godot_symbol": "source_scripts_get_error_state_input.log",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.getError(Throwable, boolean)",
+      "java_expr": "        if(log) Log.err(t);",
+      "rule": "The `log` flag (Scripts.java:68), carried for frame fidelity; the Log.err side effect is NOT modeled.",
+      "tests": [
+        "test_c08_scripts_get_error_registration",
+        "test_all_c08_scripts_get_error_input_evidence_is_exact",
+        "test_scripts_get_error_state",
+        "test_reference_graph_and_actual_c08_scripts_get_error"
+      ],
+      "runtime_proof": "/root/C08ScriptsGetErrorProof"
+    },
+    "source_scripts_get_error_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_get_error_state",
+      "godot_symbol": "source_scripts_get_error_state_result.error",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.getError(Throwable, boolean)",
+      "java_expr": "        return t.getClass().getSimpleName() + (t.getMessage() == null ? \"\" : \": \" + t.getMessage());",
+      "rule": "The error string (Scripts.java:69): class simple name, plus \": \" + message when the message is not null.",
+      "tests": [
+        "test_c08_scripts_get_error_registration",
+        "test_all_c08_scripts_get_error_input_evidence_is_exact",
+        "test_scripts_get_error_state",
+        "test_reference_graph_and_actual_c08_scripts_get_error"
+      ],
+      "runtime_proof": "/root/C08ScriptsGetErrorProof"
+    },
+    "source_data_patcher_check_field_state_input.field_has_no_patch": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_check_field_state",
+      "godot_symbol": "source_data_patcher_check_field_state_input.field_has_no_patch",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.checkField(Field)",
+      "java_expr": "        if(field.isAnnotationPresent(NoPatch.class) || field.getDeclaringClass().isAnnotationPresent(NoPatch.class)){",
+      "rule": "Whether `field.isAnnotationPresent(NoPatch.class)` (DataPatcher.java:746), precomputed.",
+      "tests": [
+        "test_c08_data_patcher_check_field_registration",
+        "test_all_c08_data_patcher_check_field_input_evidence_is_exact",
+        "test_data_patcher_check_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_check_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCheckFieldProof"
+    },
+    "source_data_patcher_check_field_state_input.declaring_class_has_no_patch": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_check_field_state",
+      "godot_symbol": "source_data_patcher_check_field_state_input.declaring_class_has_no_patch",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.checkField(Field)",
+      "java_expr": "        if(field.isAnnotationPresent(NoPatch.class) || field.getDeclaringClass().isAnnotationPresent(NoPatch.class)){",
+      "rule": "Whether `field.getDeclaringClass().isAnnotationPresent(NoPatch.class)` (DataPatcher.java:746), precomputed.",
+      "tests": [
+        "test_c08_data_patcher_check_field_registration",
+        "test_all_c08_data_patcher_check_field_input_evidence_is_exact",
+        "test_data_patcher_check_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_check_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCheckFieldProof"
+    },
+    "source_data_patcher_check_field_state_result.cannot_edit": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_check_field_state",
+      "godot_symbol": "source_data_patcher_check_field_state_result.cannot_edit",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.checkField(Field)",
+      "java_expr": "            return true;",
+      "rule": "Whether the field cannot be edited (DataPatcher.java:746-750): true when the field or its declaring class carries @NoPatch, else false.",
+      "tests": [
+        "test_c08_data_patcher_check_field_registration",
+        "test_all_c08_data_patcher_check_field_input_evidence_is_exact",
+        "test_data_patcher_check_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_check_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCheckFieldProof"
+    },
+    "source_data_asset_cache_get_state_input.sha_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_get_state",
+      "godot_symbol": "source_data_asset_cache_get_state_input.sha_hash",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.get(String)",
+      "java_expr": "        if(shaHash == null) return null;",
+      "rule": "The hash to look up (DataAssetCache.java:43); null means \"no file\".",
+      "tests": [
+        "test_c08_data_asset_cache_get_registration",
+        "test_all_c08_data_asset_cache_get_input_evidence_is_exact",
+        "test_data_asset_cache_get_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_get"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheGetProof"
+    },
+    "source_data_asset_cache_get_state_input.file_by_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_get_state",
+      "godot_symbol": "source_data_asset_cache_get_state_input.file_by_hash",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.get(String)",
+      "java_expr": "        return hashToFile.get(shaHash);",
+      "rule": "The `hashToFile` map (DataAssetCache.java:44), precomputed as a Dictionary from hash String to file path String.",
+      "tests": [
+        "test_c08_data_asset_cache_get_registration",
+        "test_all_c08_data_asset_cache_get_input_evidence_is_exact",
+        "test_data_asset_cache_get_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_get"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheGetProof"
+    },
+    "source_data_asset_cache_get_state_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_get_state",
+      "godot_symbol": "source_data_asset_cache_get_state_result.file",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.get(String)",
+      "java_expr": "        return hashToFile.get(shaHash);",
+      "rule": "The cached file path (DataAssetCache.java:44), or null when the hash is null or absent from the map.",
+      "tests": [
+        "test_c08_data_asset_cache_get_registration",
+        "test_all_c08_data_asset_cache_get_input_evidence_is_exact",
+        "test_data_asset_cache_get_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_get"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheGetProof"
+    },
+    "source_net_get_packet_id_state_input.packet_class_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_get_packet_id_state",
+      "godot_symbol": "source_net_get_packet_id_state_input.packet_class_name",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.getPacketId(Packet)",
+      "java_expr": "        int id = packetToId.get(packet.getClass(), -1);",
+      "rule": "The `packet.getClass()` simple name (Net.java:73), precomputed.",
+      "tests": [
+        "test_c08_net_get_packet_id_registration",
+        "test_all_c08_net_get_packet_id_input_evidence_is_exact",
+        "test_net_get_packet_id_state",
+        "test_reference_graph_and_actual_c08_net_get_packet_id"
+      ],
+      "runtime_proof": "/root/C08NetGetPacketIdProof"
+    },
+    "source_net_get_packet_id_state_input.packet_to_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_get_packet_id_state",
+      "godot_symbol": "source_net_get_packet_id_state_input.packet_to_id",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.getPacketId(Packet)",
+      "java_expr": "        int id = packetToId.get(packet.getClass(), -1);",
+      "rule": "The `packetToId` map (Net.java:73), precomputed as a Dictionary from packet class name to byte id.",
+      "tests": [
+        "test_c08_net_get_packet_id_registration",
+        "test_all_c08_net_get_packet_id_input_evidence_is_exact",
+        "test_net_get_packet_id_state",
+        "test_reference_graph_and_actual_c08_net_get_packet_id"
+      ],
+      "runtime_proof": "/root/C08NetGetPacketIdProof"
+    },
+    "source_net_get_packet_id_state_result.packet_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_get_packet_id_state",
+      "godot_symbol": "source_net_get_packet_id_state_result.packet_id",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.getPacketId(Packet)",
+      "java_expr": "        return (byte)id;",
+      "rule": "The packet id byte (Net.java:76) as an int; -1 when the packet class is unknown (Java throws ArcRuntimeException there -- GD returns the -1 sentinel instead, see DEFERRED).",
+      "tests": [
+        "test_c08_net_get_packet_id_registration",
+        "test_all_c08_net_get_packet_id_input_evidence_is_exact",
+        "test_net_get_packet_id_state",
+        "test_reference_graph_and_actual_c08_net_get_packet_id"
+      ],
+      "runtime_proof": "/root/C08NetGetPacketIdProof"
+    },
+    "source_data_asset_is_cached_state_input.override_cache_file_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_is_cached_state",
+      "godot_symbol": "source_data_asset_is_cached_state_input.override_cache_file_present",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.isCached()",
+      "java_expr": "        return overrideCacheFile != null || (stringHash != null && Vars.assetCache.has(stringHash));",
+      "rule": "Whether `overrideCacheFile != null` (DataAsset.java:58), precomputed.",
+      "tests": [
+        "test_c08_data_asset_is_cached_registration",
+        "test_all_c08_data_asset_is_cached_input_evidence_is_exact",
+        "test_data_asset_is_cached_state",
+        "test_reference_graph_and_actual_c08_data_asset_is_cached"
+      ],
+      "runtime_proof": "/root/C08DataAssetIsCachedProof"
+    },
+    "source_data_asset_is_cached_state_input.string_hash_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_is_cached_state",
+      "godot_symbol": "source_data_asset_is_cached_state_input.string_hash_present",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.isCached()",
+      "java_expr": "        return overrideCacheFile != null || (stringHash != null && Vars.assetCache.has(stringHash));",
+      "rule": "Whether `stringHash != null` (DataAsset.java:58), precomputed.",
+      "tests": [
+        "test_c08_data_asset_is_cached_registration",
+        "test_all_c08_data_asset_is_cached_input_evidence_is_exact",
+        "test_data_asset_is_cached_state",
+        "test_reference_graph_and_actual_c08_data_asset_is_cached"
+      ],
+      "runtime_proof": "/root/C08DataAssetIsCachedProof"
+    },
+    "source_data_asset_is_cached_state_input.asset_cache_has_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_is_cached_state",
+      "godot_symbol": "source_data_asset_is_cached_state_input.asset_cache_has_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.isCached()",
+      "java_expr": "        return overrideCacheFile != null || (stringHash != null && Vars.assetCache.has(stringHash));",
+      "rule": "Whether `Vars.assetCache.has(stringHash)` (DataAsset.java:58), precomputed; the live asset cache is NOT read in GD.",
+      "tests": [
+        "test_c08_data_asset_is_cached_registration",
+        "test_all_c08_data_asset_is_cached_input_evidence_is_exact",
+        "test_data_asset_is_cached_state",
+        "test_reference_graph_and_actual_c08_data_asset_is_cached"
+      ],
+      "runtime_proof": "/root/C08DataAssetIsCachedProof"
+    },
+    "source_data_asset_is_cached_state_result.is_cached": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_is_cached_state",
+      "godot_symbol": "source_data_asset_is_cached_state_result.is_cached",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.isCached()",
+      "java_expr": "        return overrideCacheFile != null || (stringHash != null && Vars.assetCache.has(stringHash));",
+      "rule": "Whether the asset is cached (DataAsset.java:58): an override cache file exists, or a string hash exists and the asset cache has it.",
+      "tests": [
+        "test_c08_data_asset_is_cached_registration",
+        "test_all_c08_data_asset_is_cached_input_evidence_is_exact",
+        "test_data_asset_is_cached_state",
+        "test_reference_graph_and_actual_c08_data_asset_is_cached"
+      ],
+      "runtime_proof": "/root/C08DataAssetIsCachedProof"
+    },
+    "source_steam_admin_is_admin_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_is_admin_state",
+      "godot_symbol": "source_steam_admin_is_admin_state_input.id",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.isAdmin(String)",
+      "java_expr": "        if(!id.startsWith(\"steam:\")) return false;",
+      "rule": "The id to check (SteamAdmin.java:72).",
+      "tests": [
+        "test_c08_steam_admin_is_admin_registration",
+        "test_all_c08_steam_admin_is_admin_input_evidence_is_exact",
+        "test_steam_admin_is_admin_state",
+        "test_reference_graph_and_actual_c08_steam_admin_is_admin"
+      ],
+      "runtime_proof": "/root/C08SteamAdminIsAdminProof"
+    },
+    "source_steam_admin_is_admin_state_input.admins": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_is_admin_state",
+      "godot_symbol": "source_steam_admin_is_admin_state_input.admins",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.isAdmin(String)",
+      "java_expr": "        return data.admins.contains(id.substring(\"steam:\".length()));",
+      "rule": "The `data.admins` set (SteamAdmin.java:73), precomputed as an Array of id suffixes (without the \"steam:\" prefix).",
+      "tests": [
+        "test_c08_steam_admin_is_admin_registration",
+        "test_all_c08_steam_admin_is_admin_input_evidence_is_exact",
+        "test_steam_admin_is_admin_state",
+        "test_reference_graph_and_actual_c08_steam_admin_is_admin"
+      ],
+      "runtime_proof": "/root/C08SteamAdminIsAdminProof"
+    },
+    "source_steam_admin_is_admin_state_result.is_admin": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_is_admin_state",
+      "godot_symbol": "source_steam_admin_is_admin_state_result.is_admin",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.isAdmin(String)",
+      "java_expr": "        return data.admins.contains(id.substring(\"steam:\".length()));",
+      "rule": "Whether the id is a Steam admin (SteamAdmin.java:72-73): the id starts with \"steam:\" and its suffix is in the admin set.",
+      "tests": [
+        "test_c08_steam_admin_is_admin_registration",
+        "test_all_c08_steam_admin_is_admin_input_evidence_is_exact",
+        "test_steam_admin_is_admin_state",
+        "test_reference_graph_and_actual_c08_steam_admin_is_admin"
+      ],
+      "runtime_proof": "/root/C08SteamAdminIsAdminProof"
+    },
+    "source_steam_admin_is_banned_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_is_banned_state",
+      "godot_symbol": "source_steam_admin_is_banned_state_input.id",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.isBanned(String)",
+      "java_expr": "        if(!id.startsWith(\"steam:\") || !Core.settings.getBool(\"steampublichost2\")) return false;",
+      "rule": "The id to check (SteamAdmin.java:67).",
+      "tests": [
+        "test_c08_steam_admin_is_banned_registration",
+        "test_all_c08_steam_admin_is_banned_input_evidence_is_exact",
+        "test_steam_admin_is_banned_state",
+        "test_reference_graph_and_actual_c08_steam_admin_is_banned"
+      ],
+      "runtime_proof": "/root/C08SteamAdminIsBannedProof"
+    },
+    "source_steam_admin_is_banned_state_input.steampublichost2": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_is_banned_state",
+      "godot_symbol": "source_steam_admin_is_banned_state_input.steampublichost2",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.isBanned(String)",
+      "java_expr": "        if(!id.startsWith(\"steam:\") || !Core.settings.getBool(\"steampublichost2\")) return false;",
+      "rule": "The `Core.settings.getBool(\"steampublichost2\")` value (SteamAdmin.java:67), precomputed; false means a private lobby, where bans are ignored.",
+      "tests": [
+        "test_c08_steam_admin_is_banned_registration",
+        "test_all_c08_steam_admin_is_banned_input_evidence_is_exact",
+        "test_steam_admin_is_banned_state",
+        "test_reference_graph_and_actual_c08_steam_admin_is_banned"
+      ],
+      "runtime_proof": "/root/C08SteamAdminIsBannedProof"
+    },
+    "source_steam_admin_is_banned_state_input.bans": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_is_banned_state",
+      "godot_symbol": "source_steam_admin_is_banned_state_input.bans",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.isBanned(String)",
+      "java_expr": "        return data.bans.contains(id.substring(\"steam:\".length()));",
+      "rule": "The `data.bans` set (SteamAdmin.java:68), precomputed as an Array of id suffixes (without the \"steam:\" prefix).",
+      "tests": [
+        "test_c08_steam_admin_is_banned_registration",
+        "test_all_c08_steam_admin_is_banned_input_evidence_is_exact",
+        "test_steam_admin_is_banned_state",
+        "test_reference_graph_and_actual_c08_steam_admin_is_banned"
+      ],
+      "runtime_proof": "/root/C08SteamAdminIsBannedProof"
+    },
+    "source_steam_admin_is_banned_state_result.is_banned": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_is_banned_state",
+      "godot_symbol": "source_steam_admin_is_banned_state_result.is_banned",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.isBanned(String)",
+      "java_expr": "        return data.bans.contains(id.substring(\"steam:\".length()));",
+      "rule": "Whether the id is banned (SteamAdmin.java:67-68): the id starts with \"steam:\", the lobby is public, and its suffix is in the ban set.",
+      "tests": [
+        "test_c08_steam_admin_is_banned_registration",
+        "test_all_c08_steam_admin_is_banned_input_evidence_is_exact",
+        "test_steam_admin_is_banned_state",
+        "test_reference_graph_and_actual_c08_steam_admin_is_banned"
+      ],
+      "runtime_proof": "/root/C08SteamAdminIsBannedProof"
+    },
+    "source_scripts_get_error_state_input.class_name_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_get_error_state",
+      "godot_symbol": "source_scripts_get_error_state_input.class_name_value",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.getError(Throwable, boolean)",
+      "java_expr": "        return t.getClass().getSimpleName() + (t.getMessage() == null ? \"\" : \": \" + t.getMessage());",
+      "rule": "The `t.getClass().getSimpleName()` value (Scripts.java:69), precomputed. `class_name` is a GDScript keyword, so the frame input is class_name_value (the N2613 precedent).",
+      "tests": [
+        "test_c08_scripts_get_error_registration",
+        "test_all_c08_scripts_get_error_input_evidence_is_exact",
+        "test_scripts_get_error_state",
+        "test_reference_graph_and_actual_c08_scripts_get_error"
+      ],
+      "runtime_proof": "/root/C08ScriptsGetErrorProof"
+    },
+    "source_type_io_read_string_state_input.exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_state",
+      "godot_symbol": "source_type_io_read_string_state_input.exists",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readString(Reads)",
+      "java_expr": "            return read.str();",
+      "rule": "The already-read byte the Reads stream produced (TypeIO.java:1137): nonzero means a string follows.",
+      "tests": [
+        "test_c08_type_io_read_string_registration",
+        "test_all_c08_type_io_read_string_input_evidence_is_exact",
+        "test_type_io_read_string_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringProof"
+    },
+    "source_type_io_read_string_state_input.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_state",
+      "godot_symbol": "source_type_io_read_string_state_input.text",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readString(Reads)",
+      "java_expr": "            return read.str();",
+      "rule": "The string read.str() would return (TypeIO.java:1139); null when exists is 0.",
+      "tests": [
+        "test_c08_type_io_read_string_registration",
+        "test_all_c08_type_io_read_string_input_evidence_is_exact",
+        "test_type_io_read_string_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringProof"
+    },
+    "source_type_io_read_string_state_result.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_state",
+      "godot_symbol": "source_type_io_read_string_state_result.string",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readString(Reads)",
+      "java_expr": "            return read.str();",
+      "rule": "The string (TypeIO.java:1139-1141): null when exists is 0, else the read string.",
+      "tests": [
+        "test_c08_type_io_read_string_registration",
+        "test_all_c08_type_io_read_string_input_evidence_is_exact",
+        "test_type_io_read_string_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringProof"
+    },
+    "source_type_io_read_string_byte_buffer_state_input.slength": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_byte_buffer_state",
+      "godot_symbol": "source_type_io_read_string_byte_buffer_state_input.slength",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readString(ByteBuffer)",
+      "java_expr": "            return new String(bytes, charset);",
+      "rule": "The already-read short the ByteBuffer produced (TypeIO.java:1156): the byte length, -1 for null.",
+      "tests": [
+        "test_c08_type_io_read_string_byte_buffer_registration",
+        "test_all_c08_type_io_read_string_byte_buffer_input_evidence_is_exact",
+        "test_type_io_read_string_byte_buffer_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_byte_buffer"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringByteBufferProof"
+    },
+    "source_type_io_read_string_byte_buffer_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_byte_buffer_state",
+      "godot_symbol": "source_type_io_read_string_byte_buffer_state_input.bytes",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readString(ByteBuffer)",
+      "java_expr": "            return new String(bytes, charset);",
+      "rule": "The slength bytes read.get(bytes) would return (TypeIO.java:1157-1158); empty when slength is -1.",
+      "tests": [
+        "test_c08_type_io_read_string_byte_buffer_registration",
+        "test_all_c08_type_io_read_string_byte_buffer_input_evidence_is_exact",
+        "test_type_io_read_string_byte_buffer_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_byte_buffer"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringByteBufferProof"
+    },
+    "source_type_io_read_string_byte_buffer_state_result.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_byte_buffer_state",
+      "godot_symbol": "source_type_io_read_string_byte_buffer_state_result.string",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readString(ByteBuffer)",
+      "java_expr": "            return new String(bytes, charset);",
+      "rule": "The string (TypeIO.java:1159-1161): null when slength is -1, else the UTF-8 decode of the bytes.",
+      "tests": [
+        "test_c08_type_io_read_string_byte_buffer_registration",
+        "test_all_c08_type_io_read_string_byte_buffer_input_evidence_is_exact",
+        "test_type_io_read_string_byte_buffer_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_byte_buffer"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringByteBufferProof"
+    },
+    "source_type_io_read_bytes_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_bytes_state",
+      "godot_symbol": "source_type_io_read_bytes_state_input.length",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readBytes(Reads)",
+      "java_expr": "        return read.b(new byte[length]);",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:1172): the byte count.",
+      "tests": [
+        "test_c08_type_io_read_bytes_registration",
+        "test_all_c08_type_io_read_bytes_input_evidence_is_exact",
+        "test_type_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_type_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadBytesProof"
+    },
+    "source_type_io_read_bytes_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_bytes_state",
+      "godot_symbol": "source_type_io_read_bytes_state_input.bytes",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readBytes(Reads)",
+      "java_expr": "        return read.b(new byte[length]);",
+      "rule": "The bytes read.b(new byte[length]) would return (TypeIO.java:1173).",
+      "tests": [
+        "test_c08_type_io_read_bytes_registration",
+        "test_all_c08_type_io_read_bytes_input_evidence_is_exact",
+        "test_type_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_type_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadBytesProof"
+    },
+    "source_type_io_read_bytes_state_result.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_bytes_state",
+      "godot_symbol": "source_type_io_read_bytes_state_result.bytes",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readBytes(Reads)",
+      "java_expr": "        return read.b(new byte[length]);",
+      "rule": "The bytes (TypeIO.java:1173).",
+      "tests": [
+        "test_c08_type_io_read_bytes_registration",
+        "test_all_c08_type_io_read_bytes_input_evidence_is_exact",
+        "test_type_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_type_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadBytesProof"
+    },
+    "source_type_io_read_ints_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_ints_state",
+      "godot_symbol": "source_type_io_read_ints_state_input.length",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readInts(Reads)",
+      "java_expr": "        return out;",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:1184): the int count.",
+      "tests": [
+        "test_c08_type_io_read_ints_registration",
+        "test_all_c08_type_io_read_ints_input_evidence_is_exact",
+        "test_type_io_read_ints_state",
+        "test_reference_graph_and_actual_c08_type_io_read_ints"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntsProof"
+    },
+    "source_type_io_read_ints_state_input.ints": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_ints_state",
+      "godot_symbol": "source_type_io_read_ints_state_input.ints",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readInts(Reads)",
+      "java_expr": "        return out;",
+      "rule": "The ints the read.i() loop would produce (TypeIO.java:1185-1188).",
+      "tests": [
+        "test_c08_type_io_read_ints_registration",
+        "test_all_c08_type_io_read_ints_input_evidence_is_exact",
+        "test_type_io_read_ints_state",
+        "test_reference_graph_and_actual_c08_type_io_read_ints"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntsProof"
+    },
+    "source_type_io_read_ints_state_result.ints": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_ints_state",
+      "godot_symbol": "source_type_io_read_ints_state_result.ints",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readInts(Reads)",
+      "java_expr": "        return out;",
+      "rule": "The ints (TypeIO.java:1189).",
+      "tests": [
+        "test_c08_type_io_read_ints_registration",
+        "test_all_c08_type_io_read_ints_input_evidence_is_exact",
+        "test_type_io_read_ints_state",
+        "test_reference_graph_and_actual_c08_type_io_read_ints"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntsProof"
+    },
+    "source_type_io_read_shorts_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_shorts_state",
+      "godot_symbol": "source_type_io_read_shorts_state_input.length",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readShorts(Reads)",
+      "java_expr": "        return out;",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:1200): the short count.",
+      "tests": [
+        "test_c08_type_io_read_shorts_registration",
+        "test_all_c08_type_io_read_shorts_input_evidence_is_exact",
+        "test_type_io_read_shorts_state",
+        "test_reference_graph_and_actual_c08_type_io_read_shorts"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadShortsProof"
+    },
+    "source_type_io_read_shorts_state_input.shorts": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_shorts_state",
+      "godot_symbol": "source_type_io_read_shorts_state_input.shorts",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readShorts(Reads)",
+      "java_expr": "        return out;",
+      "rule": "The shorts the read.s() loop would produce (TypeIO.java:1201-1204).",
+      "tests": [
+        "test_c08_type_io_read_shorts_registration",
+        "test_all_c08_type_io_read_shorts_input_evidence_is_exact",
+        "test_type_io_read_shorts_state",
+        "test_reference_graph_and_actual_c08_type_io_read_shorts"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadShortsProof"
+    },
+    "source_type_io_read_shorts_state_result.shorts": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_shorts_state",
+      "godot_symbol": "source_type_io_read_shorts_state_result.shorts",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readShorts(Reads)",
+      "java_expr": "        return out;",
+      "rule": "The shorts (TypeIO.java:1205).",
+      "tests": [
+        "test_c08_type_io_read_shorts_registration",
+        "test_all_c08_type_io_read_shorts_input_evidence_is_exact",
+        "test_type_io_read_shorts_state",
+        "test_reference_graph_and_actual_c08_type_io_read_shorts"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadShortsProof"
+    },
+    "source_type_io_read_string_array_state_input.rows": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_array_state",
+      "godot_symbol": "source_type_io_read_string_array_state_input.rows",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStringArray(Reads)",
+      "java_expr": "        return strings;",
+      "rule": "The already-read unsigned byte the Reads stream produced (TypeIO.java:1260): the row count.",
+      "tests": [
+        "test_c08_type_io_read_string_array_registration",
+        "test_all_c08_type_io_read_string_array_input_evidence_is_exact",
+        "test_type_io_read_string_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringArrayProof"
+    },
+    "source_type_io_read_string_array_state_input.strings": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_array_state",
+      "godot_symbol": "source_type_io_read_string_array_state_input.strings",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStringArray(Reads)",
+      "java_expr": "        return strings;",
+      "rule": "The 2D string array the nested readString calls would produce (TypeIO.java:1262-1269).",
+      "tests": [
+        "test_c08_type_io_read_string_array_registration",
+        "test_all_c08_type_io_read_string_array_input_evidence_is_exact",
+        "test_type_io_read_string_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringArrayProof"
+    },
+    "source_type_io_read_string_array_state_result.strings": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_array_state",
+      "godot_symbol": "source_type_io_read_string_array_state_result.strings",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStringArray(Reads)",
+      "java_expr": "        return strings;",
+      "rule": "The strings (TypeIO.java:1270).",
+      "tests": [
+        "test_c08_type_io_read_string_array_registration",
+        "test_all_c08_type_io_read_string_array_input_evidence_is_exact",
+        "test_type_io_read_string_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringArrayProof"
+    },
+    "source_type_io_read_status_state_input.effect_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.effect_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The status name the frame resolved from content.getByID(ContentType.status, id) (TypeIO.java:948) -- the A1 readContent callee.",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.time",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The already-read float the Reads stream produced (TypeIO.java:945): the status time.",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.dynamic": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.dynamic",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "Whether the resolved effect is dynamic (TypeIO.java:950): only dynamic effects read the flags byte.",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.flags": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.flags",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The already-read unsigned byte the Reads stream produced (TypeIO.java:952): which multiplier fields are set.",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.damage_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.damage_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The damageMultiplier value the stream would produce when flag bit 0 is set (TypeIO.java:954).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.health_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.health_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The healthMultiplier value the stream would produce when flag bit 1 is set (TypeIO.java:955).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.speed_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.speed_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The speedMultiplier value the stream would produce when flag bit 2 is set (TypeIO.java:956).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.reload_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.reload_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The reloadMultiplier value the stream would produce when flag bit 3 is set (TypeIO.java:957).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.build_speed_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.build_speed_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The buildSpeedMultiplier value the stream would produce when flag bit 4 is set (TypeIO.java:958).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.drag_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.drag_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The dragMultiplier value the stream would produce when flag bit 5 is set (TypeIO.java:959).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.armor_override": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.armor_override",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The armorOverride value the stream would produce when flag bit 6 is set (TypeIO.java:960).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.effect",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The status effect (TypeIO.java:948).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.time",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The status time (TypeIO.java:945).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.damage_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.damage_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The damageMultiplier: the stream value when dynamic and flag bit 0 is set, else the 1.0 default (TypeIO.java:954, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.health_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.health_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The healthMultiplier: the stream value when dynamic and flag bit 1 is set, else the 1.0 default (TypeIO.java:955, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.speed_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.speed_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The speedMultiplier: the stream value when dynamic and flag bit 2 is set, else the 1.0 default (TypeIO.java:956, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.reload_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.reload_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The reloadMultiplier: the stream value when dynamic and flag bit 3 is set, else the 1.0 default (TypeIO.java:957, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.build_speed_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.build_speed_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The buildSpeedMultiplier: the stream value when dynamic and flag bit 4 is set, else the 1.0 default (TypeIO.java:958, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.drag_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.drag_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The dragMultiplier: the stream value when dynamic and flag bit 5 is set, else the 1.0 default (TypeIO.java:959, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.armor_override": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.armor_override",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The armorOverride: the stream value when dynamic and flag bit 6 is set, else the -1.0 default (TypeIO.java:960, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_item_stacks_state_input.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_item_stacks_state",
+      "godot_symbol": "source_type_io_read_item_stacks_state_input.count",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItemStacks(Reads)",
+      "java_expr": "        return stacks;",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:987): the stack count.",
+      "tests": [
+        "test_c08_type_io_read_item_stacks_registration",
+        "test_all_c08_type_io_read_item_stacks_input_evidence_is_exact",
+        "test_type_io_read_item_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemStacksProof"
+    },
+    "source_type_io_read_item_stacks_state_input.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_item_stacks_state",
+      "godot_symbol": "source_type_io_read_item_stacks_state_input.stacks",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItemStacks(Reads)",
+      "java_expr": "        return stacks;",
+      "rule": "The ItemStack array the nested readItems calls would produce (TypeIO.java:989-990).",
+      "tests": [
+        "test_c08_type_io_read_item_stacks_registration",
+        "test_all_c08_type_io_read_item_stacks_input_evidence_is_exact",
+        "test_type_io_read_item_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemStacksProof"
+    },
+    "source_type_io_read_item_stacks_state_result.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_item_stacks_state",
+      "godot_symbol": "source_type_io_read_item_stacks_state_result.stacks",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItemStacks(Reads)",
+      "java_expr": "        return stacks;",
+      "rule": "The stacks (TypeIO.java:991).",
+      "tests": [
+        "test_c08_type_io_read_item_stacks_registration",
+        "test_all_c08_type_io_read_item_stacks_input_evidence_is_exact",
+        "test_type_io_read_item_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemStacksProof"
+    },
+    "source_type_io_read_liquid_stacks_state_input.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_liquid_stacks_state",
+      "godot_symbol": "source_type_io_read_liquid_stacks_state_input.count",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readLiquidStacks(Reads)",
+      "java_expr": "        return stacks;",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:1003): the stack count.",
+      "tests": [
+        "test_c08_type_io_read_liquid_stacks_registration",
+        "test_all_c08_type_io_read_liquid_stacks_input_evidence_is_exact",
+        "test_type_io_read_liquid_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidStacksProof"
+    },
+    "source_type_io_read_liquid_stacks_state_input.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_liquid_stacks_state",
+      "godot_symbol": "source_type_io_read_liquid_stacks_state_input.stacks",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readLiquidStacks(Reads)",
+      "java_expr": "        return stacks;",
+      "rule": "The LiquidStack array the nested readLiquid calls would produce (TypeIO.java:1005-1008).",
+      "tests": [
+        "test_c08_type_io_read_liquid_stacks_registration",
+        "test_all_c08_type_io_read_liquid_stacks_input_evidence_is_exact",
+        "test_type_io_read_liquid_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidStacksProof"
+    },
+    "source_type_io_read_liquid_stacks_state_result.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_liquid_stacks_state",
+      "godot_symbol": "source_type_io_read_liquid_stacks_state_result.stacks",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readLiquidStacks(Reads)",
+      "java_expr": "        return stacks;",
+      "rule": "The stacks (TypeIO.java:1009).",
+      "tests": [
+        "test_c08_type_io_read_liquid_stacks_registration",
+        "test_all_c08_type_io_read_liquid_stacks_input_evidence_is_exact",
+        "test_type_io_read_liquid_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidStacksProof"
+    },
+    "source_type_io_read_int_seq_state_input.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_int_seq_state",
+      "godot_symbol": "source_type_io_read_int_seq_state_input.size",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readIntSeq(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The already-read int the Reads stream produced (TypeIO.java:1064): the IntSeq size.",
+      "tests": [
+        "test_c08_type_io_read_int_seq_registration",
+        "test_all_c08_type_io_read_int_seq_input_evidence_is_exact",
+        "test_type_io_read_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_read_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof"
+    },
+    "source_type_io_read_int_seq_state_input.items": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_int_seq_state",
+      "godot_symbol": "source_type_io_read_int_seq_state_input.items",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readIntSeq(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The int array the nested read.i() calls would produce (TypeIO.java:1066-1068).",
+      "tests": [
+        "test_c08_type_io_read_int_seq_registration",
+        "test_all_c08_type_io_read_int_seq_input_evidence_is_exact",
+        "test_type_io_read_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_read_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof"
+    },
+    "source_type_io_read_int_seq_state_result.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_int_seq_state",
+      "godot_symbol": "source_type_io_read_int_seq_state_result.size",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readIntSeq(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The IntSeq size, set from the read size (TypeIO.java:1069).",
+      "tests": [
+        "test_c08_type_io_read_int_seq_registration",
+        "test_all_c08_type_io_read_int_seq_input_evidence_is_exact",
+        "test_type_io_read_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_read_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof"
+    },
+    "source_type_io_read_int_seq_state_result.items": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_int_seq_state",
+      "godot_symbol": "source_type_io_read_int_seq_state_result.items",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readIntSeq(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The IntSeq items (TypeIO.java:1067).",
+      "tests": [
+        "test_c08_type_io_read_int_seq_registration",
+        "test_all_c08_type_io_read_int_seq_input_evidence_is_exact",
+        "test_type_io_read_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_read_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof"
+    },
+    "source_type_io_read_strings_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_strings_state",
+      "godot_symbol": "source_type_io_read_strings_state_input.length",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStrings(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The already-read unsigned byte the Reads stream produced (TypeIO.java:1240): the string count.",
+      "tests": [
+        "test_c08_type_io_read_strings_registration",
+        "test_all_c08_type_io_read_strings_input_evidence_is_exact",
+        "test_type_io_read_strings_state",
+        "test_reference_graph_and_actual_c08_type_io_read_strings"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringsProof"
+    },
+    "source_type_io_read_strings_state_input.strings": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_strings_state",
+      "godot_symbol": "source_type_io_read_strings_state_input.strings",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStrings(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The string array the nested readString calls would produce (TypeIO.java:1242-1244).",
+      "tests": [
+        "test_c08_type_io_read_strings_registration",
+        "test_all_c08_type_io_read_strings_input_evidence_is_exact",
+        "test_type_io_read_strings_state",
+        "test_reference_graph_and_actual_c08_type_io_read_strings"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringsProof"
+    },
+    "source_type_io_read_strings_state_result.strings": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_strings_state",
+      "godot_symbol": "source_type_io_read_strings_state_result.strings",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStrings(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The strings (TypeIO.java:1245).",
+      "tests": [
+        "test_c08_type_io_read_strings_registration",
+        "test_all_c08_type_io_read_strings_input_evidence_is_exact",
+        "test_type_io_read_strings_state",
+        "test_reference_graph_and_actual_c08_type_io_read_strings"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringsProof"
+    },
+    "source_type_io_read_vec_nullable_state_input.fx": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec_nullable_state",
+      "godot_symbol": "source_type_io_read_vec_nullable_state_input.fx",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVecNullable(Reads)",
+      "java_expr": "        return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);",
+      "rule": "The first already-read float the Reads stream produced (TypeIO.java:895): the x component.",
+      "tests": [
+        "test_c08_type_io_read_vec_nullable_registration",
+        "test_all_c08_type_io_read_vec_nullable_input_evidence_is_exact",
+        "test_type_io_read_vec_nullable_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec_nullable"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVecNullableProof"
+    },
+    "source_type_io_read_vec_nullable_state_input.fy": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec_nullable_state",
+      "godot_symbol": "source_type_io_read_vec_nullable_state_input.fy",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVecNullable(Reads)",
+      "java_expr": "        return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);",
+      "rule": "The second already-read float the Reads stream produced (TypeIO.java:895): the y component.",
+      "tests": [
+        "test_c08_type_io_read_vec_nullable_registration",
+        "test_all_c08_type_io_read_vec_nullable_input_evidence_is_exact",
+        "test_type_io_read_vec_nullable_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec_nullable"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVecNullableProof"
+    },
+    "source_type_io_read_vec_nullable_state_result.vec": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec_nullable_state",
+      "godot_symbol": "source_type_io_read_vec_nullable_state_result.vec",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVecNullable(Reads)",
+      "java_expr": "        return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);",
+      "rule": "The nullable Vec2: null when either float is NaN, else {\"x\", \"y\"} (TypeIO.java:896).",
+      "tests": [
+        "test_c08_type_io_read_vec_nullable_registration",
+        "test_all_c08_type_io_read_vec_nullable_input_evidence_is_exact",
+        "test_type_io_read_vec_nullable_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec_nullable"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVecNullableProof"
+    },
+    "source_type_io_read_mounts_array_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_mounts_array_state",
+      "godot_symbol": "source_type_io_read_mounts_array_state_input.length",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readMounts(Reads, WeaponMount[])",
+      "java_expr": "        return mounts;",
+      "rule": "The already-read byte length (TypeIO.java:289): the entry count.",
+      "tests": [
+        "test_c08_type_io_read_mounts_array_registration",
+        "test_all_c08_type_io_read_mounts_array_input_evidence_is_exact",
+        "test_type_io_read_mounts_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_mounts_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadMountsArrayProof"
+    },
+    "source_type_io_read_mounts_array_state_input.mounts": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_mounts_array_state",
+      "godot_symbol": "source_type_io_read_mounts_array_state_input.mounts",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readMounts(Reads, WeaponMount[])",
+      "java_expr": "        return mounts;",
+      "rule": "The precomputed mount array the entries are written into (TypeIO.java:288).",
+      "tests": [
+        "test_c08_type_io_read_mounts_array_registration",
+        "test_all_c08_type_io_read_mounts_array_input_evidence_is_exact",
+        "test_type_io_read_mounts_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_mounts_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadMountsArrayProof"
+    },
+    "source_type_io_read_mounts_array_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_mounts_array_state",
+      "godot_symbol": "source_type_io_read_mounts_array_state_input.entries",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readMounts(Reads, WeaponMount[])",
+      "java_expr": "        return mounts;",
+      "rule": "The already-read per-entry (state, aimX, aimY) values, one dict per entry (TypeIO.java:291-292).",
+      "tests": [
+        "test_c08_type_io_read_mounts_array_registration",
+        "test_all_c08_type_io_read_mounts_array_input_evidence_is_exact",
+        "test_type_io_read_mounts_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_mounts_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadMountsArrayProof"
+    },
+    "source_type_io_read_mounts_array_state_result.mounts": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_mounts_array_state",
+      "godot_symbol": "source_type_io_read_mounts_array_state_result.mounts",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readMounts(Reads, WeaponMount[])",
+      "java_expr": "        return mounts;",
+      "rule": "The mounts with aimX/aimY/shoot/rotate updated for the in-range entries (TypeIO.java:294-300).",
+      "tests": [
+        "test_c08_type_io_read_mounts_array_registration",
+        "test_all_c08_type_io_read_mounts_array_input_evidence_is_exact",
+        "test_type_io_read_mounts_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_mounts_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadMountsArrayProof"
+    },
+    "source_type_io_read_mounts_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_mounts_state",
+      "godot_symbol": "source_type_io_read_mounts_state_input.length",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readMounts(Reads)",
+      "java_expr": "        return noMounts;",
+      "rule": "The already-read byte length (TypeIO.java:310): the mount count the Java skip multiplies by 9 bytes.",
+      "tests": [
+        "test_c08_type_io_read_mounts_registration",
+        "test_all_c08_type_io_read_mounts_input_evidence_is_exact",
+        "test_type_io_read_mounts_state",
+        "test_reference_graph_and_actual_c08_type_io_read_mounts"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadMountsProof"
+    },
+    "source_type_io_read_mounts_state_result.mounts": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_mounts_state",
+      "godot_symbol": "source_type_io_read_mounts_state_result.mounts",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readMounts(Reads)",
+      "java_expr": "        return noMounts;",
+      "rule": "The empty noMounts array (TypeIO.java:312).",
+      "tests": [
+        "test_c08_type_io_read_mounts_registration",
+        "test_all_c08_type_io_read_mounts_input_evidence_is_exact",
+        "test_type_io_read_mounts_state",
+        "test_reference_graph_and_actual_c08_type_io_read_mounts"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadMountsProof"
+    },
+    "source_type_io_read_abilities_array_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_abilities_array_state",
+      "godot_symbol": "source_type_io_read_abilities_array_state_input.length",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readAbilities(Reads, Ability[])",
+      "java_expr": "        return abilities;",
+      "rule": "The already-read byte length (TypeIO.java:316): the ability count.",
+      "tests": [
+        "test_c08_type_io_read_abilities_array_registration",
+        "test_all_c08_type_io_read_abilities_array_input_evidence_is_exact",
+        "test_type_io_read_abilities_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_abilities_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesArrayProof"
+    },
+    "source_type_io_read_abilities_array_state_input.abilities": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_abilities_array_state",
+      "godot_symbol": "source_type_io_read_abilities_array_state_input.abilities",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readAbilities(Reads, Ability[])",
+      "java_expr": "        return abilities;",
+      "rule": "The precomputed ability array the data floats are written into (TypeIO.java:315).",
+      "tests": [
+        "test_c08_type_io_read_abilities_array_registration",
+        "test_all_c08_type_io_read_abilities_array_input_evidence_is_exact",
+        "test_type_io_read_abilities_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_abilities_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesArrayProof"
+    },
+    "source_type_io_read_abilities_array_state_input.data_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_abilities_array_state",
+      "godot_symbol": "source_type_io_read_abilities_array_state_input.data_values",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readAbilities(Reads, Ability[])",
+      "java_expr": "        return abilities;",
+      "rule": "The already-read data floats, one per ability (TypeIO.java:324).",
+      "tests": [
+        "test_c08_type_io_read_abilities_array_registration",
+        "test_all_c08_type_io_read_abilities_array_input_evidence_is_exact",
+        "test_type_io_read_abilities_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_abilities_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesArrayProof"
+    },
+    "source_type_io_read_abilities_array_state_result.abilities": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_abilities_array_state",
+      "godot_symbol": "source_type_io_read_abilities_array_state_result.abilities",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readAbilities(Reads, Ability[])",
+      "java_expr": "        return abilities;",
+      "rule": "The abilities, reallocated as EmptyDataAbility entries when the length differs, else the same entries with overwritten data (TypeIO.java:318-329).",
+      "tests": [
+        "test_c08_type_io_read_abilities_array_registration",
+        "test_all_c08_type_io_read_abilities_array_input_evidence_is_exact",
+        "test_type_io_read_abilities_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_abilities_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesArrayProof"
+    },
+    "source_type_io_read_abilities_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_abilities_state",
+      "godot_symbol": "source_type_io_read_abilities_state_input.length",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readAbilities(Reads)",
+      "java_expr": "        return noAbilities;",
+      "rule": "The already-read byte length (TypeIO.java:342): the number of bytes the Java skip consumes.",
+      "tests": [
+        "test_c08_type_io_read_abilities_registration",
+        "test_all_c08_type_io_read_abilities_input_evidence_is_exact",
+        "test_type_io_read_abilities_state",
+        "test_reference_graph_and_actual_c08_type_io_read_abilities"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesProof"
+    },
+    "source_type_io_read_abilities_state_result.abilities": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_abilities_state",
+      "godot_symbol": "source_type_io_read_abilities_state_result.abilities",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readAbilities(Reads)",
+      "java_expr": "        return noAbilities;",
+      "rule": "The empty noAbilities array (TypeIO.java:343).",
+      "tests": [
+        "test_c08_type_io_read_abilities_registration",
+        "test_all_c08_type_io_read_abilities_input_evidence_is_exact",
+        "test_type_io_read_abilities_state",
+        "test_reference_graph_and_actual_c08_type_io_read_abilities"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesProof"
+    },
+    "source_type_io_read_client_plans_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_client_plans_state",
+      "godot_symbol": "source_type_io_read_client_plans_state_input.amount",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readClientPlans(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:622): the plan count.",
+      "tests": [
+        "test_c08_type_io_read_client_plans_registration",
+        "test_all_c08_type_io_read_client_plans_input_evidence_is_exact",
+        "test_type_io_read_client_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_client_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadClientPlansProof"
+    },
+    "source_type_io_read_client_plans_state_input.max_player_preview_plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_client_plans_state",
+      "godot_symbol": "source_type_io_read_client_plans_state_input.max_player_preview_plans",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readClientPlans(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The maxPlayerPreviewPlans cap (Vars.java:107, 1000) the throw compares against (TypeIO.java:625).",
+      "tests": [
+        "test_c08_type_io_read_client_plans_registration",
+        "test_all_c08_type_io_read_client_plans_input_evidence_is_exact",
+        "test_type_io_read_client_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_client_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadClientPlansProof"
+    },
+    "source_type_io_read_client_plans_state_input.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_client_plans_state",
+      "godot_symbol": "source_type_io_read_client_plans_state_input.plans",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readClientPlans(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The fully decoded plan array the loop would build (TypeIO.java:627-639).",
+      "tests": [
+        "test_c08_type_io_read_client_plans_registration",
+        "test_all_c08_type_io_read_client_plans_input_evidence_is_exact",
+        "test_type_io_read_client_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_client_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadClientPlansProof"
+    },
+    "source_type_io_read_client_plans_state_result.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_client_plans_state",
+      "godot_symbol": "source_type_io_read_client_plans_state_result.plans",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readClientPlans(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The plans, or null when amount is 0 (TypeIO.java:624).",
+      "tests": [
+        "test_c08_type_io_read_client_plans_registration",
+        "test_all_c08_type_io_read_client_plans_input_evidence_is_exact",
+        "test_type_io_read_client_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_client_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadClientPlansProof"
+    },
+    "source_type_io_read_client_plans_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_client_plans_state",
+      "godot_symbol": "source_type_io_read_client_plans_state_result.error",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readClientPlans(Reads)",
+      "java_expr": "        return result;",
+      "rule": "Null on success; the \"Too many plans: N\" or \"Invalid block ID in block plans! ...\" message for the throw branches (TypeIO.java:625, 634).",
+      "tests": [
+        "test_c08_type_io_read_client_plans_registration",
+        "test_all_c08_type_io_read_client_plans_input_evidence_is_exact",
+        "test_type_io_read_client_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_client_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadClientPlansProof"
+    },
+    "source_type_io_read_client_plan_config_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_client_plan_config_state",
+      "godot_symbol": "source_type_io_read_client_plan_config_state_input.type",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readClientPlanConfig(Reads)",
+      "java_expr": "        return switch(type){",
+      "rule": "The already-read type byte (TypeIO.java:644): the switch selector.",
+      "tests": [
+        "test_c08_type_io_read_client_plan_config_registration",
+        "test_all_c08_type_io_read_client_plan_config_input_evidence_is_exact",
+        "test_type_io_read_client_plan_config_state",
+        "test_reference_graph_and_actual_c08_type_io_read_client_plan_config"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadClientPlanConfigProof"
+    },
+    "source_type_io_read_client_plan_config_state_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_client_plan_config_state",
+      "godot_symbol": "source_type_io_read_client_plan_config_state_input.value",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readClientPlanConfig(Reads)",
+      "java_expr": "        return switch(type){",
+      "rule": "The precomputed resolved value for the selected branch (TypeIO.java:646-653): int, long, float, content name, bool or double; null for case 0.",
+      "tests": [
+        "test_c08_type_io_read_client_plan_config_registration",
+        "test_all_c08_type_io_read_client_plan_config_input_evidence_is_exact",
+        "test_type_io_read_client_plan_config_state",
+        "test_reference_graph_and_actual_c08_type_io_read_client_plan_config"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadClientPlanConfigProof"
+    },
+    "source_type_io_read_client_plan_config_state_result.config": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_client_plan_config_state",
+      "godot_symbol": "source_type_io_read_client_plan_config_state_result.config",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readClientPlanConfig(Reads)",
+      "java_expr": "        return switch(type){",
+      "rule": "The decoded config value, or null for case 0 (TypeIO.java:646).",
+      "tests": [
+        "test_c08_type_io_read_client_plan_config_registration",
+        "test_all_c08_type_io_read_client_plan_config_input_evidence_is_exact",
+        "test_type_io_read_client_plan_config_state",
+        "test_reference_graph_and_actual_c08_type_io_read_client_plan_config"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadClientPlanConfigProof"
+    },
+    "source_type_io_read_client_plan_config_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_client_plan_config_state",
+      "godot_symbol": "source_type_io_read_client_plan_config_state_result.error",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readClientPlanConfig(Reads)",
+      "java_expr": "        return switch(type){",
+      "rule": "Null on success; the \"Unknown plan config object type: N\" message for the default branch (TypeIO.java:654).",
+      "tests": [
+        "test_c08_type_io_read_client_plan_config_registration",
+        "test_all_c08_type_io_read_client_plan_config_input_evidence_is_exact",
+        "test_type_io_read_client_plan_config_state",
+        "test_reference_graph_and_actual_c08_type_io_read_client_plan_config"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadClientPlanConfigProof"
+    },
+    "source_type_io_read_string_data_state_input.slength": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_data_state",
+      "godot_symbol": "source_type_io_read_string_data_state_input.slength",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStringData(DataInput)",
+      "java_expr": "        short slength = buffer.readShort();",
+      "rule": "The already-read short the DataInput produced (TypeIO.java:1284): the byte length, -1 for null.",
+      "tests": [
+        "test_c08_type_io_read_string_data_registration",
+        "test_all_c08_type_io_read_string_data_input_evidence_is_exact",
+        "test_type_io_read_string_data_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_data"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringDataProof"
+    },
+    "source_type_io_read_string_data_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_data_state",
+      "godot_symbol": "source_type_io_read_string_data_state_input.bytes",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStringData(DataInput)",
+      "java_expr": "        short slength = buffer.readShort();",
+      "rule": "The slength bytes readFully would return (TypeIO.java:1285-1286); empty when slength is -1.",
+      "tests": [
+        "test_c08_type_io_read_string_data_registration",
+        "test_all_c08_type_io_read_string_data_input_evidence_is_exact",
+        "test_type_io_read_string_data_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_data"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringDataProof"
+    },
+    "source_type_io_read_string_data_state_result.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_data_state",
+      "godot_symbol": "source_type_io_read_string_data_state_result.string",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStringData(DataInput)",
+      "java_expr": "            return new String(bytes, charset);",
+      "rule": "The string (TypeIO.java:1287-1290): null when slength is -1, else the UTF-8 decode of the bytes.",
+      "tests": [
+        "test_c08_type_io_read_string_data_registration",
+        "test_all_c08_type_io_read_string_data_input_evidence_is_exact",
+        "test_type_io_read_string_data_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_data"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringDataProof"
+    },
+    "source_type_io_get_max_plans_state_input.plan_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_get_max_plans_state",
+      "godot_symbol": "source_type_io_get_max_plans_state_input.plan_count",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.getMaxPlans(Queue)",
+      "java_expr": "        int used = Math.min(plans.size, maxSyncedPlans);",
+      "rule": "The plans.size the loop bounds (TypeIO.java:475): the number of plans in the queue.",
+      "tests": [
+        "test_c08_type_io_get_max_plans_registration",
+        "test_all_c08_type_io_get_max_plans_input_evidence_is_exact",
+        "test_type_io_get_max_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_get_max_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof"
+    },
+    "source_type_io_get_max_plans_state_input.max_synced_plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_get_max_plans_state",
+      "godot_symbol": "source_type_io_get_max_plans_state_input.max_synced_plans",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.getMaxPlans(Queue)",
+      "java_expr": "        int used = Math.min(plans.size, maxSyncedPlans);",
+      "rule": "The maxSyncedPlans cap (TypeIO.java:40, 20): used starts at min(plan_count, this).",
+      "tests": [
+        "test_c08_type_io_get_max_plans_registration",
+        "test_all_c08_type_io_get_max_plans_input_evidence_is_exact",
+        "test_type_io_get_max_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_get_max_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof"
+    },
+    "source_type_io_get_max_plans_state_input.configs": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_get_max_plans_state",
+      "godot_symbol": "source_type_io_get_max_plans_state_input.configs",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.getMaxPlans(Queue)",
+      "java_expr": "        int used = Math.min(plans.size, maxSyncedPlans);",
+      "rule": "The per-plan config descriptors (TypeIO.java:480-487): one {\"kind\", \"length\"} dict per plan; kind \"bytes\" or \"string\" adds its length, any other kind adds nothing.",
+      "tests": [
+        "test_c08_type_io_get_max_plans_registration",
+        "test_all_c08_type_io_get_max_plans_input_evidence_is_exact",
+        "test_type_io_get_max_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_get_max_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof"
+    },
+    "source_type_io_get_max_plans_state_result.used": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_get_max_plans_state",
+      "godot_symbol": "source_type_io_get_max_plans_state_result.used",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.getMaxPlans(Queue)",
+      "java_expr": "        return used;",
+      "rule": "The used count (TypeIO.java:496): min(plan_count, max_synced_plans), cut to i + 1 when the config length total passes 500.",
+      "tests": [
+        "test_c08_type_io_get_max_plans_registration",
+        "test_all_c08_type_io_get_max_plans_input_evidence_is_exact",
+        "test_type_io_get_max_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_get_max_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof"
+    },
+    "source_map_io_color_for_state_input.wall_synthetic": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.wall_synthetic",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "wall.synthetic() (MapIO.java:209): when true the team color wins outright.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.team_color_rgba": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.team_color_rgba",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "team.color.rgba() (MapIO.java:210): the packed rgba int returned for a synthetic wall.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.overlay_wall_ore": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.overlay_wall_ore",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "((Floor)overlay).wallOre (MapIO.java:212): when true the overlay map color wins.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.overlay_map_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.overlay_map_color",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "overlay.mapColor.rgba() (MapIO.java:212): the packed rgba int of the overlay map color.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.wall_solid": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.wall_solid",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "wall.solid (MapIO.java:212): when true (and no wall ore) the wall map color wins.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.wall_map_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.wall_map_color",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "wall.mapColor.rgba() (MapIO.java:212): the packed rgba int of the wall map color.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.overlay_use_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.overlay_use_color",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "overlay.useColor (MapIO.java:212): when false (and no wall ore, no solid wall) the floor map color wins.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.floor_map_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.floor_map_color",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "floor.mapColor.rgba() (MapIO.java:212): the packed rgba int of the floor map color.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_result.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_result.color",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "The picked map color rgba int (MapIO.java:209-212): team color for a synthetic wall, else the ternary-chain pick.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_network_io_read_string_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_string_state",
+      "godot_symbol": "source_network_io_read_string_state_input.length",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readString(ByteBuffer)",
+      "java_expr": "        short length = (short)(buffer.get() & 0xff);",
+      "rule": "The already-read unsigned-byte length the ByteBuffer produced (NetworkIO.java:224): 0..255, never -1.",
+      "tests": [
+        "test_c08_network_io_read_string_registration",
+        "test_all_c08_network_io_read_string_input_evidence_is_exact",
+        "test_network_io_read_string_state",
+        "test_reference_graph_and_actual_c08_network_io_read_string"
+      ],
+      "runtime_proof": "/root/C08NetworkIOReadStringProof"
+    },
+    "source_network_io_read_string_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_string_state",
+      "godot_symbol": "source_network_io_read_string_state_input.bytes",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readString(ByteBuffer)",
+      "java_expr": "        short length = (short)(buffer.get() & 0xff);",
+      "rule": "The length bytes buffer.get(bytes) would return (NetworkIO.java:225-226); empty when length is 0.",
+      "tests": [
+        "test_c08_network_io_read_string_registration",
+        "test_all_c08_network_io_read_string_input_evidence_is_exact",
+        "test_network_io_read_string_state",
+        "test_reference_graph_and_actual_c08_network_io_read_string"
+      ],
+      "runtime_proof": "/root/C08NetworkIOReadStringProof"
+    },
+    "source_network_io_read_string_state_result.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_string_state",
+      "godot_symbol": "source_network_io_read_string_state_result.string",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readString(ByteBuffer)",
+      "java_expr": "        return new String(bytes, charset);",
+      "rule": "The string (NetworkIO.java:227): the UTF-8 decode of the bytes; never null.",
+      "tests": [
+        "test_c08_network_io_read_string_registration",
+        "test_all_c08_network_io_read_string_input_evidence_is_exact",
+        "test_network_io_read_string_state",
+        "test_reference_graph_and_actual_c08_network_io_read_string"
+      ],
+      "runtime_proof": "/root/C08NetworkIOReadStringProof"
+    },
     "java_completion.generated_transport": {
       "status": "generated",
       "godot_owner": "JavaCompletion",

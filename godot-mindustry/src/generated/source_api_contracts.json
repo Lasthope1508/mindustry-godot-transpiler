@@ -101355,6 +101355,1392 @@
       ],
       "runtime_proof": "/root/C08TypeIOReadWeatherProof",
       "rule": "Source-backed TypeIO.readWeather(Reads) state from TypeIO.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_is_on_planet_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "source_method": "Item.isOnPlanet(Planet)",
+      "params": [
+        {
+          "name": "super_is_on_planet",
+          "type": "bool",
+          "schema": "source_item_is_on_planet_state_input.super_is_on_planet"
+        },
+        {
+          "name": "hidden",
+          "type": "bool",
+          "schema": "source_item_is_on_planet_state_input.hidden"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_on_planet"
+      ],
+      "tests": [
+        "test_c08_item_is_on_planet_registration",
+        "test_all_c08_item_is_on_planet_input_evidence_is_exact",
+        "test_item_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_item_is_on_planet"
+      ],
+      "runtime_proof": "/root/C08ItemIsOnPlanetProof",
+      "rule": "Source-backed Item.isOnPlanet(Planet) state from core/src/mindustry/type/Item.java."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "source_method": "MapLocales.currentLocale()",
+      "params": [
+        {
+          "name": "locale_setting",
+          "type": "String",
+          "schema": "source_map_locales_current_locale_state_input.locale_setting"
+        },
+        {
+          "name": "default_language",
+          "type": "String",
+          "schema": "source_map_locales_current_locale_state_input.default_language"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "locale"
+      ],
+      "tests": [
+        "test_c08_map_locales_current_locale_registration",
+        "test_all_c08_map_locales_current_locale_input_evidence_is_exact",
+        "test_map_locales_current_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_current_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesCurrentLocaleProof",
+      "rule": "Source-backed MapLocales.currentLocale() state from core/src/mindustry/type/MapLocales.java."
+    },
+    "SourceMapsState.source_maps_shuffle_mode_valid_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.ShuffleMode.valid(Gamemode, Map)",
+      "params": [
+        {
+          "name": "mode_name",
+          "type": "String",
+          "schema": "source_maps_shuffle_mode_valid_state_input.mode_name"
+        },
+        {
+          "name": "map_custom",
+          "type": "bool",
+          "schema": "source_maps_shuffle_mode_valid_state_input.map_custom"
+        },
+        {
+          "name": "map_file_name",
+          "type": "String",
+          "schema": "source_maps_shuffle_mode_valid_state_input.map_file_name"
+        },
+        {
+          "name": "pvp_maps",
+          "type": "Array",
+          "schema": "source_maps_shuffle_mode_valid_state_input.pvp_maps"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "valid"
+      ],
+      "tests": [
+        "test_c08_maps_shuffle_mode_valid_registration",
+        "test_all_c08_maps_shuffle_mode_valid_input_evidence_is_exact",
+        "test_maps_shuffle_mode_valid_state",
+        "test_reference_graph_and_actual_c08_maps_shuffle_mode_valid"
+      ],
+      "runtime_proof": "/root/C08MapsShuffleModeValidProof",
+      "rule": "Source-backed Maps.ShuffleMode.valid(Gamemode, Map) state from core/src/mindustry/maps/Maps.java."
+    },
+    "SourceMapState.source_map_extra_tags_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.extraTags()",
+      "params": [
+        {
+          "name": "attack_valid",
+          "type": "bool",
+          "schema": "source_map_extra_tags_state_input.attack_valid"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tags"
+      ],
+      "tests": [
+        "test_c08_map_extra_tags_registration",
+        "test_all_c08_map_extra_tags_input_evidence_is_exact",
+        "test_map_extra_tags_state",
+        "test_reference_graph_and_actual_c08_map_extra_tags"
+      ],
+      "runtime_proof": "/root/C08MapExtraTagsProof",
+      "rule": "Source-backed Map.extraTags() state from core/src/mindustry/maps/Map.java."
+    },
+    "SourceMapsState.source_maps_by_name_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.byName(String)",
+      "params": [
+        {
+          "name": "map_name",
+          "type": "String",
+          "schema": "source_maps_by_name_state_input.map_name"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_by_name_state_input.maps"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "map"
+      ],
+      "tests": [
+        "test_c08_maps_by_name_registration",
+        "test_all_c08_maps_by_name_input_evidence_is_exact",
+        "test_maps_by_name_state",
+        "test_reference_graph_and_actual_c08_maps_by_name"
+      ],
+      "runtime_proof": "/root/C08MapsByNameProof",
+      "rule": "Source-backed Maps.byName(String) state from core/src/mindustry/maps/Maps.java."
+    },
+    "SourceModsState.source_mods_get_page_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.getPage(Fi)",
+      "params": [
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_mods_get_page_state_input.path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "page"
+      ],
+      "tests": [
+        "test_c08_mods_get_page_registration",
+        "test_all_c08_mods_get_page_input_evidence_is_exact",
+        "test_mods_get_page_state",
+        "test_reference_graph_and_actual_c08_mods_get_page"
+      ],
+      "runtime_proof": "/root/C08ModsGetPageProof",
+      "rule": "Source-backed Mods.getPage(Fi) state from core/src/mindustry/mod/Mods.java."
+    },
+    "SourceScriptsState.source_scripts_get_error_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "source_method": "Scripts.getError(Throwable, boolean)",
+      "params": [
+        {
+          "name": "class_name_value",
+          "type": "String",
+          "schema": "source_scripts_get_error_state_input.class_name_value"
+        },
+        {
+          "name": "message",
+          "type": "Variant",
+          "schema": "source_scripts_get_error_state_input.message"
+        },
+        {
+          "name": "log",
+          "type": "bool",
+          "schema": "source_scripts_get_error_state_input.log"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "error"
+      ],
+      "tests": [
+        "test_c08_scripts_get_error_registration",
+        "test_all_c08_scripts_get_error_input_evidence_is_exact",
+        "test_scripts_get_error_state",
+        "test_reference_graph_and_actual_c08_scripts_get_error"
+      ],
+      "runtime_proof": "/root/C08ScriptsGetErrorProof",
+      "rule": "Source-backed Scripts.getError(Throwable, boolean) state from core/src/mindustry/mod/Scripts.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_check_field_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.checkField(Field)",
+      "params": [
+        {
+          "name": "field_has_no_patch",
+          "type": "bool",
+          "schema": "source_data_patcher_check_field_state_input.field_has_no_patch"
+        },
+        {
+          "name": "declaring_class_has_no_patch",
+          "type": "bool",
+          "schema": "source_data_patcher_check_field_state_input.declaring_class_has_no_patch"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "cannot_edit"
+      ],
+      "tests": [
+        "test_c08_data_patcher_check_field_registration",
+        "test_all_c08_data_patcher_check_field_input_evidence_is_exact",
+        "test_data_patcher_check_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_check_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCheckFieldProof",
+      "rule": "Source-backed DataPatcher.checkField(Field) state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "SourceDataAssetState.source_data_asset_cache_get_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "source_method": "DataAssetCache.get(String)",
+      "params": [
+        {
+          "name": "sha_hash",
+          "type": "Variant",
+          "schema": "source_data_asset_cache_get_state_input.sha_hash"
+        },
+        {
+          "name": "file_by_hash",
+          "type": "Dictionary",
+          "schema": "source_data_asset_cache_get_state_input.file_by_hash"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file"
+      ],
+      "tests": [
+        "test_c08_data_asset_cache_get_registration",
+        "test_all_c08_data_asset_cache_get_input_evidence_is_exact",
+        "test_data_asset_cache_get_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_get"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheGetProof",
+      "rule": "Source-backed DataAssetCache.get(String) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "SourceNetState.source_net_get_packet_id_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.getPacketId(Packet)",
+      "params": [
+        {
+          "name": "packet_class_name",
+          "type": "String",
+          "schema": "source_net_get_packet_id_state_input.packet_class_name"
+        },
+        {
+          "name": "packet_to_id",
+          "type": "Dictionary",
+          "schema": "source_net_get_packet_id_state_input.packet_to_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "packet_id"
+      ],
+      "tests": [
+        "test_c08_net_get_packet_id_registration",
+        "test_all_c08_net_get_packet_id_input_evidence_is_exact",
+        "test_net_get_packet_id_state",
+        "test_reference_graph_and_actual_c08_net_get_packet_id"
+      ],
+      "runtime_proof": "/root/C08NetGetPacketIdProof",
+      "rule": "Source-backed Net.getPacketId(Packet) state from core/src/mindustry/net/Net.java."
+    },
+    "SourceDataAssetState.source_data_asset_is_cached_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "source_method": "DataAsset.isCached()",
+      "params": [
+        {
+          "name": "override_cache_file_present",
+          "type": "bool",
+          "schema": "source_data_asset_is_cached_state_input.override_cache_file_present"
+        },
+        {
+          "name": "string_hash_present",
+          "type": "bool",
+          "schema": "source_data_asset_is_cached_state_input.string_hash_present"
+        },
+        {
+          "name": "asset_cache_has_hash",
+          "type": "bool",
+          "schema": "source_data_asset_is_cached_state_input.asset_cache_has_hash"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_cached"
+      ],
+      "tests": [
+        "test_c08_data_asset_is_cached_registration",
+        "test_all_c08_data_asset_is_cached_input_evidence_is_exact",
+        "test_data_asset_is_cached_state",
+        "test_reference_graph_and_actual_c08_data_asset_is_cached"
+      ],
+      "runtime_proof": "/root/C08DataAssetIsCachedProof",
+      "rule": "Source-backed DataAsset.isCached() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "SourceNetState.source_steam_admin_is_admin_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "source_method": "SteamAdmin.isAdmin(String)",
+      "params": [
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_steam_admin_is_admin_state_input.id"
+        },
+        {
+          "name": "admins",
+          "type": "Array",
+          "schema": "source_steam_admin_is_admin_state_input.admins"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_admin"
+      ],
+      "tests": [
+        "test_c08_steam_admin_is_admin_registration",
+        "test_all_c08_steam_admin_is_admin_input_evidence_is_exact",
+        "test_steam_admin_is_admin_state",
+        "test_reference_graph_and_actual_c08_steam_admin_is_admin"
+      ],
+      "runtime_proof": "/root/C08SteamAdminIsAdminProof",
+      "rule": "Source-backed SteamAdmin.isAdmin(String) state from core/src/mindustry/net/SteamAdmin.java."
+    },
+    "SourceNetState.source_steam_admin_is_banned_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "source_method": "SteamAdmin.isBanned(String)",
+      "params": [
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_steam_admin_is_banned_state_input.id"
+        },
+        {
+          "name": "steampublichost2",
+          "type": "bool",
+          "schema": "source_steam_admin_is_banned_state_input.steampublichost2"
+        },
+        {
+          "name": "bans",
+          "type": "Array",
+          "schema": "source_steam_admin_is_banned_state_input.bans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_banned"
+      ],
+      "tests": [
+        "test_c08_steam_admin_is_banned_registration",
+        "test_all_c08_steam_admin_is_banned_input_evidence_is_exact",
+        "test_steam_admin_is_banned_state",
+        "test_reference_graph_and_actual_c08_steam_admin_is_banned"
+      ],
+      "runtime_proof": "/root/C08SteamAdminIsBannedProof",
+      "rule": "Source-backed SteamAdmin.isBanned(String) state from core/src/mindustry/net/SteamAdmin.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_is_on_planet_state; SourceContentRegistryRuntimeState.source_map_locales_current_locale_state; SourceMapsState.source_maps_shuffle_mode_valid_state; SourceMapState.source_map_extra_tags_state; SourceMapsState.source_maps_by_name_state; SourceModsState.source_mods_get_page_state; SourceScriptsState.source_scripts_get_error_state; SourceDataPatcherState.source_data_patcher_check_field_state; SourceDataAssetState.source_data_asset_cache_get_state; SourceNetState.source_net_get_packet_id_state; SourceDataAssetState.source_data_asset_is_cached_state; SourceNetState.source_steam_admin_is_admin_state; SourceNetState.source_steam_admin_is_banned_state": {
+      "status": "active",
+      "source_slice": "N2651",
+      "java_source": "core/src/mindustry/type/Item.java; core/src/mindustry/type/MapLocales.java; core/src/mindustry/maps/Maps.java; core/src/mindustry/maps/Map.java; core/src/mindustry/mod/Mods.java; core/src/mindustry/mod/Scripts.java; core/src/mindustry/mod/DataPatcher.java; core/src/mindustry/mod/DataAssetCache.java; core/src/mindustry/net/Net.java; core/src/mindustry/mod/data/DataAsset.java; core/src/mindustry/net/SteamAdmin.java",
+      "source_method": "Item.isOnPlanet(Planet); MapLocales.currentLocale(); Maps.ShuffleMode.valid(Gamemode, Map); Map.extraTags(); Maps.byName(String); Mods.getPage(Fi); Scripts.getError(Throwable, boolean); DataPatcher.checkField(Field); DataAssetCache.get(String); Net.getPacketId(Packet); DataAsset.isCached(); SteamAdmin.isAdmin(String); SteamAdmin.isBanned(String)",
+      "params": [
+        {
+          "name": "super_is_on_planet",
+          "type": "bool",
+          "schema": "source_item_is_on_planet_state_input.super_is_on_planet"
+        },
+        {
+          "name": "hidden",
+          "type": "bool",
+          "schema": "source_item_is_on_planet_state_input.hidden"
+        },
+        {
+          "name": "locale_setting",
+          "type": "String",
+          "schema": "source_map_locales_current_locale_state_input.locale_setting"
+        },
+        {
+          "name": "default_language",
+          "type": "String",
+          "schema": "source_map_locales_current_locale_state_input.default_language"
+        },
+        {
+          "name": "mode_name",
+          "type": "String",
+          "schema": "source_maps_shuffle_mode_valid_state_input.mode_name"
+        },
+        {
+          "name": "map_custom",
+          "type": "bool",
+          "schema": "source_maps_shuffle_mode_valid_state_input.map_custom"
+        },
+        {
+          "name": "map_file_name",
+          "type": "String",
+          "schema": "source_maps_shuffle_mode_valid_state_input.map_file_name"
+        },
+        {
+          "name": "pvp_maps",
+          "type": "Array",
+          "schema": "source_maps_shuffle_mode_valid_state_input.pvp_maps"
+        },
+        {
+          "name": "attack_valid",
+          "type": "bool",
+          "schema": "source_map_extra_tags_state_input.attack_valid"
+        },
+        {
+          "name": "map_name",
+          "type": "String",
+          "schema": "source_maps_by_name_state_input.map_name"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_by_name_state_input.maps"
+        },
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_mods_get_page_state_input.path"
+        },
+        {
+          "name": "class_name_value",
+          "type": "String",
+          "schema": "source_scripts_get_error_state_input.class_name_value"
+        },
+        {
+          "name": "message",
+          "type": "Variant",
+          "schema": "source_scripts_get_error_state_input.message"
+        },
+        {
+          "name": "log",
+          "type": "bool",
+          "schema": "source_scripts_get_error_state_input.log"
+        },
+        {
+          "name": "field_has_no_patch",
+          "type": "bool",
+          "schema": "source_data_patcher_check_field_state_input.field_has_no_patch"
+        },
+        {
+          "name": "declaring_class_has_no_patch",
+          "type": "bool",
+          "schema": "source_data_patcher_check_field_state_input.declaring_class_has_no_patch"
+        },
+        {
+          "name": "sha_hash",
+          "type": "Variant",
+          "schema": "source_data_asset_cache_get_state_input.sha_hash"
+        },
+        {
+          "name": "file_by_hash",
+          "type": "Dictionary",
+          "schema": "source_data_asset_cache_get_state_input.file_by_hash"
+        },
+        {
+          "name": "packet_class_name",
+          "type": "String",
+          "schema": "source_net_get_packet_id_state_input.packet_class_name"
+        },
+        {
+          "name": "packet_to_id",
+          "type": "Dictionary",
+          "schema": "source_net_get_packet_id_state_input.packet_to_id"
+        },
+        {
+          "name": "override_cache_file_present",
+          "type": "bool",
+          "schema": "source_data_asset_is_cached_state_input.override_cache_file_present"
+        },
+        {
+          "name": "string_hash_present",
+          "type": "bool",
+          "schema": "source_data_asset_is_cached_state_input.string_hash_present"
+        },
+        {
+          "name": "asset_cache_has_hash",
+          "type": "bool",
+          "schema": "source_data_asset_is_cached_state_input.asset_cache_has_hash"
+        },
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_steam_admin_is_admin_state_input.id"
+        },
+        {
+          "name": "admins",
+          "type": "Array",
+          "schema": "source_steam_admin_is_admin_state_input.admins"
+        },
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_steam_admin_is_banned_state_input.id"
+        },
+        {
+          "name": "steampublichost2",
+          "type": "bool",
+          "schema": "source_steam_admin_is_banned_state_input.steampublichost2"
+        },
+        {
+          "name": "bans",
+          "type": "Array",
+          "schema": "source_steam_admin_is_banned_state_input.bans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_on_planet",
+        "locale",
+        "valid",
+        "tags",
+        "map",
+        "page",
+        "error",
+        "cannot_edit",
+        "file",
+        "packet_id",
+        "is_cached",
+        "is_admin",
+        "is_banned"
+      ],
+      "tests": [
+        "test_c08_item_is_on_planet_registration",
+        "test_all_c08_item_is_on_planet_input_evidence_is_exact",
+        "test_item_is_on_planet_state",
+        "test_reference_graph_and_actual_c08_item_is_on_planet",
+        "test_c08_map_locales_current_locale_registration",
+        "test_all_c08_map_locales_current_locale_input_evidence_is_exact",
+        "test_map_locales_current_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_current_locale",
+        "test_c08_maps_shuffle_mode_valid_registration",
+        "test_all_c08_maps_shuffle_mode_valid_input_evidence_is_exact",
+        "test_maps_shuffle_mode_valid_state",
+        "test_reference_graph_and_actual_c08_maps_shuffle_mode_valid",
+        "test_c08_map_extra_tags_registration",
+        "test_all_c08_map_extra_tags_input_evidence_is_exact",
+        "test_map_extra_tags_state",
+        "test_reference_graph_and_actual_c08_map_extra_tags",
+        "test_c08_maps_by_name_registration",
+        "test_all_c08_maps_by_name_input_evidence_is_exact",
+        "test_maps_by_name_state",
+        "test_reference_graph_and_actual_c08_maps_by_name",
+        "test_c08_mods_get_page_registration",
+        "test_all_c08_mods_get_page_input_evidence_is_exact",
+        "test_mods_get_page_state",
+        "test_reference_graph_and_actual_c08_mods_get_page",
+        "test_c08_scripts_get_error_registration",
+        "test_all_c08_scripts_get_error_input_evidence_is_exact",
+        "test_scripts_get_error_state",
+        "test_reference_graph_and_actual_c08_scripts_get_error",
+        "test_c08_data_patcher_check_field_registration",
+        "test_all_c08_data_patcher_check_field_input_evidence_is_exact",
+        "test_data_patcher_check_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_check_field",
+        "test_c08_data_asset_cache_get_registration",
+        "test_all_c08_data_asset_cache_get_input_evidence_is_exact",
+        "test_data_asset_cache_get_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_get",
+        "test_c08_net_get_packet_id_registration",
+        "test_all_c08_net_get_packet_id_input_evidence_is_exact",
+        "test_net_get_packet_id_state",
+        "test_reference_graph_and_actual_c08_net_get_packet_id",
+        "test_c08_data_asset_is_cached_registration",
+        "test_all_c08_data_asset_is_cached_input_evidence_is_exact",
+        "test_data_asset_is_cached_state",
+        "test_reference_graph_and_actual_c08_data_asset_is_cached",
+        "test_c08_steam_admin_is_admin_registration",
+        "test_all_c08_steam_admin_is_admin_input_evidence_is_exact",
+        "test_steam_admin_is_admin_state",
+        "test_reference_graph_and_actual_c08_steam_admin_is_admin",
+        "test_c08_steam_admin_is_banned_registration",
+        "test_all_c08_steam_admin_is_banned_input_evidence_is_exact",
+        "test_steam_admin_is_banned_state",
+        "test_reference_graph_and_actual_c08_steam_admin_is_banned"
+      ],
+      "runtime_proof": "/root/C08ItemIsOnPlanetProof; /root/C08MapLocalesCurrentLocaleProof; /root/C08MapsShuffleModeValidProof; /root/C08MapExtraTagsProof; /root/C08MapsByNameProof; /root/C08ModsGetPageProof; /root/C08ScriptsGetErrorProof; /root/C08DataPatcherCheckFieldProof; /root/C08DataAssetCacheGetProof; /root/C08NetGetPacketIdProof; /root/C08DataAssetIsCachedProof; /root/C08SteamAdminIsAdminProof; /root/C08SteamAdminIsBannedProof",
+      "rule": "Merged C8-30 SLOT-A2 mirror contract for N2651 (13 misc accessors); canonical owners joined with \"; \", per the N2645 precedent. Mirrors into type_api_contracts.json because the bundle java_source contains /type/."
+    },
+    "SourceTypeIOState.source_type_io_read_string_state": {
+      "status": "active",
+      "source_slice": "N2652",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readString(Reads)",
+      "params": [
+        {
+          "name": "exists",
+          "type": "int",
+          "schema": "source_type_io_read_string_state_input.exists"
+        },
+        {
+          "name": "text",
+          "type": "Variant",
+          "schema": "source_type_io_read_string_state_input.text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "string"
+      ],
+      "tests": [
+        "test_c08_type_io_read_string_registration",
+        "test_all_c08_type_io_read_string_input_evidence_is_exact",
+        "test_type_io_read_string_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringProof",
+      "rule": "Source-backed TypeIO.readString(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_string_byte_buffer_state": {
+      "status": "active",
+      "source_slice": "N2652",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readString(ByteBuffer)",
+      "params": [
+        {
+          "name": "slength",
+          "type": "int",
+          "schema": "source_type_io_read_string_byte_buffer_state_input.slength"
+        },
+        {
+          "name": "bytes",
+          "type": "PackedByteArray",
+          "schema": "source_type_io_read_string_byte_buffer_state_input.bytes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "string"
+      ],
+      "tests": [
+        "test_c08_type_io_read_string_byte_buffer_registration",
+        "test_all_c08_type_io_read_string_byte_buffer_input_evidence_is_exact",
+        "test_type_io_read_string_byte_buffer_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_byte_buffer"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringByteBufferProof",
+      "rule": "Source-backed TypeIO.readString(ByteBuffer) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_bytes_state": {
+      "status": "active",
+      "source_slice": "N2652",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readBytes(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_bytes_state_input.length"
+        },
+        {
+          "name": "bytes",
+          "type": "PackedByteArray",
+          "schema": "source_type_io_read_bytes_state_input.bytes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "bytes"
+      ],
+      "tests": [
+        "test_c08_type_io_read_bytes_registration",
+        "test_all_c08_type_io_read_bytes_input_evidence_is_exact",
+        "test_type_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_type_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadBytesProof",
+      "rule": "Source-backed TypeIO.readBytes(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_ints_state": {
+      "status": "active",
+      "source_slice": "N2652",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readInts(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_ints_state_input.length"
+        },
+        {
+          "name": "ints",
+          "type": "Array",
+          "schema": "source_type_io_read_ints_state_input.ints"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ints"
+      ],
+      "tests": [
+        "test_c08_type_io_read_ints_registration",
+        "test_all_c08_type_io_read_ints_input_evidence_is_exact",
+        "test_type_io_read_ints_state",
+        "test_reference_graph_and_actual_c08_type_io_read_ints"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntsProof",
+      "rule": "Source-backed TypeIO.readInts(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_shorts_state": {
+      "status": "active",
+      "source_slice": "N2652",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readShorts(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_shorts_state_input.length"
+        },
+        {
+          "name": "shorts",
+          "type": "Array",
+          "schema": "source_type_io_read_shorts_state_input.shorts"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "shorts"
+      ],
+      "tests": [
+        "test_c08_type_io_read_shorts_registration",
+        "test_all_c08_type_io_read_shorts_input_evidence_is_exact",
+        "test_type_io_read_shorts_state",
+        "test_reference_graph_and_actual_c08_type_io_read_shorts"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadShortsProof",
+      "rule": "Source-backed TypeIO.readShorts(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_string_array_state": {
+      "status": "active",
+      "source_slice": "N2652",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readStringArray(Reads)",
+      "params": [
+        {
+          "name": "rows",
+          "type": "int",
+          "schema": "source_type_io_read_string_array_state_input.rows"
+        },
+        {
+          "name": "strings",
+          "type": "Array",
+          "schema": "source_type_io_read_string_array_state_input.strings"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "strings"
+      ],
+      "tests": [
+        "test_c08_type_io_read_string_array_registration",
+        "test_all_c08_type_io_read_string_array_input_evidence_is_exact",
+        "test_type_io_read_string_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringArrayProof",
+      "rule": "Source-backed TypeIO.readStringArray(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_status_state": {
+      "status": "active",
+      "source_slice": "N2653",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readStatus(Reads)",
+      "params": [
+        {
+          "name": "effect_name",
+          "type": "Variant",
+          "schema": "source_type_io_read_status_state_input.effect_name"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.time"
+        },
+        {
+          "name": "dynamic",
+          "type": "bool",
+          "schema": "source_type_io_read_status_state_input.dynamic"
+        },
+        {
+          "name": "flags",
+          "type": "int",
+          "schema": "source_type_io_read_status_state_input.flags"
+        },
+        {
+          "name": "damage_multiplier",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.damage_multiplier"
+        },
+        {
+          "name": "health_multiplier",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.health_multiplier"
+        },
+        {
+          "name": "speed_multiplier",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.speed_multiplier"
+        },
+        {
+          "name": "reload_multiplier",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.reload_multiplier"
+        },
+        {
+          "name": "build_speed_multiplier",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.build_speed_multiplier"
+        },
+        {
+          "name": "drag_multiplier",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.drag_multiplier"
+        },
+        {
+          "name": "armor_override",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.armor_override"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "effect",
+        "time",
+        "damage_multiplier",
+        "health_multiplier",
+        "speed_multiplier",
+        "reload_multiplier",
+        "build_speed_multiplier",
+        "drag_multiplier",
+        "armor_override"
+      ],
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof",
+      "rule": "Source-backed TypeIO.readStatus(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_item_stacks_state": {
+      "status": "active",
+      "source_slice": "N2653",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readItemStacks(Reads)",
+      "params": [
+        {
+          "name": "count",
+          "type": "int",
+          "schema": "source_type_io_read_item_stacks_state_input.count"
+        },
+        {
+          "name": "stacks",
+          "type": "Array",
+          "schema": "source_type_io_read_item_stacks_state_input.stacks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stacks"
+      ],
+      "tests": [
+        "test_c08_type_io_read_item_stacks_registration",
+        "test_all_c08_type_io_read_item_stacks_input_evidence_is_exact",
+        "test_type_io_read_item_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemStacksProof",
+      "rule": "Source-backed TypeIO.readItemStacks(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_liquid_stacks_state": {
+      "status": "active",
+      "source_slice": "N2653",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readLiquidStacks(Reads)",
+      "params": [
+        {
+          "name": "count",
+          "type": "int",
+          "schema": "source_type_io_read_liquid_stacks_state_input.count"
+        },
+        {
+          "name": "stacks",
+          "type": "Array",
+          "schema": "source_type_io_read_liquid_stacks_state_input.stacks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stacks"
+      ],
+      "tests": [
+        "test_c08_type_io_read_liquid_stacks_registration",
+        "test_all_c08_type_io_read_liquid_stacks_input_evidence_is_exact",
+        "test_type_io_read_liquid_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidStacksProof",
+      "rule": "Source-backed TypeIO.readLiquidStacks(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_int_seq_state": {
+      "status": "active",
+      "source_slice": "N2653",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readIntSeq(Reads)",
+      "params": [
+        {
+          "name": "size",
+          "type": "int",
+          "schema": "source_type_io_read_int_seq_state_input.size"
+        },
+        {
+          "name": "items",
+          "type": "Array",
+          "schema": "source_type_io_read_int_seq_state_input.items"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "size",
+        "items"
+      ],
+      "tests": [
+        "test_c08_type_io_read_int_seq_registration",
+        "test_all_c08_type_io_read_int_seq_input_evidence_is_exact",
+        "test_type_io_read_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_read_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof",
+      "rule": "Source-backed TypeIO.readIntSeq(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_strings_state": {
+      "status": "active",
+      "source_slice": "N2653",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readStrings(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_strings_state_input.length"
+        },
+        {
+          "name": "strings",
+          "type": "Array",
+          "schema": "source_type_io_read_strings_state_input.strings"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "strings"
+      ],
+      "tests": [
+        "test_c08_type_io_read_strings_registration",
+        "test_all_c08_type_io_read_strings_input_evidence_is_exact",
+        "test_type_io_read_strings_state",
+        "test_reference_graph_and_actual_c08_type_io_read_strings"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringsProof",
+      "rule": "Source-backed TypeIO.readStrings(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_vec_nullable_state": {
+      "status": "active",
+      "source_slice": "N2653",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readVecNullable(Reads)",
+      "params": [
+        {
+          "name": "fx",
+          "type": "float",
+          "schema": "source_type_io_read_vec_nullable_state_input.fx"
+        },
+        {
+          "name": "fy",
+          "type": "float",
+          "schema": "source_type_io_read_vec_nullable_state_input.fy"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "vec"
+      ],
+      "tests": [
+        "test_c08_type_io_read_vec_nullable_registration",
+        "test_all_c08_type_io_read_vec_nullable_input_evidence_is_exact",
+        "test_type_io_read_vec_nullable_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec_nullable"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVecNullableProof",
+      "rule": "Source-backed TypeIO.readVecNullable(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_mounts_array_state": {
+      "status": "active",
+      "source_slice": "N2654",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readMounts(Reads, WeaponMount[])",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_mounts_array_state_input.length"
+        },
+        {
+          "name": "mounts",
+          "type": "Array",
+          "schema": "source_type_io_read_mounts_array_state_input.mounts"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_type_io_read_mounts_array_state_input.entries"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mounts"
+      ],
+      "tests": [
+        "test_c08_type_io_read_mounts_array_registration",
+        "test_all_c08_type_io_read_mounts_array_input_evidence_is_exact",
+        "test_type_io_read_mounts_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_mounts_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadMountsArrayProof",
+      "rule": "Source-backed TypeIO.readMounts(Reads, WeaponMount[]) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_mounts_state": {
+      "status": "active",
+      "source_slice": "N2654",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readMounts(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_mounts_state_input.length"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mounts"
+      ],
+      "tests": [
+        "test_c08_type_io_read_mounts_registration",
+        "test_all_c08_type_io_read_mounts_input_evidence_is_exact",
+        "test_type_io_read_mounts_state",
+        "test_reference_graph_and_actual_c08_type_io_read_mounts"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadMountsProof",
+      "rule": "Source-backed TypeIO.readMounts(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_abilities_array_state": {
+      "status": "active",
+      "source_slice": "N2654",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readAbilities(Reads, Ability[])",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_abilities_array_state_input.length"
+        },
+        {
+          "name": "abilities",
+          "type": "Array",
+          "schema": "source_type_io_read_abilities_array_state_input.abilities"
+        },
+        {
+          "name": "data_values",
+          "type": "Array",
+          "schema": "source_type_io_read_abilities_array_state_input.data_values"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "abilities"
+      ],
+      "tests": [
+        "test_c08_type_io_read_abilities_array_registration",
+        "test_all_c08_type_io_read_abilities_array_input_evidence_is_exact",
+        "test_type_io_read_abilities_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_abilities_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesArrayProof",
+      "rule": "Source-backed TypeIO.readAbilities(Reads, Ability[]) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_abilities_state": {
+      "status": "active",
+      "source_slice": "N2654",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readAbilities(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_abilities_state_input.length"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "abilities"
+      ],
+      "tests": [
+        "test_c08_type_io_read_abilities_registration",
+        "test_all_c08_type_io_read_abilities_input_evidence_is_exact",
+        "test_type_io_read_abilities_state",
+        "test_reference_graph_and_actual_c08_type_io_read_abilities"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesProof",
+      "rule": "Source-backed TypeIO.readAbilities(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_client_plans_state": {
+      "status": "active",
+      "source_slice": "N2654",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readClientPlans(Reads)",
+      "params": [
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_type_io_read_client_plans_state_input.amount"
+        },
+        {
+          "name": "max_player_preview_plans",
+          "type": "int",
+          "schema": "source_type_io_read_client_plans_state_input.max_player_preview_plans"
+        },
+        {
+          "name": "plans",
+          "type": "Array",
+          "schema": "source_type_io_read_client_plans_state_input.plans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "plans",
+        "error"
+      ],
+      "tests": [
+        "test_c08_type_io_read_client_plans_registration",
+        "test_all_c08_type_io_read_client_plans_input_evidence_is_exact",
+        "test_type_io_read_client_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_client_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadClientPlansProof",
+      "rule": "Source-backed TypeIO.readClientPlans(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_client_plan_config_state": {
+      "status": "active",
+      "source_slice": "N2654",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readClientPlanConfig(Reads)",
+      "params": [
+        {
+          "name": "type",
+          "type": "int",
+          "schema": "source_type_io_read_client_plan_config_state_input.type"
+        },
+        {
+          "name": "value",
+          "type": "Variant",
+          "schema": "source_type_io_read_client_plan_config_state_input.value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "config",
+        "error"
+      ],
+      "tests": [
+        "test_c08_type_io_read_client_plan_config_registration",
+        "test_all_c08_type_io_read_client_plan_config_input_evidence_is_exact",
+        "test_type_io_read_client_plan_config_state",
+        "test_reference_graph_and_actual_c08_type_io_read_client_plan_config"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadClientPlanConfigProof",
+      "rule": "Source-backed TypeIO.readClientPlanConfig(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_string_data_state": {
+      "status": "active",
+      "source_slice": "N2655",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readStringData(DataInput)",
+      "params": [
+        {
+          "name": "slength",
+          "type": "int",
+          "schema": "source_type_io_read_string_data_state_input.slength"
+        },
+        {
+          "name": "bytes",
+          "type": "PackedByteArray",
+          "schema": "source_type_io_read_string_data_state_input.bytes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "string"
+      ],
+      "tests": [
+        "test_c08_type_io_read_string_data_registration",
+        "test_all_c08_type_io_read_string_data_input_evidence_is_exact",
+        "test_type_io_read_string_data_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_data"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringDataProof",
+      "rule": "Source-backed TypeIO.readStringData(DataInput) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_get_max_plans_state": {
+      "status": "active",
+      "source_slice": "N2655",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.getMaxPlans(Queue)",
+      "params": [
+        {
+          "name": "plan_count",
+          "type": "int",
+          "schema": "source_type_io_get_max_plans_state_input.plan_count"
+        },
+        {
+          "name": "max_synced_plans",
+          "type": "int",
+          "schema": "source_type_io_get_max_plans_state_input.max_synced_plans"
+        },
+        {
+          "name": "configs",
+          "type": "Array",
+          "schema": "source_type_io_get_max_plans_state_input.configs"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "used"
+      ],
+      "tests": [
+        "test_c08_type_io_get_max_plans_registration",
+        "test_all_c08_type_io_get_max_plans_input_evidence_is_exact",
+        "test_type_io_get_max_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_get_max_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof",
+      "rule": "Source-backed TypeIO.getMaxPlans(Queue) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_map_io_color_for_state": {
+      "status": "active",
+      "source_slice": "N2655",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "source_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "params": [
+        {
+          "name": "wall_synthetic",
+          "type": "bool",
+          "schema": "source_map_io_color_for_state_input.wall_synthetic"
+        },
+        {
+          "name": "team_color_rgba",
+          "type": "int",
+          "schema": "source_map_io_color_for_state_input.team_color_rgba"
+        },
+        {
+          "name": "overlay_wall_ore",
+          "type": "bool",
+          "schema": "source_map_io_color_for_state_input.overlay_wall_ore"
+        },
+        {
+          "name": "overlay_map_color",
+          "type": "int",
+          "schema": "source_map_io_color_for_state_input.overlay_map_color"
+        },
+        {
+          "name": "wall_solid",
+          "type": "bool",
+          "schema": "source_map_io_color_for_state_input.wall_solid"
+        },
+        {
+          "name": "wall_map_color",
+          "type": "int",
+          "schema": "source_map_io_color_for_state_input.wall_map_color"
+        },
+        {
+          "name": "overlay_use_color",
+          "type": "bool",
+          "schema": "source_map_io_color_for_state_input.overlay_use_color"
+        },
+        {
+          "name": "floor_map_color",
+          "type": "int",
+          "schema": "source_map_io_color_for_state_input.floor_map_color"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "color"
+      ],
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof",
+      "rule": "Source-backed MapIO.colorFor(Block, Block, Block, Team) state from MapIO.java."
+    },
+    "SourceNetState.source_network_io_read_string_state": {
+      "status": "active",
+      "source_slice": "N2655",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "source_method": "NetworkIO.readString(ByteBuffer)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_network_io_read_string_state_input.length"
+        },
+        {
+          "name": "bytes",
+          "type": "PackedByteArray",
+          "schema": "source_network_io_read_string_state_input.bytes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "string"
+      ],
+      "tests": [
+        "test_c08_network_io_read_string_registration",
+        "test_all_c08_network_io_read_string_input_evidence_is_exact",
+        "test_network_io_read_string_state",
+        "test_reference_graph_and_actual_c08_network_io_read_string"
+      ],
+      "runtime_proof": "/root/C08NetworkIOReadStringProof",
+      "rule": "Source-backed NetworkIO.readString(ByteBuffer) state from NetworkIO.java."
     }
   },
   "policy": {

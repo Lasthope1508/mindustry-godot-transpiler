@@ -180,6 +180,20 @@ static func source_data_asset_get_full_path_state(type_folder: String, path: Str
 static func source_data_asset_is_always_embedded_state(type_embedded: bool) -> Dictionary:
 	return {"is_always_embedded": type_embedded}
 
+# DataAsset.isCached() (N2651, DataAsset.java:57-59):
+#     public boolean isCached(){
+#         return overrideCacheFile != null || (stringHash != null && Vars.assetCache.has(stringHash));
+#     }
+# Frame: the three predicate inputs are precomputed
+# bools (the live Vars.assetCache is NOT read in GD);
+# GD only evaluates the `||` / `&&` chain, preserving
+# Java precedence. Eleventh of the thirteen N2651
+# bundled methods (DataAsset.java:57), between
+# isAlwaysEmbedded (DataAsset.java:53) and toString
+# (DataAsset.java:118) in Java order.
+static func source_data_asset_is_cached_state(override_cache_file_present: bool, string_hash_present: bool, asset_cache_has_hash: bool) -> Dictionary:
+	return {"is_cached": override_cache_file_present or (string_hash_present and asset_cache_has_hash)}
+
 # DataAsset.toString() (DataAsset.java:118-120):
 #     @Override
 #     public String toString(){
@@ -285,3 +299,20 @@ static func source_content_asset_get_full_path_state(type_folder: String, folder
 # different method and is NOT this slice.
 static func source_patch_asset_to_string_state(is_object: bool, patch: String, pretty: String) -> Dictionary:
 	return {"to_string": pretty if is_object else patch}
+
+# DataAssetCache.get(String) (N2651, DataAssetCache.java:42-45):
+#     public synchronized @Nullable Fi get(String shaHash){
+#         if(shaHash == null) return null;
+#         return hashToFile.get(shaHash);
+#     }
+# Frame: the hash and the hashToFile map are
+# precomputed; GD only does the nullable lookup.
+# The returned Fi is represented by its file path
+# String (or null). The `synchronized` qualifier
+# has no GD equivalent and is not modeled. Ninth
+# of the thirteen N2651 bundled methods
+# (DataAssetCache.java:42), a new DataAssetCache
+# cluster at the end of this file. C4's
+# get(byte[]) depends on this.
+static func source_data_asset_cache_get_state(sha_hash: Variant, file_by_hash: Dictionary) -> Dictionary:
+	return {"file": null if sha_hash == null else file_by_hash.get(sha_hash, null)}

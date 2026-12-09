@@ -22,6 +22,21 @@ class_name SourceScriptsState
 static func source_scripts_has_errored_state(errored: bool) -> Dictionary:
 	return {"has_errored": errored}
 
+# Scripts.getError(Throwable, boolean) (N2651, Scripts.java:67-70):
+#     private String getError(Throwable t, boolean log){
+#         if(log) Log.err(t);
+#         return t.getClass().getSimpleName() + (t.getMessage() == null ? "" : ": " + t.getMessage());
+#     }
+# Frame: the exception class simple name and message
+# are precomputed (no live Throwable in GD); GD only
+# formats them. The `Log.err` side effect is NOT
+# modeled. Seventh of the thirteen N2651 bundled
+# methods (Scripts.java:67), between hasErrored
+# (Scripts.java:40) and newFloats (Scripts.java:80)
+# in Java order.
+static func source_scripts_get_error_state(class_name_value: String, message: Variant, log: bool) -> Dictionary:
+	return {"error": class_name_value + ("" if message == null else ": " + str(message))}
+
 
 # Scripts.newFloats() (Scripts.java:80-81):
 #     public float[] newFloats(int capacity){

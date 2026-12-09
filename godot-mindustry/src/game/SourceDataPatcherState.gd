@@ -43,6 +43,23 @@ static func source_data_patcher_is_patched_state(patched: bool) -> Dictionary:
 static func source_data_patcher_get_added_content_state(added_content: Array) -> Dictionary:
 	return {"added_content": added_content}
 
+# DataPatcher.checkField(Field) (N2651, DataPatcher.java:745-751):
+#     boolean checkField(Field field){
+#         if(field.isAnnotationPresent(NoPatch.class) || field.getDeclaringClass().isAnnotationPresent(NoPatch.class)){
+#             warn("Field '@' cannot be edited.", field);
+#             return true;
+#         }
+#         return false;
+#     }
+# Frame: the two @NoPatch annotation-presence checks
+# are precomputed bools (no live reflection in GD);
+# GD only ORs them. The `warn` call is NOT modeled.
+# Eighth of the thirteen N2651 bundled methods
+# (DataPatcher.java:745), after getAddedContent
+# (DataPatcher.java:298) in Java order.
+static func source_data_patcher_check_field_state(field_has_no_patch: bool, declaring_class_has_no_patch: bool) -> Dictionary:
+	return {"cannot_edit": field_has_no_patch or declaring_class_has_no_patch}
+
 # DataPatcher.FieldData.toString() (N2644, DataPatcher.java:841-846):
 #     public String toString(){
 #         return "FieldData{" +

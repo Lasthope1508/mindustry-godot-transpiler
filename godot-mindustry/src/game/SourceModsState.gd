@@ -70,6 +70,29 @@ static func source_mods_get_config_state(config_folder_path: String) -> Dictiona
 static func source_mods_get_mod_string_state(found_name: Variant) -> Dictionary:
 	return {"mod": found_name}
 
+# Mods.getPage(Fi) (N2651, Mods.java:434-441):
+#     private PageType getPage(Fi file){
+#         String path = file.path();
+#         return
+#             path.contains("sprites/blocks/environment") || path.contains("sprites-override/blocks/environment") ? PageType.environment :
+#             path.contains("sprites/rubble") || path.contains("sprites-override/rubble") ? PageType.rubble :
+#             path.contains("sprites/ui") || path.contains("sprites-override/ui") ? PageType.ui :
+#             PageType.main;
+#     }
+# Frame: the file path is precomputed; GD runs the
+# same ternary chain and returns the PageType name
+# as a String. Sixth of the thirteen N2651 bundled
+# methods (Mods.java:434), between getModString and
+# hasScripts (Mods.java:488) in Java order.
+static func source_mods_get_page_state(path: String) -> Dictionary:
+	if path.contains("sprites/blocks/environment") or path.contains("sprites-override/blocks/environment"):
+		return {"page": "environment"}
+	if path.contains("sprites/rubble") or path.contains("sprites-override/rubble"):
+		return {"page": "rubble"}
+	if path.contains("sprites/ui") or path.contains("sprites-override/ui"):
+		return {"page": "ui"}
+	return {"page": "main"}
+
 
 # Mods.hasScripts() — Mods.java:488-490:
 #     public boolean hasScripts(){

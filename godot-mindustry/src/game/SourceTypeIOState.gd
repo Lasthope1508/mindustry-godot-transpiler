@@ -24,6 +24,112 @@ class_name SourceTypeIOState
 # supplies their resolved values. Function
 # order follows the Java order (417 -> 1221).
 
+# TypeIO.readMounts(Reads, WeaponMount[]) (TypeIO.java:288-304):
+#     public static WeaponMount[] readMounts(Reads read, WeaponMount[] mounts){
+#         byte len = read.b();
+#         for(int i = 0; i < len; i++){
+#             byte state = read.b();
+#             float ax = read.f(), ay = read.f();
+#
+#             if(i <= mounts.length - 1){
+#                 WeaponMount m = mounts[i];
+#                 m.aimX = ax;
+#                 m.aimY = ay;
+#                 m.shoot = (state & 1) != 0;
+#                 m.rotate = (state & 2) != 0;
+#             }
+#         }
+#
+#         return mounts;
+#     }
+# Frame: the frame supplies the already-read byte
+# length, the precomputed mount array and the
+# already-read per-entry (state, aimX, aimY) values
+# as "entries" dicts -- there is no stream in GD.
+# Only entries whose index fits the array update a
+# mount (the Java `i <= mounts.length - 1` guard);
+# extra entries are consumed by the frame and
+# ignored. Each mount entry is an {"aim_x",
+# "aim_y", "shoot", "rotate"} dict. First function
+# in the file, in Java order (288 before 309
+# readMounts).
+static func source_type_io_read_mounts_array_state(length: int, mounts: Array, entries: Array) -> Dictionary:
+	var result: Array = mounts.duplicate(true)
+	for i in range(mini(length, result.size())):
+		var entry: Dictionary = entries[i]
+		result[i]["aim_x"] = entry.get("aim_x")
+		result[i]["aim_y"] = entry.get("aim_y")
+		result[i]["shoot"] = (int(entry.get("state")) & 1) != 0
+		result[i]["rotate"] = (int(entry.get("state")) & 2) != 0
+	return {"mounts": result}
+
+# TypeIO.readMounts(Reads) (TypeIO.java:309-313):
+#     public static WeaponMount[] readMounts(Reads read){
+#         read.skip(read.b() * (1 + 4 + 4));
+#
+#         return noMounts;
+#     }
+# Frame: the frame supplies the already-read byte
+# length; the Java skip consumes length * 9 bytes
+# (1 state byte + 4 + 4 aim floats per mount) and
+# the result is always the empty noMounts array --
+# the skipped bytes are never decoded.
+static func source_type_io_read_mounts_state(length: int) -> Dictionary:
+	return {"mounts": []}
+
+# TypeIO.readAbilities(Reads, Ability[]) (TypeIO.java:315-330):
+#     public static Ability[] readAbilities(Reads read, Ability[] abilities){
+#         byte len = read.b();
+#
+#         if(len != abilities.length){
+#             abilities = new Ability[len];
+#             for(int i = 0; i < len; i++) abilities[i] = new EmptyDataAbility();
+#         }
+#
+#         for(int i = 0; i < len; i++){
+#             float data = read.f();
+#             if(abilities.length > i){
+#                 abilities[i].data = data;
+#             }
+#         }
+#         return abilities;
+#     }
+# Frame: the frame supplies the already-read byte
+# length, the precomputed ability array (each entry
+# a {"kind", "data"} dict) and the already-read
+# data floats -- there is no stream in GD. When the
+# length differs from the array size the result is
+# a fresh array of EmptyDataAbility entries;
+# otherwise the existing entries keep their kind
+# and only their data is overwritten. The
+# `abilities.length > i` guard is dead in Java
+# (after the realloc the length always equals len)
+# and is not needed in GD.
+static func source_type_io_read_abilities_array_state(length: int, abilities: Array, data_values: Array) -> Dictionary:
+	var result: Array = []
+	if length != abilities.size():
+		for i in range(length):
+			result.append({"kind": "EmptyDataAbility", "data": data_values[i]})
+	else:
+		result = abilities.duplicate(true)
+		for i in range(length):
+			result[i]["data"] = data_values[i]
+	return {"abilities": result}
+
+# TypeIO.readAbilities(Reads) (TypeIO.java:341-344):
+#     public static Ability[] readAbilities(Reads read){
+#         read.skip(read.b());
+#         return noAbilities;
+#     }
+# Frame: the frame supplies the already-read byte
+# length (the number of bytes the Java skip
+# consumes) and the result is always the empty
+# noAbilities array -- the skipped bytes are never
+# decoded. The single-arg overload; the array
+# overload above is readAbilities_array.
+static func source_type_io_read_abilities_state(length: int) -> Dictionary:
+	return {"abilities": []}
+
 # TypeIO.readCommand(Reads) (TypeIO.java:417-420):
 #     public static @Nullable UnitCommand readCommand(Reads read){
 #         int val = read.ub();
@@ -64,6 +170,134 @@ static func source_type_io_read_stance_state(value: int, stance_names: Array) ->
 # block" and the result is null.
 static func source_type_io_read_block_state(id: int, block_name: Variant) -> Dictionary:
 	return {"block": null if id == -1 else block_name}
+
+# TypeIO.getMaxPlans(Queue) (N2655, TypeIO.java:474-497):
+#     public static int getMaxPlans(Queue<BuildPlan> plans){
+#         //limit to prevent buffer overflows
+#         int used = Math.min(plans.size, maxSyncedPlans);
+#         int totalLength = 0;
+#
+#         //prevent buffer overflow by checking config length
+#         for(int i = 0; i < used; i++){
+#             BuildPlan plan = plans.get(i);
+#             if(plan.config instanceof byte[] b){
+#                 totalLength += b.length;
+#             }
+#
+#             if(plan.config instanceof String b){
+#                 totalLength += b.length();
+#             }
+#
+#             if(totalLength > 500){
+#                 used = i + 1;
+#                 break;
+#             }
+#         }
+#
+#         return used;
+#     }
+# Frame: the plan count, the maxSyncedPlans cap
+# (TypeIO.java:40, 20) and the per-plan config
+# descriptors are precomputed -- there is no live
+# BuildPlan queue in GD. Each config entry is a
+# {"kind", "length"} dict; kind "bytes" or "string"
+# adds its length, any other kind adds nothing
+# (a config that is neither byte[] nor String).
+# GD replicates the loop exactly, including the
+# early stop (used = i + 1) once the total passes
+# 500. Second of the four N2655 bundled methods
+# (TypeIO.java:474), between readBlock (TypeIO.java:468)
+# and readClientPlans (TypeIO.java:621) in Java order.
+static func source_type_io_get_max_plans_state(plan_count: int, max_synced_plans: int, configs: Array) -> Dictionary:
+	var used: int = mini(plan_count, max_synced_plans)
+	var total_length: int = 0
+	for i in range(used):
+		var config: Dictionary = configs[i]
+		if config.get("kind") == "bytes" or config.get("kind") == "string":
+			total_length += int(config.get("length", 0))
+		if total_length > 500:
+			used = i + 1
+			break
+	return {"used": used}
+
+# TypeIO.readClientPlans(Reads) (TypeIO.java:621-641):
+#     public static ClientBuildPlans readClientPlans(Reads read){
+#         short amount = read.s();
+#
+#         if(amount == 0) return null;
+#         if(amount > maxPlayerPreviewPlans) throw new RuntimeException("Too many plans: " + amount);
+#
+#         var result = new ClientBuildPlans();
+#         result.ensureCapacity(Math.min(amount, maxPlayerPreviewPlans));
+#         for(int i = 0; i < amount; i++){
+#             int x = read.us();
+#             int y = read.us();
+#             Block block = Vars.content.block(read.us());
+#             if(block == null) throw new ArcRuntimeException("Invalid block ID in block plans! Client is likely using an incorrectly configured mod.");
+#             int rotation = (block.rotate ? read.b() : 0);
+#             Object config = readClientPlanConfig(read);
+#             BuildPlan plan = new BuildPlan(x, y, rotation, block, config);
+#             result.add(plan);
+#         }
+#
+#         return result;
+#     }
+# Frame: the frame supplies the already-read short
+# amount, the maxPlayerPreviewPlans cap (Vars.java:107,
+# 1000) and the fully decoded plan array the loop
+# would have built, already read -- there is no
+# stream in GD. Each entry is an {"x", "y", "block",
+# "rotation", "config"} dict; the block name and the
+# config value are the frame-resolved callee results
+# (content.block and readClientPlanConfig, the latter
+# ported in this same slice). The two Java throws are
+# error envelopes, not throws (GD has no Java throw):
+# amount 0 returns null plans with a null error, too
+# many plans and a null block in any entry return null
+# plans with the Java message. A negative amount
+# returns the frame plans as-is (Java builds an empty
+# list and returns it).
+static func source_type_io_read_client_plans_state(amount: int, max_player_preview_plans: int, plans: Array) -> Dictionary:
+	if amount == 0:
+		return {"plans": null, "error": null}
+	if amount > max_player_preview_plans:
+		return {"plans": null, "error": "Too many plans: " + str(amount)}
+	for plan in plans:
+		if plan.get("block") == null:
+			return {"plans": null, "error": "Invalid block ID in block plans! Client is likely using an incorrectly configured mod."}
+	return {"plans": plans, "error": null}
+
+# TypeIO.readClientPlanConfig(Reads) (TypeIO.java:643-655):
+#     static @Nullable Object readClientPlanConfig(Reads read){
+#         byte type = read.b();
+#         return switch(type){
+#             case 0 -> null;
+#             case 1 -> read.i();
+#             case 2 -> read.l();
+#             case 3 -> read.f();
+#             case 5 -> content.getByID(ContentType.all[read.b()], read.s());
+#             case 10 -> read.bool();
+#             case 11 -> read.d();
+#             default -> throw new IllegalArgumentException("Unknown plan config object type: " + type);
+#         };
+#     }
+# Frame: the frame supplies the already-read type
+# byte and the precomputed resolved value for that
+# branch (the nested readXxx calls and the
+# content.getByID callee are NOT ported); type 0
+# carries no value and the result is null. There
+# is no case 4 -- it falls to the default throw,
+# which is an error envelope here, not a throw (GD
+# has no Java throw). The value is a Variant: int
+# (case 1), long-as-int (case 2, GD int is 64-bit),
+# float (case 3), content name (case 5), bool
+# (case 10) or double-as-float (case 11).
+static func source_type_io_read_client_plan_config_state(type: int, value: Variant) -> Dictionary:
+	match type:
+		0, 1, 2, 3, 5, 10, 11:
+			return {"config": null if type == 0 else value, "error": null}
+		_:
+			return {"config": null, "error": "Unknown plan config object type: " + str(type)}
 
 # TypeIO.validClientPlanConfig(Object) (TypeIO.java:658-660):
 #     static boolean validClientPlanConfig(Object o){
@@ -113,6 +347,24 @@ static func source_type_io_read_kick_state(value: int) -> Dictionary:
 static func source_type_io_read_marker_control_state(value: int) -> Dictionary:
 	var names: Array[String] = ["remove", "world", "minimap", "autoscale", "pos", "endPos", "drawLayer", "color", "radius", "stroke", "outline", "rotation", "shape", "arc", "flushText", "fontSize", "textHeight", "textAlign", "lineAlign", "labelFlags", "texture", "textureSize", "posi", "uvi", "colori"]
 	return {"marker_control": "LMarkerControl." + names[value]}
+# TypeIO.readVecNullable(Reads) (TypeIO.java:894-897):
+#     public static @Nullable Vec2 readVecNullable(Reads read){
+#         float x = read.f(), y = read.f();
+#         return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);
+#     }
+# Frame: the frame supplies the two already-read
+# floats; GD returns {"vec": null} when either
+# is NaN, else {"vec": {"x", "y"}} -- the same
+# dict shape readVec2 returns, carried under
+# the "vec" key (the readContent precedent:
+# nullable content rides inside the envelope
+# as a Variant value). The draft says
+# "Nullable Vec3 (flag byte + 3 floats)"; the
+# pinned upstream body is a Vec2 with a NaN
+# sentinel on two floats.
+static func source_type_io_read_vec_nullable_state(fx: float, fy: float) -> Dictionary:
+	return {"vec": null if is_nan(fx) or is_nan(fy) else {"x": fx, "y": fy}}
+
 # TypeIO.readVec2(Reads, Vec2) (TypeIO.java:909-910):
 #     public static Vec2 readVec2(Reads read, Vec2 base){
 #         return base.set(read.f(), read.f());
@@ -130,6 +382,44 @@ static func source_type_io_read_vec2_vec2_state(base_x: float, base_y: float, fx
 #     }
 static func source_type_io_read_vec2_state(fx: float, fy: float) -> Dictionary:
 	return {"x": fx, "y": fy}
+
+# TypeIO.readStatus(Reads) (TypeIO.java:944-964):
+#     public static StatusEntry readStatus(Reads read){
+#         short id = read.s();
+#         float time = read.f();
+#         StatusEntry result = new StatusEntry().set(content.getByID(ContentType.status, id), time);
+#         if(result.effect.dynamic){
+#             int flags = read.ub();
+#             if((flags & (1 << 0)) != 0) result.damageMultiplier = read.f();
+#             if((flags & (1 << 1)) != 0) result.healthMultiplier = read.f();
+#             if((flags & (1 << 2)) != 0) result.speedMultiplier = read.f();
+#             if((flags & (1 << 3)) != 0) result.reloadMultiplier = read.f();
+#             if((flags & (1 << 4)) != 0) result.buildSpeedMultiplier = read.f();
+#             if((flags & (1 << 5)) != 0) result.dragMultiplier = read.f();
+#             if((flags & (1 << 6)) != 0) result.armorOverride = read.f();
+#         }
+#         return result;
+#     }
+# Frame: the frame supplies the resolved status
+# name (the A1 readContent callee), the time,
+# the dynamic flag, the flags byte, and the
+# seven multiplier values in flag order, all
+# precomputed. GD applies a multiplier only
+# when the effect is dynamic AND its flag bit
+# is set; otherwise the StatusEntry default
+# (1.0, armor -1.0).
+static func source_type_io_read_status_state(effect_name: Variant, time: float, dynamic: bool, flags: int, damage_multiplier: float, health_multiplier: float, speed_multiplier: float, reload_multiplier: float, build_speed_multiplier: float, drag_multiplier: float, armor_override: float) -> Dictionary:
+	return {
+		"effect": effect_name,
+		"time": time,
+		"damage_multiplier": damage_multiplier if dynamic and (flags & 1) != 0 else 1.0,
+		"health_multiplier": health_multiplier if dynamic and (flags & 2) != 0 else 1.0,
+		"speed_multiplier": speed_multiplier if dynamic and (flags & 4) != 0 else 1.0,
+		"reload_multiplier": reload_multiplier if dynamic and (flags & 8) != 0 else 1.0,
+		"build_speed_multiplier": build_speed_multiplier if dynamic and (flags & 16) != 0 else 1.0,
+		"drag_multiplier": drag_multiplier if dynamic and (flags & 32) != 0 else 1.0,
+		"armor_override": armor_override if dynamic and (flags & 64) != 0 else -1.0,
+	}
 
 # TypeIO.readItems(Reads, ItemStack) (TypeIO.java:971-972):
 #     public static ItemStack readItems(Reads read, ItemStack stack){
@@ -149,6 +439,41 @@ static func source_type_io_read_items_item_stack_state(item: String, amount: int
 #     }
 static func source_type_io_read_items_state(item: String, amount: int) -> Dictionary:
 	return {"item": item, "amount": amount}
+
+# TypeIO.readItemStacks(Reads) (TypeIO.java:986-992):
+#     public static ItemStack[] readItemStacks(Reads read){
+#         short count = read.s();
+#         ItemStack[] stacks = new ItemStack[count];
+#         for(int i = 0; i < count; i++)
+#             stacks[i] = readItems(read);
+#         return stacks;
+#     }
+# Frame: the frame supplies the already-read
+# short count and the fully decoded ItemStack
+# array the nested readItems calls would have
+# produced, already read. Each entry is a
+# readItems(Reads) result dict {"item", "amount"}.
+static func source_type_io_read_item_stacks_state(count: int, stacks: Array) -> Dictionary:
+	return {"stacks": stacks}
+
+# TypeIO.readLiquidStacks(Reads) (TypeIO.java:1002-1010):
+#     public static LiquidStack[] readLiquidStacks(Reads read){
+#         short count = read.s();
+#         LiquidStack[] stacks = new LiquidStack[count];
+#         for(int i = 0; i < count; i++){
+#             Liquid liquid = readLiquid(read);
+#             stacks[i] = new LiquidStack(liquid, read.f());
+#         }
+#         return stacks;
+#     }
+# Frame: the frame supplies the already-read
+# short count and the fully decoded LiquidStack
+# array the nested readLiquid calls would have
+# produced, already read. Each entry is a
+# {"liquid", "amount"} dict; the liquid name is
+# the A1 readLiquid callee's resolved name.
+static func source_type_io_read_liquid_stacks_state(count: int, stacks: Array) -> Dictionary:
+	return {"stacks": stacks}
 
 # TypeIO.readTeam(Reads) (TypeIO.java:1016-1017):
 #     public static Team readTeam(Reads read){
@@ -211,6 +536,25 @@ static func source_type_io_read_color_state(rgba: int) -> Dictionary:
 # for frame fidelity only.
 static func source_type_io_read_color_color_state(rgba: int, cr: float, cg: float, cb: float, ca: float) -> Dictionary:
 	return {"r": float((rgba >> 24) & 0xff) / 255.0, "g": float((rgba >> 16) & 0xff) / 255.0, "b": float((rgba >> 8) & 0xff) / 255.0, "a": float(rgba & 0xff) / 255.0}
+
+# TypeIO.readIntSeq(Reads) (TypeIO.java:1063-1071):
+#     public static IntSeq readIntSeq(Reads read){
+#         int size = read.i();
+#         IntSeq result = new IntSeq(size);
+#         for(int i = 0; i < size; i++){
+#             result.items[i] = read.i();
+#         }
+#         result.size = size;
+#         return result;
+#     }
+# Frame: the frame supplies the already-read
+# int size and the fully decoded int array the
+# Reads stream would have produced, already
+# read. Java builds a fresh IntSeq of that
+# size, fills items, then sets size; the GD
+# result carries both size and items.
+static func source_type_io_read_int_seq_state(size: int, items: Array) -> Dictionary:
+	return {"size": size, "items": items}
 
 # TypeIO.readContent(Reads) (TypeIO.java:1078-1081):
 #     public static Content readContent(Reads read){
@@ -289,6 +633,98 @@ static func source_type_io_read_sound_state(sound_name: String) -> Dictionary:
 static func source_type_io_read_weather_state(id: int, weather_name: Variant) -> Dictionary:
 	return {"weather": null if id == -1 else weather_name}
 
+# TypeIO.readString(Reads) (TypeIO.java:1136-1143):
+#     public static String readString(Reads read){
+#         byte exists = read.b();
+#         if(exists != 0){
+#             return read.str();
+#         }else{
+#             return null;
+#         }
+#     }
+# Frame: the frame supplies the already-read
+# exists byte (read.b()) and the string
+# read.str() would return, precomputed --
+# there is no stream in GD. exists == 0
+# means "no string" and the result is null.
+static func source_type_io_read_string_state(exists: int, text: Variant) -> Dictionary:
+	return {"string": null if exists == 0 else text}
+
+# TypeIO.readString(ByteBuffer) (TypeIO.java:1155-1164):
+#     public static String readString(ByteBuffer read){
+#         short slength = read.getShort();
+#         if(slength != -1){
+#             byte[] bytes = new byte[slength];
+#             read.get(bytes);
+#             return new String(bytes, charset);
+#         }else{
+#             return null;
+#         }
+#     }
+# Frame: the frame supplies the already-read
+# short length and the slength bytes the
+# ByteBuffer would have produced, already
+# read -- there is no stream in GD. -1 means
+# "no string" and the result is null; otherwise
+# the bytes decode as UTF-8 (Vars.charset is
+# UTF-8, Vars.java:75). NOT a twin of
+# NetworkIO.readString: different length
+# semantics (short vs unsigned byte) and a
+# different class/file.
+static func source_type_io_read_string_byte_buffer_state(slength: int, bytes: PackedByteArray) -> Dictionary:
+	return {"string": null if slength == -1 else bytes.get_string_from_utf8()}
+
+# TypeIO.readBytes(Reads) (TypeIO.java:1171-1174):
+#     public static byte[] readBytes(Reads read){
+#         short length = read.s();
+#         return read.b(new byte[length]);
+#     }
+# Frame: the frame supplies the already-read
+# short length and the bytes the Reads stream
+# would have produced, already read -- there
+# is no stream in GD. Java fills a fresh
+# byte[length] array and returns it; the GD
+# result is exactly the frame's bytes. The
+# length is carried for frame fidelity.
+static func source_type_io_read_bytes_state(length: int, bytes: PackedByteArray) -> Dictionary:
+	return {"bytes": bytes}
+
+# TypeIO.readInts(Reads) (TypeIO.java:1183-1190):
+#     public static int[] readInts(Reads read){
+#         short length = read.s();
+#         int[] out = new int[length];
+#         for(int i = 0; i < length; i++){
+#             out[i] = read.i();
+#         }
+#         return out;
+#     }
+# Frame: the frame supplies the already-read
+# short length and the ints the Reads stream
+# would have produced (one read.i() per
+# slot), already read -- there is no stream
+# in GD. GD int is 64-bit; frame values stay
+# inside the Java int32 range.
+static func source_type_io_read_ints_state(length: int, ints: Array) -> Dictionary:
+	return {"ints": ints}
+
+# TypeIO.readShorts(Reads) (TypeIO.java:1199-1206):
+#     public static short[] readShorts(Reads read){
+#         short length = read.s();
+#         short[] out = new short[length];
+#         for(int i = 0; i < length; i++){
+#             out[i] = read.s();
+#         }
+#         return out;
+#     }
+# Frame: the frame supplies the already-read
+# short length and the shorts the Reads stream
+# would have produced (one read.s() per
+# slot), already read -- there is no stream
+# in GD. GD int is 64-bit; frame values stay
+# inside the Java int16 range (-32768..32767).
+static func source_type_io_read_shorts_state(length: int, shorts: Array) -> Dictionary:
+	return {"shorts": shorts}
+
 # TypeIO.readTraceInfo(Reads) (TypeIO.java:1221-1222):
 #     public static TraceInfo readTraceInfo(Reads read){
 #         return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));
@@ -301,6 +737,76 @@ static func source_type_io_read_weather_state(id: int, weather_name: Variant) ->
 # into real bools by the frame.
 static func source_type_io_read_trace_info_state(ip: String, uuid: String, locale: String, modded: bool, mobile: bool, times_joined: int, times_kicked: int, ips: Array, names: Array) -> Dictionary:
 	return {"ip": ip, "uuid": uuid, "locale": locale, "modded": modded, "mobile": mobile, "times_joined": times_joined, "times_kicked": times_kicked, "ips": ips, "names": names}
+
+# TypeIO.readStrings(Reads) (TypeIO.java:1239-1246):
+#     public static String[] readStrings(Reads read){
+#         int length = read.ub();
+#         var result = new String[length];
+#         for(int j = 0; j < length; j++){
+#             result[j] = readString(read);
+#         }
+#         return result;
+#     }
+# Frame: the frame supplies the already-read
+# unsigned byte length and the fully decoded
+# string array the nested readString calls
+# would have produced, already read. Each cell
+# is a readString(Reads) result of the B1
+# slice, so a null cell is a legitimate value.
+static func source_type_io_read_strings_state(length: int, strings: Array) -> Dictionary:
+	return {"strings": strings}
+
+# TypeIO.readStringArray(Reads) (TypeIO.java:1259-1271):
+#     public static String[][] readStringArray(Reads read){
+#         int rows = read.ub();
+#
+#         String[][] strings = new String[rows][];
+#         for(int i = 0; i < rows; i++){
+#             int columns = read.ub();
+#             strings[i] = new String[columns];
+#             for(int j = 0; j < columns; j++){
+#                 strings[i][j] = readString(read);
+#             }
+#         }
+#         return strings;
+#     }
+# Frame: the frame supplies the already-read
+# row count and the fully decoded 2D string
+# array the Reads stream would have produced,
+# already read -- there is no stream in GD.
+# Each cell is a readString(Reads) result of
+# this same slice, so a null cell is a
+# legitimate value. The readTraceInfo
+# precedent (N2611) does the same: its Java
+# body calls readString three times, yet the
+# GD function takes ip/uuid/locale precomputed.
+static func source_type_io_read_string_array_state(rows: int, strings: Array) -> Dictionary:
+	return {"strings": strings}
+
+# TypeIO.readStringData(DataInput) (N2655, TypeIO.java:1283-1292):
+#     public static String readStringData(DataInput buffer) throws IOException{
+#         short slength = buffer.readShort();
+#         if(slength != -1){
+#             byte[] bytes = new byte[slength];
+#             buffer.readFully(bytes);
+#             return new String(bytes, charset);
+#         }else{
+#             return null;
+#         }
+#     }
+# Frame: the GD function receives the already-read
+# short length and the slength bytes the DataInput
+# would have produced, already read -- there is no
+# stream in GD. The -1 sentinel means null, otherwise
+# the bytes decode as UTF-8 (Vars.charset is UTF-8,
+# Vars.java:75). Same shape as readString(ByteBuffer)
+# (N2652) but from a DataInput, not a ByteBuffer.
+# Third of the four N2655 bundled methods
+# (TypeIO.java:1283), between readStringArray
+# (TypeIO.java:1259) and BuildingBox (TypeIO.java:1328)
+# in Java order.
+static func source_type_io_read_string_data_state(slength: int, bytes: PackedByteArray) -> Dictionary:
+	return {"string": null if slength == -1 else bytes.get_string_from_utf8()}
 
 # TypeIO.BuildingBox.toString() (N2644, TypeIO.java:1328-1331):
 #     public String toString(){
@@ -327,3 +833,29 @@ static func source_building_box_to_string_state(pos: int) -> Dictionary:
 # in Java order.
 static func source_unit_box_to_string_state(id: int) -> Dictionary:
 	return {"to_string": "UnitBox{id=" + str(id) + "}"}
+
+# MapIO.colorFor(Block, Block, Block, Team) (N2655, MapIO.java:208-213):
+#     public static int colorFor(Block wall, Block floor, Block overlay, Team team){
+#         if(wall.synthetic()){
+#             return team.color.rgba();
+#         }
+#         return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();
+#     }
+# Frame: every block property the ternary chain reads
+# is precomputed -- the wall synthetic flag, the team
+# color rgba, the overlay wallOre/useColor flags and
+# map color, the wall solid flag and map color, the
+# floor map color. GD only applies the Java ternary
+# chain (right-associative) to those precomputed rgba
+# ints; no live Block/Team is read. The overlay is a
+# Floor in Java (cast), so wallOre/useColor are Floor
+# fields. First MapIO function in the io home
+# (SourceTypeIOState.gd holds no other MapIO function
+# yet), so it sits after the last TypeIO function
+# (UnitBox) at the end of the file. Fourth of the
+# four N2655 bundled methods (MapIO.java:208).
+static func source_map_io_color_for_state(wall_synthetic: bool, team_color_rgba: int, overlay_wall_ore: bool, overlay_map_color: int, wall_solid: bool, wall_map_color: int, overlay_use_color: bool, floor_map_color: int) -> Dictionary:
+	if wall_synthetic:
+		return {"color": team_color_rgba}
+	var picked: int = overlay_map_color if overlay_wall_ore else (wall_map_color if wall_solid else (floor_map_color if not overlay_use_color else overlay_map_color))
+	return {"color": picked}

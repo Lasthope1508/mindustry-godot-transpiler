@@ -290676,6 +290676,1996 @@
       "runtime_proof": "/root/C08TypeIOReadWeatherProof",
       "rule": "Source-backed TypeIO.readWeather(Reads) state from TypeIO.java."
     },
+    "source_item_is_on_planet_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_is_on_planet_state",
+      "source_slice": "N2651",
+      "keys": {
+        "super_is_on_planet": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return super.isOnPlanet(planet) && !hidden;",
+          "rule": "The super call result (UnlockableContent.isOnPlanet, ported N2605), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_is_on_planet_state"
+          ]
+        },
+        "hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return super.isOnPlanet(planet) && !hidden;",
+          "rule": "The `hidden` field (Item.java:49, default false), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_is_on_planet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemIsOnPlanetProof",
+      "rule": "Source-backed Item.isOnPlanet(Planet) state from core/src/mindustry/type/Item.java."
+    },
+    "source_item_is_on_planet_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_is_on_planet_state",
+      "source_slice": "N2651",
+      "keys": {
+        "is_on_planet": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return super.isOnPlanet(planet) && !hidden;",
+          "rule": "Whether the item appears on the planet (Item.java:63): super result AND NOT hidden.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_is_on_planet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemIsOnPlanetProof",
+      "rule": "Source-backed Item.isOnPlanet(Planet) state from core/src/mindustry/type/Item.java."
+    },
+    "source_map_locales_current_locale_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state",
+      "source_slice": "N2651",
+      "keys": {
+        "locale_setting": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        String locale = settings.getString(\"locale\");",
+          "rule": "The `settings.getString(\"locale\")` value (MapLocales.java:98), precomputed; \"default\" means unset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state"
+          ]
+        },
+        "default_language": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            locale = Locale.getDefault().getLanguage();",
+          "rule": "The `Locale.getDefault().getLanguage()` value (MapLocales.java:100), precomputed; no live Locale access in GD.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesCurrentLocaleProof",
+      "rule": "Source-backed MapLocales.currentLocale() state from core/src/mindustry/type/MapLocales.java."
+    },
+    "source_map_locales_current_locale_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state",
+      "source_slice": "N2651",
+      "keys": {
+        "locale": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return locale;",
+          "rule": "The current locale (MapLocales.java:102): the setting, or the default language when the setting is \"default\".",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesCurrentLocaleProof",
+      "rule": "Source-backed MapLocales.currentLocale() state from core/src/mindustry/type/MapLocales.java."
+    },
+    "source_maps_shuffle_mode_valid_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_shuffle_mode_valid_state",
+      "source_slice": "N2651",
+      "keys": {
+        "mode_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            if(mode == Gamemode.survival || mode == Gamemode.attack || mode == Gamemode.sandbox) return !pvp;",
+          "rule": "The Gamemode enum name (Maps.java:515-517), precomputed; GD compares names, not live enum values.",
+          "used_by": [
+            "SourceMapsState.source_maps_shuffle_mode_valid_state"
+          ]
+        },
+        "map_custom": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            boolean pvp = !map.custom && Structs.contains(pvpMaps, map.file.nameWithoutExtension());",
+          "rule": "The `map.custom` field (Maps.java:514), precomputed.",
+          "used_by": [
+            "SourceMapsState.source_maps_shuffle_mode_valid_state"
+          ]
+        },
+        "map_file_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            boolean pvp = !map.custom && Structs.contains(pvpMaps, map.file.nameWithoutExtension());",
+          "rule": "The `map.file.nameWithoutExtension()` value (Maps.java:514), precomputed.",
+          "used_by": [
+            "SourceMapsState.source_maps_shuffle_mode_valid_state"
+          ]
+        },
+        "pvp_maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            boolean pvp = !map.custom && Structs.contains(pvpMaps, map.file.nameWithoutExtension());",
+          "rule": "The `pvpMaps` name list (Maps.java:514), precomputed as an Array of Strings.",
+          "used_by": [
+            "SourceMapsState.source_maps_shuffle_mode_valid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsShuffleModeValidProof",
+      "rule": "Source-backed Maps.ShuffleMode.valid(Gamemode, Map) state from core/src/mindustry/maps/Maps.java."
+    },
+    "source_maps_shuffle_mode_valid_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_shuffle_mode_valid_state",
+      "source_slice": "N2651",
+      "keys": {
+        "valid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            if(mode == Gamemode.pvp) return map.custom || pvp;",
+          "rule": "Whether the map is valid for the mode (Maps.java:513-518): survival/attack/sandbox accept non-pvp maps, pvp accepts custom or pvp maps, any other mode accepts everything.",
+          "used_by": [
+            "SourceMapsState.source_maps_shuffle_mode_valid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsShuffleModeValidProof",
+      "rule": "Source-backed Maps.ShuffleMode.valid(Gamemode, Map) state from core/src/mindustry/maps/Maps.java."
+    },
+    "source_map_extra_tags_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_extra_tags_state",
+      "source_slice": "N2651",
+      "keys": {
+        "attack_valid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        Gamemode mode = Gamemode.attack.valid(this) ? Gamemode.attack : Gamemode.survival;",
+          "rule": "The `Gamemode.attack.valid(this)` result (Map.java:221), precomputed; the Gamemode validator lambda is NOT ported.",
+          "used_by": [
+            "SourceMapState.source_map_extra_tags_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapExtraTagsProof",
+      "rule": "Source-backed Map.extraTags() state from core/src/mindustry/maps/Map.java."
+    },
+    "source_map_extra_tags_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_extra_tags_state",
+      "source_slice": "N2651",
+      "keys": {
+        "tags": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Seq.with(mode.name());",
+          "rule": "The extra tags (Map.java:222): [\"attack\"] when attack is valid on this map, else [\"survival\"].",
+          "used_by": [
+            "SourceMapState.source_map_extra_tags_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapExtraTagsProof",
+      "rule": "Source-backed Map.extraTags() state from core/src/mindustry/maps/Map.java."
+    },
+    "source_maps_by_name_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_by_name_state",
+      "source_slice": "N2651",
+      "keys": {
+        "map_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return maps.find(m -> m.name().equals(name));",
+          "rule": "The name to look up (Maps.java:106).",
+          "used_by": [
+            "SourceMapsState.source_maps_by_name_state"
+          ]
+        },
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return maps.find(m -> m.name().equals(name));",
+          "rule": "The precomputed map list (Maps.java:106): an Array of Dictionaries with a \"name\" key each; the live `all()` list is NOT read in GD.",
+          "used_by": [
+            "SourceMapsState.source_maps_by_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsByNameProof",
+      "rule": "Source-backed Maps.byName(String) state from core/src/mindustry/maps/Maps.java."
+    },
+    "source_maps_by_name_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_by_name_state",
+      "source_slice": "N2651",
+      "keys": {
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return maps.find(m -> m.name().equals(name));",
+          "rule": "The first map whose name equals the lookup (Maps.java:106), as its entry Dictionary, or null when no map matches.",
+          "used_by": [
+            "SourceMapsState.source_maps_by_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsByNameProof",
+      "rule": "Source-backed Maps.byName(String) state from core/src/mindustry/maps/Maps.java."
+    },
+    "source_mods_get_page_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_page_state",
+      "source_slice": "N2651",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        String path = file.path();",
+          "rule": "The `file.path()` value (Mods.java:435), precomputed.",
+          "used_by": [
+            "SourceModsState.source_mods_get_page_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetPageProof",
+      "rule": "Source-backed Mods.getPage(Fi) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_mods_get_page_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_page_state",
+      "source_slice": "N2651",
+      "keys": {
+        "page": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            path.contains(\"sprites/blocks/environment\") || path.contains(\"sprites-override/blocks/environment\") ? PageType.environment :",
+          "rule": "The PageType name (Mods.java:436-440): \"environment\", \"rubble\", \"ui\" or \"main\", in that priority order.",
+          "used_by": [
+            "SourceModsState.source_mods_get_page_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetPageProof",
+      "rule": "Source-backed Mods.getPage(Fi) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_scripts_get_error_state_input": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_get_error_state",
+      "source_slice": "N2651",
+      "keys": {
+        "class_name_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        return t.getClass().getSimpleName() + (t.getMessage() == null ? \"\" : \": \" + t.getMessage());",
+          "rule": "The `t.getClass().getSimpleName()` value (Scripts.java:69), precomputed. `class_name` is a GDScript keyword, so the frame input is class_name_value (the N2613 precedent).",
+          "used_by": [
+            "SourceScriptsState.source_scripts_get_error_state"
+          ]
+        },
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        return t.getClass().getSimpleName() + (t.getMessage() == null ? \"\" : \": \" + t.getMessage());",
+          "rule": "The `t.getMessage()` value (Scripts.java:69), precomputed; null when the exception has no message.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_get_error_state"
+          ]
+        },
+        "log": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        if(log) Log.err(t);",
+          "rule": "The `log` flag (Scripts.java:68), carried for frame fidelity; the Log.err side effect is NOT modeled.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_get_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsGetErrorProof",
+      "rule": "Source-backed Scripts.getError(Throwable, boolean) state from core/src/mindustry/mod/Scripts.java."
+    },
+    "source_scripts_get_error_state_result": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_get_error_state",
+      "source_slice": "N2651",
+      "keys": {
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        return t.getClass().getSimpleName() + (t.getMessage() == null ? \"\" : \": \" + t.getMessage());",
+          "rule": "The error string (Scripts.java:69): class simple name, plus \": \" + message when the message is not null.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_get_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsGetErrorProof",
+      "rule": "Source-backed Scripts.getError(Throwable, boolean) state from core/src/mindustry/mod/Scripts.java."
+    },
+    "source_data_patcher_check_field_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_check_field_state",
+      "source_slice": "N2651",
+      "keys": {
+        "field_has_no_patch": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(field.isAnnotationPresent(NoPatch.class) || field.getDeclaringClass().isAnnotationPresent(NoPatch.class)){",
+          "rule": "Whether `field.isAnnotationPresent(NoPatch.class)` (DataPatcher.java:746), precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_check_field_state"
+          ]
+        },
+        "declaring_class_has_no_patch": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(field.isAnnotationPresent(NoPatch.class) || field.getDeclaringClass().isAnnotationPresent(NoPatch.class)){",
+          "rule": "Whether `field.getDeclaringClass().isAnnotationPresent(NoPatch.class)` (DataPatcher.java:746), precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_check_field_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherCheckFieldProof",
+      "rule": "Source-backed DataPatcher.checkField(Field) state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_data_patcher_check_field_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_check_field_state",
+      "source_slice": "N2651",
+      "keys": {
+        "cannot_edit": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            return true;",
+          "rule": "Whether the field cannot be edited (DataPatcher.java:746-750): true when the field or its declaring class carries @NoPatch, else false.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_check_field_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherCheckFieldProof",
+      "rule": "Source-backed DataPatcher.checkField(Field) state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_data_asset_cache_get_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_get_state",
+      "source_slice": "N2651",
+      "keys": {
+        "sha_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        if(shaHash == null) return null;",
+          "rule": "The hash to look up (DataAssetCache.java:43); null means \"no file\".",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_get_state"
+          ]
+        },
+        "file_by_hash": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        return hashToFile.get(shaHash);",
+          "rule": "The `hashToFile` map (DataAssetCache.java:44), precomputed as a Dictionary from hash String to file path String.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheGetProof",
+      "rule": "Source-backed DataAssetCache.get(String) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "source_data_asset_cache_get_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_get_state",
+      "source_slice": "N2651",
+      "keys": {
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        return hashToFile.get(shaHash);",
+          "rule": "The cached file path (DataAssetCache.java:44), or null when the hash is null or absent from the map.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheGetProof",
+      "rule": "Source-backed DataAssetCache.get(String) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "source_net_get_packet_id_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_get_packet_id_state",
+      "source_slice": "N2651",
+      "keys": {
+        "packet_class_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        int id = packetToId.get(packet.getClass(), -1);",
+          "rule": "The `packet.getClass()` simple name (Net.java:73), precomputed.",
+          "used_by": [
+            "SourceNetState.source_net_get_packet_id_state"
+          ]
+        },
+        "packet_to_id": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        int id = packetToId.get(packet.getClass(), -1);",
+          "rule": "The `packetToId` map (Net.java:73), precomputed as a Dictionary from packet class name to byte id.",
+          "used_by": [
+            "SourceNetState.source_net_get_packet_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetGetPacketIdProof",
+      "rule": "Source-backed Net.getPacketId(Packet) state from core/src/mindustry/net/Net.java."
+    },
+    "source_net_get_packet_id_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_get_packet_id_state",
+      "source_slice": "N2651",
+      "keys": {
+        "packet_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return (byte)id;",
+          "rule": "The packet id byte (Net.java:76) as an int; -1 when the packet class is unknown (Java throws ArcRuntimeException there -- GD returns the -1 sentinel instead, see DEFERRED).",
+          "used_by": [
+            "SourceNetState.source_net_get_packet_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetGetPacketIdProof",
+      "rule": "Source-backed Net.getPacketId(Packet) state from core/src/mindustry/net/Net.java."
+    },
+    "source_data_asset_is_cached_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_is_cached_state",
+      "source_slice": "N2651",
+      "keys": {
+        "override_cache_file_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return overrideCacheFile != null || (stringHash != null && Vars.assetCache.has(stringHash));",
+          "rule": "Whether `overrideCacheFile != null` (DataAsset.java:58), precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_is_cached_state"
+          ]
+        },
+        "string_hash_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return overrideCacheFile != null || (stringHash != null && Vars.assetCache.has(stringHash));",
+          "rule": "Whether `stringHash != null` (DataAsset.java:58), precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_is_cached_state"
+          ]
+        },
+        "asset_cache_has_hash": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return overrideCacheFile != null || (stringHash != null && Vars.assetCache.has(stringHash));",
+          "rule": "Whether `Vars.assetCache.has(stringHash)` (DataAsset.java:58), precomputed; the live asset cache is NOT read in GD.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_is_cached_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetIsCachedProof",
+      "rule": "Source-backed DataAsset.isCached() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "source_data_asset_is_cached_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_is_cached_state",
+      "source_slice": "N2651",
+      "keys": {
+        "is_cached": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return overrideCacheFile != null || (stringHash != null && Vars.assetCache.has(stringHash));",
+          "rule": "Whether the asset is cached (DataAsset.java:58): an override cache file exists, or a string hash exists and the asset cache has it.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_is_cached_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetIsCachedProof",
+      "rule": "Source-backed DataAsset.isCached() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "source_steam_admin_is_admin_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_is_admin_state",
+      "source_slice": "N2651",
+      "keys": {
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        if(!id.startsWith(\"steam:\")) return false;",
+          "rule": "The id to check (SteamAdmin.java:72).",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_admin_state"
+          ]
+        },
+        "admins": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        return data.admins.contains(id.substring(\"steam:\".length()));",
+          "rule": "The `data.admins` set (SteamAdmin.java:73), precomputed as an Array of id suffixes (without the \"steam:\" prefix).",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_admin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminIsAdminProof",
+      "rule": "Source-backed SteamAdmin.isAdmin(String) state from core/src/mindustry/net/SteamAdmin.java."
+    },
+    "source_steam_admin_is_admin_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_is_admin_state",
+      "source_slice": "N2651",
+      "keys": {
+        "is_admin": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        return data.admins.contains(id.substring(\"steam:\".length()));",
+          "rule": "Whether the id is a Steam admin (SteamAdmin.java:72-73): the id starts with \"steam:\" and its suffix is in the admin set.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_admin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminIsAdminProof",
+      "rule": "Source-backed SteamAdmin.isAdmin(String) state from core/src/mindustry/net/SteamAdmin.java."
+    },
+    "source_steam_admin_is_banned_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_is_banned_state",
+      "source_slice": "N2651",
+      "keys": {
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        if(!id.startsWith(\"steam:\") || !Core.settings.getBool(\"steampublichost2\")) return false;",
+          "rule": "The id to check (SteamAdmin.java:67).",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_banned_state"
+          ]
+        },
+        "steampublichost2": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        if(!id.startsWith(\"steam:\") || !Core.settings.getBool(\"steampublichost2\")) return false;",
+          "rule": "The `Core.settings.getBool(\"steampublichost2\")` value (SteamAdmin.java:67), precomputed; false means a private lobby, where bans are ignored.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_banned_state"
+          ]
+        },
+        "bans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        return data.bans.contains(id.substring(\"steam:\".length()));",
+          "rule": "The `data.bans` set (SteamAdmin.java:68), precomputed as an Array of id suffixes (without the \"steam:\" prefix).",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminIsBannedProof",
+      "rule": "Source-backed SteamAdmin.isBanned(String) state from core/src/mindustry/net/SteamAdmin.java."
+    },
+    "source_steam_admin_is_banned_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_is_banned_state",
+      "source_slice": "N2651",
+      "keys": {
+        "is_banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        return data.bans.contains(id.substring(\"steam:\".length()));",
+          "rule": "Whether the id is banned (SteamAdmin.java:67-68): the id starts with \"steam:\", the lobby is public, and its suffix is in the ban set.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminIsBannedProof",
+      "rule": "Source-backed SteamAdmin.isBanned(String) state from core/src/mindustry/net/SteamAdmin.java."
+    },
+    "source_type_io_read_string_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_state",
+      "source_slice": "N2652",
+      "keys": {
+        "exists": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return read.str();",
+          "rule": "The already-read byte the Reads stream produced (TypeIO.java:1137): nonzero means a string follows.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_state"
+          ]
+        },
+        "text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return read.str();",
+          "rule": "The string read.str() would return (TypeIO.java:1139); null when exists is 0.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringProof",
+      "rule": "Source-backed TypeIO.readString(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_string_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_state",
+      "source_slice": "N2652",
+      "keys": {
+        "string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return read.str();",
+          "rule": "The string (TypeIO.java:1139-1141): null when exists is 0, else the read string.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringProof",
+      "rule": "Source-backed TypeIO.readString(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_string_byte_buffer_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_byte_buffer_state",
+      "source_slice": "N2652",
+      "keys": {
+        "slength": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return new String(bytes, charset);",
+          "rule": "The already-read short the ByteBuffer produced (TypeIO.java:1156): the byte length, -1 for null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_byte_buffer_state"
+          ]
+        },
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return new String(bytes, charset);",
+          "rule": "The slength bytes read.get(bytes) would return (TypeIO.java:1157-1158); empty when slength is -1.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_byte_buffer_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringByteBufferProof",
+      "rule": "Source-backed TypeIO.readString(ByteBuffer) state from TypeIO.java."
+    },
+    "source_type_io_read_string_byte_buffer_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_byte_buffer_state",
+      "source_slice": "N2652",
+      "keys": {
+        "string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return new String(bytes, charset);",
+          "rule": "The string (TypeIO.java:1159-1161): null when slength is -1, else the UTF-8 decode of the bytes.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_byte_buffer_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringByteBufferProof",
+      "rule": "Source-backed TypeIO.readString(ByteBuffer) state from TypeIO.java."
+    },
+    "source_type_io_read_bytes_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_bytes_state",
+      "source_slice": "N2652",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return read.b(new byte[length]);",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1172): the byte count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_bytes_state"
+          ]
+        },
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return read.b(new byte[length]);",
+          "rule": "The bytes read.b(new byte[length]) would return (TypeIO.java:1173).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_bytes_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadBytesProof",
+      "rule": "Source-backed TypeIO.readBytes(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_bytes_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_bytes_state",
+      "source_slice": "N2652",
+      "keys": {
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return read.b(new byte[length]);",
+          "rule": "The bytes (TypeIO.java:1173).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_bytes_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadBytesProof",
+      "rule": "Source-backed TypeIO.readBytes(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_ints_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_ints_state",
+      "source_slice": "N2652",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return out;",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1184): the int count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_ints_state"
+          ]
+        },
+        "ints": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return out;",
+          "rule": "The ints the read.i() loop would produce (TypeIO.java:1185-1188).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_ints_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadIntsProof",
+      "rule": "Source-backed TypeIO.readInts(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_ints_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_ints_state",
+      "source_slice": "N2652",
+      "keys": {
+        "ints": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return out;",
+          "rule": "The ints (TypeIO.java:1189).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_ints_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadIntsProof",
+      "rule": "Source-backed TypeIO.readInts(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_shorts_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_shorts_state",
+      "source_slice": "N2652",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return out;",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1200): the short count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_shorts_state"
+          ]
+        },
+        "shorts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return out;",
+          "rule": "The shorts the read.s() loop would produce (TypeIO.java:1201-1204).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_shorts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadShortsProof",
+      "rule": "Source-backed TypeIO.readShorts(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_shorts_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_shorts_state",
+      "source_slice": "N2652",
+      "keys": {
+        "shorts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return out;",
+          "rule": "The shorts (TypeIO.java:1205).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_shorts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadShortsProof",
+      "rule": "Source-backed TypeIO.readShorts(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_string_array_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_array_state",
+      "source_slice": "N2652",
+      "keys": {
+        "rows": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return strings;",
+          "rule": "The already-read unsigned byte the Reads stream produced (TypeIO.java:1260): the row count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_array_state"
+          ]
+        },
+        "strings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return strings;",
+          "rule": "The 2D string array the nested readString calls would produce (TypeIO.java:1262-1269).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringArrayProof",
+      "rule": "Source-backed TypeIO.readStringArray(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_string_array_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_array_state",
+      "source_slice": "N2652",
+      "keys": {
+        "strings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return strings;",
+          "rule": "The strings (TypeIO.java:1270).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringArrayProof",
+      "rule": "Source-backed TypeIO.readStringArray(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_vec_nullable_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_vec_nullable_state",
+      "source_slice": "N2653",
+      "keys": {
+        "fx": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);",
+          "rule": "The first already-read float the Reads stream produced (TypeIO.java:895): the x component.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec_nullable_state"
+          ]
+        },
+        "fy": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);",
+          "rule": "The second already-read float the Reads stream produced (TypeIO.java:895): the y component.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec_nullable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadVecNullableProof",
+      "rule": "Source-backed TypeIO.readVecNullable(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_vec_nullable_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_vec_nullable_state",
+      "source_slice": "N2653",
+      "keys": {
+        "vec": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);",
+          "rule": "The nullable Vec2: null when either float is NaN, else {\"x\", \"y\"} (TypeIO.java:896).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec_nullable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadVecNullableProof",
+      "rule": "Source-backed TypeIO.readVecNullable(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_status_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "source_slice": "N2653",
+      "keys": {
+        "effect_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The status name the frame resolved from content.getByID(ContentType.status, id) (TypeIO.java:948) -- the A1 readContent callee.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The already-read float the Reads stream produced (TypeIO.java:945): the status time.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "dynamic": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "Whether the resolved effect is dynamic (TypeIO.java:950): only dynamic effects read the flags byte.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "flags": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The already-read unsigned byte the Reads stream produced (TypeIO.java:952): which multiplier fields are set.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "damage_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The damageMultiplier value the stream would produce when flag bit 0 is set (TypeIO.java:954).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "health_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The healthMultiplier value the stream would produce when flag bit 1 is set (TypeIO.java:955).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "speed_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The speedMultiplier value the stream would produce when flag bit 2 is set (TypeIO.java:956).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "reload_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The reloadMultiplier value the stream would produce when flag bit 3 is set (TypeIO.java:957).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "build_speed_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The buildSpeedMultiplier value the stream would produce when flag bit 4 is set (TypeIO.java:958).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "drag_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The dragMultiplier value the stream would produce when flag bit 5 is set (TypeIO.java:959).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "armor_override": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The armorOverride value the stream would produce when flag bit 6 is set (TypeIO.java:960).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStatusProof",
+      "rule": "Source-backed TypeIO.readStatus(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_status_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "source_slice": "N2653",
+      "keys": {
+        "effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The status effect (TypeIO.java:948).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The status time (TypeIO.java:945).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "damage_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The damageMultiplier: the stream value when dynamic and flag bit 0 is set, else the 1.0 default (TypeIO.java:954, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "health_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The healthMultiplier: the stream value when dynamic and flag bit 1 is set, else the 1.0 default (TypeIO.java:955, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "speed_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The speedMultiplier: the stream value when dynamic and flag bit 2 is set, else the 1.0 default (TypeIO.java:956, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "reload_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The reloadMultiplier: the stream value when dynamic and flag bit 3 is set, else the 1.0 default (TypeIO.java:957, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "build_speed_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The buildSpeedMultiplier: the stream value when dynamic and flag bit 4 is set, else the 1.0 default (TypeIO.java:958, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "drag_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The dragMultiplier: the stream value when dynamic and flag bit 5 is set, else the 1.0 default (TypeIO.java:959, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "armor_override": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The armorOverride: the stream value when dynamic and flag bit 6 is set, else the -1.0 default (TypeIO.java:960, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStatusProof",
+      "rule": "Source-backed TypeIO.readStatus(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_item_stacks_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_item_stacks_state",
+      "source_slice": "N2653",
+      "keys": {
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stacks;",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:987): the stack count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_item_stacks_state"
+          ]
+        },
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stacks;",
+          "rule": "The ItemStack array the nested readItems calls would produce (TypeIO.java:989-990).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_item_stacks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadItemStacksProof",
+      "rule": "Source-backed TypeIO.readItemStacks(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_item_stacks_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_item_stacks_state",
+      "source_slice": "N2653",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stacks;",
+          "rule": "The stacks (TypeIO.java:991).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_item_stacks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadItemStacksProof",
+      "rule": "Source-backed TypeIO.readItemStacks(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_liquid_stacks_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_liquid_stacks_state",
+      "source_slice": "N2653",
+      "keys": {
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stacks;",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1003): the stack count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_liquid_stacks_state"
+          ]
+        },
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stacks;",
+          "rule": "The LiquidStack array the nested readLiquid calls would produce (TypeIO.java:1005-1008).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_liquid_stacks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadLiquidStacksProof",
+      "rule": "Source-backed TypeIO.readLiquidStacks(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_liquid_stacks_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_liquid_stacks_state",
+      "source_slice": "N2653",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stacks;",
+          "rule": "The stacks (TypeIO.java:1009).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_liquid_stacks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadLiquidStacksProof",
+      "rule": "Source-backed TypeIO.readLiquidStacks(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_int_seq_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_int_seq_state",
+      "source_slice": "N2653",
+      "keys": {
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The already-read int the Reads stream produced (TypeIO.java:1064): the IntSeq size.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_int_seq_state"
+          ]
+        },
+        "items": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The int array the nested read.i() calls would produce (TypeIO.java:1066-1068).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_int_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof",
+      "rule": "Source-backed TypeIO.readIntSeq(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_int_seq_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_int_seq_state",
+      "source_slice": "N2653",
+      "keys": {
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The IntSeq size, set from the read size (TypeIO.java:1069).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_int_seq_state"
+          ]
+        },
+        "items": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The IntSeq items (TypeIO.java:1067).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_int_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof",
+      "rule": "Source-backed TypeIO.readIntSeq(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_strings_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_strings_state",
+      "source_slice": "N2653",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The already-read unsigned byte the Reads stream produced (TypeIO.java:1240): the string count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_strings_state"
+          ]
+        },
+        "strings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The string array the nested readString calls would produce (TypeIO.java:1242-1244).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_strings_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringsProof",
+      "rule": "Source-backed TypeIO.readStrings(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_strings_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_strings_state",
+      "source_slice": "N2653",
+      "keys": {
+        "strings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The strings (TypeIO.java:1245).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_strings_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringsProof",
+      "rule": "Source-backed TypeIO.readStrings(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_mounts_array_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_mounts_array_state",
+      "source_slice": "N2654",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return mounts;",
+          "rule": "The already-read byte length (TypeIO.java:289): the entry count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_mounts_array_state"
+          ]
+        },
+        "mounts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return mounts;",
+          "rule": "The precomputed mount array the entries are written into (TypeIO.java:288).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_mounts_array_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return mounts;",
+          "rule": "The already-read per-entry (state, aimX, aimY) values, one dict per entry (TypeIO.java:291-292).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_mounts_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadMountsArrayProof",
+      "rule": "Source-backed TypeIO.readMounts(Reads, WeaponMount[]) state from TypeIO.java."
+    },
+    "source_type_io_read_mounts_array_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_mounts_array_state",
+      "source_slice": "N2654",
+      "keys": {
+        "mounts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return mounts;",
+          "rule": "The mounts with aimX/aimY/shoot/rotate updated for the in-range entries (TypeIO.java:294-300).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_mounts_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadMountsArrayProof",
+      "rule": "Source-backed TypeIO.readMounts(Reads, WeaponMount[]) state from TypeIO.java."
+    },
+    "source_type_io_read_mounts_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_mounts_state",
+      "source_slice": "N2654",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return noMounts;",
+          "rule": "The already-read byte length (TypeIO.java:310): the mount count the Java skip multiplies by 9 bytes.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_mounts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadMountsProof",
+      "rule": "Source-backed TypeIO.readMounts(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_mounts_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_mounts_state",
+      "source_slice": "N2654",
+      "keys": {
+        "mounts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return noMounts;",
+          "rule": "The empty noMounts array (TypeIO.java:312).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_mounts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadMountsProof",
+      "rule": "Source-backed TypeIO.readMounts(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_abilities_array_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_abilities_array_state",
+      "source_slice": "N2654",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return abilities;",
+          "rule": "The already-read byte length (TypeIO.java:316): the ability count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_abilities_array_state"
+          ]
+        },
+        "abilities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return abilities;",
+          "rule": "The precomputed ability array the data floats are written into (TypeIO.java:315).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_abilities_array_state"
+          ]
+        },
+        "data_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return abilities;",
+          "rule": "The already-read data floats, one per ability (TypeIO.java:324).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_abilities_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesArrayProof",
+      "rule": "Source-backed TypeIO.readAbilities(Reads, Ability[]) state from TypeIO.java."
+    },
+    "source_type_io_read_abilities_array_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_abilities_array_state",
+      "source_slice": "N2654",
+      "keys": {
+        "abilities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return abilities;",
+          "rule": "The abilities, reallocated as EmptyDataAbility entries when the length differs, else the same entries with overwritten data (TypeIO.java:318-329).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_abilities_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesArrayProof",
+      "rule": "Source-backed TypeIO.readAbilities(Reads, Ability[]) state from TypeIO.java."
+    },
+    "source_type_io_read_abilities_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_abilities_state",
+      "source_slice": "N2654",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return noAbilities;",
+          "rule": "The already-read byte length (TypeIO.java:342): the number of bytes the Java skip consumes.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_abilities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesProof",
+      "rule": "Source-backed TypeIO.readAbilities(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_abilities_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_abilities_state",
+      "source_slice": "N2654",
+      "keys": {
+        "abilities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return noAbilities;",
+          "rule": "The empty noAbilities array (TypeIO.java:343).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_abilities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadAbilitiesProof",
+      "rule": "Source-backed TypeIO.readAbilities(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_client_plans_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_client_plans_state",
+      "source_slice": "N2654",
+      "keys": {
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:622): the plan count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plans_state"
+          ]
+        },
+        "max_player_preview_plans": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The maxPlayerPreviewPlans cap (Vars.java:107, 1000) the throw compares against (TypeIO.java:625).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plans_state"
+          ]
+        },
+        "plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The fully decoded plan array the loop would build (TypeIO.java:627-639).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadClientPlansProof",
+      "rule": "Source-backed TypeIO.readClientPlans(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_client_plans_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_client_plans_state",
+      "source_slice": "N2654",
+      "keys": {
+        "plans": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The plans, or null when amount is 0 (TypeIO.java:624).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plans_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "Null on success; the \"Too many plans: N\" or \"Invalid block ID in block plans! ...\" message for the throw branches (TypeIO.java:625, 634).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadClientPlansProof",
+      "rule": "Source-backed TypeIO.readClientPlans(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_client_plan_config_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_client_plan_config_state",
+      "source_slice": "N2654",
+      "keys": {
+        "type": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return switch(type){",
+          "rule": "The already-read type byte (TypeIO.java:644): the switch selector.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plan_config_state"
+          ]
+        },
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return switch(type){",
+          "rule": "The precomputed resolved value for the selected branch (TypeIO.java:646-653): int, long, float, content name, bool or double; null for case 0.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plan_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadClientPlanConfigProof",
+      "rule": "Source-backed TypeIO.readClientPlanConfig(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_client_plan_config_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_client_plan_config_state",
+      "source_slice": "N2654",
+      "keys": {
+        "config": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return switch(type){",
+          "rule": "The decoded config value, or null for case 0 (TypeIO.java:646).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plan_config_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return switch(type){",
+          "rule": "Null on success; the \"Unknown plan config object type: N\" message for the default branch (TypeIO.java:654).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_client_plan_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadClientPlanConfigProof",
+      "rule": "Source-backed TypeIO.readClientPlanConfig(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_string_data_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_data_state",
+      "source_slice": "N2655",
+      "keys": {
+        "slength": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        short slength = buffer.readShort();",
+          "rule": "The already-read short the DataInput produced (TypeIO.java:1284): the byte length, -1 for null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_data_state"
+          ]
+        },
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        short slength = buffer.readShort();",
+          "rule": "The slength bytes readFully would return (TypeIO.java:1285-1286); empty when slength is -1.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringDataProof",
+      "rule": "Source-backed TypeIO.readStringData(DataInput) state from TypeIO.java."
+    },
+    "source_type_io_read_string_data_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_data_state",
+      "source_slice": "N2655",
+      "keys": {
+        "string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return new String(bytes, charset);",
+          "rule": "The string (TypeIO.java:1287-1290): null when slength is -1, else the UTF-8 decode of the bytes.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringDataProof",
+      "rule": "Source-backed TypeIO.readStringData(DataInput) state from TypeIO.java."
+    },
+    "source_type_io_get_max_plans_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_get_max_plans_state",
+      "source_slice": "N2655",
+      "keys": {
+        "plan_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int used = Math.min(plans.size, maxSyncedPlans);",
+          "rule": "The plans.size the loop bounds (TypeIO.java:475): the number of plans in the queue.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_get_max_plans_state"
+          ]
+        },
+        "max_synced_plans": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int used = Math.min(plans.size, maxSyncedPlans);",
+          "rule": "The maxSyncedPlans cap (TypeIO.java:40, 20): used starts at min(plan_count, this).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_get_max_plans_state"
+          ]
+        },
+        "configs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int used = Math.min(plans.size, maxSyncedPlans);",
+          "rule": "The per-plan config descriptors (TypeIO.java:480-487): one {\"kind\", \"length\"} dict per plan; kind \"bytes\" or \"string\" adds its length, any other kind adds nothing.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_get_max_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof",
+      "rule": "Source-backed TypeIO.getMaxPlans(Queue) state from TypeIO.java."
+    },
+    "source_type_io_get_max_plans_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_get_max_plans_state",
+      "source_slice": "N2655",
+      "keys": {
+        "used": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return used;",
+          "rule": "The used count (TypeIO.java:496): min(plan_count, max_synced_plans), cut to i + 1 when the config length total passes 500.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_get_max_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof",
+      "rule": "Source-backed TypeIO.getMaxPlans(Queue) state from TypeIO.java."
+    },
+    "source_map_io_color_for_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "source_slice": "N2655",
+      "keys": {
+        "wall_synthetic": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "wall.synthetic() (MapIO.java:209): when true the team color wins outright.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "team_color_rgba": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "team.color.rgba() (MapIO.java:210): the packed rgba int returned for a synthetic wall.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "overlay_wall_ore": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "((Floor)overlay).wallOre (MapIO.java:212): when true the overlay map color wins.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "overlay_map_color": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "overlay.mapColor.rgba() (MapIO.java:212): the packed rgba int of the overlay map color.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "wall_solid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "wall.solid (MapIO.java:212): when true (and no wall ore) the wall map color wins.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "wall_map_color": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "wall.mapColor.rgba() (MapIO.java:212): the packed rgba int of the wall map color.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "overlay_use_color": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "overlay.useColor (MapIO.java:212): when false (and no wall ore, no solid wall) the floor map color wins.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "floor_map_color": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "floor.mapColor.rgba() (MapIO.java:212): the packed rgba int of the floor map color.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOColorForProof",
+      "rule": "Source-backed MapIO.colorFor(Block, Block, Block, Team) state from MapIO.java."
+    },
+    "source_map_io_color_for_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "source_slice": "N2655",
+      "keys": {
+        "color": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "The picked map color rgba int (MapIO.java:209-212): team color for a synthetic wall, else the ternary-chain pick.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOColorForProof",
+      "rule": "Source-backed MapIO.colorFor(Block, Block, Block, Team) state from MapIO.java."
+    },
+    "source_network_io_read_string_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_read_string_state",
+      "source_slice": "N2655",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        short length = (short)(buffer.get() & 0xff);",
+          "rule": "The already-read unsigned-byte length the ByteBuffer produced (NetworkIO.java:224): 0..255, never -1.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_string_state"
+          ]
+        },
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        short length = (short)(buffer.get() & 0xff);",
+          "rule": "The length bytes buffer.get(bytes) would return (NetworkIO.java:225-226); empty when length is 0.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIOReadStringProof",
+      "rule": "Source-backed NetworkIO.readString(ByteBuffer) state from NetworkIO.java."
+    },
+    "source_network_io_read_string_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_read_string_state",
+      "source_slice": "N2655",
+      "keys": {
+        "string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        return new String(bytes, charset);",
+          "rule": "The string (NetworkIO.java:227): the UTF-8 decode of the bytes; never null.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIOReadStringProof",
+      "rule": "Source-backed NetworkIO.readString(ByteBuffer) state from NetworkIO.java."
+    },
     "source_l_executor_set_i_receiver": {
       "status": "active",
       "owner": "LExecutor.SetI.java_method_run_0",

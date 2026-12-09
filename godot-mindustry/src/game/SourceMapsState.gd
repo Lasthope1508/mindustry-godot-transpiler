@@ -27,6 +27,46 @@ class_name SourceMapsState
 static func source_maps_get_shuffle_mode_state(shuffle_mode: String) -> Dictionary:
 	return {"shuffle_mode": "ShuffleMode." + shuffle_mode}
 
+# Maps.byName(String) (N2651, Maps.java:105-107):
+#     public Map byName(String name){
+#         return maps.find(m -> m.name().equals(name));
+#     }
+# Frame: the map list is precomputed as an Array of
+# entry Dictionaries with a "name" key (the live
+# `all()` list is NOT read in GD); GD returns the
+# first entry whose name equals the lookup, or null.
+# Fifth of the thirteen N2651 bundled methods
+# (Maps.java:105), after getShuffleMode (Maps.java:55)
+# and before ShuffleMode.valid (Maps.java:513) in
+# Java order.
+static func source_maps_by_name_state(map_name: String, maps: Array) -> Dictionary:
+	for entry in maps:
+		if entry.get("name") == map_name:
+			return {"map": entry}
+	return {"map": null}
+
+# Maps.ShuffleMode.valid(Gamemode, Map) (N2651, Maps.java:513-518):
+#         private static boolean valid(Gamemode mode, Map map){
+#             boolean pvp = !map.custom && Structs.contains(pvpMaps, map.file.nameWithoutExtension());
+#             if(mode == Gamemode.survival || mode == Gamemode.attack || mode == Gamemode.sandbox) return !pvp;
+#             if(mode == Gamemode.pvp) return map.custom || pvp;
+#             return true;
+#         }
+# Frame: the mode name, the map custom flag, the map
+# file name and the pvp map list are all precomputed;
+# GD only runs the bool logic. Third of the thirteen
+# N2651 bundled methods (Maps.java:513), after byName
+# (Maps.java:105) and before ShuffleMode.next
+# (Maps.java:521) in Java order. B5's Map.compareTo
+# depends on this.
+static func source_maps_shuffle_mode_valid_state(mode_name: String, map_custom: bool, map_file_name: String, pvp_maps: Array) -> Dictionary:
+	var pvp: bool = not map_custom and pvp_maps.has(map_file_name)
+	if mode_name == "survival" or mode_name == "attack" or mode_name == "sandbox":
+		return {"valid": not pvp}
+	if mode_name == "pvp":
+		return {"valid": map_custom or pvp}
+	return {"valid": true}
+
 # Maps.ShuffleMode.next(Gamemode, Map) (N2629, Maps.java:521-522):
 #         public Map next(Gamemode mode, @Nullable Map previous){
 #             return provider.next(mode, previous);
