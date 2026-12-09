@@ -1,6 +1,13 @@
 # Windows N3018–N3022 — final publication candidate
 
 Status: **LOCAL CANDIDATE; final mirror/full gate pending; not published**.
+The `26d7aedb1` full-gate attempt stopped RED at 8,637/9,001 tests
+(121/190 chunks): one stale emitted-file-count assertion, zero errors/skips.
+The count assertion is corrected locally; a fresh final gate is still required.
+The focused canonical-catalog test passes with exact count805 and explicit
+membership checks for SetI and BulletHandler; no behavior assertion was removed.
+[Count RED archive](evidence/2026-12-09-windows-n3018-n3022-alias-repair/source-symbol-count-red-preserved.zip)
+SHA256: `1b8c18e2c7cc8624ed249d3cc4f6ec6fd00a577ba7edee2b85056dcfda12d356`.
 Latest integrated main: `505b78e7698728ab91cadff9a9b1eca132497479`;
 VM N2611–N2635 are preserved. The original gate RED, minimal alias repair,
 and latest integrated checks are recorded in the 2026-12-09 sections below.
