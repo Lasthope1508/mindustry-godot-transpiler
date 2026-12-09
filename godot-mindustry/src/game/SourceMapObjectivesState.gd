@@ -293,3 +293,102 @@ static func source_map_objectives_destroy_core_objective_update_state(core_count
 # Frame: The toString is a constant; no inputs.
 static func source_map_objectives_destroy_core_objective_to_string_state() -> Dictionary:
 	return {"to_string": "destroyCore"}
+
+# MapObjective text x12 (N2638, batch C8-32
+# SLOT-A20 -- Tier A). Twelve text() methods of
+# mindustry.game.MapObjectives subclasses
+# (MapObjectives.java:312-732), appended after the A19
+# functions in Java order. text() frames hand
+# preformatted bundle strings; GD echoes them verbatim.
+
+
+# MapObjectives.ResearchObjective.text() (MapObjectives.java:312-314):
+#     public String text(){
+# return Core.bundle.format("objective.research", content.emoji(), content.localizedName);
+# Frame: Core.bundle.format is live bundle formatting; the frame hands the preformatted string.
+static func source_map_objectives_research_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.ProduceObjective.text() (MapObjectives.java:343-345):
+#     public String text(){
+# return Core.bundle.format("objective.produce", content.emoji(), content.localizedName);
+# Frame: Core.bundle.format is live bundle formatting; the frame hands the preformatted string.
+static func source_map_objectives_produce_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.ItemObjective.text() (MapObjectives.java:376-378):
+#     public String text(){
+# return Core.bundle.format("objective.item", state.rules.defaultTeam.items().get(item), amount, item.emoji(), item.localizedName);
+# Frame: The current item count sits inside the preformatted string; the frame hands the formatted string.
+static func source_map_objectives_item_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.CoreItemObjective.text() (MapObjectives.java:409-411):
+#     public String text(){
+# return Core.bundle.format("objective.coreitem", state.stats.coreItemCount.get(item), amount, item.emoji(), item.localizedName);
+# Frame: The current core item count sits inside the preformatted string; the frame hands the formatted string.
+static func source_map_objectives_core_item_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.BuildCountObjective.text() (MapObjectives.java:442-444):
+#     public String text(){
+# return Core.bundle.format("objective.build", count - state.stats.placedBlockCount.get(block, 0), block.emoji(), block.localizedName);
+# Frame: The remaining build count sits inside the preformatted string; the frame hands the formatted string.
+static func source_map_objectives_build_count_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.UnitCountObjective.text() (MapObjectives.java:475-477):
+#     public String text(){
+# return Core.bundle.format("objective.buildunit", count - state.rules.defaultTeam.data().countType(unit), unit.emoji(), unit.localizedName);
+# Frame: The remaining unit count sits inside the preformatted string; the frame hands the formatted string.
+static func source_map_objectives_unit_count_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.DestroyUnitsObjective.text() (MapObjectives.java:506-508):
+#     public String text(){
+# return Core.bundle.format("objective.destroyunits", count - state.stats.enemyUnitsDestroyed);
+# Frame: The remaining enemy count sits inside the preformatted string; the frame hands the formatted string.
+static func source_map_objectives_destroy_units_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.DestroyBlockObjective.text() (MapObjectives.java:608-610):
+#     public String text(){
+# return Core.bundle.format("objective.destroyblock", block.emoji(), block.localizedName);
+# Frame: Core.bundle.format is live bundle formatting; the frame hands the preformatted string.
+static func source_map_objectives_destroy_block_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.DestroyBlocksObjective.text() (MapObjectives.java:653-655):
+#     public String text(){
+# return Core.bundle.format("objective.destroyblocks", progress(), positions.length, block.emoji(), block.localizedName);
+# Frame: progress() sits inside the preformatted string; the frame hands the formatted string.
+static func source_map_objectives_destroy_blocks_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.CommandModeObjective.text() (MapObjectives.java:676-678):
+#     public String text(){
+# return Core.bundle.get("objective.command");
+# Frame: Core.bundle.get is live bundle lookup; the frame hands the resolved string.
+static func source_map_objectives_command_mode_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.FlagObjective.text() (MapObjectives.java:705-714):
+#     public String text(){
+#         if(text == null) return null;
+#
+#         if(text.startsWith("@")){
+#             if(state.mapLocales.containsProperty(text.substring(1))) return state.mapLocales.getProperty(text.substring(1));
+#             return Core.bundle.get(text.substring(1));
+#         }else{
+#             return text;
+#         }
+# Frame: The null / "@"-locale / raw branches resolve before the frame; the frame hands the resolved string (nullable).
+static func source_map_objectives_flag_objective_text_state(formatted_text: Variant) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.DestroyCoreObjective.text() (MapObjectives.java:730-732):
+#     public String text(){
+# return Core.bundle.get("objective.destroycore");
+# Frame: Core.bundle.get is live bundle lookup; the frame hands the resolved string.
+static func source_map_objectives_destroy_core_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}

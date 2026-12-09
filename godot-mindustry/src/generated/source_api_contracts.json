@@ -98727,6 +98727,306 @@
       ],
       "runtime_proof": "/root/C08DestroyCoreObjectiveToStringProof",
       "rule": "Source-backed MapObjectives.DestroyCoreObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_research_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2638",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ResearchObjective.text()",
+      "params": [
+        {
+          "name": "formatted_text",
+          "type": "String",
+          "schema": "source_research_objective_text_input.formatted_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_research_objective_text_registration",
+        "test_all_c08_research_objective_text_input_evidence_is_exact",
+        "test_research_objective_text_state",
+        "test_reference_graph_and_actual_c08_research_objective_text"
+      ],
+      "runtime_proof": "/root/C08ResearchObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_produce_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2638",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ProduceObjective.text()",
+      "params": [
+        {
+          "name": "formatted_text",
+          "type": "String",
+          "schema": "source_produce_objective_text_input.formatted_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_produce_objective_text_registration",
+        "test_all_c08_produce_objective_text_input_evidence_is_exact",
+        "test_produce_objective_text_state",
+        "test_reference_graph_and_actual_c08_produce_objective_text"
+      ],
+      "runtime_proof": "/root/C08ProduceObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_item_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2638",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ItemObjective.text()",
+      "params": [
+        {
+          "name": "formatted_text",
+          "type": "String",
+          "schema": "source_item_objective_text_input.formatted_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_item_objective_text_registration",
+        "test_all_c08_item_objective_text_input_evidence_is_exact",
+        "test_item_objective_text_state",
+        "test_reference_graph_and_actual_c08_item_objective_text"
+      ],
+      "runtime_proof": "/root/C08ItemObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_core_item_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2638",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.CoreItemObjective.text()",
+      "params": [
+        {
+          "name": "formatted_text",
+          "type": "String",
+          "schema": "source_core_item_objective_text_input.formatted_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_core_item_objective_text_registration",
+        "test_all_c08_core_item_objective_text_input_evidence_is_exact",
+        "test_core_item_objective_text_state",
+        "test_reference_graph_and_actual_c08_core_item_objective_text"
+      ],
+      "runtime_proof": "/root/C08CoreItemObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_build_count_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2638",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.BuildCountObjective.text()",
+      "params": [
+        {
+          "name": "formatted_text",
+          "type": "String",
+          "schema": "source_build_count_objective_text_input.formatted_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_build_count_objective_text_registration",
+        "test_all_c08_build_count_objective_text_input_evidence_is_exact",
+        "test_build_count_objective_text_state",
+        "test_reference_graph_and_actual_c08_build_count_objective_text"
+      ],
+      "runtime_proof": "/root/C08BuildCountObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.BuildCountObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_unit_count_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2638",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.UnitCountObjective.text()",
+      "params": [
+        {
+          "name": "formatted_text",
+          "type": "String",
+          "schema": "source_unit_count_objective_text_input.formatted_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_unit_count_objective_text_registration",
+        "test_all_c08_unit_count_objective_text_input_evidence_is_exact",
+        "test_unit_count_objective_text_state",
+        "test_reference_graph_and_actual_c08_unit_count_objective_text"
+      ],
+      "runtime_proof": "/root/C08UnitCountObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.UnitCountObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2638",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.DestroyUnitsObjective.text()",
+      "params": [
+        {
+          "name": "formatted_text",
+          "type": "String",
+          "schema": "source_destroy_units_objective_text_input.formatted_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_destroy_units_objective_text_registration",
+        "test_all_c08_destroy_units_objective_text_input_evidence_is_exact",
+        "test_destroy_units_objective_text_state",
+        "test_reference_graph_and_actual_c08_destroy_units_objective_text"
+      ],
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyUnitsObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2638",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.DestroyBlockObjective.text()",
+      "params": [
+        {
+          "name": "formatted_text",
+          "type": "String",
+          "schema": "source_destroy_block_objective_text_input.formatted_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_destroy_block_objective_text_registration",
+        "test_all_c08_destroy_block_objective_text_input_evidence_is_exact",
+        "test_destroy_block_objective_text_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_text"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyBlockObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2638",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.DestroyBlocksObjective.text()",
+      "params": [
+        {
+          "name": "formatted_text",
+          "type": "String",
+          "schema": "source_destroy_blocks_objective_text_input.formatted_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_destroy_blocks_objective_text_registration",
+        "test_all_c08_destroy_blocks_objective_text_input_evidence_is_exact",
+        "test_destroy_blocks_objective_text_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_text"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_command_mode_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2638",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.CommandModeObjective.text()",
+      "params": [
+        {
+          "name": "formatted_text",
+          "type": "String",
+          "schema": "source_command_mode_objective_text_input.formatted_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_command_mode_objective_text_registration",
+        "test_all_c08_command_mode_objective_text_input_evidence_is_exact",
+        "test_command_mode_objective_text_state",
+        "test_reference_graph_and_actual_c08_command_mode_objective_text"
+      ],
+      "runtime_proof": "/root/C08CommandModeObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.CommandModeObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_flag_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2638",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.FlagObjective.text()",
+      "params": [
+        {
+          "name": "formatted_text",
+          "type": "Variant",
+          "schema": "source_flag_objective_text_input.formatted_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_flag_objective_text_registration",
+        "test_all_c08_flag_objective_text_input_evidence_is_exact",
+        "test_flag_objective_text_state",
+        "test_reference_graph_and_actual_c08_flag_objective_text"
+      ],
+      "runtime_proof": "/root/C08FlagObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.FlagObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2638",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.DestroyCoreObjective.text()",
+      "params": [
+        {
+          "name": "formatted_text",
+          "type": "String",
+          "schema": "source_destroy_core_objective_text_input.formatted_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_destroy_core_objective_text_registration",
+        "test_all_c08_destroy_core_objective_text_input_evidence_is_exact",
+        "test_destroy_core_objective_text_state",
+        "test_reference_graph_and_actual_c08_destroy_core_objective_text"
+      ],
+      "runtime_proof": "/root/C08DestroyCoreObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyCoreObjective.text() state from core/src/mindustry/game/MapObjectives.java."
     }
   },
   "policy": {

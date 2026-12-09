@@ -286639,6 +286639,462 @@
       },
       "runtime_proof": "/root/C08DestroyCoreObjectiveToStringProof",
       "rule": "Source-backed MapObjectives.DestroyCoreObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_research_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_research_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.research\", content.emoji(), content.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.research\" (MapObjectives.java:312-314).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_research_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ResearchObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_research_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_research_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.research\", content.emoji(), content.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:312-314).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_research_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ResearchObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_produce_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.produce\", content.emoji(), content.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.produce\" (MapObjectives.java:343-345).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_produce_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ProduceObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_produce_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.produce\", content.emoji(), content.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:343-345).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_produce_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ProduceObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_item_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_item_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.item\", state.rules.defaultTeam.items().get(item), amount, item.emoji(), item.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.item\" (MapObjectives.java:376-378).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_item_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_item_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.item\", state.rules.defaultTeam.items().get(item), amount, item.emoji(), item.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:376-378).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_core_item_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.coreitem\", state.stats.coreItemCount.get(item), amount, item.emoji(), item.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.coreitem\" (MapObjectives.java:409-411).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreItemObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_core_item_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.coreitem\", state.stats.coreItemCount.get(item), amount, item.emoji(), item.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:409-411).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreItemObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_build_count_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.build\", count - state.stats.placedBlockCount.get(block, 0), block.emoji(), block.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.build\" (MapObjectives.java:442-444).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildCountObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.BuildCountObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_build_count_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.build\", count - state.stats.placedBlockCount.get(block, 0), block.emoji(), block.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:442-444).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildCountObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.BuildCountObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_unit_count_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.buildunit\", count - state.rules.defaultTeam.data().countType(unit), unit.emoji(), unit.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.buildunit\" (MapObjectives.java:475-477).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitCountObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.UnitCountObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_unit_count_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.buildunit\", count - state.rules.defaultTeam.data().countType(unit), unit.emoji(), unit.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:475-477).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitCountObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.UnitCountObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_units_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.destroyunits\", count - state.stats.enemyUnitsDestroyed)",
+          "rule": "The preformatted bundle string for \"objective.destroyunits\" (MapObjectives.java:506-508).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyUnitsObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_units_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.destroyunits\", count - state.stats.enemyUnitsDestroyed);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:506-508).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyUnitsObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_block_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.destroyblock\", block.emoji(), block.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.destroyblock\" (MapObjectives.java:608-610).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlockObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyBlockObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_block_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.destroyblock\", block.emoji(), block.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:608-610).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlockObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyBlockObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_blocks_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.destroyblocks\", progress(), positions.length, block.emoji(), block.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.destroyblocks\" (MapObjectives.java:653-655).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_blocks_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.destroyblocks\", progress(), positions.length, block.emoji(), block.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:653-655).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_command_mode_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.get(\"objective.command\")",
+          "rule": "The preformatted bundle string for \"objective.command\" (MapObjectives.java:676-678).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_command_mode_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CommandModeObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.CommandModeObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_command_mode_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.get(\"objective.command\");",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:676-678).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_command_mode_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CommandModeObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.CommandModeObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_flag_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "text",
+          "rule": "The resolved objective text after the null / \"@\"-locale / raw branches (MapObjectives.java:705-714).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flag_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FlagObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.FlagObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_flag_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(text == null) return null;",
+          "rule": "The resolved text, null when the flag text is null (MapObjectives.java:705-714).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flag_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FlagObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.FlagObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_core_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.get(\"objective.destroycore\")",
+          "rule": "The preformatted bundle string for \"objective.destroycore\" (MapObjectives.java:730-732).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyCoreObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyCoreObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_core_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.get(\"objective.destroycore\");",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:730-732).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyCoreObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyCoreObjective.text() state from core/src/mindustry/game/MapObjectives.java."
     }
   },
   "version": 1
