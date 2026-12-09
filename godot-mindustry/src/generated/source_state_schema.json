@@ -287504,6 +287504,422 @@
       },
       "runtime_proof": "/root/C08SchematicsGetMaxLaunchSizeProof",
       "rule": "Source-backed Schematics.getMaxLaunchSize(Block) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_sector_info_sector_data_matches_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_sector_data_matches_state",
+      "source_slice": "N2640",
+      "keys": {
+        "preset_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "sector.preset != null",
+          "rule": "Whether the sector has a preset (SectorInfo.java:99).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        },
+        "map_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "sector.preset.generator.map.width",
+          "rule": "The preset map width (SectorInfo.java:99).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        },
+        "map_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "sector.preset.generator.map.height",
+          "rule": "The preset map height (SectorInfo.java:99).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        },
+        "last_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "lastWidth",
+          "rule": "The last saved map width (SectorInfo.java:99).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        },
+        "last_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "lastHeight",
+          "rule": "The last saved map height (SectorInfo.java:99).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        },
+        "preset_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "sector.preset.name",
+          "rule": "The preset name, or null without a preset (SectorInfo.java:102).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        },
+        "last_preset_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "lastPresetName",
+          "rule": "The last saved preset name (SectorInfo.java:102).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoSectorDataMatchesProof",
+      "rule": "Source-backed SectorInfo.sectorDataMatches(Sector) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_sector_data_matches_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_sector_data_matches_state",
+      "source_slice": "N2640",
+      "keys": {
+        "matches": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return Structs.eq(sector.preset == null ? null : sector.preset.name, lastPresetName);",
+          "rule": "Whether the sector was last saved with the same preset (SectorInfo.java:98-103).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoSectorDataMatchesProof",
+      "rule": "Source-backed SectorInfo.sectorDataMatches(Sector) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_has_export_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_has_export_state",
+      "source_slice": "N2640",
+      "keys": {
+        "present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "exp != null",
+          "rule": "Whether an export stat exists for the item (SectorInfo.java:138).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_has_export_state"
+          ]
+        },
+        "mean": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "exp.mean",
+          "rule": "The precomputed export mean (SectorInfo.java:138).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_has_export_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHasExportProof",
+      "rule": "Source-backed SectorInfo.hasExport(Item) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_has_export_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_has_export_state",
+      "source_slice": "N2640",
+      "keys": {
+        "has_export": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return exp != null && exp.mean > 0f;",
+          "rule": "Whether the item has a positive export mean (SectorInfo.java:136-139).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_has_export_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHasExportProof",
+      "rule": "Source-backed SectorInfo.hasExport(Item) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_get_import_rates_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_get_import_rates_state",
+      "source_slice": "N2640",
+      "keys": {
+        "import_rates": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "importRateCache",
+          "rule": "The precomputed import-rate cache array (SectorInfo.java:152-157).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_get_import_rates_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoGetImportRatesProof",
+      "rule": "Source-backed SectorInfo.getImportRates(Planet) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_get_import_rates_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_get_import_rates_state",
+      "source_slice": "N2640",
+      "keys": {
+        "import_rates": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return importRateCache;",
+          "rule": "The import-rate cache array (SectorInfo.java:152-157).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_get_import_rates_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoGetImportRatesProof",
+      "rule": "Source-backed SectorInfo.getImportRates(Planet) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_content_asset_get_full_path_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_get_full_path_state",
+      "source_slice": "N2640",
+      "keys": {
+        "type_folder": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "getType().folder",
+          "rule": "The asset type folder (ContentAsset.java:47).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_get_full_path_state"
+          ]
+        },
+        "folder_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "type.folderName",
+          "rule": "The asset type folder name (ContentAsset.java:47).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_get_full_path_state"
+          ]
+        },
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "type.folderName + \"/\" + path",
+          "rule": "The asset path (ContentAsset.java:47).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_get_full_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetGetFullPathProof",
+      "rule": "Source-backed ContentAsset.getFullPath() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "source_content_asset_get_full_path_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_get_full_path_state",
+      "source_slice": "N2640",
+      "keys": {
+        "full_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        return getType().folder + \"/\" + type.folderName + \"/\" + path;",
+          "rule": "The full asset path (ContentAsset.java:46-48).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_get_full_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetGetFullPathProof",
+      "rule": "Source-backed ContentAsset.getFullPath() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "source_schematic_stile_copy_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_stile_copy_state",
+      "source_slice": "N2640",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "new Stile(block, x, y, config, rotation)",
+          "rule": "The stile block name (Schematic.java:155).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_copy_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "new Stile(block, x, y, config, rotation)",
+          "rule": "The stile x tile (Schematic.java:155).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_copy_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "new Stile(block, x, y, config, rotation)",
+          "rule": "The stile y tile (Schematic.java:155).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_copy_state"
+          ]
+        },
+        "config": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "new Stile(block, x, y, config, rotation)",
+          "rule": "The stile config (Schematic.java:155).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_copy_state"
+          ]
+        },
+        "rotation": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "new Stile(block, x, y, config, rotation)",
+          "rule": "The stile rotation (Schematic.java:155).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicStileCopyProof",
+      "rule": "Source-backed Schematic.Stile.copy() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_stile_copy_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_stile_copy_state",
+      "source_slice": "N2640",
+      "keys": {
+        "stile": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "            return new Stile(block, x, y, config, rotation);",
+          "rule": "The copied stile as a dictionary (Schematic.java:154-156).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicStileCopyProof",
+      "rule": "Source-backed Schematic.Stile.copy() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_sector_info_export_stat_to_string_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_export_stat_to_string_state",
+      "source_slice": "N2640",
+      "keys": {
+        "mean_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "mean + \"\"",
+          "rule": "The mean already formatted by Java Float.toString (SectorInfo.java:363).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_export_stat_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoExportStatToStringProof",
+      "rule": "Source-backed SectorInfo.ExportStat.toString() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_export_stat_to_string_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_export_stat_to_string_state",
+      "source_slice": "N2640",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            return mean + \"\";",
+          "rule": "The mean as a Java-formatted string (SectorInfo.java:362-364).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_export_stat_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoExportStatToStringProof",
+      "rule": "Source-backed SectorInfo.ExportStat.toString() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_patch_asset_to_string_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_to_string_state",
+      "source_slice": "N2640",
+      "keys": {
+        "is_object": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "json.isObject()",
+          "rule": "Whether the patch JSON parsed as an object (PatchAsset.java:73).",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_to_string_state"
+          ]
+        },
+        "patch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "? patch :",
+          "rule": "The raw patch string (PatchAsset.java:73).",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_to_string_state"
+          ]
+        },
+        "pretty": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "json.prettyPrint(OutputType.minimal, 2)",
+          "rule": "The precomputed pretty-printed JSON (PatchAsset.java:73).",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetToStringProof",
+      "rule": "Source-backed PatchAsset.toString() state from core/src/mindustry/mod/data/PatchAsset.java."
+    },
+    "source_patch_asset_to_string_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_to_string_state",
+      "source_slice": "N2640",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        return !json.isObject() ? patch : json.prettyPrint(OutputType.minimal, 2);",
+          "rule": "The patch as a string (PatchAsset.java:71-74).",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetToStringProof",
+      "rule": "Source-backed PatchAsset.toString() state from core/src/mindustry/mod/data/PatchAsset.java."
     }
   },
   "version": 1

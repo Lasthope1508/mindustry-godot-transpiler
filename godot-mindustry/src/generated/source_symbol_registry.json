@@ -214810,6 +214810,470 @@
         "test_reference_graph_and_actual_c08_schematics_get_max_launch_size"
       ],
       "runtime_proof": "/root/C08SchematicsGetMaxLaunchSizeProof"
+    },
+    "source_sector_info_sector_data_matches_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_sector_data_matches_state",
+      "godot_symbol": "source_sector_info_sector_data_matches_input.preset_present",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.sectorDataMatches(Sector)",
+      "java_expr": "sector.preset != null",
+      "rule": "Whether the sector has a preset (SectorInfo.java:99).",
+      "tests": [
+        "test_c08_sector_info_sector_data_matches_registration",
+        "test_all_c08_sector_info_sector_data_matches_input_evidence_is_exact",
+        "test_sector_info_sector_data_matches_state",
+        "test_reference_graph_and_actual_c08_sector_info_sector_data_matches"
+      ],
+      "runtime_proof": "/root/C08SectorInfoSectorDataMatchesProof"
+    },
+    "source_sector_info_sector_data_matches_input.map_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_sector_data_matches_state",
+      "godot_symbol": "source_sector_info_sector_data_matches_input.map_width",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.sectorDataMatches(Sector)",
+      "java_expr": "sector.preset.generator.map.width",
+      "rule": "The preset map width (SectorInfo.java:99).",
+      "tests": [
+        "test_c08_sector_info_sector_data_matches_registration",
+        "test_all_c08_sector_info_sector_data_matches_input_evidence_is_exact",
+        "test_sector_info_sector_data_matches_state",
+        "test_reference_graph_and_actual_c08_sector_info_sector_data_matches"
+      ],
+      "runtime_proof": "/root/C08SectorInfoSectorDataMatchesProof"
+    },
+    "source_sector_info_sector_data_matches_input.map_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_sector_data_matches_state",
+      "godot_symbol": "source_sector_info_sector_data_matches_input.map_height",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.sectorDataMatches(Sector)",
+      "java_expr": "sector.preset.generator.map.height",
+      "rule": "The preset map height (SectorInfo.java:99).",
+      "tests": [
+        "test_c08_sector_info_sector_data_matches_registration",
+        "test_all_c08_sector_info_sector_data_matches_input_evidence_is_exact",
+        "test_sector_info_sector_data_matches_state",
+        "test_reference_graph_and_actual_c08_sector_info_sector_data_matches"
+      ],
+      "runtime_proof": "/root/C08SectorInfoSectorDataMatchesProof"
+    },
+    "source_sector_info_sector_data_matches_input.last_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_sector_data_matches_state",
+      "godot_symbol": "source_sector_info_sector_data_matches_input.last_width",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.sectorDataMatches(Sector)",
+      "java_expr": "lastWidth",
+      "rule": "The last saved map width (SectorInfo.java:99).",
+      "tests": [
+        "test_c08_sector_info_sector_data_matches_registration",
+        "test_all_c08_sector_info_sector_data_matches_input_evidence_is_exact",
+        "test_sector_info_sector_data_matches_state",
+        "test_reference_graph_and_actual_c08_sector_info_sector_data_matches"
+      ],
+      "runtime_proof": "/root/C08SectorInfoSectorDataMatchesProof"
+    },
+    "source_sector_info_sector_data_matches_input.last_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_sector_data_matches_state",
+      "godot_symbol": "source_sector_info_sector_data_matches_input.last_height",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.sectorDataMatches(Sector)",
+      "java_expr": "lastHeight",
+      "rule": "The last saved map height (SectorInfo.java:99).",
+      "tests": [
+        "test_c08_sector_info_sector_data_matches_registration",
+        "test_all_c08_sector_info_sector_data_matches_input_evidence_is_exact",
+        "test_sector_info_sector_data_matches_state",
+        "test_reference_graph_and_actual_c08_sector_info_sector_data_matches"
+      ],
+      "runtime_proof": "/root/C08SectorInfoSectorDataMatchesProof"
+    },
+    "source_sector_info_sector_data_matches_input.preset_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_sector_data_matches_state",
+      "godot_symbol": "source_sector_info_sector_data_matches_input.preset_name",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.sectorDataMatches(Sector)",
+      "java_expr": "sector.preset.name",
+      "rule": "The preset name, or null without a preset (SectorInfo.java:102).",
+      "tests": [
+        "test_c08_sector_info_sector_data_matches_registration",
+        "test_all_c08_sector_info_sector_data_matches_input_evidence_is_exact",
+        "test_sector_info_sector_data_matches_state",
+        "test_reference_graph_and_actual_c08_sector_info_sector_data_matches"
+      ],
+      "runtime_proof": "/root/C08SectorInfoSectorDataMatchesProof"
+    },
+    "source_sector_info_sector_data_matches_input.last_preset_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_sector_data_matches_state",
+      "godot_symbol": "source_sector_info_sector_data_matches_input.last_preset_name",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.sectorDataMatches(Sector)",
+      "java_expr": "lastPresetName",
+      "rule": "The last saved preset name (SectorInfo.java:102).",
+      "tests": [
+        "test_c08_sector_info_sector_data_matches_registration",
+        "test_all_c08_sector_info_sector_data_matches_input_evidence_is_exact",
+        "test_sector_info_sector_data_matches_state",
+        "test_reference_graph_and_actual_c08_sector_info_sector_data_matches"
+      ],
+      "runtime_proof": "/root/C08SectorInfoSectorDataMatchesProof"
+    },
+    "source_sector_info_sector_data_matches_result.matches": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_sector_data_matches_state",
+      "godot_symbol": "source_sector_info_sector_data_matches_result.matches",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.sectorDataMatches(Sector)",
+      "java_expr": "        return Structs.eq(sector.preset == null ? null : sector.preset.name, lastPresetName);",
+      "rule": "Whether the sector was last saved with the same preset (SectorInfo.java:98-103).",
+      "tests": [
+        "test_c08_sector_info_sector_data_matches_registration",
+        "test_all_c08_sector_info_sector_data_matches_input_evidence_is_exact",
+        "test_sector_info_sector_data_matches_state",
+        "test_reference_graph_and_actual_c08_sector_info_sector_data_matches"
+      ],
+      "runtime_proof": "/root/C08SectorInfoSectorDataMatchesProof"
+    },
+    "source_sector_info_has_export_input.present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_has_export_state",
+      "godot_symbol": "source_sector_info_has_export_input.present",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.hasExport(Item)",
+      "java_expr": "exp != null",
+      "rule": "Whether an export stat exists for the item (SectorInfo.java:138).",
+      "tests": [
+        "test_c08_sector_info_has_export_registration",
+        "test_all_c08_sector_info_has_export_input_evidence_is_exact",
+        "test_sector_info_has_export_state",
+        "test_reference_graph_and_actual_c08_sector_info_has_export"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHasExportProof"
+    },
+    "source_sector_info_has_export_input.mean": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_has_export_state",
+      "godot_symbol": "source_sector_info_has_export_input.mean",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.hasExport(Item)",
+      "java_expr": "exp.mean",
+      "rule": "The precomputed export mean (SectorInfo.java:138).",
+      "tests": [
+        "test_c08_sector_info_has_export_registration",
+        "test_all_c08_sector_info_has_export_input_evidence_is_exact",
+        "test_sector_info_has_export_state",
+        "test_reference_graph_and_actual_c08_sector_info_has_export"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHasExportProof"
+    },
+    "source_sector_info_has_export_result.has_export": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_has_export_state",
+      "godot_symbol": "source_sector_info_has_export_result.has_export",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.hasExport(Item)",
+      "java_expr": "        return exp != null && exp.mean > 0f;",
+      "rule": "Whether the item has a positive export mean (SectorInfo.java:136-139).",
+      "tests": [
+        "test_c08_sector_info_has_export_registration",
+        "test_all_c08_sector_info_has_export_input_evidence_is_exact",
+        "test_sector_info_has_export_state",
+        "test_reference_graph_and_actual_c08_sector_info_has_export"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHasExportProof"
+    },
+    "source_sector_info_get_import_rates_input.import_rates": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_get_import_rates_state",
+      "godot_symbol": "source_sector_info_get_import_rates_input.import_rates",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.getImportRates(Planet)",
+      "java_expr": "importRateCache",
+      "rule": "The precomputed import-rate cache array (SectorInfo.java:152-157).",
+      "tests": [
+        "test_c08_sector_info_get_import_rates_registration",
+        "test_all_c08_sector_info_get_import_rates_input_evidence_is_exact",
+        "test_sector_info_get_import_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_get_import_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoGetImportRatesProof"
+    },
+    "source_sector_info_get_import_rates_result.import_rates": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_get_import_rates_state",
+      "godot_symbol": "source_sector_info_get_import_rates_result.import_rates",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.getImportRates(Planet)",
+      "java_expr": "        return importRateCache;",
+      "rule": "The import-rate cache array (SectorInfo.java:152-157).",
+      "tests": [
+        "test_c08_sector_info_get_import_rates_registration",
+        "test_all_c08_sector_info_get_import_rates_input_evidence_is_exact",
+        "test_sector_info_get_import_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_get_import_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoGetImportRatesProof"
+    },
+    "source_content_asset_get_full_path_input.type_folder": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_get_full_path_state",
+      "godot_symbol": "source_content_asset_get_full_path_input.type_folder",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.getFullPath()",
+      "java_expr": "getType().folder",
+      "rule": "The asset type folder (ContentAsset.java:47).",
+      "tests": [
+        "test_c08_content_asset_get_full_path_registration",
+        "test_all_c08_content_asset_get_full_path_input_evidence_is_exact",
+        "test_content_asset_get_full_path_state",
+        "test_reference_graph_and_actual_c08_content_asset_get_full_path"
+      ],
+      "runtime_proof": "/root/C08ContentAssetGetFullPathProof"
+    },
+    "source_content_asset_get_full_path_input.folder_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_get_full_path_state",
+      "godot_symbol": "source_content_asset_get_full_path_input.folder_name",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.getFullPath()",
+      "java_expr": "type.folderName",
+      "rule": "The asset type folder name (ContentAsset.java:47).",
+      "tests": [
+        "test_c08_content_asset_get_full_path_registration",
+        "test_all_c08_content_asset_get_full_path_input_evidence_is_exact",
+        "test_content_asset_get_full_path_state",
+        "test_reference_graph_and_actual_c08_content_asset_get_full_path"
+      ],
+      "runtime_proof": "/root/C08ContentAssetGetFullPathProof"
+    },
+    "source_content_asset_get_full_path_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_get_full_path_state",
+      "godot_symbol": "source_content_asset_get_full_path_input.path",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.getFullPath()",
+      "java_expr": "type.folderName + \"/\" + path",
+      "rule": "The asset path (ContentAsset.java:47).",
+      "tests": [
+        "test_c08_content_asset_get_full_path_registration",
+        "test_all_c08_content_asset_get_full_path_input_evidence_is_exact",
+        "test_content_asset_get_full_path_state",
+        "test_reference_graph_and_actual_c08_content_asset_get_full_path"
+      ],
+      "runtime_proof": "/root/C08ContentAssetGetFullPathProof"
+    },
+    "source_content_asset_get_full_path_result.full_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_get_full_path_state",
+      "godot_symbol": "source_content_asset_get_full_path_result.full_path",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.getFullPath()",
+      "java_expr": "        return getType().folder + \"/\" + type.folderName + \"/\" + path;",
+      "rule": "The full asset path (ContentAsset.java:46-48).",
+      "tests": [
+        "test_c08_content_asset_get_full_path_registration",
+        "test_all_c08_content_asset_get_full_path_input_evidence_is_exact",
+        "test_content_asset_get_full_path_state",
+        "test_reference_graph_and_actual_c08_content_asset_get_full_path"
+      ],
+      "runtime_proof": "/root/C08ContentAssetGetFullPathProof"
+    },
+    "source_schematic_stile_copy_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_stile_copy_state",
+      "godot_symbol": "source_schematic_stile_copy_input.block",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.Stile.copy()",
+      "java_expr": "new Stile(block, x, y, config, rotation)",
+      "rule": "The stile block name (Schematic.java:155).",
+      "tests": [
+        "test_c08_schematic_stile_copy_registration",
+        "test_all_c08_schematic_stile_copy_input_evidence_is_exact",
+        "test_schematic_stile_copy_state",
+        "test_reference_graph_and_actual_c08_schematic_stile_copy"
+      ],
+      "runtime_proof": "/root/C08SchematicStileCopyProof"
+    },
+    "source_schematic_stile_copy_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_stile_copy_state",
+      "godot_symbol": "source_schematic_stile_copy_input.x",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.Stile.copy()",
+      "java_expr": "new Stile(block, x, y, config, rotation)",
+      "rule": "The stile x tile (Schematic.java:155).",
+      "tests": [
+        "test_c08_schematic_stile_copy_registration",
+        "test_all_c08_schematic_stile_copy_input_evidence_is_exact",
+        "test_schematic_stile_copy_state",
+        "test_reference_graph_and_actual_c08_schematic_stile_copy"
+      ],
+      "runtime_proof": "/root/C08SchematicStileCopyProof"
+    },
+    "source_schematic_stile_copy_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_stile_copy_state",
+      "godot_symbol": "source_schematic_stile_copy_input.y",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.Stile.copy()",
+      "java_expr": "new Stile(block, x, y, config, rotation)",
+      "rule": "The stile y tile (Schematic.java:155).",
+      "tests": [
+        "test_c08_schematic_stile_copy_registration",
+        "test_all_c08_schematic_stile_copy_input_evidence_is_exact",
+        "test_schematic_stile_copy_state",
+        "test_reference_graph_and_actual_c08_schematic_stile_copy"
+      ],
+      "runtime_proof": "/root/C08SchematicStileCopyProof"
+    },
+    "source_schematic_stile_copy_input.config": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_stile_copy_state",
+      "godot_symbol": "source_schematic_stile_copy_input.config",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.Stile.copy()",
+      "java_expr": "new Stile(block, x, y, config, rotation)",
+      "rule": "The stile config (Schematic.java:155).",
+      "tests": [
+        "test_c08_schematic_stile_copy_registration",
+        "test_all_c08_schematic_stile_copy_input_evidence_is_exact",
+        "test_schematic_stile_copy_state",
+        "test_reference_graph_and_actual_c08_schematic_stile_copy"
+      ],
+      "runtime_proof": "/root/C08SchematicStileCopyProof"
+    },
+    "source_schematic_stile_copy_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_stile_copy_state",
+      "godot_symbol": "source_schematic_stile_copy_input.rotation",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.Stile.copy()",
+      "java_expr": "new Stile(block, x, y, config, rotation)",
+      "rule": "The stile rotation (Schematic.java:155).",
+      "tests": [
+        "test_c08_schematic_stile_copy_registration",
+        "test_all_c08_schematic_stile_copy_input_evidence_is_exact",
+        "test_schematic_stile_copy_state",
+        "test_reference_graph_and_actual_c08_schematic_stile_copy"
+      ],
+      "runtime_proof": "/root/C08SchematicStileCopyProof"
+    },
+    "source_schematic_stile_copy_result.stile": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_stile_copy_state",
+      "godot_symbol": "source_schematic_stile_copy_result.stile",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.Stile.copy()",
+      "java_expr": "            return new Stile(block, x, y, config, rotation);",
+      "rule": "The copied stile as a dictionary (Schematic.java:154-156).",
+      "tests": [
+        "test_c08_schematic_stile_copy_registration",
+        "test_all_c08_schematic_stile_copy_input_evidence_is_exact",
+        "test_schematic_stile_copy_state",
+        "test_reference_graph_and_actual_c08_schematic_stile_copy"
+      ],
+      "runtime_proof": "/root/C08SchematicStileCopyProof"
+    },
+    "source_sector_info_export_stat_to_string_input.mean_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_export_stat_to_string_state",
+      "godot_symbol": "source_sector_info_export_stat_to_string_input.mean_text",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.ExportStat.toString()",
+      "java_expr": "mean + \"\"",
+      "rule": "The mean already formatted by Java Float.toString (SectorInfo.java:363).",
+      "tests": [
+        "test_c08_sector_info_export_stat_to_string_registration",
+        "test_all_c08_sector_info_export_stat_to_string_input_evidence_is_exact",
+        "test_sector_info_export_stat_to_string_state",
+        "test_reference_graph_and_actual_c08_sector_info_export_stat_to_string"
+      ],
+      "runtime_proof": "/root/C08SectorInfoExportStatToStringProof"
+    },
+    "source_sector_info_export_stat_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_export_stat_to_string_state",
+      "godot_symbol": "source_sector_info_export_stat_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.ExportStat.toString()",
+      "java_expr": "            return mean + \"\";",
+      "rule": "The mean as a Java-formatted string (SectorInfo.java:362-364).",
+      "tests": [
+        "test_c08_sector_info_export_stat_to_string_registration",
+        "test_all_c08_sector_info_export_stat_to_string_input_evidence_is_exact",
+        "test_sector_info_export_stat_to_string_state",
+        "test_reference_graph_and_actual_c08_sector_info_export_stat_to_string"
+      ],
+      "runtime_proof": "/root/C08SectorInfoExportStatToStringProof"
+    },
+    "source_patch_asset_to_string_input.is_object": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_to_string_state",
+      "godot_symbol": "source_patch_asset_to_string_input.is_object",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.toString()",
+      "java_expr": "json.isObject()",
+      "rule": "Whether the patch JSON parsed as an object (PatchAsset.java:73).",
+      "tests": [
+        "test_c08_patch_asset_to_string_registration",
+        "test_all_c08_patch_asset_to_string_input_evidence_is_exact",
+        "test_patch_asset_to_string_state",
+        "test_reference_graph_and_actual_c08_patch_asset_to_string"
+      ],
+      "runtime_proof": "/root/C08PatchAssetToStringProof"
+    },
+    "source_patch_asset_to_string_input.patch": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_to_string_state",
+      "godot_symbol": "source_patch_asset_to_string_input.patch",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.toString()",
+      "java_expr": "? patch :",
+      "rule": "The raw patch string (PatchAsset.java:73).",
+      "tests": [
+        "test_c08_patch_asset_to_string_registration",
+        "test_all_c08_patch_asset_to_string_input_evidence_is_exact",
+        "test_patch_asset_to_string_state",
+        "test_reference_graph_and_actual_c08_patch_asset_to_string"
+      ],
+      "runtime_proof": "/root/C08PatchAssetToStringProof"
+    },
+    "source_patch_asset_to_string_input.pretty": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_to_string_state",
+      "godot_symbol": "source_patch_asset_to_string_input.pretty",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.toString()",
+      "java_expr": "json.prettyPrint(OutputType.minimal, 2)",
+      "rule": "The precomputed pretty-printed JSON (PatchAsset.java:73).",
+      "tests": [
+        "test_c08_patch_asset_to_string_registration",
+        "test_all_c08_patch_asset_to_string_input_evidence_is_exact",
+        "test_patch_asset_to_string_state",
+        "test_reference_graph_and_actual_c08_patch_asset_to_string"
+      ],
+      "runtime_proof": "/root/C08PatchAssetToStringProof"
+    },
+    "source_patch_asset_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_to_string_state",
+      "godot_symbol": "source_patch_asset_to_string_result.to_string",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.toString()",
+      "java_expr": "        return !json.isObject() ? patch : json.prettyPrint(OutputType.minimal, 2);",
+      "rule": "The patch as a string (PatchAsset.java:71-74).",
+      "tests": [
+        "test_c08_patch_asset_to_string_registration",
+        "test_all_c08_patch_asset_to_string_input_evidence_is_exact",
+        "test_patch_asset_to_string_state",
+        "test_reference_graph_and_actual_c08_patch_asset_to_string"
+      ],
+      "runtime_proof": "/root/C08PatchAssetToStringProof"
     }
   },
   "version": 1

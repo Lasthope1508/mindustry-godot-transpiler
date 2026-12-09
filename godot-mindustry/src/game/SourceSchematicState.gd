@@ -48,6 +48,14 @@ static func source_schematic_compare_to_state(comparison: int) -> Dictionary:
 	return {"compare": comparison}
 
 
+# Schematic.Stile.copy() (Schematic.java:154-156):
+#         public Stile copy(){
+#             return new Stile(block, x, y, config, rotation);
+# Frame: The copy constructor fields are precomputed; GD returns them as a
+# stile dictionary (the copy-constructor-to-dict frame).
+static func source_schematic_stile_copy_state(block: String, x: int, y: int, config: Variant, rotation: int) -> Dictionary:
+	return {"stile": {"block": block, "x": x, "y": y, "config": config, "rotation": rotation}}
+
 # Schematics.all() (Schematics.java:159-161):
 #     public Seq<Schematic> all(){
 #         return all;

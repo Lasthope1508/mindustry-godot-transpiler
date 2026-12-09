@@ -216,3 +216,25 @@ static func source_data_asset_to_string_state(class_name_value: String, path: St
 # NOT in this slice.
 static func source_data_asset_compare_to_state(type_ordinal: int, other_type_ordinal: int, path: String, other_path: String) -> Dictionary:
 	return {"compare_to": 1 if type_ordinal > other_type_ordinal else -1 if type_ordinal < other_type_ordinal else (1 if path > other_path else -1 if path < other_path else 0)}
+
+
+# ContentAsset.getFullPath() (ContentAsset.java:46-48):
+#     public String getFullPath(){
+#         return getType().folder + "/" + type.folderName + "/" + path;
+# Frame: getType() was ported in N2621 (A6); the frame hands the type folder,
+# the type folder name and the path already read; GD only joins them with "/".
+# This is the ContentAsset override -- DataAsset.getFullPath() (N2621) has no
+# folderName segment and its own GD function.
+static func source_content_asset_get_full_path_state(type_folder: String, folder_name: String, path: String) -> Dictionary:
+	return {"full_path": type_folder + "/" + folder_name + "/" + path}
+
+
+# PatchAsset.toString() (PatchAsset.java:71-74):
+#     public String toString(){
+#         return !json.isObject() ? patch : json.prettyPrint(OutputType.minimal, 2);
+# Frame: json.prettyPrint (JsonIO family F2) is precomputed; GD only picks
+# the pretty string when the JSON is an object, else the raw patch.
+# This is the PatchAsset override -- DataAsset.toString() (N2621) is a
+# different method and is NOT this slice.
+static func source_patch_asset_to_string_state(is_object: bool, patch: String, pretty: String) -> Dictionary:
+	return {"to_string": pretty if is_object else patch}
