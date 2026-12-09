@@ -290425,6 +290425,54 @@
       },
       "runtime_proof": "/root/C08PlanetsMakeAsteroidProof",
       "rule": "Source-backed Planets.makeAsteroid() state from core/src/mindustry/content/Planets.java."
+    },
+    "source_content_parser_parser_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_parser_state",
+      "source_slice": "N2649",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "ContentType type",
+          "rule": "The ContentType of the content the parser creates, precomputed as its name (ContentParser.java:923).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parser_state"
+          ]
+        },
+        "constructor_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "Func<String, T> constructor",
+          "rule": "The constructor Func, precomputed as its name -- GD never calls it (ContentParser.java:923).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parser_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserParserProof",
+      "rule": "Source-backed ContentParser.parser() state from core/src/mindustry/mod/ContentParser.java."
+    },
+    "source_content_parser_parser_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_parser_state",
+      "source_slice": "N2649",
+      "keys": {
+        "parser": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return (mod, name, value) -> {",
+          "rule": "The created TypeParser binding: content_type + constructor (ContentParser.java:924).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parser_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserParserProof",
+      "rule": "Source-backed ContentParser.parser() state from core/src/mindustry/mod/ContentParser.java."
     }
   },
   "version": 1

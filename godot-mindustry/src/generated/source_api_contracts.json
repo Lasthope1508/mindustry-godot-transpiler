@@ -101200,6 +101200,36 @@
       ],
       "runtime_proof": "/root/C08PlanetsMakeAsteroidProof",
       "rule": "Source-backed Planets.makeAsteroid() state from core/src/mindustry/content/Planets.java."
+    },
+    "SourceContentParserState.source_content_parser_parser_state": {
+      "status": "active",
+      "source_slice": "N2649",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.parser(ContentType, Func)",
+      "params": [
+        {
+          "name": "type_name",
+          "type": "String",
+          "schema": "source_content_parser_parser_input.type_name"
+        },
+        {
+          "name": "constructor_name",
+          "type": "String",
+          "schema": "source_content_parser_parser_input.constructor_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "parser"
+      ],
+      "tests": [
+        "test_c08_content_parser_parser_registration",
+        "test_all_c08_content_parser_parser_input_evidence_is_exact",
+        "test_content_parser_parser_state",
+        "test_reference_graph_and_actual_c08_content_parser_parser"
+      ],
+      "runtime_proof": "/root/C08ContentParserParserProof",
+      "rule": "Source-backed ContentParser.parser() state from core/src/mindustry/mod/ContentParser.java."
     }
   },
   "policy": {

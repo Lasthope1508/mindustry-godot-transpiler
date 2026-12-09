@@ -218202,6 +218202,54 @@
         "test_reference_graph_and_actual_c08_planets_make_asteroid"
       ],
       "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_content_parser_parser_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parser_state",
+      "godot_symbol": "source_content_parser_parser_input.type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parser(ContentType, Func)",
+      "java_expr": "ContentType type",
+      "rule": "The ContentType of the content the parser creates, precomputed as its name (ContentParser.java:923).",
+      "tests": [
+        "test_c08_content_parser_parser_registration",
+        "test_all_c08_content_parser_parser_input_evidence_is_exact",
+        "test_content_parser_parser_state",
+        "test_reference_graph_and_actual_c08_content_parser_parser"
+      ],
+      "runtime_proof": "/root/C08ContentParserParserProof"
+    },
+    "source_content_parser_parser_input.constructor_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parser_state",
+      "godot_symbol": "source_content_parser_parser_input.constructor_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parser(ContentType, Func)",
+      "java_expr": "Func<String, T> constructor",
+      "rule": "The constructor Func, precomputed as its name -- GD never calls it (ContentParser.java:923).",
+      "tests": [
+        "test_c08_content_parser_parser_registration",
+        "test_all_c08_content_parser_parser_input_evidence_is_exact",
+        "test_content_parser_parser_state",
+        "test_reference_graph_and_actual_c08_content_parser_parser"
+      ],
+      "runtime_proof": "/root/C08ContentParserParserProof"
+    },
+    "source_content_parser_parser_result.parser": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parser_state",
+      "godot_symbol": "source_content_parser_parser_result.parser",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parser(ContentType, Func)",
+      "java_expr": "        return (mod, name, value) -> {",
+      "rule": "The created TypeParser binding: content_type + constructor (ContentParser.java:924).",
+      "tests": [
+        "test_c08_content_parser_parser_registration",
+        "test_all_c08_content_parser_parser_input_evidence_is_exact",
+        "test_content_parser_parser_state",
+        "test_reference_graph_and_actual_c08_content_parser_parser"
+      ],
+      "runtime_proof": "/root/C08ContentParserParserProof"
     }
   },
   "version": 1

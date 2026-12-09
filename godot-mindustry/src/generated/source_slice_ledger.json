@@ -133333,6 +133333,42 @@
         "meshLoader is a descriptor, not a build: GD records mesh_count = 1 + max(pieces, 0), the first NoiseMesh constructor args verbatim (seed, divisions 2, radius 0.12f, octaves 2, persistence 0.55f, scale 0.45f, mag 14f, coct 3, cper 0.6f, cscl 0.38f, cthresh tintThresh), and the per-piece NoiseMesh fixed args plus the random radius/translation ranges (0.022f + rand.random(0.039f) * scale; length rand.random(0.44f, 1.4f) * scale). The Rand(id + 2) draws are NOT reproduced -- the planet id is assigned by the content system, outside this frame. No mesh is constructed in GD.",
         "The three makeAsteroid call sites (gier/notva/verilus, Planets.java:92-100/164-168) are data, not methods -- no separate port. The direct `new Planet(...)` construction of tantros (Planets.java:106+) is NOT in this slot."
       ]
+    },
+    "N2649": {
+      "status": "done",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_class": "mindustry.mod.ContentParser",
+      "java_method": "ContentParser.parser(ContentType, Func)",
+      "godot_owner": "SourceContentParserState.source_content_parser_parser_state",
+      "exact_exprs": [
+        "    private <T extends Content> TypeParser<T> parser(ContentType type, Func<String, T> constructor){",
+        "        return (mod, name, value) -> {",
+        "            if(allowPatching && locate(type, name) != null){",
+        "                item = constructor.get(mod + \"-\" + name);",
+        "            currentContent = item;",
+        "            read(() -> readFields(item, value));",
+        "            return item;",
+        "public class ContentParser{"
+      ],
+      "source_symbols": [
+        "source_content_parser_parser_input.type_name",
+        "source_content_parser_parser_input.constructor_name",
+        "source_content_parser_parser_result.parser"
+      ],
+      "tests": [
+        "test_c08_content_parser_parser_registration",
+        "test_all_c08_content_parser_parser_input_evidence_is_exact",
+        "test_content_parser_parser_state",
+        "test_reference_graph_and_actual_c08_content_parser_parser"
+      ],
+      "runtime_proof": "/root/C08ContentParserParserProof",
+      "deferred_exprs": [
+        "ContentParser.parser(ContentType, Func) Windows Godot proof -- debt in GOAL.md section 5: the N2649 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "ContentParser.parser(ContentType, Func) is CLEAN, verified by the main thread (2026-12-09), no twin-register needed: java_method `ContentParser.parser(ContentType, Func)` is 0-hit (whitespace-normalized), the decl+return pair is 0-hit in ledger exact_exprs, and the registry has 0 `source_content_parser_parser_state` symbols before this slice. No GD function creates this parser yet.",
+        "Frame decision (main-thread accepted, factory frame): GD ports the factory act of CREATING a parser -- the returned dict binds the ContentType name and the constructor name. The lambda body (locate/readBundle/construct/readFields) is an anonymous method with no own jm; it belongs to the ContentParser C pool for later batches and is NOT ported in this slice.",
+        "The constructor Func arrives as its precomputed name (e.g. \"Item\"); GD never calls it, and the ContentType arrives as its precomputed name (e.g. \"item\"). No live content object is read.",
+        "NOT taken in this slice: the lambda callees locate/readBundle/read/readFields are separate ContentParser methods with their own jm -- they are NOT ported as part of parser(). The parser() factory is private and only used internally by ContentParser parse methods; the returned TypeParser is recorded as a binding descriptor, not executed."
+      ]
     }
   },
   "version": 1
