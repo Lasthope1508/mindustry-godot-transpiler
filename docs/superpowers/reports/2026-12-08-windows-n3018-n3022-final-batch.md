@@ -216,3 +216,25 @@ it does not claim another complete module-validation run for each mutation.
 Latest fetched main `8be32cfbd` still needs integration before a new source
 freeze, mirror and full gate. None of the stopped gate's chunks establish
 acceptance for this changed fixture. This batch remains **local and pending**.
+
+## 2026-12-09: main 8be32 integration and pre-gate checks
+
+Fixture repair `593b74c21` and merge `e6965ec90` now include main
+`8be32cfbda858765e9a797ade3a8a0f9f20e6435`. Three-way union audits preserve
+every main SSOT value/order and the five own slices, three own schemas and
+18 own symbols. The staged-tree audit verifies all 128 main-only paths and
+90 own-only paths unchanged from their respective sides; GOAL is main plus
+exactly the five own pending rows. The four shared paths are GOAL and the
+three audited JSONs. Existing project/audit-report workspace noise is excluded.
+
+On `e6965ec90`, the actual 26-module targeted invocation passed **687 tests /
+371 subtests** in 294.78 seconds, with no failures/errors/skips. All six
+validators and 113 JSON modules pass; all five registers are byte-idempotent.
+The corrected ShootPattern mirror independently passes on the integrated
+tree. Native evidence re-audit finds unchanged result digests and matching
+source hashes for all five actual GUI/MCP proofs: **628 cases / 115 flags**.
+This is evidence reuse for unchanged runtime code, not another engine run.
+
+[Main 8be32 integration evidence](evidence/2026-12-09-windows-n3018-n3022-shoot-mirror/main8be32-integration-evidence.zip).
+Fresh final-tree mirror and full gate remain mandatory. No publication or
+full-gate acceptance is claimed by these targeted results.
