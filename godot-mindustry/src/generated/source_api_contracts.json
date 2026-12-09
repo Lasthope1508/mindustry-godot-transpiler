@@ -99551,6 +99551,1310 @@
       ],
       "runtime_proof": "/root/C08PatchAssetToStringProof",
       "rule": "Source-backed PatchAsset.toString() state from core/src/mindustry/mod/data/PatchAsset.java."
+    },
+    "SourceUIState.source_ui_format_icons_state": {
+      "status": "active",
+      "source_slice": "N2641",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.formatIcons(String)",
+      "params": [
+        {
+          "name": "s",
+          "type": "String",
+          "schema": "source_ui_format_icons_input.s"
+        },
+        {
+          "name": "icon_codes",
+          "type": "Dictionary",
+          "schema": "source_ui_format_icons_input.icon_codes"
+        },
+        {
+          "name": "unicode_strs",
+          "type": "Dictionary",
+          "schema": "source_ui_format_icons_input.unicode_strs"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "formatted"
+      ],
+      "tests": [
+        "test_c08_ui_format_icons_registration",
+        "test_all_c08_ui_format_icons_input_evidence_is_exact",
+        "test_ui_format_icons_state",
+        "test_reference_graph_and_actual_c08_ui_format_icons"
+      ],
+      "runtime_proof": "/root/C08UIFormatIconsProof",
+      "rule": "Source-backed UI.formatIcons(String) state from core/src/mindustry/core/UI.java."
+    },
+    "SourceUIState.source_ui_format_time_state": {
+      "status": "active",
+      "source_slice": "N2641",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.formatTime(float)",
+      "params": [
+        {
+          "name": "ticks",
+          "type": "float",
+          "schema": "source_ui_format_time_input.ticks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "formatted"
+      ],
+      "tests": [
+        "test_c08_ui_format_time_registration",
+        "test_all_c08_ui_format_time_input_evidence_is_exact",
+        "test_ui_format_time_state",
+        "test_reference_graph_and_actual_c08_ui_format_time"
+      ],
+      "runtime_proof": "/root/C08UIFormatTimeProof",
+      "rule": "Source-backed UI.formatTime(float) state from core/src/mindustry/core/UI.java."
+    },
+    "SourceUIState.source_ui_format_amount_state": {
+      "status": "active",
+      "source_slice": "N2641",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.formatAmount(long)",
+      "params": [
+        {
+          "name": "number",
+          "type": "int",
+          "schema": "source_ui_format_amount_input.number"
+        },
+        {
+          "name": "fixed_text",
+          "type": "String",
+          "schema": "source_ui_format_amount_input.fixed_text"
+        },
+        {
+          "name": "billions_text",
+          "type": "String",
+          "schema": "source_ui_format_amount_input.billions_text"
+        },
+        {
+          "name": "millions_text",
+          "type": "String",
+          "schema": "source_ui_format_amount_input.millions_text"
+        },
+        {
+          "name": "thousands_text",
+          "type": "String",
+          "schema": "source_ui_format_amount_input.thousands_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "formatted"
+      ],
+      "tests": [
+        "test_c08_ui_format_amount_registration",
+        "test_all_c08_ui_format_amount_input_evidence_is_exact",
+        "test_ui_format_amount_state",
+        "test_reference_graph_and_actual_c08_ui_format_amount"
+      ],
+      "runtime_proof": "/root/C08UIFormatAmountProof",
+      "rule": "Source-backed UI.formatAmount(long) state from core/src/mindustry/core/UI.java."
+    },
+    "SourceUIState.source_ui_round_amount_state": {
+      "status": "active",
+      "source_slice": "N2641",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.roundAmount(int)",
+      "params": [
+        {
+          "name": "number",
+          "type": "int",
+          "schema": "source_ui_round_amount_input.number"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "rounded"
+      ],
+      "tests": [
+        "test_c08_ui_round_amount_registration",
+        "test_all_c08_ui_round_amount_input_evidence_is_exact",
+        "test_ui_round_amount_state",
+        "test_reference_graph_and_actual_c08_ui_round_amount"
+      ],
+      "runtime_proof": "/root/C08UIRoundAmountProof",
+      "rule": "Source-backed UI.roundAmount(int) state from core/src/mindustry/core/UI.java."
+    },
+    "SourceGenerateFilterState.source_blend_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2642",
+      "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+      "source_method": "BlendFilter.options()",
+      "params": [
+        {
+          "name": "radius",
+          "type": "Float",
+          "schema": "source_blend_filter_options_input.radius"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_blend_filter_options_input.block_name"
+        },
+        {
+          "name": "floor_name",
+          "type": "String",
+          "schema": "source_blend_filter_options_input.floor_name"
+        },
+        {
+          "name": "ignore_name",
+          "type": "String",
+          "schema": "source_blend_filter_options_input.ignore_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_blend_filter_options_registration",
+        "test_all_c08_blend_filter_options_input_evidence_is_exact",
+        "test_blend_filter_options_state",
+        "test_reference_graph_and_actual_c08_blend_filter_options"
+      ],
+      "runtime_proof": "/root/C08BlendFilterOptionsProof",
+      "rule": "Source-backed BlendFilter.options() state from core/src/mindustry/maps/filters/BlendFilter.java."
+    },
+    "SourceGenerateFilterState.source_clear_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2642",
+      "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+      "source_method": "ClearFilter.options()",
+      "params": [
+        {
+          "name": "target_name",
+          "type": "String",
+          "schema": "source_clear_filter_options_input.target_name"
+        },
+        {
+          "name": "replacement_name",
+          "type": "String",
+          "schema": "source_clear_filter_options_input.replacement_name"
+        },
+        {
+          "name": "ignore_name",
+          "type": "String",
+          "schema": "source_clear_filter_options_input.ignore_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_clear_filter_options_registration",
+        "test_all_c08_clear_filter_options_input_evidence_is_exact",
+        "test_clear_filter_options_state",
+        "test_reference_graph_and_actual_c08_clear_filter_options"
+      ],
+      "runtime_proof": "/root/C08ClearFilterOptionsProof",
+      "rule": "Source-backed ClearFilter.options() state from core/src/mindustry/maps/filters/ClearFilter.java."
+    },
+    "SourceGenerateFilterState.source_distort_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2642",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "source_method": "DistortFilter.options()",
+      "params": [
+        {
+          "name": "scl",
+          "type": "Float",
+          "schema": "source_distort_filter_options_input.scl"
+        },
+        {
+          "name": "mag",
+          "type": "Float",
+          "schema": "source_distort_filter_options_input.mag"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_distort_filter_options_registration",
+        "test_all_c08_distort_filter_options_input_evidence_is_exact",
+        "test_distort_filter_options_state",
+        "test_reference_graph_and_actual_c08_distort_filter_options"
+      ],
+      "runtime_proof": "/root/C08DistortFilterOptionsProof",
+      "rule": "Source-backed DistortFilter.options() state from core/src/mindustry/maps/filters/DistortFilter.java."
+    },
+    "SourceGenerateFilterState.source_enemy_spawn_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2642",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "source_method": "EnemySpawnFilter.options()",
+      "params": [
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_enemy_spawn_filter_options_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_enemy_spawn_filter_options_registration",
+        "test_all_c08_enemy_spawn_filter_options_input_evidence_is_exact",
+        "test_enemy_spawn_filter_options_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_options"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterOptionsProof",
+      "rule": "Source-backed EnemySpawnFilter.options() state from core/src/mindustry/maps/filters/EnemySpawnFilter.java."
+    },
+    "SourceGenerateFilterState.source_median_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2642",
+      "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+      "source_method": "MedianFilter.options()",
+      "params": [
+        {
+          "name": "radius",
+          "type": "Float",
+          "schema": "source_median_filter_options_input.radius"
+        },
+        {
+          "name": "percentile",
+          "type": "Float",
+          "schema": "source_median_filter_options_input.percentile"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_median_filter_options_registration",
+        "test_all_c08_median_filter_options_input_evidence_is_exact",
+        "test_median_filter_options_state",
+        "test_reference_graph_and_actual_c08_median_filter_options"
+      ],
+      "runtime_proof": "/root/C08MedianFilterOptionsProof",
+      "rule": "Source-backed MedianFilter.options() state from core/src/mindustry/maps/filters/MedianFilter.java."
+    },
+    "SourceGenerateFilterState.source_mirror_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2642",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "source_method": "MirrorFilter.options()",
+      "params": [
+        {
+          "name": "angle",
+          "type": "int",
+          "schema": "source_mirror_filter_options_input.angle"
+        },
+        {
+          "name": "rotate",
+          "type": "bool",
+          "schema": "source_mirror_filter_options_input.rotate"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_mirror_filter_options_registration",
+        "test_all_c08_mirror_filter_options_input_evidence_is_exact",
+        "test_mirror_filter_options_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_options"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterOptionsProof",
+      "rule": "Source-backed MirrorFilter.options() state from core/src/mindustry/maps/filters/MirrorFilter.java."
+    },
+    "SourceGenerateFilterState.source_noise_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2642",
+      "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+      "source_method": "NoiseFilter.options()",
+      "params": [
+        {
+          "name": "scl",
+          "type": "Float",
+          "schema": "source_noise_filter_options_input.scl"
+        },
+        {
+          "name": "threshold",
+          "type": "Float",
+          "schema": "source_noise_filter_options_input.threshold"
+        },
+        {
+          "name": "octaves",
+          "type": "Float",
+          "schema": "source_noise_filter_options_input.octaves"
+        },
+        {
+          "name": "falloff",
+          "type": "Float",
+          "schema": "source_noise_filter_options_input.falloff"
+        },
+        {
+          "name": "tilt",
+          "type": "Float",
+          "schema": "source_noise_filter_options_input.tilt"
+        },
+        {
+          "name": "target_name",
+          "type": "String",
+          "schema": "source_noise_filter_options_input.target_name"
+        },
+        {
+          "name": "floor_name",
+          "type": "String",
+          "schema": "source_noise_filter_options_input.floor_name"
+        },
+        {
+          "name": "wall_name",
+          "type": "String",
+          "schema": "source_noise_filter_options_input.wall_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_noise_filter_options_registration",
+        "test_all_c08_noise_filter_options_input_evidence_is_exact",
+        "test_noise_filter_options_state",
+        "test_reference_graph_and_actual_c08_noise_filter_options"
+      ],
+      "runtime_proof": "/root/C08NoiseFilterOptionsProof",
+      "rule": "Source-backed NoiseFilter.options() state from core/src/mindustry/maps/filters/NoiseFilter.java."
+    },
+    "SourceGenerateFilterState.source_ore_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+      "source_method": "OreFilter.options()",
+      "params": [
+        {
+          "name": "scl",
+          "type": "Float",
+          "schema": "source_ore_filter_options_input.scl"
+        },
+        {
+          "name": "threshold",
+          "type": "Float",
+          "schema": "source_ore_filter_options_input.threshold"
+        },
+        {
+          "name": "octaves",
+          "type": "Float",
+          "schema": "source_ore_filter_options_input.octaves"
+        },
+        {
+          "name": "falloff",
+          "type": "Float",
+          "schema": "source_ore_filter_options_input.falloff"
+        },
+        {
+          "name": "tilt",
+          "type": "Float",
+          "schema": "source_ore_filter_options_input.tilt"
+        },
+        {
+          "name": "ore_name",
+          "type": "String",
+          "schema": "source_ore_filter_options_input.ore_name"
+        },
+        {
+          "name": "target_name",
+          "type": "String",
+          "schema": "source_ore_filter_options_input.target_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_ore_filter_options_registration",
+        "test_all_c08_ore_filter_options_input_evidence_is_exact",
+        "test_ore_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreFilterOptionsProof",
+      "rule": "Source-backed OreFilter.options() state from core/src/mindustry/maps/filters/OreFilter.java."
+    },
+    "SourceGenerateFilterState.source_ore_median_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+      "source_method": "OreMedianFilter.options()",
+      "params": [
+        {
+          "name": "radius",
+          "type": "Float",
+          "schema": "source_ore_median_filter_options_input.radius"
+        },
+        {
+          "name": "percentile",
+          "type": "Float",
+          "schema": "source_ore_median_filter_options_input.percentile"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_ore_median_filter_options_registration",
+        "test_all_c08_ore_median_filter_options_input_evidence_is_exact",
+        "test_ore_median_filter_options_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_options"
+      ],
+      "runtime_proof": "/root/C08OreMedianFilterOptionsProof",
+      "rule": "Source-backed OreMedianFilter.options() state from core/src/mindustry/maps/filters/OreMedianFilter.java."
+    },
+    "SourceGenerateFilterState.source_random_item_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+      "source_method": "RandomItemFilter.options()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_random_item_filter_options_registration",
+        "test_all_c08_random_item_filter_options_input_evidence_is_exact",
+        "test_random_item_filter_options_state",
+        "test_reference_graph_and_actual_c08_random_item_filter_options"
+      ],
+      "runtime_proof": "/root/C08RandomItemFilterOptionsProof",
+      "rule": "Source-backed RandomItemFilter.options() state from core/src/mindustry/maps/filters/RandomItemFilter.java."
+    },
+    "SourceGenerateFilterState.source_river_noise_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "source_method": "RiverNoiseFilter.options()",
+      "params": [
+        {
+          "name": "scl",
+          "type": "Float",
+          "schema": "source_river_noise_filter_options_input.scl"
+        },
+        {
+          "name": "threshold",
+          "type": "Float",
+          "schema": "source_river_noise_filter_options_input.threshold"
+        },
+        {
+          "name": "threshold2",
+          "type": "Float",
+          "schema": "source_river_noise_filter_options_input.threshold2"
+        },
+        {
+          "name": "octaves",
+          "type": "Float",
+          "schema": "source_river_noise_filter_options_input.octaves"
+        },
+        {
+          "name": "falloff",
+          "type": "Float",
+          "schema": "source_river_noise_filter_options_input.falloff"
+        },
+        {
+          "name": "target_name",
+          "type": "String",
+          "schema": "source_river_noise_filter_options_input.target_name"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_river_noise_filter_options_input.block_name"
+        },
+        {
+          "name": "floor_name",
+          "type": "String",
+          "schema": "source_river_noise_filter_options_input.floor_name"
+        },
+        {
+          "name": "floor2_name",
+          "type": "String",
+          "schema": "source_river_noise_filter_options_input.floor2_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_river_noise_filter_options_registration",
+        "test_all_c08_river_noise_filter_options_input_evidence_is_exact",
+        "test_river_noise_filter_options_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_options"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof",
+      "rule": "Source-backed RiverNoiseFilter.options() state from core/src/mindustry/maps/filters/RiverNoiseFilter.java."
+    },
+    "SourceGenerateFilterState.source_scatter_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "source_method": "ScatterFilter.options()",
+      "params": [
+        {
+          "name": "chance",
+          "type": "Float",
+          "schema": "source_scatter_filter_options_input.chance"
+        },
+        {
+          "name": "flooronto_name",
+          "type": "String",
+          "schema": "source_scatter_filter_options_input.flooronto_name"
+        },
+        {
+          "name": "floor_name",
+          "type": "String",
+          "schema": "source_scatter_filter_options_input.floor_name"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_scatter_filter_options_input.block_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_scatter_filter_options_registration",
+        "test_all_c08_scatter_filter_options_input_evidence_is_exact",
+        "test_scatter_filter_options_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_options"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterOptionsProof",
+      "rule": "Source-backed ScatterFilter.options() state from core/src/mindustry/maps/filters/ScatterFilter.java."
+    },
+    "SourceGenerateFilterState.source_spawn_path_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+      "source_method": "SpawnPathFilter.options()",
+      "params": [
+        {
+          "name": "radius",
+          "type": "Integer",
+          "schema": "source_spawn_path_filter_options_input.radius"
+        },
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_spawn_path_filter_options_input.block_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_spawn_path_filter_options_registration",
+        "test_all_c08_spawn_path_filter_options_input_evidence_is_exact",
+        "test_spawn_path_filter_options_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_options"
+      ],
+      "runtime_proof": "/root/C08SpawnPathFilterOptionsProof",
+      "rule": "Source-backed SpawnPathFilter.options() state from core/src/mindustry/maps/filters/SpawnPathFilter.java."
+    },
+    "SourceGenerateFilterState.source_terrain_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2643",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "source_method": "TerrainFilter.options()",
+      "params": [
+        {
+          "name": "scl",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.scl"
+        },
+        {
+          "name": "magnitude",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.magnitude"
+        },
+        {
+          "name": "threshold",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.threshold"
+        },
+        {
+          "name": "circle_scl",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.circle_scl"
+        },
+        {
+          "name": "octaves",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.octaves"
+        },
+        {
+          "name": "falloff",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.falloff"
+        },
+        {
+          "name": "tilt",
+          "type": "Float",
+          "schema": "source_terrain_filter_options_input.tilt"
+        },
+        {
+          "name": "floor_name",
+          "type": "String",
+          "schema": "source_terrain_filter_options_input.floor_name"
+        },
+        {
+          "name": "wall_name",
+          "type": "String",
+          "schema": "source_terrain_filter_options_input.wall_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_terrain_filter_options_registration",
+        "test_all_c08_terrain_filter_options_input_evidence_is_exact",
+        "test_terrain_filter_options_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_options"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof",
+      "rule": "Source-backed TerrainFilter.options() state from core/src/mindustry/maps/filters/TerrainFilter.java."
+    },
+    "SourceTypeIOState.source_building_box_to_string_state": {
+      "status": "active",
+      "source_slice": "N2644",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.BuildingBox.toString()",
+      "params": [
+        {
+          "name": "pos",
+          "type": "int",
+          "schema": "source_building_box_to_string_input.pos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_building_box_to_string_registration",
+        "test_all_c08_building_box_to_string_input_evidence_is_exact",
+        "test_building_box_to_string_state",
+        "test_reference_graph_and_actual_c08_building_box_to_string"
+      ],
+      "runtime_proof": "/root/C08BuildingBoxToStringProof",
+      "rule": "Source-backed TypeIO.BuildingBox.toString() state from core/src/mindustry/io/TypeIO.java."
+    },
+    "SourceTypeIOState.source_unit_box_to_string_state": {
+      "status": "active",
+      "source_slice": "N2644",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.UnitBox.toString()",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_unit_box_to_string_input.id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_unit_box_to_string_registration",
+        "test_all_c08_unit_box_to_string_input_evidence_is_exact",
+        "test_unit_box_to_string_state",
+        "test_reference_graph_and_actual_c08_unit_box_to_string"
+      ],
+      "runtime_proof": "/root/C08UnitBoxToStringProof",
+      "rule": "Source-backed TypeIO.UnitBox.toString() state from core/src/mindustry/io/TypeIO.java."
+    },
+    "SourceDataPatcherState.source_field_data_to_string_state": {
+      "status": "active",
+      "source_slice": "N2644",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.FieldData.toString()",
+      "params": [
+        {
+          "name": "type_name",
+          "type": "Variant",
+          "schema": "source_field_data_to_string_input.type_name"
+        },
+        {
+          "name": "element_type_name",
+          "type": "Variant",
+          "schema": "source_field_data_to_string_input.element_type_name"
+        },
+        {
+          "name": "key_type_name",
+          "type": "Variant",
+          "schema": "source_field_data_to_string_input.key_type_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_field_data_to_string_registration",
+        "test_all_c08_field_data_to_string_input_evidence_is_exact",
+        "test_field_data_to_string_state",
+        "test_reference_graph_and_actual_c08_field_data_to_string"
+      ],
+      "runtime_proof": "/root/C08FieldDataToStringProof",
+      "rule": "Source-backed DataPatcher.FieldData.toString() state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "SourceModsState.source_loaded_mod_to_string_state": {
+      "status": "active",
+      "source_slice": "N2644",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.LoadedMod.toString()",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_loaded_mod_to_string_input.file_path"
+        },
+        {
+          "name": "root_path",
+          "type": "String",
+          "schema": "source_loaded_mod_to_string_input.root_path"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_loaded_mod_to_string_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_to_string_registration",
+        "test_all_c08_loaded_mod_to_string_input_evidence_is_exact",
+        "test_loaded_mod_to_string_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_to_string"
+      ],
+      "runtime_proof": "/root/C08LoadedModToStringProof",
+      "rule": "Source-backed Mods.LoadedMod.toString() state from core/src/mindustry/mod/Mods.java."
+    },
+    "SourceModsState.source_mod_meta_to_string_state": {
+      "status": "active",
+      "source_slice": "N2644",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.ModMeta.toString()",
+      "params": [
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.name"
+        },
+        {
+          "name": "min_game_version",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.min_game_version"
+        },
+        {
+          "name": "display_name",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.display_name"
+        },
+        {
+          "name": "author",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.author"
+        },
+        {
+          "name": "description",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.description"
+        },
+        {
+          "name": "subtitle",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.subtitle"
+        },
+        {
+          "name": "version",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.version"
+        },
+        {
+          "name": "main",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.main"
+        },
+        {
+          "name": "repo",
+          "type": "Variant",
+          "schema": "source_mod_meta_to_string_input.repo"
+        },
+        {
+          "name": "dependencies_text",
+          "type": "String",
+          "schema": "source_mod_meta_to_string_input.dependencies_text"
+        },
+        {
+          "name": "soft_dependencies_text",
+          "type": "String",
+          "schema": "source_mod_meta_to_string_input.soft_dependencies_text"
+        },
+        {
+          "name": "hidden",
+          "type": "bool",
+          "schema": "source_mod_meta_to_string_input.hidden"
+        },
+        {
+          "name": "java",
+          "type": "bool",
+          "schema": "source_mod_meta_to_string_input.java"
+        },
+        {
+          "name": "texturescale_text",
+          "type": "String",
+          "schema": "source_mod_meta_to_string_input.texturescale_text"
+        },
+        {
+          "name": "pregenerated",
+          "type": "bool",
+          "schema": "source_mod_meta_to_string_input.pregenerated"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_mod_meta_to_string_registration",
+        "test_all_c08_mod_meta_to_string_input_evidence_is_exact",
+        "test_mod_meta_to_string_state",
+        "test_reference_graph_and_actual_c08_mod_meta_to_string"
+      ],
+      "runtime_proof": "/root/C08ModMetaToStringProof",
+      "rule": "Source-backed Mods.ModMeta.toString() state from core/src/mindustry/mod/Mods.java."
+    },
+    "SourceGenerateFilterState.source_generate_input_tile_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.GenerateInput.tile(float, float)",
+      "params": [
+        {
+          "name": "buffer",
+          "type": "Array",
+          "schema": "source_generate_input_tile_input.buffer"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_generate_input_tile_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_generate_input_tile_input.height"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_generate_input_tile_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_generate_input_tile_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tile"
+      ],
+      "tests": [
+        "test_c08_generate_input_tile_registration",
+        "test_all_c08_generate_input_tile_input_evidence_is_exact",
+        "test_generate_input_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_tile"
+      ],
+      "runtime_proof": "/root/C08GenerateInputTileProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.tile(float, float) state from core/src/mindustry/maps/filters/GenerateFilter.java."
+    },
+    "SourceMapsState.source_sector_damage_cost_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "source_method": "SectorDamage.cost(Tile)",
+      "params": [
+        {
+          "name": "static_and_solid",
+          "type": "bool",
+          "schema": "source_sector_damage_cost_input.static_and_solid"
+        },
+        {
+          "name": "build_present",
+          "type": "bool",
+          "schema": "source_sector_damage_cost_input.build_present"
+        },
+        {
+          "name": "build_health",
+          "type": "float",
+          "schema": "source_sector_damage_cost_input.build_health"
+        },
+        {
+          "name": "build_block_size",
+          "type": "int",
+          "schema": "source_sector_damage_cost_input.build_block_size"
+        },
+        {
+          "name": "floor_is_liquid",
+          "type": "bool",
+          "schema": "source_sector_damage_cost_input.floor_is_liquid"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "cost"
+      ],
+      "tests": [
+        "test_c08_sector_damage_cost_registration",
+        "test_all_c08_sector_damage_cost_input_evidence_is_exact",
+        "test_sector_damage_cost_state",
+        "test_reference_graph_and_actual_c08_sector_damage_cost"
+      ],
+      "runtime_proof": "/root/C08SectorDamageCostProof",
+      "rule": "Source-backed SectorDamage.cost(Tile) state from core/src/mindustry/maps/SectorDamage.java."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.allowNumberedLaunch(Sector)",
+      "params": [
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.has_base"
+        },
+        {
+          "name": "is_attacked",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.is_attacked"
+        },
+        {
+          "name": "best_core_type_size",
+          "type": "int",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.best_core_type_size"
+        },
+        {
+          "name": "is_being_played",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.is_being_played"
+        },
+        {
+          "name": "any_default_team_core_size_ge_4",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.any_default_team_core_size_ge_4"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "allow_numbered_launch"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_allow_numbered_launch_registration",
+        "test_all_c08_serpulo_planet_generator_allow_numbered_launch_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_numbered_launch_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_numbered_launch"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.allowNumberedLaunch(Sector) state from core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_get_all_ores_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "source_method": "Item.getAllOres()",
+      "params": [
+        {
+          "name": "blocks",
+          "type": "Array",
+          "schema": "source_item_get_all_ores_input.blocks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ores"
+      ],
+      "tests": [
+        "test_c08_item_get_all_ores_registration",
+        "test_all_c08_item_get_all_ores_input_evidence_is_exact",
+        "test_item_get_all_ores_state",
+        "test_reference_graph_and_actual_c08_item_get_all_ores"
+      ],
+      "runtime_proof": "/root/C08ItemGetAllOresProof",
+      "rule": "Source-backed Item.getAllOres() state from core/src/mindustry/type/Item.java."
+    },
+    "SourceDataAssetState.source_content_asset_hash_data_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "source_method": "ContentAsset.hashData()",
+      "params": [
+        {
+          "name": "type_name",
+          "type": "String",
+          "schema": "source_content_asset_hash_data_input.type_name"
+        },
+        {
+          "name": "data",
+          "type": "String",
+          "schema": "source_content_asset_hash_data_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "hash"
+      ],
+      "tests": [
+        "test_c08_content_asset_hash_data_registration",
+        "test_all_c08_content_asset_hash_data_input_evidence_is_exact",
+        "test_content_asset_hash_data_state",
+        "test_reference_graph_and_actual_c08_content_asset_hash_data"
+      ],
+      "runtime_proof": "/root/C08ContentAssetHashDataProof",
+      "rule": "Source-backed ContentAsset.hashData() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "source_method": "Liquid.getAnimationFrame()",
+      "params": [
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_liquid_get_animation_frame_input.time"
+        },
+        {
+          "name": "gas",
+          "type": "bool",
+          "schema": "source_liquid_get_animation_frame_input.gas"
+        },
+        {
+          "name": "scale_gas",
+          "type": "float",
+          "schema": "source_liquid_get_animation_frame_input.scale_gas"
+        },
+        {
+          "name": "scale_liquid",
+          "type": "float",
+          "schema": "source_liquid_get_animation_frame_input.scale_liquid"
+        },
+        {
+          "name": "frames",
+          "type": "int",
+          "schema": "source_liquid_get_animation_frame_input.frames"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_liquid_get_animation_frame_input.id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "frame"
+      ],
+      "tests": [
+        "test_c08_liquid_get_animation_frame_registration",
+        "test_all_c08_liquid_get_animation_frame_input_evidence_is_exact",
+        "test_liquid_get_animation_frame_state",
+        "test_reference_graph_and_actual_c08_liquid_get_animation_frame"
+      ],
+      "runtime_proof": "/root/C08LiquidGetAnimationFrameProof",
+      "rule": "Source-backed Liquid.getAnimationFrame() state from core/src/mindustry/type/Liquid.java."
+    },
+    "SourceGenerateFilterState.source_generate_input_tile_state; SourceMapsState.source_sector_damage_cost_state; SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state; SourceContentRegistryRuntimeState.source_item_get_all_ores_state; SourceDataAssetState.source_content_asset_hash_data_state; SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java; core/src/mindustry/maps/SectorDamage.java; core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java; core/src/mindustry/type/Item.java; core/src/mindustry/mod/data/ContentAsset.java; core/src/mindustry/type/Liquid.java",
+      "source_method": "GenerateFilter.GenerateInput.tile(float, float); SectorDamage.cost(Tile); SerpuloPlanetGenerator.allowNumberedLaunch(Sector); Item.getAllOres(); ContentAsset.hashData(); Liquid.getAnimationFrame()",
+      "params": [
+        {
+          "name": "buffer",
+          "type": "Array",
+          "schema": "source_generate_input_tile_input.buffer"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_generate_input_tile_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_generate_input_tile_input.height"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_generate_input_tile_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_generate_input_tile_input.y"
+        },
+        {
+          "name": "static_and_solid",
+          "type": "bool",
+          "schema": "source_sector_damage_cost_input.static_and_solid"
+        },
+        {
+          "name": "build_present",
+          "type": "bool",
+          "schema": "source_sector_damage_cost_input.build_present"
+        },
+        {
+          "name": "build_health",
+          "type": "float",
+          "schema": "source_sector_damage_cost_input.build_health"
+        },
+        {
+          "name": "build_block_size",
+          "type": "int",
+          "schema": "source_sector_damage_cost_input.build_block_size"
+        },
+        {
+          "name": "floor_is_liquid",
+          "type": "bool",
+          "schema": "source_sector_damage_cost_input.floor_is_liquid"
+        },
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.has_base"
+        },
+        {
+          "name": "is_attacked",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.is_attacked"
+        },
+        {
+          "name": "best_core_type_size",
+          "type": "int",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.best_core_type_size"
+        },
+        {
+          "name": "is_being_played",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.is_being_played"
+        },
+        {
+          "name": "any_default_team_core_size_ge_4",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.any_default_team_core_size_ge_4"
+        },
+        {
+          "name": "blocks",
+          "type": "Array",
+          "schema": "source_item_get_all_ores_input.blocks"
+        },
+        {
+          "name": "type_name",
+          "type": "String",
+          "schema": "source_content_asset_hash_data_input.type_name"
+        },
+        {
+          "name": "data",
+          "type": "String",
+          "schema": "source_content_asset_hash_data_input.data"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_liquid_get_animation_frame_input.time"
+        },
+        {
+          "name": "gas",
+          "type": "bool",
+          "schema": "source_liquid_get_animation_frame_input.gas"
+        },
+        {
+          "name": "scale_gas",
+          "type": "float",
+          "schema": "source_liquid_get_animation_frame_input.scale_gas"
+        },
+        {
+          "name": "scale_liquid",
+          "type": "float",
+          "schema": "source_liquid_get_animation_frame_input.scale_liquid"
+        },
+        {
+          "name": "frames",
+          "type": "int",
+          "schema": "source_liquid_get_animation_frame_input.frames"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_liquid_get_animation_frame_input.id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tile",
+        "cost",
+        "allow_numbered_launch",
+        "ores",
+        "hash",
+        "frame"
+      ],
+      "tests": [
+        "test_c08_generate_input_tile_registration",
+        "test_all_c08_generate_input_tile_input_evidence_is_exact",
+        "test_generate_input_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_tile",
+        "test_c08_sector_damage_cost_registration",
+        "test_all_c08_sector_damage_cost_input_evidence_is_exact",
+        "test_sector_damage_cost_state",
+        "test_reference_graph_and_actual_c08_sector_damage_cost",
+        "test_c08_serpulo_planet_generator_allow_numbered_launch_registration",
+        "test_all_c08_serpulo_planet_generator_allow_numbered_launch_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_numbered_launch_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_numbered_launch",
+        "test_c08_item_get_all_ores_registration",
+        "test_all_c08_item_get_all_ores_input_evidence_is_exact",
+        "test_item_get_all_ores_state",
+        "test_reference_graph_and_actual_c08_item_get_all_ores",
+        "test_c08_content_asset_hash_data_registration",
+        "test_all_c08_content_asset_hash_data_input_evidence_is_exact",
+        "test_content_asset_hash_data_state",
+        "test_reference_graph_and_actual_c08_content_asset_hash_data",
+        "test_c08_liquid_get_animation_frame_registration",
+        "test_all_c08_liquid_get_animation_frame_input_evidence_is_exact",
+        "test_liquid_get_animation_frame_state",
+        "test_reference_graph_and_actual_c08_liquid_get_animation_frame"
+      ],
+      "runtime_proof": "/root/C08GenerateInputTileProof; /root/C08SectorDamageCostProof; /root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof; /root/C08ItemGetAllOresProof; /root/C08ContentAssetHashDataProof; /root/C08LiquidGetAnimationFrameProof",
+      "rule": "Source-backed N2645 mixed singles x6 bundle (C8-29 SLOT-B12, Tier B): GenerateFilter.GenerateInput.tile(float, float), SectorDamage.cost(Tile), SerpuloPlanetGenerator.allowNumberedLaunch(Sector), Item.getAllOres(), ContentAsset.hashData(), Liquid.getAnimationFrame()."
     }
   },
   "policy": {

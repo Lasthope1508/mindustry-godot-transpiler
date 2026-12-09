@@ -42,3 +42,20 @@ static func source_data_patcher_is_patched_state(patched: bool) -> Dictionary:
 # an Array and GD returns the same Array.
 static func source_data_patcher_get_added_content_state(added_content: Array) -> Dictionary:
 	return {"added_content": added_content}
+
+# DataPatcher.FieldData.toString() (N2644, DataPatcher.java:841-846):
+#     public String toString(){
+#         return "FieldData{" +
+#         "type=" + type +
+#         ", elementType=" + elementType +
+#         ", keyType=" + keyType +
+#         '}';
+#     }
+# Frame: the three Class fields arrive precomputed as their
+# simple names (or null); Java concat prints a null Class as
+# "null" but GD str(null) is "<null>" (verified headless
+# 2026-12-09), so each field gets an explicit null ternary.
+# FieldData lives in DataPatcher.java under mod/,
+# not io/ -- the draft B11 note.
+static func source_field_data_to_string_state(type_name, element_type_name, key_type_name) -> Dictionary:
+	return {"to_string": "FieldData{type=" + ("null" if type_name == null else str(type_name)) + ", elementType=" + ("null" if element_type_name == null else str(element_type_name)) + ", keyType=" + ("null" if key_type_name == null else str(key_type_name)) + "}"}

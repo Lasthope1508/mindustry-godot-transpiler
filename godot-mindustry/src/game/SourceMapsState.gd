@@ -56,3 +56,18 @@ static func source_maps_shuffle_mode_next_state(chosen_map: Variant) -> Dictiona
 # after ShuffleMode.next.
 static func source_map_preview_loader_get_dependencies_state() -> Dictionary:
 	return {"dependencies": ["contentcreate:Content"]}
+
+# SectorDamage.cost(Tile) (N2645, SectorDamage.java:160-164):
+#     static float cost(Tile tile){
+#         return 1f +
+#             (tile.block().isStatic() && tile.solid() ? 200f : 0f) +
+#             (tile.build != null ? tile.build.health / (tile.build.block.size * tile.build.block.size) / 20f : 0f) +
+#             (tile.floor().isLiquid ? 10f : 0f);
+#     }
+# Frame: every tile attribute arrives precomputed (static-and-solid, build
+# presence/health/block size, floor-is-liquid); GD only evaluates the
+# one-line float sum. Package-private static in Java -- the frame is the
+# same pure function. Second of the six N2645 bundled methods, after
+# MapPreviewLoader.getDependencies.
+static func source_sector_damage_cost_state(static_and_solid: bool, build_present: bool, build_health: float, build_block_size: int, floor_is_liquid: bool) -> Dictionary:
+	return {"cost": 1.0 + (200.0 if static_and_solid else 0.0) + ((build_health / (build_block_size * build_block_size) / 20.0) if build_present else 0.0) + (10.0 if floor_is_liquid else 0.0)}

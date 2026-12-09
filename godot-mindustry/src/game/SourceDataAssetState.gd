@@ -218,6 +218,53 @@ static func source_data_asset_compare_to_state(type_ordinal: int, other_type_ord
 	return {"compare_to": 1 if type_ordinal > other_type_ordinal else -1 if type_ordinal < other_type_ordinal else (1 if path > other_path else -1 if path < other_path else 0)}
 
 
+# ContentAsset.hashData() (N2645, ContentAsset.java:35-36):
+#     public String hashData(){
+#         return type.name() + "_" + DataAssetCache.encodeHash(Strings.sha256(data));
+#     }
+# Frame: GD ports both helpers for real -- SHA-256 via Godot HashingContext
+# (same standard) and DataAssetCache.encodeHash (DataAssetCache.java:52+)
+# verbatim: base32 without padding over the 32 digest bytes (alphabet
+# ABCDEFGHIJKLMNOPQRSTUVWXYZ234567), 6 groups of 5 bytes -> 8 chars plus
+# the last 2 bytes -> 4 chars, 52 chars total. Strings.sha256 hashes the
+# UTF-8 bytes of the string. GD has no unsigned right shift, but the
+# 40-bit accumulator is non-negative so >> equals >>> here. String[idx]
+# returns an int in GDScript, so chars come from substr(idx, 1).
+# HashingContext.update() errors on an empty buffer, so the empty string
+# skips the update -- finish() then yields the SHA-256 of empty input.
+# Fifth of
+# the six N2645 bundled methods, before getFullPath (Java 46) in the
+# ContentAsset family.
+static func source_content_asset_hash_data_state(type_name: String, data: String) -> Dictionary:
+	var ctx := HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256)
+	var data_bytes: PackedByteArray = data.to_utf8_buffer()
+	if not data_bytes.is_empty():
+		ctx.update(data_bytes)
+	var digest: PackedByteArray = ctx.finish()
+	var alphabet := "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
+	var encoded := ""
+	var di := 0
+	for i in 6:
+		var bits: int = ((digest[di] & 0xFF) << 32) | ((digest[di + 1] & 0xFF) << 24) | ((digest[di + 2] & 0xFF) << 16) | ((digest[di + 3] & 0xFF) << 8) | (digest[di + 4] & 0xFF)
+		di += 5
+		encoded += alphabet.substr((bits >> 35) & 0x1F, 1)
+		encoded += alphabet.substr((bits >> 30) & 0x1F, 1)
+		encoded += alphabet.substr((bits >> 25) & 0x1F, 1)
+		encoded += alphabet.substr((bits >> 20) & 0x1F, 1)
+		encoded += alphabet.substr((bits >> 15) & 0x1F, 1)
+		encoded += alphabet.substr((bits >> 10) & 0x1F, 1)
+		encoded += alphabet.substr((bits >> 5) & 0x1F, 1)
+		encoded += alphabet.substr(bits & 0x1F, 1)
+	var b0: int = digest[di] & 0xFF
+	var b1: int = digest[di + 1] & 0xFF
+	encoded += alphabet.substr((b0 >> 3) & 0x1F, 1)
+	encoded += alphabet.substr(((b0 << 2) & 0x1C) | ((b1 >> 6) & 0x03), 1)
+	encoded += alphabet.substr((b1 >> 1) & 0x1F, 1)
+	encoded += alphabet.substr((b1 << 4) & 0x1F, 1)
+	return {"hash": type_name + "_" + encoded}
+
+
 # ContentAsset.getFullPath() (ContentAsset.java:46-48):
 #     public String getFullPath(){
 #         return getType().folder + "/" + type.folderName + "/" + path;

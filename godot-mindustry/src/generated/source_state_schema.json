@@ -287921,6 +287921,1929 @@
       "runtime_proof": "/root/C08PatchAssetToStringProof",
       "rule": "Source-backed PatchAsset.toString() state from core/src/mindustry/mod/data/PatchAsset.java."
     },
+    "source_ui_format_icons_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_format_icons_state",
+      "source_slice": "N2641",
+      "keys": {
+        "s": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "formatIcons(String s)",
+          "rule": "The input string (UI.java:736).",
+          "used_by": [
+            "SourceUIState.source_ui_format_icons_state"
+          ]
+        },
+        "icon_codes": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "Iconc.codes.containsKey(token)",
+          "rule": "Precomputed Iconc.codes map, token to char code (UI.java:745).",
+          "used_by": [
+            "SourceUIState.source_ui_format_icons_state"
+          ]
+        },
+        "unicode_strs": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "Fonts.hasUnicodeStr(token)",
+          "rule": "Precomputed unicode-name map for the Fonts fallback (UI.java:749).",
+          "used_by": [
+            "SourceUIState.source_ui_format_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIFormatIconsProof",
+      "rule": "Source-backed UI.formatIcons(String) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_format_icons_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_format_icons_state",
+      "source_slice": "N2641",
+      "keys": {
+        "formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        return changed ? buffer.toString() : s;",
+          "rule": "The formatted string (UI.java:760).",
+          "used_by": [
+            "SourceUIState.source_ui_format_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIFormatIconsProof",
+      "rule": "Source-backed UI.formatIcons(String) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_format_time_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_format_time_state",
+      "source_slice": "N2641",
+      "keys": {
+        "ticks": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "formatTime(float ticks)",
+          "rule": "Ticks (UI.java:767).",
+          "used_by": [
+            "SourceUIState.source_ui_format_time_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIFormatTimeProof",
+      "rule": "Source-backed UI.formatTime(float) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_format_time_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_format_time_state",
+      "source_slice": "N2641",
+      "keys": {
+        "formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(seconds < 60) return \"0:\" + (seconds < 10 ? \"0\" : \"\") + seconds;",
+          "rule": "The formatted time (UI.java:769).",
+          "used_by": [
+            "SourceUIState.source_ui_format_time_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIFormatTimeProof",
+      "rule": "Source-backed UI.formatTime(float) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_format_amount_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_format_amount_state",
+      "source_slice": "N2641",
+      "keys": {
+        "number": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "formatAmount(long number)",
+          "rule": "The amount (UI.java:781).",
+          "used_by": [
+            "SourceUIState.source_ui_format_amount_state"
+          ]
+        },
+        "fixed_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "Strings.fixed(mag / 1_000_000_000f, 1)",
+          "rule": "Precomputed Strings.fixed for the applicable magnitude (UI.java:789).",
+          "used_by": [
+            "SourceUIState.source_ui_format_amount_state"
+          ]
+        },
+        "billions_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "\"[gray]\" + billions + \"[]\"",
+          "rule": "Precomputed bundle string unit.billions (UI.java:181, 789).",
+          "used_by": [
+            "SourceUIState.source_ui_format_amount_state"
+          ]
+        },
+        "millions_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "\"[gray]\" + millions + \"[]\"",
+          "rule": "Precomputed bundle string unit.millions (UI.java:182, 791).",
+          "used_by": [
+            "SourceUIState.source_ui_format_amount_state"
+          ]
+        },
+        "thousands_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "\"[gray]\" + thousands + \"[]\"",
+          "rule": "Precomputed bundle string unit.thousands (UI.java:183, 793).",
+          "used_by": [
+            "SourceUIState.source_ui_format_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIFormatAmountProof",
+      "rule": "Source-backed UI.formatAmount(long) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_format_amount_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_format_amount_state",
+      "source_slice": "N2641",
+      "keys": {
+        "formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            return sign + Strings.fixed(mag / 1_000_000_000f, 1) + \"[gray]\" + billions + \"[]\";",
+          "rule": "The formatted amount (UI.java:789).",
+          "used_by": [
+            "SourceUIState.source_ui_format_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIFormatAmountProof",
+      "rule": "Source-backed UI.formatAmount(long) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_round_amount_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_round_amount_state",
+      "source_slice": "N2641",
+      "keys": {
+        "number": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "roundAmount(int number)",
+          "rule": "The amount (UI.java:801).",
+          "used_by": [
+            "SourceUIState.source_ui_round_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIRoundAmountProof",
+      "rule": "Source-backed UI.roundAmount(int) state from core/src/mindustry/core/UI.java."
+    },
+    "source_ui_round_amount_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_round_amount_state",
+      "source_slice": "N2641",
+      "keys": {
+        "rounded": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            return Mathf.round(number, 100_000_000);",
+          "rule": "The rounded amount (UI.java:803).",
+          "used_by": [
+            "SourceUIState.source_ui_round_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIRoundAmountProof",
+      "rule": "Source-backed UI.roundAmount(int) state from core/src/mindustry/core/UI.java."
+    },
+    "source_blend_filter_options_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_blend_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "radius": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "public float radius = 2f;",
+          "rule": "The radius field (BlendFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_options_state"
+          ]
+        },
+        "block_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "public Block block = Blocks.sand, floor = Blocks.sandWater, ignore = Blocks.air;",
+          "rule": "The block field name (BlendFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_options_state"
+          ]
+        },
+        "floor_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "public Block block = Blocks.sand, floor = Blocks.sandWater, ignore = Blocks.air;",
+          "rule": "The floor field name (BlendFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_options_state"
+          ]
+        },
+        "ignore_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "public Block block = Blocks.sand, floor = Blocks.sandWater, ignore = Blocks.air;",
+          "rule": "The ignore field name (BlendFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlendFilterOptionsProof",
+      "rule": "Source-backed BlendFilter.options() state from core/src/mindustry/maps/filters/BlendFilter.java."
+    },
+    "source_blend_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_blend_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "        return new FilterOption[]{",
+          "rule": "The descriptor array (BlendFilter.java:15).",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlendFilterOptionsProof",
+      "rule": "Source-backed BlendFilter.options() state from core/src/mindustry/maps/filters/BlendFilter.java."
+    },
+    "source_clear_filter_options_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_clear_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "target_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "public Block target = Blocks.stone;",
+          "rule": "The target field name (ClearFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_options_state"
+          ]
+        },
+        "replacement_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "public Block replace = Blocks.air;",
+          "rule": "The replacement field name (ClearFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_options_state"
+          ]
+        },
+        "ignore_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "public Block ignore = Blocks.air;",
+          "rule": "The ignore field name (ClearFilter.java:12).",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ClearFilterOptionsProof",
+      "rule": "Source-backed ClearFilter.options() state from core/src/mindustry/maps/filters/ClearFilter.java."
+    },
+    "source_clear_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_clear_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "        return new FilterOption[]{",
+          "rule": "The descriptor array (ClearFilter.java:16).",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ClearFilterOptionsProof",
+      "rule": "Source-backed ClearFilter.options() state from core/src/mindustry/maps/filters/ClearFilter.java."
+    },
+    "source_distort_filter_options_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_distort_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "scl": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "public float scl = 40, mag = 5;",
+          "rule": "The scl field (DistortFilter.java:8).",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_options_state"
+          ]
+        },
+        "mag": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "public float scl = 40, mag = 5;",
+          "rule": "The mag field (DistortFilter.java:8).",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DistortFilterOptionsProof",
+      "rule": "Source-backed DistortFilter.options() state from core/src/mindustry/maps/filters/DistortFilter.java."
+    },
+    "source_distort_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_distort_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        return new SliderOption[]{",
+          "rule": "The descriptor array (DistortFilter.java:12).",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DistortFilterOptionsProof",
+      "rule": "Source-backed DistortFilter.options() state from core/src/mindustry/maps/filters/DistortFilter.java."
+    },
+    "source_enemy_spawn_filter_options_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_enemy_spawn_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+          "java_expr": "public int amount = 1;",
+          "rule": "The amount field (EnemySpawnFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_enemy_spawn_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EnemySpawnFilterOptionsProof",
+      "rule": "Source-backed EnemySpawnFilter.options() state from core/src/mindustry/maps/filters/EnemySpawnFilter.java."
+    },
+    "source_enemy_spawn_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_enemy_spawn_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+          "java_expr": "        return new SliderOption[]{",
+          "rule": "The descriptor array (EnemySpawnFilter.java:15).",
+          "used_by": [
+            "SourceGenerateFilterState.source_enemy_spawn_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EnemySpawnFilterOptionsProof",
+      "rule": "Source-backed EnemySpawnFilter.options() state from core/src/mindustry/maps/filters/EnemySpawnFilter.java."
+    },
+    "source_median_filter_options_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_median_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "radius": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "public float radius = 2;",
+          "rule": "The radius field (MedianFilter.java:14).",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_options_state"
+          ]
+        },
+        "percentile": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "public float percentile = 0.5f;",
+          "rule": "The percentile field (MedianFilter.java:15).",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MedianFilterOptionsProof",
+      "rule": "Source-backed MedianFilter.options() state from core/src/mindustry/maps/filters/MedianFilter.java."
+    },
+    "source_median_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_median_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        return new SliderOption[]{",
+          "rule": "The descriptor array (MedianFilter.java:19).",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MedianFilterOptionsProof",
+      "rule": "Source-backed MedianFilter.options() state from core/src/mindustry/maps/filters/MedianFilter.java."
+    },
+    "source_mirror_filter_options_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_mirror_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "angle": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "public int angle = 45;",
+          "rule": "The angle field (MirrorFilter.java:16).",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_options_state"
+          ]
+        },
+        "rotate": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "public boolean rotate = false;",
+          "rule": "The rotate field (MirrorFilter.java:17).",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MirrorFilterOptionsProof",
+      "rule": "Source-backed MirrorFilter.options() state from core/src/mindustry/maps/filters/MirrorFilter.java."
+    },
+    "source_mirror_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_mirror_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        return new FilterOption[]{",
+          "rule": "The descriptor array (MirrorFilter.java:21).",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MirrorFilterOptionsProof",
+      "rule": "Source-backed MirrorFilter.options() state from core/src/mindustry/maps/filters/MirrorFilter.java."
+    },
+    "source_noise_filter_options_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_noise_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "scl": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "public float scl = 40, threshold = 0.5f, octaves = 3f, falloff = 0.5f, tilt = 0f;",
+          "rule": "The scl field (NoiseFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_options_state"
+          ]
+        },
+        "threshold": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "public float scl = 40, threshold = 0.5f, octaves = 3f, falloff = 0.5f, tilt = 0f;",
+          "rule": "The threshold field (NoiseFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_options_state"
+          ]
+        },
+        "octaves": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "public float scl = 40, threshold = 0.5f, octaves = 3f, falloff = 0.5f, tilt = 0f;",
+          "rule": "The octaves field (NoiseFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_options_state"
+          ]
+        },
+        "falloff": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "public float scl = 40, threshold = 0.5f, octaves = 3f, falloff = 0.5f, tilt = 0f;",
+          "rule": "The falloff field (NoiseFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_options_state"
+          ]
+        },
+        "tilt": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "public float scl = 40, threshold = 0.5f, octaves = 3f, falloff = 0.5f, tilt = 0f;",
+          "rule": "The tilt field (NoiseFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_options_state"
+          ]
+        },
+        "target_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "public Block floor = Blocks.stone, block = Blocks.stoneWall, target = Blocks.air;",
+          "rule": "The target field name (NoiseFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_options_state"
+          ]
+        },
+        "floor_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "public Block floor = Blocks.stone, block = Blocks.stoneWall, target = Blocks.air;",
+          "rule": "The floor field name (NoiseFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_options_state"
+          ]
+        },
+        "wall_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "public Block floor = Blocks.stone, block = Blocks.stoneWall, target = Blocks.air;",
+          "rule": "The wall field name (NoiseFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NoiseFilterOptionsProof",
+      "rule": "Source-backed NoiseFilter.options() state from core/src/mindustry/maps/filters/NoiseFilter.java."
+    },
+    "source_noise_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_noise_filter_options_state",
+      "source_slice": "N2642",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "        return new FilterOption[]{",
+          "rule": "The descriptor array (NoiseFilter.java:15).",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NoiseFilterOptionsProof",
+      "rule": "Source-backed NoiseFilter.options() state from core/src/mindustry/maps/filters/NoiseFilter.java."
+    },
+    "source_ore_filter_options_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_ore_filter_options_state",
+      "source_slice": "N2643",
+      "keys": {
+        "scl": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "    public float scl = 23, threshold = 0.81f, octaves = 2f, falloff = 0.3f, tilt = 0f;",
+          "rule": "The scl field (OreFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_options_state"
+          ]
+        },
+        "threshold": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "    public float scl = 23, threshold = 0.81f, octaves = 2f, falloff = 0.3f, tilt = 0f;",
+          "rule": "The threshold field (OreFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_options_state"
+          ]
+        },
+        "octaves": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "    public float scl = 23, threshold = 0.81f, octaves = 2f, falloff = 0.3f, tilt = 0f;",
+          "rule": "The octaves field (OreFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_options_state"
+          ]
+        },
+        "falloff": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "    public float scl = 23, threshold = 0.81f, octaves = 2f, falloff = 0.3f, tilt = 0f;",
+          "rule": "The falloff field (OreFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_options_state"
+          ]
+        },
+        "tilt": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "    public float scl = 23, threshold = 0.81f, octaves = 2f, falloff = 0.3f, tilt = 0f;",
+          "rule": "The tilt field (OreFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_options_state"
+          ]
+        },
+        "ore_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "    public Block ore = Blocks.oreCopper, target = Blocks.air;",
+          "rule": "The ore field name (OreFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_options_state"
+          ]
+        },
+        "target_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "    public Block ore = Blocks.oreCopper, target = Blocks.air;",
+          "rule": "The target field name (OreFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08OreFilterOptionsProof",
+      "rule": "Source-backed OreFilter.options() state from core/src/mindustry/maps/filters/OreFilter.java."
+    },
+    "source_ore_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_ore_filter_options_state",
+      "source_slice": "N2643",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "        return new FilterOption[]{",
+          "rule": "The descriptor array (OreFilter.java:15).",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08OreFilterOptionsProof",
+      "rule": "Source-backed OreFilter.options() state from core/src/mindustry/maps/filters/OreFilter.java."
+    },
+    "source_ore_median_filter_options_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_ore_median_filter_options_state",
+      "source_slice": "N2643",
+      "keys": {
+        "radius": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "    public float radius = 2;",
+          "rule": "The radius field (OreMedianFilter.java:13).",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_options_state"
+          ]
+        },
+        "percentile": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "    public float percentile = 0.5f;",
+          "rule": "The percentile field (OreMedianFilter.java:14).",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08OreMedianFilterOptionsProof",
+      "rule": "Source-backed OreMedianFilter.options() state from core/src/mindustry/maps/filters/OreMedianFilter.java."
+    },
+    "source_ore_median_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_ore_median_filter_options_state",
+      "source_slice": "N2643",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        return new SliderOption[]{",
+          "rule": "The descriptor array (OreMedianFilter.java:19).",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08OreMedianFilterOptionsProof",
+      "rule": "Source-backed OreMedianFilter.options() state from core/src/mindustry/maps/filters/OreMedianFilter.java."
+    },
+    "source_random_item_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_random_item_filter_options_state",
+      "source_slice": "N2643",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+          "java_expr": "        return new FilterOption[0];",
+          "rule": "The empty descriptor array (RandomItemFilter.java:15).",
+          "used_by": [
+            "SourceGenerateFilterState.source_random_item_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RandomItemFilterOptionsProof",
+      "rule": "Source-backed RandomItemFilter.options() state from core/src/mindustry/maps/filters/RandomItemFilter.java."
+    },
+    "source_river_noise_filter_options_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_river_noise_filter_options_state",
+      "source_slice": "N2643",
+      "keys": {
+        "scl": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "    public float scl = 40, threshold = 0f, threshold2 = 0.1f, octaves = 1, falloff = 0.5f;",
+          "rule": "The scl field (RiverNoiseFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_options_state"
+          ]
+        },
+        "threshold": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "    public float scl = 40, threshold = 0f, threshold2 = 0.1f, octaves = 1, falloff = 0.5f;",
+          "rule": "The threshold field (RiverNoiseFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_options_state"
+          ]
+        },
+        "threshold2": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "    public float scl = 40, threshold = 0f, threshold2 = 0.1f, octaves = 1, falloff = 0.5f;",
+          "rule": "The threshold2 field (RiverNoiseFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_options_state"
+          ]
+        },
+        "octaves": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "    public float scl = 40, threshold = 0f, threshold2 = 0.1f, octaves = 1, falloff = 0.5f;",
+          "rule": "The octaves field (RiverNoiseFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_options_state"
+          ]
+        },
+        "falloff": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "    public float scl = 40, threshold = 0f, threshold2 = 0.1f, octaves = 1, falloff = 0.5f;",
+          "rule": "The falloff field (RiverNoiseFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_options_state"
+          ]
+        },
+        "target_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "    public Block floor = Blocks.water, floor2 = Blocks.deepwater, block = Blocks.sandWall, target = Blocks.air;",
+          "rule": "The target field name (RiverNoiseFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_options_state"
+          ]
+        },
+        "block_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "    public Block floor = Blocks.water, floor2 = Blocks.deepwater, block = Blocks.sandWall, target = Blocks.air;",
+          "rule": "The block field name (RiverNoiseFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_options_state"
+          ]
+        },
+        "floor_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "    public Block floor = Blocks.water, floor2 = Blocks.deepwater, block = Blocks.sandWall, target = Blocks.air;",
+          "rule": "The floor field name (RiverNoiseFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_options_state"
+          ]
+        },
+        "floor2_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "    public Block floor = Blocks.water, floor2 = Blocks.deepwater, block = Blocks.sandWall, target = Blocks.air;",
+          "rule": "The floor2 field name (RiverNoiseFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof",
+      "rule": "Source-backed RiverNoiseFilter.options() state from core/src/mindustry/maps/filters/RiverNoiseFilter.java."
+    },
+    "source_river_noise_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_river_noise_filter_options_state",
+      "source_slice": "N2643",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "        return new FilterOption[]{",
+          "rule": "The descriptor array (RiverNoiseFilter.java:15).",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RiverNoiseFilterOptionsProof",
+      "rule": "Source-backed RiverNoiseFilter.options() state from core/src/mindustry/maps/filters/RiverNoiseFilter.java."
+    },
+    "source_scatter_filter_options_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_scatter_filter_options_state",
+      "source_slice": "N2643",
+      "keys": {
+        "chance": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "    public float chance = 0.013f;",
+          "rule": "The chance field (ScatterFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_options_state"
+          ]
+        },
+        "flooronto_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "    public Block flooronto = Blocks.air, floor = Blocks.air, block = Blocks.air;",
+          "rule": "The flooronto field name (ScatterFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_options_state"
+          ]
+        },
+        "floor_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "    public Block flooronto = Blocks.air, floor = Blocks.air, block = Blocks.air;",
+          "rule": "The floor field name (ScatterFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_options_state"
+          ]
+        },
+        "block_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "    public Block flooronto = Blocks.air, floor = Blocks.air, block = Blocks.air;",
+          "rule": "The block field name (ScatterFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScatterFilterOptionsProof",
+      "rule": "Source-backed ScatterFilter.options() state from core/src/mindustry/maps/filters/ScatterFilter.java."
+    },
+    "source_scatter_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_scatter_filter_options_state",
+      "source_slice": "N2643",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "        return new FilterOption[]{",
+          "rule": "The descriptor array (ScatterFilter.java:15).",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScatterFilterOptionsProof",
+      "rule": "Source-backed ScatterFilter.options() state from core/src/mindustry/maps/filters/ScatterFilter.java."
+    },
+    "source_spawn_path_filter_options_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_spawn_path_filter_options_state",
+      "source_slice": "N2643",
+      "keys": {
+        "radius": {
+          "type": "Integer",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "    public int radius = 3;",
+          "rule": "The radius field (SpawnPathFilter.java:24).",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_options_state"
+          ]
+        },
+        "block_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "    public Block block = Blocks.air;",
+          "rule": "The block field name (SpawnPathFilter.java:25).",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SpawnPathFilterOptionsProof",
+      "rule": "Source-backed SpawnPathFilter.options() state from core/src/mindustry/maps/filters/SpawnPathFilter.java."
+    },
+    "source_spawn_path_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_spawn_path_filter_options_state",
+      "source_slice": "N2643",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "        return new FilterOption[]{",
+          "rule": "The descriptor array (SpawnPathFilter.java:23).",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SpawnPathFilterOptionsProof",
+      "rule": "Source-backed SpawnPathFilter.options() state from core/src/mindustry/maps/filters/SpawnPathFilter.java."
+    },
+    "source_terrain_filter_options_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_terrain_filter_options_state",
+      "source_slice": "N2643",
+      "keys": {
+        "scl": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+          "rule": "The scl field (TerrainFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_options_state"
+          ]
+        },
+        "magnitude": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+          "rule": "The magnitude field (TerrainFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_options_state"
+          ]
+        },
+        "threshold": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+          "rule": "The threshold field (TerrainFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_options_state"
+          ]
+        },
+        "circle_scl": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+          "rule": "The circleScl field (TerrainFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_options_state"
+          ]
+        },
+        "octaves": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+          "rule": "The octaves field (TerrainFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_options_state"
+          ]
+        },
+        "falloff": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+          "rule": "The falloff field (TerrainFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_options_state"
+          ]
+        },
+        "tilt": {
+          "type": "Float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "    public float scl = 40, threshold = 0.9f, octaves = 3f, falloff = 0.5f, magnitude = 1f, circleScl = 2.1f, tilt = 0f;",
+          "rule": "The tilt field (TerrainFilter.java:10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_options_state"
+          ]
+        },
+        "floor_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "    public Block floor = Blocks.air, block = Blocks.stoneWall;",
+          "rule": "The floor field name (TerrainFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_options_state"
+          ]
+        },
+        "wall_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "    public Block floor = Blocks.air, block = Blocks.stoneWall;",
+          "rule": "The block field name (TerrainFilter.java:11).",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof",
+      "rule": "Source-backed TerrainFilter.options() state from core/src/mindustry/maps/filters/TerrainFilter.java."
+    },
+    "source_terrain_filter_options_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_terrain_filter_options_state",
+      "source_slice": "N2643",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "        return new FilterOption[]{",
+          "rule": "The descriptor array (TerrainFilter.java:16).",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TerrainFilterOptionsProof",
+      "rule": "Source-backed TerrainFilter.options() state from core/src/mindustry/maps/filters/TerrainFilter.java."
+    },
+    "source_building_box_to_string_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_building_box_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            \"pos=\" + pos +",
+          "rule": "The pos field (TypeIO.java:1316).",
+          "used_by": [
+            "SourceTypeIOState.source_building_box_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildingBoxToStringProof",
+      "rule": "Source-backed TypeIO.BuildingBox.toString() state from core/src/mindustry/io/TypeIO.java."
+    },
+    "source_building_box_to_string_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_building_box_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return \"BuildingBox{\" +",
+          "rule": "The toString result (TypeIO.java:1328-1331).",
+          "used_by": [
+            "SourceTypeIOState.source_building_box_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildingBoxToStringProof",
+      "rule": "Source-backed TypeIO.BuildingBox.toString() state from core/src/mindustry/io/TypeIO.java."
+    },
+    "source_unit_box_to_string_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_unit_box_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            \"id=\" + id +",
+          "rule": "The id field (TypeIO.java:1337).",
+          "used_by": [
+            "SourceTypeIOState.source_unit_box_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitBoxToStringProof",
+      "rule": "Source-backed TypeIO.UnitBox.toString() state from core/src/mindustry/io/TypeIO.java."
+    },
+    "source_unit_box_to_string_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_unit_box_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return \"UnitBox{\" +",
+          "rule": "The toString result (TypeIO.java:1349-1352).",
+          "used_by": [
+            "SourceTypeIOState.source_unit_box_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitBoxToStringProof",
+      "rule": "Source-backed TypeIO.UnitBox.toString() state from core/src/mindustry/io/TypeIO.java."
+    },
+    "source_field_data_to_string_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_field_data_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "type_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            \"type=\" + type +",
+          "rule": "The type Class simple name, or null (DataPatcher.java:828-841): Variant because a null Class prints \"null\".",
+          "used_by": [
+            "SourceDataPatcherState.source_field_data_to_string_state"
+          ]
+        },
+        "element_type_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            \", elementType=\" + elementType +",
+          "rule": "The elementType Class simple name, or null (DataPatcher.java:828-843).",
+          "used_by": [
+            "SourceDataPatcherState.source_field_data_to_string_state"
+          ]
+        },
+        "key_type_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            \", keyType=\" + keyType +",
+          "rule": "The keyType Class simple name, or null (DataPatcher.java:828-844).",
+          "used_by": [
+            "SourceDataPatcherState.source_field_data_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FieldDataToStringProof",
+      "rule": "Source-backed DataPatcher.FieldData.toString() state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_field_data_to_string_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_field_data_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            return \"FieldData{\" +",
+          "rule": "The toString result (DataPatcher.java:841-846).",
+          "used_by": [
+            "SourceDataPatcherState.source_field_data_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FieldDataToStringProof",
+      "rule": "Source-backed DataPatcher.FieldData.toString() state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_loaded_mod_to_string_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "file_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \"file=\" + file +",
+          "rule": "The file Fi path (Mods.java:1257).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_to_string_state"
+          ]
+        },
+        "root_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", root=\" + root +",
+          "rule": "The root Fi path (Mods.java:1259).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_to_string_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", name='\" + name + '\\'' +",
+          "rule": "The internal name (Mods.java:1264, 1280).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModToStringProof",
+      "rule": "Source-backed Mods.LoadedMod.toString() state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_loaded_mod_to_string_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return \"LoadedMod{\" +",
+          "rule": "The toString result (Mods.java:1410-1415).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModToStringProof",
+      "rule": "Source-backed Mods.LoadedMod.toString() state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_mod_meta_to_string_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \"name='\" + name + '\\'' +",
+          "rule": "The name field (Mods.java:1422), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "min_game_version": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", minGameVersion='\" + minGameVersion + '\\'' +",
+          "rule": "The minGameVersion field (Mods.java:1426), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "display_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", displayName='\" + displayName + '\\'' +",
+          "rule": "The displayName field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "author": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", author='\" + author + '\\'' +",
+          "rule": "The author field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "description": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", description='\" + description + '\\'' +",
+          "rule": "The description field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "subtitle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", subtitle='\" + subtitle + '\\'' +",
+          "rule": "The subtitle field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "version": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", version='\" + version + '\\'' +",
+          "rule": "The version field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "main": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", main='\" + main + '\\'' +",
+          "rule": "The main field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "repo": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", repo='\" + repo + '\\'' +",
+          "rule": "The repo field (Mods.java:1428), or null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "dependencies_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", dependencies=\" + dependencies +",
+          "rule": "The dependencies Seq precomputed as its Java toString text (Mods.java:1429).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "soft_dependencies_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", softDependencies=\" + softDependencies +",
+          "rule": "The softDependencies Seq precomputed as its Java toString text (Mods.java:1430).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", hidden=\" + hidden +",
+          "rule": "The hidden field (Mods.java:1432).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "java": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", java=\" + java +",
+          "rule": "The java field (Mods.java:1434).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "texturescale_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", texturescale=\" + texturescale +",
+          "rule": "The texturescale float preformatted as Java Float.toString text (Mods.java:1438).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        },
+        "pregenerated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            \", pregenerated=\" + pregenerated +",
+          "rule": "The pregenerated field (Mods.java:1440).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaToStringProof",
+      "rule": "Source-backed Mods.ModMeta.toString() state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_mod_meta_to_string_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_to_string_state",
+      "source_slice": "N2644",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return \"ModMeta{\" +",
+          "rule": "The toString result (Mods.java:1473-1491).",
+          "used_by": [
+            "SourceModsState.source_mod_meta_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaToStringProof",
+      "rule": "Source-backed Mods.ModMeta.toString() state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_generate_input_tile_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_input_tile_state",
+      "source_slice": "N2645",
+      "keys": {
+        "buffer": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        TileProvider buffer;",
+          "rule": "The generation buffer (GenerateFilter.java:154), modeled as a flat row-major Array of tile ids.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_tile_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input width (GenerateFilter.java:148).",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_tile_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input height (GenerateFilter.java:148).",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_tile_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            return buffer.get(Mathf.clamp((int)x, 0, width - 1), Mathf.clamp((int)y, 0, height - 1));",
+          "rule": "The x coordinate (GenerateFilter.java:176).",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_tile_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            return buffer.get(Mathf.clamp((int)x, 0, width - 1), Mathf.clamp((int)y, 0, height - 1));",
+          "rule": "The y coordinate (GenerateFilter.java:176).",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateInputTileProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.tile(float, float) state from core/src/mindustry/maps/filters/GenerateFilter.java."
+    },
+    "source_generate_input_tile_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_input_tile_state",
+      "source_slice": "N2645",
+      "keys": {
+        "tile": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            return buffer.get(Mathf.clamp((int)x, 0, width - 1), Mathf.clamp((int)y, 0, height - 1));",
+          "rule": "The tile id at the clamped coordinate (GenerateFilter.java:176).",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateInputTileProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.tile(float, float) state from core/src/mindustry/maps/filters/GenerateFilter.java."
+    },
+    "source_sector_damage_cost_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_damage_cost_state",
+      "source_slice": "N2645",
+      "keys": {
+        "static_and_solid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "            (tile.block().isStatic() && tile.solid() ? 200f : 0f) +",
+          "rule": "Whether the tile block is static and the tile is solid (SectorDamage.java:162).",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_cost_state"
+          ]
+        },
+        "build_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "            (tile.build != null ? tile.build.health / (tile.build.block.size * tile.build.block.size) / 20f : 0f) +",
+          "rule": "Whether the tile has a build (SectorDamage.java:163).",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_cost_state"
+          ]
+        },
+        "build_health": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "            (tile.build != null ? tile.build.health / (tile.build.block.size * tile.build.block.size) / 20f : 0f) +",
+          "rule": "The build health, when a build is present (SectorDamage.java:163).",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_cost_state"
+          ]
+        },
+        "build_block_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "            (tile.build != null ? tile.build.health / (tile.build.block.size * tile.build.block.size) / 20f : 0f) +",
+          "rule": "The build block size, when a build is present (SectorDamage.java:163).",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_cost_state"
+          ]
+        },
+        "floor_is_liquid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "            (tile.floor().isLiquid ? 10f : 0f);",
+          "rule": "Whether the tile floor is a liquid (SectorDamage.java:164).",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_cost_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorDamageCostProof",
+      "rule": "Source-backed SectorDamage.cost(Tile) state from core/src/mindustry/maps/SectorDamage.java."
+    },
+    "source_sector_damage_cost_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_damage_cost_state",
+      "source_slice": "N2645",
+      "keys": {
+        "cost": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "        return 1f +",
+          "rule": "The sector-damage cost (SectorDamage.java:161-164).",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_cost_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorDamageCostProof",
+      "rule": "Source-backed SectorDamage.cost(Tile) state from core/src/mindustry/maps/SectorDamage.java."
+    },
+    "source_serpulo_planet_generator_allow_numbered_launch_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state",
+      "source_slice": "N2645",
+      "keys": {
+        "has_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "s.hasBase()",
+          "rule": "Whether the sector has a base (SerpuloPlanetGenerator.java:92).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state"
+          ]
+        },
+        "is_attacked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "!s.isAttacked()",
+          "rule": "Whether the sector is attacked (SerpuloPlanetGenerator.java:92).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state"
+          ]
+        },
+        "best_core_type_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "s.info.bestCoreType.size >= 4",
+          "rule": "The best core type size (SerpuloPlanetGenerator.java:92).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state"
+          ]
+        },
+        "is_being_played": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "s.isBeingPlayed()",
+          "rule": "Whether the sector is being played (SerpuloPlanetGenerator.java:92).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state"
+          ]
+        },
+        "any_default_team_core_size_ge_4": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "state.rules.defaultTeam.cores().contains(b -> b.block.size >= 4)",
+          "rule": "Whether any default-team core block has size >= 4 (SerpuloPlanetGenerator.java:92).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.allowNumberedLaunch(Sector) state from core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java."
+    },
+    "source_serpulo_planet_generator_allow_numbered_launch_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state",
+      "source_slice": "N2645",
+      "keys": {
+        "allow_numbered_launch": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        return s.hasBase() && !s.isAttacked() && (s.info.bestCoreType.size >= 4 || s.isBeingPlayed() && state.rules.defaultTeam.cores().contains(b -> b.block.size >= 4));",
+          "rule": "Whether the sector allows a numbered launch (SerpuloPlanetGenerator.java:92).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.allowNumberedLaunch(Sector) state from core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java."
+    },
+    "source_item_get_all_ores_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_get_all_ores_state",
+      "source_slice": "N2645",
+      "keys": {
+        "blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return content.blocks().select(b -> b instanceof OreBlock).map(b -> b.itemDrop);",
+          "rule": "The block list, precomputed as {is_ore: bool, item_drop: String} dicts (Item.java:163).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_get_all_ores_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemGetAllOresProof",
+      "rule": "Source-backed Item.getAllOres() state from core/src/mindustry/type/Item.java."
+    },
+    "source_item_get_all_ores_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_get_all_ores_state",
+      "source_slice": "N2645",
+      "keys": {
+        "ores": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return content.blocks().select(b -> b instanceof OreBlock).map(b -> b.itemDrop);",
+          "rule": "The itemDrop of every OreBlock, in content.blocks() order (Item.java:163).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_get_all_ores_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemGetAllOresProof",
+      "rule": "Source-backed Item.getAllOres() state from core/src/mindustry/type/Item.java."
+    },
+    "source_content_asset_hash_data_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_hash_data_state",
+      "source_slice": "N2645",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "type.name() + \"_\"",
+          "rule": "The content type name (ContentAsset.java:36).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_hash_data_state"
+          ]
+        },
+        "data": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "Strings.sha256(data)",
+          "rule": "The asset data string, hashed as UTF-8 bytes (ContentAsset.java:36).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_hash_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetHashDataProof",
+      "rule": "Source-backed ContentAsset.hashData() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "source_content_asset_hash_data_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_hash_data_state",
+      "source_slice": "N2645",
+      "keys": {
+        "hash": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        return type.name() + \"_\" + DataAssetCache.encodeHash(Strings.sha256(data));",
+          "rule": "The type name plus \"_\" plus the base32-encoded SHA-256 of the data (ContentAsset.java:36).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_hash_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetHashDataProof",
+      "rule": "Source-backed ContentAsset.hashData() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "source_liquid_get_animation_frame_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state",
+      "source_slice": "N2645",
+      "keys": {
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "Time.time",
+          "rule": "The precomputed Time.time value (Liquid.java:107).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        },
+        "gas": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "gas ? animationScaleGas : animationScaleLiquid",
+          "rule": "Whether the liquid is a gas (Liquid.java:107).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        },
+        "scale_gas": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "gas ? animationScaleGas : animationScaleLiquid",
+          "rule": "The gas animation scale (Liquid.java:23, animationScaleGas).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        },
+        "scale_liquid": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "gas ? animationScaleGas : animationScaleLiquid",
+          "rule": "The liquid animation scale (Liquid.java:23, animationScaleLiquid).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        },
+        "frames": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "animationFrames",
+          "rule": "The animation frame count (Liquid.java:22, animationFrames = 50).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "id*5",
+          "rule": "The content id (Liquid.java:107).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidGetAnimationFrameProof",
+      "rule": "Source-backed Liquid.getAnimationFrame() state from core/src/mindustry/type/Liquid.java."
+    },
+    "source_liquid_get_animation_frame_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state",
+      "source_slice": "N2645",
+      "keys": {
+        "frame": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        return (int)(Time.time / (gas ? animationScaleGas : animationScaleLiquid) * animationFrames + id*5) % animationFrames;",
+          "rule": "The animation frame (Liquid.java:107).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidGetAnimationFrameProof",
+      "rule": "Source-backed Liquid.getAnimationFrame() state from core/src/mindustry/type/Liquid.java."
+    },
     "source_l_executor_set_i_receiver": {
       "status": "active",
       "owner": "LExecutor.SetI.java_method_run_0",

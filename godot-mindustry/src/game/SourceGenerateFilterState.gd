@@ -215,3 +215,276 @@ static func source_spawn_path_filter_is_post_state() -> Dictionary:
 static func source_mirror_filter_left_state(ax: float, ay: float, bx: float, by: float, cx: float, cy: float) -> Dictionary:
 	return {"left": (bx - ax) * (cy - ay) > (by - ay) * (cx - ax)}
 
+# BlendFilter.options() (N2642, BlendFilter.java:14-21):
+#     public FilterOption[] options(){
+#         return new FilterOption[]{
+#             new SliderOption("radius", () -> radius, f -> radius = f, 1f, 10f),
+#             new BlockOption("block", () -> block, b -> block = b, anyOptional),
+#             new BlockOption("floor", () -> floor, b -> floor = b, anyOptional),
+#             new BlockOption("ignore", () -> ignore, b -> ignore = b, anyOptional)
+#         };
+#     }
+# Setter lambdas are NOT modeled: the frame carries the current radius/block/floor/ignore values precomputed; a SliderOption step defaults to (max - min) / 200 and display defaults to true (FilterOption.java); a BlockOption filter predicate travels by name ("anyOptional").
+# Descriptor order follows the Java declaration order.
+static func source_blend_filter_options_state(radius: float, block_name: String, floor_name: String, ignore_name: String) -> Dictionary:
+	return {"options": [
+		{"kind": "slider", "name": "radius", "min": 1.0, "max": 10.0, "step": (10.0 - 1.0) / 200.0, "value": radius, "int": false, "display": true},
+		{"kind": "block", "name": "block", "value": block_name, "filter": "anyOptional"},
+		{"kind": "block", "name": "floor", "value": floor_name, "filter": "anyOptional"},
+		{"kind": "block", "name": "ignore", "value": ignore_name, "filter": "anyOptional"},
+	]}
+
+# ClearFilter.options() (N2642, ClearFilter.java:15-20):
+#     public FilterOption[] options(){
+#         return new FilterOption[]{
+#             new BlockOption("target", () -> target, b -> target = b, anyOptional),
+#             new BlockOption("replacement", () -> replace, b -> replace = b, anyOptional),
+#             new BlockOption("ignore", () -> ignore, b -> ignore = b, anyOptional)
+#         };
+#     }
+# Setter lambdas are NOT modeled: the frame carries the current target/replacement/ignore block names precomputed; BlockOption filter predicates travel by name ("anyOptional").
+# Descriptor order follows the Java declaration order.
+static func source_clear_filter_options_state(target_name: String, replacement_name: String, ignore_name: String) -> Dictionary:
+	return {"options": [
+		{"kind": "block", "name": "target", "value": target_name, "filter": "anyOptional"},
+		{"kind": "block", "name": "replacement", "value": replacement_name, "filter": "anyOptional"},
+		{"kind": "block", "name": "ignore", "value": ignore_name, "filter": "anyOptional"},
+	]}
+
+# DistortFilter.options() (N2642, DistortFilter.java:11-16):
+#     public FilterOption[] options(){
+#         return new SliderOption[]{
+#             new SliderOption("scale", () -> scl, f -> scl = f, 1f, 200f),
+#             new SliderOption("mag", () -> mag, f -> mag = f, 0.5f, 100f)
+#         };
+#     }
+# Setter lambdas are NOT modeled: the frame carries the current scl/mag values precomputed; a SliderOption step defaults to (max - min) / 200 and display defaults to true (FilterOption.java); the return literal is SliderOption[] but the declared return type is FilterOption[].
+# Descriptor order follows the Java declaration order.
+static func source_distort_filter_options_state(scl: float, mag: float) -> Dictionary:
+	return {"options": [
+		{"kind": "slider", "name": "scale", "min": 1.0, "max": 200.0, "step": (200.0 - 1.0) / 200.0, "value": scl, "int": false, "display": true},
+		{"kind": "slider", "name": "mag", "min": 0.5, "max": 100.0, "step": (100.0 - 0.5) / 200.0, "value": mag, "int": false, "display": true},
+	]}
+
+# EnemySpawnFilter.options() (N2642, EnemySpawnFilter.java:14-17):
+#     public FilterOption[] options(){
+#         return new SliderOption[]{
+#             new SliderOption("amount", () -> amount, f -> amount = (int)f, 1, 10).display()
+#         };
+#     }
+# Setter lambdas are NOT modeled: the frame carries the current amount precomputed. The .display() call is a no-op in effect: SliderOption.display defaults to true (FilterOption.java); the int setter casts with (int)f, recorded as "int": true in the descriptor.
+# Descriptor order follows the Java declaration order.
+static func source_enemy_spawn_filter_options_state(amount: int) -> Dictionary:
+	return {"options": [
+		{"kind": "slider", "name": "amount", "min": 1.0, "max": 10.0, "step": (10.0 - 1.0) / 200.0, "value": amount, "int": true, "display": true},
+	]}
+
+# MedianFilter.options() (N2642, MedianFilter.java:18-23):
+#     public FilterOption[] options(){
+#         return new SliderOption[]{
+#             new SliderOption("radius", () -> radius, f -> radius = f, 1f, 10f),
+#             new SliderOption("percentile", () -> percentile, f -> percentile = f, 0f, 1f)
+#         };
+#     }
+# Setter lambdas are NOT modeled: the frame carries the current radius/percentile values precomputed; a SliderOption step defaults to (max - min) / 200 and display defaults to true (FilterOption.java); the return literal is SliderOption[] but the declared return type is FilterOption[].
+# Descriptor order follows the Java declaration order.
+static func source_median_filter_options_state(radius: float, percentile: float) -> Dictionary:
+	return {"options": [
+		{"kind": "slider", "name": "radius", "min": 1.0, "max": 10.0, "step": (10.0 - 1.0) / 200.0, "value": radius, "int": false, "display": true},
+		{"kind": "slider", "name": "percentile", "min": 0.0, "max": 1.0, "step": (1.0 - 0.0) / 200.0, "value": percentile, "int": false, "display": true},
+	]}
+
+# MirrorFilter.options() (N2642, MirrorFilter.java:20-24):
+#     public FilterOption[] options(){
+#         return new FilterOption[]{
+#             new SliderOption("angle", () -> angle, f -> angle = (int)f, 0, 360, 15),
+#             new ToggleOption("rotate", () -> rotate, f -> rotate = f)
+#         };
+#     }
+# Setter lambdas are NOT modeled: the frame carries the current angle/rotate values precomputed. The angle slider uses the 6-arg SliderOption constructor with explicit step 15 and an int setter; the rotate ToggleOption carries no display/min/max fields.
+# Descriptor order follows the Java declaration order.
+static func source_mirror_filter_options_state(angle: int, rotate: bool) -> Dictionary:
+	return {"options": [
+		{"kind": "slider", "name": "angle", "min": 0.0, "max": 360.0, "step": 15.0, "value": angle, "int": true, "display": true},
+		{"kind": "toggle", "name": "rotate", "value": rotate},
+	]}
+
+# NoiseFilter.options() (N2642, NoiseFilter.java:14-23):
+#     public FilterOption[] options(){
+#         return new FilterOption[]{
+#             new SliderOption("scale", () -> scl, f -> scl = f, 1f, 500f),
+#             new SliderOption("threshold", () -> threshold, f -> threshold = f, 0f, 1f),
+#             new SliderOption("octaves", () -> octaves, f -> octaves = f, 1f, 10f),
+#             new SliderOption("falloff", () -> falloff, f -> falloff = f, 0f, 1f),
+#             new SliderOption("tilt", () -> tilt, f -> tilt = f, -4f, 4f),
+#             new BlockOption("target", () -> target, b -> target = b, anyOptional),
+#             new BlockOption("floor", () -> floor, b -> floor = b, floorsOptional),
+#             new BlockOption("wall", () -> block, b -> block = b, wallsOptional)
+#         };
+#     }
+# Setter lambdas are NOT modeled: the frame carries the current field values precomputed; a SliderOption step defaults to (max - min) / 200 and display defaults to true (FilterOption.java); BlockOption filter predicates travel by name ("anyOptional" / "floorsOptional" / "wallsOptional").
+# Descriptor order follows the Java declaration order.
+static func source_noise_filter_options_state(scl: float, threshold: float, octaves: float, falloff: float, tilt: float, target_name: String, floor_name: String, wall_name: String) -> Dictionary:
+	return {"options": [
+		{"kind": "slider", "name": "scale", "min": 1.0, "max": 500.0, "step": (500.0 - 1.0) / 200.0, "value": scl, "int": false, "display": true},
+		{"kind": "slider", "name": "threshold", "min": 0.0, "max": 1.0, "step": (1.0 - 0.0) / 200.0, "value": threshold, "int": false, "display": true},
+		{"kind": "slider", "name": "octaves", "min": 1.0, "max": 10.0, "step": (10.0 - 1.0) / 200.0, "value": octaves, "int": false, "display": true},
+		{"kind": "slider", "name": "falloff", "min": 0.0, "max": 1.0, "step": (1.0 - 0.0) / 200.0, "value": falloff, "int": false, "display": true},
+		{"kind": "slider", "name": "tilt", "min": -4.0, "max": 4.0, "step": (4.0 - -4.0) / 200.0, "value": tilt, "int": false, "display": true},
+		{"kind": "block", "name": "target", "value": target_name, "filter": "anyOptional"},
+		{"kind": "block", "name": "floor", "value": floor_name, "filter": "floorsOptional"},
+		{"kind": "block", "name": "wall", "value": wall_name, "filter": "wallsOptional"},
+	]}
+
+# OreFilter.options() (N2643, OreFilter.java:14-24):
+#     public FilterOption[] options(){
+#         return new FilterOption[]{
+#             new SliderOption("scale", () -> scl, f -> scl = f, 1f, 500f),
+#             new SliderOption("threshold", () -> threshold, f -> threshold = f, 0f, 1f),
+#             new SliderOption("octaves", () -> octaves, f -> octaves = f, 1f, 10f),
+#             new SliderOption("falloff", () -> falloff, f -> falloff = f, 0f, 1f),
+#             new SliderOption("tilt", () -> tilt, f -> tilt = f, -4f, 4f),
+#             new BlockOption("ore", () -> ore, b -> ore = b, oresOnly),
+#             new BlockOption("target", () -> target, b -> target = b, oresFloorsOptional)
+#         };
+#     }
+# Setter lambdas are NOT modeled: the frame carries the current field values precomputed; a SliderOption step defaults to (max - min) / 200 and display defaults to true (FilterOption.java); BlockOption filter predicates travel by name ("oresOnly" / "oresFloorsOptional").
+# Descriptor order follows the Java declaration order.
+static func source_ore_filter_options_state(scl: float, threshold: float, octaves: float, falloff: float, tilt: float, ore_name: String, target_name: String) -> Dictionary:
+	return {"options": [
+		{"kind": "slider", "name": "scale", "min": 1.0, "max": 500.0, "step": (500.0 - 1.0) / 200.0, "value": scl, "int": false, "display": true},
+		{"kind": "slider", "name": "threshold", "min": 0.0, "max": 1.0, "step": (1.0 - 0.0) / 200.0, "value": threshold, "int": false, "display": true},
+		{"kind": "slider", "name": "octaves", "min": 1.0, "max": 10.0, "step": (10.0 - 1.0) / 200.0, "value": octaves, "int": false, "display": true},
+		{"kind": "slider", "name": "falloff", "min": 0.0, "max": 1.0, "step": (1.0 - 0.0) / 200.0, "value": falloff, "int": false, "display": true},
+		{"kind": "slider", "name": "tilt", "min": -4.0, "max": 4.0, "step": (4.0 - -4.0) / 200.0, "value": tilt, "int": false, "display": true},
+		{"kind": "block", "name": "ore", "value": ore_name, "filter": "oresOnly"},
+		{"kind": "block", "name": "target", "value": target_name, "filter": "oresFloorsOptional"},
+	]}
+
+# OreMedianFilter.options() (N2643, OreMedianFilter.java:18-23):
+#     public FilterOption[] options(){
+#         return new SliderOption[]{
+#             new SliderOption("radius", () -> radius, f -> radius = f, 1f, 12f),
+#             new SliderOption("percentile", () -> percentile, f -> percentile = f, 0f, 1f)
+#         };
+#     }
+# Setter lambdas are NOT modeled: the frame carries the current radius/percentile values precomputed; a SliderOption step defaults to (max - min) / 200 and display defaults to true (FilterOption.java); the return literal is SliderOption[] but the declared return type is FilterOption[].
+# Descriptor order follows the Java declaration order.
+static func source_ore_median_filter_options_state(radius: float, percentile: float) -> Dictionary:
+	return {"options": [
+		{"kind": "slider", "name": "radius", "min": 1.0, "max": 12.0, "step": (12.0 - 1.0) / 200.0, "value": radius, "int": false, "display": true},
+		{"kind": "slider", "name": "percentile", "min": 0.0, "max": 1.0, "step": (1.0 - 0.0) / 200.0, "value": percentile, "int": false, "display": true},
+	]}
+
+# RandomItemFilter.options() (N2643, RandomItemFilter.java:14-16):
+#     public FilterOption[] options(){
+#         return new FilterOption[0];
+#     }
+# The method returns an empty FilterOption array -- the proof pins the empty Array; no field is read, so the function takes no inputs.
+static func source_random_item_filter_options_state() -> Dictionary:
+	return {"options": []}
+
+# RiverNoiseFilter.options() (N2643, RiverNoiseFilter.java:14-26):
+#     public FilterOption[] options(){
+#         return new FilterOption[]{
+#             new SliderOption("scale", () -> scl, f -> scl = f, 1f, 500f),
+#             new SliderOption("threshold", () -> threshold, f -> threshold = f, -1f, 1f),
+#             new SliderOption("threshold2", () -> threshold2, f -> threshold2 = f, -1f, 1f),
+#             new SliderOption("octaves", () -> octaves, f -> octaves = f, 1f, 10f),
+#             new SliderOption("falloff", () -> falloff, f -> falloff = f, 0f, 1f),
+#             new BlockOption("target", () -> target, b -> target = b, anyOptional),
+#             new BlockOption("block", () -> block, b -> block = b, wallsOptional),
+#             new BlockOption("floor", () -> floor, b -> floor = b, floorsOptional),
+#             new BlockOption("floor2", () -> floor2, b -> floor2 = b, floorsOptional)
+#         };
+#     }
+# Setter lambdas are NOT modeled: the frame carries the current field values precomputed; a SliderOption step defaults to (max - min) / 200 and display defaults to true (FilterOption.java); BlockOption filter predicates travel by name ("anyOptional" / "wallsOptional" / "floorsOptional").
+# Descriptor order follows the Java declaration order.
+static func source_river_noise_filter_options_state(scl: float, threshold: float, threshold2: float, octaves: float, falloff: float, target_name: String, block_name: String, floor_name: String, floor2_name: String) -> Dictionary:
+	return {"options": [
+		{"kind": "slider", "name": "scale", "min": 1.0, "max": 500.0, "step": (500.0 - 1.0) / 200.0, "value": scl, "int": false, "display": true},
+		{"kind": "slider", "name": "threshold", "min": -1.0, "max": 1.0, "step": (1.0 - -1.0) / 200.0, "value": threshold, "int": false, "display": true},
+		{"kind": "slider", "name": "threshold2", "min": -1.0, "max": 1.0, "step": (1.0 - -1.0) / 200.0, "value": threshold2, "int": false, "display": true},
+		{"kind": "slider", "name": "octaves", "min": 1.0, "max": 10.0, "step": (10.0 - 1.0) / 200.0, "value": octaves, "int": false, "display": true},
+		{"kind": "slider", "name": "falloff", "min": 0.0, "max": 1.0, "step": (1.0 - 0.0) / 200.0, "value": falloff, "int": false, "display": true},
+		{"kind": "block", "name": "target", "value": target_name, "filter": "anyOptional"},
+		{"kind": "block", "name": "block", "value": block_name, "filter": "wallsOptional"},
+		{"kind": "block", "name": "floor", "value": floor_name, "filter": "floorsOptional"},
+		{"kind": "block", "name": "floor2", "value": floor2_name, "filter": "floorsOptional"},
+	]}
+
+# ScatterFilter.options() (N2643, ScatterFilter.java:14-21):
+#     public FilterOption[] options(){
+#         return new FilterOption[]{
+#             new SliderOption("chance", () -> chance, f -> chance = f, 0f, 1f),
+#             new BlockOption("flooronto", () -> flooronto, b -> flooronto = b, floorsOptional),
+#             new BlockOption("floor", () -> floor, b -> floor = b, floorsOptional),
+#             new BlockOption("block", () -> block, b -> block = b, wallsOresOptional)
+#         };
+#     }
+# Setter lambdas are NOT modeled: the frame carries the current field values precomputed; a SliderOption step defaults to (max - min) / 200 and display defaults to true (FilterOption.java); BlockOption filter predicates travel by name ("floorsOptional" / "wallsOresOptional").
+# Descriptor order follows the Java declaration order.
+static func source_scatter_filter_options_state(chance: float, flooronto_name: String, floor_name: String, block_name: String) -> Dictionary:
+	return {"options": [
+		{"kind": "slider", "name": "chance", "min": 0.0, "max": 1.0, "step": (1.0 - 0.0) / 200.0, "value": chance, "int": false, "display": true},
+		{"kind": "block", "name": "flooronto", "value": flooronto_name, "filter": "floorsOptional"},
+		{"kind": "block", "name": "floor", "value": floor_name, "filter": "floorsOptional"},
+		{"kind": "block", "name": "block", "value": block_name, "filter": "wallsOresOptional"},
+	]}
+
+# SpawnPathFilter.options() (N2643, SpawnPathFilter.java:22-27):
+#     public FilterOption[] options(){
+#         return new FilterOption[]{
+#             new SliderOption("radius", () -> radius, f -> radius = (int)f, 1, 20).display(),
+#             new BlockOption("wall", () -> block, b -> block = b, wallsOnly)
+#         };
+#     }
+# Setter lambdas are NOT modeled: the frame carries the current radius/block values precomputed. The radius slider uses the 5-arg SliderOption constructor (step defaults to (max - min) / 200) with an int setter and a .display() no-op (display defaults to true); the "wall" BlockOption uses the wallsOnly predicate.
+# Descriptor order follows the Java declaration order.
+static func source_spawn_path_filter_options_state(radius: int, block_name: String) -> Dictionary:
+	return {"options": [
+		{"kind": "slider", "name": "radius", "min": 1.0, "max": 20.0, "step": (20.0 - 1.0) / 200.0, "value": radius, "int": true, "display": true},
+		{"kind": "block", "name": "wall", "value": block_name, "filter": "wallsOnly"},
+	]}
+
+# TerrainFilter.options() (N2643, TerrainFilter.java:15-27):
+#     public FilterOption[] options(){
+#         return new FilterOption[]{
+#             new SliderOption("scale", () -> scl, f -> scl = f, 1f, 500f),
+#             new SliderOption("mag", () -> magnitude, f -> magnitude = f, 0f, 2f),
+#             new SliderOption("threshold", () -> threshold, f -> threshold = f, 0f, 1f),
+#             new SliderOption("circle-scale", () -> circleScl, f -> circleScl = f, 0f, 3f),
+#             new SliderOption("octaves", () -> octaves, f -> octaves = f, 1f, 10f),
+#             new SliderOption("falloff", () -> falloff, f -> falloff = f, 0f, 1f),
+#             new SliderOption("tilt", () -> tilt, f -> tilt = f, -4f, 4f),
+#             new BlockOption("floor", () -> floor, b -> floor = b, floorsOptional),
+#             new BlockOption("wall", () -> block, b -> block = b, wallsOnly)
+#         };
+#     }
+# Setter lambdas are NOT modeled: the frame carries the current field values precomputed; a SliderOption step defaults to (max - min) / 200 and display defaults to true (FilterOption.java); BlockOption filter predicates travel by name ("floorsOptional" / "wallsOnly"). The "mag" slider reads the magnitude field and "circle-scale" reads circleScl.
+# Descriptor order follows the Java declaration order.
+static func source_terrain_filter_options_state(scl: float, magnitude: float, threshold: float, circle_scl: float, octaves: float, falloff: float, tilt: float, floor_name: String, wall_name: String) -> Dictionary:
+	return {"options": [
+		{"kind": "slider", "name": "scale", "min": 1.0, "max": 500.0, "step": (500.0 - 1.0) / 200.0, "value": scl, "int": false, "display": true},
+		{"kind": "slider", "name": "mag", "min": 0.0, "max": 2.0, "step": (2.0 - 0.0) / 200.0, "value": magnitude, "int": false, "display": true},
+		{"kind": "slider", "name": "threshold", "min": 0.0, "max": 1.0, "step": (1.0 - 0.0) / 200.0, "value": threshold, "int": false, "display": true},
+		{"kind": "slider", "name": "circle-scale", "min": 0.0, "max": 3.0, "step": (3.0 - 0.0) / 200.0, "value": circle_scl, "int": false, "display": true},
+		{"kind": "slider", "name": "octaves", "min": 1.0, "max": 10.0, "step": (10.0 - 1.0) / 200.0, "value": octaves, "int": false, "display": true},
+		{"kind": "slider", "name": "falloff", "min": 0.0, "max": 1.0, "step": (1.0 - 0.0) / 200.0, "value": falloff, "int": false, "display": true},
+		{"kind": "slider", "name": "tilt", "min": -4.0, "max": 4.0, "step": (4.0 - -4.0) / 200.0, "value": tilt, "int": false, "display": true},
+		{"kind": "block", "name": "floor", "value": floor_name, "filter": "floorsOptional"},
+		{"kind": "block", "name": "wall", "value": wall_name, "filter": "wallsOnly"},
+	]}
+
+# GenerateFilter.GenerateInput.tile(float, float) (N2645, GenerateFilter.java:175-176):
+#         Tile tile(float x, float y){
+#             return buffer.get(Mathf.clamp((int)x, 0, width - 1), Mathf.clamp((int)y, 0, height - 1));
+#         }
+# Frame: buffer is the generation buffer (local generator data, NOT the live
+# world -- the C8-27 section 0.1 tier rule); tiles arrive as ids in a flat
+# row-major Array, so GD indexes buffer[y * width + x]. (int)x is a Java
+# truncate-toward-zero cast and GD int() truncates the same way; negative
+# coords clamp to 0 AFTER the cast. First of the six N2645 bundled methods,
+# after the B9/B10 options() family.
+static func source_generate_input_tile_state(buffer: Array, width: int, height: int, x: float, y: float) -> Dictionary:
+	return {"tile": buffer[clampi(int(y), 0, height - 1) * width + clampi(int(x), 0, width - 1)]}
