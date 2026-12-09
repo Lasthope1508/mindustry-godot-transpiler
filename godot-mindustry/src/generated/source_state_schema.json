@@ -291329,6 +291329,294 @@
       },
       "runtime_proof": "/root/C08SteamAdminIsBannedProof",
       "rule": "Source-backed SteamAdmin.isBanned(String) state from core/src/mindustry/net/SteamAdmin.java."
+    },
+    "source_type_io_read_string_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_state",
+      "source_slice": "N2652",
+      "keys": {
+        "exists": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return read.str();",
+          "rule": "The already-read byte the Reads stream produced (TypeIO.java:1137): nonzero means a string follows.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_state"
+          ]
+        },
+        "text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return read.str();",
+          "rule": "The string read.str() would return (TypeIO.java:1139); null when exists is 0.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringProof",
+      "rule": "Source-backed TypeIO.readString(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_string_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_state",
+      "source_slice": "N2652",
+      "keys": {
+        "string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return read.str();",
+          "rule": "The string (TypeIO.java:1139-1141): null when exists is 0, else the read string.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringProof",
+      "rule": "Source-backed TypeIO.readString(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_string_byte_buffer_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_byte_buffer_state",
+      "source_slice": "N2652",
+      "keys": {
+        "slength": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return new String(bytes, charset);",
+          "rule": "The already-read short the ByteBuffer produced (TypeIO.java:1156): the byte length, -1 for null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_byte_buffer_state"
+          ]
+        },
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return new String(bytes, charset);",
+          "rule": "The slength bytes read.get(bytes) would return (TypeIO.java:1157-1158); empty when slength is -1.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_byte_buffer_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringByteBufferProof",
+      "rule": "Source-backed TypeIO.readString(ByteBuffer) state from TypeIO.java."
+    },
+    "source_type_io_read_string_byte_buffer_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_byte_buffer_state",
+      "source_slice": "N2652",
+      "keys": {
+        "string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return new String(bytes, charset);",
+          "rule": "The string (TypeIO.java:1159-1161): null when slength is -1, else the UTF-8 decode of the bytes.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_byte_buffer_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringByteBufferProof",
+      "rule": "Source-backed TypeIO.readString(ByteBuffer) state from TypeIO.java."
+    },
+    "source_type_io_read_bytes_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_bytes_state",
+      "source_slice": "N2652",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return read.b(new byte[length]);",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1172): the byte count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_bytes_state"
+          ]
+        },
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return read.b(new byte[length]);",
+          "rule": "The bytes read.b(new byte[length]) would return (TypeIO.java:1173).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_bytes_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadBytesProof",
+      "rule": "Source-backed TypeIO.readBytes(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_bytes_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_bytes_state",
+      "source_slice": "N2652",
+      "keys": {
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return read.b(new byte[length]);",
+          "rule": "The bytes (TypeIO.java:1173).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_bytes_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadBytesProof",
+      "rule": "Source-backed TypeIO.readBytes(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_ints_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_ints_state",
+      "source_slice": "N2652",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return out;",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1184): the int count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_ints_state"
+          ]
+        },
+        "ints": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return out;",
+          "rule": "The ints the read.i() loop would produce (TypeIO.java:1185-1188).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_ints_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadIntsProof",
+      "rule": "Source-backed TypeIO.readInts(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_ints_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_ints_state",
+      "source_slice": "N2652",
+      "keys": {
+        "ints": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return out;",
+          "rule": "The ints (TypeIO.java:1189).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_ints_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadIntsProof",
+      "rule": "Source-backed TypeIO.readInts(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_shorts_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_shorts_state",
+      "source_slice": "N2652",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return out;",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1200): the short count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_shorts_state"
+          ]
+        },
+        "shorts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return out;",
+          "rule": "The shorts the read.s() loop would produce (TypeIO.java:1201-1204).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_shorts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadShortsProof",
+      "rule": "Source-backed TypeIO.readShorts(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_shorts_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_shorts_state",
+      "source_slice": "N2652",
+      "keys": {
+        "shorts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return out;",
+          "rule": "The shorts (TypeIO.java:1205).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_shorts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadShortsProof",
+      "rule": "Source-backed TypeIO.readShorts(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_string_array_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_array_state",
+      "source_slice": "N2652",
+      "keys": {
+        "rows": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return strings;",
+          "rule": "The already-read unsigned byte the Reads stream produced (TypeIO.java:1260): the row count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_array_state"
+          ]
+        },
+        "strings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return strings;",
+          "rule": "The 2D string array the nested readString calls would produce (TypeIO.java:1262-1269).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringArrayProof",
+      "rule": "Source-backed TypeIO.readStringArray(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_string_array_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_array_state",
+      "source_slice": "N2652",
+      "keys": {
+        "strings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return strings;",
+          "rule": "The strings (TypeIO.java:1270).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringArrayProof",
+      "rule": "Source-backed TypeIO.readStringArray(Reads) state from TypeIO.java."
     }
   },
   "version": 1

@@ -289,6 +289,98 @@ static func source_type_io_read_sound_state(sound_name: String) -> Dictionary:
 static func source_type_io_read_weather_state(id: int, weather_name: Variant) -> Dictionary:
 	return {"weather": null if id == -1 else weather_name}
 
+# TypeIO.readString(Reads) (TypeIO.java:1136-1143):
+#     public static String readString(Reads read){
+#         byte exists = read.b();
+#         if(exists != 0){
+#             return read.str();
+#         }else{
+#             return null;
+#         }
+#     }
+# Frame: the frame supplies the already-read
+# exists byte (read.b()) and the string
+# read.str() would return, precomputed --
+# there is no stream in GD. exists == 0
+# means "no string" and the result is null.
+static func source_type_io_read_string_state(exists: int, text: Variant) -> Dictionary:
+	return {"string": null if exists == 0 else text}
+
+# TypeIO.readString(ByteBuffer) (TypeIO.java:1155-1164):
+#     public static String readString(ByteBuffer read){
+#         short slength = read.getShort();
+#         if(slength != -1){
+#             byte[] bytes = new byte[slength];
+#             read.get(bytes);
+#             return new String(bytes, charset);
+#         }else{
+#             return null;
+#         }
+#     }
+# Frame: the frame supplies the already-read
+# short length and the slength bytes the
+# ByteBuffer would have produced, already
+# read -- there is no stream in GD. -1 means
+# "no string" and the result is null; otherwise
+# the bytes decode as UTF-8 (Vars.charset is
+# UTF-8, Vars.java:75). NOT a twin of
+# NetworkIO.readString: different length
+# semantics (short vs unsigned byte) and a
+# different class/file.
+static func source_type_io_read_string_byte_buffer_state(slength: int, bytes: PackedByteArray) -> Dictionary:
+	return {"string": null if slength == -1 else bytes.get_string_from_utf8()}
+
+# TypeIO.readBytes(Reads) (TypeIO.java:1171-1174):
+#     public static byte[] readBytes(Reads read){
+#         short length = read.s();
+#         return read.b(new byte[length]);
+#     }
+# Frame: the frame supplies the already-read
+# short length and the bytes the Reads stream
+# would have produced, already read -- there
+# is no stream in GD. Java fills a fresh
+# byte[length] array and returns it; the GD
+# result is exactly the frame's bytes. The
+# length is carried for frame fidelity.
+static func source_type_io_read_bytes_state(length: int, bytes: PackedByteArray) -> Dictionary:
+	return {"bytes": bytes}
+
+# TypeIO.readInts(Reads) (TypeIO.java:1183-1190):
+#     public static int[] readInts(Reads read){
+#         short length = read.s();
+#         int[] out = new int[length];
+#         for(int i = 0; i < length; i++){
+#             out[i] = read.i();
+#         }
+#         return out;
+#     }
+# Frame: the frame supplies the already-read
+# short length and the ints the Reads stream
+# would have produced (one read.i() per
+# slot), already read -- there is no stream
+# in GD. GD int is 64-bit; frame values stay
+# inside the Java int32 range.
+static func source_type_io_read_ints_state(length: int, ints: Array) -> Dictionary:
+	return {"ints": ints}
+
+# TypeIO.readShorts(Reads) (TypeIO.java:1199-1206):
+#     public static short[] readShorts(Reads read){
+#         short length = read.s();
+#         short[] out = new short[length];
+#         for(int i = 0; i < length; i++){
+#             out[i] = read.s();
+#         }
+#         return out;
+#     }
+# Frame: the frame supplies the already-read
+# short length and the shorts the Reads stream
+# would have produced (one read.s() per
+# slot), already read -- there is no stream
+# in GD. GD int is 64-bit; frame values stay
+# inside the Java int16 range (-32768..32767).
+static func source_type_io_read_shorts_state(length: int, shorts: Array) -> Dictionary:
+	return {"shorts": shorts}
+
 # TypeIO.readTraceInfo(Reads) (TypeIO.java:1221-1222):
 #     public static TraceInfo readTraceInfo(Reads read){
 #         return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));
@@ -301,6 +393,33 @@ static func source_type_io_read_weather_state(id: int, weather_name: Variant) ->
 # into real bools by the frame.
 static func source_type_io_read_trace_info_state(ip: String, uuid: String, locale: String, modded: bool, mobile: bool, times_joined: int, times_kicked: int, ips: Array, names: Array) -> Dictionary:
 	return {"ip": ip, "uuid": uuid, "locale": locale, "modded": modded, "mobile": mobile, "times_joined": times_joined, "times_kicked": times_kicked, "ips": ips, "names": names}
+
+# TypeIO.readStringArray(Reads) (TypeIO.java:1259-1271):
+#     public static String[][] readStringArray(Reads read){
+#         int rows = read.ub();
+#
+#         String[][] strings = new String[rows][];
+#         for(int i = 0; i < rows; i++){
+#             int columns = read.ub();
+#             strings[i] = new String[columns];
+#             for(int j = 0; j < columns; j++){
+#                 strings[i][j] = readString(read);
+#             }
+#         }
+#         return strings;
+#     }
+# Frame: the frame supplies the already-read
+# row count and the fully decoded 2D string
+# array the Reads stream would have produced,
+# already read -- there is no stream in GD.
+# Each cell is a readString(Reads) result of
+# this same slice, so a null cell is a
+# legitimate value. The readTraceInfo
+# precedent (N2611) does the same: its Java
+# body calls readString three times, yet the
+# GD function takes ip/uuid/locale precomputed.
+static func source_type_io_read_string_array_state(rows: int, strings: Array) -> Dictionary:
+	return {"strings": strings}
 
 # TypeIO.BuildingBox.toString() (N2644, TypeIO.java:1328-1331):
 #     public String toString(){

@@ -101985,6 +101985,186 @@
       ],
       "runtime_proof": "/root/C08ItemIsOnPlanetProof; /root/C08MapLocalesCurrentLocaleProof; /root/C08MapsShuffleModeValidProof; /root/C08MapExtraTagsProof; /root/C08MapsByNameProof; /root/C08ModsGetPageProof; /root/C08ScriptsGetErrorProof; /root/C08DataPatcherCheckFieldProof; /root/C08DataAssetCacheGetProof; /root/C08NetGetPacketIdProof; /root/C08DataAssetIsCachedProof; /root/C08SteamAdminIsAdminProof; /root/C08SteamAdminIsBannedProof",
       "rule": "Merged C8-30 SLOT-A2 mirror contract for N2651 (13 misc accessors); canonical owners joined with \"; \", per the N2645 precedent. Mirrors into type_api_contracts.json because the bundle java_source contains /type/."
+    },
+    "SourceTypeIOState.source_type_io_read_string_state": {
+      "status": "active",
+      "source_slice": "N2652",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readString(Reads)",
+      "params": [
+        {
+          "name": "exists",
+          "type": "int",
+          "schema": "source_type_io_read_string_state_input.exists"
+        },
+        {
+          "name": "text",
+          "type": "Variant",
+          "schema": "source_type_io_read_string_state_input.text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "string"
+      ],
+      "tests": [
+        "test_c08_type_io_read_string_registration",
+        "test_all_c08_type_io_read_string_input_evidence_is_exact",
+        "test_type_io_read_string_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringProof",
+      "rule": "Source-backed TypeIO.readString(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_string_byte_buffer_state": {
+      "status": "active",
+      "source_slice": "N2652",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readString(ByteBuffer)",
+      "params": [
+        {
+          "name": "slength",
+          "type": "int",
+          "schema": "source_type_io_read_string_byte_buffer_state_input.slength"
+        },
+        {
+          "name": "bytes",
+          "type": "PackedByteArray",
+          "schema": "source_type_io_read_string_byte_buffer_state_input.bytes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "string"
+      ],
+      "tests": [
+        "test_c08_type_io_read_string_byte_buffer_registration",
+        "test_all_c08_type_io_read_string_byte_buffer_input_evidence_is_exact",
+        "test_type_io_read_string_byte_buffer_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_byte_buffer"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringByteBufferProof",
+      "rule": "Source-backed TypeIO.readString(ByteBuffer) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_bytes_state": {
+      "status": "active",
+      "source_slice": "N2652",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readBytes(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_bytes_state_input.length"
+        },
+        {
+          "name": "bytes",
+          "type": "PackedByteArray",
+          "schema": "source_type_io_read_bytes_state_input.bytes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "bytes"
+      ],
+      "tests": [
+        "test_c08_type_io_read_bytes_registration",
+        "test_all_c08_type_io_read_bytes_input_evidence_is_exact",
+        "test_type_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_type_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadBytesProof",
+      "rule": "Source-backed TypeIO.readBytes(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_ints_state": {
+      "status": "active",
+      "source_slice": "N2652",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readInts(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_ints_state_input.length"
+        },
+        {
+          "name": "ints",
+          "type": "Array",
+          "schema": "source_type_io_read_ints_state_input.ints"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ints"
+      ],
+      "tests": [
+        "test_c08_type_io_read_ints_registration",
+        "test_all_c08_type_io_read_ints_input_evidence_is_exact",
+        "test_type_io_read_ints_state",
+        "test_reference_graph_and_actual_c08_type_io_read_ints"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntsProof",
+      "rule": "Source-backed TypeIO.readInts(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_shorts_state": {
+      "status": "active",
+      "source_slice": "N2652",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readShorts(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_shorts_state_input.length"
+        },
+        {
+          "name": "shorts",
+          "type": "Array",
+          "schema": "source_type_io_read_shorts_state_input.shorts"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "shorts"
+      ],
+      "tests": [
+        "test_c08_type_io_read_shorts_registration",
+        "test_all_c08_type_io_read_shorts_input_evidence_is_exact",
+        "test_type_io_read_shorts_state",
+        "test_reference_graph_and_actual_c08_type_io_read_shorts"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadShortsProof",
+      "rule": "Source-backed TypeIO.readShorts(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_string_array_state": {
+      "status": "active",
+      "source_slice": "N2652",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readStringArray(Reads)",
+      "params": [
+        {
+          "name": "rows",
+          "type": "int",
+          "schema": "source_type_io_read_string_array_state_input.rows"
+        },
+        {
+          "name": "strings",
+          "type": "Array",
+          "schema": "source_type_io_read_string_array_state_input.strings"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "strings"
+      ],
+      "tests": [
+        "test_c08_type_io_read_string_array_registration",
+        "test_all_c08_type_io_read_string_array_input_evidence_is_exact",
+        "test_type_io_read_string_array_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringArrayProof",
+      "rule": "Source-backed TypeIO.readStringArray(Reads) state from TypeIO.java."
     }
   },
   "policy": {
