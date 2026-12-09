@@ -103541,6 +103541,227 @@
       ],
       "runtime_proof": "/root/C08SectorIconCharProof; /root/C08PlanetAddParentOffsetProof; /root/C08PlanetGetWorldPositionProof; /root/C08PlanetIntersectProof; /root/C08PlanetGeneratorGetLockedTextProof; /root/C08SerpuloPlanetGeneratorGetLockedTextProof",
       "rule": "Source-backed Sector.iconChar()/Planet.addParentOffset(Vec3)/Planet.getWorldPosition(Vec3)/Planet.intersect(Ray, float)/PlanetGenerator.getLockedText(Sector, StringBuilder)/SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder) state from Sector.java, Planet.java, PlanetGenerator.java and SerpuloPlanetGenerator.java (N2657 bundled)."
+    },
+    "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state": {
+      "status": "active",
+      "source_slice": "N2658",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ObjectiveMarker.fetchText(String)",
+      "params": [
+        {
+          "name": "text",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.text"
+        },
+        {
+          "name": "mobile",
+          "type": "boolean",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.mobile"
+        },
+        {
+          "name": "mobile_variant",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.mobile_variant"
+        },
+        {
+          "name": "base_variant",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.base_variant"
+        },
+        {
+          "name": "bundle_mobile",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.bundle_mobile"
+        },
+        {
+          "name": "bundle_base",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.bundle_base"
+        },
+        {
+          "name": "icon_codes",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.icon_codes"
+        },
+        {
+          "name": "unicode_strs",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.unicode_strs"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_objective_marker_fetch_text_registration",
+        "test_all_c08_objective_marker_fetch_text_input_evidence_is_exact",
+        "test_objective_marker_fetch_text_state",
+        "test_reference_graph_and_actual_c08_objective_marker_fetch_text"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.fetchText(String) state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state": {
+      "status": "active",
+      "source_slice": "N2658",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ObjectiveMarker.typeName()",
+      "params": [
+        {
+          "name": "class_simple_name",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_type_name_state_input.class_simple_name"
+        },
+        {
+          "name": "localized",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_type_name_state_input.localized"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "type_name"
+      ],
+      "tests": [
+        "test_c08_objective_marker_type_name_registration",
+        "test_all_c08_objective_marker_type_name_input_evidence_is_exact",
+        "test_objective_marker_type_name_state",
+        "test_reference_graph_and_actual_c08_objective_marker_type_name"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerTypeNameProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.typeName() state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state": {
+      "status": "active",
+      "source_slice": "N2658",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.MapObjective.dependencyFinished()",
+      "params": [
+        {
+          "name": "dep_finished",
+          "type": "boolean",
+          "schema": "source_map_objectives_map_objective_dependency_finished_state_input.dep_finished"
+        },
+        {
+          "name": "parents_completed",
+          "type": "Array",
+          "schema": "source_map_objectives_map_objective_dependency_finished_state_input.parents_completed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "finished"
+      ],
+      "tests": [
+        "test_c08_map_objective_dependency_finished_registration",
+        "test_all_c08_map_objective_dependency_finished_input_evidence_is_exact",
+        "test_map_objective_dependency_finished_state",
+        "test_reference_graph_and_actual_c08_map_objective_dependency_finished"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveDependencyFinishedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.dependencyFinished() state from MapObjectives.java."
+    },
+    "SourceSchematicState.source_schematic_find_core_state": {
+      "status": "active",
+      "source_slice": "N2658",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.findCore()",
+      "params": [
+        {
+          "name": "is_core",
+          "type": "Array",
+          "schema": "source_schematic_find_core_state_input.is_core"
+        },
+        {
+          "name": "block_names",
+          "type": "Array",
+          "schema": "source_schematic_find_core_state_input.block_names"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "core",
+        "error"
+      ],
+      "tests": [
+        "test_c08_schematic_find_core_registration",
+        "test_all_c08_schematic_find_core_input_evidence_is_exact",
+        "test_schematic_find_core_state",
+        "test_reference_graph_and_actual_c08_schematic_find_core"
+      ],
+      "runtime_proof": "/root/C08SchematicFindCoreProof",
+      "rule": "Source-backed Schematic.findCore() state from Schematic.java."
+    },
+    "SourceSchematicState.source_schematic_requirements_state": {
+      "status": "active",
+      "source_slice": "N2658",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.requirements()",
+      "params": [
+        {
+          "name": "tile_requirements",
+          "type": "Array",
+          "schema": "source_schematic_requirements_state_input.tile_requirements"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "requirements"
+      ],
+      "tests": [
+        "test_c08_schematic_requirements_registration",
+        "test_all_c08_schematic_requirements_input_evidence_is_exact",
+        "test_schematic_requirements_state",
+        "test_reference_graph_and_actual_c08_schematic_requirements"
+      ],
+      "runtime_proof": "/root/C08SchematicRequirementsProof",
+      "rule": "Source-backed Schematic.requirements() state from Schematic.java."
+    },
+    "SourceSchematicState.source_schematics_map_config_state": {
+      "status": "active",
+      "source_slice": "N2658",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.mapConfig(Block, int, int)",
+      "params": [
+        {
+          "name": "block_kind",
+          "type": "String",
+          "schema": "source_schematics_map_config_state_input.block_kind"
+        },
+        {
+          "name": "value",
+          "type": "int",
+          "schema": "source_schematics_map_config_state_input.value"
+        },
+        {
+          "name": "position",
+          "type": "int",
+          "schema": "source_schematics_map_config_state_input.position"
+        },
+        {
+          "name": "item_name",
+          "type": "String",
+          "schema": "source_schematics_map_config_state_input.item_name"
+        },
+        {
+          "name": "liquid_name",
+          "type": "String",
+          "schema": "source_schematics_map_config_state_input.liquid_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "config"
+      ],
+      "tests": [
+        "test_c08_schematics_map_config_registration",
+        "test_all_c08_schematics_map_config_input_evidence_is_exact",
+        "test_schematics_map_config_state",
+        "test_reference_graph_and_actual_c08_schematics_map_config"
+      ],
+      "runtime_proof": "/root/C08SchematicsMapConfigProof",
+      "rule": "Source-backed Schematics.mapConfig(Block, int, int) state from Schematics.java."
     }
   },
   "policy": {

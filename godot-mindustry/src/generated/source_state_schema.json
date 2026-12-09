@@ -293471,6 +293471,384 @@
       },
       "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof",
       "rule": "Source-backed SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder) state from SerpuloPlanetGenerator.java."
+    },
+    "source_map_objectives_objective_marker_fetch_text_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state",
+      "source_slice": "N2658",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public static String fetchText(String text){",
+          "rule": "The text to fetch (MapObjectives.java:778), nullable: null returns \"\".",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "mobile": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                if(mobile){",
+          "rule": "The mobile flag (MapObjectives.java:785): picks the mobile-variant branch of the chain.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "mobile_variant": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                        state.mapLocales.getProperty(key + \".mobile\") :",
+          "rule": "The precomputed getProperty(key + \".mobile\") result (MapObjectives.java:788), or null when the locale has no mobile variant.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "base_variant": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                        state.mapLocales.getProperty(key) :",
+          "rule": "The precomputed getProperty(key) result (MapObjectives.java:790), or null when the locale has no base variant.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "bundle_mobile": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                        Core.bundle.get(key + \".mobile\", Core.bundle.get(key));",
+          "rule": "The precomputed bundle fallback (MapObjectives.java:791): bundle.get(key + \".mobile\", bundle.get(key)).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "bundle_base": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                        Core.bundle.get(key);",
+          "rule": "The precomputed bundle fallback (MapObjectives.java:796): bundle.get(key).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "icon_codes": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                return UI.formatIcons(out);",
+          "rule": "The Iconc.codes table for UI.formatIcons (MapObjectives.java:798), precomputed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "unicode_strs": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                return UI.formatIcons(text);",
+          "rule": "The Fonts unicode-name fallback table for UI.formatIcons (MapObjectives.java:800), precomputed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.fetchText(String) state from MapObjectives.java."
+    },
+    "source_map_objectives_objective_marker_fetch_text_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state",
+      "source_slice": "N2658",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                return UI.formatIcons(out);",
+          "rule": "The fetched text (MapObjectives.java:798-800): the resolved string with UI.formatIcons applied, or \"\" for null input.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.fetchText(String) state from MapObjectives.java."
+    },
+    "source_map_objectives_objective_marker_type_name_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state",
+      "source_slice": "N2658",
+      "keys": {
+        "class_simple_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            String className = getClass().getSimpleName().replace(\"Marker\", \"\");",
+          "rule": "The marker class simple name (MapObjectives.java:774), e.g. \"ResearchMarker\".",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state"
+          ]
+        },
+        "localized": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle == null ? className : Core.bundle.get(\"marker.\" + className.toLowerCase() + \".name\", className);",
+          "rule": "The precomputed bundle value for \"marker.\" + className.toLowerCase() + \".name\" (MapObjectives.java:775), or null when the bundle has no such key.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveMarkerTypeNameProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.typeName() state from MapObjectives.java."
+    },
+    "source_map_objectives_objective_marker_type_name_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state",
+      "source_slice": "N2658",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle == null ? className : Core.bundle.get(\"marker.\" + className.toLowerCase() + \".name\", className);",
+          "rule": "The localized type name (MapObjectives.java:775): the bundle value when present, else the class simple name with \"Marker\" stripped.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveMarkerTypeNameProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.typeName() state from MapObjectives.java."
+    },
+    "source_map_objectives_map_objective_dependency_finished_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state",
+      "source_slice": "N2658",
+      "keys": {
+        "dep_finished": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(depFinished) return true;",
+          "rule": "The memo flag depFinished (MapObjectives.java:218), precomputed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state"
+          ]
+        },
+        "parents_completed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            for(var parent : parents){",
+          "rule": "The per-parent isCompleted() flags (MapObjectives.java:220-221), precomputed, in parent order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveDependencyFinishedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.dependencyFinished() state from MapObjectives.java."
+    },
+    "source_map_objectives_map_objective_dependency_finished_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state",
+      "source_slice": "N2658",
+      "keys": {
+        "finished": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return depFinished = true;",
+          "rule": "Whether the objective can execute (MapObjectives.java:224): true when the memo flag is set or every parent is completed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveDependencyFinishedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.dependencyFinished() state from MapObjectives.java."
+    },
+    "source_schematic_find_core_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_find_core_state",
+      "source_slice": "N2658",
+      "keys": {
+        "is_core": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        Stile tile = tiles.find(s -> s.block instanceof CoreBlock);",
+          "rule": "The per-tile is-CoreBlock flags (Schematic.java:58), precomputed, in tile order.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_find_core_state"
+          ]
+        },
+        "block_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        Stile tile = tiles.find(s -> s.block instanceof CoreBlock);",
+          "rule": "The per-tile block names (Schematic.java:58), precomputed, in tile order.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_find_core_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicFindCoreProof",
+      "rule": "Source-backed Schematic.findCore() state from Schematic.java."
+    },
+    "source_schematic_find_core_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_find_core_state",
+      "source_slice": "N2658",
+      "keys": {
+        "core": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return (CoreBlock)tile.block;",
+          "rule": "The first CoreBlock tile block name (Schematic.java:60), or null when no tile is a core.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_find_core_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        if(tile == null) throw new IllegalArgumentException(\"Schematic is missing a core!\");",
+          "rule": "The missing-core error (Schematic.java:59): \"Schematic is missing a core!\" when no tile is a core, else null.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_find_core_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicFindCoreProof",
+      "rule": "Source-backed Schematic.findCore() state from Schematic.java."
+    },
+    "source_schematic_requirements_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_requirements_state",
+      "source_slice": "N2658",
+      "keys": {
+        "tile_requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        tiles.each(t -> {",
+          "rule": "The precomputed per-tile requirements (Schematic.java:44-47): each tile an array of {\"item\", \"amount\"} dicts, in tile order.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicRequirementsProof",
+      "rule": "Source-backed Schematic.requirements() state from Schematic.java."
+    },
+    "source_schematic_requirements_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_requirements_state",
+      "source_slice": "N2658",
+      "keys": {
+        "requirements": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return requirements;",
+          "rule": "The accumulated requirements (Schematic.java:50): item name -> total amount across all tiles.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicRequirementsProof",
+      "rule": "Source-backed Schematic.requirements() state from Schematic.java."
+    },
+    "source_schematics_map_config_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_map_config_state",
+      "source_slice": "N2658",
+      "keys": {
+        "block_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    private static Object mapConfig(Block block, int value, int position){",
+          "rule": "The block kind (Schematics.java:672), precomputed: \"Sorter\", \"Unloader\", \"ItemSource\", \"LiquidSource\", \"MassDriver\", \"ItemBridge\", \"LightBlock\", or another kind.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_map_config_state"
+          ]
+        },
+        "value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(block instanceof LightBlock) return value;",
+          "rule": "The config value (Schematics.java:672): item/liquid id, packed point, or raw LightBlock value.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_map_config_state"
+          ]
+        },
+        "position": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(block instanceof MassDriver || block instanceof ItemBridge) return Point2.unpack(value).sub(Point2.x(position), Point2.y(position));",
+          "rule": "The packed tile position (Schematics.java:675), precomputed.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_map_config_state"
+          ]
+        },
+        "item_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(block instanceof Sorter || block instanceof Unloader || block instanceof ItemSource) return content.item(value);",
+          "rule": "The precomputed content.item(value) name (Schematics.java:673), or null when the id has no item.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_map_config_state"
+          ]
+        },
+        "liquid_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(block instanceof LiquidSource) return content.liquid(value);",
+          "rule": "The precomputed content.liquid(value) name (Schematics.java:674), or null when the id has no liquid.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_map_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsMapConfigProof",
+      "rule": "Source-backed Schematics.mapConfig(Block, int, int) state from Schematics.java."
+    },
+    "source_schematics_map_config_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_map_config_state",
+      "source_slice": "N2658",
+      "keys": {
+        "config": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(block instanceof MassDriver || block instanceof ItemBridge) return Point2.unpack(value).sub(Point2.x(position), Point2.y(position));",
+          "rule": "The mapped config (Schematics.java:673-678): the item/liquid name, the unpacked point minus the position point, the raw value, or null.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_map_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsMapConfigProof",
+      "rule": "Source-backed Schematics.mapConfig(Block, int, int) state from Schematics.java."
     }
   },
   "version": 1

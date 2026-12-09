@@ -17,6 +17,10 @@ class_name SourceSchematicState
 # (N2646, batch C8-34 SLOT-B13 -- Tier B, adds
 # powerConsumption (37) and hasCore (53) ahead of
 # name (63), in Java order.)
+# (N2658, batch C8-36 SLOT-B7 -- Tier B, adds
+# requirements (41) and findCore (57) between
+# powerConsumption and name, plus Schematics
+# mapConfig (672) at the end, in Java order.)
 
 
 # Schematic.powerConsumption() (Schematic.java:37-39):
@@ -30,12 +34,53 @@ static func source_schematic_power_consumption_state(usages: Array) -> Dictionar
 	return {"power_consumption": total}
 
 
+# Schematic.requirements() (Schematic.java:41-51):
+#     public ItemSeq requirements(){
+#         ItemSeq requirements = new ItemSeq();
+#
+#         tiles.each(t -> {
+#             for(ItemStack stack : t.block.requirements){
+#                 requirements.add(stack.item, stack.amount);
+#             }
+#         });
+#
+#         return requirements;
+#     }
+# Frame: The frame hands the precomputed per-tile requirements (each tile
+# an array of {"item", "amount"} dicts); GD accumulates the same amounts
+# into one item->amount dictionary.
+static func source_schematic_requirements_state(tile_requirements: Array) -> Dictionary:
+	var accumulated := {}
+	for tile in tile_requirements:
+		for stack in tile:
+			var item: String = stack.get("item")
+			var amount: int = int(stack.get("amount"))
+			accumulated[item] = int(accumulated.get(item, 0)) + amount
+	return {"requirements": accumulated}
+
+
 # Schematic.hasCore() (Schematic.java:53-55):
 #     public boolean hasCore(){
 #         return tiles.contains(s -> s.block instanceof CoreBlock);
 # Frame: The frame hands the precomputed per-tile is-CoreBlock flags; GD checks whether any tile is a core.
 static func source_schematic_has_core_state(is_core: Array) -> Dictionary:
 	return {"has_core": is_core.has(true)}
+
+
+# Schematic.findCore() (Schematic.java:57-61):
+#     public CoreBlock findCore(){
+#         Stile tile = tiles.find(s -> s.block instanceof CoreBlock);
+#         if(tile == null) throw new IllegalArgumentException("Schematic is missing a core!");
+#         return (CoreBlock)tile.block;
+#     }
+# Frame: The frame hands the precomputed per-tile is-CoreBlock flags plus
+# the block names. The Java throw becomes an error envelope (the N2654
+# precedent), never a GD throw.
+static func source_schematic_find_core_state(is_core: Array, block_names: Array) -> Dictionary:
+	for i in is_core.size():
+		if is_core[i]:
+			return {"core": block_names[i], "error": null}
+	return {"core": null, "error": "Schematic is missing a core!"}
 
 
 # Schematic.name() (Schematic.java:63-65):
@@ -132,3 +177,36 @@ static func source_schematics_is_default_loadout_state(is_default: bool) -> Dict
 # Frame: The frame hands the precomputed block size and pad; GD evaluates the one-line arithmetic verbatim.
 static func source_schematics_get_max_launch_size_state(block_size: int, pad: int) -> Dictionary:
 	return {"max_launch_size": block_size + pad * 2}
+
+
+# Point2 short conversion (arc Point2.java:35-36, 51-57): unpack casts the
+# unsigned-shifted halves to short, so a raw half >= 32768 is negative.
+static func _point2_short(raw: int) -> int:
+	return raw - 65536 if raw >= 32768 else raw
+
+
+# Schematics.mapConfig(Block, int, int) (Schematics.java:672-679):
+#     private static Object mapConfig(Block block, int value, int position){
+#         if(block instanceof Sorter || block instanceof Unloader || block instanceof ItemSource) return content.item(value);
+#         if(block instanceof LiquidSource) return content.liquid(value);
+#         if(block instanceof MassDriver || block instanceof ItemBridge) return Point2.unpack(value).sub(Point2.x(position), Point2.y(position));
+#         if(block instanceof LightBlock) return value;
+#
+#         return null;
+#     }
+# Frame: The frame hands the block kind plus the resolved content names
+# precomputed (content.item(value) / content.liquid(value)); GD dispatches
+# on the kind and replicates the Point2 unpack/sub math exactly.
+static func source_schematics_map_config_state(block_kind: String, value: int, position: int, item_name: Variant, liquid_name: Variant) -> Dictionary:
+	match block_kind:
+		"Sorter", "Unloader", "ItemSource":
+			return {"config": item_name}
+		"LiquidSource":
+			return {"config": liquid_name}
+		"MassDriver", "ItemBridge":
+			var px: int = _point2_short((value >> 16) & 0xFFFF) - _point2_short((position >> 16) & 0xFFFF)
+			var py: int = _point2_short(value & 0xFFFF) - _point2_short(position & 0xFFFF)
+			return {"config": Vector2i(px, py)}
+		"LightBlock":
+			return {"config": value}
+	return {"config": null}

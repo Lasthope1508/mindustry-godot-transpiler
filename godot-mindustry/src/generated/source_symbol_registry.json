@@ -221578,6 +221578,438 @@
         "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_locked_text"
       ],
       "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof"
+    },
+    "source_map_objectives_objective_marker_fetch_text_state_input.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state",
+      "godot_symbol": "source_map_objectives_objective_marker_fetch_text_state_input.text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.fetchText(String)",
+      "java_expr": "        public static String fetchText(String text){",
+      "rule": "The text to fetch (MapObjectives.java:778), nullable: null returns \"\".",
+      "tests": [
+        "test_c08_objective_marker_fetch_text_registration",
+        "test_all_c08_objective_marker_fetch_text_input_evidence_is_exact",
+        "test_objective_marker_fetch_text_state",
+        "test_reference_graph_and_actual_c08_objective_marker_fetch_text"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof"
+    },
+    "source_map_objectives_objective_marker_fetch_text_state_input.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state",
+      "godot_symbol": "source_map_objectives_objective_marker_fetch_text_state_input.mobile",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.fetchText(String)",
+      "java_expr": "                if(mobile){",
+      "rule": "The mobile flag (MapObjectives.java:785): picks the mobile-variant branch of the chain.",
+      "tests": [
+        "test_c08_objective_marker_fetch_text_registration",
+        "test_all_c08_objective_marker_fetch_text_input_evidence_is_exact",
+        "test_objective_marker_fetch_text_state",
+        "test_reference_graph_and_actual_c08_objective_marker_fetch_text"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof"
+    },
+    "source_map_objectives_objective_marker_fetch_text_state_input.mobile_variant": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state",
+      "godot_symbol": "source_map_objectives_objective_marker_fetch_text_state_input.mobile_variant",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.fetchText(String)",
+      "java_expr": "                        state.mapLocales.getProperty(key + \".mobile\") :",
+      "rule": "The precomputed getProperty(key + \".mobile\") result (MapObjectives.java:788), or null when the locale has no mobile variant.",
+      "tests": [
+        "test_c08_objective_marker_fetch_text_registration",
+        "test_all_c08_objective_marker_fetch_text_input_evidence_is_exact",
+        "test_objective_marker_fetch_text_state",
+        "test_reference_graph_and_actual_c08_objective_marker_fetch_text"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof"
+    },
+    "source_map_objectives_objective_marker_fetch_text_state_input.base_variant": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state",
+      "godot_symbol": "source_map_objectives_objective_marker_fetch_text_state_input.base_variant",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.fetchText(String)",
+      "java_expr": "                        state.mapLocales.getProperty(key) :",
+      "rule": "The precomputed getProperty(key) result (MapObjectives.java:790), or null when the locale has no base variant.",
+      "tests": [
+        "test_c08_objective_marker_fetch_text_registration",
+        "test_all_c08_objective_marker_fetch_text_input_evidence_is_exact",
+        "test_objective_marker_fetch_text_state",
+        "test_reference_graph_and_actual_c08_objective_marker_fetch_text"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof"
+    },
+    "source_map_objectives_objective_marker_fetch_text_state_input.bundle_mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state",
+      "godot_symbol": "source_map_objectives_objective_marker_fetch_text_state_input.bundle_mobile",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.fetchText(String)",
+      "java_expr": "                        Core.bundle.get(key + \".mobile\", Core.bundle.get(key));",
+      "rule": "The precomputed bundle fallback (MapObjectives.java:791): bundle.get(key + \".mobile\", bundle.get(key)).",
+      "tests": [
+        "test_c08_objective_marker_fetch_text_registration",
+        "test_all_c08_objective_marker_fetch_text_input_evidence_is_exact",
+        "test_objective_marker_fetch_text_state",
+        "test_reference_graph_and_actual_c08_objective_marker_fetch_text"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof"
+    },
+    "source_map_objectives_objective_marker_fetch_text_state_input.bundle_base": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state",
+      "godot_symbol": "source_map_objectives_objective_marker_fetch_text_state_input.bundle_base",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.fetchText(String)",
+      "java_expr": "                        Core.bundle.get(key);",
+      "rule": "The precomputed bundle fallback (MapObjectives.java:796): bundle.get(key).",
+      "tests": [
+        "test_c08_objective_marker_fetch_text_registration",
+        "test_all_c08_objective_marker_fetch_text_input_evidence_is_exact",
+        "test_objective_marker_fetch_text_state",
+        "test_reference_graph_and_actual_c08_objective_marker_fetch_text"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof"
+    },
+    "source_map_objectives_objective_marker_fetch_text_state_input.icon_codes": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state",
+      "godot_symbol": "source_map_objectives_objective_marker_fetch_text_state_input.icon_codes",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.fetchText(String)",
+      "java_expr": "                return UI.formatIcons(out);",
+      "rule": "The Iconc.codes table for UI.formatIcons (MapObjectives.java:798), precomputed.",
+      "tests": [
+        "test_c08_objective_marker_fetch_text_registration",
+        "test_all_c08_objective_marker_fetch_text_input_evidence_is_exact",
+        "test_objective_marker_fetch_text_state",
+        "test_reference_graph_and_actual_c08_objective_marker_fetch_text"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof"
+    },
+    "source_map_objectives_objective_marker_fetch_text_state_input.unicode_strs": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state",
+      "godot_symbol": "source_map_objectives_objective_marker_fetch_text_state_input.unicode_strs",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.fetchText(String)",
+      "java_expr": "                return UI.formatIcons(text);",
+      "rule": "The Fonts unicode-name fallback table for UI.formatIcons (MapObjectives.java:800), precomputed.",
+      "tests": [
+        "test_c08_objective_marker_fetch_text_registration",
+        "test_all_c08_objective_marker_fetch_text_input_evidence_is_exact",
+        "test_objective_marker_fetch_text_state",
+        "test_reference_graph_and_actual_c08_objective_marker_fetch_text"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof"
+    },
+    "source_map_objectives_objective_marker_fetch_text_state_result.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state",
+      "godot_symbol": "source_map_objectives_objective_marker_fetch_text_state_result.text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.fetchText(String)",
+      "java_expr": "                return UI.formatIcons(out);",
+      "rule": "The fetched text (MapObjectives.java:798-800): the resolved string with UI.formatIcons applied, or \"\" for null input.",
+      "tests": [
+        "test_c08_objective_marker_fetch_text_registration",
+        "test_all_c08_objective_marker_fetch_text_input_evidence_is_exact",
+        "test_objective_marker_fetch_text_state",
+        "test_reference_graph_and_actual_c08_objective_marker_fetch_text"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof"
+    },
+    "source_map_objectives_objective_marker_type_name_state_input.class_simple_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state",
+      "godot_symbol": "source_map_objectives_objective_marker_type_name_state_input.class_simple_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.typeName()",
+      "java_expr": "            String className = getClass().getSimpleName().replace(\"Marker\", \"\");",
+      "rule": "The marker class simple name (MapObjectives.java:774), e.g. \"ResearchMarker\".",
+      "tests": [
+        "test_c08_objective_marker_type_name_registration",
+        "test_all_c08_objective_marker_type_name_input_evidence_is_exact",
+        "test_objective_marker_type_name_state",
+        "test_reference_graph_and_actual_c08_objective_marker_type_name"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerTypeNameProof"
+    },
+    "source_map_objectives_objective_marker_type_name_state_input.localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state",
+      "godot_symbol": "source_map_objectives_objective_marker_type_name_state_input.localized",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.typeName()",
+      "java_expr": "            return Core.bundle == null ? className : Core.bundle.get(\"marker.\" + className.toLowerCase() + \".name\", className);",
+      "rule": "The precomputed bundle value for \"marker.\" + className.toLowerCase() + \".name\" (MapObjectives.java:775), or null when the bundle has no such key.",
+      "tests": [
+        "test_c08_objective_marker_type_name_registration",
+        "test_all_c08_objective_marker_type_name_input_evidence_is_exact",
+        "test_objective_marker_type_name_state",
+        "test_reference_graph_and_actual_c08_objective_marker_type_name"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerTypeNameProof"
+    },
+    "source_map_objectives_objective_marker_type_name_state_result.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state",
+      "godot_symbol": "source_map_objectives_objective_marker_type_name_state_result.type_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.typeName()",
+      "java_expr": "            return Core.bundle == null ? className : Core.bundle.get(\"marker.\" + className.toLowerCase() + \".name\", className);",
+      "rule": "The localized type name (MapObjectives.java:775): the bundle value when present, else the class simple name with \"Marker\" stripped.",
+      "tests": [
+        "test_c08_objective_marker_type_name_registration",
+        "test_all_c08_objective_marker_type_name_input_evidence_is_exact",
+        "test_objective_marker_type_name_state",
+        "test_reference_graph_and_actual_c08_objective_marker_type_name"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerTypeNameProof"
+    },
+    "source_map_objectives_map_objective_dependency_finished_state_input.dep_finished": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state",
+      "godot_symbol": "source_map_objectives_map_objective_dependency_finished_state_input.dep_finished",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.dependencyFinished()",
+      "java_expr": "            if(depFinished) return true;",
+      "rule": "The memo flag depFinished (MapObjectives.java:218), precomputed.",
+      "tests": [
+        "test_c08_map_objective_dependency_finished_registration",
+        "test_all_c08_map_objective_dependency_finished_input_evidence_is_exact",
+        "test_map_objective_dependency_finished_state",
+        "test_reference_graph_and_actual_c08_map_objective_dependency_finished"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveDependencyFinishedProof"
+    },
+    "source_map_objectives_map_objective_dependency_finished_state_input.parents_completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state",
+      "godot_symbol": "source_map_objectives_map_objective_dependency_finished_state_input.parents_completed",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.dependencyFinished()",
+      "java_expr": "            for(var parent : parents){",
+      "rule": "The per-parent isCompleted() flags (MapObjectives.java:220-221), precomputed, in parent order.",
+      "tests": [
+        "test_c08_map_objective_dependency_finished_registration",
+        "test_all_c08_map_objective_dependency_finished_input_evidence_is_exact",
+        "test_map_objective_dependency_finished_state",
+        "test_reference_graph_and_actual_c08_map_objective_dependency_finished"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveDependencyFinishedProof"
+    },
+    "source_map_objectives_map_objective_dependency_finished_state_result.finished": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state",
+      "godot_symbol": "source_map_objectives_map_objective_dependency_finished_state_result.finished",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.dependencyFinished()",
+      "java_expr": "            return depFinished = true;",
+      "rule": "Whether the objective can execute (MapObjectives.java:224): true when the memo flag is set or every parent is completed.",
+      "tests": [
+        "test_c08_map_objective_dependency_finished_registration",
+        "test_all_c08_map_objective_dependency_finished_input_evidence_is_exact",
+        "test_map_objective_dependency_finished_state",
+        "test_reference_graph_and_actual_c08_map_objective_dependency_finished"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveDependencyFinishedProof"
+    },
+    "source_schematic_find_core_state_input.is_core": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_find_core_state",
+      "godot_symbol": "source_schematic_find_core_state_input.is_core",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.findCore()",
+      "java_expr": "        Stile tile = tiles.find(s -> s.block instanceof CoreBlock);",
+      "rule": "The per-tile is-CoreBlock flags (Schematic.java:58), precomputed, in tile order.",
+      "tests": [
+        "test_c08_schematic_find_core_registration",
+        "test_all_c08_schematic_find_core_input_evidence_is_exact",
+        "test_schematic_find_core_state",
+        "test_reference_graph_and_actual_c08_schematic_find_core"
+      ],
+      "runtime_proof": "/root/C08SchematicFindCoreProof"
+    },
+    "source_schematic_find_core_state_input.block_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_find_core_state",
+      "godot_symbol": "source_schematic_find_core_state_input.block_names",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.findCore()",
+      "java_expr": "        Stile tile = tiles.find(s -> s.block instanceof CoreBlock);",
+      "rule": "The per-tile block names (Schematic.java:58), precomputed, in tile order.",
+      "tests": [
+        "test_c08_schematic_find_core_registration",
+        "test_all_c08_schematic_find_core_input_evidence_is_exact",
+        "test_schematic_find_core_state",
+        "test_reference_graph_and_actual_c08_schematic_find_core"
+      ],
+      "runtime_proof": "/root/C08SchematicFindCoreProof"
+    },
+    "source_schematic_find_core_state_result.core": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_find_core_state",
+      "godot_symbol": "source_schematic_find_core_state_result.core",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.findCore()",
+      "java_expr": "        return (CoreBlock)tile.block;",
+      "rule": "The first CoreBlock tile block name (Schematic.java:60), or null when no tile is a core.",
+      "tests": [
+        "test_c08_schematic_find_core_registration",
+        "test_all_c08_schematic_find_core_input_evidence_is_exact",
+        "test_schematic_find_core_state",
+        "test_reference_graph_and_actual_c08_schematic_find_core"
+      ],
+      "runtime_proof": "/root/C08SchematicFindCoreProof"
+    },
+    "source_schematic_find_core_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_find_core_state",
+      "godot_symbol": "source_schematic_find_core_state_result.error",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.findCore()",
+      "java_expr": "        if(tile == null) throw new IllegalArgumentException(\"Schematic is missing a core!\");",
+      "rule": "The missing-core error (Schematic.java:59): \"Schematic is missing a core!\" when no tile is a core, else null.",
+      "tests": [
+        "test_c08_schematic_find_core_registration",
+        "test_all_c08_schematic_find_core_input_evidence_is_exact",
+        "test_schematic_find_core_state",
+        "test_reference_graph_and_actual_c08_schematic_find_core"
+      ],
+      "runtime_proof": "/root/C08SchematicFindCoreProof"
+    },
+    "source_schematic_requirements_state_input.tile_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_requirements_state",
+      "godot_symbol": "source_schematic_requirements_state_input.tile_requirements",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.requirements()",
+      "java_expr": "        tiles.each(t -> {",
+      "rule": "The precomputed per-tile requirements (Schematic.java:44-47): each tile an array of {\"item\", \"amount\"} dicts, in tile order.",
+      "tests": [
+        "test_c08_schematic_requirements_registration",
+        "test_all_c08_schematic_requirements_input_evidence_is_exact",
+        "test_schematic_requirements_state",
+        "test_reference_graph_and_actual_c08_schematic_requirements"
+      ],
+      "runtime_proof": "/root/C08SchematicRequirementsProof"
+    },
+    "source_schematic_requirements_state_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_requirements_state",
+      "godot_symbol": "source_schematic_requirements_state_result.requirements",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.requirements()",
+      "java_expr": "        return requirements;",
+      "rule": "The accumulated requirements (Schematic.java:50): item name -> total amount across all tiles.",
+      "tests": [
+        "test_c08_schematic_requirements_registration",
+        "test_all_c08_schematic_requirements_input_evidence_is_exact",
+        "test_schematic_requirements_state",
+        "test_reference_graph_and_actual_c08_schematic_requirements"
+      ],
+      "runtime_proof": "/root/C08SchematicRequirementsProof"
+    },
+    "source_schematics_map_config_state_input.block_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_map_config_state",
+      "godot_symbol": "source_schematics_map_config_state_input.block_kind",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.mapConfig(Block, int, int)",
+      "java_expr": "    private static Object mapConfig(Block block, int value, int position){",
+      "rule": "The block kind (Schematics.java:672), precomputed: \"Sorter\", \"Unloader\", \"ItemSource\", \"LiquidSource\", \"MassDriver\", \"ItemBridge\", \"LightBlock\", or another kind.",
+      "tests": [
+        "test_c08_schematics_map_config_registration",
+        "test_all_c08_schematics_map_config_input_evidence_is_exact",
+        "test_schematics_map_config_state",
+        "test_reference_graph_and_actual_c08_schematics_map_config"
+      ],
+      "runtime_proof": "/root/C08SchematicsMapConfigProof"
+    },
+    "source_schematics_map_config_state_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_map_config_state",
+      "godot_symbol": "source_schematics_map_config_state_input.value",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.mapConfig(Block, int, int)",
+      "java_expr": "        if(block instanceof LightBlock) return value;",
+      "rule": "The config value (Schematics.java:672): item/liquid id, packed point, or raw LightBlock value.",
+      "tests": [
+        "test_c08_schematics_map_config_registration",
+        "test_all_c08_schematics_map_config_input_evidence_is_exact",
+        "test_schematics_map_config_state",
+        "test_reference_graph_and_actual_c08_schematics_map_config"
+      ],
+      "runtime_proof": "/root/C08SchematicsMapConfigProof"
+    },
+    "source_schematics_map_config_state_input.position": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_map_config_state",
+      "godot_symbol": "source_schematics_map_config_state_input.position",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.mapConfig(Block, int, int)",
+      "java_expr": "        if(block instanceof MassDriver || block instanceof ItemBridge) return Point2.unpack(value).sub(Point2.x(position), Point2.y(position));",
+      "rule": "The packed tile position (Schematics.java:675), precomputed.",
+      "tests": [
+        "test_c08_schematics_map_config_registration",
+        "test_all_c08_schematics_map_config_input_evidence_is_exact",
+        "test_schematics_map_config_state",
+        "test_reference_graph_and_actual_c08_schematics_map_config"
+      ],
+      "runtime_proof": "/root/C08SchematicsMapConfigProof"
+    },
+    "source_schematics_map_config_state_input.item_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_map_config_state",
+      "godot_symbol": "source_schematics_map_config_state_input.item_name",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.mapConfig(Block, int, int)",
+      "java_expr": "        if(block instanceof Sorter || block instanceof Unloader || block instanceof ItemSource) return content.item(value);",
+      "rule": "The precomputed content.item(value) name (Schematics.java:673), or null when the id has no item.",
+      "tests": [
+        "test_c08_schematics_map_config_registration",
+        "test_all_c08_schematics_map_config_input_evidence_is_exact",
+        "test_schematics_map_config_state",
+        "test_reference_graph_and_actual_c08_schematics_map_config"
+      ],
+      "runtime_proof": "/root/C08SchematicsMapConfigProof"
+    },
+    "source_schematics_map_config_state_input.liquid_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_map_config_state",
+      "godot_symbol": "source_schematics_map_config_state_input.liquid_name",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.mapConfig(Block, int, int)",
+      "java_expr": "        if(block instanceof LiquidSource) return content.liquid(value);",
+      "rule": "The precomputed content.liquid(value) name (Schematics.java:674), or null when the id has no liquid.",
+      "tests": [
+        "test_c08_schematics_map_config_registration",
+        "test_all_c08_schematics_map_config_input_evidence_is_exact",
+        "test_schematics_map_config_state",
+        "test_reference_graph_and_actual_c08_schematics_map_config"
+      ],
+      "runtime_proof": "/root/C08SchematicsMapConfigProof"
+    },
+    "source_schematics_map_config_state_result.config": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_map_config_state",
+      "godot_symbol": "source_schematics_map_config_state_result.config",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.mapConfig(Block, int, int)",
+      "java_expr": "        if(block instanceof MassDriver || block instanceof ItemBridge) return Point2.unpack(value).sub(Point2.x(position), Point2.y(position));",
+      "rule": "The mapped config (Schematics.java:673-678): the item/liquid name, the unpacked point minus the position point, the raw value, or null.",
+      "tests": [
+        "test_c08_schematics_map_config_registration",
+        "test_all_c08_schematics_map_config_input_evidence_is_exact",
+        "test_schematics_map_config_state",
+        "test_reference_graph_and_actual_c08_schematics_map_config"
+      ],
+      "runtime_proof": "/root/C08SchematicsMapConfigProof"
     }
   },
   "version": 1
