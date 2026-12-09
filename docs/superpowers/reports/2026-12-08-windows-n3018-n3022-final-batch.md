@@ -238,3 +238,46 @@ This is evidence reuse for unchanged runtime code, not another engine run.
 [Main 8be32 integration evidence](evidence/2026-12-09-windows-n3018-n3022-shoot-mirror/main8be32-integration-evidence.zip).
 Fresh final-tree mirror and full gate remain mandatory. No publication or
 full-gate acceptance is claimed by these targeted results.
+
+## 2026-12-09: terminal full PASS on 08befe6b2; newer main integration pending
+
+Frozen candidate `08befe6b2a1fd8905446229aa7eec2fa02339b5e` completed
+**9,357/9,357 tests in 194 chunks, 0 failures, 0 errors, 0 skips**.
+All 6,426 frozen source files remained unchanged, and the separate physical
+emitted-class mirror passed all 805 resources. The repaired ShootPattern
+mirror passed in chunk 176. Terminal acceptance also verified the original
+actual GUI/MCP evidence, matching native source/result hashes, terminated
+owned engine/driver/watchdog descendants, released owned locks and free
+port 7777. This PASS applies only to the stated frozen candidate.
+
+[Complete passing gate and terminal audits](evidence/2026-12-09-windows-n3018-n3022-shoot-mirror/main8be32-passing-full-gate.zip)
+SHA256: `95a9239604301517fe4876cfe894ab80ea33fc0812e0deb4220c2d7bcb60ecf8`.
+
+Main then advanced to `e4e9ecb9b3e8afef0413483d0f1b2376c43ede9d`.
+Merge `81fe3d6e23f806052243ccec2c77c1e06750d6aa` preserves all 64
+main-only files and 91 own-only files byte-for-byte, with no overlapping
+changed JSON leaves. Shared SSOT values/order survive on both sides; GOAL
+is main plus exactly five own pending rows. The prior complete gate is
+retained as historical evidence; **fresh final-tree acceptance is pending**.
+Nothing from this batch has been pushed or published as an accepted PR.
+
+## 2026-12-09: verified main e4e9 integration before final gate
+
+On integrated source `81fe3d6e23f806052243ccec2c77c1e06750d6aa`, a fresh
+26-module targeted invocation passed **687 tests / 371 subtests** in
+292.55 seconds, with **0 failures, 0 errors, 0 skips**, including all nine
+wiring modules. All six validators pass, covering 113 JSON modules. The five
+register scripts are byte-idempotent; credits remain [1,1,0,1,2].
+
+A fresh read-only re-audit verifies every relevant native source hash and
+the unchanged digests of all five actual GUI/MCP results: **628 cases /
+115 true flags**, pinned Godot 4.6.2, empty unexpected errors and owned
+engines stopped. This reuses matching actual evidence rather than repeating
+engine runs for unchanged code.
+
+[Main e4e9 integration checks and union audits](evidence/2026-12-09-windows-n3018-n3022-shoot-mirror/maine4e9-integration-evidence.zip)
+SHA256: `17068c256f4916186113374304ed862b08c10669ead263fe903f94ccde25cbc2`.
+
+The final mirror and a complete fresh full gate on this integrated source
+remain **PENDING**. Prior gate chunks are excluded; targeted acceptance
+alone does not authorize publication of the batch.
