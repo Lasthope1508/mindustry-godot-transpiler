@@ -1630,6 +1630,58 @@ static func source_planet_is_landable_state(sectors_size: int) -> Dictionary:
 static func source_planet_get_light_normal_state(solar_system_position: Vector3, position: Vector3) -> Dictionary:
 	return {"light_normal": (solar_system_position - position).normalized()}
 
+# Planet.addParentOffset(Vec3) (N2657, Planet.java:366-373):
+#     public Vec3 addParentOffset(Vec3 in){
+#         //planets with no parents are at the center, so they appear at 0,0
+#         if(parent == null || Mathf.zero(orbitRadius)){
+#             return in;
+#         }
+#
+#         float angle = getOrbitAngle();
+#         return in.add(Angles.trnsx(angle, orbitRadius), 0, Angles.trnsy(angle, orbitRadius));
+#     }
+# The live getOrbitAngle() call is precomputed
+# as orbit_angle (that callee is blocked via
+# the Net.client() twin N804 -- never ported
+# here); GD only applies the arc Angles.trnsx /
+# trnsy trig (degrees: cos/sin of the angle
+# times the orbit radius) on x/z. Mathf.zero
+# is |x| <= 1e-6 (arc Mathf.java:522-523,
+# FLOAT_ROUNDING_ERROR) -- GD uses the explicit
+# bound, NOT is_zero_approx (whose epsilon is
+# 1e-5). After getLightNormal (Java 345) and
+# before getWorldPosition (Java 377) in Java
+# order.
+static func source_planet_add_parent_offset_state(in_vec: Vector3, parent_present: bool, orbit_radius: float, orbit_angle: float) -> Dictionary:
+	if not parent_present or absf(orbit_radius) <= 0.000001:
+		return {"offset": in_vec}
+	return {"offset": Vector3(in_vec.x + orbit_radius * cos(deg_to_rad(orbit_angle)), in_vec.y, in_vec.z + orbit_radius * sin(deg_to_rad(orbit_angle)))}
+
+# Planet.getWorldPosition(Vec3) (N2657, Planet.java:377-382):
+#     public Vec3 getWorldPosition(Vec3 in){
+#         in.setZero();
+#         for(Planet current = this; current != null; current = current.parent){
+#             current.addParentOffset(in);
+#         }
+#         return in;
+#     }
+# The parent chain is precomputed as an Array
+# of step dicts (parent_present, orbit_radius,
+# orbit_angle), this planet first; GD zeroes
+# the accumulator and applies the same
+# addParentOffset trig per step (same slice).
+# After addParentOffset (Java 366) and before
+# getSector (Java 494) in Java order.
+static func source_planet_get_world_position_state(chain: Array) -> Dictionary:
+	var result := Vector3.ZERO
+	for step in chain:
+		var parent_present: bool = step.get("parent_present", false)
+		var orbit_radius: float = step.get("orbit_radius", 0.0)
+		if parent_present and absf(orbit_radius) > 0.000001:
+			var orbit_angle: float = step.get("orbit_angle", 0.0)
+			result = Vector3(result.x + orbit_radius * cos(deg_to_rad(orbit_angle)), result.y, result.z + orbit_radius * sin(deg_to_rad(orbit_angle)))
+	return {"world_position": result}
+
 # Planet.getSector(Ptile) (N2613, Planet.java:494-495):
 #     public Sector getSector(Ptile tile){
 #         return sectors.get(tile.id);
@@ -1643,6 +1695,38 @@ static func source_planet_get_light_normal_state(solar_system_position: Vector3,
 # (529) in Java order.
 static func source_planet_get_sector_state(sectors: Array, tile_id: int) -> Dictionary:
 	return {"sector": sectors[tile_id]}
+
+# Planet.intersect(Ray, float) (N2657, Planet.java:512-515):
+#     public @Nullable Vec3 intersect(Ray ray, float radius){
+#         boolean found = Intersector3D.intersectRaySphere(ray, position, radius, intersectResult);
+#         if(!found) return null;
+#         return intersectResult;
+#     }
+# GD replicates arc
+# Intersector3D.intersectRaySphere
+# (extensions/g3d, arc/math/geom/
+# Intersector3D.java:123-136) exactly: len is
+# the projection of (center - origin) on the
+# (normalized) ray direction; len < 0 means
+# the sphere is behind the ray; dst2 is the
+# squared distance from the center to the
+# closest point on the ray; dst2 > r2 misses;
+# otherwise the hit is origin + direction *
+# (len - sqrt(r2 - dst2)). Nullable return
+# lives in the Dictionary envelope (the N2653
+# validator rule). After getSector (Java 504)
+# and before visible (Java 529) in Java order.
+static func source_planet_intersect_state(ray_origin: Vector3, ray_direction: Vector3, sphere_center: Vector3, radius: float) -> Dictionary:
+	var to_center: Vector3 = sphere_center - ray_origin
+	var len: float = ray_direction.dot(to_center)
+	if len < 0.0:
+		return {"hit": null}
+	var closest: Vector3 = ray_origin + ray_direction * len
+	var dst2: float = sphere_center.distance_squared_to(closest)
+	var r2: float = radius * radius
+	if dst2 > r2:
+		return {"hit": null}
+	return {"hit": ray_origin + ray_direction * (len - sqrt(r2 - dst2))}
 
 # Planet.visible() (N2586, Planet.java:529-531):
 #     public boolean visible(){
@@ -1835,6 +1919,27 @@ static func source_sector_name_state(preset_present: bool, info_name, preset_req
 	if info_name == null and planet_sectors_size == 1:
 		return {"name": planet_localized_name}
 	return {"name": str(id) if info_name == null else info_name}
+
+# Sector.iconChar() (N2657, Sector.java:175-178):
+#     public String iconChar(){
+#         if(info.contentIcon != null) return info.contentIcon.emoji();
+#         if(info.icon != null) return (char)Iconc.codes.get(info.icon) + "";
+#         return null;
+#     }
+# The content-icon emoji is precomputed as
+# content_emoji (nullable) and the Iconc code
+# char as icon_char, gated by icon_present;
+# GD only picks between them in Java order,
+# never the live SectorInfo. Nullable return
+# lives in the Dictionary envelope (the N2653
+# validator rule). After name (Java 153) and
+# before hasSave (Java 186) in Java order.
+static func source_sector_icon_char_state(content_emoji, icon_present: bool, icon_char: String) -> Dictionary:
+	if content_emoji != null:
+		return {"icon_char": content_emoji}
+	if icon_present:
+		return {"icon_char": icon_char}
+	return {"icon_char": null}
 
 # Sector.hasSave() (N2604, Sector.java:186-188):
 #     public boolean hasSave(){

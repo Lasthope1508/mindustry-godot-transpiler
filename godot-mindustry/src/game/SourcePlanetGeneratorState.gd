@@ -1,6 +1,19 @@
 extends RefCounted
 class_name SourcePlanetGeneratorState
 
+# PlanetGenerator.getLockedText(Sector, StringBuilder) (N2657, PlanetGenerator.java:46-47):
+#     public void getLockedText(Sector hovered, StringBuilder out){
+#         out.append("[gray]").append(Iconc.lock).append(" ").append(Core.bundle.get("locked"));
+#     }
+# VOID in Java -- GD returns the built string.
+# The frame carries the lock icon (Iconc.lock)
+# and the bundle "locked" string precomputed;
+# GD only concatenates "[gray]" + icon + " " +
+# text. Before allowLanding (Java 55) in Java
+# order -- the first function in this file.
+static func source_planet_generator_get_locked_text_state(lock_icon: String, locked_text: String) -> Dictionary:
+	return {"locked_text": "[gray]" + lock_icon + " " + locked_text}
+
 # PlanetGenerator.allowLanding(Sector) (N2629, PlanetGenerator.java:55-56):
 #     public boolean allowLanding(Sector sector){
 #         return sector.planet.allowLaunchToNumbered && (sector.hasBase() || sector.near().contains(Sector::hasBase));
@@ -163,6 +176,37 @@ static func source_serpulo_planet_generator_allow_numbered_launch_state(has_base
 # base.
 static func source_serpulo_planet_generator_allow_landing_state(allow_launch_to_numbered: bool, has_base: bool, any_near_allow_numbered_launch: bool) -> Dictionary:
 	return {"allow_landing": allow_launch_to_numbered and (has_base or any_near_allow_numbered_launch)}
+
+# SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder) (N2657, SerpuloPlanetGenerator.java:114-122):
+#     public void getLockedText(Sector hovered, StringBuilder out){
+#         if((hovered.preset == null || !hovered.preset.requireUnlock) && hovered.near().contains(Sector::hasBase)){
+#             if(hovered.isShielded()){
+#                 out.append("[red]").append(Iconc.defense).append("[]").append(Core.bundle.get("sector.shielded"));
+#             }else{
+#                 out.append("[red]").append(Iconc.cancel).append("[]").append(Blocks.coreFoundation.emoji()).append(Core.bundle.get("sector.foundationrequired"));
+#             }
+#         }else{
+#             super.getLockedText(hovered, out);
+#         }
+#     }
+# VOID in Java -- GD returns the built string.
+# The frame carries the preset gate (preset ==
+# null || !requireUnlock), the near-has-base
+# check and isShielded as precomputed bools;
+# the defense/cancel icons, the
+# core-foundation emoji and both bundle
+# strings precomputed; the super result (base
+# PlanetGenerator.getLockedText, same slice)
+# precomputed as base_locked_text for the else
+# branch. GD only picks the branch and
+# concatenates. After allowLanding (Java 96)
+# and before Tantros getHeight in Java order.
+static func source_serpulo_planet_generator_get_locked_text_state(preset_unlocked_or_null: bool, near_has_base: bool, is_shielded: bool, defense_icon: String, cancel_icon: String, core_foundation_emoji: String, shielded_text: String, foundation_required_text: String, base_locked_text: String) -> Dictionary:
+	if preset_unlocked_or_null and near_has_base:
+		if is_shielded:
+			return {"locked_text": "[red]" + defense_icon + "[]" + shielded_text}
+		return {"locked_text": "[red]" + cancel_icon + "[]" + core_foundation_emoji + foundation_required_text}
+	return {"locked_text": base_locked_text}
 
 # TantrosPlanetGenerator.getHeight(Vec3) (N2594, TantrosPlanetGenerator.java:28-30):
 #     public float getHeight(Vec3 position){

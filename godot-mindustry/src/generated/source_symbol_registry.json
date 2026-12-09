@@ -221114,6 +221114,470 @@
         "test_reference_graph_and_actual_c08_sector_display_threat"
       ],
       "runtime_proof": "/root/C08SectorDisplayThreatProof"
+    },
+    "source_sector_icon_char_state_input.content_emoji": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_icon_char_state",
+      "godot_symbol": "source_sector_icon_char_state_input.content_emoji",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.iconChar()",
+      "java_expr": "        if(info.contentIcon != null) return info.contentIcon.emoji();",
+      "rule": "The precomputed content-icon emoji (Sector.java:176): info.contentIcon.emoji(), or null when info.contentIcon is null.",
+      "tests": [
+        "test_c08_sector_icon_char_registration",
+        "test_all_c08_sector_icon_char_input_evidence_is_exact",
+        "test_sector_icon_char_state",
+        "test_reference_graph_and_actual_c08_sector_icon_char"
+      ],
+      "runtime_proof": "/root/C08SectorIconCharProof"
+    },
+    "source_sector_icon_char_state_input.icon_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_icon_char_state",
+      "godot_symbol": "source_sector_icon_char_state_input.icon_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.iconChar()",
+      "java_expr": "        if(info.icon != null) return (char)Iconc.codes.get(info.icon) + \"\";",
+      "rule": "Whether info.icon is present (Sector.java:177), precomputed.",
+      "tests": [
+        "test_c08_sector_icon_char_registration",
+        "test_all_c08_sector_icon_char_input_evidence_is_exact",
+        "test_sector_icon_char_state",
+        "test_reference_graph_and_actual_c08_sector_icon_char"
+      ],
+      "runtime_proof": "/root/C08SectorIconCharProof"
+    },
+    "source_sector_icon_char_state_input.icon_char": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_icon_char_state",
+      "godot_symbol": "source_sector_icon_char_state_input.icon_char",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.iconChar()",
+      "java_expr": "        if(info.icon != null) return (char)Iconc.codes.get(info.icon) + \"\";",
+      "rule": "The precomputed Iconc code char (Sector.java:177): (char)Iconc.codes.get(info.icon) + \"\"; only used when icon_present is true.",
+      "tests": [
+        "test_c08_sector_icon_char_registration",
+        "test_all_c08_sector_icon_char_input_evidence_is_exact",
+        "test_sector_icon_char_state",
+        "test_reference_graph_and_actual_c08_sector_icon_char"
+      ],
+      "runtime_proof": "/root/C08SectorIconCharProof"
+    },
+    "source_sector_icon_char_state_result.icon_char": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_icon_char_state",
+      "godot_symbol": "source_sector_icon_char_state_result.icon_char",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.iconChar()",
+      "java_expr": "        if(info.icon != null) return (char)Iconc.codes.get(info.icon) + \"\";",
+      "rule": "The icon char (Sector.java:175-178): the content emoji, the Iconc code char, or null; never the \"<null>\" string.",
+      "tests": [
+        "test_c08_sector_icon_char_registration",
+        "test_all_c08_sector_icon_char_input_evidence_is_exact",
+        "test_sector_icon_char_state",
+        "test_reference_graph_and_actual_c08_sector_icon_char"
+      ],
+      "runtime_proof": "/root/C08SectorIconCharProof"
+    },
+    "source_planet_add_parent_offset_state_input.in_vec": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state",
+      "godot_symbol": "source_planet_add_parent_offset_state_input.in_vec",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.addParentOffset(Vec3)",
+      "java_expr": "    public Vec3 addParentOffset(Vec3 in){",
+      "rule": "The input vector (Planet.java:366), returned unchanged when there is no parent or the orbit radius is zero, offset on x/z otherwise.",
+      "tests": [
+        "test_c08_planet_add_parent_offset_registration",
+        "test_all_c08_planet_add_parent_offset_input_evidence_is_exact",
+        "test_planet_add_parent_offset_state",
+        "test_reference_graph_and_actual_c08_planet_add_parent_offset"
+      ],
+      "runtime_proof": "/root/C08PlanetAddParentOffsetProof"
+    },
+    "source_planet_add_parent_offset_state_input.parent_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state",
+      "godot_symbol": "source_planet_add_parent_offset_state_input.parent_present",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.addParentOffset(Vec3)",
+      "java_expr": "        if(parent == null || Mathf.zero(orbitRadius)){",
+      "rule": "Whether this planet has a parent (Planet.java:368), precomputed.",
+      "tests": [
+        "test_c08_planet_add_parent_offset_registration",
+        "test_all_c08_planet_add_parent_offset_input_evidence_is_exact",
+        "test_planet_add_parent_offset_state",
+        "test_reference_graph_and_actual_c08_planet_add_parent_offset"
+      ],
+      "runtime_proof": "/root/C08PlanetAddParentOffsetProof"
+    },
+    "source_planet_add_parent_offset_state_input.orbit_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state",
+      "godot_symbol": "source_planet_add_parent_offset_state_input.orbit_radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.addParentOffset(Vec3)",
+      "java_expr": "        if(parent == null || Mathf.zero(orbitRadius)){",
+      "rule": "The orbit radius (Planet.java:368), precomputed; zero (arc Mathf.zero, |x| <= 1e-6) means no offset.",
+      "tests": [
+        "test_c08_planet_add_parent_offset_registration",
+        "test_all_c08_planet_add_parent_offset_input_evidence_is_exact",
+        "test_planet_add_parent_offset_state",
+        "test_reference_graph_and_actual_c08_planet_add_parent_offset"
+      ],
+      "runtime_proof": "/root/C08PlanetAddParentOffsetProof"
+    },
+    "source_planet_add_parent_offset_state_input.orbit_angle": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state",
+      "godot_symbol": "source_planet_add_parent_offset_state_input.orbit_angle",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.addParentOffset(Vec3)",
+      "java_expr": "        float angle = getOrbitAngle();",
+      "rule": "The precomputed orbit angle in degrees (Planet.java:371): the live getOrbitAngle() call, blocked via the Net.client() twin N804 and never ported here.",
+      "tests": [
+        "test_c08_planet_add_parent_offset_registration",
+        "test_all_c08_planet_add_parent_offset_input_evidence_is_exact",
+        "test_planet_add_parent_offset_state",
+        "test_reference_graph_and_actual_c08_planet_add_parent_offset"
+      ],
+      "runtime_proof": "/root/C08PlanetAddParentOffsetProof"
+    },
+    "source_planet_add_parent_offset_state_result.offset": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state",
+      "godot_symbol": "source_planet_add_parent_offset_state_result.offset",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.addParentOffset(Vec3)",
+      "java_expr": "        return in.add(Angles.trnsx(angle, orbitRadius), 0, Angles.trnsy(angle, orbitRadius));",
+      "rule": "The offset vector (Planet.java:372): in + (orbitRadius * cosDeg(angle), 0, orbitRadius * sinDeg(angle)), or in unchanged.",
+      "tests": [
+        "test_c08_planet_add_parent_offset_registration",
+        "test_all_c08_planet_add_parent_offset_input_evidence_is_exact",
+        "test_planet_add_parent_offset_state",
+        "test_reference_graph_and_actual_c08_planet_add_parent_offset"
+      ],
+      "runtime_proof": "/root/C08PlanetAddParentOffsetProof"
+    },
+    "source_planet_get_world_position_state_input.chain": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_world_position_state",
+      "godot_symbol": "source_planet_get_world_position_state_input.chain",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getWorldPosition(Vec3)",
+      "java_expr": "            current.addParentOffset(in);",
+      "rule": "The precomputed parent chain (Planet.java:379): an Array of step dicts (parent_present, orbit_radius, orbit_angle in degrees), this planet first, root last; each step feeds the same addParentOffset trig.",
+      "tests": [
+        "test_c08_planet_get_world_position_registration",
+        "test_all_c08_planet_get_world_position_input_evidence_is_exact",
+        "test_planet_get_world_position_state",
+        "test_reference_graph_and_actual_c08_planet_get_world_position"
+      ],
+      "runtime_proof": "/root/C08PlanetGetWorldPositionProof"
+    },
+    "source_planet_get_world_position_state_result.world_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_world_position_state",
+      "godot_symbol": "source_planet_get_world_position_state_result.world_position",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getWorldPosition(Vec3)",
+      "java_expr": "            current.addParentOffset(in);",
+      "rule": "The absolute world position (Planet.java:377-382): the zeroed vector plus every ancestor's parent offset, accumulated in chain order.",
+      "tests": [
+        "test_c08_planet_get_world_position_registration",
+        "test_all_c08_planet_get_world_position_input_evidence_is_exact",
+        "test_planet_get_world_position_state",
+        "test_reference_graph_and_actual_c08_planet_get_world_position"
+      ],
+      "runtime_proof": "/root/C08PlanetGetWorldPositionProof"
+    },
+    "source_planet_intersect_state_input.ray_origin": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_intersect_state",
+      "godot_symbol": "source_planet_intersect_state_input.ray_origin",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.intersect(Ray, float)",
+      "java_expr": "        boolean found = Intersector3D.intersectRaySphere(ray, position, radius, intersectResult);",
+      "rule": "The ray origin (Planet.java:513), precomputed.",
+      "tests": [
+        "test_c08_planet_intersect_registration",
+        "test_all_c08_planet_intersect_input_evidence_is_exact",
+        "test_planet_intersect_state",
+        "test_reference_graph_and_actual_c08_planet_intersect"
+      ],
+      "runtime_proof": "/root/C08PlanetIntersectProof"
+    },
+    "source_planet_intersect_state_input.ray_direction": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_intersect_state",
+      "godot_symbol": "source_planet_intersect_state_input.ray_direction",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.intersect(Ray, float)",
+      "java_expr": "        boolean found = Intersector3D.intersectRaySphere(ray, position, radius, intersectResult);",
+      "rule": "The ray direction (Planet.java:513), precomputed normalized -- the arc doc requires a normalized direction before calling intersectRaySphere.",
+      "tests": [
+        "test_c08_planet_intersect_registration",
+        "test_all_c08_planet_intersect_input_evidence_is_exact",
+        "test_planet_intersect_state",
+        "test_reference_graph_and_actual_c08_planet_intersect"
+      ],
+      "runtime_proof": "/root/C08PlanetIntersectProof"
+    },
+    "source_planet_intersect_state_input.sphere_center": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_intersect_state",
+      "godot_symbol": "source_planet_intersect_state_input.sphere_center",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.intersect(Ray, float)",
+      "java_expr": "        boolean found = Intersector3D.intersectRaySphere(ray, position, radius, intersectResult);",
+      "rule": "The sphere center (Planet.java:513): the planet position, precomputed.",
+      "tests": [
+        "test_c08_planet_intersect_registration",
+        "test_all_c08_planet_intersect_input_evidence_is_exact",
+        "test_planet_intersect_state",
+        "test_reference_graph_and_actual_c08_planet_intersect"
+      ],
+      "runtime_proof": "/root/C08PlanetIntersectProof"
+    },
+    "source_planet_intersect_state_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_intersect_state",
+      "godot_symbol": "source_planet_intersect_state_input.radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.intersect(Ray, float)",
+      "java_expr": "        boolean found = Intersector3D.intersectRaySphere(ray, position, radius, intersectResult);",
+      "rule": "The sphere radius (Planet.java:513), precomputed.",
+      "tests": [
+        "test_c08_planet_intersect_registration",
+        "test_all_c08_planet_intersect_input_evidence_is_exact",
+        "test_planet_intersect_state",
+        "test_reference_graph_and_actual_c08_planet_intersect"
+      ],
+      "runtime_proof": "/root/C08PlanetIntersectProof"
+    },
+    "source_planet_intersect_state_result.hit": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_intersect_state",
+      "godot_symbol": "source_planet_intersect_state_result.hit",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.intersect(Ray, float)",
+      "java_expr": "        return intersectResult;",
+      "rule": "The ray-sphere hit point (Planet.java:514-515): origin + direction * (len - sqrt(r2 - dst2)), or null when there is no hit.",
+      "tests": [
+        "test_c08_planet_intersect_registration",
+        "test_all_c08_planet_intersect_input_evidence_is_exact",
+        "test_planet_intersect_state",
+        "test_reference_graph_and_actual_c08_planet_intersect"
+      ],
+      "runtime_proof": "/root/C08PlanetIntersectProof"
+    },
+    "source_planet_generator_get_locked_text_state_input.lock_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_get_locked_text_state",
+      "godot_symbol": "source_planet_generator_get_locked_text_state_input.lock_icon",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "java_expr": "        out.append(\"[gray]\").append(Iconc.lock).append(\" \").append(Core.bundle.get(\"locked\"));",
+      "rule": "The precomputed lock icon (PlanetGenerator.java:47): Iconc.lock as a string.",
+      "tests": [
+        "test_c08_planet_generator_get_locked_text_registration",
+        "test_all_c08_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGetLockedTextProof"
+    },
+    "source_planet_generator_get_locked_text_state_input.locked_text": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_get_locked_text_state",
+      "godot_symbol": "source_planet_generator_get_locked_text_state_input.locked_text",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "java_expr": "        out.append(\"[gray]\").append(Iconc.lock).append(\" \").append(Core.bundle.get(\"locked\"));",
+      "rule": "The precomputed bundle string (PlanetGenerator.java:47): Core.bundle.get(\"locked\").",
+      "tests": [
+        "test_c08_planet_generator_get_locked_text_registration",
+        "test_all_c08_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGetLockedTextProof"
+    },
+    "source_planet_generator_get_locked_text_state_result.locked_text": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_get_locked_text_state",
+      "godot_symbol": "source_planet_generator_get_locked_text_state_result.locked_text",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "java_expr": "        out.append(\"[gray]\").append(Iconc.lock).append(\" \").append(Core.bundle.get(\"locked\"));",
+      "rule": "The locked text (PlanetGenerator.java:47): \"[gray]\" + lock icon + \" \" + the bundle \"locked\" string.",
+      "tests": [
+        "test_c08_planet_generator_get_locked_text_registration",
+        "test_all_c08_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGetLockedTextProof"
+    },
+    "source_serpulo_planet_generator_get_locked_text_state_input.preset_unlocked_or_null": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_locked_text_state_input.preset_unlocked_or_null",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "java_expr": "        if((hovered.preset == null || !hovered.preset.requireUnlock) && hovered.near().contains(Sector::hasBase)){",
+      "rule": "The precomputed preset gate (SerpuloPlanetGenerator.java:115): hovered.preset == null || !hovered.preset.requireUnlock.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_locked_text_registration",
+        "test_all_c08_serpulo_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof"
+    },
+    "source_serpulo_planet_generator_get_locked_text_state_input.near_has_base": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_locked_text_state_input.near_has_base",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "java_expr": "        if((hovered.preset == null || !hovered.preset.requireUnlock) && hovered.near().contains(Sector::hasBase)){",
+      "rule": "Whether a neighbouring sector has a base (SerpuloPlanetGenerator.java:115): hovered.near().contains(Sector::hasBase), precomputed.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_locked_text_registration",
+        "test_all_c08_serpulo_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof"
+    },
+    "source_serpulo_planet_generator_get_locked_text_state_input.is_shielded": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_locked_text_state_input.is_shielded",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "java_expr": "            if(hovered.isShielded()){",
+      "rule": "Whether the hovered sector is shielded (SerpuloPlanetGenerator.java:116): hovered.isShielded(), precomputed.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_locked_text_registration",
+        "test_all_c08_serpulo_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof"
+    },
+    "source_serpulo_planet_generator_get_locked_text_state_input.defense_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_locked_text_state_input.defense_icon",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "java_expr": "                out.append(\"[red]\").append(Iconc.defense).append(\"[]\").append(Core.bundle.get(\"sector.shielded\"));",
+      "rule": "The precomputed defense icon (SerpuloPlanetGenerator.java:117): Iconc.defense as a string.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_locked_text_registration",
+        "test_all_c08_serpulo_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof"
+    },
+    "source_serpulo_planet_generator_get_locked_text_state_input.cancel_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_locked_text_state_input.cancel_icon",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "java_expr": "                out.append(\"[red]\").append(Iconc.cancel).append(\"[]\").append(Blocks.coreFoundation.emoji()).append(Core.bundle.get(\"sector.foundationrequired\"));",
+      "rule": "The precomputed cancel icon (SerpuloPlanetGenerator.java:119): Iconc.cancel as a string.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_locked_text_registration",
+        "test_all_c08_serpulo_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof"
+    },
+    "source_serpulo_planet_generator_get_locked_text_state_input.core_foundation_emoji": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_locked_text_state_input.core_foundation_emoji",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "java_expr": "                out.append(\"[red]\").append(Iconc.cancel).append(\"[]\").append(Blocks.coreFoundation.emoji()).append(Core.bundle.get(\"sector.foundationrequired\"));",
+      "rule": "The precomputed core-foundation emoji (SerpuloPlanetGenerator.java:119): Blocks.coreFoundation.emoji().",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_locked_text_registration",
+        "test_all_c08_serpulo_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof"
+    },
+    "source_serpulo_planet_generator_get_locked_text_state_input.shielded_text": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_locked_text_state_input.shielded_text",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "java_expr": "                out.append(\"[red]\").append(Iconc.defense).append(\"[]\").append(Core.bundle.get(\"sector.shielded\"));",
+      "rule": "The precomputed bundle string (SerpuloPlanetGenerator.java:117): Core.bundle.get(\"sector.shielded\").",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_locked_text_registration",
+        "test_all_c08_serpulo_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof"
+    },
+    "source_serpulo_planet_generator_get_locked_text_state_input.foundation_required_text": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_locked_text_state_input.foundation_required_text",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "java_expr": "                out.append(\"[red]\").append(Iconc.cancel).append(\"[]\").append(Blocks.coreFoundation.emoji()).append(Core.bundle.get(\"sector.foundationrequired\"));",
+      "rule": "The precomputed bundle string (SerpuloPlanetGenerator.java:119): Core.bundle.get(\"sector.foundationrequired\").",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_locked_text_registration",
+        "test_all_c08_serpulo_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof"
+    },
+    "source_serpulo_planet_generator_get_locked_text_state_input.base_locked_text": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_locked_text_state_input.base_locked_text",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "java_expr": "            super.getLockedText(hovered, out);",
+      "rule": "The precomputed super result (SerpuloPlanetGenerator.java:121): base PlanetGenerator.getLockedText (same slice) for the else branch.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_locked_text_registration",
+        "test_all_c08_serpulo_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof"
+    },
+    "source_serpulo_planet_generator_get_locked_text_state_result.locked_text": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_locked_text_state_result.locked_text",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "java_expr": "                out.append(\"[red]\").append(Iconc.defense).append(\"[]\").append(Core.bundle.get(\"sector.shielded\"));",
+      "rule": "The locked text (SerpuloPlanetGenerator.java:114-122): the red defense line, the red cancel + core-foundation line, or the base locked text.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_locked_text_registration",
+        "test_all_c08_serpulo_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof"
     }
   },
   "version": 1
