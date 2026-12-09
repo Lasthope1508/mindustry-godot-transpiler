@@ -103,3 +103,28 @@ no previous gate chunks or the incomplete803 mirror are accepted for it.
 
 [Correction evidence](evidence/2026-12-08-windows-n3018-n3022-final-batch/mirror-correction-evidence.zip)
 SHA256: `ef251726d7566d7f901e5c684c7d63cc8178c357542b5e80a0fd02296f1db520`. Original preflight and regression RED are preserved.
+
+## 2026-12-09: full-gate RED and minimal proof alias repair
+
+The frozen `137ca74cb` attempt stopped at 5,900/8,009 tests with one failure,
+zero errors and zero skips. test_preload_aliases found three local aliases
+matching resource stems: SetI/LVar in C08LExecutorSetIRunProof and LVar in
+C08LVarSetProof. This is a real batch failure; the other completed chunks
+do not establish full-gate acceptance. Original RED/logs are preserved.
+
+Only the three alias declarations and their identifier uses were renamed
+to SetIScript/LVarScript. Reversing those exact substitutions restores both
+original files byte-for-byte. Resource paths, assertions, proof flags, source
+implementation, SSOT and method credits are unchanged.
+
+The failing test was first reproduced independently, then the unchanged
+preload test and both affected method modules passed 9 tests, 0 failures,
+0 errors, 0 skips. Fresh sequential GUI/MCP reruns passed N3018=280 cases/21
+flags and N3019=80 cases/24 flags, with empty unexpected errors and owned
+engines stopped. Old gate processes and descendants were verified terminal
+before repairing; no other agent process was stopped.
+
+[Alias repair evidence](evidence/2026-12-09-windows-n3018-n3022-alias-repair/alias-repair-evidence.zip)
+SHA256: `e4c89c4fcf854614f5b0c0f004f74cd323e31e4754e7ba1ecb500b03a848c909`. Main has advanced to `505b78e76` with VM N2611-N2635;
+reviewed integration and a fresh complete gate on the final tree remain
+pending. No old gate chunks are accepted for that changed publication tree.
