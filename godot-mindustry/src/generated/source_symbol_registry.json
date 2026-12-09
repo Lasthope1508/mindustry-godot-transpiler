@@ -220634,6 +220634,486 @@
         "test_reference_graph_and_actual_c08_network_io_read_string"
       ],
       "runtime_proof": "/root/C08NetworkIOReadStringProof"
+    },
+    "source_map_locales_copy_state_input.locales": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_copy_state",
+      "godot_symbol": "source_map_locales_copy_state_input.locales",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.copy()",
+      "java_expr": "        for(var entry : this.entries()){",
+      "rule": "The locale maps this.entries() would iterate (MapLocales.java:38): locale -> key->value StringMap, precomputed as a Dictionary.",
+      "tests": [
+        "test_c08_map_locales_copy_registration",
+        "test_all_c08_map_locales_copy_input_evidence_is_exact",
+        "test_map_locales_copy_state",
+        "test_reference_graph_and_actual_c08_map_locales_copy"
+      ],
+      "runtime_proof": "/root/C08MapLocalesCopyProof"
+    },
+    "source_map_locales_copy_state_result.copy": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_copy_state",
+      "godot_symbol": "source_map_locales_copy_state_result.copy",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.copy()",
+      "java_expr": "        return out;",
+      "rule": "The deep copy (MapLocales.java:43): a new Dictionary with copied nested maps; never the same object as the input.",
+      "tests": [
+        "test_c08_map_locales_copy_registration",
+        "test_all_c08_map_locales_copy_input_evidence_is_exact",
+        "test_map_locales_copy_state",
+        "test_reference_graph_and_actual_c08_map_locales_copy"
+      ],
+      "runtime_proof": "/root/C08MapLocalesCopyProof"
+    },
+    "source_map_locales_get_property_state_input.in_current_locale": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_state",
+      "godot_symbol": "source_map_locales_get_property_state_input.in_current_locale",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String)",
+      "java_expr": "        if(!containsProperty(currentLocale(), key)){",
+      "rule": "Whether the key is present in the current locale (MapLocales.java:48, the containsProperty(currentLocale(), key) lookup, precomputed).",
+      "tests": [
+        "test_c08_map_locales_get_property_registration",
+        "test_all_c08_map_locales_get_property_input_evidence_is_exact",
+        "test_map_locales_get_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof"
+    },
+    "source_map_locales_get_property_state_input.current_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_state",
+      "godot_symbol": "source_map_locales_get_property_state_input.current_value",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String)",
+      "java_expr": "        return get(currentLocale()).get(key);",
+      "rule": "The current-locale value of the key (MapLocales.java:52), precomputed; only used when in_current_locale is true.",
+      "tests": [
+        "test_c08_map_locales_get_property_registration",
+        "test_all_c08_map_locales_get_property_input_evidence_is_exact",
+        "test_map_locales_get_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof"
+    },
+    "source_map_locales_get_property_state_input.in_english": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_state",
+      "godot_symbol": "source_map_locales_get_property_state_input.in_english",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String)",
+      "java_expr": "            if(containsProperty(\"en\", key)) return get(\"en\").get(key);",
+      "rule": "Whether the key is present in the English fallback (MapLocales.java:49), precomputed.",
+      "tests": [
+        "test_c08_map_locales_get_property_registration",
+        "test_all_c08_map_locales_get_property_input_evidence_is_exact",
+        "test_map_locales_get_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof"
+    },
+    "source_map_locales_get_property_state_input.english_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_state",
+      "godot_symbol": "source_map_locales_get_property_state_input.english_value",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String)",
+      "java_expr": "            if(containsProperty(\"en\", key)) return get(\"en\").get(key);",
+      "rule": "The English value of the key (MapLocales.java:49), precomputed; only used when in_english is true.",
+      "tests": [
+        "test_c08_map_locales_get_property_registration",
+        "test_all_c08_map_locales_get_property_input_evidence_is_exact",
+        "test_map_locales_get_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof"
+    },
+    "source_map_locales_get_property_state_input.bundle_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_state",
+      "godot_symbol": "source_map_locales_get_property_state_input.bundle_present",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String)",
+      "java_expr": "            if(bundle.has(key)) return bundle.get(key);",
+      "rule": "Whether the bundle has the key (MapLocales.java:50), precomputed.",
+      "tests": [
+        "test_c08_map_locales_get_property_registration",
+        "test_all_c08_map_locales_get_property_input_evidence_is_exact",
+        "test_map_locales_get_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof"
+    },
+    "source_map_locales_get_property_state_input.bundle_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_state",
+      "godot_symbol": "source_map_locales_get_property_state_input.bundle_value",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String)",
+      "java_expr": "            if(bundle.has(key)) return bundle.get(key);",
+      "rule": "The bundle value of the key (MapLocales.java:50), precomputed; only used when bundle_present is true.",
+      "tests": [
+        "test_c08_map_locales_get_property_registration",
+        "test_all_c08_map_locales_get_property_input_evidence_is_exact",
+        "test_map_locales_get_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof"
+    },
+    "source_map_locales_get_property_state_input.key": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_state",
+      "godot_symbol": "source_map_locales_get_property_state_input.key",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String)",
+      "java_expr": "            return \"???\" + key + \"???\";",
+      "rule": "The lookup key (MapLocales.java:51), used for the \"???\" missing marker.",
+      "tests": [
+        "test_c08_map_locales_get_property_registration",
+        "test_all_c08_map_locales_get_property_input_evidence_is_exact",
+        "test_map_locales_get_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof"
+    },
+    "source_map_locales_get_property_state_result.property": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_state",
+      "godot_symbol": "source_map_locales_get_property_state_result.property",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String)",
+      "java_expr": "        return get(currentLocale()).get(key);",
+      "rule": "The resolved property (MapLocales.java:49-52): current-locale value, English value, bundle value, or the \"???\" marker; never null.",
+      "tests": [
+        "test_c08_map_locales_get_property_registration",
+        "test_all_c08_map_locales_get_property_input_evidence_is_exact",
+        "test_map_locales_get_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof"
+    },
+    "source_map_locales_get_property_locale_state_input.in_locale": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state",
+      "godot_symbol": "source_map_locales_get_property_locale_state_input.in_locale",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String, String)",
+      "java_expr": "        if(!containsProperty(locale, key)){",
+      "rule": "Whether the key is present in the given locale (MapLocales.java:57, the containsProperty(locale, key) lookup, precomputed).",
+      "tests": [
+        "test_c08_map_locales_get_property_locale_registration",
+        "test_all_c08_map_locales_get_property_locale_input_evidence_is_exact",
+        "test_map_locales_get_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyLocaleProof"
+    },
+    "source_map_locales_get_property_locale_state_input.locale_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state",
+      "godot_symbol": "source_map_locales_get_property_locale_state_input.locale_value",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String, String)",
+      "java_expr": "        return get(locale).get(key);",
+      "rule": "The given-locale value of the key (MapLocales.java:60), precomputed; only used when in_locale is true.",
+      "tests": [
+        "test_c08_map_locales_get_property_locale_registration",
+        "test_all_c08_map_locales_get_property_locale_input_evidence_is_exact",
+        "test_map_locales_get_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyLocaleProof"
+    },
+    "source_map_locales_get_property_locale_state_input.in_english": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state",
+      "godot_symbol": "source_map_locales_get_property_locale_state_input.in_english",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String, String)",
+      "java_expr": "            if(containsProperty(\"en\", key)) return get(\"en\").get(key);",
+      "rule": "Whether the key is present in the English fallback (MapLocales.java:58), precomputed.",
+      "tests": [
+        "test_c08_map_locales_get_property_locale_registration",
+        "test_all_c08_map_locales_get_property_locale_input_evidence_is_exact",
+        "test_map_locales_get_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyLocaleProof"
+    },
+    "source_map_locales_get_property_locale_state_input.english_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state",
+      "godot_symbol": "source_map_locales_get_property_locale_state_input.english_value",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String, String)",
+      "java_expr": "            if(containsProperty(\"en\", key)) return get(\"en\").get(key);",
+      "rule": "The English value of the key (MapLocales.java:58), precomputed; only used when in_english is true.",
+      "tests": [
+        "test_c08_map_locales_get_property_locale_registration",
+        "test_all_c08_map_locales_get_property_locale_input_evidence_is_exact",
+        "test_map_locales_get_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyLocaleProof"
+    },
+    "source_map_locales_get_property_locale_state_input.key": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state",
+      "godot_symbol": "source_map_locales_get_property_locale_state_input.key",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String, String)",
+      "java_expr": "            return \"???\" + key + \"???\";",
+      "rule": "The lookup key (MapLocales.java:59), used for the \"???\" missing marker.",
+      "tests": [
+        "test_c08_map_locales_get_property_locale_registration",
+        "test_all_c08_map_locales_get_property_locale_input_evidence_is_exact",
+        "test_map_locales_get_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyLocaleProof"
+    },
+    "source_map_locales_get_property_locale_state_result.property": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state",
+      "godot_symbol": "source_map_locales_get_property_locale_state_result.property",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getProperty(String, String)",
+      "java_expr": "        return get(locale).get(key);",
+      "rule": "The resolved property (MapLocales.java:58-60): given-locale value, English value, or the \"???\" marker; never null.",
+      "tests": [
+        "test_c08_map_locales_get_property_locale_registration",
+        "test_all_c08_map_locales_get_property_locale_input_evidence_is_exact",
+        "test_map_locales_get_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyLocaleProof"
+    },
+    "source_map_locales_get_formatted_state_input.base_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state",
+      "godot_symbol": "source_map_locales_get_formatted_state_input.base_text",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getFormatted(String, Object...)",
+      "java_expr": "            result.append(getProperty(currentLocale(), key));",
+      "rule": "The resolved property pattern (MapLocales.java:82-84): the getProperty(currentLocale(), key) / getProperty(\"en\", key) resolution, precomputed as a String.",
+      "tests": [
+        "test_c08_map_locales_get_formatted_registration",
+        "test_all_c08_map_locales_get_formatted_input_evidence_is_exact",
+        "test_map_locales_get_formatted_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_formatted"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetFormattedProof"
+    },
+    "source_map_locales_get_formatted_state_input.args": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state",
+      "godot_symbol": "source_map_locales_get_formatted_state_input.args",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getFormatted(String, Object...)",
+      "java_expr": "        for(var arg : args){",
+      "rule": "The substitution values (MapLocales.java:86, the vararg args), precomputed as an Array of Strings; each replaces the next \"@\" in order.",
+      "tests": [
+        "test_c08_map_locales_get_formatted_registration",
+        "test_all_c08_map_locales_get_formatted_input_evidence_is_exact",
+        "test_map_locales_get_formatted_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_formatted"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetFormattedProof"
+    },
+    "source_map_locales_get_formatted_state_result.formatted": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state",
+      "godot_symbol": "source_map_locales_get_formatted_state_result.formatted",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.getFormatted(String, Object...)",
+      "java_expr": "        return result.toString();",
+      "rule": "The formatted string (MapLocales.java:93): base_text with each \"@\" replaced by the next arg; extra args ignored once no \"@\" is left.",
+      "tests": [
+        "test_c08_map_locales_get_formatted_registration",
+        "test_all_c08_map_locales_get_formatted_input_evidence_is_exact",
+        "test_map_locales_get_formatted_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_formatted"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetFormattedProof"
+    },
+    "source_map_compare_to_state_input.workshop": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_compare_to_state",
+      "godot_symbol": "source_map_compare_to_state_input.workshop",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.compareTo(Map)",
+      "java_expr": "        int work = -Boolean.compare(workshop, map.workshop);",
+      "rule": "Whether this map is a workshop map (Map.java:236, the first Boolean.compare stage), precomputed.",
+      "tests": [
+        "test_c08_map_compare_to_registration",
+        "test_all_c08_map_compare_to_input_evidence_is_exact",
+        "test_map_compare_to_state",
+        "test_reference_graph_and_actual_c08_map_compare_to"
+      ],
+      "runtime_proof": "/root/C08MapCompareToProof"
+    },
+    "source_map_compare_to_state_input.other_workshop": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_compare_to_state",
+      "godot_symbol": "source_map_compare_to_state_input.other_workshop",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.compareTo(Map)",
+      "java_expr": "        int work = -Boolean.compare(workshop, map.workshop);",
+      "rule": "Whether the other map is a workshop map (Map.java:236), precomputed.",
+      "tests": [
+        "test_c08_map_compare_to_registration",
+        "test_all_c08_map_compare_to_input_evidence_is_exact",
+        "test_map_compare_to_state",
+        "test_reference_graph_and_actual_c08_map_compare_to"
+      ],
+      "runtime_proof": "/root/C08MapCompareToProof"
+    },
+    "source_map_compare_to_state_input.custom": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_compare_to_state",
+      "godot_symbol": "source_map_compare_to_state_input.custom",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.compareTo(Map)",
+      "java_expr": "        int type = -Boolean.compare(custom, map.custom);",
+      "rule": "Whether this map is custom (Map.java:238, the second Boolean.compare stage), precomputed.",
+      "tests": [
+        "test_c08_map_compare_to_registration",
+        "test_all_c08_map_compare_to_input_evidence_is_exact",
+        "test_map_compare_to_state",
+        "test_reference_graph_and_actual_c08_map_compare_to"
+      ],
+      "runtime_proof": "/root/C08MapCompareToProof"
+    },
+    "source_map_compare_to_state_input.other_custom": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_compare_to_state",
+      "godot_symbol": "source_map_compare_to_state_input.other_custom",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.compareTo(Map)",
+      "java_expr": "        int type = -Boolean.compare(custom, map.custom);",
+      "rule": "Whether the other map is custom (Map.java:238), precomputed.",
+      "tests": [
+        "test_c08_map_compare_to_registration",
+        "test_all_c08_map_compare_to_input_evidence_is_exact",
+        "test_map_compare_to_state",
+        "test_reference_graph_and_actual_c08_map_compare_to"
+      ],
+      "runtime_proof": "/root/C08MapCompareToProof"
+    },
+    "source_map_compare_to_state_input.pvp_valid": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_compare_to_state",
+      "godot_symbol": "source_map_compare_to_state_input.pvp_valid",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.compareTo(Map)",
+      "java_expr": "        int modes = Boolean.compare(Gamemode.pvp.valid(this), Gamemode.pvp.valid(map));",
+      "rule": "Whether Gamemode.pvp is valid for this map (Map.java:240, the third Boolean.compare stage), precomputed.",
+      "tests": [
+        "test_c08_map_compare_to_registration",
+        "test_all_c08_map_compare_to_input_evidence_is_exact",
+        "test_map_compare_to_state",
+        "test_reference_graph_and_actual_c08_map_compare_to"
+      ],
+      "runtime_proof": "/root/C08MapCompareToProof"
+    },
+    "source_map_compare_to_state_input.other_pvp_valid": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_compare_to_state",
+      "godot_symbol": "source_map_compare_to_state_input.other_pvp_valid",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.compareTo(Map)",
+      "java_expr": "        int modes = Boolean.compare(Gamemode.pvp.valid(this), Gamemode.pvp.valid(map));",
+      "rule": "Whether Gamemode.pvp is valid for the other map (Map.java:240), precomputed.",
+      "tests": [
+        "test_c08_map_compare_to_registration",
+        "test_all_c08_map_compare_to_input_evidence_is_exact",
+        "test_map_compare_to_state",
+        "test_reference_graph_and_actual_c08_map_compare_to"
+      ],
+      "runtime_proof": "/root/C08MapCompareToProof"
+    },
+    "source_map_compare_to_state_input.stripped_name_compare": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_compare_to_state",
+      "godot_symbol": "source_map_compare_to_state_input.stripped_name_compare",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.compareTo(Map)",
+      "java_expr": "        return Strings.stripColors(name()).compareTo(Strings.stripColors(map.name()));",
+      "rule": "The precomputed Strings.stripColors(name()).compareTo(Strings.stripColors(map.name())) magnitude int (Map.java:243); used only when all three bool stages tie.",
+      "tests": [
+        "test_c08_map_compare_to_registration",
+        "test_all_c08_map_compare_to_input_evidence_is_exact",
+        "test_map_compare_to_state",
+        "test_reference_graph_and_actual_c08_map_compare_to"
+      ],
+      "runtime_proof": "/root/C08MapCompareToProof"
+    },
+    "source_map_compare_to_state_result.compare": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_compare_to_state",
+      "godot_symbol": "source_map_compare_to_state_result.compare",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.compareTo(Map)",
+      "java_expr": "        return Strings.stripColors(name()).compareTo(Strings.stripColors(map.name()));",
+      "rule": "The compare result (Map.java:236-243): -1/0/1 from the bool stages, or the precomputed name-compare magnitude int when they tie.",
+      "tests": [
+        "test_c08_map_compare_to_registration",
+        "test_all_c08_map_compare_to_input_evidence_is_exact",
+        "test_map_compare_to_state",
+        "test_reference_graph_and_actual_c08_map_compare_to"
+      ],
+      "runtime_proof": "/root/C08MapCompareToProof"
+    },
+    "source_sector_display_threat_state_input.lerped_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_display_threat_state",
+      "godot_symbol": "source_sector_display_threat_state_input.lerped_color",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.displayThreat()",
+      "java_expr": "        String color = Tmp.c1.set(Color.white).lerp(Color.scarlet, Mathf.round(threat, step)).toString();",
+      "rule": "The precomputed white-to-scarlet lerp (Sector.java:81): Color.white lerped toward Color.scarlet by arc Mathf.round(threat, 0.25), clamped by arc Color.lerp.",
+      "tests": [
+        "test_c08_sector_display_threat_registration",
+        "test_all_c08_sector_display_threat_input_evidence_is_exact",
+        "test_sector_display_threat_state",
+        "test_reference_graph_and_actual_c08_sector_display_threat"
+      ],
+      "runtime_proof": "/root/C08SectorDisplayThreatProof"
+    },
+    "source_sector_display_threat_state_input.threat_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_display_threat_state",
+      "godot_symbol": "source_sector_display_threat_state_input.threat_text",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.displayThreat()",
+      "java_expr": "        return \"[#\" + color + \"]\" + Core.bundle.get(\"threat.\" + threats[index]);",
+      "rule": "The precomputed bundle string for the threat level (Sector.java:84): Core.bundle.get(\"threat.\" + threats[index]) with index = Math.min((int)(threat / 0.25), 4).",
+      "tests": [
+        "test_c08_sector_display_threat_registration",
+        "test_all_c08_sector_display_threat_input_evidence_is_exact",
+        "test_sector_display_threat_state",
+        "test_reference_graph_and_actual_c08_sector_display_threat"
+      ],
+      "runtime_proof": "/root/C08SectorDisplayThreatProof"
+    },
+    "source_sector_display_threat_state_result.display_threat": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_display_threat_state",
+      "godot_symbol": "source_sector_display_threat_state_result.display_threat",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.displayThreat()",
+      "java_expr": "        return \"[#\" + color + \"]\" + Core.bundle.get(\"threat.\" + threats[index]);",
+      "rule": "The display string (Sector.java:84): \"[#\" + 8-hex color + \"]\" + threat text; never null.",
+      "tests": [
+        "test_c08_sector_display_threat_registration",
+        "test_all_c08_sector_display_threat_input_evidence_is_exact",
+        "test_sector_display_threat_state",
+        "test_reference_graph_and_actual_c08_sector_display_threat"
+      ],
+      "runtime_proof": "/root/C08SectorDisplayThreatProof"
     }
   },
   "version": 1

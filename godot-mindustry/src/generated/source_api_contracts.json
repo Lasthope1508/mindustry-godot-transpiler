@@ -102741,6 +102741,411 @@
       ],
       "runtime_proof": "/root/C08NetworkIOReadStringProof",
       "rule": "Source-backed NetworkIO.readString(ByteBuffer) state from NetworkIO.java."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_copy_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "source_method": "MapLocales.copy()",
+      "params": [
+        {
+          "name": "locales",
+          "type": "Dictionary",
+          "schema": "source_map_locales_copy_state_input.locales"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy"
+      ],
+      "tests": [
+        "test_c08_map_locales_copy_registration",
+        "test_all_c08_map_locales_copy_input_evidence_is_exact",
+        "test_map_locales_copy_state",
+        "test_reference_graph_and_actual_c08_map_locales_copy"
+      ],
+      "runtime_proof": "/root/C08MapLocalesCopyProof",
+      "rule": "Source-backed MapLocales.copy() state from MapLocales.java."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_get_property_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "source_method": "MapLocales.getProperty(String)",
+      "params": [
+        {
+          "name": "in_current_locale",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_state_input.in_current_locale"
+        },
+        {
+          "name": "current_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.current_value"
+        },
+        {
+          "name": "in_english",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_state_input.in_english"
+        },
+        {
+          "name": "english_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.english_value"
+        },
+        {
+          "name": "bundle_present",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_state_input.bundle_present"
+        },
+        {
+          "name": "bundle_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.bundle_value"
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.key"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "property"
+      ],
+      "tests": [
+        "test_c08_map_locales_get_property_registration",
+        "test_all_c08_map_locales_get_property_input_evidence_is_exact",
+        "test_map_locales_get_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof",
+      "rule": "Source-backed MapLocales.getProperty(String) state from MapLocales.java."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "source_method": "MapLocales.getProperty(String, String)",
+      "params": [
+        {
+          "name": "in_locale",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_locale_state_input.in_locale"
+        },
+        {
+          "name": "locale_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_locale_state_input.locale_value"
+        },
+        {
+          "name": "in_english",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_locale_state_input.in_english"
+        },
+        {
+          "name": "english_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_locale_state_input.english_value"
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "schema": "source_map_locales_get_property_locale_state_input.key"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "property"
+      ],
+      "tests": [
+        "test_c08_map_locales_get_property_locale_registration",
+        "test_all_c08_map_locales_get_property_locale_input_evidence_is_exact",
+        "test_map_locales_get_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyLocaleProof",
+      "rule": "Source-backed MapLocales.getProperty(String, String) state from MapLocales.java."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "source_method": "MapLocales.getFormatted(String, Object...)",
+      "params": [
+        {
+          "name": "base_text",
+          "type": "String",
+          "schema": "source_map_locales_get_formatted_state_input.base_text"
+        },
+        {
+          "name": "args",
+          "type": "Array",
+          "schema": "source_map_locales_get_formatted_state_input.args"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "formatted"
+      ],
+      "tests": [
+        "test_c08_map_locales_get_formatted_registration",
+        "test_all_c08_map_locales_get_formatted_input_evidence_is_exact",
+        "test_map_locales_get_formatted_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_formatted"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetFormattedProof",
+      "rule": "Source-backed MapLocales.getFormatted(String, Object...) state from MapLocales.java."
+    },
+    "SourceMapState.source_map_compare_to_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.compareTo(Map)",
+      "params": [
+        {
+          "name": "workshop",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.workshop"
+        },
+        {
+          "name": "other_workshop",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.other_workshop"
+        },
+        {
+          "name": "custom",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.custom"
+        },
+        {
+          "name": "other_custom",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.other_custom"
+        },
+        {
+          "name": "pvp_valid",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.pvp_valid"
+        },
+        {
+          "name": "other_pvp_valid",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.other_pvp_valid"
+        },
+        {
+          "name": "stripped_name_compare",
+          "type": "int",
+          "schema": "source_map_compare_to_state_input.stripped_name_compare"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "compare"
+      ],
+      "tests": [
+        "test_c08_map_compare_to_registration",
+        "test_all_c08_map_compare_to_input_evidence_is_exact",
+        "test_map_compare_to_state",
+        "test_reference_graph_and_actual_c08_map_compare_to"
+      ],
+      "runtime_proof": "/root/C08MapCompareToProof",
+      "rule": "Source-backed Map.compareTo(Map) state from Map.java."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_display_threat_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.displayThreat()",
+      "params": [
+        {
+          "name": "lerped_color",
+          "type": "Color",
+          "schema": "source_sector_display_threat_state_input.lerped_color"
+        },
+        {
+          "name": "threat_text",
+          "type": "String",
+          "schema": "source_sector_display_threat_state_input.threat_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "display_threat"
+      ],
+      "tests": [
+        "test_c08_sector_display_threat_registration",
+        "test_all_c08_sector_display_threat_input_evidence_is_exact",
+        "test_sector_display_threat_state",
+        "test_reference_graph_and_actual_c08_sector_display_threat"
+      ],
+      "runtime_proof": "/root/C08SectorDisplayThreatProof",
+      "rule": "Source-backed Sector.displayThreat() state from Sector.java."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_copy_state; SourceContentRegistryRuntimeState.source_map_locales_get_property_state; SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state; SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state; SourceMapState.source_map_compare_to_state; SourceContentRegistryRuntimeState.source_sector_display_threat_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/type/MapLocales.java; core/src/mindustry/maps/Map.java; core/src/mindustry/type/Sector.java",
+      "source_method": "MapLocales.copy(); MapLocales.getProperty(String); MapLocales.getProperty(String, String); MapLocales.getFormatted(String, Object...); Map.compareTo(Map); Sector.displayThreat()",
+      "params": [
+        {
+          "name": "locales",
+          "type": "Dictionary",
+          "schema": "source_map_locales_copy_state_input.locales"
+        },
+        {
+          "name": "in_current_locale",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_state_input.in_current_locale"
+        },
+        {
+          "name": "current_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.current_value"
+        },
+        {
+          "name": "in_english",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_state_input.in_english"
+        },
+        {
+          "name": "english_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.english_value"
+        },
+        {
+          "name": "bundle_present",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_state_input.bundle_present"
+        },
+        {
+          "name": "bundle_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.bundle_value"
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.key"
+        },
+        {
+          "name": "in_locale",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_locale_state_input.in_locale"
+        },
+        {
+          "name": "locale_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_locale_state_input.locale_value"
+        },
+        {
+          "name": "in_english",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_locale_state_input.in_english"
+        },
+        {
+          "name": "english_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_locale_state_input.english_value"
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "schema": "source_map_locales_get_property_locale_state_input.key"
+        },
+        {
+          "name": "base_text",
+          "type": "String",
+          "schema": "source_map_locales_get_formatted_state_input.base_text"
+        },
+        {
+          "name": "args",
+          "type": "Array",
+          "schema": "source_map_locales_get_formatted_state_input.args"
+        },
+        {
+          "name": "workshop",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.workshop"
+        },
+        {
+          "name": "other_workshop",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.other_workshop"
+        },
+        {
+          "name": "custom",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.custom"
+        },
+        {
+          "name": "other_custom",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.other_custom"
+        },
+        {
+          "name": "pvp_valid",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.pvp_valid"
+        },
+        {
+          "name": "other_pvp_valid",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.other_pvp_valid"
+        },
+        {
+          "name": "stripped_name_compare",
+          "type": "int",
+          "schema": "source_map_compare_to_state_input.stripped_name_compare"
+        },
+        {
+          "name": "lerped_color",
+          "type": "Color",
+          "schema": "source_sector_display_threat_state_input.lerped_color"
+        },
+        {
+          "name": "threat_text",
+          "type": "String",
+          "schema": "source_sector_display_threat_state_input.threat_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy",
+        "property",
+        "property",
+        "formatted",
+        "compare",
+        "display_threat"
+      ],
+      "tests": [
+        "test_c08_map_locales_copy_registration",
+        "test_all_c08_map_locales_copy_input_evidence_is_exact",
+        "test_map_locales_copy_state",
+        "test_reference_graph_and_actual_c08_map_locales_copy",
+        "test_c08_map_locales_get_property_registration",
+        "test_all_c08_map_locales_get_property_input_evidence_is_exact",
+        "test_map_locales_get_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property",
+        "test_c08_map_locales_get_property_locale_registration",
+        "test_all_c08_map_locales_get_property_locale_input_evidence_is_exact",
+        "test_map_locales_get_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property_locale",
+        "test_c08_map_locales_get_formatted_registration",
+        "test_all_c08_map_locales_get_formatted_input_evidence_is_exact",
+        "test_map_locales_get_formatted_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_formatted",
+        "test_c08_map_compare_to_registration",
+        "test_all_c08_map_compare_to_input_evidence_is_exact",
+        "test_map_compare_to_state",
+        "test_reference_graph_and_actual_c08_map_compare_to",
+        "test_c08_sector_display_threat_registration",
+        "test_all_c08_sector_display_threat_input_evidence_is_exact",
+        "test_sector_display_threat_state",
+        "test_reference_graph_and_actual_c08_sector_display_threat"
+      ],
+      "runtime_proof": "/root/C08MapLocalesCopyProof; /root/C08MapLocalesGetPropertyProof; /root/C08MapLocalesGetPropertyLocaleProof; /root/C08MapLocalesGetFormattedProof; /root/C08MapCompareToProof; /root/C08SectorDisplayThreatProof",
+      "rule": "Source-backed MapLocales.copy()/MapLocales.getProperty(String)/MapLocales.getProperty(String, String)/MapLocales.getFormatted(String, Object...)/Map.compareTo(Map)/Sector.displayThreat() state from MapLocales.java, Map.java and Sector.java (N2656 bundled)."
     }
   },
   "policy": {

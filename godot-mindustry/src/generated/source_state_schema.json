@@ -292665,6 +292665,414 @@
       },
       "runtime_proof": "/root/C08NetworkIOReadStringProof",
       "rule": "Source-backed NetworkIO.readString(ByteBuffer) state from NetworkIO.java."
+    },
+    "source_map_locales_copy_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_copy_state",
+      "source_slice": "N2656",
+      "keys": {
+        "locales": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        for(var entry : this.entries()){",
+          "rule": "The locale maps this.entries() would iterate (MapLocales.java:38): locale -> key->value StringMap, precomputed as a Dictionary.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesCopyProof",
+      "rule": "Source-backed MapLocales.copy() state from MapLocales.java."
+    },
+    "source_map_locales_copy_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_copy_state",
+      "source_slice": "N2656",
+      "keys": {
+        "copy": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return out;",
+          "rule": "The deep copy (MapLocales.java:43): a new Dictionary with copied nested maps; never the same object as the input.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesCopyProof",
+      "rule": "Source-backed MapLocales.copy() state from MapLocales.java."
+    },
+    "source_map_locales_get_property_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_state",
+      "source_slice": "N2656",
+      "keys": {
+        "in_current_locale": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        if(!containsProperty(currentLocale(), key)){",
+          "rule": "Whether the key is present in the current locale (MapLocales.java:48, the containsProperty(currentLocale(), key) lookup, precomputed).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        },
+        "current_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return get(currentLocale()).get(key);",
+          "rule": "The current-locale value of the key (MapLocales.java:52), precomputed; only used when in_current_locale is true.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        },
+        "in_english": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            if(containsProperty(\"en\", key)) return get(\"en\").get(key);",
+          "rule": "Whether the key is present in the English fallback (MapLocales.java:49), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        },
+        "english_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            if(containsProperty(\"en\", key)) return get(\"en\").get(key);",
+          "rule": "The English value of the key (MapLocales.java:49), precomputed; only used when in_english is true.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        },
+        "bundle_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            if(bundle.has(key)) return bundle.get(key);",
+          "rule": "Whether the bundle has the key (MapLocales.java:50), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        },
+        "bundle_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            if(bundle.has(key)) return bundle.get(key);",
+          "rule": "The bundle value of the key (MapLocales.java:50), precomputed; only used when bundle_present is true.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        },
+        "key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            return \"???\" + key + \"???\";",
+          "rule": "The lookup key (MapLocales.java:51), used for the \"???\" missing marker.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof",
+      "rule": "Source-backed MapLocales.getProperty(String) state from MapLocales.java."
+    },
+    "source_map_locales_get_property_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_state",
+      "source_slice": "N2656",
+      "keys": {
+        "property": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return get(currentLocale()).get(key);",
+          "rule": "The resolved property (MapLocales.java:49-52): current-locale value, English value, bundle value, or the \"???\" marker; never null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof",
+      "rule": "Source-backed MapLocales.getProperty(String) state from MapLocales.java."
+    },
+    "source_map_locales_get_property_locale_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state",
+      "source_slice": "N2656",
+      "keys": {
+        "in_locale": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        if(!containsProperty(locale, key)){",
+          "rule": "Whether the key is present in the given locale (MapLocales.java:57, the containsProperty(locale, key) lookup, precomputed).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state"
+          ]
+        },
+        "locale_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return get(locale).get(key);",
+          "rule": "The given-locale value of the key (MapLocales.java:60), precomputed; only used when in_locale is true.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state"
+          ]
+        },
+        "in_english": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            if(containsProperty(\"en\", key)) return get(\"en\").get(key);",
+          "rule": "Whether the key is present in the English fallback (MapLocales.java:58), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state"
+          ]
+        },
+        "english_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            if(containsProperty(\"en\", key)) return get(\"en\").get(key);",
+          "rule": "The English value of the key (MapLocales.java:58), precomputed; only used when in_english is true.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state"
+          ]
+        },
+        "key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            return \"???\" + key + \"???\";",
+          "rule": "The lookup key (MapLocales.java:59), used for the \"???\" missing marker.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesGetPropertyLocaleProof",
+      "rule": "Source-backed MapLocales.getProperty(String, String) state from MapLocales.java."
+    },
+    "source_map_locales_get_property_locale_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state",
+      "source_slice": "N2656",
+      "keys": {
+        "property": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return get(locale).get(key);",
+          "rule": "The resolved property (MapLocales.java:58-60): given-locale value, English value, or the \"???\" marker; never null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesGetPropertyLocaleProof",
+      "rule": "Source-backed MapLocales.getProperty(String, String) state from MapLocales.java."
+    },
+    "source_map_locales_get_formatted_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state",
+      "source_slice": "N2656",
+      "keys": {
+        "base_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            result.append(getProperty(currentLocale(), key));",
+          "rule": "The resolved property pattern (MapLocales.java:82-84): the getProperty(currentLocale(), key) / getProperty(\"en\", key) resolution, precomputed as a String.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state"
+          ]
+        },
+        "args": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        for(var arg : args){",
+          "rule": "The substitution values (MapLocales.java:86, the vararg args), precomputed as an Array of Strings; each replaces the next \"@\" in order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesGetFormattedProof",
+      "rule": "Source-backed MapLocales.getFormatted(String, Object...) state from MapLocales.java."
+    },
+    "source_map_locales_get_formatted_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state",
+      "source_slice": "N2656",
+      "keys": {
+        "formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return result.toString();",
+          "rule": "The formatted string (MapLocales.java:93): base_text with each \"@\" replaced by the next arg; extra args ignored once no \"@\" is left.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesGetFormattedProof",
+      "rule": "Source-backed MapLocales.getFormatted(String, Object...) state from MapLocales.java."
+    },
+    "source_map_compare_to_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_compare_to_state",
+      "source_slice": "N2656",
+      "keys": {
+        "workshop": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        int work = -Boolean.compare(workshop, map.workshop);",
+          "rule": "Whether this map is a workshop map (Map.java:236, the first Boolean.compare stage), precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        },
+        "other_workshop": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        int work = -Boolean.compare(workshop, map.workshop);",
+          "rule": "Whether the other map is a workshop map (Map.java:236), precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        },
+        "custom": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        int type = -Boolean.compare(custom, map.custom);",
+          "rule": "Whether this map is custom (Map.java:238, the second Boolean.compare stage), precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        },
+        "other_custom": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        int type = -Boolean.compare(custom, map.custom);",
+          "rule": "Whether the other map is custom (Map.java:238), precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        },
+        "pvp_valid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        int modes = Boolean.compare(Gamemode.pvp.valid(this), Gamemode.pvp.valid(map));",
+          "rule": "Whether Gamemode.pvp is valid for this map (Map.java:240, the third Boolean.compare stage), precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        },
+        "other_pvp_valid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        int modes = Boolean.compare(Gamemode.pvp.valid(this), Gamemode.pvp.valid(map));",
+          "rule": "Whether Gamemode.pvp is valid for the other map (Map.java:240), precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        },
+        "stripped_name_compare": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Strings.stripColors(name()).compareTo(Strings.stripColors(map.name()));",
+          "rule": "The precomputed Strings.stripColors(name()).compareTo(Strings.stripColors(map.name())) magnitude int (Map.java:243); used only when all three bool stages tie.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapCompareToProof",
+      "rule": "Source-backed Map.compareTo(Map) state from Map.java."
+    },
+    "source_map_compare_to_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_compare_to_state",
+      "source_slice": "N2656",
+      "keys": {
+        "compare": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Strings.stripColors(name()).compareTo(Strings.stripColors(map.name()));",
+          "rule": "The compare result (Map.java:236-243): -1/0/1 from the bool stages, or the precomputed name-compare magnitude int when they tie.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapCompareToProof",
+      "rule": "Source-backed Map.compareTo(Map) state from Map.java."
+    },
+    "source_sector_display_threat_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_display_threat_state",
+      "source_slice": "N2656",
+      "keys": {
+        "lerped_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        String color = Tmp.c1.set(Color.white).lerp(Color.scarlet, Mathf.round(threat, step)).toString();",
+          "rule": "The precomputed white-to-scarlet lerp (Sector.java:81): Color.white lerped toward Color.scarlet by arc Mathf.round(threat, 0.25), clamped by arc Color.lerp.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_display_threat_state"
+          ]
+        },
+        "threat_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return \"[#\" + color + \"]\" + Core.bundle.get(\"threat.\" + threats[index]);",
+          "rule": "The precomputed bundle string for the threat level (Sector.java:84): Core.bundle.get(\"threat.\" + threats[index]) with index = Math.min((int)(threat / 0.25), 4).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_display_threat_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorDisplayThreatProof",
+      "rule": "Source-backed Sector.displayThreat() state from Sector.java."
+    },
+    "source_sector_display_threat_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_display_threat_state",
+      "source_slice": "N2656",
+      "keys": {
+        "display_threat": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return \"[#\" + color + \"]\" + Core.bundle.get(\"threat.\" + threats[index]);",
+          "rule": "The display string (Sector.java:84): \"[#\" + 8-hex color + \"]\" + threat text; never null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_display_threat_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorDisplayThreatProof",
+      "rule": "Source-backed Sector.displayThreat() state from Sector.java."
     }
   },
   "version": 1

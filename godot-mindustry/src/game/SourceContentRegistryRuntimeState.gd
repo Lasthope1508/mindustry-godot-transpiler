@@ -1734,6 +1734,32 @@ static func source_planets_make_asteroid_state(name: String, parent_name: String
 	}
 	return {"planet": planet}
 
+# Sector.displayThreat() (N2656, Sector.java:79-84):
+#     public String displayThreat(){
+#         float step = 0.25f;
+#         String color = Tmp.c1.set(Color.white).lerp(Color.scarlet, Mathf.round(threat, step)).toString();
+#         String[] threats = {"low", "medium", "high", "extreme", "eradication"};
+#         int index = Math.min((int)(threat / step), threats.length - 1);
+#         return "[#" + color + "]" + Core.bundle.get("threat." + threats[index]);
+#     }
+# The white-to-scarlet lerp is precomputed as
+# lerped_color (arc Color.lerp clamps; the lerp
+# factor is arc Mathf.round(threat, 0.25), which
+# TRUNCATES -- Mathf.java:508-510) and the bundle
+# lookup is precomputed as threat_text; GD only
+# formats "[#" + color + "]" + text. The color is
+# the arc Color.toString() hex -- 8 hex digits
+# RRGGBBAA, zero-padded (arc Color.java:775-778)
+# -- which GD matches with Color.to_html(true).
+# Sixth of the six N2656 bundled methods (Java
+# 79), the first Sector function in this file,
+# before allowLaunchSchematics (Java 93) in Java
+# order. TRAP (whole Color, not components):
+# proofs compare the whole formatted string, never
+# float32 components against float64 literals.
+static func source_sector_display_threat_state(lerped_color: Color, threat_text: String) -> Dictionary:
+	return {"display_threat": "[#" + lerped_color.to_html(true) + "]" + threat_text}
+
 # Sector.allowLaunchSchematics() (N2604, Sector.java:93-95):
 #     public boolean allowLaunchSchematics(){
 #         return (preset != null && preset.overrideLaunchDefaults) ? preset.allowLaunchSchematics : planet.allowLaunchSchematics;
@@ -2018,6 +2044,76 @@ static func source_liquid_can_extinguish_state(flammability: float, temperature:
 static func source_liquid_bar_color_state(bar_color_present: bool, bar_color: Color, color: Color) -> Dictionary:
 	return {"bar_color": bar_color if bar_color_present else color}
 
+# MapLocales.copy() (N2656, MapLocales.java:35-44):
+#     public MapLocales copy(){
+#         MapLocales out = new MapLocales();
+#
+#         for(var entry : this.entries()){
+#             StringMap map = new StringMap();
+#             map.putAll(entry.value);
+#             out.put(entry.key, map);
+#         }
+#
+#         return out;
+#     }
+# A deep copy of the locale maps -- a new MapLocales
+# dict. The frame carries the locale maps
+# precomputed; GD deep-copies with duplicate(true),
+# so mutating the copy never touches the original.
+# First of the six N2656 bundled methods (Java 35),
+# before getProperty (Java 47) in Java order.
+static func source_map_locales_copy_state(locales: Dictionary) -> Dictionary:
+	return {"copy": locales.duplicate(true)}
+
+# MapLocales.getProperty(String) (N2656, MapLocales.java:47-53):
+#     public String getProperty(String key){
+#         if(!containsProperty(currentLocale(), key)){
+#             if(containsProperty("en", key)) return get("en").get(key);
+#             if(bundle.has(key)) return bundle.get(key);
+#             return "???" + key + "???";
+#         }
+#         return get(currentLocale()).get(key);
+#     }
+# The locale-fallback chain -- current locale, then
+# English, then the bundle, else the "???" marker.
+# The frame carries the two lookups and the bundle
+# value precomputed; the containsProperty lookups
+# and currentLocale() are separate ports (N2629,
+# N2651). Second of the six N2656 bundled methods
+# (Java 47), after copy (Java 35) in Java order.
+static func source_map_locales_get_property_state(in_current_locale: bool, current_value: String, in_english: bool, english_value: String, bundle_present: bool, bundle_value: String, key: String) -> Dictionary:
+	if not in_current_locale:
+		if in_english:
+			return {"property": english_value}
+		if bundle_present:
+			return {"property": bundle_value}
+		return {"property": "???" + key + "???"}
+	return {"property": current_value}
+
+# MapLocales.getProperty(String, String) (N2656, MapLocales.java:56-61):
+#     private String getProperty(String locale, String key){
+#         if(!containsProperty(locale, key)){
+#             if(containsProperty("en", key)) return get("en").get(key);
+#             return "???" + key + "???";
+#         }
+#         return get(locale).get(key);
+#     }
+# The explicit-locale fallback chain -- the given
+# locale, then English, else the "???" marker. No
+# bundle branch, unlike the 1-arg overload. Private
+# in Java -- ported as a GD function anyway, with
+# the `_locale` suffix to keep the two overloads
+# apart. Third of the six N2656 bundled methods
+# (Java 56), after the 1-arg getProperty (Java 47)
+# in Java order. NOT a twin of the 1-arg
+# getProperty: different decl, different body.
+static func source_map_locales_get_property_locale_state(in_locale: bool, locale_value: String, in_english: bool, english_value: String, key: String) -> Dictionary:
+	if not in_locale:
+		if in_english:
+			return {"property": english_value}
+		return {"property": "???" + key + "???"}
+	return {"property": locale_value}
+
 # MapLocales.containsProperty(String) (N2629, MapLocales.java:64-65):
 #     public boolean containsProperty(String key){
 #         return containsProperty(currentLocale(), key) || containsProperty("en", key);
@@ -2036,6 +2132,47 @@ static func source_liquid_bar_color_state(bar_color_present: bool, bar_color: Co
 # the key is enough.
 static func source_map_locales_contains_property_state(in_current_locale: bool, in_english: bool) -> Dictionary:
 	return {"contains": in_current_locale or in_english}
+
+# MapLocales.getFormatted(String, Object...) (N2656, MapLocales.java:73-93):
+#     public String getFormatted(String key, Object... args){
+#         StringBuilder result = new StringBuilder();
+#         if(!containsProperty(currentLocale(), key)){
+#             if(containsProperty("en", key)){
+#                 result.append(getProperty("en", key));
+#             }else{
+#                 return "???" + key + "???";
+#             }
+#         }else{
+#             result.append(getProperty(currentLocale(), key));
+#         }
+#
+#         for(var arg : args){
+#             int placeholderIndex = result.indexOf("@");
+#
+#             if(placeholderIndex == -1) break;
+#
+#             result.replace(placeholderIndex, placeholderIndex + 1, arg.toString());
+#         }
+#
+#         return result.toString();
+#     }
+# The `@` template substitution on precomputed
+# strings -- the resolved property pattern comes
+# in as base_text (the getProperty resolution is
+# precomputed; the 2-arg getProperty port in this
+# same slice models it); GD replaces each "@" with
+# the next arg in order, breaking when no "@" is
+# left. Fourth of the six N2656 bundled methods
+# (Java 73), after containsProperty (Java 64) in
+# Java order.
+static func source_map_locales_get_formatted_state(base_text: String, args: Array) -> Dictionary:
+	var result: String = base_text
+	for arg in args:
+		var placeholder_index: int = result.find("@")
+		if placeholder_index == -1:
+			break
+		result = result.substr(0, placeholder_index) + str(arg) + result.substr(placeholder_index + 1)
+	return {"formatted": result}
 
 # MapLocales.currentLocale() (N2651, MapLocales.java:97-103):
 #     // To handle default locale properly

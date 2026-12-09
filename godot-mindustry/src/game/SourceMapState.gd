@@ -282,6 +282,44 @@ static func source_map_preview_file_state(map_preview_directory: String, worksho
 static func source_map_extra_tags_state(attack_valid: bool) -> Dictionary:
 	return {"tags": ["attack"] if attack_valid else ["survival"]}
 
+# Map.compareTo(Map) (N2656, Map.java:235-243):
+#     public int compareTo(Map map){
+#         int work = -Boolean.compare(workshop, map.workshop);
+#         if(work != 0) return work;
+#         int type = -Boolean.compare(custom, map.custom);
+#         if(type != 0) return type;
+#         int modes = Boolean.compare(Gamemode.pvp.valid(this), Gamemode.pvp.valid(map));
+#         if(modes != 0) return modes;
+#
+#         return Strings.stripColors(name()).compareTo(Strings.stripColors(map.name()));
+#     }
+# The three-stage Boolean.compare chain (workshop
+# negated, custom negated, pvp valid) then the
+# precomputed stripColors name compare. Java
+# String.compareTo is magnitude, GD String.compare_to
+# is sign-only, so the frame takes the precomputed
+# compare int and GD never calls compare_to on the
+# raw strings. Depends on ShuffleMode.valid (A2,
+# N2651) + stripColors (N2626), both precomputed
+# here. Fifth of the six N2656 bundled methods
+# (Java 235), after extraTags (Java 220) in Java
+# order. TRAP (negated stages): a workshop/custom
+# map sorts BEFORE a non-workshop/non-custom one.
+static func _bool_compare(a: bool, b: bool) -> int:
+	return (1 if a else 0) - (1 if b else 0)
+
+static func source_map_compare_to_state(workshop: bool, other_workshop: bool, custom: bool, other_custom: bool, pvp_valid: bool, other_pvp_valid: bool, stripped_name_compare: int) -> Dictionary:
+	var work: int = -_bool_compare(workshop, other_workshop)
+	if work != 0:
+		return {"compare": work}
+	var custom_cmp: int = -_bool_compare(custom, other_custom)
+	if custom_cmp != 0:
+		return {"compare": custom_cmp}
+	var modes: int = _bool_compare(pvp_valid, other_pvp_valid)
+	if modes != 0:
+		return {"compare": modes}
+	return {"compare": stripped_name_compare}
+
 # Map.cacheFile() (N2595, Map.java:78-80):
 #     public Fi cacheFile(){
 #         return Vars.mapPreviewDirectory.child(workshop ? file.parent().name() + "-workshop-cache.dat" : file.nameWithoutExtension() + "-cache_v2.dat");
