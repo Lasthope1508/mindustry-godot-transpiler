@@ -103973,6 +103973,176 @@
       ],
       "runtime_proof": "/root/C08ModsGetIncompatibilityProof",
       "rule": "Source-backed Mods.getIncompatibility(Seq) state from Mods.java."
+    },
+    "SourceAdministrationState.source_administration_get_admins_state": {
+      "status": "active",
+      "source_slice": "N2660",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.getAdmins()",
+      "params": [
+        {
+          "name": "player_infos",
+          "type": "Array",
+          "schema": "source_administration_get_admins_state_input.player_infos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "admins"
+      ],
+      "tests": [
+        "test_c08_administration_get_admins_registration",
+        "test_all_c08_administration_get_admins_input_evidence_is_exact",
+        "test_administration_get_admins_state",
+        "test_reference_graph_and_actual_c08_administration_get_admins"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetAdminsProof",
+      "rule": "Source-backed Administration.getAdmins() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_get_banned_state": {
+      "status": "active",
+      "source_slice": "N2660",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.getBanned()",
+      "params": [
+        {
+          "name": "player_infos",
+          "type": "Array",
+          "schema": "source_administration_get_banned_state_input.player_infos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "banned"
+      ],
+      "tests": [
+        "test_c08_administration_get_banned_registration",
+        "test_all_c08_administration_get_banned_input_evidence_is_exact",
+        "test_administration_get_banned_state",
+        "test_reference_graph_and_actual_c08_administration_get_banned"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetBannedProof",
+      "rule": "Source-backed Administration.getBanned() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_find_by_name_state": {
+      "status": "active",
+      "source_slice": "N2660",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.findByName(String)",
+      "params": [
+        {
+          "name": "player_infos",
+          "type": "Array",
+          "schema": "source_administration_find_by_name_state_input.player_infos"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_administration_find_by_name_state_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "found"
+      ],
+      "tests": [
+        "test_c08_administration_find_by_name_registration",
+        "test_all_c08_administration_find_by_name_input_evidence_is_exact",
+        "test_administration_find_by_name_state",
+        "test_reference_graph_and_actual_c08_administration_find_by_name"
+      ],
+      "runtime_proof": "/root/C08AdministrationFindByNameProof",
+      "rule": "Source-backed Administration.findByName(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_search_names_state": {
+      "status": "active",
+      "source_slice": "N2660",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.searchNames(String)",
+      "params": [
+        {
+          "name": "player_infos",
+          "type": "Array",
+          "schema": "source_administration_search_names_state_input.player_infos"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_administration_search_names_state_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "found"
+      ],
+      "tests": [
+        "test_c08_administration_search_names_registration",
+        "test_all_c08_administration_search_names_input_evidence_is_exact",
+        "test_administration_search_names_state",
+        "test_reference_graph_and_actual_c08_administration_search_names"
+      ],
+      "runtime_proof": "/root/C08AdministrationSearchNamesProof",
+      "rule": "Source-backed Administration.searchNames(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_find_by_ips_state": {
+      "status": "active",
+      "source_slice": "N2660",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.findByIPs(String)",
+      "params": [
+        {
+          "name": "player_infos",
+          "type": "Array",
+          "schema": "source_administration_find_by_ips_state_input.player_infos"
+        },
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_administration_find_by_ips_state_input.ip"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "found"
+      ],
+      "tests": [
+        "test_c08_administration_find_by_ips_registration",
+        "test_all_c08_administration_find_by_ips_input_evidence_is_exact",
+        "test_administration_find_by_ips_state",
+        "test_reference_graph_and_actual_c08_administration_find_by_ips"
+      ],
+      "runtime_proof": "/root/C08AdministrationFindByIPsProof",
+      "rule": "Source-backed Administration.findByIPs(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_find_by_ip_state": {
+      "status": "active",
+      "source_slice": "N2660",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.findByIP(String)",
+      "params": [
+        {
+          "name": "player_infos",
+          "type": "Array",
+          "schema": "source_administration_find_by_ip_state_input.player_infos"
+        },
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_administration_find_by_ip_state_input.ip"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "player_info"
+      ],
+      "tests": [
+        "test_c08_administration_find_by_ip_registration",
+        "test_all_c08_administration_find_by_ip_input_evidence_is_exact",
+        "test_administration_find_by_ip_state",
+        "test_reference_graph_and_actual_c08_administration_find_by_ip"
+      ],
+      "runtime_proof": "/root/C08AdministrationFindByIPProof",
+      "rule": "Source-backed Administration.findByIP(String) state from Administration.java."
     }
   },
   "policy": {

@@ -294259,6 +294259,274 @@
       },
       "runtime_proof": "/root/C08ModsGetIncompatibilityProof",
       "rule": "Source-backed Mods.getIncompatibility(Seq) state from Mods.java."
+    },
+    "source_administration_get_admins_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_admins_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_infos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+          "rule": "The playerInfo.values() snapshot the frame read (Administration.java:296), supplied as an Array of PlayerInfo dicts, each carrying its admin flag.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_admins_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetAdminsProof",
+      "rule": "Source-backed Administration.getAdmins() state from Administration.java."
+    },
+    "source_administration_get_admins_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_admins_state",
+      "source_slice": "N2660",
+      "keys": {
+        "admins": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return result;",
+          "rule": "admins (Administration.java:300): the PlayerInfo dicts whose admin flag is true, in snapshot order.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_admins_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetAdminsProof",
+      "rule": "Source-backed Administration.getAdmins() state from Administration.java."
+    },
+    "source_administration_get_banned_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_banned_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_infos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+          "rule": "The playerInfo.values() snapshot the frame read (Administration.java:309), supplied as an Array of PlayerInfo dicts, each carrying its banned flag.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetBannedProof",
+      "rule": "Source-backed Administration.getBanned() state from Administration.java."
+    },
+    "source_administration_get_banned_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_banned_state",
+      "source_slice": "N2660",
+      "keys": {
+        "banned": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return result;",
+          "rule": "banned (Administration.java:313): the PlayerInfo dicts whose banned flag is true, in snapshot order.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetBannedProof",
+      "rule": "Source-backed Administration.getBanned() state from Administration.java."
+    },
+    "source_administration_find_by_name_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_find_by_name_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_infos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+          "rule": "The playerInfo.values() snapshot the frame read (Administration.java:402), supplied as an Array of PlayerInfo dicts, each carrying id, last_name, last_name_stripped, names and ips.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_name_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public ObjectSet<PlayerInfo> findByName(String name){",
+          "rule": "The name to find (Administration.java:399).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFindByNameProof",
+      "rule": "Source-backed Administration.findByName(String) state from Administration.java."
+    },
+    "source_administration_find_by_name_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_find_by_name_state",
+      "source_slice": "N2660",
+      "keys": {
+        "found": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return result;",
+          "rule": "found (Administration.java:408): the PlayerInfo dicts matching any of the five conditions, deduped by id, in snapshot order.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFindByNameProof",
+      "rule": "Source-backed Administration.findByName(String) state from Administration.java."
+    },
+    "source_administration_search_names_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_search_names_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_infos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+          "rule": "The playerInfo.values() snapshot the frame read (Administration.java:417), supplied as an Array of PlayerInfo dicts, each carrying names_lower and names_stripped_lower.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_search_names_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public ObjectSet<PlayerInfo> searchNames(String name){",
+          "rule": "The name substring to search (Administration.java:414).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_search_names_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationSearchNamesProof",
+      "rule": "Source-backed Administration.searchNames(String) state from Administration.java."
+    },
+    "source_administration_search_names_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_search_names_state",
+      "source_slice": "N2660",
+      "keys": {
+        "found": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return result;",
+          "rule": "found (Administration.java:421): the PlayerInfo dicts with any name matching either branch, deduped by id, in snapshot order.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_search_names_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationSearchNamesProof",
+      "rule": "Source-backed Administration.searchNames(String) state from Administration.java."
+    },
+    "source_administration_find_by_ips_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_find_by_ips_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_infos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+          "rule": "The playerInfo.values() snapshot the frame read (Administration.java:429), supplied as an Array of PlayerInfo dicts, each carrying its ips Array.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_ips_state"
+          ]
+        },
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public Seq<PlayerInfo> findByIPs(String ip){",
+          "rule": "The ip to find (Administration.java:426).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_ips_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFindByIPsProof",
+      "rule": "Source-backed Administration.findByIPs(String) state from Administration.java."
+    },
+    "source_administration_find_by_ips_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_find_by_ips_state",
+      "source_slice": "N2660",
+      "keys": {
+        "found": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return result;",
+          "rule": "found (Administration.java:434): the PlayerInfo dicts whose ips contain the ip, in snapshot order.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_ips_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFindByIPsProof",
+      "rule": "Source-backed Administration.findByIPs(String) state from Administration.java."
+    },
+    "source_administration_find_by_ip_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_find_by_ip_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_infos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+          "rule": "The playerInfo.values() snapshot the frame read (Administration.java:447), supplied as an Array of PlayerInfo dicts, each carrying its ips Array.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_ip_state"
+          ]
+        },
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public PlayerInfo findByIP(String ip){",
+          "rule": "The ip to find (Administration.java:446).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_ip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFindByIPProof",
+      "rule": "Source-backed Administration.findByIP(String) state from Administration.java."
+    },
+    "source_administration_find_by_ip_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_find_by_ip_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_info": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "                return info;",
+          "rule": "player_info (Administration.java:449): the first PlayerInfo dict whose ips contain the ip, or null when absent (Administration.java:451).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_ip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFindByIPProof",
+      "rule": "Source-backed Administration.findByIP(String) state from Administration.java."
     }
   },
   "version": 1

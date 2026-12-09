@@ -83,6 +83,46 @@ static func source_administration_is_strict_state(strict_value: bool) -> Diction
 static func source_administration_allows_custom_clients_state(allow_custom_clients_value: bool) -> Dictionary:
 	return {"allows_custom_clients": allow_custom_clients_value}
 
+# Administration.getAdmins() (Administration.java:294-301):
+#     public Seq<PlayerInfo> getAdmins(){
+#         Seq<PlayerInfo> result = new Seq<>();
+#         for(PlayerInfo info : playerInfo.values()){
+#             if(info.admin){
+#                 result.add(info);
+#             }
+#         }
+#         return result;
+#     }
+# The playerInfo.values() snapshot is precomputed by the frame
+# as player_infos, each entry carrying its admin flag; the GD
+# function only applies the select.
+static func source_administration_get_admins_state(player_infos: Array) -> Dictionary:
+	var admins: Array = []
+	for info in player_infos:
+		if info.get("admin", false):
+			admins.append(info)
+	return {"admins": admins}
+
+# Administration.getBanned() (Administration.java:307-314):
+#     public Seq<PlayerInfo> getBanned(){
+#         Seq<PlayerInfo> result = new Seq<>();
+#         for(PlayerInfo info : playerInfo.values()){
+#             if(info.banned){
+#                 result.add(info);
+#             }
+#         }
+#         return result;
+#     }
+# The playerInfo.values() snapshot is precomputed by the frame
+# as player_infos, each entry carrying its banned flag; the GD
+# function only applies the select.
+static func source_administration_get_banned_state(player_infos: Array) -> Dictionary:
+	var banned: Array = []
+	for info in player_infos:
+		if info.get("banned", false):
+			banned.append(info)
+	return {"banned": banned}
+
 # Administration.getBannedIPs() (Administration.java:320-322):
 #     public Seq<String> getBannedIPs(){
 #         return bannedIPs;
@@ -160,6 +200,97 @@ static func source_administration_is_name_banned_state(banned_names_size: int, a
 static func source_administration_is_admin_state(admin: bool, usid_matches: bool) -> Dictionary:
 	return {"is_admin": admin and usid_matches}
 
+# Administration.findByName(String) (Administration.java:399-410):
+#     public ObjectSet<PlayerInfo> findByName(String name){
+#         ObjectSet<PlayerInfo> result = new ObjectSet<>();
+#         for(PlayerInfo info : playerInfo.values()){
+#             if(info.lastName.equalsIgnoreCase(name) || info.names.contains(name, false)
+#             || Strings.stripColors(Strings.stripColors(info.lastName)).equals(name)
+#             || info.ips.contains(name, false) || info.id.equals(name)){
+#                 result.add(info);
+#             }
+#         }
+#         return result;
+#     }
+# Frame: each player_infos entry carries id, last_name,
+# last_name_stripped (Strings.stripColors applied twice,
+# precomputed), names and ips. GD applies the five-way
+# match; equalsIgnoreCase is to_lower() on both sides.
+# ObjectSet dedupes by id -- GD tracks seen ids.
+static func source_administration_find_by_name_state(player_infos: Array, name: String) -> Dictionary:
+	var found: Array = []
+	var seen: Dictionary = {}
+	var name_lower: String = name.to_lower()
+	for info in player_infos:
+		var info_id: String = str(info.get("id", ""))
+		if seen.has(info_id):
+			continue
+		var last_name: String = str(info.get("last_name", ""))
+		var names: Array = info.get("names", [])
+		var ips: Array = info.get("ips", [])
+		if last_name.to_lower() == name_lower or name in names or str(info.get("last_name_stripped", "")) == name or name in ips or info_id == name:
+			seen[info_id] = true
+			found.append(info)
+	return {"found": found}
+
+# Administration.searchNames(String) (Administration.java:414-423):
+#     public ObjectSet<PlayerInfo> searchNames(String name){
+#         ObjectSet<PlayerInfo> result = new ObjectSet<>();
+#         for(PlayerInfo info : playerInfo.values()){
+#             if(info.names.contains(n -> n.toLowerCase().contains(name.toLowerCase()) || Strings.stripColors(n).trim().toLowerCase().contains(name))){
+#                 result.add(info);
+#             }
+#         }
+#         return result;
+#     }
+# Frame: each player_infos entry carries names_lower (each
+# name lowercased, precomputed) and names_stripped_lower
+# (Strings.stripColors(n).trim().toLowerCase(), precomputed).
+# Note the second branch keeps the query as given -- GD does
+# NOT lowercase name there. ObjectSet dedupes by id.
+static func source_administration_search_names_state(player_infos: Array, name: String) -> Dictionary:
+	var found: Array = []
+	var seen: Dictionary = {}
+	var name_lower: String = name.to_lower()
+	for info in player_infos:
+		var info_id: String = str(info.get("id", ""))
+		if seen.has(info_id):
+			continue
+		var matched: bool = false
+		for n in info.get("names_lower", []):
+			if str(n).find(name_lower) != -1:
+				matched = true
+				break
+		if not matched:
+			for n in info.get("names_stripped_lower", []):
+				if str(n).find(name) != -1:
+					matched = true
+					break
+		if matched:
+			seen[info_id] = true
+			found.append(info)
+	return {"found": found}
+
+# Administration.findByIPs(String) (Administration.java:426-435):
+#     public Seq<PlayerInfo> findByIPs(String ip){
+#         Seq<PlayerInfo> result = new Seq<>();
+#         for(PlayerInfo info : playerInfo.values()){
+#             if(info.ips.contains(ip, false)){
+#                 result.add(info);
+#             }
+#         }
+#         return result;
+#     }
+# Frame: each player_infos entry carries its ips Array;
+# GD applies the contains check (exact, case-sensitive).
+static func source_administration_find_by_ips_state(player_infos: Array, ip: String) -> Dictionary:
+	var found: Array = []
+	for info in player_infos:
+		var ips: Array = info.get("ips", [])
+		if ip in ips:
+			found.append(info)
+	return {"found": found}
+
 # Administration.getInfoOptional(String) (Administration.java:442-444):
 #     public PlayerInfo getInfoOptional(String id){
 #         return playerInfo.get(id);
@@ -171,6 +302,26 @@ static func source_administration_is_admin_state(admin: bool, usid_matches: bool
 # side-effect).
 static func source_administration_get_info_optional_state(info_present: bool, info_id: String) -> Dictionary:
 	return {"info": info_id if info_present else null}
+
+# Administration.findByIP(String) (Administration.java:446-452):
+#     public PlayerInfo findByIP(String ip){
+#         for(PlayerInfo info : playerInfo.values()){
+#             if(info.ips.contains(ip, false)){
+#                 return info;
+#             }
+#         }
+#         return null;
+#     }
+# Frame: each player_infos entry carries its ips Array;
+# GD returns the first match, or null in the envelope
+# when absent (the N2653 Dictionary-envelope precedent
+# for nullable returns).
+static func source_administration_find_by_ip_state(player_infos: Array, ip: String) -> Dictionary:
+	for info in player_infos:
+		var ips: Array = info.get("ips", [])
+		if ip in ips:
+			return {"player_info": info}
+	return {"player_info": null}
 
 # Administration.getWhitelisted() (Administration.java:455-456):
 #     public Seq<PlayerInfo> getWhitelisted(){
