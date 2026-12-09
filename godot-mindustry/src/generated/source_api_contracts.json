@@ -100450,6 +100450,411 @@
       ],
       "runtime_proof": "/root/C08ModMetaToStringProof",
       "rule": "Source-backed Mods.ModMeta.toString() state from core/src/mindustry/mod/Mods.java."
+    },
+    "SourceGenerateFilterState.source_generate_input_tile_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.GenerateInput.tile(float, float)",
+      "params": [
+        {
+          "name": "buffer",
+          "type": "Array",
+          "schema": "source_generate_input_tile_input.buffer"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_generate_input_tile_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_generate_input_tile_input.height"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_generate_input_tile_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_generate_input_tile_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tile"
+      ],
+      "tests": [
+        "test_c08_generate_input_tile_registration",
+        "test_all_c08_generate_input_tile_input_evidence_is_exact",
+        "test_generate_input_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_tile"
+      ],
+      "runtime_proof": "/root/C08GenerateInputTileProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.tile(float, float) state from core/src/mindustry/maps/filters/GenerateFilter.java."
+    },
+    "SourceMapsState.source_sector_damage_cost_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "source_method": "SectorDamage.cost(Tile)",
+      "params": [
+        {
+          "name": "static_and_solid",
+          "type": "bool",
+          "schema": "source_sector_damage_cost_input.static_and_solid"
+        },
+        {
+          "name": "build_present",
+          "type": "bool",
+          "schema": "source_sector_damage_cost_input.build_present"
+        },
+        {
+          "name": "build_health",
+          "type": "float",
+          "schema": "source_sector_damage_cost_input.build_health"
+        },
+        {
+          "name": "build_block_size",
+          "type": "int",
+          "schema": "source_sector_damage_cost_input.build_block_size"
+        },
+        {
+          "name": "floor_is_liquid",
+          "type": "bool",
+          "schema": "source_sector_damage_cost_input.floor_is_liquid"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "cost"
+      ],
+      "tests": [
+        "test_c08_sector_damage_cost_registration",
+        "test_all_c08_sector_damage_cost_input_evidence_is_exact",
+        "test_sector_damage_cost_state",
+        "test_reference_graph_and_actual_c08_sector_damage_cost"
+      ],
+      "runtime_proof": "/root/C08SectorDamageCostProof",
+      "rule": "Source-backed SectorDamage.cost(Tile) state from core/src/mindustry/maps/SectorDamage.java."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.allowNumberedLaunch(Sector)",
+      "params": [
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.has_base"
+        },
+        {
+          "name": "is_attacked",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.is_attacked"
+        },
+        {
+          "name": "best_core_type_size",
+          "type": "int",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.best_core_type_size"
+        },
+        {
+          "name": "is_being_played",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.is_being_played"
+        },
+        {
+          "name": "any_default_team_core_size_ge_4",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.any_default_team_core_size_ge_4"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "allow_numbered_launch"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_allow_numbered_launch_registration",
+        "test_all_c08_serpulo_planet_generator_allow_numbered_launch_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_numbered_launch_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_numbered_launch"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.allowNumberedLaunch(Sector) state from core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_get_all_ores_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "source_method": "Item.getAllOres()",
+      "params": [
+        {
+          "name": "blocks",
+          "type": "Array",
+          "schema": "source_item_get_all_ores_input.blocks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ores"
+      ],
+      "tests": [
+        "test_c08_item_get_all_ores_registration",
+        "test_all_c08_item_get_all_ores_input_evidence_is_exact",
+        "test_item_get_all_ores_state",
+        "test_reference_graph_and_actual_c08_item_get_all_ores"
+      ],
+      "runtime_proof": "/root/C08ItemGetAllOresProof",
+      "rule": "Source-backed Item.getAllOres() state from core/src/mindustry/type/Item.java."
+    },
+    "SourceDataAssetState.source_content_asset_hash_data_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "source_method": "ContentAsset.hashData()",
+      "params": [
+        {
+          "name": "type_name",
+          "type": "String",
+          "schema": "source_content_asset_hash_data_input.type_name"
+        },
+        {
+          "name": "data",
+          "type": "String",
+          "schema": "source_content_asset_hash_data_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "hash"
+      ],
+      "tests": [
+        "test_c08_content_asset_hash_data_registration",
+        "test_all_c08_content_asset_hash_data_input_evidence_is_exact",
+        "test_content_asset_hash_data_state",
+        "test_reference_graph_and_actual_c08_content_asset_hash_data"
+      ],
+      "runtime_proof": "/root/C08ContentAssetHashDataProof",
+      "rule": "Source-backed ContentAsset.hashData() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "source_method": "Liquid.getAnimationFrame()",
+      "params": [
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_liquid_get_animation_frame_input.time"
+        },
+        {
+          "name": "gas",
+          "type": "bool",
+          "schema": "source_liquid_get_animation_frame_input.gas"
+        },
+        {
+          "name": "scale_gas",
+          "type": "float",
+          "schema": "source_liquid_get_animation_frame_input.scale_gas"
+        },
+        {
+          "name": "scale_liquid",
+          "type": "float",
+          "schema": "source_liquid_get_animation_frame_input.scale_liquid"
+        },
+        {
+          "name": "frames",
+          "type": "int",
+          "schema": "source_liquid_get_animation_frame_input.frames"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_liquid_get_animation_frame_input.id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "frame"
+      ],
+      "tests": [
+        "test_c08_liquid_get_animation_frame_registration",
+        "test_all_c08_liquid_get_animation_frame_input_evidence_is_exact",
+        "test_liquid_get_animation_frame_state",
+        "test_reference_graph_and_actual_c08_liquid_get_animation_frame"
+      ],
+      "runtime_proof": "/root/C08LiquidGetAnimationFrameProof",
+      "rule": "Source-backed Liquid.getAnimationFrame() state from core/src/mindustry/type/Liquid.java."
+    },
+    "SourceGenerateFilterState.source_generate_input_tile_state; SourceMapsState.source_sector_damage_cost_state; SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state; SourceContentRegistryRuntimeState.source_item_get_all_ores_state; SourceDataAssetState.source_content_asset_hash_data_state; SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state": {
+      "status": "active",
+      "source_slice": "N2645",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java; core/src/mindustry/maps/SectorDamage.java; core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java; core/src/mindustry/type/Item.java; core/src/mindustry/mod/data/ContentAsset.java; core/src/mindustry/type/Liquid.java",
+      "source_method": "GenerateFilter.GenerateInput.tile(float, float); SectorDamage.cost(Tile); SerpuloPlanetGenerator.allowNumberedLaunch(Sector); Item.getAllOres(); ContentAsset.hashData(); Liquid.getAnimationFrame()",
+      "params": [
+        {
+          "name": "buffer",
+          "type": "Array",
+          "schema": "source_generate_input_tile_input.buffer"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_generate_input_tile_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_generate_input_tile_input.height"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_generate_input_tile_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_generate_input_tile_input.y"
+        },
+        {
+          "name": "static_and_solid",
+          "type": "bool",
+          "schema": "source_sector_damage_cost_input.static_and_solid"
+        },
+        {
+          "name": "build_present",
+          "type": "bool",
+          "schema": "source_sector_damage_cost_input.build_present"
+        },
+        {
+          "name": "build_health",
+          "type": "float",
+          "schema": "source_sector_damage_cost_input.build_health"
+        },
+        {
+          "name": "build_block_size",
+          "type": "int",
+          "schema": "source_sector_damage_cost_input.build_block_size"
+        },
+        {
+          "name": "floor_is_liquid",
+          "type": "bool",
+          "schema": "source_sector_damage_cost_input.floor_is_liquid"
+        },
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.has_base"
+        },
+        {
+          "name": "is_attacked",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.is_attacked"
+        },
+        {
+          "name": "best_core_type_size",
+          "type": "int",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.best_core_type_size"
+        },
+        {
+          "name": "is_being_played",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.is_being_played"
+        },
+        {
+          "name": "any_default_team_core_size_ge_4",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_allow_numbered_launch_input.any_default_team_core_size_ge_4"
+        },
+        {
+          "name": "blocks",
+          "type": "Array",
+          "schema": "source_item_get_all_ores_input.blocks"
+        },
+        {
+          "name": "type_name",
+          "type": "String",
+          "schema": "source_content_asset_hash_data_input.type_name"
+        },
+        {
+          "name": "data",
+          "type": "String",
+          "schema": "source_content_asset_hash_data_input.data"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_liquid_get_animation_frame_input.time"
+        },
+        {
+          "name": "gas",
+          "type": "bool",
+          "schema": "source_liquid_get_animation_frame_input.gas"
+        },
+        {
+          "name": "scale_gas",
+          "type": "float",
+          "schema": "source_liquid_get_animation_frame_input.scale_gas"
+        },
+        {
+          "name": "scale_liquid",
+          "type": "float",
+          "schema": "source_liquid_get_animation_frame_input.scale_liquid"
+        },
+        {
+          "name": "frames",
+          "type": "int",
+          "schema": "source_liquid_get_animation_frame_input.frames"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_liquid_get_animation_frame_input.id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tile",
+        "cost",
+        "allow_numbered_launch",
+        "ores",
+        "hash",
+        "frame"
+      ],
+      "tests": [
+        "test_c08_generate_input_tile_registration",
+        "test_all_c08_generate_input_tile_input_evidence_is_exact",
+        "test_generate_input_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_tile",
+        "test_c08_sector_damage_cost_registration",
+        "test_all_c08_sector_damage_cost_input_evidence_is_exact",
+        "test_sector_damage_cost_state",
+        "test_reference_graph_and_actual_c08_sector_damage_cost",
+        "test_c08_serpulo_planet_generator_allow_numbered_launch_registration",
+        "test_all_c08_serpulo_planet_generator_allow_numbered_launch_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_numbered_launch_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_numbered_launch",
+        "test_c08_item_get_all_ores_registration",
+        "test_all_c08_item_get_all_ores_input_evidence_is_exact",
+        "test_item_get_all_ores_state",
+        "test_reference_graph_and_actual_c08_item_get_all_ores",
+        "test_c08_content_asset_hash_data_registration",
+        "test_all_c08_content_asset_hash_data_input_evidence_is_exact",
+        "test_content_asset_hash_data_state",
+        "test_reference_graph_and_actual_c08_content_asset_hash_data",
+        "test_c08_liquid_get_animation_frame_registration",
+        "test_all_c08_liquid_get_animation_frame_input_evidence_is_exact",
+        "test_liquid_get_animation_frame_state",
+        "test_reference_graph_and_actual_c08_liquid_get_animation_frame"
+      ],
+      "runtime_proof": "/root/C08GenerateInputTileProof; /root/C08SectorDamageCostProof; /root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof; /root/C08ItemGetAllOresProof; /root/C08ContentAssetHashDataProof; /root/C08LiquidGetAnimationFrameProof",
+      "rule": "Source-backed N2645 mixed singles x6 bundle (C8-29 SLOT-B12, Tier B): GenerateFilter.GenerateInput.tile(float, float), SectorDamage.cost(Tile), SerpuloPlanetGenerator.allowNumberedLaunch(Sector), Item.getAllOres(), ContentAsset.hashData(), Liquid.getAnimationFrame()."
     }
   },
   "policy": {

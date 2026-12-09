@@ -131,6 +131,18 @@ static func source_erekir_planet_generator_get_size_scl_state() -> Dictionary:
 static func source_serpulo_planet_generator_is_emissive_state() -> Dictionary:
 	return {"is_emissive": true}
 
+# SerpuloPlanetGenerator.allowNumberedLaunch(Sector) (N2645, SerpuloPlanetGenerator.java:91-92):
+#     public boolean allowNumberedLaunch(Sector s){
+#         return s.hasBase() && !s.isAttacked() && (s.info.bestCoreType.size >= 4 || s.isBeingPlayed() && state.rules.defaultTeam.cores().contains(b -> b.block.size >= 4));
+#     }
+# Frame: five precomputed inputs keep the Java && / || structure and
+# precedence (&& before ||); the live cores() lookup becomes the
+# any_default_team_core_size_ge_4 bool. Callee of A11.5 (allowLanding).
+# Third of the six N2645 bundled methods, after isEmissive (Java 87) and
+# before allowLanding (Java 96).
+static func source_serpulo_planet_generator_allow_numbered_launch_state(has_base: bool, is_attacked: bool, best_core_type_size: int, is_being_played: bool, any_default_team_core_size_ge_4: bool) -> Dictionary:
+	return {"allow_numbered_launch": has_base and not is_attacked and (best_core_type_size >= 4 or (is_being_played and any_default_team_core_size_ge_4))}
+
 # SerpuloPlanetGenerator.allowLanding(Sector) (N2629, SerpuloPlanetGenerator.java:96-97):
 #     public boolean allowLanding(Sector sector){
 #         return sector.planet.allowLaunchToNumbered && (sector.hasBase() || sector.near().contains(this::allowNumberedLaunch));

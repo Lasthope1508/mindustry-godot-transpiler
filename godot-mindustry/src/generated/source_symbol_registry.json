@@ -217050,6 +217050,486 @@
         "test_reference_graph_and_actual_c08_mod_meta_to_string"
       ],
       "runtime_proof": "/root/C08ModMetaToStringProof"
+    },
+    "source_generate_input_tile_input.buffer": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_tile_state",
+      "godot_symbol": "source_generate_input_tile_input.buffer",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.tile(float, float)",
+      "java_expr": "        TileProvider buffer;",
+      "rule": "The generation buffer (GenerateFilter.java:154), modeled as a flat row-major Array of tile ids.",
+      "tests": [
+        "test_c08_generate_input_tile_registration",
+        "test_all_c08_generate_input_tile_input_evidence_is_exact",
+        "test_generate_input_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_tile"
+      ],
+      "runtime_proof": "/root/C08GenerateInputTileProof"
+    },
+    "source_generate_input_tile_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_tile_state",
+      "godot_symbol": "source_generate_input_tile_input.width",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.tile(float, float)",
+      "java_expr": "        public int x, y, width, height;",
+      "rule": "The input width (GenerateFilter.java:148).",
+      "tests": [
+        "test_c08_generate_input_tile_registration",
+        "test_all_c08_generate_input_tile_input_evidence_is_exact",
+        "test_generate_input_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_tile"
+      ],
+      "runtime_proof": "/root/C08GenerateInputTileProof"
+    },
+    "source_generate_input_tile_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_tile_state",
+      "godot_symbol": "source_generate_input_tile_input.height",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.tile(float, float)",
+      "java_expr": "        public int x, y, width, height;",
+      "rule": "The input height (GenerateFilter.java:148).",
+      "tests": [
+        "test_c08_generate_input_tile_registration",
+        "test_all_c08_generate_input_tile_input_evidence_is_exact",
+        "test_generate_input_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_tile"
+      ],
+      "runtime_proof": "/root/C08GenerateInputTileProof"
+    },
+    "source_generate_input_tile_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_tile_state",
+      "godot_symbol": "source_generate_input_tile_input.x",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.tile(float, float)",
+      "java_expr": "            return buffer.get(Mathf.clamp((int)x, 0, width - 1), Mathf.clamp((int)y, 0, height - 1));",
+      "rule": "The x coordinate (GenerateFilter.java:176).",
+      "tests": [
+        "test_c08_generate_input_tile_registration",
+        "test_all_c08_generate_input_tile_input_evidence_is_exact",
+        "test_generate_input_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_tile"
+      ],
+      "runtime_proof": "/root/C08GenerateInputTileProof"
+    },
+    "source_generate_input_tile_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_tile_state",
+      "godot_symbol": "source_generate_input_tile_input.y",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.tile(float, float)",
+      "java_expr": "            return buffer.get(Mathf.clamp((int)x, 0, width - 1), Mathf.clamp((int)y, 0, height - 1));",
+      "rule": "The y coordinate (GenerateFilter.java:176).",
+      "tests": [
+        "test_c08_generate_input_tile_registration",
+        "test_all_c08_generate_input_tile_input_evidence_is_exact",
+        "test_generate_input_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_tile"
+      ],
+      "runtime_proof": "/root/C08GenerateInputTileProof"
+    },
+    "source_generate_input_tile_result.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_tile_state",
+      "godot_symbol": "source_generate_input_tile_result.tile",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.tile(float, float)",
+      "java_expr": "            return buffer.get(Mathf.clamp((int)x, 0, width - 1), Mathf.clamp((int)y, 0, height - 1));",
+      "rule": "The tile id at the clamped coordinate (GenerateFilter.java:176).",
+      "tests": [
+        "test_c08_generate_input_tile_registration",
+        "test_all_c08_generate_input_tile_input_evidence_is_exact",
+        "test_generate_input_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_tile"
+      ],
+      "runtime_proof": "/root/C08GenerateInputTileProof"
+    },
+    "source_sector_damage_cost_input.static_and_solid": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_cost_state",
+      "godot_symbol": "source_sector_damage_cost_input.static_and_solid",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.cost(Tile)",
+      "java_expr": "            (tile.block().isStatic() && tile.solid() ? 200f : 0f) +",
+      "rule": "Whether the tile block is static and the tile is solid (SectorDamage.java:162).",
+      "tests": [
+        "test_c08_sector_damage_cost_registration",
+        "test_all_c08_sector_damage_cost_input_evidence_is_exact",
+        "test_sector_damage_cost_state",
+        "test_reference_graph_and_actual_c08_sector_damage_cost"
+      ],
+      "runtime_proof": "/root/C08SectorDamageCostProof"
+    },
+    "source_sector_damage_cost_input.build_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_cost_state",
+      "godot_symbol": "source_sector_damage_cost_input.build_present",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.cost(Tile)",
+      "java_expr": "            (tile.build != null ? tile.build.health / (tile.build.block.size * tile.build.block.size) / 20f : 0f) +",
+      "rule": "Whether the tile has a build (SectorDamage.java:163).",
+      "tests": [
+        "test_c08_sector_damage_cost_registration",
+        "test_all_c08_sector_damage_cost_input_evidence_is_exact",
+        "test_sector_damage_cost_state",
+        "test_reference_graph_and_actual_c08_sector_damage_cost"
+      ],
+      "runtime_proof": "/root/C08SectorDamageCostProof"
+    },
+    "source_sector_damage_cost_input.build_health": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_cost_state",
+      "godot_symbol": "source_sector_damage_cost_input.build_health",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.cost(Tile)",
+      "java_expr": "            (tile.build != null ? tile.build.health / (tile.build.block.size * tile.build.block.size) / 20f : 0f) +",
+      "rule": "The build health, when a build is present (SectorDamage.java:163).",
+      "tests": [
+        "test_c08_sector_damage_cost_registration",
+        "test_all_c08_sector_damage_cost_input_evidence_is_exact",
+        "test_sector_damage_cost_state",
+        "test_reference_graph_and_actual_c08_sector_damage_cost"
+      ],
+      "runtime_proof": "/root/C08SectorDamageCostProof"
+    },
+    "source_sector_damage_cost_input.build_block_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_cost_state",
+      "godot_symbol": "source_sector_damage_cost_input.build_block_size",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.cost(Tile)",
+      "java_expr": "            (tile.build != null ? tile.build.health / (tile.build.block.size * tile.build.block.size) / 20f : 0f) +",
+      "rule": "The build block size, when a build is present (SectorDamage.java:163).",
+      "tests": [
+        "test_c08_sector_damage_cost_registration",
+        "test_all_c08_sector_damage_cost_input_evidence_is_exact",
+        "test_sector_damage_cost_state",
+        "test_reference_graph_and_actual_c08_sector_damage_cost"
+      ],
+      "runtime_proof": "/root/C08SectorDamageCostProof"
+    },
+    "source_sector_damage_cost_input.floor_is_liquid": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_cost_state",
+      "godot_symbol": "source_sector_damage_cost_input.floor_is_liquid",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.cost(Tile)",
+      "java_expr": "            (tile.floor().isLiquid ? 10f : 0f);",
+      "rule": "Whether the tile floor is a liquid (SectorDamage.java:164).",
+      "tests": [
+        "test_c08_sector_damage_cost_registration",
+        "test_all_c08_sector_damage_cost_input_evidence_is_exact",
+        "test_sector_damage_cost_state",
+        "test_reference_graph_and_actual_c08_sector_damage_cost"
+      ],
+      "runtime_proof": "/root/C08SectorDamageCostProof"
+    },
+    "source_sector_damage_cost_result.cost": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_cost_state",
+      "godot_symbol": "source_sector_damage_cost_result.cost",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.cost(Tile)",
+      "java_expr": "        return 1f +",
+      "rule": "The sector-damage cost (SectorDamage.java:161-164).",
+      "tests": [
+        "test_c08_sector_damage_cost_registration",
+        "test_all_c08_sector_damage_cost_input_evidence_is_exact",
+        "test_sector_damage_cost_state",
+        "test_reference_graph_and_actual_c08_sector_damage_cost"
+      ],
+      "runtime_proof": "/root/C08SectorDamageCostProof"
+    },
+    "source_serpulo_planet_generator_allow_numbered_launch_input.has_base": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state",
+      "godot_symbol": "source_serpulo_planet_generator_allow_numbered_launch_input.has_base",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.allowNumberedLaunch(Sector)",
+      "java_expr": "s.hasBase()",
+      "rule": "Whether the sector has a base (SerpuloPlanetGenerator.java:92).",
+      "tests": [
+        "test_c08_serpulo_planet_generator_allow_numbered_launch_registration",
+        "test_all_c08_serpulo_planet_generator_allow_numbered_launch_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_numbered_launch_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_numbered_launch"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof"
+    },
+    "source_serpulo_planet_generator_allow_numbered_launch_input.is_attacked": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state",
+      "godot_symbol": "source_serpulo_planet_generator_allow_numbered_launch_input.is_attacked",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.allowNumberedLaunch(Sector)",
+      "java_expr": "!s.isAttacked()",
+      "rule": "Whether the sector is attacked (SerpuloPlanetGenerator.java:92).",
+      "tests": [
+        "test_c08_serpulo_planet_generator_allow_numbered_launch_registration",
+        "test_all_c08_serpulo_planet_generator_allow_numbered_launch_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_numbered_launch_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_numbered_launch"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof"
+    },
+    "source_serpulo_planet_generator_allow_numbered_launch_input.best_core_type_size": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state",
+      "godot_symbol": "source_serpulo_planet_generator_allow_numbered_launch_input.best_core_type_size",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.allowNumberedLaunch(Sector)",
+      "java_expr": "s.info.bestCoreType.size >= 4",
+      "rule": "The best core type size (SerpuloPlanetGenerator.java:92).",
+      "tests": [
+        "test_c08_serpulo_planet_generator_allow_numbered_launch_registration",
+        "test_all_c08_serpulo_planet_generator_allow_numbered_launch_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_numbered_launch_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_numbered_launch"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof"
+    },
+    "source_serpulo_planet_generator_allow_numbered_launch_input.is_being_played": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state",
+      "godot_symbol": "source_serpulo_planet_generator_allow_numbered_launch_input.is_being_played",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.allowNumberedLaunch(Sector)",
+      "java_expr": "s.isBeingPlayed()",
+      "rule": "Whether the sector is being played (SerpuloPlanetGenerator.java:92).",
+      "tests": [
+        "test_c08_serpulo_planet_generator_allow_numbered_launch_registration",
+        "test_all_c08_serpulo_planet_generator_allow_numbered_launch_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_numbered_launch_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_numbered_launch"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof"
+    },
+    "source_serpulo_planet_generator_allow_numbered_launch_input.any_default_team_core_size_ge_4": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state",
+      "godot_symbol": "source_serpulo_planet_generator_allow_numbered_launch_input.any_default_team_core_size_ge_4",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.allowNumberedLaunch(Sector)",
+      "java_expr": "state.rules.defaultTeam.cores().contains(b -> b.block.size >= 4)",
+      "rule": "Whether any default-team core block has size >= 4 (SerpuloPlanetGenerator.java:92).",
+      "tests": [
+        "test_c08_serpulo_planet_generator_allow_numbered_launch_registration",
+        "test_all_c08_serpulo_planet_generator_allow_numbered_launch_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_numbered_launch_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_numbered_launch"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof"
+    },
+    "source_serpulo_planet_generator_allow_numbered_launch_result.allow_numbered_launch": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state",
+      "godot_symbol": "source_serpulo_planet_generator_allow_numbered_launch_result.allow_numbered_launch",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.allowNumberedLaunch(Sector)",
+      "java_expr": "        return s.hasBase() && !s.isAttacked() && (s.info.bestCoreType.size >= 4 || s.isBeingPlayed() && state.rules.defaultTeam.cores().contains(b -> b.block.size >= 4));",
+      "rule": "Whether the sector allows a numbered launch (SerpuloPlanetGenerator.java:92).",
+      "tests": [
+        "test_c08_serpulo_planet_generator_allow_numbered_launch_registration",
+        "test_all_c08_serpulo_planet_generator_allow_numbered_launch_input_evidence_is_exact",
+        "test_serpulo_planet_generator_allow_numbered_launch_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_allow_numbered_launch"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof"
+    },
+    "source_item_get_all_ores_input.blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_get_all_ores_state",
+      "godot_symbol": "source_item_get_all_ores_input.blocks",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.getAllOres()",
+      "java_expr": "        return content.blocks().select(b -> b instanceof OreBlock).map(b -> b.itemDrop);",
+      "rule": "The block list, precomputed as {is_ore: bool, item_drop: String} dicts (Item.java:163).",
+      "tests": [
+        "test_c08_item_get_all_ores_registration",
+        "test_all_c08_item_get_all_ores_input_evidence_is_exact",
+        "test_item_get_all_ores_state",
+        "test_reference_graph_and_actual_c08_item_get_all_ores"
+      ],
+      "runtime_proof": "/root/C08ItemGetAllOresProof"
+    },
+    "source_item_get_all_ores_result.ores": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_get_all_ores_state",
+      "godot_symbol": "source_item_get_all_ores_result.ores",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.getAllOres()",
+      "java_expr": "        return content.blocks().select(b -> b instanceof OreBlock).map(b -> b.itemDrop);",
+      "rule": "The itemDrop of every OreBlock, in content.blocks() order (Item.java:163).",
+      "tests": [
+        "test_c08_item_get_all_ores_registration",
+        "test_all_c08_item_get_all_ores_input_evidence_is_exact",
+        "test_item_get_all_ores_state",
+        "test_reference_graph_and_actual_c08_item_get_all_ores"
+      ],
+      "runtime_proof": "/root/C08ItemGetAllOresProof"
+    },
+    "source_content_asset_hash_data_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_hash_data_state",
+      "godot_symbol": "source_content_asset_hash_data_input.type_name",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.hashData()",
+      "java_expr": "type.name() + \"_\"",
+      "rule": "The content type name (ContentAsset.java:36).",
+      "tests": [
+        "test_c08_content_asset_hash_data_registration",
+        "test_all_c08_content_asset_hash_data_input_evidence_is_exact",
+        "test_content_asset_hash_data_state",
+        "test_reference_graph_and_actual_c08_content_asset_hash_data"
+      ],
+      "runtime_proof": "/root/C08ContentAssetHashDataProof"
+    },
+    "source_content_asset_hash_data_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_hash_data_state",
+      "godot_symbol": "source_content_asset_hash_data_input.data",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.hashData()",
+      "java_expr": "Strings.sha256(data)",
+      "rule": "The asset data string, hashed as UTF-8 bytes (ContentAsset.java:36).",
+      "tests": [
+        "test_c08_content_asset_hash_data_registration",
+        "test_all_c08_content_asset_hash_data_input_evidence_is_exact",
+        "test_content_asset_hash_data_state",
+        "test_reference_graph_and_actual_c08_content_asset_hash_data"
+      ],
+      "runtime_proof": "/root/C08ContentAssetHashDataProof"
+    },
+    "source_content_asset_hash_data_result.hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_hash_data_state",
+      "godot_symbol": "source_content_asset_hash_data_result.hash",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.hashData()",
+      "java_expr": "        return type.name() + \"_\" + DataAssetCache.encodeHash(Strings.sha256(data));",
+      "rule": "The type name plus \"_\" plus the base32-encoded SHA-256 of the data (ContentAsset.java:36).",
+      "tests": [
+        "test_c08_content_asset_hash_data_registration",
+        "test_all_c08_content_asset_hash_data_input_evidence_is_exact",
+        "test_content_asset_hash_data_state",
+        "test_reference_graph_and_actual_c08_content_asset_hash_data"
+      ],
+      "runtime_proof": "/root/C08ContentAssetHashDataProof"
+    },
+    "source_liquid_get_animation_frame_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state",
+      "godot_symbol": "source_liquid_get_animation_frame_input.time",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.getAnimationFrame()",
+      "java_expr": "Time.time",
+      "rule": "The precomputed Time.time value (Liquid.java:107).",
+      "tests": [
+        "test_c08_liquid_get_animation_frame_registration",
+        "test_all_c08_liquid_get_animation_frame_input_evidence_is_exact",
+        "test_liquid_get_animation_frame_state",
+        "test_reference_graph_and_actual_c08_liquid_get_animation_frame"
+      ],
+      "runtime_proof": "/root/C08LiquidGetAnimationFrameProof"
+    },
+    "source_liquid_get_animation_frame_input.gas": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state",
+      "godot_symbol": "source_liquid_get_animation_frame_input.gas",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.getAnimationFrame()",
+      "java_expr": "gas ? animationScaleGas : animationScaleLiquid",
+      "rule": "Whether the liquid is a gas (Liquid.java:107).",
+      "tests": [
+        "test_c08_liquid_get_animation_frame_registration",
+        "test_all_c08_liquid_get_animation_frame_input_evidence_is_exact",
+        "test_liquid_get_animation_frame_state",
+        "test_reference_graph_and_actual_c08_liquid_get_animation_frame"
+      ],
+      "runtime_proof": "/root/C08LiquidGetAnimationFrameProof"
+    },
+    "source_liquid_get_animation_frame_input.scale_gas": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state",
+      "godot_symbol": "source_liquid_get_animation_frame_input.scale_gas",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.getAnimationFrame()",
+      "java_expr": "gas ? animationScaleGas : animationScaleLiquid",
+      "rule": "The gas animation scale (Liquid.java:23, animationScaleGas).",
+      "tests": [
+        "test_c08_liquid_get_animation_frame_registration",
+        "test_all_c08_liquid_get_animation_frame_input_evidence_is_exact",
+        "test_liquid_get_animation_frame_state",
+        "test_reference_graph_and_actual_c08_liquid_get_animation_frame"
+      ],
+      "runtime_proof": "/root/C08LiquidGetAnimationFrameProof"
+    },
+    "source_liquid_get_animation_frame_input.scale_liquid": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state",
+      "godot_symbol": "source_liquid_get_animation_frame_input.scale_liquid",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.getAnimationFrame()",
+      "java_expr": "gas ? animationScaleGas : animationScaleLiquid",
+      "rule": "The liquid animation scale (Liquid.java:23, animationScaleLiquid).",
+      "tests": [
+        "test_c08_liquid_get_animation_frame_registration",
+        "test_all_c08_liquid_get_animation_frame_input_evidence_is_exact",
+        "test_liquid_get_animation_frame_state",
+        "test_reference_graph_and_actual_c08_liquid_get_animation_frame"
+      ],
+      "runtime_proof": "/root/C08LiquidGetAnimationFrameProof"
+    },
+    "source_liquid_get_animation_frame_input.frames": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state",
+      "godot_symbol": "source_liquid_get_animation_frame_input.frames",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.getAnimationFrame()",
+      "java_expr": "animationFrames",
+      "rule": "The animation frame count (Liquid.java:22, animationFrames = 50).",
+      "tests": [
+        "test_c08_liquid_get_animation_frame_registration",
+        "test_all_c08_liquid_get_animation_frame_input_evidence_is_exact",
+        "test_liquid_get_animation_frame_state",
+        "test_reference_graph_and_actual_c08_liquid_get_animation_frame"
+      ],
+      "runtime_proof": "/root/C08LiquidGetAnimationFrameProof"
+    },
+    "source_liquid_get_animation_frame_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state",
+      "godot_symbol": "source_liquid_get_animation_frame_input.id",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.getAnimationFrame()",
+      "java_expr": "id*5",
+      "rule": "The content id (Liquid.java:107).",
+      "tests": [
+        "test_c08_liquid_get_animation_frame_registration",
+        "test_all_c08_liquid_get_animation_frame_input_evidence_is_exact",
+        "test_liquid_get_animation_frame_state",
+        "test_reference_graph_and_actual_c08_liquid_get_animation_frame"
+      ],
+      "runtime_proof": "/root/C08LiquidGetAnimationFrameProof"
+    },
+    "source_liquid_get_animation_frame_result.frame": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state",
+      "godot_symbol": "source_liquid_get_animation_frame_result.frame",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.getAnimationFrame()",
+      "java_expr": "        return (int)(Time.time / (gas ? animationScaleGas : animationScaleLiquid) * animationFrames + id*5) % animationFrames;",
+      "rule": "The animation frame (Liquid.java:107).",
+      "tests": [
+        "test_c08_liquid_get_animation_frame_registration",
+        "test_all_c08_liquid_get_animation_frame_input_evidence_is_exact",
+        "test_liquid_get_animation_frame_state",
+        "test_reference_graph_and_actual_c08_liquid_get_animation_frame"
+      ],
+      "runtime_proof": "/root/C08LiquidGetAnimationFrameProof"
     }
   },
   "version": 1

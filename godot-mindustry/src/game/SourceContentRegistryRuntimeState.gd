@@ -352,6 +352,19 @@ static func source_item_is_hidden_state(hidden: bool) -> Dictionary:
 static func source_liquid_is_hidden_state(hidden: bool) -> Dictionary:
 	return {"is_hidden": hidden}
 
+# Liquid.getAnimationFrame() (N2645, Liquid.java:106-107):
+#     public int getAnimationFrame(){
+#         return (int)(Time.time / (gas ? animationScaleGas : animationScaleLiquid) * animationFrames + id*5) % animationFrames;
+#     }
+# Frame: Time.time arrives precomputed (pure arithmetic on the given time --
+# GD never reads a live clock); (int) truncates toward zero BEFORE the %
+# (Java and GD int() agree, and int % int keeps the dividend sign on both
+# sides); no clamping, so a negative time can yield a negative frame.
+# Sixth of the six N2645 bundled methods, after isHidden (Java 102) and
+# before toString (Java 184) in the Liquid family.
+static func source_liquid_get_animation_frame_state(time: float, gas: bool, scale_gas: float, scale_liquid: float, frames: int, id: int) -> Dictionary:
+	return {"frame": int(time / (scale_gas if gas else scale_liquid) * frames + id * 5) % frames}
+
 # StatusEffect.isHidden() (N2583, StatusEffect.java:93-95):
 #     @Override
 #     public boolean isHidden(){
@@ -587,6 +600,22 @@ static func source_content_to_string_state(content_type_name: String, id: int) -
 # isHidden() (N2583, same file).
 static func source_item_to_string_state(localized_name: String) -> Dictionary:
 	return {"to_string": localized_name}
+
+# Item.getAllOres() (N2645, Item.java:162-163):
+#     public static Seq<Item> getAllOres(){
+#         return content.blocks().select(b -> b instanceof OreBlock).map(b -> b.itemDrop);
+#     }
+# Frame: the block list arrives precomputed as {is_ore: bool, item_drop: String}
+# dicts; GD does the select+map for real (Vars.content READ is a lookup --
+# Tier B per C8-27 section 0.2). Fourth of the six N2645 bundled methods,
+# after toString (Java 114) in the Item family, before the Liquid toString
+# that follows it.
+static func source_item_get_all_ores_state(blocks: Array) -> Dictionary:
+	var ores: Array = []
+	for b in blocks:
+		if b["is_ore"]:
+			ores.append(b["item_drop"])
+	return {"ores": ores}
 
 # Liquid.toString() (N2584, Liquid.java:184-186):
 #     public String toString(){

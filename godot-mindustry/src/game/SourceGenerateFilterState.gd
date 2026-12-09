@@ -475,3 +475,16 @@ static func source_terrain_filter_options_state(scl: float, magnitude: float, th
 		{"kind": "block", "name": "floor", "value": floor_name, "filter": "floorsOptional"},
 		{"kind": "block", "name": "wall", "value": wall_name, "filter": "wallsOnly"},
 	]}
+
+# GenerateFilter.GenerateInput.tile(float, float) (N2645, GenerateFilter.java:175-176):
+#         Tile tile(float x, float y){
+#             return buffer.get(Mathf.clamp((int)x, 0, width - 1), Mathf.clamp((int)y, 0, height - 1));
+#         }
+# Frame: buffer is the generation buffer (local generator data, NOT the live
+# world -- the C8-27 section 0.1 tier rule); tiles arrive as ids in a flat
+# row-major Array, so GD indexes buffer[y * width + x]. (int)x is a Java
+# truncate-toward-zero cast and GD int() truncates the same way; negative
+# coords clamp to 0 AFTER the cast. First of the six N2645 bundled methods,
+# after the B9/B10 options() family.
+static func source_generate_input_tile_state(buffer: Array, width: int, height: int, x: float, y: float) -> Dictionary:
+	return {"tile": buffer[clampi(int(y), 0, height - 1) * width + clampi(int(x), 0, width - 1)]}

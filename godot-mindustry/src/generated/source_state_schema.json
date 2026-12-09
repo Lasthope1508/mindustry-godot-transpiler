@@ -289435,6 +289435,414 @@
       },
       "runtime_proof": "/root/C08ModMetaToStringProof",
       "rule": "Source-backed Mods.ModMeta.toString() state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_generate_input_tile_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_input_tile_state",
+      "source_slice": "N2645",
+      "keys": {
+        "buffer": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        TileProvider buffer;",
+          "rule": "The generation buffer (GenerateFilter.java:154), modeled as a flat row-major Array of tile ids.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_tile_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input width (GenerateFilter.java:148).",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_tile_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input height (GenerateFilter.java:148).",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_tile_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            return buffer.get(Mathf.clamp((int)x, 0, width - 1), Mathf.clamp((int)y, 0, height - 1));",
+          "rule": "The x coordinate (GenerateFilter.java:176).",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_tile_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            return buffer.get(Mathf.clamp((int)x, 0, width - 1), Mathf.clamp((int)y, 0, height - 1));",
+          "rule": "The y coordinate (GenerateFilter.java:176).",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateInputTileProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.tile(float, float) state from core/src/mindustry/maps/filters/GenerateFilter.java."
+    },
+    "source_generate_input_tile_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_input_tile_state",
+      "source_slice": "N2645",
+      "keys": {
+        "tile": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            return buffer.get(Mathf.clamp((int)x, 0, width - 1), Mathf.clamp((int)y, 0, height - 1));",
+          "rule": "The tile id at the clamped coordinate (GenerateFilter.java:176).",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateInputTileProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.tile(float, float) state from core/src/mindustry/maps/filters/GenerateFilter.java."
+    },
+    "source_sector_damage_cost_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_damage_cost_state",
+      "source_slice": "N2645",
+      "keys": {
+        "static_and_solid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "            (tile.block().isStatic() && tile.solid() ? 200f : 0f) +",
+          "rule": "Whether the tile block is static and the tile is solid (SectorDamage.java:162).",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_cost_state"
+          ]
+        },
+        "build_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "            (tile.build != null ? tile.build.health / (tile.build.block.size * tile.build.block.size) / 20f : 0f) +",
+          "rule": "Whether the tile has a build (SectorDamage.java:163).",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_cost_state"
+          ]
+        },
+        "build_health": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "            (tile.build != null ? tile.build.health / (tile.build.block.size * tile.build.block.size) / 20f : 0f) +",
+          "rule": "The build health, when a build is present (SectorDamage.java:163).",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_cost_state"
+          ]
+        },
+        "build_block_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "            (tile.build != null ? tile.build.health / (tile.build.block.size * tile.build.block.size) / 20f : 0f) +",
+          "rule": "The build block size, when a build is present (SectorDamage.java:163).",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_cost_state"
+          ]
+        },
+        "floor_is_liquid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "            (tile.floor().isLiquid ? 10f : 0f);",
+          "rule": "Whether the tile floor is a liquid (SectorDamage.java:164).",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_cost_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorDamageCostProof",
+      "rule": "Source-backed SectorDamage.cost(Tile) state from core/src/mindustry/maps/SectorDamage.java."
+    },
+    "source_sector_damage_cost_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_damage_cost_state",
+      "source_slice": "N2645",
+      "keys": {
+        "cost": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "        return 1f +",
+          "rule": "The sector-damage cost (SectorDamage.java:161-164).",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_cost_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorDamageCostProof",
+      "rule": "Source-backed SectorDamage.cost(Tile) state from core/src/mindustry/maps/SectorDamage.java."
+    },
+    "source_serpulo_planet_generator_allow_numbered_launch_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state",
+      "source_slice": "N2645",
+      "keys": {
+        "has_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "s.hasBase()",
+          "rule": "Whether the sector has a base (SerpuloPlanetGenerator.java:92).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state"
+          ]
+        },
+        "is_attacked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "!s.isAttacked()",
+          "rule": "Whether the sector is attacked (SerpuloPlanetGenerator.java:92).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state"
+          ]
+        },
+        "best_core_type_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "s.info.bestCoreType.size >= 4",
+          "rule": "The best core type size (SerpuloPlanetGenerator.java:92).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state"
+          ]
+        },
+        "is_being_played": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "s.isBeingPlayed()",
+          "rule": "Whether the sector is being played (SerpuloPlanetGenerator.java:92).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state"
+          ]
+        },
+        "any_default_team_core_size_ge_4": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "state.rules.defaultTeam.cores().contains(b -> b.block.size >= 4)",
+          "rule": "Whether any default-team core block has size >= 4 (SerpuloPlanetGenerator.java:92).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.allowNumberedLaunch(Sector) state from core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java."
+    },
+    "source_serpulo_planet_generator_allow_numbered_launch_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state",
+      "source_slice": "N2645",
+      "keys": {
+        "allow_numbered_launch": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        return s.hasBase() && !s.isAttacked() && (s.info.bestCoreType.size >= 4 || s.isBeingPlayed() && state.rules.defaultTeam.cores().contains(b -> b.block.size >= 4));",
+          "rule": "Whether the sector allows a numbered launch (SerpuloPlanetGenerator.java:92).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_numbered_launch_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.allowNumberedLaunch(Sector) state from core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java."
+    },
+    "source_item_get_all_ores_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_get_all_ores_state",
+      "source_slice": "N2645",
+      "keys": {
+        "blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return content.blocks().select(b -> b instanceof OreBlock).map(b -> b.itemDrop);",
+          "rule": "The block list, precomputed as {is_ore: bool, item_drop: String} dicts (Item.java:163).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_get_all_ores_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemGetAllOresProof",
+      "rule": "Source-backed Item.getAllOres() state from core/src/mindustry/type/Item.java."
+    },
+    "source_item_get_all_ores_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_get_all_ores_state",
+      "source_slice": "N2645",
+      "keys": {
+        "ores": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return content.blocks().select(b -> b instanceof OreBlock).map(b -> b.itemDrop);",
+          "rule": "The itemDrop of every OreBlock, in content.blocks() order (Item.java:163).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_get_all_ores_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemGetAllOresProof",
+      "rule": "Source-backed Item.getAllOres() state from core/src/mindustry/type/Item.java."
+    },
+    "source_content_asset_hash_data_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_hash_data_state",
+      "source_slice": "N2645",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "type.name() + \"_\"",
+          "rule": "The content type name (ContentAsset.java:36).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_hash_data_state"
+          ]
+        },
+        "data": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "Strings.sha256(data)",
+          "rule": "The asset data string, hashed as UTF-8 bytes (ContentAsset.java:36).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_hash_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetHashDataProof",
+      "rule": "Source-backed ContentAsset.hashData() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "source_content_asset_hash_data_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_hash_data_state",
+      "source_slice": "N2645",
+      "keys": {
+        "hash": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        return type.name() + \"_\" + DataAssetCache.encodeHash(Strings.sha256(data));",
+          "rule": "The type name plus \"_\" plus the base32-encoded SHA-256 of the data (ContentAsset.java:36).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_hash_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetHashDataProof",
+      "rule": "Source-backed ContentAsset.hashData() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "source_liquid_get_animation_frame_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state",
+      "source_slice": "N2645",
+      "keys": {
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "Time.time",
+          "rule": "The precomputed Time.time value (Liquid.java:107).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        },
+        "gas": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "gas ? animationScaleGas : animationScaleLiquid",
+          "rule": "Whether the liquid is a gas (Liquid.java:107).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        },
+        "scale_gas": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "gas ? animationScaleGas : animationScaleLiquid",
+          "rule": "The gas animation scale (Liquid.java:23, animationScaleGas).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        },
+        "scale_liquid": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "gas ? animationScaleGas : animationScaleLiquid",
+          "rule": "The liquid animation scale (Liquid.java:23, animationScaleLiquid).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        },
+        "frames": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "animationFrames",
+          "rule": "The animation frame count (Liquid.java:22, animationFrames = 50).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "id*5",
+          "rule": "The content id (Liquid.java:107).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidGetAnimationFrameProof",
+      "rule": "Source-backed Liquid.getAnimationFrame() state from core/src/mindustry/type/Liquid.java."
+    },
+    "source_liquid_get_animation_frame_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state",
+      "source_slice": "N2645",
+      "keys": {
+        "frame": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        return (int)(Time.time / (gas ? animationScaleGas : animationScaleLiquid) * animationFrames + id*5) % animationFrames;",
+          "rule": "The animation frame (Liquid.java:107).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_get_animation_frame_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidGetAnimationFrameProof",
+      "rule": "Source-backed Liquid.getAnimationFrame() state from core/src/mindustry/type/Liquid.java."
     }
   },
   "version": 1
