@@ -291617,6 +291617,474 @@
       },
       "runtime_proof": "/root/C08TypeIOReadStringArrayProof",
       "rule": "Source-backed TypeIO.readStringArray(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_vec_nullable_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_vec_nullable_state",
+      "source_slice": "N2653",
+      "keys": {
+        "fx": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);",
+          "rule": "The first already-read float the Reads stream produced (TypeIO.java:895): the x component.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec_nullable_state"
+          ]
+        },
+        "fy": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);",
+          "rule": "The second already-read float the Reads stream produced (TypeIO.java:895): the y component.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec_nullable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadVecNullableProof",
+      "rule": "Source-backed TypeIO.readVecNullable(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_vec_nullable_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_vec_nullable_state",
+      "source_slice": "N2653",
+      "keys": {
+        "vec": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);",
+          "rule": "The nullable Vec2: null when either float is NaN, else {\"x\", \"y\"} (TypeIO.java:896).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_vec_nullable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadVecNullableProof",
+      "rule": "Source-backed TypeIO.readVecNullable(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_status_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "source_slice": "N2653",
+      "keys": {
+        "effect_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The status name the frame resolved from content.getByID(ContentType.status, id) (TypeIO.java:948) -- the A1 readContent callee.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The already-read float the Reads stream produced (TypeIO.java:945): the status time.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "dynamic": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "Whether the resolved effect is dynamic (TypeIO.java:950): only dynamic effects read the flags byte.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "flags": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The already-read unsigned byte the Reads stream produced (TypeIO.java:952): which multiplier fields are set.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "damage_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The damageMultiplier value the stream would produce when flag bit 0 is set (TypeIO.java:954).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "health_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The healthMultiplier value the stream would produce when flag bit 1 is set (TypeIO.java:955).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "speed_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The speedMultiplier value the stream would produce when flag bit 2 is set (TypeIO.java:956).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "reload_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The reloadMultiplier value the stream would produce when flag bit 3 is set (TypeIO.java:957).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "build_speed_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The buildSpeedMultiplier value the stream would produce when flag bit 4 is set (TypeIO.java:958).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "drag_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The dragMultiplier value the stream would produce when flag bit 5 is set (TypeIO.java:959).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "armor_override": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The armorOverride value the stream would produce when flag bit 6 is set (TypeIO.java:960).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStatusProof",
+      "rule": "Source-backed TypeIO.readStatus(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_status_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "source_slice": "N2653",
+      "keys": {
+        "effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The status effect (TypeIO.java:948).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The status time (TypeIO.java:945).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "damage_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The damageMultiplier: the stream value when dynamic and flag bit 0 is set, else the 1.0 default (TypeIO.java:954, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "health_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The healthMultiplier: the stream value when dynamic and flag bit 1 is set, else the 1.0 default (TypeIO.java:955, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "speed_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The speedMultiplier: the stream value when dynamic and flag bit 2 is set, else the 1.0 default (TypeIO.java:956, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "reload_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The reloadMultiplier: the stream value when dynamic and flag bit 3 is set, else the 1.0 default (TypeIO.java:957, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "build_speed_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The buildSpeedMultiplier: the stream value when dynamic and flag bit 4 is set, else the 1.0 default (TypeIO.java:958, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "drag_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The dragMultiplier: the stream value when dynamic and flag bit 5 is set, else the 1.0 default (TypeIO.java:959, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        },
+        "armor_override": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The armorOverride: the stream value when dynamic and flag bit 6 is set, else the -1.0 default (TypeIO.java:960, StatusEntry.java:12).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_status_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStatusProof",
+      "rule": "Source-backed TypeIO.readStatus(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_item_stacks_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_item_stacks_state",
+      "source_slice": "N2653",
+      "keys": {
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stacks;",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:987): the stack count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_item_stacks_state"
+          ]
+        },
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stacks;",
+          "rule": "The ItemStack array the nested readItems calls would produce (TypeIO.java:989-990).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_item_stacks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadItemStacksProof",
+      "rule": "Source-backed TypeIO.readItemStacks(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_item_stacks_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_item_stacks_state",
+      "source_slice": "N2653",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stacks;",
+          "rule": "The stacks (TypeIO.java:991).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_item_stacks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadItemStacksProof",
+      "rule": "Source-backed TypeIO.readItemStacks(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_liquid_stacks_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_liquid_stacks_state",
+      "source_slice": "N2653",
+      "keys": {
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stacks;",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1003): the stack count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_liquid_stacks_state"
+          ]
+        },
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stacks;",
+          "rule": "The LiquidStack array the nested readLiquid calls would produce (TypeIO.java:1005-1008).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_liquid_stacks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadLiquidStacksProof",
+      "rule": "Source-backed TypeIO.readLiquidStacks(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_liquid_stacks_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_liquid_stacks_state",
+      "source_slice": "N2653",
+      "keys": {
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return stacks;",
+          "rule": "The stacks (TypeIO.java:1009).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_liquid_stacks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadLiquidStacksProof",
+      "rule": "Source-backed TypeIO.readLiquidStacks(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_int_seq_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_int_seq_state",
+      "source_slice": "N2653",
+      "keys": {
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The already-read int the Reads stream produced (TypeIO.java:1064): the IntSeq size.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_int_seq_state"
+          ]
+        },
+        "items": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The int array the nested read.i() calls would produce (TypeIO.java:1066-1068).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_int_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof",
+      "rule": "Source-backed TypeIO.readIntSeq(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_int_seq_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_int_seq_state",
+      "source_slice": "N2653",
+      "keys": {
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The IntSeq size, set from the read size (TypeIO.java:1069).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_int_seq_state"
+          ]
+        },
+        "items": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The IntSeq items (TypeIO.java:1067).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_int_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof",
+      "rule": "Source-backed TypeIO.readIntSeq(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_strings_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_strings_state",
+      "source_slice": "N2653",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The already-read unsigned byte the Reads stream produced (TypeIO.java:1240): the string count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_strings_state"
+          ]
+        },
+        "strings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The string array the nested readString calls would produce (TypeIO.java:1242-1244).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_strings_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringsProof",
+      "rule": "Source-backed TypeIO.readStrings(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_strings_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_strings_state",
+      "source_slice": "N2653",
+      "keys": {
+        "strings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return result;",
+          "rule": "The strings (TypeIO.java:1245).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_strings_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringsProof",
+      "rule": "Source-backed TypeIO.readStrings(Reads) state from TypeIO.java."
     }
   },
   "version": 1

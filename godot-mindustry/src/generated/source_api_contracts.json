@@ -102165,6 +102165,240 @@
       ],
       "runtime_proof": "/root/C08TypeIOReadStringArrayProof",
       "rule": "Source-backed TypeIO.readStringArray(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_status_state": {
+      "status": "active",
+      "source_slice": "N2653",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readStatus(Reads)",
+      "params": [
+        {
+          "name": "effect_name",
+          "type": "Variant",
+          "schema": "source_type_io_read_status_state_input.effect_name"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.time"
+        },
+        {
+          "name": "dynamic",
+          "type": "bool",
+          "schema": "source_type_io_read_status_state_input.dynamic"
+        },
+        {
+          "name": "flags",
+          "type": "int",
+          "schema": "source_type_io_read_status_state_input.flags"
+        },
+        {
+          "name": "damage_multiplier",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.damage_multiplier"
+        },
+        {
+          "name": "health_multiplier",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.health_multiplier"
+        },
+        {
+          "name": "speed_multiplier",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.speed_multiplier"
+        },
+        {
+          "name": "reload_multiplier",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.reload_multiplier"
+        },
+        {
+          "name": "build_speed_multiplier",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.build_speed_multiplier"
+        },
+        {
+          "name": "drag_multiplier",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.drag_multiplier"
+        },
+        {
+          "name": "armor_override",
+          "type": "float",
+          "schema": "source_type_io_read_status_state_input.armor_override"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "effect",
+        "time",
+        "damage_multiplier",
+        "health_multiplier",
+        "speed_multiplier",
+        "reload_multiplier",
+        "build_speed_multiplier",
+        "drag_multiplier",
+        "armor_override"
+      ],
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof",
+      "rule": "Source-backed TypeIO.readStatus(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_item_stacks_state": {
+      "status": "active",
+      "source_slice": "N2653",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readItemStacks(Reads)",
+      "params": [
+        {
+          "name": "count",
+          "type": "int",
+          "schema": "source_type_io_read_item_stacks_state_input.count"
+        },
+        {
+          "name": "stacks",
+          "type": "Array",
+          "schema": "source_type_io_read_item_stacks_state_input.stacks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stacks"
+      ],
+      "tests": [
+        "test_c08_type_io_read_item_stacks_registration",
+        "test_all_c08_type_io_read_item_stacks_input_evidence_is_exact",
+        "test_type_io_read_item_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemStacksProof",
+      "rule": "Source-backed TypeIO.readItemStacks(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_liquid_stacks_state": {
+      "status": "active",
+      "source_slice": "N2653",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readLiquidStacks(Reads)",
+      "params": [
+        {
+          "name": "count",
+          "type": "int",
+          "schema": "source_type_io_read_liquid_stacks_state_input.count"
+        },
+        {
+          "name": "stacks",
+          "type": "Array",
+          "schema": "source_type_io_read_liquid_stacks_state_input.stacks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stacks"
+      ],
+      "tests": [
+        "test_c08_type_io_read_liquid_stacks_registration",
+        "test_all_c08_type_io_read_liquid_stacks_input_evidence_is_exact",
+        "test_type_io_read_liquid_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidStacksProof",
+      "rule": "Source-backed TypeIO.readLiquidStacks(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_int_seq_state": {
+      "status": "active",
+      "source_slice": "N2653",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readIntSeq(Reads)",
+      "params": [
+        {
+          "name": "size",
+          "type": "int",
+          "schema": "source_type_io_read_int_seq_state_input.size"
+        },
+        {
+          "name": "items",
+          "type": "Array",
+          "schema": "source_type_io_read_int_seq_state_input.items"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "size",
+        "items"
+      ],
+      "tests": [
+        "test_c08_type_io_read_int_seq_registration",
+        "test_all_c08_type_io_read_int_seq_input_evidence_is_exact",
+        "test_type_io_read_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_read_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof",
+      "rule": "Source-backed TypeIO.readIntSeq(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_strings_state": {
+      "status": "active",
+      "source_slice": "N2653",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readStrings(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_strings_state_input.length"
+        },
+        {
+          "name": "strings",
+          "type": "Array",
+          "schema": "source_type_io_read_strings_state_input.strings"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "strings"
+      ],
+      "tests": [
+        "test_c08_type_io_read_strings_registration",
+        "test_all_c08_type_io_read_strings_input_evidence_is_exact",
+        "test_type_io_read_strings_state",
+        "test_reference_graph_and_actual_c08_type_io_read_strings"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringsProof",
+      "rule": "Source-backed TypeIO.readStrings(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_vec_nullable_state": {
+      "status": "active",
+      "source_slice": "N2653",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readVecNullable(Reads)",
+      "params": [
+        {
+          "name": "fx",
+          "type": "float",
+          "schema": "source_type_io_read_vec_nullable_state_input.fx"
+        },
+        {
+          "name": "fy",
+          "type": "float",
+          "schema": "source_type_io_read_vec_nullable_state_input.fy"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "vec"
+      ],
+      "tests": [
+        "test_c08_type_io_read_vec_nullable_registration",
+        "test_all_c08_type_io_read_vec_nullable_input_evidence_is_exact",
+        "test_type_io_read_vec_nullable_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec_nullable"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVecNullableProof",
+      "rule": "Source-backed TypeIO.readVecNullable(Reads) state from TypeIO.java."
     }
   },
   "policy": {

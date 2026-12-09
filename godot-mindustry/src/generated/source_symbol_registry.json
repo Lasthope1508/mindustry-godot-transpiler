@@ -219418,6 +219418,582 @@
         "test_reference_graph_and_actual_c08_type_io_read_string_array"
       ],
       "runtime_proof": "/root/C08TypeIOReadStringArrayProof"
+    },
+    "source_type_io_read_status_state_input.effect_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.effect_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The status name the frame resolved from content.getByID(ContentType.status, id) (TypeIO.java:948) -- the A1 readContent callee.",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.time",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The already-read float the Reads stream produced (TypeIO.java:945): the status time.",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.dynamic": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.dynamic",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "Whether the resolved effect is dynamic (TypeIO.java:950): only dynamic effects read the flags byte.",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.flags": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.flags",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The already-read unsigned byte the Reads stream produced (TypeIO.java:952): which multiplier fields are set.",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.damage_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.damage_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The damageMultiplier value the stream would produce when flag bit 0 is set (TypeIO.java:954).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.health_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.health_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The healthMultiplier value the stream would produce when flag bit 1 is set (TypeIO.java:955).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.speed_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.speed_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The speedMultiplier value the stream would produce when flag bit 2 is set (TypeIO.java:956).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.reload_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.reload_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The reloadMultiplier value the stream would produce when flag bit 3 is set (TypeIO.java:957).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.build_speed_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.build_speed_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The buildSpeedMultiplier value the stream would produce when flag bit 4 is set (TypeIO.java:958).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.drag_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.drag_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The dragMultiplier value the stream would produce when flag bit 5 is set (TypeIO.java:959).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_input.armor_override": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_input.armor_override",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The armorOverride value the stream would produce when flag bit 6 is set (TypeIO.java:960).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.effect",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The status effect (TypeIO.java:948).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.time",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The status time (TypeIO.java:945).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.damage_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.damage_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The damageMultiplier: the stream value when dynamic and flag bit 0 is set, else the 1.0 default (TypeIO.java:954, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.health_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.health_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The healthMultiplier: the stream value when dynamic and flag bit 1 is set, else the 1.0 default (TypeIO.java:955, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.speed_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.speed_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The speedMultiplier: the stream value when dynamic and flag bit 2 is set, else the 1.0 default (TypeIO.java:956, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.reload_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.reload_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The reloadMultiplier: the stream value when dynamic and flag bit 3 is set, else the 1.0 default (TypeIO.java:957, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.build_speed_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.build_speed_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The buildSpeedMultiplier: the stream value when dynamic and flag bit 4 is set, else the 1.0 default (TypeIO.java:958, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.drag_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.drag_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The dragMultiplier: the stream value when dynamic and flag bit 5 is set, else the 1.0 default (TypeIO.java:959, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_status_state_result.armor_override": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_status_state",
+      "godot_symbol": "source_type_io_read_status_state_result.armor_override",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStatus(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The armorOverride: the stream value when dynamic and flag bit 6 is set, else the -1.0 default (TypeIO.java:960, StatusEntry.java:12).",
+      "tests": [
+        "test_c08_type_io_read_status_registration",
+        "test_all_c08_type_io_read_status_input_evidence_is_exact",
+        "test_type_io_read_status_state",
+        "test_reference_graph_and_actual_c08_type_io_read_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStatusProof"
+    },
+    "source_type_io_read_item_stacks_state_input.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_item_stacks_state",
+      "godot_symbol": "source_type_io_read_item_stacks_state_input.count",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItemStacks(Reads)",
+      "java_expr": "        return stacks;",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:987): the stack count.",
+      "tests": [
+        "test_c08_type_io_read_item_stacks_registration",
+        "test_all_c08_type_io_read_item_stacks_input_evidence_is_exact",
+        "test_type_io_read_item_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemStacksProof"
+    },
+    "source_type_io_read_item_stacks_state_input.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_item_stacks_state",
+      "godot_symbol": "source_type_io_read_item_stacks_state_input.stacks",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItemStacks(Reads)",
+      "java_expr": "        return stacks;",
+      "rule": "The ItemStack array the nested readItems calls would produce (TypeIO.java:989-990).",
+      "tests": [
+        "test_c08_type_io_read_item_stacks_registration",
+        "test_all_c08_type_io_read_item_stacks_input_evidence_is_exact",
+        "test_type_io_read_item_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemStacksProof"
+    },
+    "source_type_io_read_item_stacks_state_result.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_item_stacks_state",
+      "godot_symbol": "source_type_io_read_item_stacks_state_result.stacks",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItemStacks(Reads)",
+      "java_expr": "        return stacks;",
+      "rule": "The stacks (TypeIO.java:991).",
+      "tests": [
+        "test_c08_type_io_read_item_stacks_registration",
+        "test_all_c08_type_io_read_item_stacks_input_evidence_is_exact",
+        "test_type_io_read_item_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemStacksProof"
+    },
+    "source_type_io_read_liquid_stacks_state_input.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_liquid_stacks_state",
+      "godot_symbol": "source_type_io_read_liquid_stacks_state_input.count",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readLiquidStacks(Reads)",
+      "java_expr": "        return stacks;",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:1003): the stack count.",
+      "tests": [
+        "test_c08_type_io_read_liquid_stacks_registration",
+        "test_all_c08_type_io_read_liquid_stacks_input_evidence_is_exact",
+        "test_type_io_read_liquid_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidStacksProof"
+    },
+    "source_type_io_read_liquid_stacks_state_input.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_liquid_stacks_state",
+      "godot_symbol": "source_type_io_read_liquid_stacks_state_input.stacks",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readLiquidStacks(Reads)",
+      "java_expr": "        return stacks;",
+      "rule": "The LiquidStack array the nested readLiquid calls would produce (TypeIO.java:1005-1008).",
+      "tests": [
+        "test_c08_type_io_read_liquid_stacks_registration",
+        "test_all_c08_type_io_read_liquid_stacks_input_evidence_is_exact",
+        "test_type_io_read_liquid_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidStacksProof"
+    },
+    "source_type_io_read_liquid_stacks_state_result.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_liquid_stacks_state",
+      "godot_symbol": "source_type_io_read_liquid_stacks_state_result.stacks",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readLiquidStacks(Reads)",
+      "java_expr": "        return stacks;",
+      "rule": "The stacks (TypeIO.java:1009).",
+      "tests": [
+        "test_c08_type_io_read_liquid_stacks_registration",
+        "test_all_c08_type_io_read_liquid_stacks_input_evidence_is_exact",
+        "test_type_io_read_liquid_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidStacksProof"
+    },
+    "source_type_io_read_int_seq_state_input.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_int_seq_state",
+      "godot_symbol": "source_type_io_read_int_seq_state_input.size",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readIntSeq(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The already-read int the Reads stream produced (TypeIO.java:1064): the IntSeq size.",
+      "tests": [
+        "test_c08_type_io_read_int_seq_registration",
+        "test_all_c08_type_io_read_int_seq_input_evidence_is_exact",
+        "test_type_io_read_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_read_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof"
+    },
+    "source_type_io_read_int_seq_state_input.items": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_int_seq_state",
+      "godot_symbol": "source_type_io_read_int_seq_state_input.items",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readIntSeq(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The int array the nested read.i() calls would produce (TypeIO.java:1066-1068).",
+      "tests": [
+        "test_c08_type_io_read_int_seq_registration",
+        "test_all_c08_type_io_read_int_seq_input_evidence_is_exact",
+        "test_type_io_read_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_read_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof"
+    },
+    "source_type_io_read_int_seq_state_result.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_int_seq_state",
+      "godot_symbol": "source_type_io_read_int_seq_state_result.size",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readIntSeq(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The IntSeq size, set from the read size (TypeIO.java:1069).",
+      "tests": [
+        "test_c08_type_io_read_int_seq_registration",
+        "test_all_c08_type_io_read_int_seq_input_evidence_is_exact",
+        "test_type_io_read_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_read_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof"
+    },
+    "source_type_io_read_int_seq_state_result.items": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_int_seq_state",
+      "godot_symbol": "source_type_io_read_int_seq_state_result.items",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readIntSeq(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The IntSeq items (TypeIO.java:1067).",
+      "tests": [
+        "test_c08_type_io_read_int_seq_registration",
+        "test_all_c08_type_io_read_int_seq_input_evidence_is_exact",
+        "test_type_io_read_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_read_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadIntSeqProof"
+    },
+    "source_type_io_read_strings_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_strings_state",
+      "godot_symbol": "source_type_io_read_strings_state_input.length",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStrings(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The already-read unsigned byte the Reads stream produced (TypeIO.java:1240): the string count.",
+      "tests": [
+        "test_c08_type_io_read_strings_registration",
+        "test_all_c08_type_io_read_strings_input_evidence_is_exact",
+        "test_type_io_read_strings_state",
+        "test_reference_graph_and_actual_c08_type_io_read_strings"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringsProof"
+    },
+    "source_type_io_read_strings_state_input.strings": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_strings_state",
+      "godot_symbol": "source_type_io_read_strings_state_input.strings",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStrings(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The string array the nested readString calls would produce (TypeIO.java:1242-1244).",
+      "tests": [
+        "test_c08_type_io_read_strings_registration",
+        "test_all_c08_type_io_read_strings_input_evidence_is_exact",
+        "test_type_io_read_strings_state",
+        "test_reference_graph_and_actual_c08_type_io_read_strings"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringsProof"
+    },
+    "source_type_io_read_strings_state_result.strings": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_strings_state",
+      "godot_symbol": "source_type_io_read_strings_state_result.strings",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStrings(Reads)",
+      "java_expr": "        return result;",
+      "rule": "The strings (TypeIO.java:1245).",
+      "tests": [
+        "test_c08_type_io_read_strings_registration",
+        "test_all_c08_type_io_read_strings_input_evidence_is_exact",
+        "test_type_io_read_strings_state",
+        "test_reference_graph_and_actual_c08_type_io_read_strings"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringsProof"
+    },
+    "source_type_io_read_vec_nullable_state_input.fx": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec_nullable_state",
+      "godot_symbol": "source_type_io_read_vec_nullable_state_input.fx",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVecNullable(Reads)",
+      "java_expr": "        return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);",
+      "rule": "The first already-read float the Reads stream produced (TypeIO.java:895): the x component.",
+      "tests": [
+        "test_c08_type_io_read_vec_nullable_registration",
+        "test_all_c08_type_io_read_vec_nullable_input_evidence_is_exact",
+        "test_type_io_read_vec_nullable_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec_nullable"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVecNullableProof"
+    },
+    "source_type_io_read_vec_nullable_state_input.fy": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec_nullable_state",
+      "godot_symbol": "source_type_io_read_vec_nullable_state_input.fy",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVecNullable(Reads)",
+      "java_expr": "        return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);",
+      "rule": "The second already-read float the Reads stream produced (TypeIO.java:895): the y component.",
+      "tests": [
+        "test_c08_type_io_read_vec_nullable_registration",
+        "test_all_c08_type_io_read_vec_nullable_input_evidence_is_exact",
+        "test_type_io_read_vec_nullable_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec_nullable"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVecNullableProof"
+    },
+    "source_type_io_read_vec_nullable_state_result.vec": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_vec_nullable_state",
+      "godot_symbol": "source_type_io_read_vec_nullable_state_result.vec",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readVecNullable(Reads)",
+      "java_expr": "        return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);",
+      "rule": "The nullable Vec2: null when either float is NaN, else {\"x\", \"y\"} (TypeIO.java:896).",
+      "tests": [
+        "test_c08_type_io_read_vec_nullable_registration",
+        "test_all_c08_type_io_read_vec_nullable_input_evidence_is_exact",
+        "test_type_io_read_vec_nullable_state",
+        "test_reference_graph_and_actual_c08_type_io_read_vec_nullable"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadVecNullableProof"
     }
   },
   "version": 1

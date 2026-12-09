@@ -113,6 +113,24 @@ static func source_type_io_read_kick_state(value: int) -> Dictionary:
 static func source_type_io_read_marker_control_state(value: int) -> Dictionary:
 	var names: Array[String] = ["remove", "world", "minimap", "autoscale", "pos", "endPos", "drawLayer", "color", "radius", "stroke", "outline", "rotation", "shape", "arc", "flushText", "fontSize", "textHeight", "textAlign", "lineAlign", "labelFlags", "texture", "textureSize", "posi", "uvi", "colori"]
 	return {"marker_control": "LMarkerControl." + names[value]}
+# TypeIO.readVecNullable(Reads) (TypeIO.java:894-897):
+#     public static @Nullable Vec2 readVecNullable(Reads read){
+#         float x = read.f(), y = read.f();
+#         return Float.isNaN(x) || Float.isNaN(y) ? null : new Vec2(x, y);
+#     }
+# Frame: the frame supplies the two already-read
+# floats; GD returns {"vec": null} when either
+# is NaN, else {"vec": {"x", "y"}} -- the same
+# dict shape readVec2 returns, carried under
+# the "vec" key (the readContent precedent:
+# nullable content rides inside the envelope
+# as a Variant value). The draft says
+# "Nullable Vec3 (flag byte + 3 floats)"; the
+# pinned upstream body is a Vec2 with a NaN
+# sentinel on two floats.
+static func source_type_io_read_vec_nullable_state(fx: float, fy: float) -> Dictionary:
+	return {"vec": null if is_nan(fx) or is_nan(fy) else {"x": fx, "y": fy}}
+
 # TypeIO.readVec2(Reads, Vec2) (TypeIO.java:909-910):
 #     public static Vec2 readVec2(Reads read, Vec2 base){
 #         return base.set(read.f(), read.f());
@@ -130,6 +148,44 @@ static func source_type_io_read_vec2_vec2_state(base_x: float, base_y: float, fx
 #     }
 static func source_type_io_read_vec2_state(fx: float, fy: float) -> Dictionary:
 	return {"x": fx, "y": fy}
+
+# TypeIO.readStatus(Reads) (TypeIO.java:944-964):
+#     public static StatusEntry readStatus(Reads read){
+#         short id = read.s();
+#         float time = read.f();
+#         StatusEntry result = new StatusEntry().set(content.getByID(ContentType.status, id), time);
+#         if(result.effect.dynamic){
+#             int flags = read.ub();
+#             if((flags & (1 << 0)) != 0) result.damageMultiplier = read.f();
+#             if((flags & (1 << 1)) != 0) result.healthMultiplier = read.f();
+#             if((flags & (1 << 2)) != 0) result.speedMultiplier = read.f();
+#             if((flags & (1 << 3)) != 0) result.reloadMultiplier = read.f();
+#             if((flags & (1 << 4)) != 0) result.buildSpeedMultiplier = read.f();
+#             if((flags & (1 << 5)) != 0) result.dragMultiplier = read.f();
+#             if((flags & (1 << 6)) != 0) result.armorOverride = read.f();
+#         }
+#         return result;
+#     }
+# Frame: the frame supplies the resolved status
+# name (the A1 readContent callee), the time,
+# the dynamic flag, the flags byte, and the
+# seven multiplier values in flag order, all
+# precomputed. GD applies a multiplier only
+# when the effect is dynamic AND its flag bit
+# is set; otherwise the StatusEntry default
+# (1.0, armor -1.0).
+static func source_type_io_read_status_state(effect_name: Variant, time: float, dynamic: bool, flags: int, damage_multiplier: float, health_multiplier: float, speed_multiplier: float, reload_multiplier: float, build_speed_multiplier: float, drag_multiplier: float, armor_override: float) -> Dictionary:
+	return {
+		"effect": effect_name,
+		"time": time,
+		"damage_multiplier": damage_multiplier if dynamic and (flags & 1) != 0 else 1.0,
+		"health_multiplier": health_multiplier if dynamic and (flags & 2) != 0 else 1.0,
+		"speed_multiplier": speed_multiplier if dynamic and (flags & 4) != 0 else 1.0,
+		"reload_multiplier": reload_multiplier if dynamic and (flags & 8) != 0 else 1.0,
+		"build_speed_multiplier": build_speed_multiplier if dynamic and (flags & 16) != 0 else 1.0,
+		"drag_multiplier": drag_multiplier if dynamic and (flags & 32) != 0 else 1.0,
+		"armor_override": armor_override if dynamic and (flags & 64) != 0 else -1.0,
+	}
 
 # TypeIO.readItems(Reads, ItemStack) (TypeIO.java:971-972):
 #     public static ItemStack readItems(Reads read, ItemStack stack){
@@ -149,6 +205,41 @@ static func source_type_io_read_items_item_stack_state(item: String, amount: int
 #     }
 static func source_type_io_read_items_state(item: String, amount: int) -> Dictionary:
 	return {"item": item, "amount": amount}
+
+# TypeIO.readItemStacks(Reads) (TypeIO.java:986-992):
+#     public static ItemStack[] readItemStacks(Reads read){
+#         short count = read.s();
+#         ItemStack[] stacks = new ItemStack[count];
+#         for(int i = 0; i < count; i++)
+#             stacks[i] = readItems(read);
+#         return stacks;
+#     }
+# Frame: the frame supplies the already-read
+# short count and the fully decoded ItemStack
+# array the nested readItems calls would have
+# produced, already read. Each entry is a
+# readItems(Reads) result dict {"item", "amount"}.
+static func source_type_io_read_item_stacks_state(count: int, stacks: Array) -> Dictionary:
+	return {"stacks": stacks}
+
+# TypeIO.readLiquidStacks(Reads) (TypeIO.java:1002-1010):
+#     public static LiquidStack[] readLiquidStacks(Reads read){
+#         short count = read.s();
+#         LiquidStack[] stacks = new LiquidStack[count];
+#         for(int i = 0; i < count; i++){
+#             Liquid liquid = readLiquid(read);
+#             stacks[i] = new LiquidStack(liquid, read.f());
+#         }
+#         return stacks;
+#     }
+# Frame: the frame supplies the already-read
+# short count and the fully decoded LiquidStack
+# array the nested readLiquid calls would have
+# produced, already read. Each entry is a
+# {"liquid", "amount"} dict; the liquid name is
+# the A1 readLiquid callee's resolved name.
+static func source_type_io_read_liquid_stacks_state(count: int, stacks: Array) -> Dictionary:
+	return {"stacks": stacks}
 
 # TypeIO.readTeam(Reads) (TypeIO.java:1016-1017):
 #     public static Team readTeam(Reads read){
@@ -211,6 +302,25 @@ static func source_type_io_read_color_state(rgba: int) -> Dictionary:
 # for frame fidelity only.
 static func source_type_io_read_color_color_state(rgba: int, cr: float, cg: float, cb: float, ca: float) -> Dictionary:
 	return {"r": float((rgba >> 24) & 0xff) / 255.0, "g": float((rgba >> 16) & 0xff) / 255.0, "b": float((rgba >> 8) & 0xff) / 255.0, "a": float(rgba & 0xff) / 255.0}
+
+# TypeIO.readIntSeq(Reads) (TypeIO.java:1063-1071):
+#     public static IntSeq readIntSeq(Reads read){
+#         int size = read.i();
+#         IntSeq result = new IntSeq(size);
+#         for(int i = 0; i < size; i++){
+#             result.items[i] = read.i();
+#         }
+#         result.size = size;
+#         return result;
+#     }
+# Frame: the frame supplies the already-read
+# int size and the fully decoded int array the
+# Reads stream would have produced, already
+# read. Java builds a fresh IntSeq of that
+# size, fills items, then sets size; the GD
+# result carries both size and items.
+static func source_type_io_read_int_seq_state(size: int, items: Array) -> Dictionary:
+	return {"size": size, "items": items}
 
 # TypeIO.readContent(Reads) (TypeIO.java:1078-1081):
 #     public static Content readContent(Reads read){
@@ -393,6 +503,24 @@ static func source_type_io_read_shorts_state(length: int, shorts: Array) -> Dict
 # into real bools by the frame.
 static func source_type_io_read_trace_info_state(ip: String, uuid: String, locale: String, modded: bool, mobile: bool, times_joined: int, times_kicked: int, ips: Array, names: Array) -> Dictionary:
 	return {"ip": ip, "uuid": uuid, "locale": locale, "modded": modded, "mobile": mobile, "times_joined": times_joined, "times_kicked": times_kicked, "ips": ips, "names": names}
+
+# TypeIO.readStrings(Reads) (TypeIO.java:1239-1246):
+#     public static String[] readStrings(Reads read){
+#         int length = read.ub();
+#         var result = new String[length];
+#         for(int j = 0; j < length; j++){
+#             result[j] = readString(read);
+#         }
+#         return result;
+#     }
+# Frame: the frame supplies the already-read
+# unsigned byte length and the fully decoded
+# string array the nested readString calls
+# would have produced, already read. Each cell
+# is a readString(Reads) result of the B1
+# slice, so a null cell is a legitimate value.
+static func source_type_io_read_strings_state(length: int, strings: Array) -> Dictionary:
+	return {"strings": strings}
 
 # TypeIO.readStringArray(Reads) (TypeIO.java:1259-1271):
 #     public static String[][] readStringArray(Reads read){
