@@ -292403,6 +292403,268 @@
       },
       "runtime_proof": "/root/C08TypeIOReadClientPlanConfigProof",
       "rule": "Source-backed TypeIO.readClientPlanConfig(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_string_data_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_data_state",
+      "source_slice": "N2655",
+      "keys": {
+        "slength": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        short slength = buffer.readShort();",
+          "rule": "The already-read short the DataInput produced (TypeIO.java:1284): the byte length, -1 for null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_data_state"
+          ]
+        },
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        short slength = buffer.readShort();",
+          "rule": "The slength bytes readFully would return (TypeIO.java:1285-1286); empty when slength is -1.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringDataProof",
+      "rule": "Source-backed TypeIO.readStringData(DataInput) state from TypeIO.java."
+    },
+    "source_type_io_read_string_data_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_string_data_state",
+      "source_slice": "N2655",
+      "keys": {
+        "string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return new String(bytes, charset);",
+          "rule": "The string (TypeIO.java:1287-1290): null when slength is -1, else the UTF-8 decode of the bytes.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_string_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadStringDataProof",
+      "rule": "Source-backed TypeIO.readStringData(DataInput) state from TypeIO.java."
+    },
+    "source_type_io_get_max_plans_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_get_max_plans_state",
+      "source_slice": "N2655",
+      "keys": {
+        "plan_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int used = Math.min(plans.size, maxSyncedPlans);",
+          "rule": "The plans.size the loop bounds (TypeIO.java:475): the number of plans in the queue.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_get_max_plans_state"
+          ]
+        },
+        "max_synced_plans": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int used = Math.min(plans.size, maxSyncedPlans);",
+          "rule": "The maxSyncedPlans cap (TypeIO.java:40, 20): used starts at min(plan_count, this).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_get_max_plans_state"
+          ]
+        },
+        "configs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int used = Math.min(plans.size, maxSyncedPlans);",
+          "rule": "The per-plan config descriptors (TypeIO.java:480-487): one {\"kind\", \"length\"} dict per plan; kind \"bytes\" or \"string\" adds its length, any other kind adds nothing.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_get_max_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof",
+      "rule": "Source-backed TypeIO.getMaxPlans(Queue) state from TypeIO.java."
+    },
+    "source_type_io_get_max_plans_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_get_max_plans_state",
+      "source_slice": "N2655",
+      "keys": {
+        "used": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return used;",
+          "rule": "The used count (TypeIO.java:496): min(plan_count, max_synced_plans), cut to i + 1 when the config length total passes 500.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_get_max_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof",
+      "rule": "Source-backed TypeIO.getMaxPlans(Queue) state from TypeIO.java."
+    },
+    "source_map_io_color_for_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "source_slice": "N2655",
+      "keys": {
+        "wall_synthetic": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "wall.synthetic() (MapIO.java:209): when true the team color wins outright.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "team_color_rgba": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "team.color.rgba() (MapIO.java:210): the packed rgba int returned for a synthetic wall.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "overlay_wall_ore": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "((Floor)overlay).wallOre (MapIO.java:212): when true the overlay map color wins.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "overlay_map_color": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "overlay.mapColor.rgba() (MapIO.java:212): the packed rgba int of the overlay map color.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "wall_solid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "wall.solid (MapIO.java:212): when true (and no wall ore) the wall map color wins.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "wall_map_color": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "wall.mapColor.rgba() (MapIO.java:212): the packed rgba int of the wall map color.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "overlay_use_color": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "overlay.useColor (MapIO.java:212): when false (and no wall ore, no solid wall) the floor map color wins.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        },
+        "floor_map_color": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "floor.mapColor.rgba() (MapIO.java:212): the packed rgba int of the floor map color.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOColorForProof",
+      "rule": "Source-backed MapIO.colorFor(Block, Block, Block, Team) state from MapIO.java."
+    },
+    "source_map_io_color_for_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "source_slice": "N2655",
+      "keys": {
+        "color": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+          "rule": "The picked map color rgba int (MapIO.java:209-212): team color for a synthetic wall, else the ternary-chain pick.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_color_for_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOColorForProof",
+      "rule": "Source-backed MapIO.colorFor(Block, Block, Block, Team) state from MapIO.java."
+    },
+    "source_network_io_read_string_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_read_string_state",
+      "source_slice": "N2655",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        short length = (short)(buffer.get() & 0xff);",
+          "rule": "The already-read unsigned-byte length the ByteBuffer produced (NetworkIO.java:224): 0..255, never -1.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_string_state"
+          ]
+        },
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        short length = (short)(buffer.get() & 0xff);",
+          "rule": "The length bytes buffer.get(bytes) would return (NetworkIO.java:225-226); empty when length is 0.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIOReadStringProof",
+      "rule": "Source-backed NetworkIO.readString(ByteBuffer) state from NetworkIO.java."
+    },
+    "source_network_io_read_string_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_read_string_state",
+      "source_slice": "N2655",
+      "keys": {
+        "string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        return new String(bytes, charset);",
+          "rule": "The string (NetworkIO.java:227): the UTF-8 decode of the bytes; never null.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIOReadStringProof",
+      "rule": "Source-backed NetworkIO.readString(ByteBuffer) state from NetworkIO.java."
     }
   },
   "version": 1

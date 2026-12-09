@@ -399,3 +399,27 @@ static func source_steam_admin_is_banned_state(id: String, steampublichost2: boo
 # (SteamAdmin.java:65) in Java order.
 static func source_steam_admin_is_admin_state(id: String, admins: Array) -> Dictionary:
 	return {"is_admin": id.begins_with("steam:") and admins.has(id.substr(6))}
+
+# NetworkIO.readString(ByteBuffer) (N2655, NetworkIO.java:223-228):
+#     private static String readString(ByteBuffer buffer){
+#         short length = (short)(buffer.get() & 0xff);
+#         byte[] bytes = new byte[length];
+#         buffer.get(bytes);
+#         return new String(bytes, charset);
+#     }
+# Frame: the GD function receives the already-read
+# unsigned-byte length (0..255) and the length bytes
+# the ByteBuffer would have produced, already read --
+# there is no stream in GD. The bytes decode as UTF-8
+# (Vars.charset is UTF-8, Vars.java:75). Same shape as
+# TypeIO.readString(ByteBuffer) (N2652) but different
+# length semantics (unsigned byte vs short) and a
+# different class/file -- NOT a twin (the decl+return
+# pair is 0-hit: private + param name `buffer` vs
+# public + `read`). First NetworkIO function in the net
+# home (SourceNetState.gd holds no other NetworkIO
+# function yet), so it sits after the last SteamAdmin
+# function (isAdmin) at the end of the file. First of
+# the four N2655 bundled methods (NetworkIO.java:223).
+static func source_network_io_read_string_state(length: int, bytes: PackedByteArray) -> Dictionary:
+	return {"string": bytes.get_string_from_utf8()}

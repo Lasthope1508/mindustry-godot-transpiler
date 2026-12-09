@@ -171,6 +171,55 @@ static func source_type_io_read_stance_state(value: int, stance_names: Array) ->
 static func source_type_io_read_block_state(id: int, block_name: Variant) -> Dictionary:
 	return {"block": null if id == -1 else block_name}
 
+# TypeIO.getMaxPlans(Queue) (N2655, TypeIO.java:474-497):
+#     public static int getMaxPlans(Queue<BuildPlan> plans){
+#         //limit to prevent buffer overflows
+#         int used = Math.min(plans.size, maxSyncedPlans);
+#         int totalLength = 0;
+#
+#         //prevent buffer overflow by checking config length
+#         for(int i = 0; i < used; i++){
+#             BuildPlan plan = plans.get(i);
+#             if(plan.config instanceof byte[] b){
+#                 totalLength += b.length;
+#             }
+#
+#             if(plan.config instanceof String b){
+#                 totalLength += b.length();
+#             }
+#
+#             if(totalLength > 500){
+#                 used = i + 1;
+#                 break;
+#             }
+#         }
+#
+#         return used;
+#     }
+# Frame: the plan count, the maxSyncedPlans cap
+# (TypeIO.java:40, 20) and the per-plan config
+# descriptors are precomputed -- there is no live
+# BuildPlan queue in GD. Each config entry is a
+# {"kind", "length"} dict; kind "bytes" or "string"
+# adds its length, any other kind adds nothing
+# (a config that is neither byte[] nor String).
+# GD replicates the loop exactly, including the
+# early stop (used = i + 1) once the total passes
+# 500. Second of the four N2655 bundled methods
+# (TypeIO.java:474), between readBlock (TypeIO.java:468)
+# and readClientPlans (TypeIO.java:621) in Java order.
+static func source_type_io_get_max_plans_state(plan_count: int, max_synced_plans: int, configs: Array) -> Dictionary:
+	var used: int = mini(plan_count, max_synced_plans)
+	var total_length: int = 0
+	for i in range(used):
+		var config: Dictionary = configs[i]
+		if config.get("kind") == "bytes" or config.get("kind") == "string":
+			total_length += int(config.get("length", 0))
+		if total_length > 500:
+			used = i + 1
+			break
+	return {"used": used}
+
 # TypeIO.readClientPlans(Reads) (TypeIO.java:621-641):
 #     public static ClientBuildPlans readClientPlans(Reads read){
 #         short amount = read.s();
@@ -734,6 +783,31 @@ static func source_type_io_read_strings_state(length: int, strings: Array) -> Di
 static func source_type_io_read_string_array_state(rows: int, strings: Array) -> Dictionary:
 	return {"strings": strings}
 
+# TypeIO.readStringData(DataInput) (N2655, TypeIO.java:1283-1292):
+#     public static String readStringData(DataInput buffer) throws IOException{
+#         short slength = buffer.readShort();
+#         if(slength != -1){
+#             byte[] bytes = new byte[slength];
+#             buffer.readFully(bytes);
+#             return new String(bytes, charset);
+#         }else{
+#             return null;
+#         }
+#     }
+# Frame: the GD function receives the already-read
+# short length and the slength bytes the DataInput
+# would have produced, already read -- there is no
+# stream in GD. The -1 sentinel means null, otherwise
+# the bytes decode as UTF-8 (Vars.charset is UTF-8,
+# Vars.java:75). Same shape as readString(ByteBuffer)
+# (N2652) but from a DataInput, not a ByteBuffer.
+# Third of the four N2655 bundled methods
+# (TypeIO.java:1283), between readStringArray
+# (TypeIO.java:1259) and BuildingBox (TypeIO.java:1328)
+# in Java order.
+static func source_type_io_read_string_data_state(slength: int, bytes: PackedByteArray) -> Dictionary:
+	return {"string": null if slength == -1 else bytes.get_string_from_utf8()}
+
 # TypeIO.BuildingBox.toString() (N2644, TypeIO.java:1328-1331):
 #     public String toString(){
 #         return "BuildingBox{" +
@@ -759,3 +833,29 @@ static func source_building_box_to_string_state(pos: int) -> Dictionary:
 # in Java order.
 static func source_unit_box_to_string_state(id: int) -> Dictionary:
 	return {"to_string": "UnitBox{id=" + str(id) + "}"}
+
+# MapIO.colorFor(Block, Block, Block, Team) (N2655, MapIO.java:208-213):
+#     public static int colorFor(Block wall, Block floor, Block overlay, Team team){
+#         if(wall.synthetic()){
+#             return team.color.rgba();
+#         }
+#         return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();
+#     }
+# Frame: every block property the ternary chain reads
+# is precomputed -- the wall synthetic flag, the team
+# color rgba, the overlay wallOre/useColor flags and
+# map color, the wall solid flag and map color, the
+# floor map color. GD only applies the Java ternary
+# chain (right-associative) to those precomputed rgba
+# ints; no live Block/Team is read. The overlay is a
+# Floor in Java (cast), so wallOre/useColor are Floor
+# fields. First MapIO function in the io home
+# (SourceTypeIOState.gd holds no other MapIO function
+# yet), so it sits after the last TypeIO function
+# (UnitBox) at the end of the file. Fourth of the
+# four N2655 bundled methods (MapIO.java:208).
+static func source_map_io_color_for_state(wall_synthetic: bool, team_color_rgba: int, overlay_wall_ore: bool, overlay_map_color: int, wall_solid: bool, wall_map_color: int, overlay_use_color: bool, floor_map_color: int) -> Dictionary:
+	if wall_synthetic:
+		return {"color": team_color_rgba}
+	var picked: int = overlay_map_color if overlay_wall_ore else (wall_map_color if wall_solid else (floor_map_color if not overlay_use_color else overlay_map_color))
+	return {"color": picked}

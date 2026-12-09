@@ -102586,6 +102586,161 @@
       ],
       "runtime_proof": "/root/C08TypeIOReadClientPlanConfigProof",
       "rule": "Source-backed TypeIO.readClientPlanConfig(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_string_data_state": {
+      "status": "active",
+      "source_slice": "N2655",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readStringData(DataInput)",
+      "params": [
+        {
+          "name": "slength",
+          "type": "int",
+          "schema": "source_type_io_read_string_data_state_input.slength"
+        },
+        {
+          "name": "bytes",
+          "type": "PackedByteArray",
+          "schema": "source_type_io_read_string_data_state_input.bytes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "string"
+      ],
+      "tests": [
+        "test_c08_type_io_read_string_data_registration",
+        "test_all_c08_type_io_read_string_data_input_evidence_is_exact",
+        "test_type_io_read_string_data_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_data"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringDataProof",
+      "rule": "Source-backed TypeIO.readStringData(DataInput) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_get_max_plans_state": {
+      "status": "active",
+      "source_slice": "N2655",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.getMaxPlans(Queue)",
+      "params": [
+        {
+          "name": "plan_count",
+          "type": "int",
+          "schema": "source_type_io_get_max_plans_state_input.plan_count"
+        },
+        {
+          "name": "max_synced_plans",
+          "type": "int",
+          "schema": "source_type_io_get_max_plans_state_input.max_synced_plans"
+        },
+        {
+          "name": "configs",
+          "type": "Array",
+          "schema": "source_type_io_get_max_plans_state_input.configs"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "used"
+      ],
+      "tests": [
+        "test_c08_type_io_get_max_plans_registration",
+        "test_all_c08_type_io_get_max_plans_input_evidence_is_exact",
+        "test_type_io_get_max_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_get_max_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof",
+      "rule": "Source-backed TypeIO.getMaxPlans(Queue) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_map_io_color_for_state": {
+      "status": "active",
+      "source_slice": "N2655",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "source_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "params": [
+        {
+          "name": "wall_synthetic",
+          "type": "bool",
+          "schema": "source_map_io_color_for_state_input.wall_synthetic"
+        },
+        {
+          "name": "team_color_rgba",
+          "type": "int",
+          "schema": "source_map_io_color_for_state_input.team_color_rgba"
+        },
+        {
+          "name": "overlay_wall_ore",
+          "type": "bool",
+          "schema": "source_map_io_color_for_state_input.overlay_wall_ore"
+        },
+        {
+          "name": "overlay_map_color",
+          "type": "int",
+          "schema": "source_map_io_color_for_state_input.overlay_map_color"
+        },
+        {
+          "name": "wall_solid",
+          "type": "bool",
+          "schema": "source_map_io_color_for_state_input.wall_solid"
+        },
+        {
+          "name": "wall_map_color",
+          "type": "int",
+          "schema": "source_map_io_color_for_state_input.wall_map_color"
+        },
+        {
+          "name": "overlay_use_color",
+          "type": "bool",
+          "schema": "source_map_io_color_for_state_input.overlay_use_color"
+        },
+        {
+          "name": "floor_map_color",
+          "type": "int",
+          "schema": "source_map_io_color_for_state_input.floor_map_color"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "color"
+      ],
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof",
+      "rule": "Source-backed MapIO.colorFor(Block, Block, Block, Team) state from MapIO.java."
+    },
+    "SourceNetState.source_network_io_read_string_state": {
+      "status": "active",
+      "source_slice": "N2655",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "source_method": "NetworkIO.readString(ByteBuffer)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_network_io_read_string_state_input.length"
+        },
+        {
+          "name": "bytes",
+          "type": "PackedByteArray",
+          "schema": "source_network_io_read_string_state_input.bytes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "string"
+      ],
+      "tests": [
+        "test_c08_network_io_read_string_registration",
+        "test_all_c08_network_io_read_string_input_evidence_is_exact",
+        "test_network_io_read_string_state",
+        "test_reference_graph_and_actual_c08_network_io_read_string"
+      ],
+      "runtime_proof": "/root/C08NetworkIOReadStringProof",
+      "rule": "Source-backed NetworkIO.readString(ByteBuffer) state from NetworkIO.java."
     }
   },
   "policy": {

@@ -220330,6 +220330,310 @@
         "test_reference_graph_and_actual_c08_type_io_read_client_plan_config"
       ],
       "runtime_proof": "/root/C08TypeIOReadClientPlanConfigProof"
+    },
+    "source_type_io_read_string_data_state_input.slength": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_data_state",
+      "godot_symbol": "source_type_io_read_string_data_state_input.slength",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStringData(DataInput)",
+      "java_expr": "        short slength = buffer.readShort();",
+      "rule": "The already-read short the DataInput produced (TypeIO.java:1284): the byte length, -1 for null.",
+      "tests": [
+        "test_c08_type_io_read_string_data_registration",
+        "test_all_c08_type_io_read_string_data_input_evidence_is_exact",
+        "test_type_io_read_string_data_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_data"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringDataProof"
+    },
+    "source_type_io_read_string_data_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_data_state",
+      "godot_symbol": "source_type_io_read_string_data_state_input.bytes",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStringData(DataInput)",
+      "java_expr": "        short slength = buffer.readShort();",
+      "rule": "The slength bytes readFully would return (TypeIO.java:1285-1286); empty when slength is -1.",
+      "tests": [
+        "test_c08_type_io_read_string_data_registration",
+        "test_all_c08_type_io_read_string_data_input_evidence_is_exact",
+        "test_type_io_read_string_data_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_data"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringDataProof"
+    },
+    "source_type_io_read_string_data_state_result.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_string_data_state",
+      "godot_symbol": "source_type_io_read_string_data_state_result.string",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readStringData(DataInput)",
+      "java_expr": "            return new String(bytes, charset);",
+      "rule": "The string (TypeIO.java:1287-1290): null when slength is -1, else the UTF-8 decode of the bytes.",
+      "tests": [
+        "test_c08_type_io_read_string_data_registration",
+        "test_all_c08_type_io_read_string_data_input_evidence_is_exact",
+        "test_type_io_read_string_data_state",
+        "test_reference_graph_and_actual_c08_type_io_read_string_data"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadStringDataProof"
+    },
+    "source_type_io_get_max_plans_state_input.plan_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_get_max_plans_state",
+      "godot_symbol": "source_type_io_get_max_plans_state_input.plan_count",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.getMaxPlans(Queue)",
+      "java_expr": "        int used = Math.min(plans.size, maxSyncedPlans);",
+      "rule": "The plans.size the loop bounds (TypeIO.java:475): the number of plans in the queue.",
+      "tests": [
+        "test_c08_type_io_get_max_plans_registration",
+        "test_all_c08_type_io_get_max_plans_input_evidence_is_exact",
+        "test_type_io_get_max_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_get_max_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof"
+    },
+    "source_type_io_get_max_plans_state_input.max_synced_plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_get_max_plans_state",
+      "godot_symbol": "source_type_io_get_max_plans_state_input.max_synced_plans",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.getMaxPlans(Queue)",
+      "java_expr": "        int used = Math.min(plans.size, maxSyncedPlans);",
+      "rule": "The maxSyncedPlans cap (TypeIO.java:40, 20): used starts at min(plan_count, this).",
+      "tests": [
+        "test_c08_type_io_get_max_plans_registration",
+        "test_all_c08_type_io_get_max_plans_input_evidence_is_exact",
+        "test_type_io_get_max_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_get_max_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof"
+    },
+    "source_type_io_get_max_plans_state_input.configs": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_get_max_plans_state",
+      "godot_symbol": "source_type_io_get_max_plans_state_input.configs",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.getMaxPlans(Queue)",
+      "java_expr": "        int used = Math.min(plans.size, maxSyncedPlans);",
+      "rule": "The per-plan config descriptors (TypeIO.java:480-487): one {\"kind\", \"length\"} dict per plan; kind \"bytes\" or \"string\" adds its length, any other kind adds nothing.",
+      "tests": [
+        "test_c08_type_io_get_max_plans_registration",
+        "test_all_c08_type_io_get_max_plans_input_evidence_is_exact",
+        "test_type_io_get_max_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_get_max_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof"
+    },
+    "source_type_io_get_max_plans_state_result.used": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_get_max_plans_state",
+      "godot_symbol": "source_type_io_get_max_plans_state_result.used",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.getMaxPlans(Queue)",
+      "java_expr": "        return used;",
+      "rule": "The used count (TypeIO.java:496): min(plan_count, max_synced_plans), cut to i + 1 when the config length total passes 500.",
+      "tests": [
+        "test_c08_type_io_get_max_plans_registration",
+        "test_all_c08_type_io_get_max_plans_input_evidence_is_exact",
+        "test_type_io_get_max_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_get_max_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOGetMaxPlansProof"
+    },
+    "source_map_io_color_for_state_input.wall_synthetic": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.wall_synthetic",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "wall.synthetic() (MapIO.java:209): when true the team color wins outright.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.team_color_rgba": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.team_color_rgba",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "team.color.rgba() (MapIO.java:210): the packed rgba int returned for a synthetic wall.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.overlay_wall_ore": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.overlay_wall_ore",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "((Floor)overlay).wallOre (MapIO.java:212): when true the overlay map color wins.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.overlay_map_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.overlay_map_color",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "overlay.mapColor.rgba() (MapIO.java:212): the packed rgba int of the overlay map color.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.wall_solid": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.wall_solid",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "wall.solid (MapIO.java:212): when true (and no wall ore) the wall map color wins.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.wall_map_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.wall_map_color",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "wall.mapColor.rgba() (MapIO.java:212): the packed rgba int of the wall map color.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.overlay_use_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.overlay_use_color",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "overlay.useColor (MapIO.java:212): when false (and no wall ore, no solid wall) the floor map color wins.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_input.floor_map_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_input.floor_map_color",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "floor.mapColor.rgba() (MapIO.java:212): the packed rgba int of the floor map color.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_map_io_color_for_state_result.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_color_for_state",
+      "godot_symbol": "source_map_io_color_for_state_result.color",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.colorFor(Block, Block, Block, Team)",
+      "java_expr": "        return (((Floor)overlay).wallOre ? overlay.mapColor : wall.solid ? wall.mapColor : !overlay.useColor ? floor.mapColor : overlay.mapColor).rgba();",
+      "rule": "The picked map color rgba int (MapIO.java:209-212): team color for a synthetic wall, else the ternary-chain pick.",
+      "tests": [
+        "test_c08_map_io_color_for_registration",
+        "test_all_c08_map_io_color_for_input_evidence_is_exact",
+        "test_map_io_color_for_state",
+        "test_reference_graph_and_actual_c08_map_io_color_for"
+      ],
+      "runtime_proof": "/root/C08MapIOColorForProof"
+    },
+    "source_network_io_read_string_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_string_state",
+      "godot_symbol": "source_network_io_read_string_state_input.length",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readString(ByteBuffer)",
+      "java_expr": "        short length = (short)(buffer.get() & 0xff);",
+      "rule": "The already-read unsigned-byte length the ByteBuffer produced (NetworkIO.java:224): 0..255, never -1.",
+      "tests": [
+        "test_c08_network_io_read_string_registration",
+        "test_all_c08_network_io_read_string_input_evidence_is_exact",
+        "test_network_io_read_string_state",
+        "test_reference_graph_and_actual_c08_network_io_read_string"
+      ],
+      "runtime_proof": "/root/C08NetworkIOReadStringProof"
+    },
+    "source_network_io_read_string_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_string_state",
+      "godot_symbol": "source_network_io_read_string_state_input.bytes",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readString(ByteBuffer)",
+      "java_expr": "        short length = (short)(buffer.get() & 0xff);",
+      "rule": "The length bytes buffer.get(bytes) would return (NetworkIO.java:225-226); empty when length is 0.",
+      "tests": [
+        "test_c08_network_io_read_string_registration",
+        "test_all_c08_network_io_read_string_input_evidence_is_exact",
+        "test_network_io_read_string_state",
+        "test_reference_graph_and_actual_c08_network_io_read_string"
+      ],
+      "runtime_proof": "/root/C08NetworkIOReadStringProof"
+    },
+    "source_network_io_read_string_state_result.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_string_state",
+      "godot_symbol": "source_network_io_read_string_state_result.string",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readString(ByteBuffer)",
+      "java_expr": "        return new String(bytes, charset);",
+      "rule": "The string (NetworkIO.java:227): the UTF-8 decode of the bytes; never null.",
+      "tests": [
+        "test_c08_network_io_read_string_registration",
+        "test_all_c08_network_io_read_string_input_evidence_is_exact",
+        "test_network_io_read_string_state",
+        "test_reference_graph_and_actual_c08_network_io_read_string"
+      ],
+      "runtime_proof": "/root/C08NetworkIOReadStringProof"
     }
   },
   "version": 1
