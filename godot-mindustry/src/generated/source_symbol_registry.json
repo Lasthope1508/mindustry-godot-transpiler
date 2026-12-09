@@ -213466,6 +213466,614 @@
         "test_reference_graph_and_actual_c08_destroy_blocks_objective_to_string"
       ],
       "runtime_proof": "/root/C08DestroyBlocksObjectiveToStringProof"
+    },
+    "source_research_objective_update_input.content_unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_research_objective_update_state",
+      "godot_symbol": "source_research_objective_update_input.content_unlocked",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ResearchObjective.update()",
+      "java_expr": "content.unlocked()",
+      "rule": "Whether the research content is unlocked (MapObjectives.java:298, 307-309).",
+      "tests": [
+        "test_c08_research_objective_update_registration",
+        "test_all_c08_research_objective_update_input_evidence_is_exact",
+        "test_research_objective_update_state",
+        "test_reference_graph_and_actual_c08_research_objective_update"
+      ],
+      "runtime_proof": "/root/C08ResearchObjectiveUpdateProof"
+    },
+    "source_research_objective_update_result.update": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_research_objective_update_state",
+      "godot_symbol": "source_research_objective_update_result.update",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ResearchObjective.update()",
+      "java_expr": "            return content.unlocked();",
+      "rule": "Whether the objective is complete (MapObjectives.java:307-309).",
+      "tests": [
+        "test_c08_research_objective_update_registration",
+        "test_all_c08_research_objective_update_input_evidence_is_exact",
+        "test_research_objective_update_state",
+        "test_reference_graph_and_actual_c08_research_objective_update"
+      ],
+      "runtime_proof": "/root/C08ResearchObjectiveUpdateProof"
+    },
+    "source_produce_objective_update_input.content_unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_update_state",
+      "godot_symbol": "source_produce_objective_update_input.content_unlocked",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ProduceObjective.update()",
+      "java_expr": "content.unlocked()",
+      "rule": "Whether the produced content is unlocked (MapObjectives.java:329, 338-340).",
+      "tests": [
+        "test_c08_produce_objective_update_registration",
+        "test_all_c08_produce_objective_update_input_evidence_is_exact",
+        "test_produce_objective_update_state",
+        "test_reference_graph_and_actual_c08_produce_objective_update"
+      ],
+      "runtime_proof": "/root/C08ProduceObjectiveUpdateProof"
+    },
+    "source_produce_objective_update_result.update": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_update_state",
+      "godot_symbol": "source_produce_objective_update_result.update",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ProduceObjective.update()",
+      "java_expr": "            return content.unlocked();",
+      "rule": "Whether the objective is complete (MapObjectives.java:338-340).",
+      "tests": [
+        "test_c08_produce_objective_update_registration",
+        "test_all_c08_produce_objective_update_input_evidence_is_exact",
+        "test_produce_objective_update_state",
+        "test_reference_graph_and_actual_c08_produce_objective_update"
+      ],
+      "runtime_proof": "/root/C08ProduceObjectiveUpdateProof"
+    },
+    "source_item_objective_update_input.has_item": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_item_objective_update_state",
+      "godot_symbol": "source_item_objective_update_input.has_item",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ItemObjective.update()",
+      "java_expr": "state.rules.defaultTeam.items().has(item, amount)",
+      "rule": "Whether the default team core holds item x amount (MapObjectives.java:360-361, 371-373).",
+      "tests": [
+        "test_c08_item_objective_update_registration",
+        "test_all_c08_item_objective_update_input_evidence_is_exact",
+        "test_item_objective_update_state",
+        "test_reference_graph_and_actual_c08_item_objective_update"
+      ],
+      "runtime_proof": "/root/C08ItemObjectiveUpdateProof"
+    },
+    "source_item_objective_update_result.update": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_item_objective_update_state",
+      "godot_symbol": "source_item_objective_update_result.update",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ItemObjective.update()",
+      "java_expr": "            return state.rules.defaultTeam.items().has(item, amount);",
+      "rule": "Whether the objective is complete (MapObjectives.java:371-373).",
+      "tests": [
+        "test_c08_item_objective_update_registration",
+        "test_all_c08_item_objective_update_input_evidence_is_exact",
+        "test_item_objective_update_state",
+        "test_reference_graph_and_actual_c08_item_objective_update"
+      ],
+      "runtime_proof": "/root/C08ItemObjectiveUpdateProof"
+    },
+    "source_core_item_objective_update_input.current_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_update_state",
+      "godot_symbol": "source_core_item_objective_update_input.current_count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.CoreItemObjective.update()",
+      "java_expr": "state.stats.coreItemCount.get(item)",
+      "rule": "How many of the item the core holds (MapObjectives.java:393-394, 404-406).",
+      "tests": [
+        "test_c08_core_item_objective_update_registration",
+        "test_all_c08_core_item_objective_update_input_evidence_is_exact",
+        "test_core_item_objective_update_state",
+        "test_reference_graph_and_actual_c08_core_item_objective_update"
+      ],
+      "runtime_proof": "/root/C08CoreItemObjectiveUpdateProof"
+    },
+    "source_core_item_objective_update_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_update_state",
+      "godot_symbol": "source_core_item_objective_update_input.amount",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.CoreItemObjective.update()",
+      "java_expr": "amount",
+      "rule": "The target amount (MapObjectives.java:394).",
+      "tests": [
+        "test_c08_core_item_objective_update_registration",
+        "test_all_c08_core_item_objective_update_input_evidence_is_exact",
+        "test_core_item_objective_update_state",
+        "test_reference_graph_and_actual_c08_core_item_objective_update"
+      ],
+      "runtime_proof": "/root/C08CoreItemObjectiveUpdateProof"
+    },
+    "source_core_item_objective_update_result.update": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_update_state",
+      "godot_symbol": "source_core_item_objective_update_result.update",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.CoreItemObjective.update()",
+      "java_expr": "            return state.stats.coreItemCount.get(item) >= amount;",
+      "rule": "Whether the objective is complete (MapObjectives.java:404-406).",
+      "tests": [
+        "test_c08_core_item_objective_update_registration",
+        "test_all_c08_core_item_objective_update_input_evidence_is_exact",
+        "test_core_item_objective_update_state",
+        "test_reference_graph_and_actual_c08_core_item_objective_update"
+      ],
+      "runtime_proof": "/root/C08CoreItemObjectiveUpdateProof"
+    },
+    "source_build_count_objective_update_input.placed_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_update_state",
+      "godot_symbol": "source_build_count_objective_update_input.placed_count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.BuildCountObjective.update()",
+      "java_expr": "state.stats.placedBlockCount.get(block, 0)",
+      "rule": "How many of the block have been placed (MapObjectives.java:426-427, 437-439).",
+      "tests": [
+        "test_c08_build_count_objective_update_registration",
+        "test_all_c08_build_count_objective_update_input_evidence_is_exact",
+        "test_build_count_objective_update_state",
+        "test_reference_graph_and_actual_c08_build_count_objective_update"
+      ],
+      "runtime_proof": "/root/C08BuildCountObjectiveUpdateProof"
+    },
+    "source_build_count_objective_update_input.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_update_state",
+      "godot_symbol": "source_build_count_objective_update_input.count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.BuildCountObjective.update()",
+      "java_expr": "count",
+      "rule": "The target count (MapObjectives.java:427).",
+      "tests": [
+        "test_c08_build_count_objective_update_registration",
+        "test_all_c08_build_count_objective_update_input_evidence_is_exact",
+        "test_build_count_objective_update_state",
+        "test_reference_graph_and_actual_c08_build_count_objective_update"
+      ],
+      "runtime_proof": "/root/C08BuildCountObjectiveUpdateProof"
+    },
+    "source_build_count_objective_update_result.update": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_update_state",
+      "godot_symbol": "source_build_count_objective_update_result.update",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.BuildCountObjective.update()",
+      "java_expr": "            return state.stats.placedBlockCount.get(block, 0) >= count;",
+      "rule": "Whether the objective is complete (MapObjectives.java:437-439).",
+      "tests": [
+        "test_c08_build_count_objective_update_registration",
+        "test_all_c08_build_count_objective_update_input_evidence_is_exact",
+        "test_build_count_objective_update_state",
+        "test_reference_graph_and_actual_c08_build_count_objective_update"
+      ],
+      "runtime_proof": "/root/C08BuildCountObjectiveUpdateProof"
+    },
+    "source_unit_count_objective_update_input.unit_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_update_state",
+      "godot_symbol": "source_unit_count_objective_update_input.unit_count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.UnitCountObjective.update()",
+      "java_expr": "state.rules.defaultTeam.data().countType(unit)",
+      "rule": "How many of the unit type exist (MapObjectives.java:459-460, 470-472).",
+      "tests": [
+        "test_c08_unit_count_objective_update_registration",
+        "test_all_c08_unit_count_objective_update_input_evidence_is_exact",
+        "test_unit_count_objective_update_state",
+        "test_reference_graph_and_actual_c08_unit_count_objective_update"
+      ],
+      "runtime_proof": "/root/C08UnitCountObjectiveUpdateProof"
+    },
+    "source_unit_count_objective_update_input.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_update_state",
+      "godot_symbol": "source_unit_count_objective_update_input.count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.UnitCountObjective.update()",
+      "java_expr": "count",
+      "rule": "The target count (MapObjectives.java:460).",
+      "tests": [
+        "test_c08_unit_count_objective_update_registration",
+        "test_all_c08_unit_count_objective_update_input_evidence_is_exact",
+        "test_unit_count_objective_update_state",
+        "test_reference_graph_and_actual_c08_unit_count_objective_update"
+      ],
+      "runtime_proof": "/root/C08UnitCountObjectiveUpdateProof"
+    },
+    "source_unit_count_objective_update_result.update": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_update_state",
+      "godot_symbol": "source_unit_count_objective_update_result.update",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.UnitCountObjective.update()",
+      "java_expr": "            return state.rules.defaultTeam.data().countType(unit) >= count;",
+      "rule": "Whether the objective is complete (MapObjectives.java:470-472).",
+      "tests": [
+        "test_c08_unit_count_objective_update_registration",
+        "test_all_c08_unit_count_objective_update_input_evidence_is_exact",
+        "test_unit_count_objective_update_state",
+        "test_reference_graph_and_actual_c08_unit_count_objective_update"
+      ],
+      "runtime_proof": "/root/C08UnitCountObjectiveUpdateProof"
+    },
+    "source_destroy_units_objective_update_input.destroyed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_update_state",
+      "godot_symbol": "source_destroy_units_objective_update_input.destroyed",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyUnitsObjective.update()",
+      "java_expr": "state.stats.enemyUnitsDestroyed",
+      "rule": "How many enemy units have been destroyed (MapObjectives.java:492, 501-503).",
+      "tests": [
+        "test_c08_destroy_units_objective_update_registration",
+        "test_all_c08_destroy_units_objective_update_input_evidence_is_exact",
+        "test_destroy_units_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_units_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveUpdateProof"
+    },
+    "source_destroy_units_objective_update_input.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_update_state",
+      "godot_symbol": "source_destroy_units_objective_update_input.count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyUnitsObjective.update()",
+      "java_expr": "count",
+      "rule": "The target count (MapObjectives.java:492).",
+      "tests": [
+        "test_c08_destroy_units_objective_update_registration",
+        "test_all_c08_destroy_units_objective_update_input_evidence_is_exact",
+        "test_destroy_units_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_units_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveUpdateProof"
+    },
+    "source_destroy_units_objective_update_result.update": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_update_state",
+      "godot_symbol": "source_destroy_units_objective_update_result.update",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyUnitsObjective.update()",
+      "java_expr": "            return state.stats.enemyUnitsDestroyed >= count;",
+      "rule": "Whether the objective is complete (MapObjectives.java:501-503).",
+      "tests": [
+        "test_c08_destroy_units_objective_update_registration",
+        "test_all_c08_destroy_units_objective_update_input_evidence_is_exact",
+        "test_destroy_units_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_units_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveUpdateProof"
+    },
+    "source_destroy_block_objective_update_input.build_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state",
+      "godot_symbol": "source_destroy_block_objective_update_input.build_present",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.update()",
+      "java_expr": "world.build(pos.x, pos.y)",
+      "rule": "Whether a build exists at the target tile (MapObjectives.java:589-590, 602-605).",
+      "tests": [
+        "test_c08_destroy_block_objective_update_registration",
+        "test_all_c08_destroy_block_objective_update_input_evidence_is_exact",
+        "test_destroy_block_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveUpdateProof"
+    },
+    "source_destroy_block_objective_update_input.build_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state",
+      "godot_symbol": "source_destroy_block_objective_update_input.build_team",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.update()",
+      "java_expr": "build.team",
+      "rule": "The team of the build at the target tile (MapObjectives.java:604).",
+      "tests": [
+        "test_c08_destroy_block_objective_update_registration",
+        "test_all_c08_destroy_block_objective_update_input_evidence_is_exact",
+        "test_destroy_block_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveUpdateProof"
+    },
+    "source_destroy_block_objective_update_input.build_block": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state",
+      "godot_symbol": "source_destroy_block_objective_update_input.build_block",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.update()",
+      "java_expr": "build.block",
+      "rule": "The block of the build at the target tile (MapObjectives.java:604).",
+      "tests": [
+        "test_c08_destroy_block_objective_update_registration",
+        "test_all_c08_destroy_block_objective_update_input_evidence_is_exact",
+        "test_destroy_block_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveUpdateProof"
+    },
+    "source_destroy_block_objective_update_input.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state",
+      "godot_symbol": "source_destroy_block_objective_update_input.team",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.update()",
+      "java_expr": "team",
+      "rule": "The team that must not own the block (MapObjectives.java:590).",
+      "tests": [
+        "test_c08_destroy_block_objective_update_registration",
+        "test_all_c08_destroy_block_objective_update_input_evidence_is_exact",
+        "test_destroy_block_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveUpdateProof"
+    },
+    "source_destroy_block_objective_update_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state",
+      "godot_symbol": "source_destroy_block_objective_update_input.block",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.update()",
+      "java_expr": "block",
+      "rule": "The block that must be destroyed (MapObjectives.java:591).",
+      "tests": [
+        "test_c08_destroy_block_objective_update_registration",
+        "test_all_c08_destroy_block_objective_update_input_evidence_is_exact",
+        "test_destroy_block_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveUpdateProof"
+    },
+    "source_destroy_block_objective_update_result.update": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state",
+      "godot_symbol": "source_destroy_block_objective_update_result.update",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.update()",
+      "java_expr": "            return build == null || build.team != team || build.block != block;",
+      "rule": "Whether the objective is complete (MapObjectives.java:602-605).",
+      "tests": [
+        "test_c08_destroy_block_objective_update_registration",
+        "test_all_c08_destroy_block_objective_update_input_evidence_is_exact",
+        "test_destroy_block_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveUpdateProof"
+    },
+    "source_destroy_blocks_objective_update_input.progress": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_update_state",
+      "godot_symbol": "source_destroy_blocks_objective_update_input.progress",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.update()",
+      "java_expr": "progress()",
+      "rule": "How many target blocks are already destroyed (MapObjectives.java:635-646, 648-650).",
+      "tests": [
+        "test_c08_destroy_blocks_objective_update_registration",
+        "test_all_c08_destroy_blocks_objective_update_input_evidence_is_exact",
+        "test_destroy_blocks_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveUpdateProof"
+    },
+    "source_destroy_blocks_objective_update_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_update_state",
+      "godot_symbol": "source_destroy_blocks_objective_update_input.total",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.update()",
+      "java_expr": "positions.length",
+      "rule": "How many target positions there are (MapObjectives.java:624).",
+      "tests": [
+        "test_c08_destroy_blocks_objective_update_registration",
+        "test_all_c08_destroy_blocks_objective_update_input_evidence_is_exact",
+        "test_destroy_blocks_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveUpdateProof"
+    },
+    "source_destroy_blocks_objective_update_result.update": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_update_state",
+      "godot_symbol": "source_destroy_blocks_objective_update_result.update",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.update()",
+      "java_expr": "            return progress() >= positions.length;",
+      "rule": "Whether the objective is complete (MapObjectives.java:648-650).",
+      "tests": [
+        "test_c08_destroy_blocks_objective_update_registration",
+        "test_all_c08_destroy_blocks_objective_update_input_evidence_is_exact",
+        "test_destroy_blocks_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveUpdateProof"
+    },
+    "source_command_mode_objective_update_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_update_state",
+      "godot_symbol": "source_command_mode_objective_update_input.headless",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.CommandModeObjective.update()",
+      "java_expr": "headless",
+      "rule": "Whether the game runs headless (MapObjectives.java:671-673).",
+      "tests": [
+        "test_c08_command_mode_objective_update_registration",
+        "test_all_c08_command_mode_objective_update_input_evidence_is_exact",
+        "test_command_mode_objective_update_state",
+        "test_reference_graph_and_actual_c08_command_mode_objective_update"
+      ],
+      "runtime_proof": "/root/C08CommandModeObjectiveUpdateProof"
+    },
+    "source_command_mode_objective_update_input.any_commandable_selected": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_update_state",
+      "godot_symbol": "source_command_mode_objective_update_input.any_commandable_selected",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.CommandModeObjective.update()",
+      "java_expr": "control.input.selectedUnits",
+      "rule": "Whether any selected unit is commandable and has a command (MapObjectives.java:672).",
+      "tests": [
+        "test_c08_command_mode_objective_update_registration",
+        "test_all_c08_command_mode_objective_update_input_evidence_is_exact",
+        "test_command_mode_objective_update_state",
+        "test_reference_graph_and_actual_c08_command_mode_objective_update"
+      ],
+      "runtime_proof": "/root/C08CommandModeObjectiveUpdateProof"
+    },
+    "source_command_mode_objective_update_result.update": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_update_state",
+      "godot_symbol": "source_command_mode_objective_update_result.update",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.CommandModeObjective.update()",
+      "java_expr": "            return headless || control.input.selectedUnits.contains(u -> u.isCommandable() && u.command().hasCommand());",
+      "rule": "Whether the objective is complete (MapObjectives.java:671-673).",
+      "tests": [
+        "test_c08_command_mode_objective_update_registration",
+        "test_all_c08_command_mode_objective_update_input_evidence_is_exact",
+        "test_command_mode_objective_update_state",
+        "test_reference_graph_and_actual_c08_command_mode_objective_update"
+      ],
+      "runtime_proof": "/root/C08CommandModeObjectiveUpdateProof"
+    },
+    "source_command_mode_objective_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_to_string_state",
+      "godot_symbol": "source_command_mode_objective_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.CommandModeObjective.toString()",
+      "java_expr": "            return \"commandMode\";",
+      "rule": "The command-mode objective as \"commandMode\" (MapObjectives.java:681-683).",
+      "tests": [
+        "test_c08_command_mode_objective_to_string_registration",
+        "test_all_c08_command_mode_objective_to_string_input_evidence_is_exact",
+        "test_command_mode_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_command_mode_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08CommandModeObjectiveToStringProof"
+    },
+    "source_flag_objective_update_input.flag_set": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_update_state",
+      "godot_symbol": "source_flag_objective_update_input.flag_set",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.FlagObjective.update()",
+      "java_expr": "state.rules.objectiveFlags.contains(flag)",
+      "rule": "Whether the objective flag is set (MapObjectives.java:688, 699-701).",
+      "tests": [
+        "test_c08_flag_objective_update_registration",
+        "test_all_c08_flag_objective_update_input_evidence_is_exact",
+        "test_flag_objective_update_state",
+        "test_reference_graph_and_actual_c08_flag_objective_update"
+      ],
+      "runtime_proof": "/root/C08FlagObjectiveUpdateProof"
+    },
+    "source_flag_objective_update_result.update": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_update_state",
+      "godot_symbol": "source_flag_objective_update_result.update",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.FlagObjective.update()",
+      "java_expr": "            return state.rules.objectiveFlags.contains(flag);",
+      "rule": "Whether the objective is complete (MapObjectives.java:699-701).",
+      "tests": [
+        "test_c08_flag_objective_update_registration",
+        "test_all_c08_flag_objective_update_input_evidence_is_exact",
+        "test_flag_objective_update_state",
+        "test_reference_graph_and_actual_c08_flag_objective_update"
+      ],
+      "runtime_proof": "/root/C08FlagObjectiveUpdateProof"
+    },
+    "source_flag_objective_to_string_input.flag": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_to_string_state",
+      "godot_symbol": "source_flag_objective_to_string_input.flag",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.FlagObjective.toString()",
+      "java_expr": "flag",
+      "rule": "The objective flag name (MapObjectives.java:688).",
+      "tests": [
+        "test_c08_flag_objective_to_string_registration",
+        "test_all_c08_flag_objective_to_string_input_evidence_is_exact",
+        "test_flag_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_flag_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08FlagObjectiveToStringProof"
+    },
+    "source_flag_objective_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_to_string_state",
+      "godot_symbol": "source_flag_objective_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.FlagObjective.toString()",
+      "java_expr": "            return \"flag: \" + flag;",
+      "rule": "The flag objective as \"flag: <flag>\" (MapObjectives.java:717-719).",
+      "tests": [
+        "test_c08_flag_objective_to_string_registration",
+        "test_all_c08_flag_objective_to_string_input_evidence_is_exact",
+        "test_flag_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_flag_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08FlagObjectiveToStringProof"
+    },
+    "source_destroy_core_objective_update_input.core_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_update_state",
+      "godot_symbol": "source_destroy_core_objective_update_input.core_count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyCoreObjective.update()",
+      "java_expr": "state.rules.waveTeam.cores().size",
+      "rule": "How many cores the wave team has (MapObjectives.java:725-727).",
+      "tests": [
+        "test_c08_destroy_core_objective_update_registration",
+        "test_all_c08_destroy_core_objective_update_input_evidence_is_exact",
+        "test_destroy_core_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_core_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyCoreObjectiveUpdateProof"
+    },
+    "source_destroy_core_objective_update_result.update": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_update_state",
+      "godot_symbol": "source_destroy_core_objective_update_result.update",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyCoreObjective.update()",
+      "java_expr": "            return state.rules.waveTeam.cores().size == 0;",
+      "rule": "Whether the objective is complete (MapObjectives.java:725-727).",
+      "tests": [
+        "test_c08_destroy_core_objective_update_registration",
+        "test_all_c08_destroy_core_objective_update_input_evidence_is_exact",
+        "test_destroy_core_objective_update_state",
+        "test_reference_graph_and_actual_c08_destroy_core_objective_update"
+      ],
+      "runtime_proof": "/root/C08DestroyCoreObjectiveUpdateProof"
+    },
+    "source_destroy_core_objective_to_string_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_to_string_state",
+      "godot_symbol": "source_destroy_core_objective_to_string_result.to_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyCoreObjective.toString()",
+      "java_expr": "            return \"destroyCore\";",
+      "rule": "The destroy-core objective as \"destroyCore\" (MapObjectives.java:735-737).",
+      "tests": [
+        "test_c08_destroy_core_objective_to_string_registration",
+        "test_all_c08_destroy_core_objective_to_string_input_evidence_is_exact",
+        "test_destroy_core_objective_to_string_state",
+        "test_reference_graph_and_actual_c08_destroy_core_objective_to_string"
+      ],
+      "runtime_proof": "/root/C08DestroyCoreObjectiveToStringProof"
     }
   },
   "version": 1

@@ -178,3 +178,118 @@ static func source_map_objectives_destroy_block_objective_to_string_state(block_
 # Frame: Java Arrays.toString(positions) is "[(x1, y1), (x2, y2)]"; the frame hands the precomputed string.
 static func source_map_objectives_destroy_blocks_objective_to_string_state(block_name: String, team_name: String, positions_text: String) -> Dictionary:
 	return {"to_string": "destroyBlocks: " + block_name + ":" + team_name + " " + positions_text}
+
+
+# MapObjective toString x3 + update x12 (N2637, batch C8-32
+# SLOT-A19 -- Tier A). Three toString methods and twelve
+# update() methods of mindustry.game.MapObjectives subclasses
+# (MapObjectives.java:307-737), appended after the A18
+# toString functions in Java order. update() frames hand
+# precomputed live predicates; GD evaluates one boolean
+# expression.
+
+# MapObjectives.ResearchObjective.update() (MapObjectives.java:307-309):
+#     public boolean update(){
+#         return content.unlocked();
+# Frame: content.unlocked() is live (reads net.client() + researched + unlocked field); the frame hands the precomputed bool.
+static func source_map_objectives_research_objective_update_state(content_unlocked: bool) -> Dictionary:
+	return {"update": content_unlocked}
+
+# MapObjectives.ProduceObjective.update() (MapObjectives.java:338-340):
+#     public boolean update(){
+#         return content.unlocked();
+# Frame: content.unlocked() is live (reads net.client() + researched + unlocked field); the frame hands the precomputed bool.
+static func source_map_objectives_produce_objective_update_state(content_unlocked: bool) -> Dictionary:
+	return {"update": content_unlocked}
+
+# MapObjectives.ItemObjective.update() (MapObjectives.java:371-373):
+#     public boolean update(){
+#         return state.rules.defaultTeam.items().has(item, amount);
+# Frame: state.rules.defaultTeam.items().has(item, amount) is live; the frame hands the precomputed bool.
+static func source_map_objectives_item_objective_update_state(has_item: bool) -> Dictionary:
+	return {"update": has_item}
+
+# MapObjectives.CoreItemObjective.update() (MapObjectives.java:404-406):
+#     public boolean update(){
+#         return state.stats.coreItemCount.get(item) >= amount;
+# Frame: state.stats.coreItemCount.get(item) is live; the frame hands the precomputed count and target amount.
+static func source_map_objectives_core_item_objective_update_state(current_count: int, amount: int) -> Dictionary:
+	return {"update": current_count >= amount}
+
+# MapObjectives.BuildCountObjective.update() (MapObjectives.java:437-439):
+#     public boolean update(){
+#         return state.stats.placedBlockCount.get(block, 0) >= count;
+# Frame: state.stats.placedBlockCount.get(block, 0) is live; the frame hands the precomputed placed count.
+static func source_map_objectives_build_count_objective_update_state(placed_count: int, count: int) -> Dictionary:
+	return {"update": placed_count >= count}
+
+# MapObjectives.UnitCountObjective.update() (MapObjectives.java:470-472):
+#     public boolean update(){
+#         return state.rules.defaultTeam.data().countType(unit) >= count;
+# Frame: state.rules.defaultTeam.data().countType(unit) is live; the frame hands the precomputed unit count.
+static func source_map_objectives_unit_count_objective_update_state(unit_count: int, count: int) -> Dictionary:
+	return {"update": unit_count >= count}
+
+# MapObjectives.DestroyUnitsObjective.update() (MapObjectives.java:501-503):
+#     public boolean update(){
+#         return state.stats.enemyUnitsDestroyed >= count;
+# Frame: state.stats.enemyUnitsDestroyed is live; the frame hands the precomputed destroyed count.
+static func source_map_objectives_destroy_units_objective_update_state(destroyed: int, count: int) -> Dictionary:
+	return {"update": destroyed >= count}
+
+# MapObjectives.DestroyBlockObjective.update() (MapObjectives.java:602-605):
+#     public boolean update(){
+#         var build = world.build(pos.x, pos.y);
+#         return build == null || build.team != team || build.block != block;
+# Frame: world.build(pos.x, pos.y) is live; the frame hands the precomputed build presence/team/block.
+static func source_map_objectives_destroy_block_objective_update_state(build_present: bool, build_team: String, build_block: String, team: String, block: String) -> Dictionary:
+	return {"update": (not build_present) or build_team != team or build_block != block}
+
+# MapObjectives.DestroyBlocksObjective.update() (MapObjectives.java:648-650):
+#     public boolean update(){
+#         return progress() >= positions.length;
+# Frame: progress() is B14.4 and is NOT a dependency blocking this slot; the frame hands the precomputed progress and total.
+static func source_map_objectives_destroy_blocks_objective_update_state(progress: int, total: int) -> Dictionary:
+	return {"update": progress >= total}
+
+# MapObjectives.CommandModeObjective.update() (MapObjectives.java:671-673):
+#     public boolean update(){
+#         return headless || control.input.selectedUnits.contains(u -> u.isCommandable() && u.command().hasCommand());
+# Frame: control.input.selectedUnits.contains(...) is live input selection; the frame hands the precomputed bool.
+static func source_map_objectives_command_mode_objective_update_state(headless: bool, any_commandable_selected: bool) -> Dictionary:
+	return {"update": headless or any_commandable_selected}
+
+# MapObjectives.CommandModeObjective.toString() (MapObjectives.java:681-683):
+#     public String toString(){
+#         return "commandMode";
+# Frame: The toString is a constant; no inputs.
+static func source_map_objectives_command_mode_objective_to_string_state() -> Dictionary:
+	return {"to_string": "commandMode"}
+
+# MapObjectives.FlagObjective.update() (MapObjectives.java:699-701):
+#     public boolean update(){
+#         return state.rules.objectiveFlags.contains(flag);
+# Frame: state.rules.objectiveFlags.contains(flag) is live; the frame hands the precomputed bool.
+static func source_map_objectives_flag_objective_update_state(flag_set: bool) -> Dictionary:
+	return {"update": flag_set}
+
+# MapObjectives.FlagObjective.toString() (MapObjectives.java:717-719):
+#     public String toString(){
+#         return "flag: " + flag;
+# Frame: flag is the objective flag name (MapObjectives.java:688); the frame hands the precomputed name.
+static func source_map_objectives_flag_objective_to_string_state(flag: String) -> Dictionary:
+	return {"to_string": "flag: " + flag}
+
+# MapObjectives.DestroyCoreObjective.update() (MapObjectives.java:725-727):
+#     public boolean update(){
+#         return state.rules.waveTeam.cores().size == 0;
+# Frame: state.rules.waveTeam.cores().size is live; the frame hands the precomputed core count.
+static func source_map_objectives_destroy_core_objective_update_state(core_count: int) -> Dictionary:
+	return {"update": core_count == 0}
+
+# MapObjectives.DestroyCoreObjective.toString() (MapObjectives.java:735-737):
+#     public String toString(){
+#         return "destroyCore";
+# Frame: The toString is a constant; no inputs.
+static func source_map_objectives_destroy_core_objective_to_string_state() -> Dictionary:
+	return {"to_string": "destroyCore"}

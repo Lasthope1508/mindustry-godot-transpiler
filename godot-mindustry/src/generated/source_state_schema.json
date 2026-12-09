@@ -286007,6 +286007,638 @@
       },
       "runtime_proof": "/root/C08DestroyBlocksObjectiveToStringProof",
       "rule": "Source-backed MapObjectives.DestroyBlocksObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_research_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_research_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "content_unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "content.unlocked()",
+          "rule": "Whether the research content is unlocked (MapObjectives.java:298, 307-309).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_research_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ResearchObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_research_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_research_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return content.unlocked();",
+          "rule": "Whether the objective is complete (MapObjectives.java:307-309).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_research_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ResearchObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_produce_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "content_unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "content.unlocked()",
+          "rule": "Whether the produced content is unlocked (MapObjectives.java:329, 338-340).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_produce_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ProduceObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_produce_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return content.unlocked();",
+          "rule": "Whether the objective is complete (MapObjectives.java:338-340).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_produce_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ProduceObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_item_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_item_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "has_item": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.rules.defaultTeam.items().has(item, amount)",
+          "rule": "Whether the default team core holds item x amount (MapObjectives.java:360-361, 371-373).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_item_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_item_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.rules.defaultTeam.items().has(item, amount);",
+          "rule": "Whether the objective is complete (MapObjectives.java:371-373).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_core_item_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "current_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.stats.coreItemCount.get(item)",
+          "rule": "How many of the item the core holds (MapObjectives.java:393-394, 404-406).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_update_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "amount",
+          "rule": "The target amount (MapObjectives.java:394).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreItemObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_core_item_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.stats.coreItemCount.get(item) >= amount;",
+          "rule": "Whether the objective is complete (MapObjectives.java:404-406).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreItemObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_build_count_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "placed_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.stats.placedBlockCount.get(block, 0)",
+          "rule": "How many of the block have been placed (MapObjectives.java:426-427, 437-439).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_update_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "count",
+          "rule": "The target count (MapObjectives.java:427).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildCountObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.BuildCountObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_build_count_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.stats.placedBlockCount.get(block, 0) >= count;",
+          "rule": "Whether the objective is complete (MapObjectives.java:437-439).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildCountObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.BuildCountObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_unit_count_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "unit_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.rules.defaultTeam.data().countType(unit)",
+          "rule": "How many of the unit type exist (MapObjectives.java:459-460, 470-472).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_update_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "count",
+          "rule": "The target count (MapObjectives.java:460).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitCountObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.UnitCountObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_unit_count_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.rules.defaultTeam.data().countType(unit) >= count;",
+          "rule": "Whether the objective is complete (MapObjectives.java:470-472).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitCountObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.UnitCountObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_units_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "destroyed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.stats.enemyUnitsDestroyed",
+          "rule": "How many enemy units have been destroyed (MapObjectives.java:492, 501-503).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_update_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "count",
+          "rule": "The target count (MapObjectives.java:492).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyUnitsObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_units_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.stats.enemyUnitsDestroyed >= count;",
+          "rule": "Whether the objective is complete (MapObjectives.java:501-503).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyUnitsObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_block_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "build_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "world.build(pos.x, pos.y)",
+          "rule": "Whether a build exists at the target tile (MapObjectives.java:589-590, 602-605).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state"
+          ]
+        },
+        "build_team": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "build.team",
+          "rule": "The team of the build at the target tile (MapObjectives.java:604).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state"
+          ]
+        },
+        "build_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "build.block",
+          "rule": "The block of the build at the target tile (MapObjectives.java:604).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state"
+          ]
+        },
+        "team": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "team",
+          "rule": "The team that must not own the block (MapObjectives.java:590).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state"
+          ]
+        },
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "block",
+          "rule": "The block that must be destroyed (MapObjectives.java:591).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlockObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyBlockObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_block_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return build == null || build.team != team || build.block != block;",
+          "rule": "Whether the objective is complete (MapObjectives.java:602-605).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlockObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyBlockObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_blocks_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "progress": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "progress()",
+          "rule": "How many target blocks are already destroyed (MapObjectives.java:635-646, 648-650).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_update_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "positions.length",
+          "rule": "How many target positions there are (MapObjectives.java:624).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_blocks_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return progress() >= positions.length;",
+          "rule": "Whether the objective is complete (MapObjectives.java:648-650).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_command_mode_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "headless",
+          "rule": "Whether the game runs headless (MapObjectives.java:671-673).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_command_mode_objective_update_state"
+          ]
+        },
+        "any_commandable_selected": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "control.input.selectedUnits",
+          "rule": "Whether any selected unit is commandable and has a command (MapObjectives.java:672).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_command_mode_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CommandModeObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.CommandModeObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_command_mode_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return headless || control.input.selectedUnits.contains(u -> u.isCommandable() && u.command().hasCommand());",
+          "rule": "Whether the objective is complete (MapObjectives.java:671-673).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_command_mode_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CommandModeObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.CommandModeObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_command_mode_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_to_string_state",
+      "source_slice": "N2637",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"commandMode\";",
+          "rule": "The command-mode objective as \"commandMode\" (MapObjectives.java:681-683).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_command_mode_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CommandModeObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.CommandModeObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_flag_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "flag_set": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.rules.objectiveFlags.contains(flag)",
+          "rule": "Whether the objective flag is set (MapObjectives.java:688, 699-701).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flag_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FlagObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.FlagObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_flag_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.rules.objectiveFlags.contains(flag);",
+          "rule": "Whether the objective is complete (MapObjectives.java:699-701).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flag_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FlagObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.FlagObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_flag_objective_to_string_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_to_string_state",
+      "source_slice": "N2637",
+      "keys": {
+        "flag": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "flag",
+          "rule": "The objective flag name (MapObjectives.java:688).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flag_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FlagObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.FlagObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_flag_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_to_string_state",
+      "source_slice": "N2637",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"flag: \" + flag;",
+          "rule": "The flag objective as \"flag: <flag>\" (MapObjectives.java:717-719).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flag_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FlagObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.FlagObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_core_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "core_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.rules.waveTeam.cores().size",
+          "rule": "How many cores the wave team has (MapObjectives.java:725-727).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyCoreObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyCoreObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_core_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.rules.waveTeam.cores().size == 0;",
+          "rule": "Whether the objective is complete (MapObjectives.java:725-727).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyCoreObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyCoreObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_core_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_to_string_state",
+      "source_slice": "N2637",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"destroyCore\";",
+          "rule": "The destroy-core objective as \"destroyCore\" (MapObjectives.java:735-737).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyCoreObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.DestroyCoreObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
     }
   },
   "version": 1
