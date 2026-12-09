@@ -1,0 +1,112 @@
+extends RefCounted
+class_name SourceSchematicState
+
+
+# Schematic/Schematics family (N2639, batch C8-32
+# SLOT-A21 -- Tier A). Four accessors of
+# mindustry.game.Schematic (Schematic.java) and
+# seven accessors of mindustry.game.Schematics
+# (Schematics.java): name (63), description (67),
+# steamTag (103), compareTo (122), all (159),
+# hasPreview (196), getLoadouts (293), getLoadouts (297),
+# getDefaultLoadout (301), isDefaultLoadout (305),
+# getMaxLaunchSize (329).
+# All inputs are precomputed frame values -- no live
+# game object is read. Function order follows
+# the Java order within each family.
+
+
+# Schematic.name() (Schematic.java:63-65):
+#     public String name(){
+#         return tags.get("name", "unknown");
+# Frame: The frame hands the precomputed tags dictionary; GD Dictionary.get supplies the default.
+static func source_schematic_name_state(tags: Dictionary) -> Dictionary:
+	return {"name": tags.get("name", "unknown")}
+
+
+# Schematic.description() (Schematic.java:67-69):
+#     public String description(){
+#         return tags.get("description", "");
+# Frame: The frame hands the precomputed tags dictionary; GD Dictionary.get supplies the default.
+static func source_schematic_description_state(tags: Dictionary) -> Dictionary:
+	return {"description": tags.get("description", "")}
+
+
+# Schematic.steamTag() (Schematic.java:103-105):
+#     public String steamTag(){
+#         return "schematic";
+# Frame: A constant: no live lookup, GD returns the literal.
+static func source_schematic_steam_tag_state() -> Dictionary:
+	return {"steam_tag": "schematic"}
+
+
+# Schematic.compareTo(Schematic) (Schematic.java:122-124):
+#     public int compareTo(Schematic schematic){
+#         return name().compareTo(schematic.name());
+# Frame: The frame hands the precomputed String.compareTo result; GD echoes the int, it never calls String.compare_to (sign only).
+static func source_schematic_compare_to_state(comparison: int) -> Dictionary:
+	return {"compare": comparison}
+
+
+# Schematic.Stile.copy() (Schematic.java:154-156):
+#         public Stile copy(){
+#             return new Stile(block, x, y, config, rotation);
+# Frame: The copy constructor fields are precomputed; GD returns them as a
+# stile dictionary (the copy-constructor-to-dict frame).
+static func source_schematic_stile_copy_state(block: String, x: int, y: int, config: Variant, rotation: int) -> Dictionary:
+	return {"stile": {"block": block, "x": x, "y": y, "config": config, "rotation": rotation}}
+
+# Schematics.all() (Schematics.java:159-161):
+#     public Seq<Schematic> all(){
+#         return all;
+# Frame: The frame hands the precomputed schematic list; GD echoes it.
+static func source_schematics_all_state(schematics: Array) -> Dictionary:
+	return {"all": schematics}
+
+
+# Schematics.hasPreview(Schematic) (Schematics.java:196-198):
+#     public boolean hasPreview(Schematic schematic){
+#         return previews.containsKey(schematic);
+# Frame: The frame hands the precomputed containsKey result; GD echoes the bool.
+static func source_schematics_has_preview_state(has_preview: bool) -> Dictionary:
+	return {"has_preview": has_preview}
+
+
+# Schematics.getLoadouts(CoreBlock) (Schematics.java:293-295):
+#     public Seq<Schematic> getLoadouts(CoreBlock block){
+#         return loadouts.get(block, Seq::new);
+# Frame: The frame hands the precomputed loadout list (empty when the block has none); GD echoes it.
+static func source_schematics_get_loadouts_state(loadouts: Array) -> Dictionary:
+	return {"loadouts": loadouts}
+
+
+# Schematics.getLoadouts() (Schematics.java:297-299):
+#     public ObjectMap<CoreBlock, Seq<Schematic>> getLoadouts(){
+#         return loadouts;
+# Frame: The frame hands the precomputed map (core-block name to loadout list); GD echoes it.
+static func source_schematics_get_loadouts_all_state(loadouts: Dictionary) -> Dictionary:
+	return {"loadouts": loadouts}
+
+
+# Schematics.getDefaultLoadout(CoreBlock) (Schematics.java:301-303):
+#     public @Nullable Schematic getDefaultLoadout(CoreBlock block){
+#         return defaultLoadouts.get(block);
+# Frame: The frame hands the precomputed default loadout (or null); GD echoes the Variant.
+static func source_schematics_get_default_loadout_state(default_loadout: Variant) -> Dictionary:
+	return {"default_loadout": default_loadout}
+
+
+# Schematics.isDefaultLoadout(Schematic) (Schematics.java:305-307):
+#     public boolean isDefaultLoadout(Schematic schem){
+#         return defaultLoadouts.containsValue(schem, true);
+# Frame: The frame hands the precomputed containsValue result; GD echoes the bool.
+static func source_schematics_is_default_loadout_state(is_default: bool) -> Dictionary:
+	return {"is_default_loadout": is_default}
+
+
+# Schematics.getMaxLaunchSize(Block) (Schematics.java:329-331):
+#     public int getMaxLaunchSize(Block block){
+#         return block.size + maxLoadoutSchematicPad*2;
+# Frame: The frame hands the precomputed block size and pad; GD evaluates the one-line arithmetic verbatim.
+static func source_schematics_get_max_launch_size_state(block_size: int, pad: int) -> Dictionary:
+	return {"max_launch_size": block_size + pad * 2}

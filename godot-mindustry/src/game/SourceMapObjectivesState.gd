@@ -11,6 +11,13 @@ class_name SourceMapObjectivesState
 # game object is read. Function order follows
 # the Java order within each family.
 
+# MapObjective base + toString (N2636, batch C8-32
+# SLOT-A18 -- Tier A). Five base methods of
+# mindustry.game.MapObjectives.MapObjective
+# (MapObjectives.java:228-288) and toString of ten
+# subclasses (MapObjectives.java:322-665), appended
+# after any() in Java order.
+
 
 # MapMarkers.get(int) (MapMarkers.java:44-46):
 #     public @Nullable ObjectiveMarker get(int id){
@@ -50,3 +57,338 @@ static func source_map_objectives_get_state(index: int, size: int, objective: Va
 # Frame: qualified() per objective is precomputed; the frame hands the qualified count.
 static func source_map_objectives_any_state(qualified_count: int) -> Dictionary:
 	return {"any": qualified_count > 0}
+
+
+# MapObjectives.MapObjective.isCompleted() (MapObjectives.java:228-230):
+#     public final boolean isCompleted(){
+#         return completed;
+# Frame: The frame hands the precomputed completed flag.
+static func source_map_objectives_map_objective_is_completed_state(completed: bool) -> Dictionary:
+	return {"is_completed": completed}
+
+
+# MapObjectives.MapObjective.qualified() (MapObjectives.java:233-235):
+#     public boolean qualified(){
+#         return !completed && dependencyFinished();
+# Frame: dependencyFinished() (with memoize-mutation) is NOT ported alongside; the frame hands its precomputed result.
+static func source_map_objectives_map_objective_qualified_state(completed: bool, dependency_finished: bool) -> Dictionary:
+	return {"qualified": not completed and dependency_finished}
+
+
+# MapObjectives.MapObjective.text() (MapObjectives.java:275-277):
+#     public @Nullable String text(){
+#         return null;
+# Frame: The base text() is a constant null; subclasses override it (their text() is not in this slot).
+static func source_map_objectives_map_objective_text_state() -> Dictionary:
+	return {"text": null}
+
+
+# MapObjectives.MapObjective.details() (MapObjectives.java:280-282):
+#     public @Nullable String details(){
+#         return details;
+# Frame: The details field is nullable; the frame hands the precomputed string or null.
+static func source_map_objectives_map_objective_details_state(details_text: Variant) -> Dictionary:
+	return {"details": details_text}
+
+
+# MapObjectives.MapObjective.typeName() (MapObjectives.java:285-288):
+#     public String typeName(){
+#         String className = getClass().getSimpleName().replace("Objective", "");
+#         return Core.bundle == null ? className : Core.bundle.get("objective." + className.toLowerCase() + ".name", className);
+# Frame: Core.bundle == null is the headless no-bundle branch; the frame hands localized-or-null.
+static func source_map_objectives_map_objective_type_name_state(class_simple_name: String, localized: Variant) -> Dictionary:
+	return {"type_name": localized if localized != null else class_simple_name.replace("Objective", "")}
+
+
+# MapObjectives.ResearchObjective.toString() (MapObjectives.java:322-324):
+#     public String toString(){
+#         return "research: " + content;
+# Frame: content is the researched content; the frame hands its precomputed name.
+static func source_map_objectives_research_objective_to_string_state(content_name: String) -> Dictionary:
+	return {"to_string": "research: " + content_name}
+
+
+# MapObjectives.ProduceObjective.toString() (MapObjectives.java:353-355):
+#     public String toString(){
+#         return "produce: " + content;
+# Frame: content is the produced content; the frame hands its precomputed name.
+static func source_map_objectives_produce_objective_to_string_state(content_name: String) -> Dictionary:
+	return {"to_string": "produce: " + content_name}
+
+
+# MapObjectives.ItemObjective.toString() (MapObjectives.java:386-388):
+#     public String toString(){
+#         return "item: " + item + " x"  + amount;
+# Frame: Java concat is " x" + amount with NO space after x -- the proof pins "item: copper x5".
+static func source_map_objectives_item_objective_to_string_state(item_name: String, amount: int) -> Dictionary:
+	return {"to_string": "item: " + item_name + " x" + str(amount)}
+
+
+# MapObjectives.CoreItemObjective.toString() (MapObjectives.java:419-421):
+#     public String toString(){
+#         return "coreItem: " + item + " x"  + amount;
+# Frame: Java concat is " x" + amount with NO space after x -- the proof pins "coreItem: copper x5".
+static func source_map_objectives_core_item_objective_to_string_state(item_name: String, amount: int) -> Dictionary:
+	return {"to_string": "coreItem: " + item_name + " x" + str(amount)}
+
+
+# MapObjectives.BuildCountObjective.toString() (MapObjectives.java:452-454):
+#     public String toString(){
+#         return "buildCount: " + block + " x"  + count;
+# Frame: Java concat is " x" + count with NO space after x -- the proof pins "buildCount: conveyor x3".
+static func source_map_objectives_build_count_objective_to_string_state(block_name: String, count: int) -> Dictionary:
+	return {"to_string": "buildCount: " + block_name + " x" + str(count)}
+
+
+# MapObjectives.UnitCountObjective.toString() (MapObjectives.java:485-487):
+#     public String toString(){
+#         return "unitCount: " + unit + " x"  + count;
+# Frame: Java concat is " x" + count with NO space after x -- the proof pins "unitCount: dagger x10".
+static func source_map_objectives_unit_count_objective_to_string_state(unit_name: String, count: int) -> Dictionary:
+	return {"to_string": "unitCount: " + unit_name + " x" + str(count)}
+
+
+# MapObjectives.DestroyUnitsObjective.toString() (MapObjectives.java:511-513):
+#     public String toString(){
+#         return "destroyUnits: " + count;
+# Frame: count is the target number of enemy units destroyed; the frame hands the precomputed count.
+static func source_map_objectives_destroy_units_objective_to_string_state(count: int) -> Dictionary:
+	return {"to_string": "destroyUnits: " + str(count)}
+
+
+# MapObjectives.TimerObjective.toString() (MapObjectives.java:583-585):
+#     public String toString(){
+#         return "timer: " + duration;
+# Frame: duration is a float; GD str(2.0) is "2" while Java Float.toString gives "2.0" -- the frame hands the precomputed Java string, GD never formats the float.
+static func source_map_objectives_timer_objective_to_string_state(duration_text: String) -> Dictionary:
+	return {"to_string": "timer: " + duration_text}
+
+
+# MapObjectives.DestroyBlockObjective.toString() (MapObjectives.java:618-620):
+#     public String toString(){
+#         return "destroyBlock: " + block  + ":" + team + " " + pos;
+# Frame: Java Point2.toString is "(x, y)"; the frame hands the precomputed tile coordinates.
+static func source_map_objectives_destroy_block_objective_to_string_state(block_name: String, team_name: String, pos_x: int, pos_y: int) -> Dictionary:
+	return {"to_string": "destroyBlock: " + block_name + ":" + team_name + " (" + str(pos_x) + ", " + str(pos_y) + ")"}
+
+
+# MapObjectives.DestroyBlocksObjective.toString() (MapObjectives.java:663-665):
+#     public String toString(){
+#         return "destroyBlocks: " + block + ":" + team + " " + Arrays.toString(positions);
+# Frame: Java Arrays.toString(positions) is "[(x1, y1), (x2, y2)]"; the frame hands the precomputed string.
+static func source_map_objectives_destroy_blocks_objective_to_string_state(block_name: String, team_name: String, positions_text: String) -> Dictionary:
+	return {"to_string": "destroyBlocks: " + block_name + ":" + team_name + " " + positions_text}
+
+
+# MapObjective toString x3 + update x12 (N2637, batch C8-32
+# SLOT-A19 -- Tier A). Three toString methods and twelve
+# update() methods of mindustry.game.MapObjectives subclasses
+# (MapObjectives.java:307-737), appended after the A18
+# toString functions in Java order. update() frames hand
+# precomputed live predicates; GD evaluates one boolean
+# expression.
+
+# MapObjectives.ResearchObjective.update() (MapObjectives.java:307-309):
+#     public boolean update(){
+#         return content.unlocked();
+# Frame: content.unlocked() is live (reads net.client() + researched + unlocked field); the frame hands the precomputed bool.
+static func source_map_objectives_research_objective_update_state(content_unlocked: bool) -> Dictionary:
+	return {"update": content_unlocked}
+
+# MapObjectives.ProduceObjective.update() (MapObjectives.java:338-340):
+#     public boolean update(){
+#         return content.unlocked();
+# Frame: content.unlocked() is live (reads net.client() + researched + unlocked field); the frame hands the precomputed bool.
+static func source_map_objectives_produce_objective_update_state(content_unlocked: bool) -> Dictionary:
+	return {"update": content_unlocked}
+
+# MapObjectives.ItemObjective.update() (MapObjectives.java:371-373):
+#     public boolean update(){
+#         return state.rules.defaultTeam.items().has(item, amount);
+# Frame: state.rules.defaultTeam.items().has(item, amount) is live; the frame hands the precomputed bool.
+static func source_map_objectives_item_objective_update_state(has_item: bool) -> Dictionary:
+	return {"update": has_item}
+
+# MapObjectives.CoreItemObjective.update() (MapObjectives.java:404-406):
+#     public boolean update(){
+#         return state.stats.coreItemCount.get(item) >= amount;
+# Frame: state.stats.coreItemCount.get(item) is live; the frame hands the precomputed count and target amount.
+static func source_map_objectives_core_item_objective_update_state(current_count: int, amount: int) -> Dictionary:
+	return {"update": current_count >= amount}
+
+# MapObjectives.BuildCountObjective.update() (MapObjectives.java:437-439):
+#     public boolean update(){
+#         return state.stats.placedBlockCount.get(block, 0) >= count;
+# Frame: state.stats.placedBlockCount.get(block, 0) is live; the frame hands the precomputed placed count.
+static func source_map_objectives_build_count_objective_update_state(placed_count: int, count: int) -> Dictionary:
+	return {"update": placed_count >= count}
+
+# MapObjectives.UnitCountObjective.update() (MapObjectives.java:470-472):
+#     public boolean update(){
+#         return state.rules.defaultTeam.data().countType(unit) >= count;
+# Frame: state.rules.defaultTeam.data().countType(unit) is live; the frame hands the precomputed unit count.
+static func source_map_objectives_unit_count_objective_update_state(unit_count: int, count: int) -> Dictionary:
+	return {"update": unit_count >= count}
+
+# MapObjectives.DestroyUnitsObjective.update() (MapObjectives.java:501-503):
+#     public boolean update(){
+#         return state.stats.enemyUnitsDestroyed >= count;
+# Frame: state.stats.enemyUnitsDestroyed is live; the frame hands the precomputed destroyed count.
+static func source_map_objectives_destroy_units_objective_update_state(destroyed: int, count: int) -> Dictionary:
+	return {"update": destroyed >= count}
+
+# MapObjectives.DestroyBlockObjective.update() (MapObjectives.java:602-605):
+#     public boolean update(){
+#         var build = world.build(pos.x, pos.y);
+#         return build == null || build.team != team || build.block != block;
+# Frame: world.build(pos.x, pos.y) is live; the frame hands the precomputed build presence/team/block.
+static func source_map_objectives_destroy_block_objective_update_state(build_present: bool, build_team: String, build_block: String, team: String, block: String) -> Dictionary:
+	return {"update": (not build_present) or build_team != team or build_block != block}
+
+# MapObjectives.DestroyBlocksObjective.update() (MapObjectives.java:648-650):
+#     public boolean update(){
+#         return progress() >= positions.length;
+# Frame: progress() is B14.4 and is NOT a dependency blocking this slot; the frame hands the precomputed progress and total.
+static func source_map_objectives_destroy_blocks_objective_update_state(progress: int, total: int) -> Dictionary:
+	return {"update": progress >= total}
+
+# MapObjectives.CommandModeObjective.update() (MapObjectives.java:671-673):
+#     public boolean update(){
+#         return headless || control.input.selectedUnits.contains(u -> u.isCommandable() && u.command().hasCommand());
+# Frame: control.input.selectedUnits.contains(...) is live input selection; the frame hands the precomputed bool.
+static func source_map_objectives_command_mode_objective_update_state(headless: bool, any_commandable_selected: bool) -> Dictionary:
+	return {"update": headless or any_commandable_selected}
+
+# MapObjectives.CommandModeObjective.toString() (MapObjectives.java:681-683):
+#     public String toString(){
+#         return "commandMode";
+# Frame: The toString is a constant; no inputs.
+static func source_map_objectives_command_mode_objective_to_string_state() -> Dictionary:
+	return {"to_string": "commandMode"}
+
+# MapObjectives.FlagObjective.update() (MapObjectives.java:699-701):
+#     public boolean update(){
+#         return state.rules.objectiveFlags.contains(flag);
+# Frame: state.rules.objectiveFlags.contains(flag) is live; the frame hands the precomputed bool.
+static func source_map_objectives_flag_objective_update_state(flag_set: bool) -> Dictionary:
+	return {"update": flag_set}
+
+# MapObjectives.FlagObjective.toString() (MapObjectives.java:717-719):
+#     public String toString(){
+#         return "flag: " + flag;
+# Frame: flag is the objective flag name (MapObjectives.java:688); the frame hands the precomputed name.
+static func source_map_objectives_flag_objective_to_string_state(flag: String) -> Dictionary:
+	return {"to_string": "flag: " + flag}
+
+# MapObjectives.DestroyCoreObjective.update() (MapObjectives.java:725-727):
+#     public boolean update(){
+#         return state.rules.waveTeam.cores().size == 0;
+# Frame: state.rules.waveTeam.cores().size is live; the frame hands the precomputed core count.
+static func source_map_objectives_destroy_core_objective_update_state(core_count: int) -> Dictionary:
+	return {"update": core_count == 0}
+
+# MapObjectives.DestroyCoreObjective.toString() (MapObjectives.java:735-737):
+#     public String toString(){
+#         return "destroyCore";
+# Frame: The toString is a constant; no inputs.
+static func source_map_objectives_destroy_core_objective_to_string_state() -> Dictionary:
+	return {"to_string": "destroyCore"}
+
+# MapObjective text x12 (N2638, batch C8-32
+# SLOT-A20 -- Tier A). Twelve text() methods of
+# mindustry.game.MapObjectives subclasses
+# (MapObjectives.java:312-732), appended after the A19
+# functions in Java order. text() frames hand
+# preformatted bundle strings; GD echoes them verbatim.
+
+
+# MapObjectives.ResearchObjective.text() (MapObjectives.java:312-314):
+#     public String text(){
+# return Core.bundle.format("objective.research", content.emoji(), content.localizedName);
+# Frame: Core.bundle.format is live bundle formatting; the frame hands the preformatted string.
+static func source_map_objectives_research_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.ProduceObjective.text() (MapObjectives.java:343-345):
+#     public String text(){
+# return Core.bundle.format("objective.produce", content.emoji(), content.localizedName);
+# Frame: Core.bundle.format is live bundle formatting; the frame hands the preformatted string.
+static func source_map_objectives_produce_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.ItemObjective.text() (MapObjectives.java:376-378):
+#     public String text(){
+# return Core.bundle.format("objective.item", state.rules.defaultTeam.items().get(item), amount, item.emoji(), item.localizedName);
+# Frame: The current item count sits inside the preformatted string; the frame hands the formatted string.
+static func source_map_objectives_item_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.CoreItemObjective.text() (MapObjectives.java:409-411):
+#     public String text(){
+# return Core.bundle.format("objective.coreitem", state.stats.coreItemCount.get(item), amount, item.emoji(), item.localizedName);
+# Frame: The current core item count sits inside the preformatted string; the frame hands the formatted string.
+static func source_map_objectives_core_item_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.BuildCountObjective.text() (MapObjectives.java:442-444):
+#     public String text(){
+# return Core.bundle.format("objective.build", count - state.stats.placedBlockCount.get(block, 0), block.emoji(), block.localizedName);
+# Frame: The remaining build count sits inside the preformatted string; the frame hands the formatted string.
+static func source_map_objectives_build_count_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.UnitCountObjective.text() (MapObjectives.java:475-477):
+#     public String text(){
+# return Core.bundle.format("objective.buildunit", count - state.rules.defaultTeam.data().countType(unit), unit.emoji(), unit.localizedName);
+# Frame: The remaining unit count sits inside the preformatted string; the frame hands the formatted string.
+static func source_map_objectives_unit_count_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.DestroyUnitsObjective.text() (MapObjectives.java:506-508):
+#     public String text(){
+# return Core.bundle.format("objective.destroyunits", count - state.stats.enemyUnitsDestroyed);
+# Frame: The remaining enemy count sits inside the preformatted string; the frame hands the formatted string.
+static func source_map_objectives_destroy_units_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.DestroyBlockObjective.text() (MapObjectives.java:608-610):
+#     public String text(){
+# return Core.bundle.format("objective.destroyblock", block.emoji(), block.localizedName);
+# Frame: Core.bundle.format is live bundle formatting; the frame hands the preformatted string.
+static func source_map_objectives_destroy_block_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.DestroyBlocksObjective.text() (MapObjectives.java:653-655):
+#     public String text(){
+# return Core.bundle.format("objective.destroyblocks", progress(), positions.length, block.emoji(), block.localizedName);
+# Frame: progress() sits inside the preformatted string; the frame hands the formatted string.
+static func source_map_objectives_destroy_blocks_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.CommandModeObjective.text() (MapObjectives.java:676-678):
+#     public String text(){
+# return Core.bundle.get("objective.command");
+# Frame: Core.bundle.get is live bundle lookup; the frame hands the resolved string.
+static func source_map_objectives_command_mode_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.FlagObjective.text() (MapObjectives.java:705-714):
+#     public String text(){
+#         if(text == null) return null;
+#
+#         if(text.startsWith("@")){
+#             if(state.mapLocales.containsProperty(text.substring(1))) return state.mapLocales.getProperty(text.substring(1));
+#             return Core.bundle.get(text.substring(1));
+#         }else{
+#             return text;
+#         }
+# Frame: The null / "@"-locale / raw branches resolve before the frame; the frame hands the resolved string (nullable).
+static func source_map_objectives_flag_objective_text_state(formatted_text: Variant) -> Dictionary:
+	return {"text": formatted_text}
+
+# MapObjectives.DestroyCoreObjective.text() (MapObjectives.java:730-732):
+#     public String text(){
+# return Core.bundle.get("objective.destroycore");
+# Frame: Core.bundle.get is live bundle lookup; the frame hands the resolved string.
+static func source_map_objectives_destroy_core_objective_text_state(formatted_text: String) -> Dictionary:
+	return {"text": formatted_text}

@@ -285347,6 +285347,2580 @@
       "runtime_proof": "/root/C08ObjectivesOnPlanetToStringProof",
       "rule": "Source-backed Objectives.OnPlanet.toString() state from core/src/mindustry/game/Objectives.java."
     },
+    "source_map_objective_is_completed_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_is_completed_state",
+      "source_slice": "N2636",
+      "keys": {
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "completed",
+          "rule": "The completed flag (MapObjectives.java:197).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_is_completed_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveIsCompletedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.isCompleted() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objective_is_completed_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_is_completed_state",
+      "source_slice": "N2636",
+      "keys": {
+        "is_completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return completed;",
+          "rule": "Whether the objective is done (MapObjectives.java:228-230).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_is_completed_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveIsCompletedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.isCompleted() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objective_qualified_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_qualified_state",
+      "source_slice": "N2636",
+      "keys": {
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "completed",
+          "rule": "The completed flag (MapObjectives.java:197).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_qualified_state"
+          ]
+        },
+        "dependency_finished": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "dependencyFinished()",
+          "rule": "Whether all parents are completed (MapObjectives.java:217-226).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_qualified_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveQualifiedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.qualified() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objective_qualified_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_qualified_state",
+      "source_slice": "N2636",
+      "keys": {
+        "qualified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return !completed && dependencyFinished();",
+          "rule": "Whether this objective should run at all (MapObjectives.java:233-235).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_qualified_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveQualifiedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.qualified() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_text_state",
+      "source_slice": "N2636",
+      "keys": {
+        "text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return null;",
+          "rule": "The base text() returns null (MapObjectives.java:275-277).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.MapObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objective_details_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_details_state",
+      "source_slice": "N2636",
+      "keys": {
+        "details_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "details",
+          "rule": "The details field (MapObjectives.java:182).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_details_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveDetailsProof",
+      "rule": "Source-backed MapObjectives.MapObjective.details() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objective_details_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_details_state",
+      "source_slice": "N2636",
+      "keys": {
+        "details": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return details;",
+          "rule": "Details that appear upon click (MapObjectives.java:280-282).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_details_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveDetailsProof",
+      "rule": "Source-backed MapObjectives.MapObjective.details() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objective_type_name_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_type_name_state",
+      "source_slice": "N2636",
+      "keys": {
+        "class_simple_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "getClass().getSimpleName()",
+          "rule": "The runtime class simple name (MapObjectives.java:286).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_type_name_state"
+          ]
+        },
+        "localized": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.get(\"objective.\" + className.toLowerCase() + \".name\", className)",
+          "rule": "The bundle-localized type name, or null when headless (MapObjectives.java:287).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_type_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveTypeNameProof",
+      "rule": "Source-backed MapObjectives.MapObjective.typeName() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objective_type_name_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_type_name_state",
+      "source_slice": "N2636",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle == null ? className : Core.bundle.get(\"objective.\" + className.toLowerCase() + \".name\", className);",
+          "rule": "The localized type-name of this objective (MapObjectives.java:285-288).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_type_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveTypeNameProof",
+      "rule": "Source-backed MapObjectives.MapObjective.typeName() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_research_objective_to_string_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_research_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "content_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "content",
+          "rule": "The researched content (MapObjectives.java:298).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_research_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ResearchObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_research_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_research_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"research: \" + content;",
+          "rule": "The research objective as \"research: <content>\" (MapObjectives.java:322-324).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_research_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ResearchObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_produce_objective_to_string_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "content_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "content",
+          "rule": "The produced content (MapObjectives.java:329).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_produce_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ProduceObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_produce_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"produce: \" + content;",
+          "rule": "The produce objective as \"produce: <content>\" (MapObjectives.java:353-355).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_produce_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ProduceObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_item_objective_to_string_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_item_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "item_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "item",
+          "rule": "The item to have in the core (MapObjectives.java:360).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_to_string_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "amount",
+          "rule": "The required amount (MapObjectives.java:361).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_item_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_item_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"item: \" + item + \" x\"  + amount;",
+          "rule": "The item objective as \"item: <item> x<amount>\" (MapObjectives.java:386-388).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_core_item_objective_to_string_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "item_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "item",
+          "rule": "The item to get in the core (MapObjectives.java:393).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_to_string_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "amount",
+          "rule": "The required amount (MapObjectives.java:394).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreItemObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_core_item_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"coreItem: \" + item + \" x\"  + amount;",
+          "rule": "The core-item objective as \"coreItem: <item> x<amount>\" (MapObjectives.java:419-421).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreItemObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_build_count_objective_to_string_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "block_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "block",
+          "rule": "The block to build (MapObjectives.java:426).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_to_string_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "count",
+          "rule": "The required build count (MapObjectives.java:427).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildCountObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.BuildCountObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_build_count_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"buildCount: \" + block + \" x\"  + count;",
+          "rule": "The build-count objective as \"buildCount: <block> x<count>\" (MapObjectives.java:452-454).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildCountObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.BuildCountObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_unit_count_objective_to_string_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "unit_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "unit",
+          "rule": "The unit to produce (MapObjectives.java:459).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_to_string_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "count",
+          "rule": "The required unit count (MapObjectives.java:460).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitCountObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.UnitCountObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_unit_count_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"unitCount: \" + unit + \" x\"  + count;",
+          "rule": "The unit-count objective as \"unitCount: <unit> x<count>\" (MapObjectives.java:485-487).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitCountObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.UnitCountObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_units_objective_to_string_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "count",
+          "rule": "The number of units to destroy (MapObjectives.java:492).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.DestroyUnitsObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_units_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"destroyUnits: \" + count;",
+          "rule": "The destroy-units objective as \"destroyUnits: <count>\" (MapObjectives.java:511-513).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.DestroyUnitsObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_timer_objective_to_string_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "duration_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "duration",
+          "rule": "The timer duration as a Java Float.toString string (MapObjectives.java:518).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TimerObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.TimerObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_timer_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"timer: \" + duration;",
+          "rule": "The timer objective as \"timer: <duration>\" (MapObjectives.java:583-585).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TimerObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.TimerObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_block_objective_to_string_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "block_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "block",
+          "rule": "The block to destroy (MapObjectives.java:591).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_to_string_state"
+          ]
+        },
+        "team_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "team",
+          "rule": "The owning team (MapObjectives.java:590).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_to_string_state"
+          ]
+        },
+        "pos_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "pos.x",
+          "rule": "The target tile x (MapObjectives.java:589).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_to_string_state"
+          ]
+        },
+        "pos_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "pos.y",
+          "rule": "The target tile y (MapObjectives.java:589).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlockObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.DestroyBlockObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_block_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"destroyBlock: \" + block  + \":\" + team + \" \" + pos;",
+          "rule": "The destroy-block objective as \"destroyBlock: <block>:<team> (x, y)\" (MapObjectives.java:618-620).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlockObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.DestroyBlockObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_blocks_objective_to_string_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "block_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "block",
+          "rule": "The block to destroy (MapObjectives.java:626).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_to_string_state"
+          ]
+        },
+        "team_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "team",
+          "rule": "The owning team (MapObjectives.java:625).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_to_string_state"
+          ]
+        },
+        "positions_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Arrays.toString(positions)",
+          "rule": "The positions as a Java Arrays.toString string (MapObjectives.java:624).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_blocks_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_to_string_state",
+      "source_slice": "N2636",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"destroyBlocks: \" + block + \":\" + team + \" \" + Arrays.toString(positions);",
+          "rule": "The destroy-blocks objective as \"destroyBlocks: <block>:<team> [(x, y), ...]\" (MapObjectives.java:663-665).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_research_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_research_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "content_unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "content.unlocked()",
+          "rule": "Whether the research content is unlocked (MapObjectives.java:298, 307-309).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_research_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ResearchObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_research_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_research_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return content.unlocked();",
+          "rule": "Whether the objective is complete (MapObjectives.java:307-309).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_research_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ResearchObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_produce_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "content_unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "content.unlocked()",
+          "rule": "Whether the produced content is unlocked (MapObjectives.java:329, 338-340).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_produce_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ProduceObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_produce_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return content.unlocked();",
+          "rule": "Whether the objective is complete (MapObjectives.java:338-340).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_produce_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ProduceObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_item_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_item_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "has_item": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.rules.defaultTeam.items().has(item, amount)",
+          "rule": "Whether the default team core holds item x amount (MapObjectives.java:360-361, 371-373).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_item_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_item_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.rules.defaultTeam.items().has(item, amount);",
+          "rule": "Whether the objective is complete (MapObjectives.java:371-373).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_core_item_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "current_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.stats.coreItemCount.get(item)",
+          "rule": "How many of the item the core holds (MapObjectives.java:393-394, 404-406).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_update_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "amount",
+          "rule": "The target amount (MapObjectives.java:394).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreItemObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_core_item_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.stats.coreItemCount.get(item) >= amount;",
+          "rule": "Whether the objective is complete (MapObjectives.java:404-406).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreItemObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_build_count_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "placed_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.stats.placedBlockCount.get(block, 0)",
+          "rule": "How many of the block have been placed (MapObjectives.java:426-427, 437-439).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_update_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "count",
+          "rule": "The target count (MapObjectives.java:427).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildCountObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.BuildCountObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_build_count_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.stats.placedBlockCount.get(block, 0) >= count;",
+          "rule": "Whether the objective is complete (MapObjectives.java:437-439).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildCountObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.BuildCountObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_unit_count_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "unit_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.rules.defaultTeam.data().countType(unit)",
+          "rule": "How many of the unit type exist (MapObjectives.java:459-460, 470-472).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_update_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "count",
+          "rule": "The target count (MapObjectives.java:460).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitCountObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.UnitCountObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_unit_count_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.rules.defaultTeam.data().countType(unit) >= count;",
+          "rule": "Whether the objective is complete (MapObjectives.java:470-472).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitCountObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.UnitCountObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_units_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "destroyed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.stats.enemyUnitsDestroyed",
+          "rule": "How many enemy units have been destroyed (MapObjectives.java:492, 501-503).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_update_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "count",
+          "rule": "The target count (MapObjectives.java:492).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyUnitsObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_units_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.stats.enemyUnitsDestroyed >= count;",
+          "rule": "Whether the objective is complete (MapObjectives.java:501-503).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyUnitsObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_block_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "build_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "world.build(pos.x, pos.y)",
+          "rule": "Whether a build exists at the target tile (MapObjectives.java:589-590, 602-605).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state"
+          ]
+        },
+        "build_team": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "build.team",
+          "rule": "The team of the build at the target tile (MapObjectives.java:604).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state"
+          ]
+        },
+        "build_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "build.block",
+          "rule": "The block of the build at the target tile (MapObjectives.java:604).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state"
+          ]
+        },
+        "team": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "team",
+          "rule": "The team that must not own the block (MapObjectives.java:590).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state"
+          ]
+        },
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "block",
+          "rule": "The block that must be destroyed (MapObjectives.java:591).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlockObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyBlockObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_block_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return build == null || build.team != team || build.block != block;",
+          "rule": "Whether the objective is complete (MapObjectives.java:602-605).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlockObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyBlockObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_blocks_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "progress": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "progress()",
+          "rule": "How many target blocks are already destroyed (MapObjectives.java:635-646, 648-650).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_update_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "positions.length",
+          "rule": "How many target positions there are (MapObjectives.java:624).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_blocks_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return progress() >= positions.length;",
+          "rule": "Whether the objective is complete (MapObjectives.java:648-650).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_command_mode_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "headless",
+          "rule": "Whether the game runs headless (MapObjectives.java:671-673).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_command_mode_objective_update_state"
+          ]
+        },
+        "any_commandable_selected": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "control.input.selectedUnits",
+          "rule": "Whether any selected unit is commandable and has a command (MapObjectives.java:672).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_command_mode_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CommandModeObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.CommandModeObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_command_mode_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return headless || control.input.selectedUnits.contains(u -> u.isCommandable() && u.command().hasCommand());",
+          "rule": "Whether the objective is complete (MapObjectives.java:671-673).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_command_mode_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CommandModeObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.CommandModeObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_command_mode_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_to_string_state",
+      "source_slice": "N2637",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"commandMode\";",
+          "rule": "The command-mode objective as \"commandMode\" (MapObjectives.java:681-683).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_command_mode_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CommandModeObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.CommandModeObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_flag_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "flag_set": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.rules.objectiveFlags.contains(flag)",
+          "rule": "Whether the objective flag is set (MapObjectives.java:688, 699-701).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flag_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FlagObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.FlagObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_flag_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.rules.objectiveFlags.contains(flag);",
+          "rule": "Whether the objective is complete (MapObjectives.java:699-701).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flag_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FlagObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.FlagObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_flag_objective_to_string_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_to_string_state",
+      "source_slice": "N2637",
+      "keys": {
+        "flag": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "flag",
+          "rule": "The objective flag name (MapObjectives.java:688).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flag_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FlagObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.FlagObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_flag_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_to_string_state",
+      "source_slice": "N2637",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"flag: \" + flag;",
+          "rule": "The flag objective as \"flag: <flag>\" (MapObjectives.java:717-719).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flag_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FlagObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.FlagObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_core_objective_update_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "core_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "state.rules.waveTeam.cores().size",
+          "rule": "How many cores the wave team has (MapObjectives.java:725-727).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyCoreObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyCoreObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_core_objective_update_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_update_state",
+      "source_slice": "N2637",
+      "keys": {
+        "update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return state.rules.waveTeam.cores().size == 0;",
+          "rule": "Whether the objective is complete (MapObjectives.java:725-727).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyCoreObjectiveUpdateProof",
+      "rule": "Source-backed MapObjectives.DestroyCoreObjective.update() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_core_objective_to_string_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_to_string_state",
+      "source_slice": "N2637",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return \"destroyCore\";",
+          "rule": "The destroy-core objective as \"destroyCore\" (MapObjectives.java:735-737).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyCoreObjectiveToStringProof",
+      "rule": "Source-backed MapObjectives.DestroyCoreObjective.toString() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_research_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_research_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.research\", content.emoji(), content.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.research\" (MapObjectives.java:312-314).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_research_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ResearchObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_research_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_research_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.research\", content.emoji(), content.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:312-314).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_research_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ResearchObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_produce_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.produce\", content.emoji(), content.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.produce\" (MapObjectives.java:343-345).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_produce_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ProduceObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_produce_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.produce\", content.emoji(), content.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:343-345).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_produce_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ProduceObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_item_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_item_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.item\", state.rules.defaultTeam.items().get(item), amount, item.emoji(), item.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.item\" (MapObjectives.java:376-378).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_item_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_item_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.item\", state.rules.defaultTeam.items().get(item), amount, item.emoji(), item.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:376-378).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_core_item_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.coreitem\", state.stats.coreItemCount.get(item), amount, item.emoji(), item.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.coreitem\" (MapObjectives.java:409-411).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreItemObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_core_item_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.coreitem\", state.stats.coreItemCount.get(item), amount, item.emoji(), item.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:409-411).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreItemObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_build_count_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.build\", count - state.stats.placedBlockCount.get(block, 0), block.emoji(), block.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.build\" (MapObjectives.java:442-444).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildCountObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.BuildCountObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_build_count_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.build\", count - state.stats.placedBlockCount.get(block, 0), block.emoji(), block.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:442-444).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildCountObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.BuildCountObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_unit_count_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.buildunit\", count - state.rules.defaultTeam.data().countType(unit), unit.emoji(), unit.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.buildunit\" (MapObjectives.java:475-477).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitCountObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.UnitCountObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_unit_count_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.buildunit\", count - state.rules.defaultTeam.data().countType(unit), unit.emoji(), unit.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:475-477).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitCountObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.UnitCountObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_units_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.destroyunits\", count - state.stats.enemyUnitsDestroyed)",
+          "rule": "The preformatted bundle string for \"objective.destroyunits\" (MapObjectives.java:506-508).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyUnitsObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_units_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.destroyunits\", count - state.stats.enemyUnitsDestroyed);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:506-508).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_units_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyUnitsObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyUnitsObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_block_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.destroyblock\", block.emoji(), block.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.destroyblock\" (MapObjectives.java:608-610).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlockObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyBlockObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_block_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.destroyblock\", block.emoji(), block.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:608-610).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlockObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyBlockObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_blocks_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.format(\"objective.destroyblocks\", progress(), positions.length, block.emoji(), block.localizedName)",
+          "rule": "The preformatted bundle string for \"objective.destroyblocks\" (MapObjectives.java:653-655).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_blocks_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.format(\"objective.destroyblocks\", progress(), positions.length, block.emoji(), block.localizedName);",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:653-655).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_command_mode_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.get(\"objective.command\")",
+          "rule": "The preformatted bundle string for \"objective.command\" (MapObjectives.java:676-678).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_command_mode_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CommandModeObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.CommandModeObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_command_mode_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_command_mode_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.get(\"objective.command\");",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:676-678).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_command_mode_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CommandModeObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.CommandModeObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_flag_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "text",
+          "rule": "The resolved objective text after the null / \"@\"-locale / raw branches (MapObjectives.java:705-714).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flag_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FlagObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.FlagObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_flag_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flag_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(text == null) return null;",
+          "rule": "The resolved text, null when the flag text is null (MapObjectives.java:705-714).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flag_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FlagObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.FlagObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_core_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "formatted_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "Core.bundle.get(\"objective.destroycore\")",
+          "rule": "The preformatted bundle string for \"objective.destroycore\" (MapObjectives.java:730-732).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyCoreObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyCoreObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_destroy_core_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_text_state",
+      "source_slice": "N2638",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle.get(\"objective.destroycore\");",
+          "rule": "The objective text, exactly the preformatted bundle string (MapObjectives.java:730-732).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_core_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyCoreObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.DestroyCoreObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_schematic_name_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_name_state",
+      "source_slice": "N2639",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "tags.get(\"name\", \"unknown\")",
+          "rule": "The schematic tags dictionary (Schematic.java:63-65).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicNameProof",
+      "rule": "Source-backed Schematic.name() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_name_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_name_state",
+      "source_slice": "N2639",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return tags.get(\"name\", \"unknown\");",
+          "rule": "The schematic name, tags \"name\" or \"unknown\" (Schematic.java:63-65).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicNameProof",
+      "rule": "Source-backed Schematic.name() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_description_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_description_state",
+      "source_slice": "N2639",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "tags.get(\"description\", \"\")",
+          "rule": "The schematic tags dictionary (Schematic.java:67-69).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicDescriptionProof",
+      "rule": "Source-backed Schematic.description() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_description_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_description_state",
+      "source_slice": "N2639",
+      "keys": {
+        "description": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return tags.get(\"description\", \"\");",
+          "rule": "The schematic description, tags \"description\" or \"\" (Schematic.java:67-69).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicDescriptionProof",
+      "rule": "Source-backed Schematic.description() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_steam_tag_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_steam_tag_state",
+      "source_slice": "N2639",
+      "keys": {
+        "steam_tag": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return \"schematic\";",
+          "rule": "The Steam tag, always \"schematic\" (Schematic.java:103-105).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_steam_tag_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicSteamTagProof",
+      "rule": "Source-backed Schematic.steamTag() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_compare_to_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_compare_to_state",
+      "source_slice": "N2639",
+      "keys": {
+        "comparison": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "name().compareTo(schematic.name())",
+          "rule": "Java String.compareTo of the two schematic names (Schematic.java:122-124) -- the signed char difference, not just the sign. E.g. \"b\" vs \"A\" is 33.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicCompareToProof",
+      "rule": "Source-backed Schematic.compareTo(Schematic) state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_compare_to_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_compare_to_state",
+      "source_slice": "N2639",
+      "keys": {
+        "compare": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return name().compareTo(schematic.name());",
+          "rule": "The String.compareTo result, magnitude included (Schematic.java:122-124).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicCompareToProof",
+      "rule": "Source-backed Schematic.compareTo(Schematic) state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematics_all_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_all_state",
+      "source_slice": "N2639",
+      "keys": {
+        "schematics": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "all",
+          "rule": "The full schematic list (Schematics.java:159-161).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsAllProof",
+      "rule": "Source-backed Schematics.all() state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_all_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_all_state",
+      "source_slice": "N2639",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return all;",
+          "rule": "The full schematic list (Schematics.java:159-161).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsAllProof",
+      "rule": "Source-backed Schematics.all() state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_has_preview_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_has_preview_state",
+      "source_slice": "N2639",
+      "keys": {
+        "has_preview": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "previews.containsKey(schematic)",
+          "rule": "Whether the previews map contains the schematic (Schematics.java:196-198).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_has_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsHasPreviewProof",
+      "rule": "Source-backed Schematics.hasPreview(Schematic) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_has_preview_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_has_preview_state",
+      "source_slice": "N2639",
+      "keys": {
+        "has_preview": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return previews.containsKey(schematic);",
+          "rule": "Whether the schematic has a cached preview (Schematics.java:196-198).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_has_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsHasPreviewProof",
+      "rule": "Source-backed Schematics.hasPreview(Schematic) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_loadouts_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_loadouts_state",
+      "source_slice": "N2639",
+      "keys": {
+        "loadouts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "loadouts.get(block, Seq::new)",
+          "rule": "The loadouts for the core block, an empty Seq when absent (Schematics.java:293-295).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_loadouts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsProof",
+      "rule": "Source-backed Schematics.getLoadouts(CoreBlock) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_loadouts_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_loadouts_state",
+      "source_slice": "N2639",
+      "keys": {
+        "loadouts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return loadouts.get(block, Seq::new);",
+          "rule": "The loadouts for the core block (Schematics.java:293-295).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_loadouts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsProof",
+      "rule": "Source-backed Schematics.getLoadouts(CoreBlock) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_loadouts_all_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_loadouts_all_state",
+      "source_slice": "N2639",
+      "keys": {
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "loadouts",
+          "rule": "The whole core-block to loadouts map (Schematics.java:297-299).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_loadouts_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsAllProof",
+      "rule": "Source-backed Schematics.getLoadouts() state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_loadouts_all_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_loadouts_all_state",
+      "source_slice": "N2639",
+      "keys": {
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return loadouts;",
+          "rule": "The whole core-block to loadouts map (Schematics.java:297-299).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_loadouts_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsAllProof",
+      "rule": "Source-backed Schematics.getLoadouts() state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_default_loadout_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_default_loadout_state",
+      "source_slice": "N2639",
+      "keys": {
+        "default_loadout": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "defaultLoadouts.get(block)",
+          "rule": "The default loadout for the core block, null when absent (Schematics.java:301-303).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_default_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetDefaultLoadoutProof",
+      "rule": "Source-backed Schematics.getDefaultLoadout(CoreBlock) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_default_loadout_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_default_loadout_state",
+      "source_slice": "N2639",
+      "keys": {
+        "default_loadout": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return defaultLoadouts.get(block);",
+          "rule": "The default loadout, null when the block has none (Schematics.java:301-303).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_default_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetDefaultLoadoutProof",
+      "rule": "Source-backed Schematics.getDefaultLoadout(CoreBlock) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_is_default_loadout_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_is_default_loadout_state",
+      "source_slice": "N2639",
+      "keys": {
+        "is_default": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "defaultLoadouts.containsValue(schem, true)",
+          "rule": "Whether the default-loadouts map contains the schematic (Schematics.java:305-307).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_is_default_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsIsDefaultLoadoutProof",
+      "rule": "Source-backed Schematics.isDefaultLoadout(Schematic) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_is_default_loadout_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_is_default_loadout_state",
+      "source_slice": "N2639",
+      "keys": {
+        "is_default_loadout": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return defaultLoadouts.containsValue(schem, true);",
+          "rule": "Whether the schematic is a default loadout (Schematics.java:305-307).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_is_default_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsIsDefaultLoadoutProof",
+      "rule": "Source-backed Schematics.isDefaultLoadout(Schematic) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_max_launch_size_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_max_launch_size_state",
+      "source_slice": "N2639",
+      "keys": {
+        "block_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "block.size",
+          "rule": "The block size (Schematics.java:329-331).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_max_launch_size_state"
+          ]
+        },
+        "pad": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "maxLoadoutSchematicPad",
+          "rule": "The max loadout schematic pad (Schematics.java:329-331).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_max_launch_size_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetMaxLaunchSizeProof",
+      "rule": "Source-backed Schematics.getMaxLaunchSize(Block) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_max_launch_size_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_max_launch_size_state",
+      "source_slice": "N2639",
+      "keys": {
+        "max_launch_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return block.size + maxLoadoutSchematicPad*2;",
+          "rule": "block.size + maxLoadoutSchematicPad*2 (Schematics.java:329-331).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_max_launch_size_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetMaxLaunchSizeProof",
+      "rule": "Source-backed Schematics.getMaxLaunchSize(Block) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_sector_info_sector_data_matches_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_sector_data_matches_state",
+      "source_slice": "N2640",
+      "keys": {
+        "preset_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "sector.preset != null",
+          "rule": "Whether the sector has a preset (SectorInfo.java:99).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        },
+        "map_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "sector.preset.generator.map.width",
+          "rule": "The preset map width (SectorInfo.java:99).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        },
+        "map_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "sector.preset.generator.map.height",
+          "rule": "The preset map height (SectorInfo.java:99).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        },
+        "last_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "lastWidth",
+          "rule": "The last saved map width (SectorInfo.java:99).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        },
+        "last_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "lastHeight",
+          "rule": "The last saved map height (SectorInfo.java:99).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        },
+        "preset_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "sector.preset.name",
+          "rule": "The preset name, or null without a preset (SectorInfo.java:102).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        },
+        "last_preset_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "lastPresetName",
+          "rule": "The last saved preset name (SectorInfo.java:102).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoSectorDataMatchesProof",
+      "rule": "Source-backed SectorInfo.sectorDataMatches(Sector) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_sector_data_matches_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_sector_data_matches_state",
+      "source_slice": "N2640",
+      "keys": {
+        "matches": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return Structs.eq(sector.preset == null ? null : sector.preset.name, lastPresetName);",
+          "rule": "Whether the sector was last saved with the same preset (SectorInfo.java:98-103).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_sector_data_matches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoSectorDataMatchesProof",
+      "rule": "Source-backed SectorInfo.sectorDataMatches(Sector) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_has_export_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_has_export_state",
+      "source_slice": "N2640",
+      "keys": {
+        "present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "exp != null",
+          "rule": "Whether an export stat exists for the item (SectorInfo.java:138).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_has_export_state"
+          ]
+        },
+        "mean": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "exp.mean",
+          "rule": "The precomputed export mean (SectorInfo.java:138).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_has_export_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHasExportProof",
+      "rule": "Source-backed SectorInfo.hasExport(Item) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_has_export_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_has_export_state",
+      "source_slice": "N2640",
+      "keys": {
+        "has_export": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return exp != null && exp.mean > 0f;",
+          "rule": "Whether the item has a positive export mean (SectorInfo.java:136-139).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_has_export_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHasExportProof",
+      "rule": "Source-backed SectorInfo.hasExport(Item) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_get_import_rates_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_get_import_rates_state",
+      "source_slice": "N2640",
+      "keys": {
+        "import_rates": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "importRateCache",
+          "rule": "The precomputed import-rate cache array (SectorInfo.java:152-157).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_get_import_rates_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoGetImportRatesProof",
+      "rule": "Source-backed SectorInfo.getImportRates(Planet) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_get_import_rates_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_get_import_rates_state",
+      "source_slice": "N2640",
+      "keys": {
+        "import_rates": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return importRateCache;",
+          "rule": "The import-rate cache array (SectorInfo.java:152-157).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_get_import_rates_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoGetImportRatesProof",
+      "rule": "Source-backed SectorInfo.getImportRates(Planet) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_content_asset_get_full_path_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_get_full_path_state",
+      "source_slice": "N2640",
+      "keys": {
+        "type_folder": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "getType().folder",
+          "rule": "The asset type folder (ContentAsset.java:47).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_get_full_path_state"
+          ]
+        },
+        "folder_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "type.folderName",
+          "rule": "The asset type folder name (ContentAsset.java:47).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_get_full_path_state"
+          ]
+        },
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "type.folderName + \"/\" + path",
+          "rule": "The asset path (ContentAsset.java:47).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_get_full_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetGetFullPathProof",
+      "rule": "Source-backed ContentAsset.getFullPath() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "source_content_asset_get_full_path_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_get_full_path_state",
+      "source_slice": "N2640",
+      "keys": {
+        "full_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        return getType().folder + \"/\" + type.folderName + \"/\" + path;",
+          "rule": "The full asset path (ContentAsset.java:46-48).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_get_full_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetGetFullPathProof",
+      "rule": "Source-backed ContentAsset.getFullPath() state from core/src/mindustry/mod/data/ContentAsset.java."
+    },
+    "source_schematic_stile_copy_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_stile_copy_state",
+      "source_slice": "N2640",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "new Stile(block, x, y, config, rotation)",
+          "rule": "The stile block name (Schematic.java:155).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_copy_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "new Stile(block, x, y, config, rotation)",
+          "rule": "The stile x tile (Schematic.java:155).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_copy_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "new Stile(block, x, y, config, rotation)",
+          "rule": "The stile y tile (Schematic.java:155).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_copy_state"
+          ]
+        },
+        "config": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "new Stile(block, x, y, config, rotation)",
+          "rule": "The stile config (Schematic.java:155).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_copy_state"
+          ]
+        },
+        "rotation": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "new Stile(block, x, y, config, rotation)",
+          "rule": "The stile rotation (Schematic.java:155).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicStileCopyProof",
+      "rule": "Source-backed Schematic.Stile.copy() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_stile_copy_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_stile_copy_state",
+      "source_slice": "N2640",
+      "keys": {
+        "stile": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "            return new Stile(block, x, y, config, rotation);",
+          "rule": "The copied stile as a dictionary (Schematic.java:154-156).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicStileCopyProof",
+      "rule": "Source-backed Schematic.Stile.copy() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_sector_info_export_stat_to_string_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_export_stat_to_string_state",
+      "source_slice": "N2640",
+      "keys": {
+        "mean_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "mean + \"\"",
+          "rule": "The mean already formatted by Java Float.toString (SectorInfo.java:363).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_export_stat_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoExportStatToStringProof",
+      "rule": "Source-backed SectorInfo.ExportStat.toString() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_export_stat_to_string_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_export_stat_to_string_state",
+      "source_slice": "N2640",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            return mean + \"\";",
+          "rule": "The mean as a Java-formatted string (SectorInfo.java:362-364).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_export_stat_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoExportStatToStringProof",
+      "rule": "Source-backed SectorInfo.ExportStat.toString() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_patch_asset_to_string_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_to_string_state",
+      "source_slice": "N2640",
+      "keys": {
+        "is_object": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "json.isObject()",
+          "rule": "Whether the patch JSON parsed as an object (PatchAsset.java:73).",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_to_string_state"
+          ]
+        },
+        "patch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "? patch :",
+          "rule": "The raw patch string (PatchAsset.java:73).",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_to_string_state"
+          ]
+        },
+        "pretty": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "json.prettyPrint(OutputType.minimal, 2)",
+          "rule": "The precomputed pretty-printed JSON (PatchAsset.java:73).",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetToStringProof",
+      "rule": "Source-backed PatchAsset.toString() state from core/src/mindustry/mod/data/PatchAsset.java."
+    },
+    "source_patch_asset_to_string_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_to_string_state",
+      "source_slice": "N2640",
+      "keys": {
+        "to_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        return !json.isObject() ? patch : json.prettyPrint(OutputType.minimal, 2);",
+          "rule": "The patch as a string (PatchAsset.java:71-74).",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetToStringProof",
+      "rule": "Source-backed PatchAsset.toString() state from core/src/mindustry/mod/data/PatchAsset.java."
+    },
     "source_l_executor_set_i_receiver": {
       "status": "active",
       "owner": "LExecutor.SetI.java_method_run_0",
