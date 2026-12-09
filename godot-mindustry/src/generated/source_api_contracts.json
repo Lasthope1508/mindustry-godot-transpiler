@@ -101230,6 +101230,131 @@
       ],
       "runtime_proof": "/root/C08ContentParserParserProof",
       "rule": "Source-backed ContentParser.parser() state from core/src/mindustry/mod/ContentParser.java."
+    },
+    "SourceTypeIOState.source_type_io_read_content_state": {
+      "status": "active",
+      "source_slice": "N2650",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readContent(Reads)",
+      "params": [
+        {
+          "name": "type_ordinal",
+          "type": "int",
+          "schema": "source_type_io_read_content_state_input.type_ordinal"
+        },
+        {
+          "name": "content_id",
+          "type": "int",
+          "schema": "source_type_io_read_content_state_input.content_id"
+        },
+        {
+          "name": "content_name",
+          "type": "Variant",
+          "schema": "source_type_io_read_content_state_input.content_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content"
+      ],
+      "tests": [
+        "test_c08_type_io_read_content_registration",
+        "test_all_c08_type_io_read_content_input_evidence_is_exact",
+        "test_type_io_read_content_state",
+        "test_reference_graph_and_actual_c08_type_io_read_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadContentProof",
+      "rule": "Source-backed TypeIO.readContent(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_liquid_state": {
+      "status": "active",
+      "source_slice": "N2650",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readLiquid(Reads)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_type_io_read_liquid_state_input.id"
+        },
+        {
+          "name": "liquid_name",
+          "type": "Variant",
+          "schema": "source_type_io_read_liquid_state_input.liquid_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "liquid"
+      ],
+      "tests": [
+        "test_c08_type_io_read_liquid_registration",
+        "test_all_c08_type_io_read_liquid_input_evidence_is_exact",
+        "test_type_io_read_liquid_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidProof",
+      "rule": "Source-backed TypeIO.readLiquid(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_item_state": {
+      "status": "active",
+      "source_slice": "N2650",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readItem(Reads)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_type_io_read_item_state_input.id"
+        },
+        {
+          "name": "item_name",
+          "type": "Variant",
+          "schema": "source_type_io_read_item_state_input.item_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "item"
+      ],
+      "tests": [
+        "test_c08_type_io_read_item_registration",
+        "test_all_c08_type_io_read_item_input_evidence_is_exact",
+        "test_type_io_read_item_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemProof",
+      "rule": "Source-backed TypeIO.readItem(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_weather_state": {
+      "status": "active",
+      "source_slice": "N2650",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readWeather(Reads)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_type_io_read_weather_state_input.id"
+        },
+        {
+          "name": "weather_name",
+          "type": "Variant",
+          "schema": "source_type_io_read_weather_state_input.weather_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "weather"
+      ],
+      "tests": [
+        "test_c08_type_io_read_weather_registration",
+        "test_all_c08_type_io_read_weather_input_evidence_is_exact",
+        "test_type_io_read_weather_state",
+        "test_reference_graph_and_actual_c08_type_io_read_weather"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadWeatherProof",
+      "rule": "Source-backed TypeIO.readWeather(Reads) state from TypeIO.java."
     }
   },
   "policy": {

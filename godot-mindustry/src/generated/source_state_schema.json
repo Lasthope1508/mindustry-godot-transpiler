@@ -290473,6 +290473,208 @@
       },
       "runtime_proof": "/root/C08ContentParserParserProof",
       "rule": "Source-backed ContentParser.parser() state from core/src/mindustry/mod/ContentParser.java."
+    },
+    "source_type_io_read_content_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_content_state",
+      "source_slice": "N2650",
+      "keys": {
+        "type_ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+          "rule": "The already-read byte the Reads stream produced (TypeIO.java:1079): the ContentType ordinal selecting ContentType.all[id].",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_content_state"
+          ]
+        },
+        "content_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1080): the content id passed to content.getByID.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_content_state"
+          ]
+        },
+        "content_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+          "rule": "The content name the frame resolved from content.getByID(ContentType.all[id], read.s()) (TypeIO.java:1080); null when the id is unknown.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadContentProof",
+      "rule": "Source-backed TypeIO.readContent(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_content_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_content_state",
+      "source_slice": "N2650",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+          "rule": "The content (TypeIO.java:1080): the resolved content name, null when the id is unknown.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadContentProof",
+      "rule": "Source-backed TypeIO.readContent(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_liquid_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_liquid_state",
+      "source_slice": "N2650",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.liquid(id);",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1088): the liquid content id, -1 for null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_liquid_state"
+          ]
+        },
+        "liquid_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.liquid(id);",
+          "rule": "The content name the frame resolved from content.liquid(id) (TypeIO.java:1089); null when id is -1.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_liquid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadLiquidProof",
+      "rule": "Source-backed TypeIO.readLiquid(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_liquid_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_liquid_state",
+      "source_slice": "N2650",
+      "keys": {
+        "liquid": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.liquid(id);",
+          "rule": "The liquid (TypeIO.java:1089): null when id is -1, else the resolved liquid name.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_liquid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadLiquidProof",
+      "rule": "Source-backed TypeIO.readLiquid(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_item_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_item_state",
+      "source_slice": "N2650",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.item(id);",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1105): the item content id, -1 for null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_item_state"
+          ]
+        },
+        "item_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.item(id);",
+          "rule": "The content name the frame resolved from content.item(id) (TypeIO.java:1106); null when id is -1.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_item_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadItemProof",
+      "rule": "Source-backed TypeIO.readItem(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_item_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_item_state",
+      "source_slice": "N2650",
+      "keys": {
+        "item": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.item(id);",
+          "rule": "The item (TypeIO.java:1106): null when id is -1, else the resolved item name.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_item_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadItemProof",
+      "rule": "Source-backed TypeIO.readItem(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_weather_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_weather_state",
+      "source_slice": "N2650",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.getByID(ContentType.weather, id);",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1123): the weather content id, -1 for null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_weather_state"
+          ]
+        },
+        "weather_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.getByID(ContentType.weather, id);",
+          "rule": "The content name the frame resolved from content.getByID(ContentType.weather, id) (TypeIO.java:1124); null when id is -1.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadWeatherProof",
+      "rule": "Source-backed TypeIO.readWeather(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_weather_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_weather_state",
+      "source_slice": "N2650",
+      "keys": {
+        "weather": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.getByID(ContentType.weather, id);",
+          "rule": "The weather (TypeIO.java:1124): null when id is -1, else the resolved weather name.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadWeatherProof",
+      "rule": "Source-backed TypeIO.readWeather(Reads) state from TypeIO.java."
     }
   },
   "version": 1

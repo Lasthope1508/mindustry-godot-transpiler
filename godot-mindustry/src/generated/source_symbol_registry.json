@@ -218250,6 +218250,214 @@
         "test_reference_graph_and_actual_c08_content_parser_parser"
       ],
       "runtime_proof": "/root/C08ContentParserParserProof"
+    },
+    "source_type_io_read_content_state_input.type_ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_content_state",
+      "godot_symbol": "source_type_io_read_content_state_input.type_ordinal",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readContent(Reads)",
+      "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+      "rule": "The already-read byte the Reads stream produced (TypeIO.java:1079): the ContentType ordinal selecting ContentType.all[id].",
+      "tests": [
+        "test_c08_type_io_read_content_registration",
+        "test_all_c08_type_io_read_content_input_evidence_is_exact",
+        "test_type_io_read_content_state",
+        "test_reference_graph_and_actual_c08_type_io_read_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadContentProof"
+    },
+    "source_type_io_read_content_state_input.content_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_content_state",
+      "godot_symbol": "source_type_io_read_content_state_input.content_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readContent(Reads)",
+      "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:1080): the content id passed to content.getByID.",
+      "tests": [
+        "test_c08_type_io_read_content_registration",
+        "test_all_c08_type_io_read_content_input_evidence_is_exact",
+        "test_type_io_read_content_state",
+        "test_reference_graph_and_actual_c08_type_io_read_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadContentProof"
+    },
+    "source_type_io_read_content_state_input.content_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_content_state",
+      "godot_symbol": "source_type_io_read_content_state_input.content_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readContent(Reads)",
+      "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+      "rule": "The content name the frame resolved from content.getByID(ContentType.all[id], read.s()) (TypeIO.java:1080); null when the id is unknown.",
+      "tests": [
+        "test_c08_type_io_read_content_registration",
+        "test_all_c08_type_io_read_content_input_evidence_is_exact",
+        "test_type_io_read_content_state",
+        "test_reference_graph_and_actual_c08_type_io_read_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadContentProof"
+    },
+    "source_type_io_read_content_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_content_state",
+      "godot_symbol": "source_type_io_read_content_state_result.content",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readContent(Reads)",
+      "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+      "rule": "The content (TypeIO.java:1080): the resolved content name, null when the id is unknown.",
+      "tests": [
+        "test_c08_type_io_read_content_registration",
+        "test_all_c08_type_io_read_content_input_evidence_is_exact",
+        "test_type_io_read_content_state",
+        "test_reference_graph_and_actual_c08_type_io_read_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadContentProof"
+    },
+    "source_type_io_read_liquid_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_liquid_state",
+      "godot_symbol": "source_type_io_read_liquid_state_input.id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readLiquid(Reads)",
+      "java_expr": "        return id == -1 ? null : content.liquid(id);",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:1088): the liquid content id, -1 for null.",
+      "tests": [
+        "test_c08_type_io_read_liquid_registration",
+        "test_all_c08_type_io_read_liquid_input_evidence_is_exact",
+        "test_type_io_read_liquid_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidProof"
+    },
+    "source_type_io_read_liquid_state_input.liquid_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_liquid_state",
+      "godot_symbol": "source_type_io_read_liquid_state_input.liquid_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readLiquid(Reads)",
+      "java_expr": "        return id == -1 ? null : content.liquid(id);",
+      "rule": "The content name the frame resolved from content.liquid(id) (TypeIO.java:1089); null when id is -1.",
+      "tests": [
+        "test_c08_type_io_read_liquid_registration",
+        "test_all_c08_type_io_read_liquid_input_evidence_is_exact",
+        "test_type_io_read_liquid_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidProof"
+    },
+    "source_type_io_read_liquid_state_result.liquid": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_liquid_state",
+      "godot_symbol": "source_type_io_read_liquid_state_result.liquid",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readLiquid(Reads)",
+      "java_expr": "        return id == -1 ? null : content.liquid(id);",
+      "rule": "The liquid (TypeIO.java:1089): null when id is -1, else the resolved liquid name.",
+      "tests": [
+        "test_c08_type_io_read_liquid_registration",
+        "test_all_c08_type_io_read_liquid_input_evidence_is_exact",
+        "test_type_io_read_liquid_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidProof"
+    },
+    "source_type_io_read_item_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_item_state",
+      "godot_symbol": "source_type_io_read_item_state_input.id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItem(Reads)",
+      "java_expr": "        return id == -1 ? null : content.item(id);",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:1105): the item content id, -1 for null.",
+      "tests": [
+        "test_c08_type_io_read_item_registration",
+        "test_all_c08_type_io_read_item_input_evidence_is_exact",
+        "test_type_io_read_item_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemProof"
+    },
+    "source_type_io_read_item_state_input.item_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_item_state",
+      "godot_symbol": "source_type_io_read_item_state_input.item_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItem(Reads)",
+      "java_expr": "        return id == -1 ? null : content.item(id);",
+      "rule": "The content name the frame resolved from content.item(id) (TypeIO.java:1106); null when id is -1.",
+      "tests": [
+        "test_c08_type_io_read_item_registration",
+        "test_all_c08_type_io_read_item_input_evidence_is_exact",
+        "test_type_io_read_item_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemProof"
+    },
+    "source_type_io_read_item_state_result.item": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_item_state",
+      "godot_symbol": "source_type_io_read_item_state_result.item",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItem(Reads)",
+      "java_expr": "        return id == -1 ? null : content.item(id);",
+      "rule": "The item (TypeIO.java:1106): null when id is -1, else the resolved item name.",
+      "tests": [
+        "test_c08_type_io_read_item_registration",
+        "test_all_c08_type_io_read_item_input_evidence_is_exact",
+        "test_type_io_read_item_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemProof"
+    },
+    "source_type_io_read_weather_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_weather_state",
+      "godot_symbol": "source_type_io_read_weather_state_input.id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readWeather(Reads)",
+      "java_expr": "        return id == -1 ? null : content.getByID(ContentType.weather, id);",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:1123): the weather content id, -1 for null.",
+      "tests": [
+        "test_c08_type_io_read_weather_registration",
+        "test_all_c08_type_io_read_weather_input_evidence_is_exact",
+        "test_type_io_read_weather_state",
+        "test_reference_graph_and_actual_c08_type_io_read_weather"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadWeatherProof"
+    },
+    "source_type_io_read_weather_state_input.weather_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_weather_state",
+      "godot_symbol": "source_type_io_read_weather_state_input.weather_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readWeather(Reads)",
+      "java_expr": "        return id == -1 ? null : content.getByID(ContentType.weather, id);",
+      "rule": "The content name the frame resolved from content.getByID(ContentType.weather, id) (TypeIO.java:1124); null when id is -1.",
+      "tests": [
+        "test_c08_type_io_read_weather_registration",
+        "test_all_c08_type_io_read_weather_input_evidence_is_exact",
+        "test_type_io_read_weather_state",
+        "test_reference_graph_and_actual_c08_type_io_read_weather"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadWeatherProof"
+    },
+    "source_type_io_read_weather_state_result.weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_weather_state",
+      "godot_symbol": "source_type_io_read_weather_state_result.weather",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readWeather(Reads)",
+      "java_expr": "        return id == -1 ? null : content.getByID(ContentType.weather, id);",
+      "rule": "The weather (TypeIO.java:1124): null when id is -1, else the resolved weather name.",
+      "tests": [
+        "test_c08_type_io_read_weather_registration",
+        "test_all_c08_type_io_read_weather_input_evidence_is_exact",
+        "test_type_io_read_weather_state",
+        "test_reference_graph_and_actual_c08_type_io_read_weather"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadWeatherProof"
     }
   },
   "version": 1
