@@ -122,3 +122,16 @@ same emitter source. The selected caller graph is verified locally; outer
 LExecutor.runOnce/load and application lifecycle remain open. Both N3018 and
 N3019 remain in-progress/credit0 until final batch acceptance; no mirror/full
 gate or publication is claimed for this source. See the N3019 local report.
+
+## Latest local checkpoint (2026-12-09; supersedes provisional labels above)
+
+The N3018/N3019 zero-credit/in-progress notes above are historical snapshots.
+The current N3018–N3022 local candidate carries five newly implemented source
+methods, with no duplicate credit for N734. Its original full gate stopped
+at 5,900/8,009 on a proof preload-alias rule; that RED is preserved, never waived.
+Only three aliases in two own fixtures were renamed; original assertions and
+resource paths remain unchanged. Fresh GUI/MCP reruns and the integrated
+687-test/371-subtest suite passed on main `505b78e76`. Final mirror/full gate and
+publication remain pending. See the current final-batch report for exact
+source commits, evidence hashes, scopes and limits. Throwable lifecycle and
+general exception/caller lowering remain open; this does not complete them.
