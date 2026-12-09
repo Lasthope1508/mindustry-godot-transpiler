@@ -1,21 +1,28 @@
-# Windows N3018–N3022 — final publication candidate
+# Windows N3018–N3022 — validated batch, main merge pending
 
-Status: **LOCAL CANDIDATE; final mirror/full gate pending; not published**.
-The `26d7aedb1` full-gate attempt stopped RED at 8,637/9,001 tests
-(121/190 chunks): one stale emitted-file-count assertion, zero errors/skips.
-The count assertion is corrected locally; a fresh final gate is still required.
-The focused canonical-catalog test passes with exact count805 and explicit
-membership checks for SetI and BulletHandler; no behavior assertion was removed.
-[Count RED archive](evidence/2026-12-09-windows-n3018-n3022-alias-repair/source-symbol-count-red-preserved.zip)
-SHA256: `1b8c18e2c7cc8624ed249d3cc4f6ec6fd00a577ba7edee2b85056dcfda12d356`.
-Latest integrated main: `aa5607e1955fcf730d1767101601832867719eb9`;
-VM N2611–N2640 are preserved. The original gate RED, minimal alias repair,
-and latest integrated checks are recorded in the 2026-12-09 sections below.
+Status: **PASS on frozen source `ab2130b9b063a29d924c694fbee98455da577982`; main integration/merge pending**.
+The fresh full gate completed **9,413/9,413 tests in 194 chunks, 0 failures,
+0 errors, 0 skips**. The separate physical emitted-class mirror passed all
+805 resources. Terminal acceptance verified all 6,483 frozen source files,
+matching native evidence, ended owned processes/descendants, released locks,
+and free port 7777. No source edit or duplicate gate occurred during this run.
+
+The accepted source includes main `e4e9ecb9b3e8afef0413483d0f1b2376c43ede9d`.
+Latest main at terminal audit is `86aa152d4ba2e2120ed96dedeb21246729eceef3`
+(N2651–N2655), which is not covered by this branch's full-gate claim.
+Those changes remain separate until reviewed integration and matching checks.
+This acceptance does not close the remaining gameplay or accepted net Tier C work.
+
+Earlier sections below preserve RED history and intermediate pending states.
+The final terminal acceptance section supersedes their pre-gate status.
 
 ## 2026-12-09: count RED resolved and main aa560 integrated
 
 The exact canonical-catalog assertion still expected803 after the two nested
-receivers raised the generated manifest to805. Its RED is archived above.
+receivers raised the generated manifest to805. Frozen `26d7aedb1` stopped RED
+at 8,637/9,001 tests (121/190 chunks): one failure, zero errors/skips.
+[Count RED archive](evidence/2026-12-09-windows-n3018-n3022-alias-repair/source-symbol-count-red-preserved.zip)
+SHA256: `1b8c18e2c7cc8624ed249d3cc4f6ec6fd00a577ba7edee2b85056dcfda12d356`.
 The repair retains exact count equality and adds membership checks for both
 new source-backed nested resources. The canonical-catalog test passes on the
 integrated tree; it does not waive the failed full-gate attempt.
@@ -47,12 +54,9 @@ tests are RED evidence and are not reused as a passing gate for this tree.
 | N3022 | ShootSpread.circle(int) and virtual three-argument shoot | 2 |
 | Total | Five previously unclaimed methods; no constructor/field credit | 5 |
 
-Ledger `done` and the five source credits describe this local publication
-candidate. They do not claim a passing full gate or remote publication.
-Publication is conditional on the frozen final candidate passing mirror and
-the complete fresh suite with zero failures, errors and skips. A failed gate
-must retain RED evidence and block publication; it cannot be waived by these
-local candidate labels.
+Ledger `done` and the five source credits describe the accepted branch candidate.
+The terminal gate below proves this exact frozen source; it does not prove
+newer main or a future integration. Original RED evidence remains preserved.
 
 Only this batch's own records changed during adjudication: status/credit and
 deferred descriptions. Binding identity, runtime, assertions of behavior,
@@ -281,3 +285,33 @@ SHA256: `17068c256f4916186113374304ed862b08c10669ead263fe903f94ccde25cbc2`.
 The final mirror and a complete fresh full gate on this integrated source
 remain **PENDING**. Prior gate chunks are excluded; targeted acceptance
 alone does not authorize publication of the batch.
+
+## 2026-12-10: final terminal acceptance on main e4e9 candidate
+
+Frozen source `ab2130b9b063a29d924c694fbee98455da577982` completed **9,413/9,413 tests in 194 chunks**,
+**0 failures, 0 errors, 0 skips**, exit 0, in 14,633.16 seconds.
+Independent audit reconciles every chunk result and its `Ran N` / `OK` log
+with the exact census, and verifies all **6,483 frozen files unchanged**.
+The physical emitted-class mirror passed **805/805 resources**. The repaired
+ShootPattern mirror passed in the full gate; no stopped RED chunks were reused.
+
+Matching integrated checks remain **687 targeted tests / 371 subtests**, all
+nine wiring modules, six validators / 113 JSON modules and five byte-idempotent
+registers. Native Windows GUI/MCP evidence is **628 cases / 115 true flags**,
+Godot **4.6.2.stable.official.71f334935**, empty unexpected errors, matching
+implementation/proof/result hashes. Source credits remain **[1,1,0,1,2]**.
+The watchdog, driver and owned descendants ended; port 7777 is free and owned
+locks are released. No other agent process was stopped.
+
+[Complete gate, source manifest, logs and terminal audits](evidence/2026-12-09-windows-n3018-n3022-shoot-mirror/maine4e9-passing-full-gate.zip)
+SHA256: `459dd1ac28403e1c5690483738cdf75e85358850c6cede3ca33241cbd41da5c5`.
+[Archive member checksums](evidence/2026-12-09-windows-n3018-n3022-shoot-mirror/maine4e9-passing-full-gate-manifest.json).
+
+The publication adds only this report, the archive/checksums and five own GOAL
+status rows after the tested SHA; runtime/test/proof/SSOT source is unchanged.
+The actual publication head is recorded by the PR and local publication audit.
+Remote main `86aa152d4` adds N2651–N2655 across 156 paths. Read-only comparison
+finds no conflicting changed leaves in the three shared SSOT files; this is
+preparation evidence, not integration acceptance. Publish only this proven
+branch, with main integration/merge pending. Any source-changing integration
+requires fresh matching final-source validation before merge.
