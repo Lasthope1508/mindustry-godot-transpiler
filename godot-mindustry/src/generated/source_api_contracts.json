@@ -100855,6 +100855,506 @@
       ],
       "runtime_proof": "/root/C08GenerateInputTileProof; /root/C08SectorDamageCostProof; /root/C08SerpuloPlanetGeneratorAllowNumberedLaunchProof; /root/C08ItemGetAllOresProof; /root/C08ContentAssetHashDataProof; /root/C08LiquidGetAnimationFrameProof",
       "rule": "Source-backed N2645 mixed singles x6 bundle (C8-29 SLOT-B12, Tier B): GenerateFilter.GenerateInput.tile(float, float), SectorDamage.cost(Tile), SerpuloPlanetGenerator.allowNumberedLaunch(Sector), Item.getAllOres(), ContentAsset.hashData(), Liquid.getAnimationFrame()."
+    },
+    "SourceSchematicState.source_schematic_power_consumption_state": {
+      "status": "active",
+      "source_slice": "N2646",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.powerConsumption()",
+      "params": [
+        {
+          "name": "usages",
+          "type": "Array",
+          "schema": "source_schematic_power_consumption_input.usages"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "power_consumption"
+      ],
+      "tests": [
+        "test_c08_schematic_power_consumption_registration",
+        "test_all_c08_schematic_power_consumption_input_evidence_is_exact",
+        "test_schematic_power_consumption_state",
+        "test_reference_graph_and_actual_c08_schematic_power_consumption"
+      ],
+      "runtime_proof": "/root/C08SchematicPowerConsumptionProof",
+      "rule": "Source-backed Schematic.powerConsumption() state from core/src/mindustry/game/Schematic.java."
+    },
+    "SourceSchematicState.source_schematic_has_core_state": {
+      "status": "active",
+      "source_slice": "N2646",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.hasCore()",
+      "params": [
+        {
+          "name": "is_core",
+          "type": "Array",
+          "schema": "source_schematic_has_core_input.is_core"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_core"
+      ],
+      "tests": [
+        "test_c08_schematic_has_core_registration",
+        "test_all_c08_schematic_has_core_input_evidence_is_exact",
+        "test_schematic_has_core_state",
+        "test_reference_graph_and_actual_c08_schematic_has_core"
+      ],
+      "runtime_proof": "/root/C08SchematicHasCoreProof",
+      "rule": "Source-backed Schematic.hasCore() state from core/src/mindustry/game/Schematic.java."
+    },
+    "SourceGameState.source_difficulty_info_state": {
+      "status": "active",
+      "source_slice": "N2646",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "source_method": "Difficulty.info()",
+      "params": [
+        {
+          "name": "enemy_health_multiplier",
+          "type": "float",
+          "schema": "source_difficulty_info_input.enemy_health_multiplier"
+        },
+        {
+          "name": "enemy_spawn_multiplier",
+          "type": "float",
+          "schema": "source_difficulty_info_input.enemy_spawn_multiplier"
+        },
+        {
+          "name": "wave_time_multiplier",
+          "type": "float",
+          "schema": "source_difficulty_info_input.wave_time_multiplier"
+        },
+        {
+          "name": "health_line",
+          "type": "String",
+          "schema": "source_difficulty_info_input.health_line"
+        },
+        {
+          "name": "spawn_line",
+          "type": "String",
+          "schema": "source_difficulty_info_input.spawn_line"
+        },
+        {
+          "name": "wave_line",
+          "type": "String",
+          "schema": "source_difficulty_info_input.wave_line"
+        },
+        {
+          "name": "nomodifiers_text",
+          "type": "String",
+          "schema": "source_difficulty_info_input.nomodifiers_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "info"
+      ],
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof",
+      "rule": "Source-backed Difficulty.info() state from core/src/mindustry/game/Difficulty.java."
+    },
+    "SourceSectorInfoState.source_sector_info_export_rates_state": {
+      "status": "active",
+      "source_slice": "N2647",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.exportRates()",
+      "params": [
+        {
+          "name": "exports",
+          "type": "Array",
+          "schema": "source_sector_info_export_rates_input.exports"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "rates"
+      ],
+      "tests": [
+        "test_c08_sector_info_export_rates_registration",
+        "test_all_c08_sector_info_export_rates_input_evidence_is_exact",
+        "test_sector_info_export_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_export_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoExportRatesProof",
+      "rule": "Source-backed SectorInfo.exportRates() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "SourceSectorInfoState.source_sector_info_any_exports_state": {
+      "status": "active",
+      "source_slice": "N2647",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.anyExports()",
+      "params": [
+        {
+          "name": "means",
+          "type": "Array",
+          "schema": "source_sector_info_any_exports_input.means"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "any_exports"
+      ],
+      "tests": [
+        "test_c08_sector_info_any_exports_registration",
+        "test_all_c08_sector_info_any_exports_input_evidence_is_exact",
+        "test_sector_info_any_exports_state",
+        "test_reference_graph_and_actual_c08_sector_info_any_exports"
+      ],
+      "runtime_proof": "/root/C08SectorInfoAnyExportsProof",
+      "rule": "Source-backed SectorInfo.anyExports() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "SourceSectorInfoState.source_sector_info_import_stats_state": {
+      "status": "active",
+      "source_slice": "N2647",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.importStats(Planet)",
+      "params": [
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_sector_info_import_stats_input.sectors"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "imports"
+      ],
+      "tests": [
+        "test_c08_sector_info_import_stats_registration",
+        "test_all_c08_sector_info_import_stats_input_evidence_is_exact",
+        "test_sector_info_import_stats_state",
+        "test_reference_graph_and_actual_c08_sector_info_import_stats"
+      ],
+      "runtime_proof": "/root/C08SectorInfoImportStatsProof",
+      "rule": "Source-backed SectorInfo.importStats(Planet) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state": {
+      "status": "active",
+      "source_slice": "N2647",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.DestroyBlocksObjective.progress()",
+      "params": [
+        {
+          "name": "destroyed",
+          "type": "Array",
+          "schema": "source_map_objectives_destroy_blocks_objective_progress_input.destroyed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "progress"
+      ],
+      "tests": [
+        "test_c08_destroy_blocks_objective_progress_registration",
+        "test_all_c08_destroy_blocks_objective_progress_input_evidence_is_exact",
+        "test_destroy_blocks_objective_progress_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_progress"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveProgressProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.progress() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2647",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.TimerObjective.text()",
+      "params": [
+        {
+          "name": "text",
+          "type": "String",
+          "schema": "source_map_objectives_timer_objective_text_input.text"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_map_objectives_timer_objective_text_input.duration"
+        },
+        {
+          "name": "multiplier",
+          "type": "float",
+          "schema": "source_map_objectives_timer_objective_text_input.multiplier"
+        },
+        {
+          "name": "countup",
+          "type": "float",
+          "schema": "source_map_objectives_timer_objective_text_input.countup"
+        },
+        {
+          "name": "is_bundle_key",
+          "type": "bool",
+          "schema": "source_map_objectives_timer_objective_text_input.is_bundle_key"
+        },
+        {
+          "name": "has_locale",
+          "type": "bool",
+          "schema": "source_map_objectives_timer_objective_text_input.has_locale"
+        },
+        {
+          "name": "locale_formatted",
+          "type": "String",
+          "schema": "source_map_objectives_timer_objective_text_input.locale_formatted"
+        },
+        {
+          "name": "bundle_formatted",
+          "type": "String",
+          "schema": "source_map_objectives_timer_objective_text_input.bundle_formatted"
+        },
+        {
+          "name": "bundle_format_string",
+          "type": "String",
+          "schema": "source_map_objectives_timer_objective_text_input.bundle_format_string"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.TimerObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state": {
+      "status": "active",
+      "source_slice": "N2648",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "source_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_planets_make_asteroid_input.name"
+        },
+        {
+          "name": "parent_name",
+          "type": "String",
+          "schema": "source_planets_make_asteroid_input.parent_name"
+        },
+        {
+          "name": "base_name",
+          "type": "String",
+          "schema": "source_planets_make_asteroid_input.base_name"
+        },
+        {
+          "name": "tint_name",
+          "type": "String",
+          "schema": "source_planets_make_asteroid_input.tint_name"
+        },
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_planets_make_asteroid_input.seed"
+        },
+        {
+          "name": "tint_thresh",
+          "type": "float",
+          "schema": "source_planets_make_asteroid_input.tint_thresh"
+        },
+        {
+          "name": "pieces",
+          "type": "int",
+          "schema": "source_planets_make_asteroid_input.pieces"
+        },
+        {
+          "name": "scale",
+          "type": "float",
+          "schema": "source_planets_make_asteroid_input.scale"
+        },
+        {
+          "name": "tint_color",
+          "type": "Variant",
+          "schema": "source_planets_make_asteroid_input.tint_color"
+        },
+        {
+          "name": "base_color",
+          "type": "Variant",
+          "schema": "source_planets_make_asteroid_input.base_color"
+        },
+        {
+          "name": "generator_config",
+          "type": "Dictionary",
+          "schema": "source_planets_make_asteroid_input.generator_config"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "planet"
+      ],
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof",
+      "rule": "Source-backed Planets.makeAsteroid() state from core/src/mindustry/content/Planets.java."
+    },
+    "SourceContentParserState.source_content_parser_parser_state": {
+      "status": "active",
+      "source_slice": "N2649",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.parser(ContentType, Func)",
+      "params": [
+        {
+          "name": "type_name",
+          "type": "String",
+          "schema": "source_content_parser_parser_input.type_name"
+        },
+        {
+          "name": "constructor_name",
+          "type": "String",
+          "schema": "source_content_parser_parser_input.constructor_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "parser"
+      ],
+      "tests": [
+        "test_c08_content_parser_parser_registration",
+        "test_all_c08_content_parser_parser_input_evidence_is_exact",
+        "test_content_parser_parser_state",
+        "test_reference_graph_and_actual_c08_content_parser_parser"
+      ],
+      "runtime_proof": "/root/C08ContentParserParserProof",
+      "rule": "Source-backed ContentParser.parser() state from core/src/mindustry/mod/ContentParser.java."
+    },
+    "SourceTypeIOState.source_type_io_read_content_state": {
+      "status": "active",
+      "source_slice": "N2650",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readContent(Reads)",
+      "params": [
+        {
+          "name": "type_ordinal",
+          "type": "int",
+          "schema": "source_type_io_read_content_state_input.type_ordinal"
+        },
+        {
+          "name": "content_id",
+          "type": "int",
+          "schema": "source_type_io_read_content_state_input.content_id"
+        },
+        {
+          "name": "content_name",
+          "type": "Variant",
+          "schema": "source_type_io_read_content_state_input.content_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content"
+      ],
+      "tests": [
+        "test_c08_type_io_read_content_registration",
+        "test_all_c08_type_io_read_content_input_evidence_is_exact",
+        "test_type_io_read_content_state",
+        "test_reference_graph_and_actual_c08_type_io_read_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadContentProof",
+      "rule": "Source-backed TypeIO.readContent(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_liquid_state": {
+      "status": "active",
+      "source_slice": "N2650",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readLiquid(Reads)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_type_io_read_liquid_state_input.id"
+        },
+        {
+          "name": "liquid_name",
+          "type": "Variant",
+          "schema": "source_type_io_read_liquid_state_input.liquid_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "liquid"
+      ],
+      "tests": [
+        "test_c08_type_io_read_liquid_registration",
+        "test_all_c08_type_io_read_liquid_input_evidence_is_exact",
+        "test_type_io_read_liquid_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidProof",
+      "rule": "Source-backed TypeIO.readLiquid(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_item_state": {
+      "status": "active",
+      "source_slice": "N2650",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readItem(Reads)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_type_io_read_item_state_input.id"
+        },
+        {
+          "name": "item_name",
+          "type": "Variant",
+          "schema": "source_type_io_read_item_state_input.item_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "item"
+      ],
+      "tests": [
+        "test_c08_type_io_read_item_registration",
+        "test_all_c08_type_io_read_item_input_evidence_is_exact",
+        "test_type_io_read_item_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemProof",
+      "rule": "Source-backed TypeIO.readItem(Reads) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_weather_state": {
+      "status": "active",
+      "source_slice": "N2650",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readWeather(Reads)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_type_io_read_weather_state_input.id"
+        },
+        {
+          "name": "weather_name",
+          "type": "Variant",
+          "schema": "source_type_io_read_weather_state_input.weather_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "weather"
+      ],
+      "tests": [
+        "test_c08_type_io_read_weather_registration",
+        "test_all_c08_type_io_read_weather_input_evidence_is_exact",
+        "test_type_io_read_weather_state",
+        "test_reference_graph_and_actual_c08_type_io_read_weather"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadWeatherProof",
+      "rule": "Source-backed TypeIO.readWeather(Reads) state from TypeIO.java."
     }
   },
   "policy": {

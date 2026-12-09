@@ -289844,6 +289844,838 @@
       "runtime_proof": "/root/C08LiquidGetAnimationFrameProof",
       "rule": "Source-backed Liquid.getAnimationFrame() state from core/src/mindustry/type/Liquid.java."
     },
+    "source_schematic_power_consumption_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_power_consumption_state",
+      "source_slice": "N2646",
+      "keys": {
+        "usages": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "tiles.sumf(s -> s.block.consPower != null ? s.block.consPower.usage : 0f)",
+          "rule": "The per-tile consPower usage, precomputed (0.0 where a tile block has no consPower) (Schematic.java:37-39).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_power_consumption_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicPowerConsumptionProof",
+      "rule": "Source-backed Schematic.powerConsumption() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_power_consumption_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_power_consumption_state",
+      "source_slice": "N2646",
+      "keys": {
+        "power_consumption": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return tiles.sumf(s -> s.block.consPower != null ? s.block.consPower.usage : 0f);",
+          "rule": "The summed power consumption of the schematic tiles (Schematic.java:37-39).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_power_consumption_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicPowerConsumptionProof",
+      "rule": "Source-backed Schematic.powerConsumption() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_has_core_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_has_core_state",
+      "source_slice": "N2646",
+      "keys": {
+        "is_core": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "tiles.contains(s -> s.block instanceof CoreBlock)",
+          "rule": "The per-tile is-CoreBlock flags, precomputed (Schematic.java:53-55).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_has_core_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicHasCoreProof",
+      "rule": "Source-backed Schematic.hasCore() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_has_core_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_has_core_state",
+      "source_slice": "N2646",
+      "keys": {
+        "has_core": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return tiles.contains(s -> s.block instanceof CoreBlock);",
+          "rule": "Whether any schematic tile is a core block (Schematic.java:53-55).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_has_core_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicHasCoreProof",
+      "rule": "Source-backed Schematic.hasCore() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_difficulty_info_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_difficulty_info_state",
+      "source_slice": "N2646",
+      "keys": {
+        "enemy_health_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "enemyHealthMultiplier == 1f",
+          "rule": "The enemy health multiplier (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        },
+        "enemy_spawn_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "enemySpawnMultiplier == 1f",
+          "rule": "The enemy spawn multiplier (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        },
+        "wave_time_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "waveTimeMultiplier == 1f",
+          "rule": "The wave time multiplier (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        },
+        "health_line": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "Core.bundle.format(\"difficulty.enemyHealthMultiplier\", percentStat(enemyHealthMultiplier))",
+          "rule": "The precomputed bundle.format line for the enemy health multiplier (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        },
+        "spawn_line": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "Core.bundle.format(\"difficulty.enemySpawnMultiplier\", percentStat(enemySpawnMultiplier))",
+          "rule": "The precomputed bundle.format line for the enemy spawn multiplier (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        },
+        "wave_line": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "Core.bundle.format(\"difficulty.waveTimeMultiplier\", percentStatNeg(waveTimeMultiplier))",
+          "rule": "The precomputed bundle.format line for the wave time multiplier (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        },
+        "nomodifiers_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "Core.bundle.get(\"difficulty.nomodifiers\")",
+          "rule": "The precomputed \"difficulty.nomodifiers\" bundle text (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DifficultyInfoProof",
+      "rule": "Source-backed Difficulty.info() state from core/src/mindustry/game/Difficulty.java."
+    },
+    "source_difficulty_info_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_difficulty_info_state",
+      "source_slice": "N2646",
+      "keys": {
+        "info": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Difficulty.java",
+          "java_expr": "        return res.isEmpty() ? Core.bundle.get(\"difficulty.nomodifiers\") : res;",
+          "rule": "The difficulty info text: one formatted line per non-1.0 multiplier with a trailing newline each, or the nomodifiers text when empty (Difficulty.java:23-30).",
+          "used_by": [
+            "SourceGameState.source_difficulty_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DifficultyInfoProof",
+      "rule": "Source-backed Difficulty.info() state from core/src/mindustry/game/Difficulty.java."
+    },
+    "source_sector_info_export_rates_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_export_rates_state",
+      "source_slice": "N2647",
+      "keys": {
+        "exports": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        export.each((item, value) -> map.put(item, value.mean));",
+          "rule": "The precomputed export entries {item, mean} (SectorInfo.java:325).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_export_rates_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoExportRatesProof",
+      "rule": "Source-backed SectorInfo.exportRates() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_export_rates_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_export_rates_state",
+      "source_slice": "N2647",
+      "keys": {
+        "rates": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return map;",
+          "rule": "The item -> mean export-rate map (SectorInfo.java:326).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_export_rates_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoExportRatesProof",
+      "rule": "Source-backed SectorInfo.exportRates() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_any_exports_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_any_exports_state",
+      "source_slice": "N2647",
+      "keys": {
+        "means": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        export.each((i, e) -> returnf += e.mean);",
+          "rule": "The precomputed export means (SectorInfo.java:332).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_any_exports_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoAnyExportsProof",
+      "rule": "Source-backed SectorInfo.anyExports() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_any_exports_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_any_exports_state",
+      "source_slice": "N2647",
+      "keys": {
+        "any_exports": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return returnf >= 0.01f;",
+          "rule": "Whether the summed export mean reaches 0.01 (SectorInfo.java:333).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_any_exports_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoAnyExportsProof",
+      "rule": "Source-backed SectorInfo.anyExports() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_import_stats_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_import_stats_state",
+      "source_slice": "N2647",
+      "keys": {
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        eachImport(planet, sector -> sector.info.export.each((item, stat) -> imports.get(item, ExportStat::new).mean += stat.mean));",
+          "rule": "The precomputed import sectors, each with its export entries {item, mean} (SectorInfo.java:340).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_import_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoImportStatsProof",
+      "rule": "Source-backed SectorInfo.importStats(Planet) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_import_stats_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_import_stats_state",
+      "source_slice": "N2647",
+      "keys": {
+        "imports": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return imports;",
+          "rule": "The item -> summed-mean import map (SectorInfo.java:341).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_import_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoImportStatsProof",
+      "rule": "Source-backed SectorInfo.importStats(Planet) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_map_objectives_destroy_blocks_objective_progress_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state",
+      "source_slice": "N2647",
+      "keys": {
+        "destroyed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                if(build == null || build.team != team || build.block != block){",
+          "rule": "One precomputed bool per position: true when the build is null, on the wrong team or the wrong block (MapObjectives.java:640).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveProgressProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.progress() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objectives_destroy_blocks_objective_progress_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state",
+      "source_slice": "N2647",
+      "keys": {
+        "progress": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return count;",
+          "rule": "The number of destroyed positions (MapObjectives.java:644).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveProgressProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.progress() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objectives_timer_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "source_slice": "N2647",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(text != null){",
+          "rule": "The timer text, nullable (MapObjectives.java:543).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                int i = (int)((duration * state.rules.objectiveTimerMultiplier - countup) / 60f);",
+          "rule": "The timer duration in ticks (MapObjectives.java:544).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                int i = (int)((duration * state.rules.objectiveTimerMultiplier - countup) / 60f);",
+          "rule": "The objective timer multiplier (MapObjectives.java:544).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "countup": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                int i = (int)((duration * state.rules.objectiveTimerMultiplier - countup) / 60f);",
+          "rule": "The elapsed countup in ticks (MapObjectives.java:544).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "is_bundle_key": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                if(text.startsWith(\"@\")){",
+          "rule": "Whether the text starts with \"@\" (MapObjectives.java:561).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "has_locale": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    if(state.mapLocales.containsProperty(text.substring(1))){",
+          "rule": "Whether mapLocales has the bundle key (MapObjectives.java:562).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "locale_formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                            return state.mapLocales.getFormatted(text.substring(1), timeString.toString());",
+          "rule": "The precomputed mapLocales.getFormatted result (MapObjectives.java:564).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "bundle_formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    return Core.bundle.format(text.substring(1), timeString.toString());",
+          "rule": "The precomputed Core.bundle.format result (MapObjectives.java:569).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "bundle_format_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                        return Core.bundle.formatString(text, timeString.toString());",
+          "rule": "The precomputed Core.bundle.formatString result (MapObjectives.java:576).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TimerObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.TimerObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objectives_timer_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "source_slice": "N2647",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                return Core.bundle.formatString(text, timeString.toString());",
+          "rule": "The formatted timer text, or null when the text is null (MapObjectives.java:576-580).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TimerObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.TimerObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_planets_make_asteroid_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "source_slice": "N2648",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "String name",
+          "rule": "The asteroid planet name (Planets.java:172).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state"
+          ]
+        },
+        "parent_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "Planet parent",
+          "rule": "The parent planet name, precomputed (Planets.java:172).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state"
+          ]
+        },
+        "base_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "Block base",
+          "rule": "The base block name, precomputed (Planets.java:172).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state"
+          ]
+        },
+        "tint_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "Block tint",
+          "rule": "The tint block name, precomputed (Planets.java:172).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state"
+          ]
+        },
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "int seed",
+          "rule": "The mesh/generator seed (Planets.java:172).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state"
+          ]
+        },
+        "tint_thresh": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "float tintThresh",
+          "rule": "The NoiseMesh color threshold (Planets.java:172).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state"
+          ]
+        },
+        "pieces": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "int pieces",
+          "rule": "The number of extra MatMesh pieces (Planets.java:172).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state"
+          ]
+        },
+        "scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "float scale",
+          "rule": "The asteroid scale; camRadius is 0.68f * scale (Planets.java:172).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state"
+          ]
+        },
+        "tint_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "tint.mapColor",
+          "rule": "The tint block mapColor, precomputed (Planets.java:186).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state"
+          ]
+        },
+        "base_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "base.mapColor",
+          "rule": "The base block mapColor, precomputed (Planets.java:189).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state"
+          ]
+        },
+        "generator_config": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "cgen.get((AsteroidGenerator)generator);",
+          "rule": "The post-cgen AsteroidGenerator config, precomputed -- the Cons callback effect carried as data (Planets.java:183).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof",
+      "rule": "Source-backed Planets.makeAsteroid() state from core/src/mindustry/content/Planets.java."
+    },
+    "source_planets_make_asteroid_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "source_slice": "N2648",
+      "keys": {
+        "planet": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "        return new Planet(name, parent, 0.12f){{",
+          "rule": "The asteroid planet config dict: radius 0.12f plus the twelve init-block fields, generator descriptor and meshLoader descriptor (Planets.java:173-210).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof",
+      "rule": "Source-backed Planets.makeAsteroid() state from core/src/mindustry/content/Planets.java."
+    },
+    "source_content_parser_parser_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_parser_state",
+      "source_slice": "N2649",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "ContentType type",
+          "rule": "The ContentType of the content the parser creates, precomputed as its name (ContentParser.java:923).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parser_state"
+          ]
+        },
+        "constructor_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "Func<String, T> constructor",
+          "rule": "The constructor Func, precomputed as its name -- GD never calls it (ContentParser.java:923).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parser_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserParserProof",
+      "rule": "Source-backed ContentParser.parser() state from core/src/mindustry/mod/ContentParser.java."
+    },
+    "source_content_parser_parser_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_parser_state",
+      "source_slice": "N2649",
+      "keys": {
+        "parser": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return (mod, name, value) -> {",
+          "rule": "The created TypeParser binding: content_type + constructor (ContentParser.java:924).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parser_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserParserProof",
+      "rule": "Source-backed ContentParser.parser() state from core/src/mindustry/mod/ContentParser.java."
+    },
+    "source_type_io_read_content_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_content_state",
+      "source_slice": "N2650",
+      "keys": {
+        "type_ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+          "rule": "The already-read byte the Reads stream produced (TypeIO.java:1079): the ContentType ordinal selecting ContentType.all[id].",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_content_state"
+          ]
+        },
+        "content_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1080): the content id passed to content.getByID.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_content_state"
+          ]
+        },
+        "content_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+          "rule": "The content name the frame resolved from content.getByID(ContentType.all[id], read.s()) (TypeIO.java:1080); null when the id is unknown.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadContentProof",
+      "rule": "Source-backed TypeIO.readContent(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_content_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_content_state",
+      "source_slice": "N2650",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+          "rule": "The content (TypeIO.java:1080): the resolved content name, null when the id is unknown.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadContentProof",
+      "rule": "Source-backed TypeIO.readContent(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_liquid_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_liquid_state",
+      "source_slice": "N2650",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.liquid(id);",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1088): the liquid content id, -1 for null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_liquid_state"
+          ]
+        },
+        "liquid_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.liquid(id);",
+          "rule": "The content name the frame resolved from content.liquid(id) (TypeIO.java:1089); null when id is -1.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_liquid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadLiquidProof",
+      "rule": "Source-backed TypeIO.readLiquid(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_liquid_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_liquid_state",
+      "source_slice": "N2650",
+      "keys": {
+        "liquid": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.liquid(id);",
+          "rule": "The liquid (TypeIO.java:1089): null when id is -1, else the resolved liquid name.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_liquid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadLiquidProof",
+      "rule": "Source-backed TypeIO.readLiquid(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_item_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_item_state",
+      "source_slice": "N2650",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.item(id);",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1105): the item content id, -1 for null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_item_state"
+          ]
+        },
+        "item_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.item(id);",
+          "rule": "The content name the frame resolved from content.item(id) (TypeIO.java:1106); null when id is -1.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_item_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadItemProof",
+      "rule": "Source-backed TypeIO.readItem(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_item_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_item_state",
+      "source_slice": "N2650",
+      "keys": {
+        "item": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.item(id);",
+          "rule": "The item (TypeIO.java:1106): null when id is -1, else the resolved item name.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_item_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadItemProof",
+      "rule": "Source-backed TypeIO.readItem(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_weather_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_weather_state",
+      "source_slice": "N2650",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.getByID(ContentType.weather, id);",
+          "rule": "The already-read short the Reads stream produced (TypeIO.java:1123): the weather content id, -1 for null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_weather_state"
+          ]
+        },
+        "weather_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.getByID(ContentType.weather, id);",
+          "rule": "The content name the frame resolved from content.getByID(ContentType.weather, id) (TypeIO.java:1124); null when id is -1.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadWeatherProof",
+      "rule": "Source-backed TypeIO.readWeather(Reads) state from TypeIO.java."
+    },
+    "source_type_io_read_weather_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_weather_state",
+      "source_slice": "N2650",
+      "keys": {
+        "weather": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return id == -1 ? null : content.getByID(ContentType.weather, id);",
+          "rule": "The weather (TypeIO.java:1124): null when id is -1, else the resolved weather name.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadWeatherProof",
+      "rule": "Source-backed TypeIO.readWeather(Reads) state from TypeIO.java."
+    },
     "source_l_executor_set_i_receiver": {
       "status": "active",
       "owner": "LExecutor.SetI.java_method_run_0",

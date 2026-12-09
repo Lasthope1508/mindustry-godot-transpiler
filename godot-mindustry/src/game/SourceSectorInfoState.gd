@@ -59,6 +59,68 @@ static func source_sector_info_get_import_rate_state(import_rates: Array, item_i
 	return {"import_rate": import_rates[item_id]}
 
 
+# SectorInfo + objectives x5 (N2647, batch C8-34
+# SLOT-B14 -- Tier B). Three SectorInfo methods
+# (SectorInfo.java:323-342), canonical-only.
+# All inputs are precomputed frame values -- no live
+# game object is read. Function order follows
+# the Java order within the family.
+
+# SectorInfo.exportRates() (SectorInfo.java:323-327):
+#     public ObjectFloatMap<Item> exportRates(){
+#         ObjectFloatMap<Item> map = new ObjectFloatMap<>();
+#         export.each((item, value) -> map.put(item, value.mean));
+#         return map;
+#     }
+# Frame: the export map arrives precomputed as an array
+# of {item, mean} entries; GD builds the item -> mean
+# dictionary (map.put overwrites a duplicate item).
+static func source_sector_info_export_rates_state(exports: Array) -> Dictionary:
+	var rates := {}
+	for entry in exports:
+		rates[entry["item"]] = entry["mean"]
+	return {"rates": rates}
+
+
+# SectorInfo.anyExports() (SectorInfo.java:329-334):
+#     public boolean anyExports(){
+#         if(export.size == 0) return false;
+#         returnf = 0f;
+#         export.each((i, e) -> returnf += e.mean);
+#         return returnf >= 0.01f;
+#     }
+# Frame: the export means arrive precomputed as a float
+# array; the scratch field `returnf` must NOT become a
+# GD field -- GD sums into a local. The empty-export
+# early return is the empty array.
+static func source_sector_info_any_exports_state(means: Array) -> Dictionary:
+	if means.is_empty():
+		return {"any_exports": false}
+	var total := 0.0
+	for mean in means:
+		total += mean
+	return {"any_exports": total >= 0.01}
+
+
+# SectorInfo.importStats(Planet) (SectorInfo.java:338-342):
+#     public ObjectMap<Item, ExportStat> importStats(Planet planet){
+#         ObjectMap<Item, ExportStat> imports = new ObjectMap<>();
+#         eachImport(planet, sector -> sector.info.export.each((item, stat) -> imports.get(item, ExportStat::new).mean += stat.mean));
+#         return imports;
+#     }
+# Frame: eachImport's sector walk arrives precomputed --
+# an array of sectors, each with its export entries
+# {item, mean}; GD sums the means per item across
+# sectors (get-or-new then += mean, same as Java).
+static func source_sector_info_import_stats_state(sectors: Array) -> Dictionary:
+	var imports := {}
+	for sector in sectors:
+		for entry in sector["exports"]:
+			var item: String = entry["item"]
+			imports[item] = imports.get(item, 0.0) + entry["mean"]
+	return {"imports": imports}
+
+
 # SectorInfo.ExportStat.toString() (SectorInfo.java:362-364):
 #         public String toString(){
 #             return mean + "";

@@ -3,7 +3,12 @@ class_name SourceTypeIOState
 
 # TypeIO read-decode family (N2611, batch C8-27
 # SLOT-A1 -- Tier A; N2622, batch C8-29
-# SLOT-B1 -- Tier B). N2622 adds the six
+# SLOT-B1 -- Tier B; N2650, batch C8-34
+# SLOT-A1 -- Tier A). N2650 adds the four
+# content-ID lookups of TypeIO.java:1078-1125
+# (readContent, readLiquid, readItem,
+# readWeather), inserted in Java order between
+# the N2611 functions. N2622 adds the six
 # read-decode methods of TypeIO.java:417-839
 # (readCommand, readStance, readBlock,
 # validClientPlanConfig, readKick,
@@ -207,6 +212,35 @@ static func source_type_io_read_color_state(rgba: int) -> Dictionary:
 static func source_type_io_read_color_color_state(rgba: int, cr: float, cg: float, cb: float, ca: float) -> Dictionary:
 	return {"r": float((rgba >> 24) & 0xff) / 255.0, "g": float((rgba >> 16) & 0xff) / 255.0, "b": float((rgba >> 8) & 0xff) / 255.0, "a": float(rgba & 0xff) / 255.0}
 
+# TypeIO.readContent(Reads) (TypeIO.java:1078-1081):
+#     public static Content readContent(Reads read){
+#         byte id = read.b();
+#         return content.getByID(ContentType.all[id], read.s());
+#     }
+# Frame: the frame supplies the already-read
+# type byte as `type_ordinal`, the already-read
+# short as `content_id`, and the content name
+# the frame resolved from
+# content.getByID(ContentType.all[id], read.s())
+# (the callee is NOT ported by this slice).
+# The ordinal and id are carried for frame
+# fidelity; the result is exactly the resolved
+# content name (null when the id is unknown).
+static func source_type_io_read_content_state(type_ordinal: int, content_id: int, content_name: Variant) -> Dictionary:
+	return {"content": content_name}
+
+# TypeIO.readLiquid(Reads) (TypeIO.java:1087-1090):
+#     public static Liquid readLiquid(Reads read){
+#         short id = read.s();
+#         return id == -1 ? null : content.liquid(id);
+#     }
+# Frame: the same -1 sentinel shape as
+# readBlock (TypeIO.java:468-471); the callee
+# content.liquid(id) is NOT ported by this
+# slice, the frame supplies the resolved name.
+static func source_type_io_read_liquid_state(id: int, liquid_name: Variant) -> Dictionary:
+	return {"liquid": null if id == -1 else liquid_name}
+
 # TypeIO.readBulletType(Reads) (TypeIO.java:1096-1097):
 #     public static BulletType readBulletType(Reads read){
 #         return content.getByID(ContentType.bullet, read.s());
@@ -215,6 +249,22 @@ static func source_type_io_read_color_color_state(rgba: int, cr: float, cg: floa
 # type fixed to ContentType.bullet (ordinal 3).
 static func source_type_io_read_bullet_type_state(bullet_id: int) -> Dictionary:
 	return {"bullet_type": bullet_id}
+
+# TypeIO.readItem(Reads) (TypeIO.java:1104-1107):
+#     public static Item readItem(Reads read){
+#         short id = read.s();
+#         return id == -1 ? null : content.item(id);
+#     }
+# Frame: the same -1 sentinel shape as
+# readBlock (TypeIO.java:468-471); the callee
+# content.item(id) is NOT ported by this
+# slice, the frame supplies the resolved name.
+# NOT the plural readItems(Reads) ported by
+# N2611 (TypeIO.java:975-976, the array
+# version) -- a different method with a
+# different jm.
+static func source_type_io_read_item_state(id: int, item_name: Variant) -> Dictionary:
+	return {"item": null if id == -1 else item_name}
 
 # TypeIO.readSound(Reads) (TypeIO.java:1114-1115):
 #     public static Sound readSound(Reads read){
@@ -225,6 +275,19 @@ static func source_type_io_read_bullet_type_state(bullet_id: int) -> Dictionary:
 # frame resolved from Sounds.getSound.
 static func source_type_io_read_sound_state(sound_name: String) -> Dictionary:
 	return {"sound": sound_name}
+
+# TypeIO.readWeather(Reads) (TypeIO.java:1122-1125):
+#     public static Weather readWeather(Reads read){
+#         short id = read.s();
+#         return id == -1 ? null : content.getByID(ContentType.weather, id);
+#     }
+# Frame: the same -1 sentinel shape as
+# readBlock (TypeIO.java:468-471); the callee
+# content.getByID(ContentType.weather, id) is
+# NOT ported by this slice, the frame supplies
+# the resolved name.
+static func source_type_io_read_weather_state(id: int, weather_name: Variant) -> Dictionary:
+	return {"weather": null if id == -1 else weather_name}
 
 # TypeIO.readTraceInfo(Reads) (TypeIO.java:1221-1222):
 #     public static TraceInfo readTraceInfo(Reads read){

@@ -1647,6 +1647,77 @@ static func source_planet_get_sector_state(sectors: Array, tile_id: int) -> Dict
 static func source_planet_visible_state(visible: bool) -> Dictionary:
 	return {"visible": visible}
 
+# Planets.makeAsteroid() (N2648, Planets.java:172-210):
+#     private static Planet makeAsteroid(String name, Planet parent, Block base, Block tint, int seed, float tintThresh, int pieces, float scale, Cons<AsteroidGenerator> cgen){
+#         return new Planet(name, parent, 0.12f){{
+#             hasAtmosphere = false;
+#             updateLighting = false;
+#             sectors.add(new Sector(this, Ptile.empty));
+#             camRadius = 0.68f * scale;
+#             minZoom = 0.6f;
+#             drawOrbit = false;
+#             accessible = false;
+#             clipRadius = 2f;
+#             defaultEnv = Env.space;
+#             icon = "commandRally";
+#             generator = new AsteroidGenerator();
+#             cgen.get((AsteroidGenerator)generator);
+#             meshLoader = () -> { ... };
+#         }};
+#     }
+# A pure config builder: every field of the anonymous Planet
+# subclass is computed from precomputed inputs -- the radius
+# literal 0.12f, the twelve init-block fields, the single
+# empty-ptile sector, and the generator + meshLoader
+# descriptors. The frame carries the parent/base/tint as
+# names, the two mapColors as Colors, and the cgen
+# callback effect as the precomputed generator_config
+# dict (the Cons itself is never ported). meshLoader is
+# a descriptor only: mesh_count is 1 + pieces, the
+# first NoiseMesh args are verbatim (NoiseMesh.java:28
+# 14-arg form: seed, divisions 2, radius 0.12f,
+# octaves 2, persistence 0.55f, scale 0.45f, mag
+# 14f, coct 3, cper 0.6f, cscl 0.38f, cthresh),
+# and the per-piece NoiseMesh records its fixed args
+# plus the random radius/translation ranges -- no
+# mesh is built in GD. TRAP (tinted alpha):
+# tinted is tint.mapColor with alpha 1f - alpha, so
+# GD rebuilds it as Color(r, g, b, 1.0 - a).
+# TRAP (piece count): the Java loop runs while
+# j < pieces, so a non-positive pieces still
+# yields the single first mesh -- GD uses
+# 1 + maxi(pieces, 0). TRAP (float): Java
+# camRadius is float32 0.68f * scale; GD uses
+# float64 -- proof pins with is_equal_approx
+# where the product is not exactly representable.
+static func source_planets_make_asteroid_state(name: String, parent_name: String, base_name: String, tint_name: String, seed: int, tint_thresh: float, pieces: int, scale: float, tint_color: Color, base_color: Color, generator_config: Dictionary) -> Dictionary:
+	var tinted := Color(tint_color.r, tint_color.g, tint_color.b, 1.0 - tint_color.a)
+	var planet := {
+		"name": name,
+		"parent": parent_name,
+		"radius": 0.12,
+		"has_atmosphere": false,
+		"update_lighting": false,
+		"sectors": [{"ptile": "empty"}],
+		"cam_radius": 0.68 * scale,
+		"min_zoom": 0.6,
+		"draw_orbit": false,
+		"accessible": false,
+		"clip_radius": 2.0,
+		"default_env": "space",
+		"icon": "commandRally",
+		"generator": {"kind": "asteroid", "config": generator_config},
+		"mesh_loader": {
+			"icon_color": tint_color,
+			"tinted": tinted,
+			"base_color": base_color,
+			"mesh_count": 1 + maxi(pieces, 0),
+			"first_mesh": {"seed": seed, "divisions": 2, "radius": 0.12, "octaves": 2, "persistence": 0.55, "scale": 0.45, "mag": 14.0, "color1": base_color, "color2": tinted, "coct": 3, "cper": 0.6, "cscl": 0.38, "cthresh": tint_thresh},
+			"piece_mesh": {"seed_offset": 1, "divisions": 1, "radius_base": 0.022, "radius_random": 0.039, "octaves": 2, "persistence": 0.6, "scale": 0.38, "mag": 20.0, "color1": base_color, "color2": tinted, "coct": 3, "cper": 0.6, "cscl": 0.38, "cthresh": tint_thresh, "translation_length_min": 0.44, "translation_length_max": 1.4},
+		},
+	}
+	return {"planet": planet}
+
 # Sector.allowLaunchSchematics() (N2604, Sector.java:93-95):
 #     public boolean allowLaunchSchematics(){
 #         return (preset != null && preset.overrideLaunchDefaults) ? preset.allowLaunchSchematics : planet.allowLaunchSchematics;

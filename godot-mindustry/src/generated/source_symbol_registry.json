@@ -217531,6 +217531,934 @@
       ],
       "runtime_proof": "/root/C08LiquidGetAnimationFrameProof"
     },
+    "source_schematic_power_consumption_input.usages": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_power_consumption_state",
+      "godot_symbol": "source_schematic_power_consumption_input.usages",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.powerConsumption()",
+      "java_expr": "tiles.sumf(s -> s.block.consPower != null ? s.block.consPower.usage : 0f)",
+      "rule": "The per-tile consPower usage, precomputed (0.0 where a tile block has no consPower) (Schematic.java:37-39).",
+      "tests": [
+        "test_c08_schematic_power_consumption_registration",
+        "test_all_c08_schematic_power_consumption_input_evidence_is_exact",
+        "test_schematic_power_consumption_state",
+        "test_reference_graph_and_actual_c08_schematic_power_consumption"
+      ],
+      "runtime_proof": "/root/C08SchematicPowerConsumptionProof"
+    },
+    "source_schematic_power_consumption_result.power_consumption": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_power_consumption_state",
+      "godot_symbol": "source_schematic_power_consumption_result.power_consumption",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.powerConsumption()",
+      "java_expr": "        return tiles.sumf(s -> s.block.consPower != null ? s.block.consPower.usage : 0f);",
+      "rule": "The summed power consumption of the schematic tiles (Schematic.java:37-39).",
+      "tests": [
+        "test_c08_schematic_power_consumption_registration",
+        "test_all_c08_schematic_power_consumption_input_evidence_is_exact",
+        "test_schematic_power_consumption_state",
+        "test_reference_graph_and_actual_c08_schematic_power_consumption"
+      ],
+      "runtime_proof": "/root/C08SchematicPowerConsumptionProof"
+    },
+    "source_schematic_has_core_input.is_core": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_has_core_state",
+      "godot_symbol": "source_schematic_has_core_input.is_core",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.hasCore()",
+      "java_expr": "tiles.contains(s -> s.block instanceof CoreBlock)",
+      "rule": "The per-tile is-CoreBlock flags, precomputed (Schematic.java:53-55).",
+      "tests": [
+        "test_c08_schematic_has_core_registration",
+        "test_all_c08_schematic_has_core_input_evidence_is_exact",
+        "test_schematic_has_core_state",
+        "test_reference_graph_and_actual_c08_schematic_has_core"
+      ],
+      "runtime_proof": "/root/C08SchematicHasCoreProof"
+    },
+    "source_schematic_has_core_result.has_core": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_has_core_state",
+      "godot_symbol": "source_schematic_has_core_result.has_core",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.hasCore()",
+      "java_expr": "        return tiles.contains(s -> s.block instanceof CoreBlock);",
+      "rule": "Whether any schematic tile is a core block (Schematic.java:53-55).",
+      "tests": [
+        "test_c08_schematic_has_core_registration",
+        "test_all_c08_schematic_has_core_input_evidence_is_exact",
+        "test_schematic_has_core_state",
+        "test_reference_graph_and_actual_c08_schematic_has_core"
+      ],
+      "runtime_proof": "/root/C08SchematicHasCoreProof"
+    },
+    "source_difficulty_info_input.enemy_health_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.enemy_health_multiplier",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "enemyHealthMultiplier == 1f",
+      "rule": "The enemy health multiplier (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_input.enemy_spawn_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.enemy_spawn_multiplier",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "enemySpawnMultiplier == 1f",
+      "rule": "The enemy spawn multiplier (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_input.wave_time_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.wave_time_multiplier",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "waveTimeMultiplier == 1f",
+      "rule": "The wave time multiplier (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_input.health_line": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.health_line",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "Core.bundle.format(\"difficulty.enemyHealthMultiplier\", percentStat(enemyHealthMultiplier))",
+      "rule": "The precomputed bundle.format line for the enemy health multiplier (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_input.spawn_line": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.spawn_line",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "Core.bundle.format(\"difficulty.enemySpawnMultiplier\", percentStat(enemySpawnMultiplier))",
+      "rule": "The precomputed bundle.format line for the enemy spawn multiplier (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_input.wave_line": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.wave_line",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "Core.bundle.format(\"difficulty.waveTimeMultiplier\", percentStatNeg(waveTimeMultiplier))",
+      "rule": "The precomputed bundle.format line for the wave time multiplier (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_input.nomodifiers_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_input.nomodifiers_text",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "Core.bundle.get(\"difficulty.nomodifiers\")",
+      "rule": "The precomputed \"difficulty.nomodifiers\" bundle text (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_difficulty_info_result.info": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_difficulty_info_state",
+      "godot_symbol": "source_difficulty_info_result.info",
+      "java_source": "core/src/mindustry/game/Difficulty.java",
+      "java_method": "Difficulty.info()",
+      "java_expr": "        return res.isEmpty() ? Core.bundle.get(\"difficulty.nomodifiers\") : res;",
+      "rule": "The difficulty info text: one formatted line per non-1.0 multiplier with a trailing newline each, or the nomodifiers text when empty (Difficulty.java:23-30).",
+      "tests": [
+        "test_c08_difficulty_info_registration",
+        "test_all_c08_difficulty_info_input_evidence_is_exact",
+        "test_difficulty_info_state",
+        "test_reference_graph_and_actual_c08_difficulty_info"
+      ],
+      "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_sector_info_export_rates_input.exports": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_export_rates_state",
+      "godot_symbol": "source_sector_info_export_rates_input.exports",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.exportRates()",
+      "java_expr": "        export.each((item, value) -> map.put(item, value.mean));",
+      "rule": "The precomputed export entries {item, mean} (SectorInfo.java:325).",
+      "tests": [
+        "test_c08_sector_info_export_rates_registration",
+        "test_all_c08_sector_info_export_rates_input_evidence_is_exact",
+        "test_sector_info_export_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_export_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoExportRatesProof"
+    },
+    "source_sector_info_export_rates_result.rates": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_export_rates_state",
+      "godot_symbol": "source_sector_info_export_rates_result.rates",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.exportRates()",
+      "java_expr": "        return map;",
+      "rule": "The item -> mean export-rate map (SectorInfo.java:326).",
+      "tests": [
+        "test_c08_sector_info_export_rates_registration",
+        "test_all_c08_sector_info_export_rates_input_evidence_is_exact",
+        "test_sector_info_export_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_export_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoExportRatesProof"
+    },
+    "source_sector_info_any_exports_input.means": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_any_exports_state",
+      "godot_symbol": "source_sector_info_any_exports_input.means",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.anyExports()",
+      "java_expr": "        export.each((i, e) -> returnf += e.mean);",
+      "rule": "The precomputed export means (SectorInfo.java:332).",
+      "tests": [
+        "test_c08_sector_info_any_exports_registration",
+        "test_all_c08_sector_info_any_exports_input_evidence_is_exact",
+        "test_sector_info_any_exports_state",
+        "test_reference_graph_and_actual_c08_sector_info_any_exports"
+      ],
+      "runtime_proof": "/root/C08SectorInfoAnyExportsProof"
+    },
+    "source_sector_info_any_exports_result.any_exports": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_any_exports_state",
+      "godot_symbol": "source_sector_info_any_exports_result.any_exports",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.anyExports()",
+      "java_expr": "        return returnf >= 0.01f;",
+      "rule": "Whether the summed export mean reaches 0.01 (SectorInfo.java:333).",
+      "tests": [
+        "test_c08_sector_info_any_exports_registration",
+        "test_all_c08_sector_info_any_exports_input_evidence_is_exact",
+        "test_sector_info_any_exports_state",
+        "test_reference_graph_and_actual_c08_sector_info_any_exports"
+      ],
+      "runtime_proof": "/root/C08SectorInfoAnyExportsProof"
+    },
+    "source_sector_info_import_stats_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_import_stats_state",
+      "godot_symbol": "source_sector_info_import_stats_input.sectors",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.importStats(Planet)",
+      "java_expr": "        eachImport(planet, sector -> sector.info.export.each((item, stat) -> imports.get(item, ExportStat::new).mean += stat.mean));",
+      "rule": "The precomputed import sectors, each with its export entries {item, mean} (SectorInfo.java:340).",
+      "tests": [
+        "test_c08_sector_info_import_stats_registration",
+        "test_all_c08_sector_info_import_stats_input_evidence_is_exact",
+        "test_sector_info_import_stats_state",
+        "test_reference_graph_and_actual_c08_sector_info_import_stats"
+      ],
+      "runtime_proof": "/root/C08SectorInfoImportStatsProof"
+    },
+    "source_sector_info_import_stats_result.imports": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_import_stats_state",
+      "godot_symbol": "source_sector_info_import_stats_result.imports",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.importStats(Planet)",
+      "java_expr": "        return imports;",
+      "rule": "The item -> summed-mean import map (SectorInfo.java:341).",
+      "tests": [
+        "test_c08_sector_info_import_stats_registration",
+        "test_all_c08_sector_info_import_stats_input_evidence_is_exact",
+        "test_sector_info_import_stats_state",
+        "test_reference_graph_and_actual_c08_sector_info_import_stats"
+      ],
+      "runtime_proof": "/root/C08SectorInfoImportStatsProof"
+    },
+    "source_map_objectives_destroy_blocks_objective_progress_input.destroyed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state",
+      "godot_symbol": "source_map_objectives_destroy_blocks_objective_progress_input.destroyed",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.progress()",
+      "java_expr": "                if(build == null || build.team != team || build.block != block){",
+      "rule": "One precomputed bool per position: true when the build is null, on the wrong team or the wrong block (MapObjectives.java:640).",
+      "tests": [
+        "test_c08_destroy_blocks_objective_progress_registration",
+        "test_all_c08_destroy_blocks_objective_progress_input_evidence_is_exact",
+        "test_destroy_blocks_objective_progress_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_progress"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveProgressProof"
+    },
+    "source_map_objectives_destroy_blocks_objective_progress_result.progress": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state",
+      "godot_symbol": "source_map_objectives_destroy_blocks_objective_progress_result.progress",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.progress()",
+      "java_expr": "            return count;",
+      "rule": "The number of destroyed positions (MapObjectives.java:644).",
+      "tests": [
+        "test_c08_destroy_blocks_objective_progress_registration",
+        "test_all_c08_destroy_blocks_objective_progress_input_evidence_is_exact",
+        "test_destroy_blocks_objective_progress_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_progress"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveProgressProof"
+    },
+    "source_map_objectives_timer_objective_text_input.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "            if(text != null){",
+      "rule": "The timer text, nullable (MapObjectives.java:543).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.duration",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                int i = (int)((duration * state.rules.objectiveTimerMultiplier - countup) / 60f);",
+      "rule": "The timer duration in ticks (MapObjectives.java:544).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.multiplier",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                int i = (int)((duration * state.rules.objectiveTimerMultiplier - countup) / 60f);",
+      "rule": "The objective timer multiplier (MapObjectives.java:544).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.countup": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.countup",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                int i = (int)((duration * state.rules.objectiveTimerMultiplier - countup) / 60f);",
+      "rule": "The elapsed countup in ticks (MapObjectives.java:544).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.is_bundle_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.is_bundle_key",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                if(text.startsWith(\"@\")){",
+      "rule": "Whether the text starts with \"@\" (MapObjectives.java:561).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.has_locale": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.has_locale",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                    if(state.mapLocales.containsProperty(text.substring(1))){",
+      "rule": "Whether mapLocales has the bundle key (MapObjectives.java:562).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.locale_formatted": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.locale_formatted",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                            return state.mapLocales.getFormatted(text.substring(1), timeString.toString());",
+      "rule": "The precomputed mapLocales.getFormatted result (MapObjectives.java:564).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.bundle_formatted": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.bundle_formatted",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                    return Core.bundle.format(text.substring(1), timeString.toString());",
+      "rule": "The precomputed Core.bundle.format result (MapObjectives.java:569).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.bundle_format_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.bundle_format_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                        return Core.bundle.formatString(text, timeString.toString());",
+      "rule": "The precomputed Core.bundle.formatString result (MapObjectives.java:576).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_result.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_result.text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                return Core.bundle.formatString(text, timeString.toString());",
+      "rule": "The formatted timer text, or null when the text is null (MapObjectives.java:576-580).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_planets_make_asteroid_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.name",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "String name",
+      "rule": "The asteroid planet name (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.parent_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.parent_name",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "Planet parent",
+      "rule": "The parent planet name, precomputed (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.base_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.base_name",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "Block base",
+      "rule": "The base block name, precomputed (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.tint_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.tint_name",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "Block tint",
+      "rule": "The tint block name, precomputed (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.seed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.seed",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "int seed",
+      "rule": "The mesh/generator seed (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.tint_thresh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.tint_thresh",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "float tintThresh",
+      "rule": "The NoiseMesh color threshold (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.pieces": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.pieces",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "int pieces",
+      "rule": "The number of extra MatMesh pieces (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.scale",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "float scale",
+      "rule": "The asteroid scale; camRadius is 0.68f * scale (Planets.java:172).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.tint_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.tint_color",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "tint.mapColor",
+      "rule": "The tint block mapColor, precomputed (Planets.java:186).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.base_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.base_color",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "base.mapColor",
+      "rule": "The base block mapColor, precomputed (Planets.java:189).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_input.generator_config": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_input.generator_config",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "cgen.get((AsteroidGenerator)generator);",
+      "rule": "The post-cgen AsteroidGenerator config, precomputed -- the Cons callback effect carried as data (Planets.java:183).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_planets_make_asteroid_result.planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_make_asteroid_state",
+      "godot_symbol": "source_planets_make_asteroid_result.planet",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.makeAsteroid(String, Planet, Block, Block, int, float, int, float, Cons)",
+      "java_expr": "        return new Planet(name, parent, 0.12f){{",
+      "rule": "The asteroid planet config dict: radius 0.12f plus the twelve init-block fields, generator descriptor and meshLoader descriptor (Planets.java:173-210).",
+      "tests": [
+        "test_c08_planets_make_asteroid_registration",
+        "test_all_c08_planets_make_asteroid_input_evidence_is_exact",
+        "test_planets_make_asteroid_state",
+        "test_reference_graph_and_actual_c08_planets_make_asteroid"
+      ],
+      "runtime_proof": "/root/C08PlanetsMakeAsteroidProof"
+    },
+    "source_content_parser_parser_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parser_state",
+      "godot_symbol": "source_content_parser_parser_input.type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parser(ContentType, Func)",
+      "java_expr": "ContentType type",
+      "rule": "The ContentType of the content the parser creates, precomputed as its name (ContentParser.java:923).",
+      "tests": [
+        "test_c08_content_parser_parser_registration",
+        "test_all_c08_content_parser_parser_input_evidence_is_exact",
+        "test_content_parser_parser_state",
+        "test_reference_graph_and_actual_c08_content_parser_parser"
+      ],
+      "runtime_proof": "/root/C08ContentParserParserProof"
+    },
+    "source_content_parser_parser_input.constructor_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parser_state",
+      "godot_symbol": "source_content_parser_parser_input.constructor_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parser(ContentType, Func)",
+      "java_expr": "Func<String, T> constructor",
+      "rule": "The constructor Func, precomputed as its name -- GD never calls it (ContentParser.java:923).",
+      "tests": [
+        "test_c08_content_parser_parser_registration",
+        "test_all_c08_content_parser_parser_input_evidence_is_exact",
+        "test_content_parser_parser_state",
+        "test_reference_graph_and_actual_c08_content_parser_parser"
+      ],
+      "runtime_proof": "/root/C08ContentParserParserProof"
+    },
+    "source_content_parser_parser_result.parser": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parser_state",
+      "godot_symbol": "source_content_parser_parser_result.parser",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parser(ContentType, Func)",
+      "java_expr": "        return (mod, name, value) -> {",
+      "rule": "The created TypeParser binding: content_type + constructor (ContentParser.java:924).",
+      "tests": [
+        "test_c08_content_parser_parser_registration",
+        "test_all_c08_content_parser_parser_input_evidence_is_exact",
+        "test_content_parser_parser_state",
+        "test_reference_graph_and_actual_c08_content_parser_parser"
+      ],
+      "runtime_proof": "/root/C08ContentParserParserProof"
+    },
+    "source_type_io_read_content_state_input.type_ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_content_state",
+      "godot_symbol": "source_type_io_read_content_state_input.type_ordinal",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readContent(Reads)",
+      "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+      "rule": "The already-read byte the Reads stream produced (TypeIO.java:1079): the ContentType ordinal selecting ContentType.all[id].",
+      "tests": [
+        "test_c08_type_io_read_content_registration",
+        "test_all_c08_type_io_read_content_input_evidence_is_exact",
+        "test_type_io_read_content_state",
+        "test_reference_graph_and_actual_c08_type_io_read_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadContentProof"
+    },
+    "source_type_io_read_content_state_input.content_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_content_state",
+      "godot_symbol": "source_type_io_read_content_state_input.content_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readContent(Reads)",
+      "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:1080): the content id passed to content.getByID.",
+      "tests": [
+        "test_c08_type_io_read_content_registration",
+        "test_all_c08_type_io_read_content_input_evidence_is_exact",
+        "test_type_io_read_content_state",
+        "test_reference_graph_and_actual_c08_type_io_read_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadContentProof"
+    },
+    "source_type_io_read_content_state_input.content_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_content_state",
+      "godot_symbol": "source_type_io_read_content_state_input.content_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readContent(Reads)",
+      "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+      "rule": "The content name the frame resolved from content.getByID(ContentType.all[id], read.s()) (TypeIO.java:1080); null when the id is unknown.",
+      "tests": [
+        "test_c08_type_io_read_content_registration",
+        "test_all_c08_type_io_read_content_input_evidence_is_exact",
+        "test_type_io_read_content_state",
+        "test_reference_graph_and_actual_c08_type_io_read_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadContentProof"
+    },
+    "source_type_io_read_content_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_content_state",
+      "godot_symbol": "source_type_io_read_content_state_result.content",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readContent(Reads)",
+      "java_expr": "        return content.getByID(ContentType.all[id], read.s());",
+      "rule": "The content (TypeIO.java:1080): the resolved content name, null when the id is unknown.",
+      "tests": [
+        "test_c08_type_io_read_content_registration",
+        "test_all_c08_type_io_read_content_input_evidence_is_exact",
+        "test_type_io_read_content_state",
+        "test_reference_graph_and_actual_c08_type_io_read_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadContentProof"
+    },
+    "source_type_io_read_liquid_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_liquid_state",
+      "godot_symbol": "source_type_io_read_liquid_state_input.id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readLiquid(Reads)",
+      "java_expr": "        return id == -1 ? null : content.liquid(id);",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:1088): the liquid content id, -1 for null.",
+      "tests": [
+        "test_c08_type_io_read_liquid_registration",
+        "test_all_c08_type_io_read_liquid_input_evidence_is_exact",
+        "test_type_io_read_liquid_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidProof"
+    },
+    "source_type_io_read_liquid_state_input.liquid_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_liquid_state",
+      "godot_symbol": "source_type_io_read_liquid_state_input.liquid_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readLiquid(Reads)",
+      "java_expr": "        return id == -1 ? null : content.liquid(id);",
+      "rule": "The content name the frame resolved from content.liquid(id) (TypeIO.java:1089); null when id is -1.",
+      "tests": [
+        "test_c08_type_io_read_liquid_registration",
+        "test_all_c08_type_io_read_liquid_input_evidence_is_exact",
+        "test_type_io_read_liquid_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidProof"
+    },
+    "source_type_io_read_liquid_state_result.liquid": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_liquid_state",
+      "godot_symbol": "source_type_io_read_liquid_state_result.liquid",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readLiquid(Reads)",
+      "java_expr": "        return id == -1 ? null : content.liquid(id);",
+      "rule": "The liquid (TypeIO.java:1089): null when id is -1, else the resolved liquid name.",
+      "tests": [
+        "test_c08_type_io_read_liquid_registration",
+        "test_all_c08_type_io_read_liquid_input_evidence_is_exact",
+        "test_type_io_read_liquid_state",
+        "test_reference_graph_and_actual_c08_type_io_read_liquid"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadLiquidProof"
+    },
+    "source_type_io_read_item_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_item_state",
+      "godot_symbol": "source_type_io_read_item_state_input.id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItem(Reads)",
+      "java_expr": "        return id == -1 ? null : content.item(id);",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:1105): the item content id, -1 for null.",
+      "tests": [
+        "test_c08_type_io_read_item_registration",
+        "test_all_c08_type_io_read_item_input_evidence_is_exact",
+        "test_type_io_read_item_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemProof"
+    },
+    "source_type_io_read_item_state_input.item_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_item_state",
+      "godot_symbol": "source_type_io_read_item_state_input.item_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItem(Reads)",
+      "java_expr": "        return id == -1 ? null : content.item(id);",
+      "rule": "The content name the frame resolved from content.item(id) (TypeIO.java:1106); null when id is -1.",
+      "tests": [
+        "test_c08_type_io_read_item_registration",
+        "test_all_c08_type_io_read_item_input_evidence_is_exact",
+        "test_type_io_read_item_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemProof"
+    },
+    "source_type_io_read_item_state_result.item": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_item_state",
+      "godot_symbol": "source_type_io_read_item_state_result.item",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readItem(Reads)",
+      "java_expr": "        return id == -1 ? null : content.item(id);",
+      "rule": "The item (TypeIO.java:1106): null when id is -1, else the resolved item name.",
+      "tests": [
+        "test_c08_type_io_read_item_registration",
+        "test_all_c08_type_io_read_item_input_evidence_is_exact",
+        "test_type_io_read_item_state",
+        "test_reference_graph_and_actual_c08_type_io_read_item"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadItemProof"
+    },
+    "source_type_io_read_weather_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_weather_state",
+      "godot_symbol": "source_type_io_read_weather_state_input.id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readWeather(Reads)",
+      "java_expr": "        return id == -1 ? null : content.getByID(ContentType.weather, id);",
+      "rule": "The already-read short the Reads stream produced (TypeIO.java:1123): the weather content id, -1 for null.",
+      "tests": [
+        "test_c08_type_io_read_weather_registration",
+        "test_all_c08_type_io_read_weather_input_evidence_is_exact",
+        "test_type_io_read_weather_state",
+        "test_reference_graph_and_actual_c08_type_io_read_weather"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadWeatherProof"
+    },
+    "source_type_io_read_weather_state_input.weather_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_weather_state",
+      "godot_symbol": "source_type_io_read_weather_state_input.weather_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readWeather(Reads)",
+      "java_expr": "        return id == -1 ? null : content.getByID(ContentType.weather, id);",
+      "rule": "The content name the frame resolved from content.getByID(ContentType.weather, id) (TypeIO.java:1124); null when id is -1.",
+      "tests": [
+        "test_c08_type_io_read_weather_registration",
+        "test_all_c08_type_io_read_weather_input_evidence_is_exact",
+        "test_type_io_read_weather_state",
+        "test_reference_graph_and_actual_c08_type_io_read_weather"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadWeatherProof"
+    },
+    "source_type_io_read_weather_state_result.weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_weather_state",
+      "godot_symbol": "source_type_io_read_weather_state_result.weather",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readWeather(Reads)",
+      "java_expr": "        return id == -1 ? null : content.getByID(ContentType.weather, id);",
+      "rule": "The weather (TypeIO.java:1124): null when id is -1, else the resolved weather name.",
+      "tests": [
+        "test_c08_type_io_read_weather_registration",
+        "test_all_c08_type_io_read_weather_input_evidence_is_exact",
+        "test_type_io_read_weather_state",
+        "test_reference_graph_and_actual_c08_type_io_read_weather"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadWeatherProof"
+    },
     "java_completion.generated_transport": {
       "status": "generated",
       "godot_owner": "JavaCompletion",
