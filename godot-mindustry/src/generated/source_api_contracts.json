@@ -100960,6 +100960,171 @@
       ],
       "runtime_proof": "/root/C08DifficultyInfoProof",
       "rule": "Source-backed Difficulty.info() state from core/src/mindustry/game/Difficulty.java."
+    },
+    "SourceSectorInfoState.source_sector_info_export_rates_state": {
+      "status": "active",
+      "source_slice": "N2647",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.exportRates()",
+      "params": [
+        {
+          "name": "exports",
+          "type": "Array",
+          "schema": "source_sector_info_export_rates_input.exports"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "rates"
+      ],
+      "tests": [
+        "test_c08_sector_info_export_rates_registration",
+        "test_all_c08_sector_info_export_rates_input_evidence_is_exact",
+        "test_sector_info_export_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_export_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoExportRatesProof",
+      "rule": "Source-backed SectorInfo.exportRates() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "SourceSectorInfoState.source_sector_info_any_exports_state": {
+      "status": "active",
+      "source_slice": "N2647",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.anyExports()",
+      "params": [
+        {
+          "name": "means",
+          "type": "Array",
+          "schema": "source_sector_info_any_exports_input.means"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "any_exports"
+      ],
+      "tests": [
+        "test_c08_sector_info_any_exports_registration",
+        "test_all_c08_sector_info_any_exports_input_evidence_is_exact",
+        "test_sector_info_any_exports_state",
+        "test_reference_graph_and_actual_c08_sector_info_any_exports"
+      ],
+      "runtime_proof": "/root/C08SectorInfoAnyExportsProof",
+      "rule": "Source-backed SectorInfo.anyExports() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "SourceSectorInfoState.source_sector_info_import_stats_state": {
+      "status": "active",
+      "source_slice": "N2647",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.importStats(Planet)",
+      "params": [
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_sector_info_import_stats_input.sectors"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "imports"
+      ],
+      "tests": [
+        "test_c08_sector_info_import_stats_registration",
+        "test_all_c08_sector_info_import_stats_input_evidence_is_exact",
+        "test_sector_info_import_stats_state",
+        "test_reference_graph_and_actual_c08_sector_info_import_stats"
+      ],
+      "runtime_proof": "/root/C08SectorInfoImportStatsProof",
+      "rule": "Source-backed SectorInfo.importStats(Planet) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state": {
+      "status": "active",
+      "source_slice": "N2647",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.DestroyBlocksObjective.progress()",
+      "params": [
+        {
+          "name": "destroyed",
+          "type": "Array",
+          "schema": "source_map_objectives_destroy_blocks_objective_progress_input.destroyed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "progress"
+      ],
+      "tests": [
+        "test_c08_destroy_blocks_objective_progress_registration",
+        "test_all_c08_destroy_blocks_objective_progress_input_evidence_is_exact",
+        "test_destroy_blocks_objective_progress_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_progress"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveProgressProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.progress() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state": {
+      "status": "active",
+      "source_slice": "N2647",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.TimerObjective.text()",
+      "params": [
+        {
+          "name": "text",
+          "type": "String",
+          "schema": "source_map_objectives_timer_objective_text_input.text"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_map_objectives_timer_objective_text_input.duration"
+        },
+        {
+          "name": "multiplier",
+          "type": "float",
+          "schema": "source_map_objectives_timer_objective_text_input.multiplier"
+        },
+        {
+          "name": "countup",
+          "type": "float",
+          "schema": "source_map_objectives_timer_objective_text_input.countup"
+        },
+        {
+          "name": "is_bundle_key",
+          "type": "bool",
+          "schema": "source_map_objectives_timer_objective_text_input.is_bundle_key"
+        },
+        {
+          "name": "has_locale",
+          "type": "bool",
+          "schema": "source_map_objectives_timer_objective_text_input.has_locale"
+        },
+        {
+          "name": "locale_formatted",
+          "type": "String",
+          "schema": "source_map_objectives_timer_objective_text_input.locale_formatted"
+        },
+        {
+          "name": "bundle_formatted",
+          "type": "String",
+          "schema": "source_map_objectives_timer_objective_text_input.bundle_formatted"
+        },
+        {
+          "name": "bundle_format_string",
+          "type": "String",
+          "schema": "source_map_objectives_timer_objective_text_input.bundle_format_string"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.TimerObjective.text() state from core/src/mindustry/game/MapObjectives.java."
     }
   },
   "policy": {

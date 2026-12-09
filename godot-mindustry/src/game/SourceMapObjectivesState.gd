@@ -245,6 +245,30 @@ static func source_map_objectives_destroy_units_objective_update_state(destroyed
 static func source_map_objectives_destroy_block_objective_update_state(build_present: bool, build_team: String, build_block: String, team: String, block: String) -> Dictionary:
 	return {"update": (not build_present) or build_team != team or build_block != block}
 
+# MapObjectives.DestroyBlocksObjective.progress() (MapObjectives.java:636-645):
+#         public int progress(){
+#             int count = 0;
+#             for(var pos : positions){
+#                 var build = world.build(pos.x, pos.y);
+#                 if(build == null || build.team != team || build.block != block){
+#                     count ++;
+#                 }
+#             }
+#             return count;
+#         }
+# Frame: world.build(pos.x, pos.y) is live; the frame
+# hands one precomputed bool per position (true when
+# the build is null, on the wrong team or the wrong
+# block); GD only counts the trues. (N2647, batch C8-34
+# SLOT-B14 -- Tier B.)
+static func source_map_objectives_destroy_blocks_objective_progress_state(destroyed: Array) -> Dictionary:
+	var count := 0
+	for flag in destroyed:
+		if flag:
+			count += 1
+	return {"progress": count}
+
+
 # MapObjectives.DestroyBlocksObjective.update() (MapObjectives.java:648-650):
 #     public boolean update(){
 #         return progress() >= positions.length;
@@ -350,6 +374,71 @@ static func source_map_objectives_unit_count_objective_text_state(formatted_text
 # Frame: The remaining enemy count sits inside the preformatted string; the frame hands the formatted string.
 static func source_map_objectives_destroy_units_objective_text_state(formatted_text: String) -> Dictionary:
 	return {"text": formatted_text}
+
+# MapObjectives.TimerObjective.text() (MapObjectives.java:542-580):
+#     public String text(){
+#         if(text != null){
+#             int i = (int)((duration * state.rules.objectiveTimerMultiplier - countup) / 60f);
+#             StringBuilder timeString = new StringBuilder();
+#             int m = i / 60;
+#             int s = i % 60;
+#             if(m > 0){
+#                 timeString.append(m);
+#                 timeString.append(":");
+#                 if(s < 10){
+#                     timeString.append("0");
+#                 }
+#             }
+#             timeString.append(s);
+#             if(text.startsWith("@")){
+#                 if(state.mapLocales.containsProperty(text.substring(1))){
+#                     try{
+#                         return state.mapLocales.getFormatted(text.substring(1), timeString.toString());
+#                     }catch(IllegalArgumentException e){
+#                         text = "";
+#                     }
+#                 }
+#                 return Core.bundle.format(text.substring(1), timeString.toString());
+#             }else{
+#                 try{
+#                     return Core.bundle.formatString(text, timeString.toString());
+#                 }catch(IllegalArgumentException e){
+#                     text = "";
+#                 }
+#             }
+#         }
+#         return null;
+#     }
+# Frame: duration / multiplier / countup arrive
+# precomputed; GD builds the m:ss time string itself
+# (int cast truncates, Java % keeps the dividend sign,
+# same in GD). The three formatted results (locale
+# getFormatted, bundle format, bundle formatString)
+# arrive precomputed for the same time string; GD only
+# picks the branch. The catch-mutation `text = ""` is
+# NOT modeled -- proof only uses valid format strings.
+# A null text returns null (GD returns null directly,
+# never str(null) which would be "<null>"). (N2647,
+# batch C8-34 SLOT-B14 -- Tier B.)
+static func source_map_objectives_timer_objective_text_state(text: Variant, duration: float, multiplier: float, countup: float, is_bundle_key: bool, has_locale: bool, locale_formatted: String, bundle_formatted: String, bundle_format_string: String) -> Dictionary:
+	if text == null:
+		return {"text": null}
+	var i: int = int((duration * multiplier - countup) / 60.0)
+	var m: int = i / 60
+	var s: int = i % 60
+	var time_string := ""
+	if m > 0:
+		time_string += str(m)
+		time_string += ":"
+		if s < 10:
+			time_string += "0"
+	time_string += str(s)
+	if is_bundle_key:
+		if has_locale:
+			return {"text": locale_formatted}
+		return {"text": bundle_formatted}
+	return {"text": bundle_format_string}
+
 
 # MapObjectives.DestroyBlockObjective.text() (MapObjectives.java:608-610):
 #     public String text(){

@@ -217722,6 +217722,294 @@
         "test_reference_graph_and_actual_c08_difficulty_info"
       ],
       "runtime_proof": "/root/C08DifficultyInfoProof"
+    },
+    "source_sector_info_export_rates_input.exports": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_export_rates_state",
+      "godot_symbol": "source_sector_info_export_rates_input.exports",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.exportRates()",
+      "java_expr": "        export.each((item, value) -> map.put(item, value.mean));",
+      "rule": "The precomputed export entries {item, mean} (SectorInfo.java:325).",
+      "tests": [
+        "test_c08_sector_info_export_rates_registration",
+        "test_all_c08_sector_info_export_rates_input_evidence_is_exact",
+        "test_sector_info_export_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_export_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoExportRatesProof"
+    },
+    "source_sector_info_export_rates_result.rates": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_export_rates_state",
+      "godot_symbol": "source_sector_info_export_rates_result.rates",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.exportRates()",
+      "java_expr": "        return map;",
+      "rule": "The item -> mean export-rate map (SectorInfo.java:326).",
+      "tests": [
+        "test_c08_sector_info_export_rates_registration",
+        "test_all_c08_sector_info_export_rates_input_evidence_is_exact",
+        "test_sector_info_export_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_export_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoExportRatesProof"
+    },
+    "source_sector_info_any_exports_input.means": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_any_exports_state",
+      "godot_symbol": "source_sector_info_any_exports_input.means",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.anyExports()",
+      "java_expr": "        export.each((i, e) -> returnf += e.mean);",
+      "rule": "The precomputed export means (SectorInfo.java:332).",
+      "tests": [
+        "test_c08_sector_info_any_exports_registration",
+        "test_all_c08_sector_info_any_exports_input_evidence_is_exact",
+        "test_sector_info_any_exports_state",
+        "test_reference_graph_and_actual_c08_sector_info_any_exports"
+      ],
+      "runtime_proof": "/root/C08SectorInfoAnyExportsProof"
+    },
+    "source_sector_info_any_exports_result.any_exports": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_any_exports_state",
+      "godot_symbol": "source_sector_info_any_exports_result.any_exports",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.anyExports()",
+      "java_expr": "        return returnf >= 0.01f;",
+      "rule": "Whether the summed export mean reaches 0.01 (SectorInfo.java:333).",
+      "tests": [
+        "test_c08_sector_info_any_exports_registration",
+        "test_all_c08_sector_info_any_exports_input_evidence_is_exact",
+        "test_sector_info_any_exports_state",
+        "test_reference_graph_and_actual_c08_sector_info_any_exports"
+      ],
+      "runtime_proof": "/root/C08SectorInfoAnyExportsProof"
+    },
+    "source_sector_info_import_stats_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_import_stats_state",
+      "godot_symbol": "source_sector_info_import_stats_input.sectors",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.importStats(Planet)",
+      "java_expr": "        eachImport(planet, sector -> sector.info.export.each((item, stat) -> imports.get(item, ExportStat::new).mean += stat.mean));",
+      "rule": "The precomputed import sectors, each with its export entries {item, mean} (SectorInfo.java:340).",
+      "tests": [
+        "test_c08_sector_info_import_stats_registration",
+        "test_all_c08_sector_info_import_stats_input_evidence_is_exact",
+        "test_sector_info_import_stats_state",
+        "test_reference_graph_and_actual_c08_sector_info_import_stats"
+      ],
+      "runtime_proof": "/root/C08SectorInfoImportStatsProof"
+    },
+    "source_sector_info_import_stats_result.imports": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_import_stats_state",
+      "godot_symbol": "source_sector_info_import_stats_result.imports",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.importStats(Planet)",
+      "java_expr": "        return imports;",
+      "rule": "The item -> summed-mean import map (SectorInfo.java:341).",
+      "tests": [
+        "test_c08_sector_info_import_stats_registration",
+        "test_all_c08_sector_info_import_stats_input_evidence_is_exact",
+        "test_sector_info_import_stats_state",
+        "test_reference_graph_and_actual_c08_sector_info_import_stats"
+      ],
+      "runtime_proof": "/root/C08SectorInfoImportStatsProof"
+    },
+    "source_map_objectives_destroy_blocks_objective_progress_input.destroyed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state",
+      "godot_symbol": "source_map_objectives_destroy_blocks_objective_progress_input.destroyed",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.progress()",
+      "java_expr": "                if(build == null || build.team != team || build.block != block){",
+      "rule": "One precomputed bool per position: true when the build is null, on the wrong team or the wrong block (MapObjectives.java:640).",
+      "tests": [
+        "test_c08_destroy_blocks_objective_progress_registration",
+        "test_all_c08_destroy_blocks_objective_progress_input_evidence_is_exact",
+        "test_destroy_blocks_objective_progress_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_progress"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveProgressProof"
+    },
+    "source_map_objectives_destroy_blocks_objective_progress_result.progress": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state",
+      "godot_symbol": "source_map_objectives_destroy_blocks_objective_progress_result.progress",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.progress()",
+      "java_expr": "            return count;",
+      "rule": "The number of destroyed positions (MapObjectives.java:644).",
+      "tests": [
+        "test_c08_destroy_blocks_objective_progress_registration",
+        "test_all_c08_destroy_blocks_objective_progress_input_evidence_is_exact",
+        "test_destroy_blocks_objective_progress_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_progress"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveProgressProof"
+    },
+    "source_map_objectives_timer_objective_text_input.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "            if(text != null){",
+      "rule": "The timer text, nullable (MapObjectives.java:543).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.duration",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                int i = (int)((duration * state.rules.objectiveTimerMultiplier - countup) / 60f);",
+      "rule": "The timer duration in ticks (MapObjectives.java:544).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.multiplier",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                int i = (int)((duration * state.rules.objectiveTimerMultiplier - countup) / 60f);",
+      "rule": "The objective timer multiplier (MapObjectives.java:544).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.countup": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.countup",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                int i = (int)((duration * state.rules.objectiveTimerMultiplier - countup) / 60f);",
+      "rule": "The elapsed countup in ticks (MapObjectives.java:544).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.is_bundle_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.is_bundle_key",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                if(text.startsWith(\"@\")){",
+      "rule": "Whether the text starts with \"@\" (MapObjectives.java:561).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.has_locale": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.has_locale",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                    if(state.mapLocales.containsProperty(text.substring(1))){",
+      "rule": "Whether mapLocales has the bundle key (MapObjectives.java:562).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.locale_formatted": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.locale_formatted",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                            return state.mapLocales.getFormatted(text.substring(1), timeString.toString());",
+      "rule": "The precomputed mapLocales.getFormatted result (MapObjectives.java:564).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.bundle_formatted": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.bundle_formatted",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                    return Core.bundle.format(text.substring(1), timeString.toString());",
+      "rule": "The precomputed Core.bundle.format result (MapObjectives.java:569).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_input.bundle_format_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_input.bundle_format_string",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                        return Core.bundle.formatString(text, timeString.toString());",
+      "rule": "The precomputed Core.bundle.formatString result (MapObjectives.java:576).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
+    },
+    "source_map_objectives_timer_objective_text_result.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "godot_symbol": "source_map_objectives_timer_objective_text_result.text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.text()",
+      "java_expr": "                return Core.bundle.formatString(text, timeString.toString());",
+      "rule": "The formatted timer text, or null when the text is null (MapObjectives.java:576-580).",
+      "tests": [
+        "test_c08_timer_objective_text_registration",
+        "test_all_c08_timer_objective_text_input_evidence_is_exact",
+        "test_timer_objective_text_state",
+        "test_reference_graph_and_actual_c08_timer_objective_text"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveTextProof"
     }
   },
   "version": 1

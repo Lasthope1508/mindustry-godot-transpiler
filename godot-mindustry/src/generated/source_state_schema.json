@@ -290017,6 +290017,276 @@
       },
       "runtime_proof": "/root/C08DifficultyInfoProof",
       "rule": "Source-backed Difficulty.info() state from core/src/mindustry/game/Difficulty.java."
+    },
+    "source_sector_info_export_rates_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_export_rates_state",
+      "source_slice": "N2647",
+      "keys": {
+        "exports": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        export.each((item, value) -> map.put(item, value.mean));",
+          "rule": "The precomputed export entries {item, mean} (SectorInfo.java:325).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_export_rates_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoExportRatesProof",
+      "rule": "Source-backed SectorInfo.exportRates() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_export_rates_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_export_rates_state",
+      "source_slice": "N2647",
+      "keys": {
+        "rates": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return map;",
+          "rule": "The item -> mean export-rate map (SectorInfo.java:326).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_export_rates_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoExportRatesProof",
+      "rule": "Source-backed SectorInfo.exportRates() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_any_exports_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_any_exports_state",
+      "source_slice": "N2647",
+      "keys": {
+        "means": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        export.each((i, e) -> returnf += e.mean);",
+          "rule": "The precomputed export means (SectorInfo.java:332).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_any_exports_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoAnyExportsProof",
+      "rule": "Source-backed SectorInfo.anyExports() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_any_exports_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_any_exports_state",
+      "source_slice": "N2647",
+      "keys": {
+        "any_exports": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return returnf >= 0.01f;",
+          "rule": "Whether the summed export mean reaches 0.01 (SectorInfo.java:333).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_any_exports_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoAnyExportsProof",
+      "rule": "Source-backed SectorInfo.anyExports() state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_import_stats_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_import_stats_state",
+      "source_slice": "N2647",
+      "keys": {
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        eachImport(planet, sector -> sector.info.export.each((item, stat) -> imports.get(item, ExportStat::new).mean += stat.mean));",
+          "rule": "The precomputed import sectors, each with its export entries {item, mean} (SectorInfo.java:340).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_import_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoImportStatsProof",
+      "rule": "Source-backed SectorInfo.importStats(Planet) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_sector_info_import_stats_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_import_stats_state",
+      "source_slice": "N2647",
+      "keys": {
+        "imports": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        return imports;",
+          "rule": "The item -> summed-mean import map (SectorInfo.java:341).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_import_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoImportStatsProof",
+      "rule": "Source-backed SectorInfo.importStats(Planet) state from core/src/mindustry/game/SectorInfo.java."
+    },
+    "source_map_objectives_destroy_blocks_objective_progress_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state",
+      "source_slice": "N2647",
+      "keys": {
+        "destroyed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                if(build == null || build.team != team || build.block != block){",
+          "rule": "One precomputed bool per position: true when the build is null, on the wrong team or the wrong block (MapObjectives.java:640).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveProgressProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.progress() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objectives_destroy_blocks_objective_progress_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state",
+      "source_slice": "N2647",
+      "keys": {
+        "progress": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return count;",
+          "rule": "The number of destroyed positions (MapObjectives.java:644).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_progress_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveProgressProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.progress() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objectives_timer_objective_text_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "source_slice": "N2647",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(text != null){",
+          "rule": "The timer text, nullable (MapObjectives.java:543).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                int i = (int)((duration * state.rules.objectiveTimerMultiplier - countup) / 60f);",
+          "rule": "The timer duration in ticks (MapObjectives.java:544).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                int i = (int)((duration * state.rules.objectiveTimerMultiplier - countup) / 60f);",
+          "rule": "The objective timer multiplier (MapObjectives.java:544).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "countup": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                int i = (int)((duration * state.rules.objectiveTimerMultiplier - countup) / 60f);",
+          "rule": "The elapsed countup in ticks (MapObjectives.java:544).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "is_bundle_key": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                if(text.startsWith(\"@\")){",
+          "rule": "Whether the text starts with \"@\" (MapObjectives.java:561).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "has_locale": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    if(state.mapLocales.containsProperty(text.substring(1))){",
+          "rule": "Whether mapLocales has the bundle key (MapObjectives.java:562).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "locale_formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                            return state.mapLocales.getFormatted(text.substring(1), timeString.toString());",
+          "rule": "The precomputed mapLocales.getFormatted result (MapObjectives.java:564).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "bundle_formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    return Core.bundle.format(text.substring(1), timeString.toString());",
+          "rule": "The precomputed Core.bundle.format result (MapObjectives.java:569).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        },
+        "bundle_format_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                        return Core.bundle.formatString(text, timeString.toString());",
+          "rule": "The precomputed Core.bundle.formatString result (MapObjectives.java:576).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TimerObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.TimerObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_map_objectives_timer_objective_text_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state",
+      "source_slice": "N2647",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                return Core.bundle.formatString(text, timeString.toString());",
+          "rule": "The formatted timer text, or null when the text is null (MapObjectives.java:576-580).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TimerObjectiveTextProof",
+      "rule": "Source-backed MapObjectives.TimerObjective.text() state from core/src/mindustry/game/MapObjectives.java."
     }
   },
   "version": 1
