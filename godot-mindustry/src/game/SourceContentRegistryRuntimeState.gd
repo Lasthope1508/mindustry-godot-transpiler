@@ -318,6 +318,22 @@ static func source_status_effect_show_unlock_state() -> Dictionary:
 static func source_unlockable_content_show_unlock_state() -> Dictionary:
 	return {"show_unlock": true}
 
+# Item.isOnPlanet(Planet) (N2651, Item.java:61-64):
+#     @Override
+#     public boolean isOnPlanet(Planet planet){
+#         //hidden items should not appear on any planet's resource selection screen
+#         return super.isOnPlanet(planet) && !hidden;
+#     }
+# Frame: the super call (UnlockableContent.isOnPlanet,
+# ported N2605) and the `hidden` field are both
+# precomputed bools; GD only ANDs them. First of the
+# thirteen N2651 bundled methods (Item.java:61), right
+# before isHidden (Item.java:67) in Java order. This
+# function ports ONLY isOnPlanet: it does not touch
+# the super method itself (N2605) or isHidden (N2583).
+static func source_item_is_on_planet_state(super_is_on_planet: bool, hidden: bool) -> Dictionary:
+	return {"is_on_planet": super_is_on_planet and not hidden}
+
 # Item.isHidden() (N2583, Item.java:67-69):
 #     @Override
 #     public boolean isHidden(){
@@ -2020,6 +2036,24 @@ static func source_liquid_bar_color_state(bar_color_present: bool, bar_color: Co
 # the key is enough.
 static func source_map_locales_contains_property_state(in_current_locale: bool, in_english: bool) -> Dictionary:
 	return {"contains": in_current_locale or in_english}
+
+# MapLocales.currentLocale() (N2651, MapLocales.java:97-103):
+#     // To handle default locale properly
+#     public static String currentLocale(){
+#         String locale = settings.getString("locale");
+#         if(locale.equals("default")){
+#             locale = Locale.getDefault().getLanguage();
+#         }
+#         return locale;
+#     }
+# Frame: the settings value and the default language
+# are both precomputed strings (no live Locale or
+# settings access in GD); GD only picks between
+# them. Second of the thirteen N2651 bundled
+# methods (MapLocales.java:97), right after
+# containsProperty (MapLocales.java:64) in Java order.
+static func source_map_locales_current_locale_state(locale_setting: String, default_language: String) -> Dictionary:
+	return {"locale": default_language if locale_setting == "default" else locale_setting}
 
 # ContentLoader.getLastAdded() (N2607, ContentLoader.java:161-163):
 #     public @Nullable Content getLastAdded(){

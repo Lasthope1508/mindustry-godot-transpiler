@@ -290675,6 +290675,660 @@
       },
       "runtime_proof": "/root/C08TypeIOReadWeatherProof",
       "rule": "Source-backed TypeIO.readWeather(Reads) state from TypeIO.java."
+    },
+    "source_item_is_on_planet_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_is_on_planet_state",
+      "source_slice": "N2651",
+      "keys": {
+        "super_is_on_planet": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return super.isOnPlanet(planet) && !hidden;",
+          "rule": "The super call result (UnlockableContent.isOnPlanet, ported N2605), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_is_on_planet_state"
+          ]
+        },
+        "hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return super.isOnPlanet(planet) && !hidden;",
+          "rule": "The `hidden` field (Item.java:49, default false), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_is_on_planet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemIsOnPlanetProof",
+      "rule": "Source-backed Item.isOnPlanet(Planet) state from core/src/mindustry/type/Item.java."
+    },
+    "source_item_is_on_planet_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_is_on_planet_state",
+      "source_slice": "N2651",
+      "keys": {
+        "is_on_planet": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return super.isOnPlanet(planet) && !hidden;",
+          "rule": "Whether the item appears on the planet (Item.java:63): super result AND NOT hidden.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_is_on_planet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemIsOnPlanetProof",
+      "rule": "Source-backed Item.isOnPlanet(Planet) state from core/src/mindustry/type/Item.java."
+    },
+    "source_map_locales_current_locale_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state",
+      "source_slice": "N2651",
+      "keys": {
+        "locale_setting": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        String locale = settings.getString(\"locale\");",
+          "rule": "The `settings.getString(\"locale\")` value (MapLocales.java:98), precomputed; \"default\" means unset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state"
+          ]
+        },
+        "default_language": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            locale = Locale.getDefault().getLanguage();",
+          "rule": "The `Locale.getDefault().getLanguage()` value (MapLocales.java:100), precomputed; no live Locale access in GD.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesCurrentLocaleProof",
+      "rule": "Source-backed MapLocales.currentLocale() state from core/src/mindustry/type/MapLocales.java."
+    },
+    "source_map_locales_current_locale_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state",
+      "source_slice": "N2651",
+      "keys": {
+        "locale": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return locale;",
+          "rule": "The current locale (MapLocales.java:102): the setting, or the default language when the setting is \"default\".",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_current_locale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesCurrentLocaleProof",
+      "rule": "Source-backed MapLocales.currentLocale() state from core/src/mindustry/type/MapLocales.java."
+    },
+    "source_maps_shuffle_mode_valid_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_shuffle_mode_valid_state",
+      "source_slice": "N2651",
+      "keys": {
+        "mode_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            if(mode == Gamemode.survival || mode == Gamemode.attack || mode == Gamemode.sandbox) return !pvp;",
+          "rule": "The Gamemode enum name (Maps.java:515-517), precomputed; GD compares names, not live enum values.",
+          "used_by": [
+            "SourceMapsState.source_maps_shuffle_mode_valid_state"
+          ]
+        },
+        "map_custom": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            boolean pvp = !map.custom && Structs.contains(pvpMaps, map.file.nameWithoutExtension());",
+          "rule": "The `map.custom` field (Maps.java:514), precomputed.",
+          "used_by": [
+            "SourceMapsState.source_maps_shuffle_mode_valid_state"
+          ]
+        },
+        "map_file_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            boolean pvp = !map.custom && Structs.contains(pvpMaps, map.file.nameWithoutExtension());",
+          "rule": "The `map.file.nameWithoutExtension()` value (Maps.java:514), precomputed.",
+          "used_by": [
+            "SourceMapsState.source_maps_shuffle_mode_valid_state"
+          ]
+        },
+        "pvp_maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            boolean pvp = !map.custom && Structs.contains(pvpMaps, map.file.nameWithoutExtension());",
+          "rule": "The `pvpMaps` name list (Maps.java:514), precomputed as an Array of Strings.",
+          "used_by": [
+            "SourceMapsState.source_maps_shuffle_mode_valid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsShuffleModeValidProof",
+      "rule": "Source-backed Maps.ShuffleMode.valid(Gamemode, Map) state from core/src/mindustry/maps/Maps.java."
+    },
+    "source_maps_shuffle_mode_valid_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_shuffle_mode_valid_state",
+      "source_slice": "N2651",
+      "keys": {
+        "valid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            if(mode == Gamemode.pvp) return map.custom || pvp;",
+          "rule": "Whether the map is valid for the mode (Maps.java:513-518): survival/attack/sandbox accept non-pvp maps, pvp accepts custom or pvp maps, any other mode accepts everything.",
+          "used_by": [
+            "SourceMapsState.source_maps_shuffle_mode_valid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsShuffleModeValidProof",
+      "rule": "Source-backed Maps.ShuffleMode.valid(Gamemode, Map) state from core/src/mindustry/maps/Maps.java."
+    },
+    "source_map_extra_tags_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_extra_tags_state",
+      "source_slice": "N2651",
+      "keys": {
+        "attack_valid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        Gamemode mode = Gamemode.attack.valid(this) ? Gamemode.attack : Gamemode.survival;",
+          "rule": "The `Gamemode.attack.valid(this)` result (Map.java:221), precomputed; the Gamemode validator lambda is NOT ported.",
+          "used_by": [
+            "SourceMapState.source_map_extra_tags_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapExtraTagsProof",
+      "rule": "Source-backed Map.extraTags() state from core/src/mindustry/maps/Map.java."
+    },
+    "source_map_extra_tags_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_extra_tags_state",
+      "source_slice": "N2651",
+      "keys": {
+        "tags": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Seq.with(mode.name());",
+          "rule": "The extra tags (Map.java:222): [\"attack\"] when attack is valid on this map, else [\"survival\"].",
+          "used_by": [
+            "SourceMapState.source_map_extra_tags_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapExtraTagsProof",
+      "rule": "Source-backed Map.extraTags() state from core/src/mindustry/maps/Map.java."
+    },
+    "source_maps_by_name_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_by_name_state",
+      "source_slice": "N2651",
+      "keys": {
+        "map_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return maps.find(m -> m.name().equals(name));",
+          "rule": "The name to look up (Maps.java:106).",
+          "used_by": [
+            "SourceMapsState.source_maps_by_name_state"
+          ]
+        },
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return maps.find(m -> m.name().equals(name));",
+          "rule": "The precomputed map list (Maps.java:106): an Array of Dictionaries with a \"name\" key each; the live `all()` list is NOT read in GD.",
+          "used_by": [
+            "SourceMapsState.source_maps_by_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsByNameProof",
+      "rule": "Source-backed Maps.byName(String) state from core/src/mindustry/maps/Maps.java."
+    },
+    "source_maps_by_name_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_by_name_state",
+      "source_slice": "N2651",
+      "keys": {
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return maps.find(m -> m.name().equals(name));",
+          "rule": "The first map whose name equals the lookup (Maps.java:106), as its entry Dictionary, or null when no map matches.",
+          "used_by": [
+            "SourceMapsState.source_maps_by_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsByNameProof",
+      "rule": "Source-backed Maps.byName(String) state from core/src/mindustry/maps/Maps.java."
+    },
+    "source_mods_get_page_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_page_state",
+      "source_slice": "N2651",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        String path = file.path();",
+          "rule": "The `file.path()` value (Mods.java:435), precomputed.",
+          "used_by": [
+            "SourceModsState.source_mods_get_page_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetPageProof",
+      "rule": "Source-backed Mods.getPage(Fi) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_mods_get_page_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_page_state",
+      "source_slice": "N2651",
+      "keys": {
+        "page": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            path.contains(\"sprites/blocks/environment\") || path.contains(\"sprites-override/blocks/environment\") ? PageType.environment :",
+          "rule": "The PageType name (Mods.java:436-440): \"environment\", \"rubble\", \"ui\" or \"main\", in that priority order.",
+          "used_by": [
+            "SourceModsState.source_mods_get_page_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetPageProof",
+      "rule": "Source-backed Mods.getPage(Fi) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_scripts_get_error_state_input": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_get_error_state",
+      "source_slice": "N2651",
+      "keys": {
+        "class_name_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        return t.getClass().getSimpleName() + (t.getMessage() == null ? \"\" : \": \" + t.getMessage());",
+          "rule": "The `t.getClass().getSimpleName()` value (Scripts.java:69), precomputed. `class_name` is a GDScript keyword, so the frame input is class_name_value (the N2613 precedent).",
+          "used_by": [
+            "SourceScriptsState.source_scripts_get_error_state"
+          ]
+        },
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        return t.getClass().getSimpleName() + (t.getMessage() == null ? \"\" : \": \" + t.getMessage());",
+          "rule": "The `t.getMessage()` value (Scripts.java:69), precomputed; null when the exception has no message.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_get_error_state"
+          ]
+        },
+        "log": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        if(log) Log.err(t);",
+          "rule": "The `log` flag (Scripts.java:68), carried for frame fidelity; the Log.err side effect is NOT modeled.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_get_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsGetErrorProof",
+      "rule": "Source-backed Scripts.getError(Throwable, boolean) state from core/src/mindustry/mod/Scripts.java."
+    },
+    "source_scripts_get_error_state_result": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_get_error_state",
+      "source_slice": "N2651",
+      "keys": {
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        return t.getClass().getSimpleName() + (t.getMessage() == null ? \"\" : \": \" + t.getMessage());",
+          "rule": "The error string (Scripts.java:69): class simple name, plus \": \" + message when the message is not null.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_get_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsGetErrorProof",
+      "rule": "Source-backed Scripts.getError(Throwable, boolean) state from core/src/mindustry/mod/Scripts.java."
+    },
+    "source_data_patcher_check_field_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_check_field_state",
+      "source_slice": "N2651",
+      "keys": {
+        "field_has_no_patch": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(field.isAnnotationPresent(NoPatch.class) || field.getDeclaringClass().isAnnotationPresent(NoPatch.class)){",
+          "rule": "Whether `field.isAnnotationPresent(NoPatch.class)` (DataPatcher.java:746), precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_check_field_state"
+          ]
+        },
+        "declaring_class_has_no_patch": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(field.isAnnotationPresent(NoPatch.class) || field.getDeclaringClass().isAnnotationPresent(NoPatch.class)){",
+          "rule": "Whether `field.getDeclaringClass().isAnnotationPresent(NoPatch.class)` (DataPatcher.java:746), precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_check_field_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherCheckFieldProof",
+      "rule": "Source-backed DataPatcher.checkField(Field) state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_data_patcher_check_field_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_check_field_state",
+      "source_slice": "N2651",
+      "keys": {
+        "cannot_edit": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            return true;",
+          "rule": "Whether the field cannot be edited (DataPatcher.java:746-750): true when the field or its declaring class carries @NoPatch, else false.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_check_field_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherCheckFieldProof",
+      "rule": "Source-backed DataPatcher.checkField(Field) state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_data_asset_cache_get_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_get_state",
+      "source_slice": "N2651",
+      "keys": {
+        "sha_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        if(shaHash == null) return null;",
+          "rule": "The hash to look up (DataAssetCache.java:43); null means \"no file\".",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_get_state"
+          ]
+        },
+        "file_by_hash": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        return hashToFile.get(shaHash);",
+          "rule": "The `hashToFile` map (DataAssetCache.java:44), precomputed as a Dictionary from hash String to file path String.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheGetProof",
+      "rule": "Source-backed DataAssetCache.get(String) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "source_data_asset_cache_get_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_get_state",
+      "source_slice": "N2651",
+      "keys": {
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        return hashToFile.get(shaHash);",
+          "rule": "The cached file path (DataAssetCache.java:44), or null when the hash is null or absent from the map.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheGetProof",
+      "rule": "Source-backed DataAssetCache.get(String) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "source_net_get_packet_id_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_get_packet_id_state",
+      "source_slice": "N2651",
+      "keys": {
+        "packet_class_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        int id = packetToId.get(packet.getClass(), -1);",
+          "rule": "The `packet.getClass()` simple name (Net.java:73), precomputed.",
+          "used_by": [
+            "SourceNetState.source_net_get_packet_id_state"
+          ]
+        },
+        "packet_to_id": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        int id = packetToId.get(packet.getClass(), -1);",
+          "rule": "The `packetToId` map (Net.java:73), precomputed as a Dictionary from packet class name to byte id.",
+          "used_by": [
+            "SourceNetState.source_net_get_packet_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetGetPacketIdProof",
+      "rule": "Source-backed Net.getPacketId(Packet) state from core/src/mindustry/net/Net.java."
+    },
+    "source_net_get_packet_id_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_get_packet_id_state",
+      "source_slice": "N2651",
+      "keys": {
+        "packet_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return (byte)id;",
+          "rule": "The packet id byte (Net.java:76) as an int; -1 when the packet class is unknown (Java throws ArcRuntimeException there -- GD returns the -1 sentinel instead, see DEFERRED).",
+          "used_by": [
+            "SourceNetState.source_net_get_packet_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetGetPacketIdProof",
+      "rule": "Source-backed Net.getPacketId(Packet) state from core/src/mindustry/net/Net.java."
+    },
+    "source_data_asset_is_cached_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_is_cached_state",
+      "source_slice": "N2651",
+      "keys": {
+        "override_cache_file_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return overrideCacheFile != null || (stringHash != null && Vars.assetCache.has(stringHash));",
+          "rule": "Whether `overrideCacheFile != null` (DataAsset.java:58), precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_is_cached_state"
+          ]
+        },
+        "string_hash_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return overrideCacheFile != null || (stringHash != null && Vars.assetCache.has(stringHash));",
+          "rule": "Whether `stringHash != null` (DataAsset.java:58), precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_is_cached_state"
+          ]
+        },
+        "asset_cache_has_hash": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return overrideCacheFile != null || (stringHash != null && Vars.assetCache.has(stringHash));",
+          "rule": "Whether `Vars.assetCache.has(stringHash)` (DataAsset.java:58), precomputed; the live asset cache is NOT read in GD.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_is_cached_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetIsCachedProof",
+      "rule": "Source-backed DataAsset.isCached() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "source_data_asset_is_cached_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_is_cached_state",
+      "source_slice": "N2651",
+      "keys": {
+        "is_cached": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        return overrideCacheFile != null || (stringHash != null && Vars.assetCache.has(stringHash));",
+          "rule": "Whether the asset is cached (DataAsset.java:58): an override cache file exists, or a string hash exists and the asset cache has it.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_is_cached_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetIsCachedProof",
+      "rule": "Source-backed DataAsset.isCached() state from core/src/mindustry/mod/data/DataAsset.java."
+    },
+    "source_steam_admin_is_admin_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_is_admin_state",
+      "source_slice": "N2651",
+      "keys": {
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        if(!id.startsWith(\"steam:\")) return false;",
+          "rule": "The id to check (SteamAdmin.java:72).",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_admin_state"
+          ]
+        },
+        "admins": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        return data.admins.contains(id.substring(\"steam:\".length()));",
+          "rule": "The `data.admins` set (SteamAdmin.java:73), precomputed as an Array of id suffixes (without the \"steam:\" prefix).",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_admin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminIsAdminProof",
+      "rule": "Source-backed SteamAdmin.isAdmin(String) state from core/src/mindustry/net/SteamAdmin.java."
+    },
+    "source_steam_admin_is_admin_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_is_admin_state",
+      "source_slice": "N2651",
+      "keys": {
+        "is_admin": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        return data.admins.contains(id.substring(\"steam:\".length()));",
+          "rule": "Whether the id is a Steam admin (SteamAdmin.java:72-73): the id starts with \"steam:\" and its suffix is in the admin set.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_admin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminIsAdminProof",
+      "rule": "Source-backed SteamAdmin.isAdmin(String) state from core/src/mindustry/net/SteamAdmin.java."
+    },
+    "source_steam_admin_is_banned_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_is_banned_state",
+      "source_slice": "N2651",
+      "keys": {
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        if(!id.startsWith(\"steam:\") || !Core.settings.getBool(\"steampublichost2\")) return false;",
+          "rule": "The id to check (SteamAdmin.java:67).",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_banned_state"
+          ]
+        },
+        "steampublichost2": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        if(!id.startsWith(\"steam:\") || !Core.settings.getBool(\"steampublichost2\")) return false;",
+          "rule": "The `Core.settings.getBool(\"steampublichost2\")` value (SteamAdmin.java:67), precomputed; false means a private lobby, where bans are ignored.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_banned_state"
+          ]
+        },
+        "bans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        return data.bans.contains(id.substring(\"steam:\".length()));",
+          "rule": "The `data.bans` set (SteamAdmin.java:68), precomputed as an Array of id suffixes (without the \"steam:\" prefix).",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminIsBannedProof",
+      "rule": "Source-backed SteamAdmin.isBanned(String) state from core/src/mindustry/net/SteamAdmin.java."
+    },
+    "source_steam_admin_is_banned_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_is_banned_state",
+      "source_slice": "N2651",
+      "keys": {
+        "is_banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        return data.bans.contains(id.substring(\"steam:\".length()));",
+          "rule": "Whether the id is banned (SteamAdmin.java:67-68): the id starts with \"steam:\", the lobby is public, and its suffix is in the ban set.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_is_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminIsBannedProof",
+      "rule": "Source-backed SteamAdmin.isBanned(String) state from core/src/mindustry/net/SteamAdmin.java."
     }
   },
   "version": 1

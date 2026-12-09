@@ -264,6 +264,24 @@ static func source_map_steam_tag_state() -> Dictionary:
 static func source_map_preview_file_state(map_preview_directory: String, workshop: bool, file_parent_name: String, file_name_without_extension: String) -> Dictionary:
 	return {"preview_file": map_preview_directory + "/" + (file_parent_name if workshop else file_name_without_extension) + "_v2.png"}
 
+# Map.extraTags() (N2651, Map.java:220-223):
+#     public Seq<String> extraTags(){
+#         Gamemode mode = Gamemode.attack.valid(this) ? Gamemode.attack : Gamemode.survival;
+#         return Seq.with(mode.name());
+#     }
+# Frame: the `Gamemode.attack.valid(this)` result is
+# precomputed (the Gamemode validator lambda is NOT
+# ported); GD only picks ["attack"] or ["survival"].
+# DRAFT CORRECTION: the C8-30 draft described this
+# method as `return tags == null ? new ObjectMap<>() :
+# tags;` -- that body does not exist in the pinned
+# upstream; the real body above is what is ported.
+# Fourth of the thirteen N2651 bundled methods
+# (Map.java:220), after createSteamPreview
+# (Map.java:214) in Java order.
+static func source_map_extra_tags_state(attack_valid: bool) -> Dictionary:
+	return {"tags": ["attack"] if attack_valid else ["survival"]}
+
 # Map.cacheFile() (N2595, Map.java:78-80):
 #     public Fi cacheFile(){
 #         return Vars.mapPreviewDirectory.child(workshop ? file.parent().name() + "-workshop-cache.dat" : file.nameWithoutExtension() + "-cache_v2.dat");
