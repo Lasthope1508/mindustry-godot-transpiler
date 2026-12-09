@@ -99027,6 +99027,280 @@
       ],
       "runtime_proof": "/root/C08DestroyCoreObjectiveTextProof",
       "rule": "Source-backed MapObjectives.DestroyCoreObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "SourceSchematicState.source_schematic_name_state": {
+      "status": "active",
+      "source_slice": "N2639",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.name()",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_schematic_name_input.tags"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "name"
+      ],
+      "tests": [
+        "test_c08_schematic_name_registration",
+        "test_all_c08_schematic_name_input_evidence_is_exact",
+        "test_schematic_name_state",
+        "test_reference_graph_and_actual_c08_schematic_name"
+      ],
+      "runtime_proof": "/root/C08SchematicNameProof",
+      "rule": "Source-backed Schematic.name() state from core/src/mindustry/game/Schematic.java."
+    },
+    "SourceSchematicState.source_schematic_description_state": {
+      "status": "active",
+      "source_slice": "N2639",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.description()",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_schematic_description_input.tags"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "description"
+      ],
+      "tests": [
+        "test_c08_schematic_description_registration",
+        "test_all_c08_schematic_description_input_evidence_is_exact",
+        "test_schematic_description_state",
+        "test_reference_graph_and_actual_c08_schematic_description"
+      ],
+      "runtime_proof": "/root/C08SchematicDescriptionProof",
+      "rule": "Source-backed Schematic.description() state from core/src/mindustry/game/Schematic.java."
+    },
+    "SourceSchematicState.source_schematic_steam_tag_state": {
+      "status": "active",
+      "source_slice": "N2639",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.steamTag()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_tag"
+      ],
+      "tests": [
+        "test_c08_schematic_steam_tag_registration",
+        "test_all_c08_schematic_steam_tag_input_evidence_is_exact",
+        "test_schematic_steam_tag_state",
+        "test_reference_graph_and_actual_c08_schematic_steam_tag"
+      ],
+      "runtime_proof": "/root/C08SchematicSteamTagProof",
+      "rule": "Source-backed Schematic.steamTag() state from core/src/mindustry/game/Schematic.java."
+    },
+    "SourceSchematicState.source_schematic_compare_to_state": {
+      "status": "active",
+      "source_slice": "N2639",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.compareTo(Schematic)",
+      "params": [
+        {
+          "name": "comparison",
+          "type": "int",
+          "schema": "source_schematic_compare_to_input.comparison"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "compare"
+      ],
+      "tests": [
+        "test_c08_schematic_compare_to_registration",
+        "test_all_c08_schematic_compare_to_input_evidence_is_exact",
+        "test_schematic_compare_to_state",
+        "test_reference_graph_and_actual_c08_schematic_compare_to"
+      ],
+      "runtime_proof": "/root/C08SchematicCompareToProof",
+      "rule": "Source-backed Schematic.compareTo(Schematic) state from core/src/mindustry/game/Schematic.java."
+    },
+    "SourceSchematicState.source_schematics_all_state": {
+      "status": "active",
+      "source_slice": "N2639",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.all()",
+      "params": [
+        {
+          "name": "schematics",
+          "type": "Array",
+          "schema": "source_schematics_all_input.schematics"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "all"
+      ],
+      "tests": [
+        "test_c08_schematics_all_registration",
+        "test_all_c08_schematics_all_input_evidence_is_exact",
+        "test_schematics_all_state",
+        "test_reference_graph_and_actual_c08_schematics_all"
+      ],
+      "runtime_proof": "/root/C08SchematicsAllProof",
+      "rule": "Source-backed Schematics.all() state from core/src/mindustry/game/Schematics.java."
+    },
+    "SourceSchematicState.source_schematics_has_preview_state": {
+      "status": "active",
+      "source_slice": "N2639",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.hasPreview(Schematic)",
+      "params": [
+        {
+          "name": "has_preview",
+          "type": "bool",
+          "schema": "source_schematics_has_preview_input.has_preview"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_preview"
+      ],
+      "tests": [
+        "test_c08_schematics_has_preview_registration",
+        "test_all_c08_schematics_has_preview_input_evidence_is_exact",
+        "test_schematics_has_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_has_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsHasPreviewProof",
+      "rule": "Source-backed Schematics.hasPreview(Schematic) state from core/src/mindustry/game/Schematics.java."
+    },
+    "SourceSchematicState.source_schematics_get_loadouts_state": {
+      "status": "active",
+      "source_slice": "N2639",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.getLoadouts(CoreBlock)",
+      "params": [
+        {
+          "name": "loadouts",
+          "type": "Array",
+          "schema": "source_schematics_get_loadouts_input.loadouts"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "loadouts"
+      ],
+      "tests": [
+        "test_c08_schematics_get_loadouts_registration",
+        "test_all_c08_schematics_get_loadouts_input_evidence_is_exact",
+        "test_schematics_get_loadouts_state",
+        "test_reference_graph_and_actual_c08_schematics_get_loadouts"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsProof",
+      "rule": "Source-backed Schematics.getLoadouts(CoreBlock) state from core/src/mindustry/game/Schematics.java."
+    },
+    "SourceSchematicState.source_schematics_get_loadouts_all_state": {
+      "status": "active",
+      "source_slice": "N2639",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.getLoadouts()",
+      "params": [
+        {
+          "name": "loadouts",
+          "type": "Dictionary",
+          "schema": "source_schematics_get_loadouts_all_input.loadouts"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "loadouts"
+      ],
+      "tests": [
+        "test_c08_schematics_get_loadouts_all_registration",
+        "test_all_c08_schematics_get_loadouts_all_input_evidence_is_exact",
+        "test_schematics_get_loadouts_all_state",
+        "test_reference_graph_and_actual_c08_schematics_get_loadouts_all"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsAllProof",
+      "rule": "Source-backed Schematics.getLoadouts() state from core/src/mindustry/game/Schematics.java."
+    },
+    "SourceSchematicState.source_schematics_get_default_loadout_state": {
+      "status": "active",
+      "source_slice": "N2639",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.getDefaultLoadout(CoreBlock)",
+      "params": [
+        {
+          "name": "default_loadout",
+          "type": "Variant",
+          "schema": "source_schematics_get_default_loadout_input.default_loadout"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "default_loadout"
+      ],
+      "tests": [
+        "test_c08_schematics_get_default_loadout_registration",
+        "test_all_c08_schematics_get_default_loadout_input_evidence_is_exact",
+        "test_schematics_get_default_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_get_default_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetDefaultLoadoutProof",
+      "rule": "Source-backed Schematics.getDefaultLoadout(CoreBlock) state from core/src/mindustry/game/Schematics.java."
+    },
+    "SourceSchematicState.source_schematics_is_default_loadout_state": {
+      "status": "active",
+      "source_slice": "N2639",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.isDefaultLoadout(Schematic)",
+      "params": [
+        {
+          "name": "is_default",
+          "type": "bool",
+          "schema": "source_schematics_is_default_loadout_input.is_default"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_default_loadout"
+      ],
+      "tests": [
+        "test_c08_schematics_is_default_loadout_registration",
+        "test_all_c08_schematics_is_default_loadout_input_evidence_is_exact",
+        "test_schematics_is_default_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_is_default_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsIsDefaultLoadoutProof",
+      "rule": "Source-backed Schematics.isDefaultLoadout(Schematic) state from core/src/mindustry/game/Schematics.java."
+    },
+    "SourceSchematicState.source_schematics_get_max_launch_size_state": {
+      "status": "active",
+      "source_slice": "N2639",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.getMaxLaunchSize(Block)",
+      "params": [
+        {
+          "name": "block_size",
+          "type": "int",
+          "schema": "source_schematics_get_max_launch_size_input.block_size"
+        },
+        {
+          "name": "pad",
+          "type": "int",
+          "schema": "source_schematics_get_max_launch_size_input.pad"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "max_launch_size"
+      ],
+      "tests": [
+        "test_c08_schematics_get_max_launch_size_registration",
+        "test_all_c08_schematics_get_max_launch_size_input_evidence_is_exact",
+        "test_schematics_get_max_launch_size_state",
+        "test_reference_graph_and_actual_c08_schematics_get_max_launch_size"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetMaxLaunchSizeProof",
+      "rule": "Source-backed Schematics.getMaxLaunchSize(Block) state from core/src/mindustry/game/Schematics.java."
     }
   },
   "policy": {

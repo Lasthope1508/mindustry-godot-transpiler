@@ -287095,6 +287095,415 @@
       },
       "runtime_proof": "/root/C08DestroyCoreObjectiveTextProof",
       "rule": "Source-backed MapObjectives.DestroyCoreObjective.text() state from core/src/mindustry/game/MapObjectives.java."
+    },
+    "source_schematic_name_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_name_state",
+      "source_slice": "N2639",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "tags.get(\"name\", \"unknown\")",
+          "rule": "The schematic tags dictionary (Schematic.java:63-65).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicNameProof",
+      "rule": "Source-backed Schematic.name() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_name_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_name_state",
+      "source_slice": "N2639",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return tags.get(\"name\", \"unknown\");",
+          "rule": "The schematic name, tags \"name\" or \"unknown\" (Schematic.java:63-65).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicNameProof",
+      "rule": "Source-backed Schematic.name() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_description_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_description_state",
+      "source_slice": "N2639",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "tags.get(\"description\", \"\")",
+          "rule": "The schematic tags dictionary (Schematic.java:67-69).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicDescriptionProof",
+      "rule": "Source-backed Schematic.description() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_description_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_description_state",
+      "source_slice": "N2639",
+      "keys": {
+        "description": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return tags.get(\"description\", \"\");",
+          "rule": "The schematic description, tags \"description\" or \"\" (Schematic.java:67-69).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicDescriptionProof",
+      "rule": "Source-backed Schematic.description() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_steam_tag_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_steam_tag_state",
+      "source_slice": "N2639",
+      "keys": {
+        "steam_tag": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return \"schematic\";",
+          "rule": "The Steam tag, always \"schematic\" (Schematic.java:103-105).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_steam_tag_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicSteamTagProof",
+      "rule": "Source-backed Schematic.steamTag() state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_compare_to_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_compare_to_state",
+      "source_slice": "N2639",
+      "keys": {
+        "comparison": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "name().compareTo(schematic.name())",
+          "rule": "Java String.compareTo of the two schematic names (Schematic.java:122-124) -- the signed char difference, not just the sign. E.g. \"b\" vs \"A\" is 33.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicCompareToProof",
+      "rule": "Source-backed Schematic.compareTo(Schematic) state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematic_compare_to_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_compare_to_state",
+      "source_slice": "N2639",
+      "keys": {
+        "compare": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return name().compareTo(schematic.name());",
+          "rule": "The String.compareTo result, magnitude included (Schematic.java:122-124).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicCompareToProof",
+      "rule": "Source-backed Schematic.compareTo(Schematic) state from core/src/mindustry/game/Schematic.java."
+    },
+    "source_schematics_all_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_all_state",
+      "source_slice": "N2639",
+      "keys": {
+        "schematics": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "all",
+          "rule": "The full schematic list (Schematics.java:159-161).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsAllProof",
+      "rule": "Source-backed Schematics.all() state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_all_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_all_state",
+      "source_slice": "N2639",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return all;",
+          "rule": "The full schematic list (Schematics.java:159-161).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsAllProof",
+      "rule": "Source-backed Schematics.all() state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_has_preview_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_has_preview_state",
+      "source_slice": "N2639",
+      "keys": {
+        "has_preview": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "previews.containsKey(schematic)",
+          "rule": "Whether the previews map contains the schematic (Schematics.java:196-198).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_has_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsHasPreviewProof",
+      "rule": "Source-backed Schematics.hasPreview(Schematic) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_has_preview_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_has_preview_state",
+      "source_slice": "N2639",
+      "keys": {
+        "has_preview": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return previews.containsKey(schematic);",
+          "rule": "Whether the schematic has a cached preview (Schematics.java:196-198).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_has_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsHasPreviewProof",
+      "rule": "Source-backed Schematics.hasPreview(Schematic) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_loadouts_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_loadouts_state",
+      "source_slice": "N2639",
+      "keys": {
+        "loadouts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "loadouts.get(block, Seq::new)",
+          "rule": "The loadouts for the core block, an empty Seq when absent (Schematics.java:293-295).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_loadouts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsProof",
+      "rule": "Source-backed Schematics.getLoadouts(CoreBlock) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_loadouts_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_loadouts_state",
+      "source_slice": "N2639",
+      "keys": {
+        "loadouts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return loadouts.get(block, Seq::new);",
+          "rule": "The loadouts for the core block (Schematics.java:293-295).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_loadouts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsProof",
+      "rule": "Source-backed Schematics.getLoadouts(CoreBlock) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_loadouts_all_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_loadouts_all_state",
+      "source_slice": "N2639",
+      "keys": {
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "loadouts",
+          "rule": "The whole core-block to loadouts map (Schematics.java:297-299).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_loadouts_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsAllProof",
+      "rule": "Source-backed Schematics.getLoadouts() state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_loadouts_all_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_loadouts_all_state",
+      "source_slice": "N2639",
+      "keys": {
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return loadouts;",
+          "rule": "The whole core-block to loadouts map (Schematics.java:297-299).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_loadouts_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsAllProof",
+      "rule": "Source-backed Schematics.getLoadouts() state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_default_loadout_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_default_loadout_state",
+      "source_slice": "N2639",
+      "keys": {
+        "default_loadout": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "defaultLoadouts.get(block)",
+          "rule": "The default loadout for the core block, null when absent (Schematics.java:301-303).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_default_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetDefaultLoadoutProof",
+      "rule": "Source-backed Schematics.getDefaultLoadout(CoreBlock) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_default_loadout_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_default_loadout_state",
+      "source_slice": "N2639",
+      "keys": {
+        "default_loadout": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return defaultLoadouts.get(block);",
+          "rule": "The default loadout, null when the block has none (Schematics.java:301-303).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_default_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetDefaultLoadoutProof",
+      "rule": "Source-backed Schematics.getDefaultLoadout(CoreBlock) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_is_default_loadout_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_is_default_loadout_state",
+      "source_slice": "N2639",
+      "keys": {
+        "is_default": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "defaultLoadouts.containsValue(schem, true)",
+          "rule": "Whether the default-loadouts map contains the schematic (Schematics.java:305-307).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_is_default_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsIsDefaultLoadoutProof",
+      "rule": "Source-backed Schematics.isDefaultLoadout(Schematic) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_is_default_loadout_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_is_default_loadout_state",
+      "source_slice": "N2639",
+      "keys": {
+        "is_default_loadout": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return defaultLoadouts.containsValue(schem, true);",
+          "rule": "Whether the schematic is a default loadout (Schematics.java:305-307).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_is_default_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsIsDefaultLoadoutProof",
+      "rule": "Source-backed Schematics.isDefaultLoadout(Schematic) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_max_launch_size_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_max_launch_size_state",
+      "source_slice": "N2639",
+      "keys": {
+        "block_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "block.size",
+          "rule": "The block size (Schematics.java:329-331).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_max_launch_size_state"
+          ]
+        },
+        "pad": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "maxLoadoutSchematicPad",
+          "rule": "The max loadout schematic pad (Schematics.java:329-331).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_max_launch_size_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetMaxLaunchSizeProof",
+      "rule": "Source-backed Schematics.getMaxLaunchSize(Block) state from core/src/mindustry/game/Schematics.java."
+    },
+    "source_schematics_get_max_launch_size_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_max_launch_size_state",
+      "source_slice": "N2639",
+      "keys": {
+        "max_launch_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return block.size + maxLoadoutSchematicPad*2;",
+          "rule": "block.size + maxLoadoutSchematicPad*2 (Schematics.java:329-331).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_max_launch_size_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetMaxLaunchSizeProof",
+      "rule": "Source-backed Schematics.getMaxLaunchSize(Block) state from core/src/mindustry/game/Schematics.java."
     }
   },
   "version": 1

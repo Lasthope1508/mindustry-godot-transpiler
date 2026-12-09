@@ -214458,6 +214458,358 @@
         "test_reference_graph_and_actual_c08_destroy_core_objective_text"
       ],
       "runtime_proof": "/root/C08DestroyCoreObjectiveTextProof"
+    },
+    "source_schematic_name_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_name_state",
+      "godot_symbol": "source_schematic_name_input.tags",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.name()",
+      "java_expr": "tags.get(\"name\", \"unknown\")",
+      "rule": "The schematic tags dictionary (Schematic.java:63-65).",
+      "tests": [
+        "test_c08_schematic_name_registration",
+        "test_all_c08_schematic_name_input_evidence_is_exact",
+        "test_schematic_name_state",
+        "test_reference_graph_and_actual_c08_schematic_name"
+      ],
+      "runtime_proof": "/root/C08SchematicNameProof"
+    },
+    "source_schematic_name_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_name_state",
+      "godot_symbol": "source_schematic_name_result.name",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.name()",
+      "java_expr": "        return tags.get(\"name\", \"unknown\");",
+      "rule": "The schematic name, tags \"name\" or \"unknown\" (Schematic.java:63-65).",
+      "tests": [
+        "test_c08_schematic_name_registration",
+        "test_all_c08_schematic_name_input_evidence_is_exact",
+        "test_schematic_name_state",
+        "test_reference_graph_and_actual_c08_schematic_name"
+      ],
+      "runtime_proof": "/root/C08SchematicNameProof"
+    },
+    "source_schematic_description_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_description_state",
+      "godot_symbol": "source_schematic_description_input.tags",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.description()",
+      "java_expr": "tags.get(\"description\", \"\")",
+      "rule": "The schematic tags dictionary (Schematic.java:67-69).",
+      "tests": [
+        "test_c08_schematic_description_registration",
+        "test_all_c08_schematic_description_input_evidence_is_exact",
+        "test_schematic_description_state",
+        "test_reference_graph_and_actual_c08_schematic_description"
+      ],
+      "runtime_proof": "/root/C08SchematicDescriptionProof"
+    },
+    "source_schematic_description_result.description": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_description_state",
+      "godot_symbol": "source_schematic_description_result.description",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.description()",
+      "java_expr": "        return tags.get(\"description\", \"\");",
+      "rule": "The schematic description, tags \"description\" or \"\" (Schematic.java:67-69).",
+      "tests": [
+        "test_c08_schematic_description_registration",
+        "test_all_c08_schematic_description_input_evidence_is_exact",
+        "test_schematic_description_state",
+        "test_reference_graph_and_actual_c08_schematic_description"
+      ],
+      "runtime_proof": "/root/C08SchematicDescriptionProof"
+    },
+    "source_schematic_steam_tag_result.steam_tag": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_steam_tag_state",
+      "godot_symbol": "source_schematic_steam_tag_result.steam_tag",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.steamTag()",
+      "java_expr": "        return \"schematic\";",
+      "rule": "The Steam tag, always \"schematic\" (Schematic.java:103-105).",
+      "tests": [
+        "test_c08_schematic_steam_tag_registration",
+        "test_all_c08_schematic_steam_tag_input_evidence_is_exact",
+        "test_schematic_steam_tag_state",
+        "test_reference_graph_and_actual_c08_schematic_steam_tag"
+      ],
+      "runtime_proof": "/root/C08SchematicSteamTagProof"
+    },
+    "source_schematic_compare_to_input.comparison": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_compare_to_state",
+      "godot_symbol": "source_schematic_compare_to_input.comparison",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.compareTo(Schematic)",
+      "java_expr": "name().compareTo(schematic.name())",
+      "rule": "Java String.compareTo of the two schematic names (Schematic.java:122-124) -- the signed char difference, not just the sign. E.g. \"b\" vs \"A\" is 33.",
+      "tests": [
+        "test_c08_schematic_compare_to_registration",
+        "test_all_c08_schematic_compare_to_input_evidence_is_exact",
+        "test_schematic_compare_to_state",
+        "test_reference_graph_and_actual_c08_schematic_compare_to"
+      ],
+      "runtime_proof": "/root/C08SchematicCompareToProof"
+    },
+    "source_schematic_compare_to_result.compare": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_compare_to_state",
+      "godot_symbol": "source_schematic_compare_to_result.compare",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.compareTo(Schematic)",
+      "java_expr": "        return name().compareTo(schematic.name());",
+      "rule": "The String.compareTo result, magnitude included (Schematic.java:122-124).",
+      "tests": [
+        "test_c08_schematic_compare_to_registration",
+        "test_all_c08_schematic_compare_to_input_evidence_is_exact",
+        "test_schematic_compare_to_state",
+        "test_reference_graph_and_actual_c08_schematic_compare_to"
+      ],
+      "runtime_proof": "/root/C08SchematicCompareToProof"
+    },
+    "source_schematics_all_input.schematics": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_all_state",
+      "godot_symbol": "source_schematics_all_input.schematics",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.all()",
+      "java_expr": "all",
+      "rule": "The full schematic list (Schematics.java:159-161).",
+      "tests": [
+        "test_c08_schematics_all_registration",
+        "test_all_c08_schematics_all_input_evidence_is_exact",
+        "test_schematics_all_state",
+        "test_reference_graph_and_actual_c08_schematics_all"
+      ],
+      "runtime_proof": "/root/C08SchematicsAllProof"
+    },
+    "source_schematics_all_result.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_all_state",
+      "godot_symbol": "source_schematics_all_result.all",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.all()",
+      "java_expr": "        return all;",
+      "rule": "The full schematic list (Schematics.java:159-161).",
+      "tests": [
+        "test_c08_schematics_all_registration",
+        "test_all_c08_schematics_all_input_evidence_is_exact",
+        "test_schematics_all_state",
+        "test_reference_graph_and_actual_c08_schematics_all"
+      ],
+      "runtime_proof": "/root/C08SchematicsAllProof"
+    },
+    "source_schematics_has_preview_input.has_preview": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_has_preview_state",
+      "godot_symbol": "source_schematics_has_preview_input.has_preview",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.hasPreview(Schematic)",
+      "java_expr": "previews.containsKey(schematic)",
+      "rule": "Whether the previews map contains the schematic (Schematics.java:196-198).",
+      "tests": [
+        "test_c08_schematics_has_preview_registration",
+        "test_all_c08_schematics_has_preview_input_evidence_is_exact",
+        "test_schematics_has_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_has_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsHasPreviewProof"
+    },
+    "source_schematics_has_preview_result.has_preview": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_has_preview_state",
+      "godot_symbol": "source_schematics_has_preview_result.has_preview",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.hasPreview(Schematic)",
+      "java_expr": "        return previews.containsKey(schematic);",
+      "rule": "Whether the schematic has a cached preview (Schematics.java:196-198).",
+      "tests": [
+        "test_c08_schematics_has_preview_registration",
+        "test_all_c08_schematics_has_preview_input_evidence_is_exact",
+        "test_schematics_has_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_has_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsHasPreviewProof"
+    },
+    "source_schematics_get_loadouts_input.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_loadouts_state",
+      "godot_symbol": "source_schematics_get_loadouts_input.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getLoadouts(CoreBlock)",
+      "java_expr": "loadouts.get(block, Seq::new)",
+      "rule": "The loadouts for the core block, an empty Seq when absent (Schematics.java:293-295).",
+      "tests": [
+        "test_c08_schematics_get_loadouts_registration",
+        "test_all_c08_schematics_get_loadouts_input_evidence_is_exact",
+        "test_schematics_get_loadouts_state",
+        "test_reference_graph_and_actual_c08_schematics_get_loadouts"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsProof"
+    },
+    "source_schematics_get_loadouts_result.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_loadouts_state",
+      "godot_symbol": "source_schematics_get_loadouts_result.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getLoadouts(CoreBlock)",
+      "java_expr": "        return loadouts.get(block, Seq::new);",
+      "rule": "The loadouts for the core block (Schematics.java:293-295).",
+      "tests": [
+        "test_c08_schematics_get_loadouts_registration",
+        "test_all_c08_schematics_get_loadouts_input_evidence_is_exact",
+        "test_schematics_get_loadouts_state",
+        "test_reference_graph_and_actual_c08_schematics_get_loadouts"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsProof"
+    },
+    "source_schematics_get_loadouts_all_input.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_loadouts_all_state",
+      "godot_symbol": "source_schematics_get_loadouts_all_input.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getLoadouts()",
+      "java_expr": "loadouts",
+      "rule": "The whole core-block to loadouts map (Schematics.java:297-299).",
+      "tests": [
+        "test_c08_schematics_get_loadouts_all_registration",
+        "test_all_c08_schematics_get_loadouts_all_input_evidence_is_exact",
+        "test_schematics_get_loadouts_all_state",
+        "test_reference_graph_and_actual_c08_schematics_get_loadouts_all"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsAllProof"
+    },
+    "source_schematics_get_loadouts_all_result.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_loadouts_all_state",
+      "godot_symbol": "source_schematics_get_loadouts_all_result.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getLoadouts()",
+      "java_expr": "        return loadouts;",
+      "rule": "The whole core-block to loadouts map (Schematics.java:297-299).",
+      "tests": [
+        "test_c08_schematics_get_loadouts_all_registration",
+        "test_all_c08_schematics_get_loadouts_all_input_evidence_is_exact",
+        "test_schematics_get_loadouts_all_state",
+        "test_reference_graph_and_actual_c08_schematics_get_loadouts_all"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetLoadoutsAllProof"
+    },
+    "source_schematics_get_default_loadout_input.default_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_default_loadout_state",
+      "godot_symbol": "source_schematics_get_default_loadout_input.default_loadout",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getDefaultLoadout(CoreBlock)",
+      "java_expr": "defaultLoadouts.get(block)",
+      "rule": "The default loadout for the core block, null when absent (Schematics.java:301-303).",
+      "tests": [
+        "test_c08_schematics_get_default_loadout_registration",
+        "test_all_c08_schematics_get_default_loadout_input_evidence_is_exact",
+        "test_schematics_get_default_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_get_default_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetDefaultLoadoutProof"
+    },
+    "source_schematics_get_default_loadout_result.default_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_default_loadout_state",
+      "godot_symbol": "source_schematics_get_default_loadout_result.default_loadout",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getDefaultLoadout(CoreBlock)",
+      "java_expr": "        return defaultLoadouts.get(block);",
+      "rule": "The default loadout, null when the block has none (Schematics.java:301-303).",
+      "tests": [
+        "test_c08_schematics_get_default_loadout_registration",
+        "test_all_c08_schematics_get_default_loadout_input_evidence_is_exact",
+        "test_schematics_get_default_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_get_default_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetDefaultLoadoutProof"
+    },
+    "source_schematics_is_default_loadout_input.is_default": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_is_default_loadout_state",
+      "godot_symbol": "source_schematics_is_default_loadout_input.is_default",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.isDefaultLoadout(Schematic)",
+      "java_expr": "defaultLoadouts.containsValue(schem, true)",
+      "rule": "Whether the default-loadouts map contains the schematic (Schematics.java:305-307).",
+      "tests": [
+        "test_c08_schematics_is_default_loadout_registration",
+        "test_all_c08_schematics_is_default_loadout_input_evidence_is_exact",
+        "test_schematics_is_default_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_is_default_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsIsDefaultLoadoutProof"
+    },
+    "source_schematics_is_default_loadout_result.is_default_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_is_default_loadout_state",
+      "godot_symbol": "source_schematics_is_default_loadout_result.is_default_loadout",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.isDefaultLoadout(Schematic)",
+      "java_expr": "        return defaultLoadouts.containsValue(schem, true);",
+      "rule": "Whether the schematic is a default loadout (Schematics.java:305-307).",
+      "tests": [
+        "test_c08_schematics_is_default_loadout_registration",
+        "test_all_c08_schematics_is_default_loadout_input_evidence_is_exact",
+        "test_schematics_is_default_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_is_default_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsIsDefaultLoadoutProof"
+    },
+    "source_schematics_get_max_launch_size_input.block_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_max_launch_size_state",
+      "godot_symbol": "source_schematics_get_max_launch_size_input.block_size",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getMaxLaunchSize(Block)",
+      "java_expr": "block.size",
+      "rule": "The block size (Schematics.java:329-331).",
+      "tests": [
+        "test_c08_schematics_get_max_launch_size_registration",
+        "test_all_c08_schematics_get_max_launch_size_input_evidence_is_exact",
+        "test_schematics_get_max_launch_size_state",
+        "test_reference_graph_and_actual_c08_schematics_get_max_launch_size"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetMaxLaunchSizeProof"
+    },
+    "source_schematics_get_max_launch_size_input.pad": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_max_launch_size_state",
+      "godot_symbol": "source_schematics_get_max_launch_size_input.pad",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getMaxLaunchSize(Block)",
+      "java_expr": "maxLoadoutSchematicPad",
+      "rule": "The max loadout schematic pad (Schematics.java:329-331).",
+      "tests": [
+        "test_c08_schematics_get_max_launch_size_registration",
+        "test_all_c08_schematics_get_max_launch_size_input_evidence_is_exact",
+        "test_schematics_get_max_launch_size_state",
+        "test_reference_graph_and_actual_c08_schematics_get_max_launch_size"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetMaxLaunchSizeProof"
+    },
+    "source_schematics_get_max_launch_size_result.max_launch_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_max_launch_size_state",
+      "godot_symbol": "source_schematics_get_max_launch_size_result.max_launch_size",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getMaxLaunchSize(Block)",
+      "java_expr": "        return block.size + maxLoadoutSchematicPad*2;",
+      "rule": "block.size + maxLoadoutSchematicPad*2 (Schematics.java:329-331).",
+      "tests": [
+        "test_c08_schematics_get_max_launch_size_registration",
+        "test_all_c08_schematics_get_max_launch_size_input_evidence_is_exact",
+        "test_schematics_get_max_launch_size_state",
+        "test_reference_graph_and_actual_c08_schematics_get_max_launch_size"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetMaxLaunchSizeProof"
     }
   },
   "version": 1
