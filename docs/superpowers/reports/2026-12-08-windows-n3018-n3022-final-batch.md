@@ -1,20 +1,16 @@
 # Windows N3018–N3022 — validated batch, main merge pending
 
-Status: **PASS on frozen source `ab2130b9b063a29d924c694fbee98455da577982`; main integration/merge pending**.
-The fresh full gate completed **9,413/9,413 tests in 194 chunks, 0 failures,
-0 errors, 0 skips**. The separate physical emitted-class mirror passed all
-805 resources. Terminal acceptance verified all 6,483 frozen source files,
-matching native evidence, ended owned processes/descendants, released locks,
-and free port 7777. No source edit or duplicate gate occurred during this run.
+Status: **PASS on frozen source `2cb23265e18ca2770161a33287263756c452bcc2`; main merge pending**.
+This source integrates main `46d47f999468d73b6ef6b5a804dbbcf1fb3603fa` and completed
+**9,669/9,669 tests in 197 chunks, 0 failures, 0 errors, 0 skips**.
+The physical emitted-class mirror passed **805/805 resources**. Terminal
+acceptance verifies all **6,739 frozen source files unchanged**, matching
+actual native evidence, ended owned processes/descendants, released locks
+and free port 7777. Remote main at terminal audit was `04c2f471b7e272577c5244cf946df8552aa1ae8d`. That newer main is outside this gate claim; integration and matching validation remain required before merge.
 
-The accepted source includes main `e4e9ecb9b3e8afef0413483d0f1b2376c43ede9d`.
-Latest main at terminal audit is `86aa152d4ba2e2120ed96dedeb21246729eceef3`
-(N2651–N2655), which is not covered by this branch's full-gate claim.
-Those changes remain separate until reviewed integration and matching checks.
-This acceptance does not close the remaining gameplay or accepted net Tier C work.
-
-Earlier sections below preserve RED history and intermediate pending states.
-The final terminal acceptance section supersedes their pre-gate status.
+The gameplay and accepted net Tier C backlog remain open. Earlier sections
+preserve RED history and intermediate pending states; the latest terminal
+acceptance below supersedes their status for this exact frozen source only.
 
 ## 2026-12-09: count RED resolved and main aa560 integrated
 
@@ -353,3 +349,47 @@ does not create duplicate OS debt. These reviews do not establish integration
 acceptance. **Newer-main integration and merge remain pending**; any integration
 changing source requires matching final-source checks before publication or
 merge. This batch does not close the gameplay or accepted net Tier C backlog.
+
+## 2026-12-10: terminal acceptance of main 46d4 integration
+
+Frozen source `2cb23265e18ca2770161a33287263756c452bcc2` integrates main `46d47f999468d73b6ef6b5a804dbbcf1fb3603fa`.
+The full gate passed **9,669/9,669 tests in 197 chunks**, **0 failures,
+0 errors, 0 skips**, exit 0. Independent terminal acceptance reconciles
+every chunk census with its result and `Ran N` / `OK` log and verifies
+all **6,739 frozen files unchanged**. The separate physical emitted-class
+mirror passed **805/805 resources**. Old gate chunks were not reused.
+
+The original attempt stopped RED at **2,100 tests / 21 chunks** with
+three BuildCountObjective compile failures: the local Godot global class
+cache did not register SourceUIState after main integration. That RED and
+terminal cleanup audit remain in the archive. A controlled editor import
+registered the class; five unchanged modules then passed **20 tests / 192
+subtests**, with five actual engine proofs and no source/assertion edits.
+The accepted full gate below is a separate fresh attempt: **no original
+RED-attempt chunks were reused**. The 805-resource mirror is reused only
+for the identical frozen source. The selected diagnostic pass alone was
+never treated as full-gate acceptance.
+
+Matching integrated checks passed **687 targeted tests / 371 subtests**,
+including all nine wiring modules, six validators / 113 JSON modules and
+five byte-idempotent registers. Actual Windows GUI/MCP results retain exact
+source/proof/result hashes: **628 cases / 115 true flags**, Godot
+**4.6.2.stable.official.71f334935**, empty unexpected errors and owned engines
+stopped. Matching unchanged native evidence was reused without duplicate
+engine runs. Source method credits remain **[1,1,0,1,2]**.
+
+Owned watchdog, driver and descendants ended; owned locks are released and
+port 7777 is free. No other agent process was stopped. The main GOAL's 29
+Linux scene attestations for N2656–N2660 were retained at their stated scope;
+they do not create an obligation to repeat proof on Windows.
+
+[Complete gate, source manifest, logs, native evidence and terminal audits](evidence/2026-12-09-windows-n3018-n3022-shoot-mirror/main46d4-cachefixed-passing-full-gate.zip)
+SHA256: `62f081e5736a1502de89f1c4ebb85c6506a994a10903de450a7749dd8adbc221`.
+[Checksums for all 467 archive members](evidence/2026-12-09-windows-n3018-n3022-shoot-mirror/main46d4-cachefixed-passing-full-gate-manifest.json).
+
+Only own report/handoff/status rows and archived evidence change after the
+tested source. Runtime/test/proof/SSOT source remains unchanged. The actual
+publication head will be recorded by own PR #52 and the publication audit.
+Historical a33b3b49e/9,553-test acceptance published at b2bbe539b retains its
+original scope. Remote main at terminal audit was `04c2f471b7e272577c5244cf946df8552aa1ae8d`. That newer main is outside this gate claim; integration and matching validation remain required before merge. This does not close the 3,481-method gameplay
+scope or accepted net Tier C work.
