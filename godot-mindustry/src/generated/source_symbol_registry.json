@@ -223786,6 +223786,278 @@
         "test_reference_graph_and_actual_c08_mods_resolve"
       ],
       "runtime_proof": "/root/C08ModsResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.field": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.field",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "    Object[] resolve(Object object, String field, @Nullable FieldData metadata) throws Exception{",
+      "rule": "The patch path segment to resolve (DataPatcher.java:684): a content-type name on the root leg, an index on the Seq/array leg, a map key string on the ObjectMap leg, or a field name on the reflection leg.",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.object_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.object_kind",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "        if(object == null) return null;",
+      "rule": "Which runtime kind the object is (DataPatcher.java:685-716 + final else): \"null\" when object is null, \"root\" for the static root object, \"seq\" / \"array\" for Seq / Java arrays, \"map\" for ObjectMap, \"object\" for the reflection leg.",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.content_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.content_type",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "            ContentType ctype = nameToType.get(field);",
+      "rule": "The content type for the field on the root leg (DataPatcher.java:688, nameToType.get(field)): the type name string, or null when the field names no known content type.",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.content_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.content_names",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "            return new Object[]{Vars.content.getNamesBy(ctype), new FieldData(ObjectMap.class, MappableContent.class, String.class)};",
+      "rule": "The content names for the type on the root leg (DataPatcher.java:693, Vars.content.getNamesBy(ctype)): an Array of content name strings.",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.index": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.index",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "            int i = Strings.parseInt(field);",
+      "rule": "The parsed index on the Seq/array leg (DataPatcher.java:695, Strings.parseInt(field)): arc Strings.parseInt returns Integer.MIN_VALUE (-2147483648) when the field is not a number.",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.length",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "            int length = object instanceof Seq s ? s.size : Array.getLength(object);",
+      "rule": "The sequence length on the Seq/array leg (DataPatcher.java:696): Seq.size or Array.getLength(object).",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.prev_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.prev_value",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "            Object prev = object instanceof Seq s ? s.get(i) : Array.get(object, i);",
+      "rule": "The element at the index on the Seq/array leg (DataPatcher.java:700): Seq.get(i) or Array.get(object, i).",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.is_seq": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.is_seq",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "        }else if(object instanceof Seq<?> || object.getClass().isArray()){",
+      "rule": "Whether the object is a Seq (true) or a Java array (false) on the Seq/array leg (DataPatcher.java:694): selects the Seq.set branch of the reset callback.",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.seq_field_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.seq_field_data",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "            return new Object[]{prev, metadata != null ? new FieldData(object instanceof Seq<?> ? metadata.elementType : metadata.type.getComponentType(), null, null) : null};",
+      "rule": "The FieldData returned on the Seq/array leg (DataPatcher.java:715): {type_name, element_type_name, key_type_name}, precomputed from metadata (elementType for a Seq, the component type for an array) -- null exactly when metadata is null.",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.converted_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.converted_key",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "            Object key = convertKeyType(field, metadata.keyType);",
+      "rule": "The converted map key on the ObjectMap leg (DataPatcher.java:717, convertKeyType(field, metadata.keyType)): convertKeyType is F2, not ported here, so the key arrives precomputed; null when conversion yields no key.",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.map_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.map_value",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "            Object mapValue = map.get(key);",
+      "rule": "The map value for the converted key on the ObjectMap leg (DataPatcher.java:722, map.get(key)): null when the key is absent (Java warns \"No key found\" for a null value, whether absent or null-valued).",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.field_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.field_data",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "            var fdata = fields.get(field);",
+      "rule": "The field metadata on the reflection leg (DataPatcher.java:733, parser.getJson().getFields(actualType).get(field)): {field_value, type_name, element_type_name, key_type_name}, precomputed -- null when the type has no such field.",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.field_cannot_edit": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.field_cannot_edit",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "                if(checkField(fdata.field)) return null;",
+      "rule": "The checkField result on the reflection leg (DataPatcher.java:735, checkField(fdata.field), ported in N2651): true when the field or its declaring class carries @NoPatch.",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_input.actual_type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_input.actual_type_name",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "                warn(\"Unknown field: '@' for '@'\", field, actualType.getName());",
+      "rule": "The runtime type name on the reflection leg (DataPatcher.java:739, actualType.getName()): used only in the \"Unknown field\" warning.",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_result.result",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "            return new Object[]{mapValue, null};",
+      "rule": "The resolved pair (DataPatcher.java:693/715/727/737): an Array [value, FieldData dict] -- the FieldData dict is {type_name, element_type_name, key_type_name}, or null on the ObjectMap leg -- or null when resolution fails (with the failure in warnings).",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_result.warnings": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_result.warnings",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "                warn(\"Invalid content type: \" + field);",
+      "rule": "The formatted warn() lines emitted along the resolve path (DataPatcher.java:690/699/702/719/724/739): an Array of Strings, empty on success.",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
+    },
+    "source_data_patcher_resolve_state_result.reset": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "godot_symbol": "source_data_patcher_resolve_state_result.reset",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "java_expr": "            reset(() -> {",
+      "rule": "The reset() callback registered on the Seq/array leg (DataPatcher.java:704-712): a descriptor {index, prev_value, is_seq} for the frame to restore the previous element -- null on every other leg.",
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof"
     }
   },
   "version": 1

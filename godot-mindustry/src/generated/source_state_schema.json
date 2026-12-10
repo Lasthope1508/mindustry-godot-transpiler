@@ -295373,6 +295373,194 @@
       },
       "runtime_proof": "/root/C08ModsResolveProof",
       "rule": "Source-backed Mods.resolve(String, ModResolutionContext) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_data_patcher_resolve_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "source_slice": "N2666",
+      "keys": {
+        "field": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    Object[] resolve(Object object, String field, @Nullable FieldData metadata) throws Exception{",
+          "rule": "The patch path segment to resolve (DataPatcher.java:684): a content-type name on the root leg, an index on the Seq/array leg, a map key string on the ObjectMap leg, or a field name on the reflection leg.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "object_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(object == null) return null;",
+          "rule": "Which runtime kind the object is (DataPatcher.java:685-716 + final else): \"null\" when object is null, \"root\" for the static root object, \"seq\" / \"array\" for Seq / Java arrays, \"map\" for ObjectMap, \"object\" for the reflection leg.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "content_type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            ContentType ctype = nameToType.get(field);",
+          "rule": "The content type for the field on the root leg (DataPatcher.java:688, nameToType.get(field)): the type name string, or null when the field names no known content type.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "content_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            return new Object[]{Vars.content.getNamesBy(ctype), new FieldData(ObjectMap.class, MappableContent.class, String.class)};",
+          "rule": "The content names for the type on the root leg (DataPatcher.java:693, Vars.content.getNamesBy(ctype)): an Array of content name strings.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            int i = Strings.parseInt(field);",
+          "rule": "The parsed index on the Seq/array leg (DataPatcher.java:695, Strings.parseInt(field)): arc Strings.parseInt returns Integer.MIN_VALUE (-2147483648) when the field is not a number.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            int length = object instanceof Seq s ? s.size : Array.getLength(object);",
+          "rule": "The sequence length on the Seq/array leg (DataPatcher.java:696): Seq.size or Array.getLength(object).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "prev_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            Object prev = object instanceof Seq s ? s.get(i) : Array.get(object, i);",
+          "rule": "The element at the index on the Seq/array leg (DataPatcher.java:700): Seq.get(i) or Array.get(object, i).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "is_seq": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        }else if(object instanceof Seq<?> || object.getClass().isArray()){",
+          "rule": "Whether the object is a Seq (true) or a Java array (false) on the Seq/array leg (DataPatcher.java:694): selects the Seq.set branch of the reset callback.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "seq_field_data": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            return new Object[]{prev, metadata != null ? new FieldData(object instanceof Seq<?> ? metadata.elementType : metadata.type.getComponentType(), null, null) : null};",
+          "rule": "The FieldData returned on the Seq/array leg (DataPatcher.java:715): {type_name, element_type_name, key_type_name}, precomputed from metadata (elementType for a Seq, the component type for an array) -- null exactly when metadata is null.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "converted_key": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            Object key = convertKeyType(field, metadata.keyType);",
+          "rule": "The converted map key on the ObjectMap leg (DataPatcher.java:717, convertKeyType(field, metadata.keyType)): convertKeyType is F2, not ported here, so the key arrives precomputed; null when conversion yields no key.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "map_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            Object mapValue = map.get(key);",
+          "rule": "The map value for the converted key on the ObjectMap leg (DataPatcher.java:722, map.get(key)): null when the key is absent (Java warns \"No key found\" for a null value, whether absent or null-valued).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "field_data": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            var fdata = fields.get(field);",
+          "rule": "The field metadata on the reflection leg (DataPatcher.java:733, parser.getJson().getFields(actualType).get(field)): {field_value, type_name, element_type_name, key_type_name}, precomputed -- null when the type has no such field.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "field_cannot_edit": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                if(checkField(fdata.field)) return null;",
+          "rule": "The checkField result on the reflection leg (DataPatcher.java:735, checkField(fdata.field), ported in N2651): true when the field or its declaring class carries @NoPatch.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "actual_type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                warn(\"Unknown field: '@' for '@'\", field, actualType.getName());",
+          "rule": "The runtime type name on the reflection leg (DataPatcher.java:739, actualType.getName()): used only in the \"Unknown field\" warning.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherResolveProof",
+      "rule": "Source-backed DataPatcher.resolve(Object, String, FieldData) state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_data_patcher_resolve_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "source_slice": "N2666",
+      "keys": {
+        "result": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            return new Object[]{mapValue, null};",
+          "rule": "The resolved pair (DataPatcher.java:693/715/727/737): an Array [value, FieldData dict] -- the FieldData dict is {type_name, element_type_name, key_type_name}, or null on the ObjectMap leg -- or null when resolution fails (with the failure in warnings).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "warnings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                warn(\"Invalid content type: \" + field);",
+          "rule": "The formatted warn() lines emitted along the resolve path (DataPatcher.java:690/699/702/719/724/739): an Array of Strings, empty on success.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "reset": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            reset(() -> {",
+          "rule": "The reset() callback registered on the Seq/array leg (DataPatcher.java:704-712): a descriptor {index, prev_value, is_seq} for the frame to restore the previous element -- null on every other leg.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherResolveProof",
+      "rule": "Source-backed DataPatcher.resolve(Object, String, FieldData) state from core/src/mindustry/mod/DataPatcher.java."
     }
   },
   "version": 1

@@ -104768,6 +104768,98 @@
       ],
       "runtime_proof": "/root/C08ModsResolveProof",
       "rule": "Source-backed Mods.resolve(String, ModResolutionContext) state from core/src/mindustry/mod/Mods.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_resolve_state": {
+      "status": "active",
+      "source_slice": "N2666",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "params": [
+        {
+          "name": "field",
+          "type": "String",
+          "schema": "source_data_patcher_resolve_state_input.field"
+        },
+        {
+          "name": "object_kind",
+          "type": "String",
+          "schema": "source_data_patcher_resolve_state_input.object_kind"
+        },
+        {
+          "name": "content_type",
+          "type": "String",
+          "schema": "source_data_patcher_resolve_state_input.content_type"
+        },
+        {
+          "name": "content_names",
+          "type": "Array",
+          "schema": "source_data_patcher_resolve_state_input.content_names"
+        },
+        {
+          "name": "index",
+          "type": "int",
+          "schema": "source_data_patcher_resolve_state_input.index"
+        },
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_data_patcher_resolve_state_input.length"
+        },
+        {
+          "name": "prev_value",
+          "type": "Variant",
+          "schema": "source_data_patcher_resolve_state_input.prev_value"
+        },
+        {
+          "name": "is_seq",
+          "type": "bool",
+          "schema": "source_data_patcher_resolve_state_input.is_seq"
+        },
+        {
+          "name": "seq_field_data",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_resolve_state_input.seq_field_data"
+        },
+        {
+          "name": "converted_key",
+          "type": "Variant",
+          "schema": "source_data_patcher_resolve_state_input.converted_key"
+        },
+        {
+          "name": "map_value",
+          "type": "Variant",
+          "schema": "source_data_patcher_resolve_state_input.map_value"
+        },
+        {
+          "name": "field_data",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_resolve_state_input.field_data"
+        },
+        {
+          "name": "field_cannot_edit",
+          "type": "bool",
+          "schema": "source_data_patcher_resolve_state_input.field_cannot_edit"
+        },
+        {
+          "name": "actual_type_name",
+          "type": "String",
+          "schema": "source_data_patcher_resolve_state_input.actual_type_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "warnings",
+        "reset"
+      ],
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof",
+      "rule": "Source-backed DataPatcher.resolve(Object, String, FieldData) state from core/src/mindustry/mod/DataPatcher.java."
     }
   },
   "policy": {
