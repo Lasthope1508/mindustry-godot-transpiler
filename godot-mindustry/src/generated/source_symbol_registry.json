@@ -231642,6 +231642,1078 @@
         "test_reference_graph_and_actual_c08_administration_add_action_filter"
       ],
       "runtime_proof": "/root/C08AdministrationAddActionFilterProof"
+    },
+    "source_sector_remove_items_input.is_being_played": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_input.is_being_played",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "        if(isBeingPlayed()){",
+      "rule": "The precomputed isBeingPlayed() flag (Sector.java:221, callee ported N2672): while this sector is being played, items go to the default team core storage.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_input.has_base": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_input.has_base",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "        }else if(hasBase()){",
+      "rule": "The precomputed hasBase() flag (Sector.java:227, callee ported N2673): only consulted in the else-if branch, never while being played.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_input.core_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_input.core_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "            if(state.rules.defaultTeam.core() != null){",
+      "rule": "The precomputed core presence (Sector.java:222): without a core the played branch adds nothing and the hasBase branch is still not consulted.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_input.core_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_input.core_values",
+      "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "    protected int[] items = new int[content.items().size];",
+      "rule": "The precomputed core storage values (ItemModule.items): per-item amounts indexed by item id. GD duplicates it, so the input is never mutated.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_input.core_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_input.core_total",
+      "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "    protected int total;",
+      "rule": "The precomputed core storage total (ItemModule.total), adjusted by exactly the added delta per slot.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_input.storage_capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_input.storage_capacity",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "                int cap = state.rules.defaultTeam.core().storageCapacity;",
+      "rule": "The precomputed core storageCapacity (Sector.java:224): the per-item cap in Math.min(cap - storage.get(item), amount), which can make the delta negative.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_input.info_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_input.info_values",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "    public ItemSeq items = new ItemSeq();",
+      "rule": "The precomputed info.items values (SectorInfo.items): the sector info item amounts. GD duplicates/thread them through the ported ItemSeq callees, never mutating the input.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_input.info_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_input.info_total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed info.items total (ItemSeq.total), threaded through the ported add/checkNegative callees.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_input.info_storage_capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_input.info_storage_capacity",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "    public int storageCapacity = 0;",
+      "rule": "The precomputed info.storageCapacity (SectorInfo.java:40): the per-item cap in the info branch Math.min.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_input.items_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_input.items_values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed items values (ItemSeq.values): copied and negated slot by slot through the ported copy/set callees.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_input.items_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_input.items_total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed items total (ItemSeq.total): the copy total moves by the set deltas, so an inconsistent total does not simply negate.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_result.copy": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_result.copy",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "        ItemSeq copy = items.copy();",
+      "rule": "The negated copy seq (Sector.java:208-209) as a {values, total} Dictionary, before addItems consumes it.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_result.core_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_result.core_values",
+      "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "    protected int[] items = new int[content.items().size];",
+      "rule": "The core storage values after the call: a fresh Array; unchanged outside the played-with-core branch.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_result.core_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_result.core_total",
+      "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "    protected int total;",
+      "rule": "The core storage total after the call, adjusted by the same deltas as the slots; no checkNegative runs in the played branch, so slots and total can go negative.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_result.info_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_result.info_values",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "    public ItemSeq items = new ItemSeq();",
+      "rule": "The info.items values after the call: a fresh Array; in the info branch negative slots are clamped by checkNegative.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_result.info_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_result.info_total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "    public int total;",
+      "rule": "The info.items total after the call; checkNegative clamps slots without adjusting total, so it can stay negative.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_items_result.save_info": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "godot_symbol": "source_sector_remove_items_result.save_info",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItems(ItemSeq)",
+      "java_expr": "            saveInfo();",
+      "rule": "Whether saveInfo() ran (Sector.java:230): true exactly in the hasBase info branch, even when every amount was zero.",
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof"
+    },
+    "source_sector_remove_item_input.is_being_played": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_input.is_being_played",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "        if(isBeingPlayed()){",
+      "rule": "The precomputed isBeingPlayed() flag (Sector.java:221, callee ported N2672): while this sector is being played, items go to the default team core storage.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_input.has_base": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_input.has_base",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "        }else if(hasBase()){",
+      "rule": "The precomputed hasBase() flag (Sector.java:227, callee ported N2673): only consulted in the else-if branch, never while being played.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_input.core_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_input.core_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "            if(state.rules.defaultTeam.core() != null){",
+      "rule": "The precomputed core presence (Sector.java:222): without a core the played branch adds nothing and the hasBase branch is still not consulted.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_input.core_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_input.core_values",
+      "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "    protected int[] items = new int[content.items().size];",
+      "rule": "The precomputed core storage values (ItemModule.items): per-item amounts indexed by item id. GD duplicates it, so the input is never mutated.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_input.core_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_input.core_total",
+      "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "    protected int total;",
+      "rule": "The precomputed core storage total (ItemModule.total), adjusted by exactly the added delta per slot.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_input.storage_capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_input.storage_capacity",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "                int cap = state.rules.defaultTeam.core().storageCapacity;",
+      "rule": "The precomputed core storageCapacity (Sector.java:224): the per-item cap in Math.min(cap - storage.get(item), amount), which can make the delta negative.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_input.info_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_input.info_values",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "    public ItemSeq items = new ItemSeq();",
+      "rule": "The precomputed info.items values (SectorInfo.items): the sector info item amounts. GD duplicates/thread them through the ported ItemSeq callees, never mutating the input.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_input.info_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_input.info_total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed info.items total (ItemSeq.total), threaded through the ported add/checkNegative callees.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_input.info_storage_capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_input.info_storage_capacity",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "    public int storageCapacity = 0;",
+      "rule": "The precomputed info.storageCapacity (SectorInfo.java:40): the per-item cap in the info branch Math.min.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_input.item_id",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "        seq.add(item, -amount);",
+      "rule": "The precomputed item.id (Sector.java:215): the seq slot the negated amount is added to. The live Item is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_input.amount",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "        seq.add(item, -amount);",
+      "rule": "The amount argument (Sector.java:213): negated into the fresh seq, so a negative amount adds items.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_input.item_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_input.item_count",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed item count sizing the fresh seq values Array (ItemSeq.values length).",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_result.seq": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_result.seq",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "        ItemSeq seq = new ItemSeq();",
+      "rule": "The built seq (Sector.java:214-215) as a {values, total} Dictionary, before addItems consumes it.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_result.core_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_result.core_values",
+      "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "    protected int[] items = new int[content.items().size];",
+      "rule": "The core storage values after the call: a fresh Array; unchanged outside the played-with-core branch.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_result.core_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_result.core_total",
+      "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "    protected int total;",
+      "rule": "The core storage total after the call, adjusted by the same deltas as the slots; no checkNegative runs in the played branch, so slots and total can go negative.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_result.info_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_result.info_values",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "    public ItemSeq items = new ItemSeq();",
+      "rule": "The info.items values after the call: a fresh Array; in the info branch negative slots are clamped by checkNegative.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_result.info_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_result.info_total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "    public int total;",
+      "rule": "The info.items total after the call; checkNegative clamps slots without adjusting total, so it can stay negative.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_remove_item_result.save_info": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "godot_symbol": "source_sector_remove_item_result.save_info",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.removeItem(Item, int)",
+      "java_expr": "            saveInfo();",
+      "rule": "Whether saveInfo() ran (Sector.java:230): true exactly in the hasBase info branch, even when every amount was zero.",
+      "tests": [
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemProof"
+    },
+    "source_sector_add_items_input.is_being_played": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_input.is_being_played",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "        if(isBeingPlayed()){",
+      "rule": "The precomputed isBeingPlayed() flag (Sector.java:221, callee ported N2672): while this sector is being played, items go to the default team core storage.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_input.has_base": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_input.has_base",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "        }else if(hasBase()){",
+      "rule": "The precomputed hasBase() flag (Sector.java:227, callee ported N2673): only consulted in the else-if branch, never while being played.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_input.core_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_input.core_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "            if(state.rules.defaultTeam.core() != null){",
+      "rule": "The precomputed core presence (Sector.java:222): without a core the played branch adds nothing and the hasBase branch is still not consulted.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_input.core_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_input.core_values",
+      "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "    protected int[] items = new int[content.items().size];",
+      "rule": "The precomputed core storage values (ItemModule.items): per-item amounts indexed by item id. GD duplicates it, so the input is never mutated.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_input.core_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_input.core_total",
+      "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "    protected int total;",
+      "rule": "The precomputed core storage total (ItemModule.total), adjusted by exactly the added delta per slot.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_input.storage_capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_input.storage_capacity",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "                int cap = state.rules.defaultTeam.core().storageCapacity;",
+      "rule": "The precomputed core storageCapacity (Sector.java:224): the per-item cap in Math.min(cap - storage.get(item), amount), which can make the delta negative.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_input.info_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_input.info_values",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "    public ItemSeq items = new ItemSeq();",
+      "rule": "The precomputed info.items values (SectorInfo.items): the sector info item amounts. GD duplicates/thread them through the ported ItemSeq callees, never mutating the input.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_input.info_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_input.info_total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed info.items total (ItemSeq.total), threaded through the ported add/checkNegative callees.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_input.info_storage_capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_input.info_storage_capacity",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "    public int storageCapacity = 0;",
+      "rule": "The precomputed info.storageCapacity (SectorInfo.java:40): the per-item cap in the info branch Math.min.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_input.items_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_input.items_values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed items values (ItemSeq.values): each visits only the nonzero slots, in id order.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_result.core_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_result.core_values",
+      "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "    protected int[] items = new int[content.items().size];",
+      "rule": "The core storage values after the call: a fresh Array; unchanged outside the played-with-core branch.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_result.core_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_result.core_total",
+      "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "    protected int total;",
+      "rule": "The core storage total after the call, adjusted by the same deltas as the slots; no checkNegative runs in the played branch, so slots and total can go negative.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_result.info_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_result.info_values",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "    public ItemSeq items = new ItemSeq();",
+      "rule": "The info.items values after the call: a fresh Array; in the info branch negative slots are clamped by checkNegative.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_result.info_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_result.info_total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "    public int total;",
+      "rule": "The info.items total after the call; checkNegative clamps slots without adjusting total, so it can stay negative.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_sector_add_items_result.save_info": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "godot_symbol": "source_sector_add_items_result.save_info",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.addItems(ItemSeq)",
+      "java_expr": "            saveInfo();",
+      "rule": "Whether saveInfo() ran (Sector.java:230): true exactly in the hasBase info branch, even when every amount was zero.",
+      "tests": [
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items"
+      ],
+      "runtime_proof": "/root/C08SectorAddItemsProof"
+    },
+    "source_item_seq_clear_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_clear_state",
+      "godot_symbol": "source_item_seq_clear_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.clear()",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed values array (ItemSeq.values): GD duplicates it before filling, so the input is never mutated.",
+      "tests": [
+        "test_c08_item_seq_clear_registration",
+        "test_all_c08_item_seq_clear_input_evidence_is_exact",
+        "test_item_seq_clear_state",
+        "test_reference_graph_and_actual_c08_item_seq_clear"
+      ],
+      "runtime_proof": "/root/C08ItemSeqClearProof"
+    },
+    "source_item_seq_clear_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_clear_state",
+      "godot_symbol": "source_item_seq_clear_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.clear()",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed total field (ItemSeq.total): zeroed unconditionally, whatever it held.",
+      "tests": [
+        "test_c08_item_seq_clear_registration",
+        "test_all_c08_item_seq_clear_input_evidence_is_exact",
+        "test_item_seq_clear_state",
+        "test_reference_graph_and_actual_c08_item_seq_clear"
+      ],
+      "runtime_proof": "/root/C08ItemSeqClearProof"
+    },
+    "source_item_seq_clear_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_clear_state",
+      "godot_symbol": "source_item_seq_clear_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.clear()",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The values array after clear: a fresh Array of the same length with every slot 0.",
+      "tests": [
+        "test_c08_item_seq_clear_registration",
+        "test_all_c08_item_seq_clear_input_evidence_is_exact",
+        "test_item_seq_clear_state",
+        "test_reference_graph_and_actual_c08_item_seq_clear"
+      ],
+      "runtime_proof": "/root/C08ItemSeqClearProof"
+    },
+    "source_item_seq_clear_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_clear_state",
+      "godot_symbol": "source_item_seq_clear_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.clear()",
+      "java_expr": "    public int total;",
+      "rule": "The total after clear: always 0.",
+      "tests": [
+        "test_c08_item_seq_clear_registration",
+        "test_all_c08_item_seq_clear_input_evidence_is_exact",
+        "test_item_seq_clear_state",
+        "test_reference_graph_and_actual_c08_item_seq_clear"
+      ],
+      "runtime_proof": "/root/C08ItemSeqClearProof"
+    },
+    "source_liquid_react_input.other_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_react_state",
+      "godot_symbol": "source_liquid_react_input.other_name",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.react(Liquid, float, Tile, float, float)",
+      "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+      "rule": "The other liquid name descriptor (Liquid.java:157): the base react ignores it entirely.",
+      "tests": [
+        "test_c08_liquid_react_registration",
+        "test_all_c08_liquid_react_input_evidence_is_exact",
+        "test_liquid_react_state",
+        "test_reference_graph_and_actual_c08_liquid_react"
+      ],
+      "runtime_proof": "/root/C08LiquidReactProof"
+    },
+    "source_liquid_react_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_react_state",
+      "godot_symbol": "source_liquid_react_input.amount",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.react(Liquid, float, Tile, float, float)",
+      "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+      "rule": "The amount argument (Liquid.java:157): ignored by the base react, even when negative or negative zero.",
+      "tests": [
+        "test_c08_liquid_react_registration",
+        "test_all_c08_liquid_react_input_evidence_is_exact",
+        "test_liquid_react_state",
+        "test_reference_graph_and_actual_c08_liquid_react"
+      ],
+      "runtime_proof": "/root/C08LiquidReactProof"
+    },
+    "source_liquid_react_input.tile_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_react_state",
+      "godot_symbol": "source_liquid_react_input.tile_present",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.react(Liquid, float, Tile, float, float)",
+      "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+      "rule": "The precomputed tile presence (Liquid.java:157): the live Tile is never carried into the frame.",
+      "tests": [
+        "test_c08_liquid_react_registration",
+        "test_all_c08_liquid_react_input_evidence_is_exact",
+        "test_liquid_react_state",
+        "test_reference_graph_and_actual_c08_liquid_react"
+      ],
+      "runtime_proof": "/root/C08LiquidReactProof"
+    },
+    "source_liquid_react_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_react_state",
+      "godot_symbol": "source_liquid_react_input.x",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.react(Liquid, float, Tile, float, float)",
+      "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+      "rule": "The x argument (Liquid.java:157): ignored by the base react.",
+      "tests": [
+        "test_c08_liquid_react_registration",
+        "test_all_c08_liquid_react_input_evidence_is_exact",
+        "test_liquid_react_state",
+        "test_reference_graph_and_actual_c08_liquid_react"
+      ],
+      "runtime_proof": "/root/C08LiquidReactProof"
+    },
+    "source_liquid_react_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_react_state",
+      "godot_symbol": "source_liquid_react_input.y",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.react(Liquid, float, Tile, float, float)",
+      "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+      "rule": "The y argument (Liquid.java:157): ignored by the base react.",
+      "tests": [
+        "test_c08_liquid_react_registration",
+        "test_all_c08_liquid_react_input_evidence_is_exact",
+        "test_liquid_react_state",
+        "test_reference_graph_and_actual_c08_liquid_react"
+      ],
+      "runtime_proof": "/root/C08LiquidReactProof"
+    },
+    "source_liquid_react_result.react": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_react_state",
+      "godot_symbol": "source_liquid_react_result.react",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.react(Liquid, float, Tile, float, float)",
+      "java_expr": "        return 0f;",
+      "rule": "The react result (Liquid.java:158): always the float 0f, positive zero.",
+      "tests": [
+        "test_c08_liquid_react_registration",
+        "test_all_c08_liquid_react_input_evidence_is_exact",
+        "test_liquid_react_state",
+        "test_reference_graph_and_actual_c08_liquid_react"
+      ],
+      "runtime_proof": "/root/C08LiquidReactProof"
+    },
+    "source_cell_liquid_react_input.other_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_react_state",
+      "godot_symbol": "source_cell_liquid_react_input.other_name",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.react(Liquid, float, Tile, float, float)",
+      "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+      "rule": "The other liquid name descriptor (CellLiquid.java:95): compared by identity against spreadTarget, modeled as name equality.",
+      "tests": [
+        "test_c08_cell_liquid_react_registration",
+        "test_all_c08_cell_liquid_react_input_evidence_is_exact",
+        "test_cell_liquid_react_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_react"
+      ],
+      "runtime_proof": "/root/C08CellLiquidReactProof"
+    },
+    "source_cell_liquid_react_input.spread_target_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_react_state",
+      "godot_symbol": "source_cell_liquid_react_input.spread_target_name",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.react(Liquid, float, Tile, float, float)",
+      "java_expr": "    public @Nullable Liquid spreadTarget;",
+      "rule": "The spreadTarget field name descriptor (CellLiquid.java:24), null when unset -- no other name matches null.",
+      "tests": [
+        "test_c08_cell_liquid_react_registration",
+        "test_all_c08_cell_liquid_react_input_evidence_is_exact",
+        "test_cell_liquid_react_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_react"
+      ],
+      "runtime_proof": "/root/C08CellLiquidReactProof"
+    },
+    "source_cell_liquid_react_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_react_state",
+      "godot_symbol": "source_cell_liquid_react_input.amount",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.react(Liquid, float, Tile, float, float)",
+      "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+      "rule": "The amount argument (CellLiquid.java:95): returned unchanged on a match, including negative and negative-zero amounts.",
+      "tests": [
+        "test_c08_cell_liquid_react_registration",
+        "test_all_c08_cell_liquid_react_input_evidence_is_exact",
+        "test_cell_liquid_react_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_react"
+      ],
+      "runtime_proof": "/root/C08CellLiquidReactProof"
+    },
+    "source_cell_liquid_react_input.tile_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_react_state",
+      "godot_symbol": "source_cell_liquid_react_input.tile_present",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.react(Liquid, float, Tile, float, float)",
+      "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+      "rule": "The precomputed tile presence (CellLiquid.java:95): the live Tile is never carried into the frame.",
+      "tests": [
+        "test_c08_cell_liquid_react_registration",
+        "test_all_c08_cell_liquid_react_input_evidence_is_exact",
+        "test_cell_liquid_react_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_react"
+      ],
+      "runtime_proof": "/root/C08CellLiquidReactProof"
+    },
+    "source_cell_liquid_react_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_react_state",
+      "godot_symbol": "source_cell_liquid_react_input.x",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.react(Liquid, float, Tile, float, float)",
+      "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+      "rule": "The x argument (CellLiquid.java:95): ignored by react.",
+      "tests": [
+        "test_c08_cell_liquid_react_registration",
+        "test_all_c08_cell_liquid_react_input_evidence_is_exact",
+        "test_cell_liquid_react_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_react"
+      ],
+      "runtime_proof": "/root/C08CellLiquidReactProof"
+    },
+    "source_cell_liquid_react_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_react_state",
+      "godot_symbol": "source_cell_liquid_react_input.y",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.react(Liquid, float, Tile, float, float)",
+      "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+      "rule": "The y argument (CellLiquid.java:95): ignored by react.",
+      "tests": [
+        "test_c08_cell_liquid_react_registration",
+        "test_all_c08_cell_liquid_react_input_evidence_is_exact",
+        "test_cell_liquid_react_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_react"
+      ],
+      "runtime_proof": "/root/C08CellLiquidReactProof"
+    },
+    "source_cell_liquid_react_result.react": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_react_state",
+      "godot_symbol": "source_cell_liquid_react_result.react",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.react(Liquid, float, Tile, float, float)",
+      "java_expr": "            return amount;",
+      "rule": "The react result (CellLiquid.java:97-99): the amount unchanged on a spreadTarget match, else positive 0f.",
+      "tests": [
+        "test_c08_cell_liquid_react_registration",
+        "test_all_c08_cell_liquid_react_input_evidence_is_exact",
+        "test_cell_liquid_react_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_react"
+      ],
+      "runtime_proof": "/root/C08CellLiquidReactProof"
     }
   },
   "version": 1

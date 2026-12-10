@@ -302047,6 +302047,784 @@
       },
       "runtime_proof": "/root/C08AdministrationAddActionFilterProof",
       "rule": "Source-backed Administration.addActionFilter(ActionFilter) state from Administration.java."
+    },
+    "source_sector_remove_items_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "source_slice": "N2685",
+      "keys": {
+        "is_being_played": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(isBeingPlayed()){",
+          "rule": "The precomputed isBeingPlayed() flag (Sector.java:221, callee ported N2672): while this sector is being played, items go to the default team core storage.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "has_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        }else if(hasBase()){",
+          "rule": "The precomputed hasBase() flag (Sector.java:227, callee ported N2673): only consulted in the else-if branch, never while being played.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "core_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            if(state.rules.defaultTeam.core() != null){",
+          "rule": "The precomputed core presence (Sector.java:222): without a core the played branch adds nothing and the hasBase branch is still not consulted.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "core_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+          "java_expr": "    protected int[] items = new int[content.items().size];",
+          "rule": "The precomputed core storage values (ItemModule.items): per-item amounts indexed by item id. GD duplicates it, so the input is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "core_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+          "java_expr": "    protected int total;",
+          "rule": "The precomputed core storage total (ItemModule.total), adjusted by exactly the added delta per slot.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "storage_capacity": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "                int cap = state.rules.defaultTeam.core().storageCapacity;",
+          "rule": "The precomputed core storageCapacity (Sector.java:224): the per-item cap in Math.min(cap - storage.get(item), amount), which can make the delta negative.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "info_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public ItemSeq items = new ItemSeq();",
+          "rule": "The precomputed info.items values (SectorInfo.items): the sector info item amounts. GD duplicates/thread them through the ported ItemSeq callees, never mutating the input.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "info_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The precomputed info.items total (ItemSeq.total), threaded through the ported add/checkNegative callees.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "info_storage_capacity": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public int storageCapacity = 0;",
+          "rule": "The precomputed info.storageCapacity (SectorInfo.java:40): the per-item cap in the info branch Math.min.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "items_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The precomputed items values (ItemSeq.values): copied and negated slot by slot through the ported copy/set callees.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "items_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The precomputed items total (ItemSeq.total): the copy total moves by the set deltas, so an inconsistent total does not simply negate.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorRemoveItemsProof",
+      "rule": "Source-backed Sector.removeItems(ItemSeq) state from Sector.java."
+    },
+    "source_sector_remove_items_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_remove_items_state",
+      "source_slice": "N2685",
+      "keys": {
+        "copy": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        ItemSeq copy = items.copy();",
+          "rule": "The negated copy seq (Sector.java:208-209) as a {values, total} Dictionary, before addItems consumes it.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "core_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+          "java_expr": "    protected int[] items = new int[content.items().size];",
+          "rule": "The core storage values after the call: a fresh Array; unchanged outside the played-with-core branch.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "core_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+          "java_expr": "    protected int total;",
+          "rule": "The core storage total after the call, adjusted by the same deltas as the slots; no checkNegative runs in the played branch, so slots and total can go negative.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "info_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public ItemSeq items = new ItemSeq();",
+          "rule": "The info.items values after the call: a fresh Array; in the info branch negative slots are clamped by checkNegative.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "info_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The info.items total after the call; checkNegative clamps slots without adjusting total, so it can stay negative.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        },
+        "save_info": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            saveInfo();",
+          "rule": "Whether saveInfo() ran (Sector.java:230): true exactly in the hasBase info branch, even when every amount was zero.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_items_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorRemoveItemsProof",
+      "rule": "Source-backed Sector.removeItems(ItemSeq) state from Sector.java."
+    },
+    "source_sector_remove_item_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "source_slice": "N2685",
+      "keys": {
+        "is_being_played": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(isBeingPlayed()){",
+          "rule": "The precomputed isBeingPlayed() flag (Sector.java:221, callee ported N2672): while this sector is being played, items go to the default team core storage.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "has_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        }else if(hasBase()){",
+          "rule": "The precomputed hasBase() flag (Sector.java:227, callee ported N2673): only consulted in the else-if branch, never while being played.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "core_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            if(state.rules.defaultTeam.core() != null){",
+          "rule": "The precomputed core presence (Sector.java:222): without a core the played branch adds nothing and the hasBase branch is still not consulted.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "core_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+          "java_expr": "    protected int[] items = new int[content.items().size];",
+          "rule": "The precomputed core storage values (ItemModule.items): per-item amounts indexed by item id. GD duplicates it, so the input is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "core_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+          "java_expr": "    protected int total;",
+          "rule": "The precomputed core storage total (ItemModule.total), adjusted by exactly the added delta per slot.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "storage_capacity": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "                int cap = state.rules.defaultTeam.core().storageCapacity;",
+          "rule": "The precomputed core storageCapacity (Sector.java:224): the per-item cap in Math.min(cap - storage.get(item), amount), which can make the delta negative.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "info_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public ItemSeq items = new ItemSeq();",
+          "rule": "The precomputed info.items values (SectorInfo.items): the sector info item amounts. GD duplicates/thread them through the ported ItemSeq callees, never mutating the input.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "info_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The precomputed info.items total (ItemSeq.total), threaded through the ported add/checkNegative callees.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "info_storage_capacity": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public int storageCapacity = 0;",
+          "rule": "The precomputed info.storageCapacity (SectorInfo.java:40): the per-item cap in the info branch Math.min.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        seq.add(item, -amount);",
+          "rule": "The precomputed item.id (Sector.java:215): the seq slot the negated amount is added to. The live Item is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        seq.add(item, -amount);",
+          "rule": "The amount argument (Sector.java:213): negated into the fresh seq, so a negative amount adds items.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "item_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The precomputed item count sizing the fresh seq values Array (ItemSeq.values length).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorRemoveItemProof",
+      "rule": "Source-backed Sector.removeItem(Item, int) state from Sector.java."
+    },
+    "source_sector_remove_item_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_remove_item_state",
+      "source_slice": "N2685",
+      "keys": {
+        "seq": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        ItemSeq seq = new ItemSeq();",
+          "rule": "The built seq (Sector.java:214-215) as a {values, total} Dictionary, before addItems consumes it.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "core_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+          "java_expr": "    protected int[] items = new int[content.items().size];",
+          "rule": "The core storage values after the call: a fresh Array; unchanged outside the played-with-core branch.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "core_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+          "java_expr": "    protected int total;",
+          "rule": "The core storage total after the call, adjusted by the same deltas as the slots; no checkNegative runs in the played branch, so slots and total can go negative.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "info_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public ItemSeq items = new ItemSeq();",
+          "rule": "The info.items values after the call: a fresh Array; in the info branch negative slots are clamped by checkNegative.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "info_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The info.items total after the call; checkNegative clamps slots without adjusting total, so it can stay negative.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        },
+        "save_info": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            saveInfo();",
+          "rule": "Whether saveInfo() ran (Sector.java:230): true exactly in the hasBase info branch, even when every amount was zero.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_remove_item_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorRemoveItemProof",
+      "rule": "Source-backed Sector.removeItem(Item, int) state from Sector.java."
+    },
+    "source_sector_add_items_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "source_slice": "N2685",
+      "keys": {
+        "is_being_played": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(isBeingPlayed()){",
+          "rule": "The precomputed isBeingPlayed() flag (Sector.java:221, callee ported N2672): while this sector is being played, items go to the default team core storage.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        },
+        "has_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        }else if(hasBase()){",
+          "rule": "The precomputed hasBase() flag (Sector.java:227, callee ported N2673): only consulted in the else-if branch, never while being played.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        },
+        "core_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            if(state.rules.defaultTeam.core() != null){",
+          "rule": "The precomputed core presence (Sector.java:222): without a core the played branch adds nothing and the hasBase branch is still not consulted.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        },
+        "core_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+          "java_expr": "    protected int[] items = new int[content.items().size];",
+          "rule": "The precomputed core storage values (ItemModule.items): per-item amounts indexed by item id. GD duplicates it, so the input is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        },
+        "core_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+          "java_expr": "    protected int total;",
+          "rule": "The precomputed core storage total (ItemModule.total), adjusted by exactly the added delta per slot.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        },
+        "storage_capacity": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "                int cap = state.rules.defaultTeam.core().storageCapacity;",
+          "rule": "The precomputed core storageCapacity (Sector.java:224): the per-item cap in Math.min(cap - storage.get(item), amount), which can make the delta negative.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        },
+        "info_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public ItemSeq items = new ItemSeq();",
+          "rule": "The precomputed info.items values (SectorInfo.items): the sector info item amounts. GD duplicates/thread them through the ported ItemSeq callees, never mutating the input.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        },
+        "info_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The precomputed info.items total (ItemSeq.total), threaded through the ported add/checkNegative callees.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        },
+        "info_storage_capacity": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public int storageCapacity = 0;",
+          "rule": "The precomputed info.storageCapacity (SectorInfo.java:40): the per-item cap in the info branch Math.min.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        },
+        "items_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The precomputed items values (ItemSeq.values): each visits only the nonzero slots, in id order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorAddItemsProof",
+      "rule": "Source-backed Sector.addItems(ItemSeq) state from Sector.java."
+    },
+    "source_sector_add_items_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_add_items_state",
+      "source_slice": "N2685",
+      "keys": {
+        "core_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+          "java_expr": "    protected int[] items = new int[content.items().size];",
+          "rule": "The core storage values after the call: a fresh Array; unchanged outside the played-with-core branch.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        },
+        "core_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/world/modules/ItemModule.java",
+          "java_expr": "    protected int total;",
+          "rule": "The core storage total after the call, adjusted by the same deltas as the slots; no checkNegative runs in the played branch, so slots and total can go negative.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        },
+        "info_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public ItemSeq items = new ItemSeq();",
+          "rule": "The info.items values after the call: a fresh Array; in the info branch negative slots are clamped by checkNegative.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        },
+        "info_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The info.items total after the call; checkNegative clamps slots without adjusting total, so it can stay negative.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        },
+        "save_info": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            saveInfo();",
+          "rule": "Whether saveInfo() ran (Sector.java:230): true exactly in the hasBase info branch, even when every amount was zero.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_add_items_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorAddItemsProof",
+      "rule": "Source-backed Sector.addItems(ItemSeq) state from Sector.java."
+    },
+    "source_item_seq_clear_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_clear_state",
+      "source_slice": "N2685",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The precomputed values array (ItemSeq.values): GD duplicates it before filling, so the input is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_clear_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The precomputed total field (ItemSeq.total): zeroed unconditionally, whatever it held.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_clear_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqClearProof",
+      "rule": "Source-backed ItemSeq.clear() state from ItemSeq.java."
+    },
+    "source_item_seq_clear_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_clear_state",
+      "source_slice": "N2685",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The values array after clear: a fresh Array of the same length with every slot 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_clear_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The total after clear: always 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_clear_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqClearProof",
+      "rule": "Source-backed ItemSeq.clear() state from ItemSeq.java."
+    },
+    "source_liquid_react_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_react_state",
+      "source_slice": "N2685",
+      "keys": {
+        "other_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+          "rule": "The other liquid name descriptor (Liquid.java:157): the base react ignores it entirely.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_react_state"
+          ]
+        },
+        "amount": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+          "rule": "The amount argument (Liquid.java:157): ignored by the base react, even when negative or negative zero.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_react_state"
+          ]
+        },
+        "tile_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+          "rule": "The precomputed tile presence (Liquid.java:157): the live Tile is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_react_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+          "rule": "The x argument (Liquid.java:157): ignored by the base react.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_react_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+          "rule": "The y argument (Liquid.java:157): ignored by the base react.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_react_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidReactProof",
+      "rule": "Source-backed Liquid.react(Liquid, float, Tile, float, float) state from Liquid.java."
+    },
+    "source_liquid_react_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_react_state",
+      "source_slice": "N2685",
+      "keys": {
+        "react": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        return 0f;",
+          "rule": "The react result (Liquid.java:158): always the float 0f, positive zero.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_react_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidReactProof",
+      "rule": "Source-backed Liquid.react(Liquid, float, Tile, float, float) state from Liquid.java."
+    },
+    "source_cell_liquid_react_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_cell_liquid_react_state",
+      "source_slice": "N2685",
+      "keys": {
+        "other_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+          "rule": "The other liquid name descriptor (CellLiquid.java:95): compared by identity against spreadTarget, modeled as name equality.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_react_state"
+          ]
+        },
+        "spread_target_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "    public @Nullable Liquid spreadTarget;",
+          "rule": "The spreadTarget field name descriptor (CellLiquid.java:24), null when unset -- no other name matches null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_react_state"
+          ]
+        },
+        "amount": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+          "rule": "The amount argument (CellLiquid.java:95): returned unchanged on a match, including negative and negative-zero amounts.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_react_state"
+          ]
+        },
+        "tile_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+          "rule": "The precomputed tile presence (CellLiquid.java:95): the live Tile is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_react_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+          "rule": "The x argument (CellLiquid.java:95): ignored by react.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_react_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "    public float react(Liquid other, float amount, Tile tile, float x, float y){",
+          "rule": "The y argument (CellLiquid.java:95): ignored by react.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_react_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CellLiquidReactProof",
+      "rule": "Source-backed CellLiquid.react(Liquid, float, Tile, float, float) state from CellLiquid.java."
+    },
+    "source_cell_liquid_react_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_cell_liquid_react_state",
+      "source_slice": "N2685",
+      "keys": {
+        "react": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "            return amount;",
+          "rule": "The react result (CellLiquid.java:97-99): the amount unchanged on a spreadTarget match, else positive 0f.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_react_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CellLiquidReactProof",
+      "rule": "Source-backed CellLiquid.react(Liquid, float, Tile, float, float) state from CellLiquid.java."
     }
   },
   "version": 1

@@ -5420,6 +5420,297 @@
       "rule": "Source-backed SectorPreset.getContentType() state from SectorPreset.java.; Source-backed ErrorContent.getContentType() state from ErrorContent.java.; Source-backed Planet.getContentType() state from Planet.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_sector_remove_items_state; SourceContentRegistryRuntimeState.source_sector_remove_item_state; SourceContentRegistryRuntimeState.source_sector_add_items_state; SourceContentRegistryRuntimeState.source_item_seq_clear_state; SourceContentRegistryRuntimeState.source_liquid_react_state; SourceContentRegistryRuntimeState.source_cell_liquid_react_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_remove_items_state; SourceContentRegistryRuntimeState.source_sector_remove_item_state; SourceContentRegistryRuntimeState.source_sector_add_items_state; SourceContentRegistryRuntimeState.source_item_seq_clear_state; SourceContentRegistryRuntimeState.source_liquid_react_state; SourceContentRegistryRuntimeState.source_cell_liquid_react_state",
+      "status": "active",
+      "source_slice": "N2685",
+      "java_source": "core/src/mindustry/type/Sector.java; core/src/mindustry/type/ItemSeq.java; core/src/mindustry/type/Liquid.java; core/src/mindustry/type/CellLiquid.java",
+      "source_method": "Sector.removeItems(ItemSeq); Sector.removeItem(Item, int); Sector.addItems(ItemSeq); ItemSeq.clear(); Liquid.react(Liquid, float, Tile, float, float); CellLiquid.react(Liquid, float, Tile, float, float)",
+      "params": [
+        {
+          "name": "is_being_played",
+          "type": "bool",
+          "schema": "source_sector_remove_items_input.is_being_played"
+        },
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_sector_remove_items_input.has_base"
+        },
+        {
+          "name": "core_present",
+          "type": "bool",
+          "schema": "source_sector_remove_items_input.core_present"
+        },
+        {
+          "name": "core_values",
+          "type": "Array",
+          "schema": "source_sector_remove_items_input.core_values"
+        },
+        {
+          "name": "core_total",
+          "type": "int",
+          "schema": "source_sector_remove_items_input.core_total"
+        },
+        {
+          "name": "storage_capacity",
+          "type": "int",
+          "schema": "source_sector_remove_items_input.storage_capacity"
+        },
+        {
+          "name": "info_values",
+          "type": "Array",
+          "schema": "source_sector_remove_items_input.info_values"
+        },
+        {
+          "name": "info_total",
+          "type": "int",
+          "schema": "source_sector_remove_items_input.info_total"
+        },
+        {
+          "name": "info_storage_capacity",
+          "type": "int",
+          "schema": "source_sector_remove_items_input.info_storage_capacity"
+        },
+        {
+          "name": "items_values",
+          "type": "Array",
+          "schema": "source_sector_remove_items_input.items_values"
+        },
+        {
+          "name": "items_total",
+          "type": "int",
+          "schema": "source_sector_remove_items_input.items_total"
+        },
+        {
+          "name": "is_being_played",
+          "type": "bool",
+          "schema": "source_sector_remove_item_input.is_being_played"
+        },
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_sector_remove_item_input.has_base"
+        },
+        {
+          "name": "core_present",
+          "type": "bool",
+          "schema": "source_sector_remove_item_input.core_present"
+        },
+        {
+          "name": "core_values",
+          "type": "Array",
+          "schema": "source_sector_remove_item_input.core_values"
+        },
+        {
+          "name": "core_total",
+          "type": "int",
+          "schema": "source_sector_remove_item_input.core_total"
+        },
+        {
+          "name": "storage_capacity",
+          "type": "int",
+          "schema": "source_sector_remove_item_input.storage_capacity"
+        },
+        {
+          "name": "info_values",
+          "type": "Array",
+          "schema": "source_sector_remove_item_input.info_values"
+        },
+        {
+          "name": "info_total",
+          "type": "int",
+          "schema": "source_sector_remove_item_input.info_total"
+        },
+        {
+          "name": "info_storage_capacity",
+          "type": "int",
+          "schema": "source_sector_remove_item_input.info_storage_capacity"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_sector_remove_item_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_sector_remove_item_input.amount"
+        },
+        {
+          "name": "item_count",
+          "type": "int",
+          "schema": "source_sector_remove_item_input.item_count"
+        },
+        {
+          "name": "is_being_played",
+          "type": "bool",
+          "schema": "source_sector_add_items_input.is_being_played"
+        },
+        {
+          "name": "has_base",
+          "type": "bool",
+          "schema": "source_sector_add_items_input.has_base"
+        },
+        {
+          "name": "core_present",
+          "type": "bool",
+          "schema": "source_sector_add_items_input.core_present"
+        },
+        {
+          "name": "core_values",
+          "type": "Array",
+          "schema": "source_sector_add_items_input.core_values"
+        },
+        {
+          "name": "core_total",
+          "type": "int",
+          "schema": "source_sector_add_items_input.core_total"
+        },
+        {
+          "name": "storage_capacity",
+          "type": "int",
+          "schema": "source_sector_add_items_input.storage_capacity"
+        },
+        {
+          "name": "info_values",
+          "type": "Array",
+          "schema": "source_sector_add_items_input.info_values"
+        },
+        {
+          "name": "info_total",
+          "type": "int",
+          "schema": "source_sector_add_items_input.info_total"
+        },
+        {
+          "name": "info_storage_capacity",
+          "type": "int",
+          "schema": "source_sector_add_items_input.info_storage_capacity"
+        },
+        {
+          "name": "items_values",
+          "type": "Array",
+          "schema": "source_sector_add_items_input.items_values"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_clear_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_clear_input.total"
+        },
+        {
+          "name": "other_name",
+          "type": "String",
+          "schema": "source_liquid_react_input.other_name"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "schema": "source_liquid_react_input.amount"
+        },
+        {
+          "name": "tile_present",
+          "type": "bool",
+          "schema": "source_liquid_react_input.tile_present"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_liquid_react_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_liquid_react_input.y"
+        },
+        {
+          "name": "other_name",
+          "type": "String",
+          "schema": "source_cell_liquid_react_input.other_name"
+        },
+        {
+          "name": "spread_target_name",
+          "type": "Variant",
+          "schema": "source_cell_liquid_react_input.spread_target_name"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "schema": "source_cell_liquid_react_input.amount"
+        },
+        {
+          "name": "tile_present",
+          "type": "bool",
+          "schema": "source_cell_liquid_react_input.tile_present"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_cell_liquid_react_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_cell_liquid_react_input.y"
+        }
+      ],
+      "return_keys": [
+        "copy",
+        "core_values",
+        "core_total",
+        "info_values",
+        "info_total",
+        "save_info",
+        "seq",
+        "core_values",
+        "core_total",
+        "info_values",
+        "info_total",
+        "save_info",
+        "core_values",
+        "core_total",
+        "info_values",
+        "info_total",
+        "save_info",
+        "values",
+        "total",
+        "react",
+        "react"
+      ],
+      "tests": [
+        "test_c08_sector_remove_items_registration",
+        "test_all_c08_sector_remove_items_input_evidence_is_exact",
+        "test_sector_remove_items_state",
+        "test_reference_graph_and_actual_c08_sector_remove_items",
+        "test_c08_sector_remove_item_registration",
+        "test_all_c08_sector_remove_item_input_evidence_is_exact",
+        "test_sector_remove_item_state",
+        "test_reference_graph_and_actual_c08_sector_remove_item",
+        "test_c08_sector_add_items_registration",
+        "test_all_c08_sector_add_items_input_evidence_is_exact",
+        "test_sector_add_items_state",
+        "test_reference_graph_and_actual_c08_sector_add_items",
+        "test_c08_item_seq_clear_registration",
+        "test_all_c08_item_seq_clear_input_evidence_is_exact",
+        "test_item_seq_clear_state",
+        "test_reference_graph_and_actual_c08_item_seq_clear",
+        "test_c08_liquid_react_registration",
+        "test_all_c08_liquid_react_input_evidence_is_exact",
+        "test_liquid_react_state",
+        "test_reference_graph_and_actual_c08_liquid_react",
+        "test_c08_cell_liquid_react_registration",
+        "test_all_c08_cell_liquid_react_input_evidence_is_exact",
+        "test_cell_liquid_react_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_react"
+      ],
+      "runtime_proof": "/root/C08SectorRemoveItemsProof; /root/C08SectorRemoveItemProof; /root/C08SectorAddItemsProof; /root/C08ItemSeqClearProof; /root/C08LiquidReactProof; /root/C08CellLiquidReactProof",
+      "rule": "Source-backed Sector items + react + clear (Sector.removeItems(ItemSeq), Sector.removeItem(Item, int), Sector.addItems(ItemSeq), ItemSeq.clear(), Liquid.react(Liquid, float, Tile, float, float), CellLiquid.react(Liquid, float, Tile, float, float)) state from type (N2685 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_sector_unlocked_state; SourceContentRegistryRuntimeState.source_sector_is_shielded_state; SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state; SourceContentRegistryRuntimeState.source_sector_locked_state; SourceContentRegistryRuntimeState.source_sector_items_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_unlocked_state; SourceContentRegistryRuntimeState.source_sector_is_shielded_state; SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state; SourceContentRegistryRuntimeState.source_sector_locked_state; SourceContentRegistryRuntimeState.source_sector_items_state",
       "status": "active",

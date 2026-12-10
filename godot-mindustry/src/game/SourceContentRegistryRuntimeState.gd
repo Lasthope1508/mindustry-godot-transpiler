@@ -1591,6 +1591,25 @@ static func source_item_seq_check_negative_state(values: Array, total: int) -> D
 static func source_item_seq_copy_state(values: Array, total: int) -> Dictionary:
 	return {"copy": {"values": values.duplicate(), "total": total}}
 
+# ItemSeq.clear() (N2685, ItemSeq.java:45-48):
+#     public void clear(){
+#         total = 0;
+#         Arrays.fill(values, 0);
+#     }
+# VOID in Java (mutates values/total in place); GD
+# returns the new state in the Dictionary envelope.
+# The frame carries the values Array and the total;
+# GD duplicates the values, fills every slot with 0
+# and zeroes the total, keeping the Array length.
+# Fourth of the six N2685 bundled methods, in Java
+# order copy (30) -> clear (45) -> toSeq (50).
+# TRAP (duplicate, not alias): mutating the
+# returned values never touches the input Array.
+static func source_item_seq_clear_state(values: Array, total: int) -> Dictionary:
+	var new_values: Array = values.duplicate()
+	new_values.fill(0)
+	return {"values": new_values, "total": 0}
+
 # ItemSeq.toSeq() (N2623, ItemSeq.java:50-56):
 #     public Seq<ItemStack> toSeq(){
 #         Seq<ItemStack> out = new Seq<>();
@@ -2622,6 +2641,126 @@ static func source_sector_get_light_state(tile_v: Vector3, planet_rotation: floa
 static func source_sector_get_size_state(generator_present: bool, sector_size: int) -> Dictionary:
 	return {"size": sector_size if generator_present else 1}
 
+# Sector.removeItems(ItemSeq) (N2685, Sector.java:207-211):
+#     public void removeItems(ItemSeq items){
+#         ItemSeq copy = items.copy();
+#         copy.each((i, a) -> copy.set(i, -a));
+#         addItems(copy);
+#     }
+# VOID in Java; GD returns the addItems envelope
+# plus the negated copy. The frame carries the
+# precomputed isBeingPlayed/hasBase flags (the
+# N2672/N2673 callees), the core storage, the info
+# items and the items seq -- never the live Sector.
+# The copy/set callees are the ported N2623/N2677
+# functions, threaded exactly as Java delegates;
+# each visits only nonzero slots. First of the six
+# N2685 bundled methods, in Java order removeItems
+# (207) -> removeItem (213) -> addItems (219).
+# TRAP (copy total via set deltas): negating each
+# nonzero slot through set moves the copy total by
+# -2a per slot, so an inconsistent frame total does
+# not simply negate -- exactly as Java.
+static func source_sector_remove_items_state(is_being_played: bool, has_base: bool, core_present: bool, core_values: Array, core_total: int, storage_capacity: int, info_values: Array, info_total: int, info_storage_capacity: int, items_values: Array, items_total: int) -> Dictionary:
+	var copy: Dictionary = source_item_seq_copy_state(items_values, items_total)["copy"]
+	var copy_values: Array = copy["values"]
+	var copy_total: int = int(copy["total"])
+	for i in range(items_values.size()):
+		var amount: int = int(items_values[i])
+		if amount != 0:
+			var set_result: Dictionary = source_item_seq_set_state(copy_values, copy_total, i, -amount)
+			copy_values = set_result["values"]
+			copy_total = int(set_result["total"])
+	var result: Dictionary = source_sector_add_items_state(is_being_played, has_base, core_present, core_values, core_total, storage_capacity, info_values, info_total, info_storage_capacity, copy_values)
+	result["copy"] = {"values": copy_values, "total": copy_total}
+	return result
+
+# Sector.removeItem(Item, int) (N2685, Sector.java:213-217):
+#     public void removeItem(Item item, int amount){
+#         ItemSeq seq = new ItemSeq();
+#         seq.add(item, -amount);
+#         addItems(seq);
+#     }
+# VOID in Java; GD returns the addItems envelope
+# plus the built seq. The frame carries the sector
+# frame of addItems below plus the item id, the
+# amount and the item count sizing the fresh seq;
+# the add callee is the ported N2676 function.
+# Second of the six N2685 bundled methods, in Java
+# order removeItem (213) -> addItems (219).
+# TRAP (zero amount still saves): a zero amount
+# builds an all-zero seq, each skips every slot,
+# but the info branch still runs saveInfo.
+static func source_sector_remove_item_state(is_being_played: bool, has_base: bool, core_present: bool, core_values: Array, core_total: int, storage_capacity: int, info_values: Array, info_total: int, info_storage_capacity: int, item_id: int, amount: int, item_count: int) -> Dictionary:
+	var seq_values: Array = []
+	seq_values.resize(item_count)
+	seq_values.fill(0)
+	var seq: Dictionary = source_item_seq_add_item_amount_state(seq_values, 0, item_id, -amount)
+	var result: Dictionary = source_sector_add_items_state(is_being_played, has_base, core_present, core_values, core_total, storage_capacity, info_values, info_total, info_storage_capacity, seq["values"])
+	result["seq"] = seq
+	return result
+
+# Sector.addItems(ItemSeq) (N2685, Sector.java:219-232):
+#     public void addItems(ItemSeq items){
+#         if(isBeingPlayed()){
+#             if(state.rules.defaultTeam.core() != null){
+#                 ItemModule storage = state.rules.defaultTeam.items();
+#                 int cap = state.rules.defaultTeam.core().storageCapacity;
+#                 items.each((item, amount) -> storage.add(item, Math.min(cap - storage.get(item), amount)));
+#             }
+#         }else if(hasBase()){
+#             items.each((item, amount) -> info.items.add(item, Math.min(info.storageCapacity - info.items.get(item), amount)));
+#             info.items.checkNegative();
+#             saveInfo();
+#         }
+#     }
+# VOID in Java; GD returns the core/info state plus
+# the save_info flag. The frame carries the
+# precomputed isBeingPlayed/hasBase flags (the
+# N2672/N2673 callees), the core presence, core
+# storage values/total and storage capacity, the
+# info items values/total and storage capacity, and
+# the items values -- never the live Sector, team
+# or SectorInfo. each visits only nonzero slots.
+# The info branch threads the ported N2676 add and
+# N2677 checkNegative callees. Third of the six
+# N2685 bundled methods, in Java order addItems
+# (219) -> items (235).
+# TRAP (negative delta, no clamp): Math.min(cap -
+# stored, amount) is negative when stored exceeds
+# the cap, so adding can remove items -- replicated
+# exactly, never clamped at zero. TRAP (else-if):
+# while being played without a core, the hasBase
+# branch is not consulted. TRAP (played branch has
+# no checkNegative): core slots can go negative.
+static func source_sector_add_items_state(is_being_played: bool, has_base: bool, core_present: bool, core_values: Array, core_total: int, storage_capacity: int, info_values: Array, info_total: int, info_storage_capacity: int, items_values: Array) -> Dictionary:
+	var new_core_values: Array = core_values.duplicate()
+	var new_core_total: int = core_total
+	var new_info_values: Array = info_values.duplicate()
+	var new_info_total: int = info_total
+	var save_info: bool = false
+	if is_being_played:
+		if core_present:
+			for i in range(items_values.size()):
+				var amount: int = int(items_values[i])
+				if amount != 0:
+					var delta: int = mini(storage_capacity - int(new_core_values[i]), amount)
+					new_core_values[i] = int(new_core_values[i]) + delta
+					new_core_total += delta
+	elif has_base:
+		for i in range(items_values.size()):
+			var amount: int = int(items_values[i])
+			if amount != 0:
+				var delta: int = mini(info_storage_capacity - int(new_info_values[i]), amount)
+				var add_result: Dictionary = source_item_seq_add_item_amount_state(new_info_values, new_info_total, i, delta)
+				new_info_values = add_result["values"]
+				new_info_total = int(add_result["total"])
+		var checked: Dictionary = source_item_seq_check_negative_state(new_info_values, new_info_total)
+		new_info_values = checked["values"]
+		new_info_total = int(checked["total"])
+		save_info = true
+	return {"core_values": new_core_values, "core_total": new_core_total, "info_values": new_info_values, "info_total": new_info_total, "save_info": save_info}
+
 # Sector.items() (N2673, Sector.java:235-247):
 #     public ItemSeq items(){
 #         ItemSeq count = new ItemSeq();
@@ -2860,6 +2999,42 @@ static func source_liquid_can_extinguish_state(flammability: float, temperature:
 # the frame signals it with bar_color_present.
 static func source_liquid_bar_color_state(bar_color_present: bool, bar_color: Color, color: Color) -> Dictionary:
 	return {"bar_color": bar_color if bar_color_present else color}
+
+# Liquid.react(Liquid, float, Tile, float, float)
+# (N2685, Liquid.java:157-159):
+#     public float react(Liquid other, float amount, Tile tile, float x, float y){
+#         return 0f;
+#     }
+# The base liquid never reacts: the result is the
+# float 0f whatever the frame carries. The frame
+# carries the other liquid name descriptor, the
+# amount, the tile presence and the position --
+# never the live Liquid or Tile. Fifth of the six
+# N2685 bundled methods, in Java order barColor
+# (119) -> react (157) -> sense (171).
+# TRAP (positive zero): the literal 0f is positive
+# zero even for a negative-zero amount input.
+static func source_liquid_react_state(other_name: String, amount: float, tile_present: bool, x: float, y: float) -> Dictionary:
+	return {"react": 0.0}
+
+# CellLiquid.react(Liquid, float, Tile, float, float)
+# (N2685, CellLiquid.java:95-100):
+#     public float react(Liquid other, float amount, Tile tile, float x, float y){
+#         if(other == spreadTarget){
+#             return amount;
+#         }
+#         return 0f;
+#     }
+# Identity against the spreadTarget field, compared
+# by name descriptor in the frame (null when the
+# field is unset, which no other name matches).
+# Sixth of the six N2685 bundled methods, after the
+# Liquid.react base above.
+# TRAP (amount as-is): a matching amount returns
+# unchanged, including negative and negative-zero
+# amounts; a mismatch returns positive 0f.
+static func source_cell_liquid_react_state(other_name: String, spread_target_name: Variant, amount: float, tile_present: bool, x: float, y: float) -> Dictionary:
+	return {"react": amount if other_name == spread_target_name else 0.0}
 
 # MapLocales.copy() (N2656, MapLocales.java:35-44):
 #     public MapLocales copy(){
