@@ -488,3 +488,155 @@ static func source_terrain_filter_options_state(scl: float, magnitude: float, th
 # after the B9/B10 options() family.
 static func source_generate_input_tile_state(buffer: Array, width: int, height: int, x: float, y: float) -> Dictionary:
 	return {"tile": buffer[clampi(int(y), 0, height - 1) * width + clampi(int(x), 0, width - 1)]}
+
+# BlendFilter.icon() (N2667, BlendFilter.java:29-30):
+#     public char icon(){
+#         return Iconc.blockSandFloor;
+#     }
+# Iconc.blockSandFloor is the generated char constant for codepoint 63102
+# (U+F67E) -- icons.properties `63102=...|block-sand-floor-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63102), a real String (TYPE_STRING).
+# First of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_blend_filter_icon_state() -> Dictionary:
+	return {"icon": char(63102)}
+
+# ClearFilter.icon() (N2667, ClearFilter.java:24-25):
+#     public char icon(){
+#         return Iconc.blockSnow;
+#     }
+# Iconc.blockSnow is the generated char constant for codepoint 63724
+# (U+F8EC) -- icons.properties `63724=...|block-snow-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63724), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_clear_filter_icon_state() -> Dictionary:
+	return {"icon": char(63724)}
+
+# CoreSpawnFilter.icon() (N2667, CoreSpawnFilter.java:22-23):
+#     public char icon(){
+#         return Iconc.blockCoreShard;
+#     }
+# Iconc.blockCoreShard is the generated char constant for codepoint 63593
+# (U+F869) -- icons.properties `63593=...|block-core-shard-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63593), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_core_spawn_filter_icon_state() -> Dictionary:
+	return {"icon": char(63593)}
+
+# DistortFilter.icon() (N2667, DistortFilter.java:24-25):
+#     public char icon(){
+#         return Iconc.blockTendrils;
+#     }
+# Iconc.blockTendrils is the generated char constant for codepoint 63685
+# (U+F8C5) -- icons.properties `63685=...|block-tendrils-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63685), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_distort_filter_icon_state() -> Dictionary:
+	return {"icon": char(63685)}
+
+# EnemySpawnFilter.icon() (N2667, EnemySpawnFilter.java:21-22):
+#     public char icon(){
+#         return Iconc.blockSpawn;
+#     }
+# Iconc.blockSpawn is the generated char constant for codepoint 63743
+# (U+F8FF) -- icons.properties `63743=...|block-spawn-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63743), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_enemy_spawn_filter_icon_state() -> Dictionary:
+	return {"icon": char(63743)}
+
+# GenerateFilter.icon() (N2667, GenerateFilter.java:87-88):
+#     public char icon(){
+#         return '\0';
+#     }
+# The base icon is the '\0' sentinel (no icon): the only
+# consumer (MapGenerateDialog.java:349) renders it as the empty
+# string (`icon == '\0' ? "" : icon + " "`). GD returns the
+# empty String -- Godot replaces a NUL char with U+FFFD
+# (verified live 2026-12-10: char(0) reads back as code
+# 65533), so the sentinel must NOT travel as char(0).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_generate_filter_icon_state() -> Dictionary:
+	return {"icon": ""}
+
+# LogicFilter.icon() (N2667, LogicFilter.java:43-44):
+#     public char icon(){
+#         return Iconc.blockMicroProcessor;
+#     }
+# Iconc.blockMicroProcessor is the generated char constant for codepoint 63460
+# (U+F7E4) -- icons.properties `63460=...|block-micro-processor-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63460), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_logic_filter_icon_state() -> Dictionary:
+	return {"icon": char(63460)}
+
+# MedianFilter.icon() (N2667, MedianFilter.java:31-32):
+#     public char icon(){
+#         return Iconc.blockSporePine;
+#     }
+# Iconc.blockSporePine is the generated char constant for codepoint 63711
+# (U+F8DF) -- icons.properties `63711=...|block-spore-pine-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63711), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_median_filter_icon_state() -> Dictionary:
+	return {"icon": char(63711)}
+
+# MirrorFilter.icon() (N2667, MirrorFilter.java:28-29):
+#     public char icon(){
+#         return Iconc.blockMetalFloor5;
+#     }
+# Iconc.blockMetalFloor5 is the generated char constant for codepoint 63694
+# (U+F8CE) -- icons.properties `63694=...|block-metal-floor-5-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63694), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_mirror_filter_icon_state() -> Dictionary:
+	return {"icon": char(63694)}
+
+# NoiseFilter.icon() (N2667, NoiseFilter.java:28-29):
+#     public char icon(){
+#         return Iconc.blockPebbles;
+#     }
+# Iconc.blockPebbles is the generated char constant for codepoint 63686
+# (U+F8C6) -- icons.properties `63686=...|block-pebbles-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63686), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_noise_filter_icon_state() -> Dictionary:
+	return {"icon": char(63686)}

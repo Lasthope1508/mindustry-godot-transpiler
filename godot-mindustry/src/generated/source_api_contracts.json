@@ -104860,6 +104860,196 @@
       ],
       "runtime_proof": "/root/C08DataPatcherResolveProof",
       "rule": "Source-backed DataPatcher.resolve(Object, String, FieldData) state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "SourceGenerateFilterState.source_blend_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+      "source_method": "BlendFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_blend_filter_icon_registration",
+        "test_all_c08_blend_filter_icon_input_evidence_is_exact",
+        "test_blend_filter_icon_state",
+        "test_reference_graph_and_actual_c08_blend_filter_icon"
+      ],
+      "runtime_proof": "/root/C08BlendFilterIconProof",
+      "rule": "Source-backed BlendFilter.icon() state from BlendFilter.java."
+    },
+    "SourceGenerateFilterState.source_clear_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+      "source_method": "ClearFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_clear_filter_icon_registration",
+        "test_all_c08_clear_filter_icon_input_evidence_is_exact",
+        "test_clear_filter_icon_state",
+        "test_reference_graph_and_actual_c08_clear_filter_icon"
+      ],
+      "runtime_proof": "/root/C08ClearFilterIconProof",
+      "rule": "Source-backed ClearFilter.icon() state from ClearFilter.java."
+    },
+    "SourceGenerateFilterState.source_core_spawn_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "source_method": "CoreSpawnFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_core_spawn_filter_icon_registration",
+        "test_all_c08_core_spawn_filter_icon_input_evidence_is_exact",
+        "test_core_spawn_filter_icon_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_icon"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterIconProof",
+      "rule": "Source-backed CoreSpawnFilter.icon() state from CoreSpawnFilter.java."
+    },
+    "SourceGenerateFilterState.source_distort_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "source_method": "DistortFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_distort_filter_icon_registration",
+        "test_all_c08_distort_filter_icon_input_evidence_is_exact",
+        "test_distort_filter_icon_state",
+        "test_reference_graph_and_actual_c08_distort_filter_icon"
+      ],
+      "runtime_proof": "/root/C08DistortFilterIconProof",
+      "rule": "Source-backed DistortFilter.icon() state from DistortFilter.java."
+    },
+    "SourceGenerateFilterState.source_enemy_spawn_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "source_method": "EnemySpawnFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_enemy_spawn_filter_icon_registration",
+        "test_all_c08_enemy_spawn_filter_icon_input_evidence_is_exact",
+        "test_enemy_spawn_filter_icon_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_icon"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterIconProof",
+      "rule": "Source-backed EnemySpawnFilter.icon() state from EnemySpawnFilter.java."
+    },
+    "SourceGenerateFilterState.source_generate_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_generate_filter_icon_registration",
+        "test_all_c08_generate_filter_icon_input_evidence_is_exact",
+        "test_generate_filter_icon_state",
+        "test_reference_graph_and_actual_c08_generate_filter_icon"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterIconProof",
+      "rule": "Source-backed GenerateFilter.icon() state from GenerateFilter.java."
+    },
+    "SourceGenerateFilterState.source_logic_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+      "source_method": "LogicFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_logic_filter_icon_registration",
+        "test_all_c08_logic_filter_icon_input_evidence_is_exact",
+        "test_logic_filter_icon_state",
+        "test_reference_graph_and_actual_c08_logic_filter_icon"
+      ],
+      "runtime_proof": "/root/C08LogicFilterIconProof",
+      "rule": "Source-backed LogicFilter.icon() state from LogicFilter.java."
+    },
+    "SourceGenerateFilterState.source_median_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+      "source_method": "MedianFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_median_filter_icon_registration",
+        "test_all_c08_median_filter_icon_input_evidence_is_exact",
+        "test_median_filter_icon_state",
+        "test_reference_graph_and_actual_c08_median_filter_icon"
+      ],
+      "runtime_proof": "/root/C08MedianFilterIconProof",
+      "rule": "Source-backed MedianFilter.icon() state from MedianFilter.java."
+    },
+    "SourceGenerateFilterState.source_mirror_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "source_method": "MirrorFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_mirror_filter_icon_registration",
+        "test_all_c08_mirror_filter_icon_input_evidence_is_exact",
+        "test_mirror_filter_icon_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_icon"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterIconProof",
+      "rule": "Source-backed MirrorFilter.icon() state from MirrorFilter.java."
+    },
+    "SourceGenerateFilterState.source_noise_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+      "source_method": "NoiseFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_noise_filter_icon_registration",
+        "test_all_c08_noise_filter_icon_input_evidence_is_exact",
+        "test_noise_filter_icon_state",
+        "test_reference_graph_and_actual_c08_noise_filter_icon"
+      ],
+      "runtime_proof": "/root/C08NoiseFilterIconProof",
+      "rule": "Source-backed NoiseFilter.icon() state from NoiseFilter.java."
     }
   },
   "policy": {
