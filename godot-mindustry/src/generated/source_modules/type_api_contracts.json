@@ -4455,6 +4455,237 @@
       "rule": "Source-backed Sector.iconChar()/Planet.addParentOffset(Vec3)/Planet.getWorldPosition(Vec3)/Planet.intersect(Ray, float)/PlanetGenerator.getLockedText(Sector, StringBuilder)/SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder) state from Sector.java, Planet.java, PlanetGenerator.java and SerpuloPlanetGenerator.java (N2657 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_sector_is_attacked_state; SourceContentRegistryRuntimeState.source_sector_has_base_state; SourceContentRegistryRuntimeState.source_sector_is_frozen_state; SourceContentRegistryRuntimeState.source_sector_is_being_played_state; SourceContentRegistryRuntimeState.source_sector_is_captured_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_is_attacked_state; SourceContentRegistryRuntimeState.source_sector_has_base_state; SourceContentRegistryRuntimeState.source_sector_is_frozen_state; SourceContentRegistryRuntimeState.source_sector_is_being_played_state; SourceContentRegistryRuntimeState.source_sector_is_captured_state",
+      "status": "active",
+      "source_slice": "N2672",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.isAttacked(); Sector.hasBase(); Sector.isFrozen(); Sector.isBeingPlayed(); Sector.isCaptured()",
+      "params": [
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_sector_is_attacked_input.is_game"
+        },
+        {
+          "name": "rules_sector_is_this",
+          "type": "bool",
+          "schema": "source_sector_is_attacked_input.rules_sector_is_this"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_sector_is_attacked_input.game_over"
+        },
+        {
+          "name": "net_is_client",
+          "type": "bool",
+          "schema": "source_sector_is_attacked_input.net_is_client"
+        },
+        {
+          "name": "rules_waves",
+          "type": "bool",
+          "schema": "source_sector_is_attacked_input.rules_waves"
+        },
+        {
+          "name": "rules_attack_mode",
+          "type": "bool",
+          "schema": "source_sector_is_attacked_input.rules_attack_mode"
+        },
+        {
+          "name": "save_present",
+          "type": "bool",
+          "schema": "source_sector_is_attacked_input.save_present"
+        },
+        {
+          "name": "info_waves",
+          "type": "bool",
+          "schema": "source_sector_is_attacked_input.info_waves"
+        },
+        {
+          "name": "info_attack",
+          "type": "bool",
+          "schema": "source_sector_is_attacked_input.info_attack"
+        },
+        {
+          "name": "info_has_core",
+          "type": "bool",
+          "schema": "source_sector_is_attacked_input.info_has_core"
+        },
+        {
+          "name": "save_present",
+          "type": "bool",
+          "schema": "source_sector_has_base_input.save_present"
+        },
+        {
+          "name": "info_has_core",
+          "type": "bool",
+          "schema": "source_sector_has_base_input.info_has_core"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_sector_has_base_input.is_game"
+        },
+        {
+          "name": "rules_sector_is_this",
+          "type": "bool",
+          "schema": "source_sector_has_base_input.rules_sector_is_this"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_sector_has_base_input.game_over"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_sector_is_frozen_input.is_game"
+        },
+        {
+          "name": "rules_sector_is_this",
+          "type": "bool",
+          "schema": "source_sector_is_frozen_input.rules_sector_is_this"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_sector_is_frozen_input.game_over"
+        },
+        {
+          "name": "net_is_client",
+          "type": "bool",
+          "schema": "source_sector_is_frozen_input.net_is_client"
+        },
+        {
+          "name": "rules_waves",
+          "type": "bool",
+          "schema": "source_sector_is_frozen_input.rules_waves"
+        },
+        {
+          "name": "rules_attack_mode",
+          "type": "bool",
+          "schema": "source_sector_is_frozen_input.rules_attack_mode"
+        },
+        {
+          "name": "save_present",
+          "type": "bool",
+          "schema": "source_sector_is_frozen_input.save_present"
+        },
+        {
+          "name": "info_waves",
+          "type": "bool",
+          "schema": "source_sector_is_frozen_input.info_waves"
+        },
+        {
+          "name": "info_attack",
+          "type": "bool",
+          "schema": "source_sector_is_frozen_input.info_attack"
+        },
+        {
+          "name": "info_has_core",
+          "type": "bool",
+          "schema": "source_sector_is_frozen_input.info_has_core"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_sector_is_being_played_input.is_game"
+        },
+        {
+          "name": "rules_sector_is_this",
+          "type": "bool",
+          "schema": "source_sector_is_being_played_input.rules_sector_is_this"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_sector_is_being_played_input.game_over"
+        },
+        {
+          "name": "net_is_client",
+          "type": "bool",
+          "schema": "source_sector_is_being_played_input.net_is_client"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_sector_is_captured_input.is_game"
+        },
+        {
+          "name": "rules_sector_is_this",
+          "type": "bool",
+          "schema": "source_sector_is_captured_input.rules_sector_is_this"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_sector_is_captured_input.game_over"
+        },
+        {
+          "name": "net_is_client",
+          "type": "bool",
+          "schema": "source_sector_is_captured_input.net_is_client"
+        },
+        {
+          "name": "rules_waves",
+          "type": "bool",
+          "schema": "source_sector_is_captured_input.rules_waves"
+        },
+        {
+          "name": "rules_attack_mode",
+          "type": "bool",
+          "schema": "source_sector_is_captured_input.rules_attack_mode"
+        },
+        {
+          "name": "save_present",
+          "type": "bool",
+          "schema": "source_sector_is_captured_input.save_present"
+        },
+        {
+          "name": "info_waves",
+          "type": "bool",
+          "schema": "source_sector_is_captured_input.info_waves"
+        },
+        {
+          "name": "info_attack",
+          "type": "bool",
+          "schema": "source_sector_is_captured_input.info_attack"
+        }
+      ],
+      "return_keys": [
+        "is_attacked",
+        "has_base",
+        "is_frozen",
+        "is_being_played",
+        "is_captured"
+      ],
+      "tests": [
+        "test_c08_sector_is_attacked_registration",
+        "test_all_c08_sector_is_attacked_input_evidence_is_exact",
+        "test_sector_is_attacked_state",
+        "test_reference_graph_and_actual_c08_sector_is_attacked",
+        "test_c08_sector_has_base_registration",
+        "test_all_c08_sector_has_base_input_evidence_is_exact",
+        "test_sector_has_base_state",
+        "test_reference_graph_and_actual_c08_sector_has_base",
+        "test_c08_sector_is_frozen_registration",
+        "test_all_c08_sector_is_frozen_input_evidence_is_exact",
+        "test_sector_is_frozen_state",
+        "test_reference_graph_and_actual_c08_sector_is_frozen",
+        "test_c08_sector_is_being_played_registration",
+        "test_all_c08_sector_is_being_played_input_evidence_is_exact",
+        "test_sector_is_being_played_state",
+        "test_reference_graph_and_actual_c08_sector_is_being_played",
+        "test_c08_sector_is_captured_registration",
+        "test_all_c08_sector_is_captured_input_evidence_is_exact",
+        "test_sector_is_captured_state",
+        "test_reference_graph_and_actual_c08_sector_is_captured"
+      ],
+      "runtime_proof": "/root/C08SectorIsAttackedProof; /root/C08SectorHasBaseProof; /root/C08SectorIsFrozenProof; /root/C08SectorIsBeingPlayedProof; /root/C08SectorIsCapturedProof",
+      "rule": "Source-backed Sector state flags (isAttacked, hasBase, isFrozen, isBeingPlayed, isCaptured) state from type/Sector.java (N2672 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_sector_make_rect_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_make_rect_state",
       "status": "active",

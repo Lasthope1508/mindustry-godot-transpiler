@@ -297660,6 +297660,526 @@
       },
       "runtime_proof": "/root/C08RendererMaxScaleProof",
       "rule": "Source-backed Renderer.maxScale() state."
+    },
+    "source_sector_is_attacked_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_is_attacked_state",
+      "source_slice": "N2672",
+      "keys": {
+        "is_game": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed Vars.state.isGame() bool (Sector.java:150): whether a game is running. The live GameState is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_attacked_state"
+          ]
+        },
+        "rules_sector_is_this": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed identity bool Vars.state.rules.sector == this (Sector.java:150): whether the running game rules point at this sector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_attacked_state"
+          ]
+        },
+        "game_over": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed Vars.state.gameOver bool (Sector.java:150): whether the running game is over.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_attacked_state"
+          ]
+        },
+        "net_is_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed net.client() bool (Sector.java:150): call-line only -- the Net.client() callee body is NOT quoted or ported here (it stays twin-pending via N804); the frame passes the bool.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_attacked_state"
+          ]
+        },
+        "rules_waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(isBeingPlayed()) return state.rules.waves || state.rules.attackMode;",
+          "rule": "The precomputed state.rules.waves bool (Sector.java:130): whether the running game rules enable waves.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_attacked_state"
+          ]
+        },
+        "rules_attack_mode": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(isBeingPlayed()) return state.rules.waves || state.rules.attackMode;",
+          "rule": "The precomputed state.rules.attackMode bool (Sector.java:130): whether the running game rules enable attack mode.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_attacked_state"
+          ]
+        },
+        "save_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && (info.waves || info.attack) && info.hasCore;",
+          "rule": "The precomputed presence bool save != null (Sector.java:131): whether this sector has a save slot (field `save`, @Nullable, Sector.java:32). The SaveSlot itself is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_attacked_state"
+          ]
+        },
+        "info_waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && (info.waves || info.attack) && info.hasCore;",
+          "rule": "The precomputed info.waves bool (Sector.java:131): whether the sector info records waves. The live SectorInfo is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_attacked_state"
+          ]
+        },
+        "info_attack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && (info.waves || info.attack) && info.hasCore;",
+          "rule": "The precomputed info.attack bool (Sector.java:131): whether the sector info records an attack.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_attacked_state"
+          ]
+        },
+        "info_has_core": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && (info.waves || info.attack) && info.hasCore;",
+          "rule": "The precomputed info.hasCore bool (Sector.java:131): whether the sector info records a core.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_attacked_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIsAttackedProof",
+      "rule": "Source-backed Sector.isAttacked() state from Sector.java."
+    },
+    "source_sector_is_attacked_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_is_attacked_state",
+      "source_slice": "N2672",
+      "keys": {
+        "is_attacked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && (info.waves || info.attack) && info.hasCore;",
+          "rule": "The is_attacked output (Sector.java:129-132).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_attacked_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIsAttackedProof",
+      "rule": "Source-backed Sector.isAttacked() state from Sector.java."
+    },
+    "source_sector_has_base_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_has_base_state",
+      "source_slice": "N2672",
+      "keys": {
+        "save_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+          "rule": "The precomputed presence bool save != null (Sector.java:131): whether this sector has a save slot (field `save`, @Nullable, Sector.java:32). The SaveSlot itself is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_has_base_state"
+          ]
+        },
+        "info_has_core": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+          "rule": "The precomputed info.hasCore bool (Sector.java:131): whether the sector info records a core.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_has_base_state"
+          ]
+        },
+        "is_game": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+          "rule": "The precomputed Vars.state.isGame() bool (Sector.java:150): whether a game is running. The live GameState is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_has_base_state"
+          ]
+        },
+        "rules_sector_is_this": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+          "rule": "The precomputed identity bool Vars.state.rules.sector == this (Sector.java:150): whether the running game rules point at this sector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_has_base_state"
+          ]
+        },
+        "game_over": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+          "rule": "The precomputed Vars.state.gameOver bool (Sector.java:150): whether the running game is over.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_has_base_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorHasBaseProof",
+      "rule": "Source-backed Sector.hasBase() state from Sector.java."
+    },
+    "source_sector_has_base_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_has_base_state",
+      "source_slice": "N2672",
+      "keys": {
+        "has_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+          "rule": "The has_base output (Sector.java:135-137).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_has_base_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorHasBaseProof",
+      "rule": "Source-backed Sector.hasBase() state from Sector.java."
+    },
+    "source_sector_is_frozen_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_is_frozen_state",
+      "source_slice": "N2672",
+      "keys": {
+        "is_game": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed Vars.state.isGame() bool (Sector.java:150): whether a game is running. The live GameState is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_frozen_state"
+          ]
+        },
+        "rules_sector_is_this": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed identity bool Vars.state.rules.sector == this (Sector.java:150): whether the running game rules point at this sector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_frozen_state"
+          ]
+        },
+        "game_over": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed Vars.state.gameOver bool (Sector.java:150): whether the running game is over.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_frozen_state"
+          ]
+        },
+        "net_is_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed net.client() bool (Sector.java:150): call-line only -- the Net.client() callee body is NOT quoted or ported here (it stays twin-pending via N804); the frame passes the bool.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_frozen_state"
+          ]
+        },
+        "rules_waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(isBeingPlayed()) return state.rules.waves || state.rules.attackMode;",
+          "rule": "The precomputed state.rules.waves bool (Sector.java:130): whether the running game rules enable waves.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_frozen_state"
+          ]
+        },
+        "rules_attack_mode": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(isBeingPlayed()) return state.rules.waves || state.rules.attackMode;",
+          "rule": "The precomputed state.rules.attackMode bool (Sector.java:130): whether the running game rules enable attack mode.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_frozen_state"
+          ]
+        },
+        "save_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && (info.waves || info.attack) && info.hasCore;",
+          "rule": "The precomputed presence bool save != null (Sector.java:131): whether this sector has a save slot (field `save`, @Nullable, Sector.java:32). The SaveSlot itself is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_frozen_state"
+          ]
+        },
+        "info_waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && (info.waves || info.attack) && info.hasCore;",
+          "rule": "The precomputed info.waves bool (Sector.java:131): whether the sector info records waves. The live SectorInfo is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_frozen_state"
+          ]
+        },
+        "info_attack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && (info.waves || info.attack) && info.hasCore;",
+          "rule": "The precomputed info.attack bool (Sector.java:131): whether the sector info records an attack.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_frozen_state"
+          ]
+        },
+        "info_has_core": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && (info.waves || info.attack) && info.hasCore;",
+          "rule": "The precomputed info.hasCore bool (Sector.java:131): whether the sector info records a core.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_frozen_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIsFrozenProof",
+      "rule": "Source-backed Sector.isFrozen() state from Sector.java."
+    },
+    "source_sector_is_frozen_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_is_frozen_state",
+      "source_slice": "N2672",
+      "keys": {
+        "is_frozen": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return isAttacked() && !isBeingPlayed();",
+          "rule": "The is_frozen output (Sector.java:139-141).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_frozen_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIsFrozenProof",
+      "rule": "Source-backed Sector.isFrozen() state from Sector.java."
+    },
+    "source_sector_is_being_played_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_is_being_played_state",
+      "source_slice": "N2672",
+      "keys": {
+        "is_game": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed Vars.state.isGame() bool (Sector.java:150): whether a game is running. The live GameState is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_being_played_state"
+          ]
+        },
+        "rules_sector_is_this": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed identity bool Vars.state.rules.sector == this (Sector.java:150): whether the running game rules point at this sector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_being_played_state"
+          ]
+        },
+        "game_over": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed Vars.state.gameOver bool (Sector.java:150): whether the running game is over.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_being_played_state"
+          ]
+        },
+        "net_is_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed net.client() bool (Sector.java:150): call-line only -- the Net.client() callee body is NOT quoted or ported here (it stays twin-pending via N804); the frame passes the bool.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_being_played_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIsBeingPlayedProof",
+      "rule": "Source-backed Sector.isBeingPlayed() state from Sector.java."
+    },
+    "source_sector_is_being_played_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_is_being_played_state",
+      "source_slice": "N2672",
+      "keys": {
+        "is_being_played": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The is_being_played output (Sector.java:148-151).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_being_played_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIsBeingPlayedProof",
+      "rule": "Source-backed Sector.isBeingPlayed() state from Sector.java."
+    },
+    "source_sector_is_captured_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_is_captured_state",
+      "source_slice": "N2672",
+      "keys": {
+        "is_game": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed Vars.state.isGame() bool (Sector.java:150): whether a game is running. The live GameState is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_captured_state"
+          ]
+        },
+        "rules_sector_is_this": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed identity bool Vars.state.rules.sector == this (Sector.java:150): whether the running game rules point at this sector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_captured_state"
+          ]
+        },
+        "game_over": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed Vars.state.gameOver bool (Sector.java:150): whether the running game is over.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_captured_state"
+          ]
+        },
+        "net_is_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+          "rule": "The precomputed net.client() bool (Sector.java:150): call-line only -- the Net.client() callee body is NOT quoted or ported here (it stays twin-pending via N804); the frame passes the bool.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_captured_state"
+          ]
+        },
+        "rules_waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(isBeingPlayed()) return !state.rules.waves && !state.rules.attackMode;",
+          "rule": "The precomputed state.rules.waves bool (Sector.java:130): whether the running game rules enable waves.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_captured_state"
+          ]
+        },
+        "rules_attack_mode": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(isBeingPlayed()) return !state.rules.waves && !state.rules.attackMode;",
+          "rule": "The precomputed state.rules.attackMode bool (Sector.java:130): whether the running game rules enable attack mode.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_captured_state"
+          ]
+        },
+        "save_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && !info.waves && !info.attack;",
+          "rule": "The precomputed presence bool save != null (Sector.java:131): whether this sector has a save slot (field `save`, @Nullable, Sector.java:32). The SaveSlot itself is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_captured_state"
+          ]
+        },
+        "info_waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && !info.waves && !info.attack;",
+          "rule": "The precomputed info.waves bool (Sector.java:131): whether the sector info records waves. The live SectorInfo is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_captured_state"
+          ]
+        },
+        "info_attack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && !info.waves && !info.attack;",
+          "rule": "The precomputed info.attack bool (Sector.java:131): whether the sector info records an attack.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_captured_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIsCapturedProof",
+      "rule": "Source-backed Sector.isCaptured() state from Sector.java."
+    },
+    "source_sector_is_captured_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_is_captured_state",
+      "source_slice": "N2672",
+      "keys": {
+        "is_captured": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return save != null && !info.waves && !info.attack;",
+          "rule": "The is_captured output (Sector.java:181-184).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_captured_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIsCapturedProof",
+      "rule": "Source-backed Sector.isCaptured() state from Sector.java."
     }
   },
   "version": 1

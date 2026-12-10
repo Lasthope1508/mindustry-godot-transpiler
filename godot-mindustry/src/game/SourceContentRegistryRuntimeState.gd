@@ -1935,6 +1935,70 @@ static func source_sector_allow_launch_schematics_state(preset_present: bool, pr
 static func source_sector_allow_launch_loadout_state(preset_present: bool, preset_override_launch_defaults: bool, preset_allow_launch_loadout: bool, planet_allow_launch_loadout: bool) -> Dictionary:
 	return {"allow_launch_loadout": preset_allow_launch_loadout if preset_present and preset_override_launch_defaults else planet_allow_launch_loadout}
 
+# Sector.isAttacked() (N2672, Sector.java:129-132):
+#     public boolean isAttacked(){
+#         if(isBeingPlayed()) return state.rules.waves || state.rules.attackMode;
+#         return save != null && (info.waves || info.attack) && info.hasCore;
+#     }
+# Two branches in Java order: while this sector is
+# being played (this same slice isBeingPlayed, fed
+# the four played-frame bools) the running rules
+# waves/attackMode decide and save/info are ignored;
+# otherwise a save with info waves or attack and a
+# core is attacked. The frame carries precomputed
+# bools only -- never the live Sector, SectorInfo,
+# GameState or Rules. First of the five N2672
+# bundled Sector state flags, after
+# allowLaunchLoadout (Java 97) in Java order.
+static func source_sector_is_attacked_state(is_game: bool, rules_sector_is_this: bool, game_over: bool, net_is_client: bool, rules_waves: bool, rules_attack_mode: bool, save_present: bool, info_waves: bool, info_attack: bool, info_has_core: bool) -> Dictionary:
+	if source_sector_is_being_played_state(is_game, rules_sector_is_this, game_over, net_is_client)["is_being_played"]:
+		return {"is_attacked": rules_waves or rules_attack_mode}
+	return {"is_attacked": save_present and (info_waves or info_attack) and info_has_core}
+
+# Sector.hasBase() (N2672, Sector.java:135-137):
+#     public boolean hasBase(){
+#         return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);
+#     }
+# A save with a core is a base, negated only when
+# a game is running on this sector AND it is game
+# over. TRAP (grouping): gameOver enters positively
+# inside the negation and there is no net client
+# term here, unlike isBeingPlayed -- the GD port
+# mirrors the exact Java grouping on precomputed
+# bools. Second of the five N2672 bundled Sector
+# state flags, after isAttacked (Java 129).
+static func source_sector_has_base_state(save_present: bool, info_has_core: bool, is_game: bool, rules_sector_is_this: bool, game_over: bool) -> Dictionary:
+	return {"has_base": save_present and info_has_core and not (is_game and rules_sector_is_this and game_over)}
+
+# Sector.isFrozen() (N2672, Sector.java:139-141):
+#     public boolean isFrozen(){
+#         return isAttacked() && !isBeingPlayed();
+#     }
+# Pure delegation to this same slice isAttacked
+# and isBeingPlayed, fed the same precomputed
+# flags; Java && short-circuits and GD `and`
+# short-circuits the same way. Third of the five
+# N2672 bundled Sector state flags, after hasBase
+# (Java 135).
+static func source_sector_is_frozen_state(is_game: bool, rules_sector_is_this: bool, game_over: bool, net_is_client: bool, rules_waves: bool, rules_attack_mode: bool, save_present: bool, info_waves: bool, info_attack: bool, info_has_core: bool) -> Dictionary:
+	return {"is_frozen": source_sector_is_attacked_state(is_game, rules_sector_is_this, game_over, net_is_client, rules_waves, rules_attack_mode, save_present, info_waves, info_attack, info_has_core)["is_attacked"] and not source_sector_is_being_played_state(is_game, rules_sector_is_this, game_over, net_is_client)["is_being_played"]}
+
+# Sector.isBeingPlayed() (N2672, Sector.java:148-151):
+#     public boolean isBeingPlayed(){
+#         //after the launch dialog, a sector is no longer considered being played
+#         return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();
+#     }
+# Four precomputed bools: a game is running, the
+# rules sector is this sector (identity), the game
+# is not over, and this peer is not a net client.
+# The net client call is a call-line only -- the
+# frame passes the bool and the callee body is not
+# ported here. Fourth of the five N2672 bundled
+# Sector state flags, after isFrozen (Java 139)
+# and before name (Java 153).
+static func source_sector_is_being_played_state(is_game: bool, rules_sector_is_this: bool, game_over: bool, net_is_client: bool) -> Dictionary:
+	return {"is_being_played": is_game and rules_sector_is_this and not game_over and not net_is_client}
+
 # Sector.name() (N2627, Sector.java:153-162):
 #     public String name(){
 #         if(preset != null && info.name == null && (preset.requireUnlock || preset.showHidden)){
@@ -1984,6 +2048,24 @@ static func source_sector_icon_char_state(content_emoji, icon_present: bool, ico
 	if icon_present:
 		return {"icon_char": icon_char}
 	return {"icon_char": null}
+
+# Sector.isCaptured() (N2672, Sector.java:181-184):
+#     public boolean isCaptured(){
+#         if(isBeingPlayed()) return !state.rules.waves && !state.rules.attackMode;
+#         return save != null && !info.waves && !info.attack;
+#     }
+# Two branches in Java order, the negated twin of
+# isAttacked: while this sector is being played
+# (this same slice isBeingPlayed) quiet rules mean
+# captured and save/info are ignored; otherwise a
+# save with neither info waves nor info attack is
+# captured. Fifth of the five N2672 bundled Sector
+# state flags, after iconChar (Java 175) and before
+# hasSave (Java 186).
+static func source_sector_is_captured_state(is_game: bool, rules_sector_is_this: bool, game_over: bool, net_is_client: bool, rules_waves: bool, rules_attack_mode: bool, save_present: bool, info_waves: bool, info_attack: bool) -> Dictionary:
+	if source_sector_is_being_played_state(is_game, rules_sector_is_this, game_over, net_is_client)["is_being_played"]:
+		return {"is_captured": not rules_waves and not rules_attack_mode}
+	return {"is_captured": save_present and not info_waves and not info_attack}
 
 # Sector.hasSave() (N2604, Sector.java:186-188):
 #     public boolean hasSave(){
