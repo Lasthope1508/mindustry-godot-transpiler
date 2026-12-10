@@ -231018,6 +231018,630 @@
         "test_reference_graph_and_actual_c08_waves_get"
       ],
       "runtime_proof": "/root/C08WavesGetProof"
+    },
+    "source_save_version_add_custom_chunk_input.custom_chunks": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_add_custom_chunk_state",
+      "godot_symbol": "source_save_version_add_custom_chunk_input.custom_chunks",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.addCustomChunk(String, CustomChunk)",
+      "java_expr": "        customChunks.put(name, chunk);",
+      "rule": "The precomputed customChunks OrderedMap (SaveVersion.java:31) as a Dictionary of chunk descriptors by name.",
+      "tests": [
+        "test_c08_save_version_add_custom_chunk_registration",
+        "test_all_c08_save_version_add_custom_chunk_input_evidence_is_exact",
+        "test_save_version_add_custom_chunk_state",
+        "test_reference_graph_and_actual_c08_save_version_add_custom_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveVersionAddCustomChunkProof"
+    },
+    "source_save_version_add_custom_chunk_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_add_custom_chunk_state",
+      "godot_symbol": "source_save_version_add_custom_chunk_input.name",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.addCustomChunk(String, CustomChunk)",
+      "java_expr": "    public static void addCustomChunk(String name, CustomChunk chunk){",
+      "rule": "The chunk name argument (SaveVersion.java:39).",
+      "tests": [
+        "test_c08_save_version_add_custom_chunk_registration",
+        "test_all_c08_save_version_add_custom_chunk_input_evidence_is_exact",
+        "test_save_version_add_custom_chunk_state",
+        "test_reference_graph_and_actual_c08_save_version_add_custom_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveVersionAddCustomChunkProof"
+    },
+    "source_save_version_add_custom_chunk_input.chunk": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_add_custom_chunk_state",
+      "godot_symbol": "source_save_version_add_custom_chunk_input.chunk",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.addCustomChunk(String, CustomChunk)",
+      "java_expr": "        customChunks.put(name, chunk);",
+      "rule": "The CustomChunk descriptor argument (SaveVersion.java:39); the live chunk is never carried into the frame.",
+      "tests": [
+        "test_c08_save_version_add_custom_chunk_registration",
+        "test_all_c08_save_version_add_custom_chunk_input_evidence_is_exact",
+        "test_save_version_add_custom_chunk_state",
+        "test_reference_graph_and_actual_c08_save_version_add_custom_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveVersionAddCustomChunkProof"
+    },
+    "source_save_version_add_custom_chunk_result.custom_chunks": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_add_custom_chunk_state",
+      "godot_symbol": "source_save_version_add_custom_chunk_result.custom_chunks",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.addCustomChunk(String, CustomChunk)",
+      "java_expr": "        customChunks.put(name, chunk);",
+      "rule": "The customChunks map after the put (SaveVersion.java:40): a fresh Dictionary, the input map unmutated.",
+      "tests": [
+        "test_c08_save_version_add_custom_chunk_registration",
+        "test_all_c08_save_version_add_custom_chunk_input_evidence_is_exact",
+        "test_save_version_add_custom_chunk_state",
+        "test_reference_graph_and_actual_c08_save_version_add_custom_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveVersionAddCustomChunkProof"
+    },
+    "source_mods_get_mod_by_class_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_get_mod_by_class_state",
+      "godot_symbol": "source_mods_get_mod_by_class_input.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.getMod(Class)",
+      "java_expr": "        return mods.find(m -> m.main != null && m.main.getClass() == type);",
+      "rule": "The loaded mods as descriptor Dictionaries with name and main_class (the main instance class name, null when the mod has no main).",
+      "tests": [
+        "test_c08_mods_get_mod_by_class_registration",
+        "test_all_c08_mods_get_mod_by_class_input_evidence_is_exact",
+        "test_mods_get_mod_by_class_state",
+        "test_reference_graph_and_actual_c08_mods_get_mod_by_class"
+      ],
+      "runtime_proof": "/root/C08ModsGetModByClassProof"
+    },
+    "source_mods_get_mod_by_class_input.mod_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_get_mod_by_class_state",
+      "godot_symbol": "source_mods_get_mod_by_class_input.mod_type",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.getMod(Class)",
+      "java_expr": "    public @Nullable LoadedMod getMod(Class<? extends Mod> type){",
+      "rule": "The queried Mod subclass descriptor (Mods.java:98); class_name is a GDScript keyword so the input is mod_type.",
+      "tests": [
+        "test_c08_mods_get_mod_by_class_registration",
+        "test_all_c08_mods_get_mod_by_class_input_evidence_is_exact",
+        "test_mods_get_mod_by_class_state",
+        "test_reference_graph_and_actual_c08_mods_get_mod_by_class"
+      ],
+      "runtime_proof": "/root/C08ModsGetModByClassProof"
+    },
+    "source_mods_get_mod_by_class_result.mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_get_mod_by_class_state",
+      "godot_symbol": "source_mods_get_mod_by_class_result.mod",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.getMod(Class)",
+      "java_expr": "        return mods.find(m -> m.main != null && m.main.getClass() == type);",
+      "rule": "The first matching mod name, or null when no loaded mod has that main class (Mods.java:99).",
+      "tests": [
+        "test_c08_mods_get_mod_by_class_registration",
+        "test_all_c08_mods_get_mod_by_class_input_evidence_is_exact",
+        "test_mods_get_mod_by_class_state",
+        "test_reference_graph_and_actual_c08_mods_get_mod_by_class"
+      ],
+      "runtime_proof": "/root/C08ModsGetModByClassProof"
+    },
+    "source_mods_add_parse_listener_input.listeners": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_add_parse_listener_state",
+      "godot_symbol": "source_mods_add_parse_listener_input.listeners",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.addParseListener(ParseListener)",
+      "java_expr": "        parser.listeners.add(hook);",
+      "rule": "The parser listener sequence as descriptors (Mods.java:986); listeners are only registered, never invoked.",
+      "tests": [
+        "test_c08_mods_add_parse_listener_registration",
+        "test_all_c08_mods_add_parse_listener_input_evidence_is_exact",
+        "test_mods_add_parse_listener_state",
+        "test_reference_graph_and_actual_c08_mods_add_parse_listener"
+      ],
+      "runtime_proof": "/root/C08ModsAddParseListenerProof"
+    },
+    "source_mods_add_parse_listener_input.hook": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_add_parse_listener_state",
+      "godot_symbol": "source_mods_add_parse_listener_input.hook",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.addParseListener(ParseListener)",
+      "java_expr": "    public void addParseListener(ParseListener hook){",
+      "rule": "The ParseListener descriptor argument (Mods.java:985).",
+      "tests": [
+        "test_c08_mods_add_parse_listener_registration",
+        "test_all_c08_mods_add_parse_listener_input_evidence_is_exact",
+        "test_mods_add_parse_listener_state",
+        "test_reference_graph_and_actual_c08_mods_add_parse_listener"
+      ],
+      "runtime_proof": "/root/C08ModsAddParseListenerProof"
+    },
+    "source_mods_add_parse_listener_result.listeners": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_add_parse_listener_state",
+      "godot_symbol": "source_mods_add_parse_listener_result.listeners",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.addParseListener(ParseListener)",
+      "java_expr": "        parser.listeners.add(hook);",
+      "rule": "The sequence after the append: a fresh Array, the input sequence unmutated.",
+      "tests": [
+        "test_c08_mods_add_parse_listener_registration",
+        "test_all_c08_mods_add_parse_listener_input_evidence_is_exact",
+        "test_mods_add_parse_listener_state",
+        "test_reference_graph_and_actual_c08_mods_add_parse_listener"
+      ],
+      "runtime_proof": "/root/C08ModsAddParseListenerProof"
+    },
+    "source_data_manager_get_missing_assets_input.ordered_external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_missing_assets_state",
+      "godot_symbol": "source_data_manager_get_missing_assets_input.ordered_external_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getMissingAssets()",
+      "java_expr": "        return orderedExternalAssets.select(d -> !d.isCached());",
+      "rule": "The ordered external assets as descriptor Dictionaries carrying name plus the three isCached predicate inputs (override_cache_file_present, string_hash_present, asset_cache_has_hash).",
+      "tests": [
+        "test_c08_data_manager_get_missing_assets_registration",
+        "test_all_c08_data_manager_get_missing_assets_input_evidence_is_exact",
+        "test_data_manager_get_missing_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_missing_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetMissingAssetsProof"
+    },
+    "source_data_manager_get_missing_assets_result.missing_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_get_missing_assets_state",
+      "godot_symbol": "source_data_manager_get_missing_assets_result.missing_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.getMissingAssets()",
+      "java_expr": "        return orderedExternalAssets.select(d -> !d.isCached());",
+      "rule": "The names of the external assets with no cache file, in order (DataManager.java:244).",
+      "tests": [
+        "test_c08_data_manager_get_missing_assets_registration",
+        "test_all_c08_data_manager_get_missing_assets_input_evidence_is_exact",
+        "test_data_manager_get_missing_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_missing_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetMissingAssetsProof"
+    },
+    "source_data_manager_clear_generated_images_input.type_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_clear_generated_images_state",
+      "godot_symbol": "source_data_manager_clear_generated_images_input.type_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.clearGeneratedImages()",
+      "java_expr": "        getImages().removeAll(ImageAsset::isGenerated);",
+      "rule": "The image-type assets as descriptor Dictionaries carrying name and path; getImages() is the already-ported delegate over this list.",
+      "tests": [
+        "test_c08_data_manager_clear_generated_images_registration",
+        "test_all_c08_data_manager_clear_generated_images_input_evidence_is_exact",
+        "test_data_manager_clear_generated_images_state",
+        "test_reference_graph_and_actual_c08_data_manager_clear_generated_images"
+      ],
+      "runtime_proof": "/root/C08DataManagerClearGeneratedImagesProof"
+    },
+    "source_data_manager_clear_generated_images_result.images": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_clear_generated_images_state",
+      "godot_symbol": "source_data_manager_clear_generated_images_result.images",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.clearGeneratedImages()",
+      "java_expr": "        getImages().removeAll(ImageAsset::isGenerated);",
+      "rule": "The names of the images kept after removing the generated ones, in order (DataManager.java:282).",
+      "tests": [
+        "test_c08_data_manager_clear_generated_images_registration",
+        "test_all_c08_data_manager_clear_generated_images_input_evidence_is_exact",
+        "test_data_manager_clear_generated_images_state",
+        "test_reference_graph_and_actual_c08_data_manager_clear_generated_images"
+      ],
+      "runtime_proof": "/root/C08DataManagerClearGeneratedImagesProof"
+    },
+    "source_data_asset_cache_add_override_input.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_add_override_state",
+      "godot_symbol": "source_data_asset_cache_add_override_input.hash_to_file",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.addOverride(String, Fi)",
+      "java_expr": "        hashToFile.put(hash, source);",
+      "rule": "The precomputed hashToFile ObjectMap as a Dictionary of file path descriptors by hash.",
+      "tests": [
+        "test_c08_data_asset_cache_add_override_registration",
+        "test_all_c08_data_asset_cache_add_override_input_evidence_is_exact",
+        "test_data_asset_cache_add_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddOverrideProof"
+    },
+    "source_data_asset_cache_add_override_input.hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_add_override_state",
+      "godot_symbol": "source_data_asset_cache_add_override_input.hash",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.addOverride(String, Fi)",
+      "java_expr": "    public synchronized void addOverride(String hash, Fi source){",
+      "rule": "The hash key argument (DataAssetCache.java:21).",
+      "tests": [
+        "test_c08_data_asset_cache_add_override_registration",
+        "test_all_c08_data_asset_cache_add_override_input_evidence_is_exact",
+        "test_data_asset_cache_add_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddOverrideProof"
+    },
+    "source_data_asset_cache_add_override_input.source": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_add_override_state",
+      "godot_symbol": "source_data_asset_cache_add_override_input.source",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.addOverride(String, Fi)",
+      "java_expr": "        hashToFile.put(hash, source);",
+      "rule": "The source Fi descriptor argument (DataAssetCache.java:21), as a path String or null.",
+      "tests": [
+        "test_c08_data_asset_cache_add_override_registration",
+        "test_all_c08_data_asset_cache_add_override_input_evidence_is_exact",
+        "test_data_asset_cache_add_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddOverrideProof"
+    },
+    "source_data_asset_cache_add_override_result.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_add_override_state",
+      "godot_symbol": "source_data_asset_cache_add_override_result.hash_to_file",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.addOverride(String, Fi)",
+      "java_expr": "        hashToFile.put(hash, source);",
+      "rule": "The hashToFile map after the put (DataAssetCache.java:22): a fresh Dictionary, the input map unmutated.",
+      "tests": [
+        "test_c08_data_asset_cache_add_override_registration",
+        "test_all_c08_data_asset_cache_add_override_input_evidence_is_exact",
+        "test_data_asset_cache_add_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddOverrideProof"
+    },
+    "source_mod_class_loader_add_child_input.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_add_child_state",
+      "godot_symbol": "source_mod_class_loader_add_child_input.children",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.addChild(ClassLoader)",
+      "java_expr": "        children.add(child);",
+      "rule": "The child class loader sequence as descriptors (ModClassLoader.java:19); loaders are only registered, never invoked.",
+      "tests": [
+        "test_c08_mod_class_loader_add_child_registration",
+        "test_all_c08_mod_class_loader_add_child_input_evidence_is_exact",
+        "test_mod_class_loader_add_child_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_add_child"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderAddChildProof"
+    },
+    "source_mod_class_loader_add_child_input.child": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_add_child_state",
+      "godot_symbol": "source_mod_class_loader_add_child_input.child",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.addChild(ClassLoader)",
+      "java_expr": "    public void addChild(ClassLoader child){",
+      "rule": "The child ClassLoader descriptor argument (ModClassLoader.java:18).",
+      "tests": [
+        "test_c08_mod_class_loader_add_child_registration",
+        "test_all_c08_mod_class_loader_add_child_input_evidence_is_exact",
+        "test_mod_class_loader_add_child_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_add_child"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderAddChildProof"
+    },
+    "source_mod_class_loader_add_child_result.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_add_child_state",
+      "godot_symbol": "source_mod_class_loader_add_child_result.children",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.addChild(ClassLoader)",
+      "java_expr": "        children.add(child);",
+      "rule": "The sequence after the append: a fresh Array, the input sequence unmutated.",
+      "tests": [
+        "test_c08_mod_class_loader_add_child_registration",
+        "test_all_c08_mod_class_loader_add_child_input_evidence_is_exact",
+        "test_mod_class_loader_add_child_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_add_child"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderAddChildProof"
+    },
+    "source_net_set_client_connected_result.active": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_set_client_connected_state",
+      "godot_symbol": "source_net_set_client_connected_result.active",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.setClientConnected()",
+      "java_expr": "        active = true;",
+      "rule": "The active field after the call (Net.java:161): always true.",
+      "tests": [
+        "test_c08_net_set_client_connected_registration",
+        "test_all_c08_net_set_client_connected_input_evidence_is_exact",
+        "test_net_set_client_connected_state",
+        "test_reference_graph_and_actual_c08_net_set_client_connected"
+      ],
+      "runtime_proof": "/root/C08NetSetClientConnectedProof"
+    },
+    "source_net_set_client_connected_result.server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_set_client_connected_state",
+      "godot_symbol": "source_net_set_client_connected_result.server",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.setClientConnected()",
+      "java_expr": "        server = false;",
+      "rule": "The server field after the call (Net.java:162): always false.",
+      "tests": [
+        "test_c08_net_set_client_connected_registration",
+        "test_all_c08_net_set_client_connected_input_evidence_is_exact",
+        "test_net_set_client_connected_state",
+        "test_reference_graph_and_actual_c08_net_set_client_connected"
+      ],
+      "runtime_proof": "/root/C08NetSetClientConnectedProof"
+    },
+    "source_net_get_current_stream_input.current_stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_get_current_stream_state",
+      "godot_symbol": "source_net_get_current_stream_input.current_stream",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.getCurrentStream()",
+      "java_expr": "        return currentStream;",
+      "rule": "The precomputed currentStream field descriptor (Net.java:264), null when no stream is in progress.",
+      "tests": [
+        "test_c08_net_get_current_stream_registration",
+        "test_all_c08_net_get_current_stream_input_evidence_is_exact",
+        "test_net_get_current_stream_state",
+        "test_reference_graph_and_actual_c08_net_get_current_stream"
+      ],
+      "runtime_proof": "/root/C08NetGetCurrentStreamProof"
+    },
+    "source_net_get_current_stream_result.current_stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_get_current_stream_state",
+      "godot_symbol": "source_net_get_current_stream_result.current_stream",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.getCurrentStream()",
+      "java_expr": "        return currentStream;",
+      "rule": "The current stream descriptor as-is (Net.java:264), null when unset.",
+      "tests": [
+        "test_c08_net_get_current_stream_registration",
+        "test_all_c08_net_get_current_stream_input_evidence_is_exact",
+        "test_net_get_current_stream_state",
+        "test_reference_graph_and_actual_c08_net_get_current_stream"
+      ],
+      "runtime_proof": "/root/C08NetGetCurrentStreamProof"
+    },
+    "source_net_set_connect_filter_input.connect_filter": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_set_connect_filter_state",
+      "godot_symbol": "source_net_set_connect_filter_input.connect_filter",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.setConnectFilter(ServerConnectFilter)",
+      "java_expr": "        provider.setConnectFilter(filter);",
+      "rule": "The ServerConnectFilter descriptor argument (Net.java:371), null to clear; the filter is only registered, never invoked.",
+      "tests": [
+        "test_c08_net_set_connect_filter_registration",
+        "test_all_c08_net_set_connect_filter_input_evidence_is_exact",
+        "test_net_set_connect_filter_state",
+        "test_reference_graph_and_actual_c08_net_set_connect_filter"
+      ],
+      "runtime_proof": "/root/C08NetSetConnectFilterProof"
+    },
+    "source_net_set_connect_filter_result.connect_filter": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_set_connect_filter_state",
+      "godot_symbol": "source_net_set_connect_filter_result.connect_filter",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.setConnectFilter(ServerConnectFilter)",
+      "java_expr": "        provider.setConnectFilter(filter);",
+      "rule": "The provider connect filter after the delegate call (Net.java:372): the argument as-is.",
+      "tests": [
+        "test_c08_net_set_connect_filter_registration",
+        "test_all_c08_net_set_connect_filter_input_evidence_is_exact",
+        "test_net_set_connect_filter_state",
+        "test_reference_graph_and_actual_c08_net_set_connect_filter"
+      ],
+      "runtime_proof": "/root/C08NetSetConnectFilterProof"
+    },
+    "source_administration_blacklist_dos_input.dos_blacklist": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_blacklist_dos_state",
+      "godot_symbol": "source_administration_blacklist_dos_input.dos_blacklist",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.blacklistDos(String)",
+      "java_expr": "        dosBlacklist.add(address);",
+      "rule": "The precomputed dosBlacklist ObjectSet as an Array of addresses, no duplicates.",
+      "tests": [
+        "test_c08_administration_blacklist_dos_registration",
+        "test_all_c08_administration_blacklist_dos_input_evidence_is_exact",
+        "test_administration_blacklist_dos_state",
+        "test_reference_graph_and_actual_c08_administration_blacklist_dos"
+      ],
+      "runtime_proof": "/root/C08AdministrationBlacklistDosProof"
+    },
+    "source_administration_blacklist_dos_input.address": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_blacklist_dos_state",
+      "godot_symbol": "source_administration_blacklist_dos_input.address",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.blacklistDos(String)",
+      "java_expr": "    public synchronized void blacklistDos(String address){",
+      "rule": "The address argument (Administration.java:95).",
+      "tests": [
+        "test_c08_administration_blacklist_dos_registration",
+        "test_all_c08_administration_blacklist_dos_input_evidence_is_exact",
+        "test_administration_blacklist_dos_state",
+        "test_reference_graph_and_actual_c08_administration_blacklist_dos"
+      ],
+      "runtime_proof": "/root/C08AdministrationBlacklistDosProof"
+    },
+    "source_administration_blacklist_dos_result.dos_blacklist": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_blacklist_dos_state",
+      "godot_symbol": "source_administration_blacklist_dos_result.dos_blacklist",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.blacklistDos(String)",
+      "java_expr": "        dosBlacklist.add(address);",
+      "rule": "The blacklist after the add (Administration.java:96): a fresh Array, the input unmutated.",
+      "tests": [
+        "test_c08_administration_blacklist_dos_registration",
+        "test_all_c08_administration_blacklist_dos_input_evidence_is_exact",
+        "test_administration_blacklist_dos_state",
+        "test_reference_graph_and_actual_c08_administration_blacklist_dos"
+      ],
+      "runtime_proof": "/root/C08AdministrationBlacklistDosProof"
+    },
+    "source_administration_un_blacklist_dos_input.dos_blacklist": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_un_blacklist_dos_state",
+      "godot_symbol": "source_administration_un_blacklist_dos_input.dos_blacklist",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unBlacklistDos(String)",
+      "java_expr": "        dosBlacklist.remove(address);",
+      "rule": "The precomputed dosBlacklist ObjectSet as an Array of addresses, no duplicates.",
+      "tests": [
+        "test_c08_administration_un_blacklist_dos_registration",
+        "test_all_c08_administration_un_blacklist_dos_input_evidence_is_exact",
+        "test_administration_un_blacklist_dos_state",
+        "test_reference_graph_and_actual_c08_administration_un_blacklist_dos"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnBlacklistDosProof"
+    },
+    "source_administration_un_blacklist_dos_input.address": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_un_blacklist_dos_state",
+      "godot_symbol": "source_administration_un_blacklist_dos_input.address",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unBlacklistDos(String)",
+      "java_expr": "    public synchronized void unBlacklistDos(String address){",
+      "rule": "The address argument (Administration.java:99).",
+      "tests": [
+        "test_c08_administration_un_blacklist_dos_registration",
+        "test_all_c08_administration_un_blacklist_dos_input_evidence_is_exact",
+        "test_administration_un_blacklist_dos_state",
+        "test_reference_graph_and_actual_c08_administration_un_blacklist_dos"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnBlacklistDosProof"
+    },
+    "source_administration_un_blacklist_dos_result.dos_blacklist": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_un_blacklist_dos_state",
+      "godot_symbol": "source_administration_un_blacklist_dos_result.dos_blacklist",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unBlacklistDos(String)",
+      "java_expr": "        dosBlacklist.remove(address);",
+      "rule": "The blacklist after the remove (Administration.java:100): a fresh Array, the input unmutated.",
+      "tests": [
+        "test_c08_administration_un_blacklist_dos_registration",
+        "test_all_c08_administration_un_blacklist_dos_input_evidence_is_exact",
+        "test_administration_un_blacklist_dos_state",
+        "test_reference_graph_and_actual_c08_administration_un_blacklist_dos"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnBlacklistDosProof"
+    },
+    "source_administration_add_chat_filter_input.chat_filters": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_chat_filter_state",
+      "godot_symbol": "source_administration_add_chat_filter_input.chat_filters",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addChatFilter(ChatFilter)",
+      "java_expr": "        chatFilters.add(filter);",
+      "rule": "The chat filter sequence as descriptors (Administration.java:148); filters are only registered, never invoked.",
+      "tests": [
+        "test_c08_administration_add_chat_filter_registration",
+        "test_all_c08_administration_add_chat_filter_input_evidence_is_exact",
+        "test_administration_add_chat_filter_state",
+        "test_reference_graph_and_actual_c08_administration_add_chat_filter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddChatFilterProof"
+    },
+    "source_administration_add_chat_filter_input.filter": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_chat_filter_state",
+      "godot_symbol": "source_administration_add_chat_filter_input.filter",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addChatFilter(ChatFilter)",
+      "java_expr": "    public void addChatFilter(ChatFilter filter){",
+      "rule": "The ChatFilter descriptor argument (Administration.java:147).",
+      "tests": [
+        "test_c08_administration_add_chat_filter_registration",
+        "test_all_c08_administration_add_chat_filter_input_evidence_is_exact",
+        "test_administration_add_chat_filter_state",
+        "test_reference_graph_and_actual_c08_administration_add_chat_filter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddChatFilterProof"
+    },
+    "source_administration_add_chat_filter_result.chat_filters": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_chat_filter_state",
+      "godot_symbol": "source_administration_add_chat_filter_result.chat_filters",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addChatFilter(ChatFilter)",
+      "java_expr": "        chatFilters.add(filter);",
+      "rule": "The sequence after the append: a fresh Array, the input sequence unmutated.",
+      "tests": [
+        "test_c08_administration_add_chat_filter_registration",
+        "test_all_c08_administration_add_chat_filter_input_evidence_is_exact",
+        "test_administration_add_chat_filter_state",
+        "test_reference_graph_and_actual_c08_administration_add_chat_filter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddChatFilterProof"
+    },
+    "source_administration_add_action_filter_input.action_filters": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_action_filter_state",
+      "godot_symbol": "source_administration_add_action_filter_input.action_filters",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addActionFilter(ActionFilter)",
+      "java_expr": "        actionFilters.add(filter);",
+      "rule": "The action filter sequence as descriptors (Administration.java:163); filters are only registered, never invoked.",
+      "tests": [
+        "test_c08_administration_add_action_filter_registration",
+        "test_all_c08_administration_add_action_filter_input_evidence_is_exact",
+        "test_administration_add_action_filter_state",
+        "test_reference_graph_and_actual_c08_administration_add_action_filter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddActionFilterProof"
+    },
+    "source_administration_add_action_filter_input.filter": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_action_filter_state",
+      "godot_symbol": "source_administration_add_action_filter_input.filter",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addActionFilter(ActionFilter)",
+      "java_expr": "    public void addActionFilter(ActionFilter filter){",
+      "rule": "The ActionFilter descriptor argument (Administration.java:162).",
+      "tests": [
+        "test_c08_administration_add_action_filter_registration",
+        "test_all_c08_administration_add_action_filter_input_evidence_is_exact",
+        "test_administration_add_action_filter_state",
+        "test_reference_graph_and_actual_c08_administration_add_action_filter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddActionFilterProof"
+    },
+    "source_administration_add_action_filter_result.action_filters": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_action_filter_state",
+      "godot_symbol": "source_administration_add_action_filter_result.action_filters",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addActionFilter(ActionFilter)",
+      "java_expr": "        actionFilters.add(filter);",
+      "rule": "The sequence after the append: a fresh Array, the input sequence unmutated.",
+      "tests": [
+        "test_c08_administration_add_action_filter_registration",
+        "test_all_c08_administration_add_action_filter_input_evidence_is_exact",
+        "test_administration_add_action_filter_state",
+        "test_reference_graph_and_actual_c08_administration_add_action_filter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddActionFilterProof"
     }
   },
   "version": 1

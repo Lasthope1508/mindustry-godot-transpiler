@@ -372,6 +372,15 @@ static func source_content_asset_get_full_path_state(type_folder: String, folder
 static func source_patch_asset_to_string_state(is_object: bool, patch: String, pretty: String) -> Dictionary:
 	return {"to_string": pretty if is_object else patch}
 
+# DataAssetCache.addOverride(String, Fi) (N2684, DataAssetCache.java):
+#     public synchronized void addOverride(String hash, Fi source){
+#         hashToFile.put(hash, source);
+# Frame: hash_to_file is the precomputed ObjectMap as a Dictionary; hash and source are the arguments. GD duplicates and puts; the synchronized qualifier has no GD equivalent and is not modeled.
+static func source_data_asset_cache_add_override_state(hash_to_file: Dictionary, hash: String, source: Variant) -> Dictionary:
+	var updated: Dictionary = hash_to_file.duplicate()
+	updated[hash] = source
+	return {"hash_to_file": updated}
+
 # DataAssetCache.get(String) (N2651, DataAssetCache.java:42-45):
 #     public synchronized @Nullable Fi get(String shaHash){
 #         if(shaHash == null) return null;

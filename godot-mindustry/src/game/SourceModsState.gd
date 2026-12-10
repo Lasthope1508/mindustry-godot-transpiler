@@ -80,6 +80,17 @@ static func source_mods_get_config_state(config_folder_path: String) -> Dictiona
 static func source_mods_get_mod_string_state(found_name: Variant) -> Dictionary:
 	return {"mod": found_name}
 
+# Mods.getMod(Class) (N2684, Mods.java):
+#     public @Nullable LoadedMod getMod(Class<? extends Mod> type){
+#         return mods.find(m -> m.main != null && m.main.getClass() == type);
+# Frame: mods is the loaded-mod list as descriptor Dictionaries (name plus main_class, null when main is null); mod_type is the queried subclass descriptor. GD applies the Seq.find predicate itself: main non-null and class identity equal, first match wins.
+static func source_mods_get_mod_by_class_state(mods: Array, mod_type: Variant) -> Dictionary:
+	for entry in mods:
+		var main_class: Variant = entry.get("main_class")
+		if main_class != null and main_class == mod_type:
+			return {"mod": entry.get("name")}
+	return {"mod": null}
+
 # Mods.getPage(Fi) (N2651, Mods.java:434-441):
 #     private PageType getPage(Fi file){
 #         String path = file.path();
@@ -201,6 +212,24 @@ static func source_mods_locate_mod_state(found_name: Variant) -> Dictionary:
 static func source_mods_has_content_errors_state(any_mod_has_errors: bool, scripts_present: bool, scripts_errored: bool) -> Dictionary:
 	return {"has_content_errors": any_mod_has_errors or (scripts_present and scripts_errored)}
 
+
+# Mods.addParseListener(ParseListener) (N2684, Mods.java):
+#     public void addParseListener(ParseListener hook){
+#         parser.listeners.add(hook);
+# Frame: listeners is the ContentParser listener sequence as descriptors; hook is the listener descriptor. GD duplicates and appends; the listener is only registered, never invoked.
+static func source_mods_add_parse_listener_state(listeners: Array, hook: Variant) -> Dictionary:
+	var updated: Array = listeners.duplicate()
+	updated.append(hook)
+	return {"listeners": updated}
+
+# ModClassLoader.addChild(ClassLoader) (N2684, ModClassLoader.java):
+#     public void addChild(ClassLoader child){
+#         children.add(child);
+# Frame: children is the child loader sequence as descriptors; child is the loader descriptor. GD duplicates and appends; no class loading is modeled.
+static func source_mod_class_loader_add_child_state(children: Array, child: Variant) -> Dictionary:
+	var updated: Array = children.duplicate()
+	updated.append(child)
+	return {"children": updated}
 
 # Mods.getModStrings() — Mods.java:990-991:
 #     public Seq<String> getModStrings(){

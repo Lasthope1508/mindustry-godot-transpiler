@@ -109306,6 +109306,406 @@
       ],
       "runtime_proof": "/root/C08WavesGetProof",
       "rule": "Source-backed Waves.get() state from Waves.java."
+    },
+    "SourceSaveIOState.source_save_version_add_custom_chunk_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.addCustomChunk(String, CustomChunk)",
+      "params": [
+        {
+          "name": "custom_chunks",
+          "type": "Dictionary",
+          "schema": "source_save_version_add_custom_chunk_input.custom_chunks"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_save_version_add_custom_chunk_input.name"
+        },
+        {
+          "name": "chunk",
+          "type": "Variant",
+          "schema": "source_save_version_add_custom_chunk_input.chunk"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "custom_chunks"
+      ],
+      "tests": [
+        "test_c08_save_version_add_custom_chunk_registration",
+        "test_all_c08_save_version_add_custom_chunk_input_evidence_is_exact",
+        "test_save_version_add_custom_chunk_state",
+        "test_reference_graph_and_actual_c08_save_version_add_custom_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveVersionAddCustomChunkProof",
+      "rule": "Source-backed SaveVersion.addCustomChunk(String, CustomChunk) state from SaveVersion.java."
+    },
+    "SourceModsState.source_mods_get_mod_by_class_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.getMod(Class)",
+      "params": [
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_get_mod_by_class_input.mods"
+        },
+        {
+          "name": "mod_type",
+          "type": "Variant",
+          "schema": "source_mods_get_mod_by_class_input.mod_type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mod"
+      ],
+      "tests": [
+        "test_c08_mods_get_mod_by_class_registration",
+        "test_all_c08_mods_get_mod_by_class_input_evidence_is_exact",
+        "test_mods_get_mod_by_class_state",
+        "test_reference_graph_and_actual_c08_mods_get_mod_by_class"
+      ],
+      "runtime_proof": "/root/C08ModsGetModByClassProof",
+      "rule": "Source-backed Mods.getMod(Class) state from Mods.java."
+    },
+    "SourceModsState.source_mods_add_parse_listener_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.addParseListener(ParseListener)",
+      "params": [
+        {
+          "name": "listeners",
+          "type": "Array",
+          "schema": "source_mods_add_parse_listener_input.listeners"
+        },
+        {
+          "name": "hook",
+          "type": "Variant",
+          "schema": "source_mods_add_parse_listener_input.hook"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "listeners"
+      ],
+      "tests": [
+        "test_c08_mods_add_parse_listener_registration",
+        "test_all_c08_mods_add_parse_listener_input_evidence_is_exact",
+        "test_mods_add_parse_listener_state",
+        "test_reference_graph_and_actual_c08_mods_add_parse_listener"
+      ],
+      "runtime_proof": "/root/C08ModsAddParseListenerProof",
+      "rule": "Source-backed Mods.addParseListener(ParseListener) state from Mods.java."
+    },
+    "SourceDataManagerState.source_data_manager_get_missing_assets_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.getMissingAssets()",
+      "params": [
+        {
+          "name": "ordered_external_assets",
+          "type": "Array",
+          "schema": "source_data_manager_get_missing_assets_input.ordered_external_assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "missing_assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_get_missing_assets_registration",
+        "test_all_c08_data_manager_get_missing_assets_input_evidence_is_exact",
+        "test_data_manager_get_missing_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_get_missing_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerGetMissingAssetsProof",
+      "rule": "Source-backed DataManager.getMissingAssets() state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_clear_generated_images_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.clearGeneratedImages()",
+      "params": [
+        {
+          "name": "type_assets",
+          "type": "Array",
+          "schema": "source_data_manager_clear_generated_images_input.type_assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "images"
+      ],
+      "tests": [
+        "test_c08_data_manager_clear_generated_images_registration",
+        "test_all_c08_data_manager_clear_generated_images_input_evidence_is_exact",
+        "test_data_manager_clear_generated_images_state",
+        "test_reference_graph_and_actual_c08_data_manager_clear_generated_images"
+      ],
+      "runtime_proof": "/root/C08DataManagerClearGeneratedImagesProof",
+      "rule": "Source-backed DataManager.clearGeneratedImages() state from DataManager.java."
+    },
+    "SourceDataAssetState.source_data_asset_cache_add_override_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "source_method": "DataAssetCache.addOverride(String, Fi)",
+      "params": [
+        {
+          "name": "hash_to_file",
+          "type": "Dictionary",
+          "schema": "source_data_asset_cache_add_override_input.hash_to_file"
+        },
+        {
+          "name": "hash",
+          "type": "String",
+          "schema": "source_data_asset_cache_add_override_input.hash"
+        },
+        {
+          "name": "source",
+          "type": "Variant",
+          "schema": "source_data_asset_cache_add_override_input.source"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "hash_to_file"
+      ],
+      "tests": [
+        "test_c08_data_asset_cache_add_override_registration",
+        "test_all_c08_data_asset_cache_add_override_input_evidence_is_exact",
+        "test_data_asset_cache_add_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddOverrideProof",
+      "rule": "Source-backed DataAssetCache.addOverride(String, Fi) state from DataAssetCache.java."
+    },
+    "SourceModsState.source_mod_class_loader_add_child_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "source_method": "ModClassLoader.addChild(ClassLoader)",
+      "params": [
+        {
+          "name": "children",
+          "type": "Array",
+          "schema": "source_mod_class_loader_add_child_input.children"
+        },
+        {
+          "name": "child",
+          "type": "Variant",
+          "schema": "source_mod_class_loader_add_child_input.child"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "children"
+      ],
+      "tests": [
+        "test_c08_mod_class_loader_add_child_registration",
+        "test_all_c08_mod_class_loader_add_child_input_evidence_is_exact",
+        "test_mod_class_loader_add_child_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_add_child"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderAddChildProof",
+      "rule": "Source-backed ModClassLoader.addChild(ClassLoader) state from ModClassLoader.java."
+    },
+    "SourceNetState.source_net_set_client_connected_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.setClientConnected()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "active",
+        "server"
+      ],
+      "tests": [
+        "test_c08_net_set_client_connected_registration",
+        "test_all_c08_net_set_client_connected_input_evidence_is_exact",
+        "test_net_set_client_connected_state",
+        "test_reference_graph_and_actual_c08_net_set_client_connected"
+      ],
+      "runtime_proof": "/root/C08NetSetClientConnectedProof",
+      "rule": "Source-backed Net.setClientConnected() state from Net.java."
+    },
+    "SourceNetState.source_net_get_current_stream_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.getCurrentStream()",
+      "params": [
+        {
+          "name": "current_stream",
+          "type": "Variant",
+          "schema": "source_net_get_current_stream_input.current_stream"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "current_stream"
+      ],
+      "tests": [
+        "test_c08_net_get_current_stream_registration",
+        "test_all_c08_net_get_current_stream_input_evidence_is_exact",
+        "test_net_get_current_stream_state",
+        "test_reference_graph_and_actual_c08_net_get_current_stream"
+      ],
+      "runtime_proof": "/root/C08NetGetCurrentStreamProof",
+      "rule": "Source-backed Net.getCurrentStream() state from Net.java."
+    },
+    "SourceNetState.source_net_set_connect_filter_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.setConnectFilter(ServerConnectFilter)",
+      "params": [
+        {
+          "name": "connect_filter",
+          "type": "Variant",
+          "schema": "source_net_set_connect_filter_input.connect_filter"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "connect_filter"
+      ],
+      "tests": [
+        "test_c08_net_set_connect_filter_registration",
+        "test_all_c08_net_set_connect_filter_input_evidence_is_exact",
+        "test_net_set_connect_filter_state",
+        "test_reference_graph_and_actual_c08_net_set_connect_filter"
+      ],
+      "runtime_proof": "/root/C08NetSetConnectFilterProof",
+      "rule": "Source-backed Net.setConnectFilter(ServerConnectFilter) state from Net.java."
+    },
+    "SourceAdministrationState.source_administration_blacklist_dos_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.blacklistDos(String)",
+      "params": [
+        {
+          "name": "dos_blacklist",
+          "type": "Array",
+          "schema": "source_administration_blacklist_dos_input.dos_blacklist"
+        },
+        {
+          "name": "address",
+          "type": "String",
+          "schema": "source_administration_blacklist_dos_input.address"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "dos_blacklist"
+      ],
+      "tests": [
+        "test_c08_administration_blacklist_dos_registration",
+        "test_all_c08_administration_blacklist_dos_input_evidence_is_exact",
+        "test_administration_blacklist_dos_state",
+        "test_reference_graph_and_actual_c08_administration_blacklist_dos"
+      ],
+      "runtime_proof": "/root/C08AdministrationBlacklistDosProof",
+      "rule": "Source-backed Administration.blacklistDos(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_un_blacklist_dos_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.unBlacklistDos(String)",
+      "params": [
+        {
+          "name": "dos_blacklist",
+          "type": "Array",
+          "schema": "source_administration_un_blacklist_dos_input.dos_blacklist"
+        },
+        {
+          "name": "address",
+          "type": "String",
+          "schema": "source_administration_un_blacklist_dos_input.address"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "dos_blacklist"
+      ],
+      "tests": [
+        "test_c08_administration_un_blacklist_dos_registration",
+        "test_all_c08_administration_un_blacklist_dos_input_evidence_is_exact",
+        "test_administration_un_blacklist_dos_state",
+        "test_reference_graph_and_actual_c08_administration_un_blacklist_dos"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnBlacklistDosProof",
+      "rule": "Source-backed Administration.unBlacklistDos(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_add_chat_filter_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.addChatFilter(ChatFilter)",
+      "params": [
+        {
+          "name": "chat_filters",
+          "type": "Array",
+          "schema": "source_administration_add_chat_filter_input.chat_filters"
+        },
+        {
+          "name": "filter",
+          "type": "Variant",
+          "schema": "source_administration_add_chat_filter_input.filter"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "chat_filters"
+      ],
+      "tests": [
+        "test_c08_administration_add_chat_filter_registration",
+        "test_all_c08_administration_add_chat_filter_input_evidence_is_exact",
+        "test_administration_add_chat_filter_state",
+        "test_reference_graph_and_actual_c08_administration_add_chat_filter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddChatFilterProof",
+      "rule": "Source-backed Administration.addChatFilter(ChatFilter) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_add_action_filter_state": {
+      "status": "active",
+      "source_slice": "N2684",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.addActionFilter(ActionFilter)",
+      "params": [
+        {
+          "name": "action_filters",
+          "type": "Array",
+          "schema": "source_administration_add_action_filter_input.action_filters"
+        },
+        {
+          "name": "filter",
+          "type": "Variant",
+          "schema": "source_administration_add_action_filter_input.filter"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "action_filters"
+      ],
+      "tests": [
+        "test_c08_administration_add_action_filter_registration",
+        "test_all_c08_administration_add_action_filter_input_evidence_is_exact",
+        "test_administration_add_action_filter_state",
+        "test_reference_graph_and_actual_c08_administration_add_action_filter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddActionFilterProof",
+      "rule": "Source-backed Administration.addActionFilter(ActionFilter) state from Administration.java."
     }
   },
   "policy": {

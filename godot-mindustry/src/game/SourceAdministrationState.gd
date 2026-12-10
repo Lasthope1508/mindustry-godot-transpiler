@@ -1,6 +1,25 @@
 extends RefCounted
 class_name SourceAdministrationState
 
+# Administration.blacklistDos(String) (N2684, Administration.java):
+#     public synchronized void blacklistDos(String address){
+#         dosBlacklist.add(address);
+# Frame: dos_blacklist is the precomputed ObjectSet as an Array; address is the argument. GD duplicates and adds with set semantics; the synchronized qualifier is not modeled.
+static func source_administration_blacklist_dos_state(dos_blacklist: Array, address: String) -> Dictionary:
+	var updated: Array = dos_blacklist.duplicate()
+	if not updated.has(address):
+		updated.append(address)
+	return {"dos_blacklist": updated}
+
+# Administration.unBlacklistDos(String) (N2684, Administration.java):
+#     public synchronized void unBlacklistDos(String address){
+#         dosBlacklist.remove(address);
+# Frame: dos_blacklist is the precomputed ObjectSet as an Array; address is the argument. GD duplicates and erases; the synchronized qualifier is not modeled.
+static func source_administration_un_blacklist_dos_state(dos_blacklist: Array, address: String) -> Dictionary:
+	var updated: Array = dos_blacklist.duplicate()
+	updated.erase(address)
+	return {"dos_blacklist": updated}
+
 # Administration queries (N2614, batch C8-27
 # SLOT-A4 -- Tier A). One select query over
 # the playerInfo map in Administration.java:
@@ -51,6 +70,24 @@ static func source_administration_get_subnet_bans_state(subnet_bans: Array) -> D
 # Seq or method reference is modeled in GD.
 static func source_administration_is_subnet_banned_state(any_subnet_prefix_matches: bool) -> Dictionary:
 	return {"is_subnet_banned": any_subnet_prefix_matches}
+
+# Administration.addChatFilter(ChatFilter) (N2684, Administration.java):
+#     public void addChatFilter(ChatFilter filter){
+#         chatFilters.add(filter);
+# Frame: chat_filters is the filter sequence as descriptors; filter is the descriptor. GD duplicates and appends; the filter is only registered, never invoked.
+static func source_administration_add_chat_filter_state(chat_filters: Array, filter: Variant) -> Dictionary:
+	var updated: Array = chat_filters.duplicate()
+	updated.append(filter)
+	return {"chat_filters": updated}
+
+# Administration.addActionFilter(ActionFilter) (N2684, Administration.java):
+#     public void addActionFilter(ActionFilter filter){
+#         actionFilters.add(filter);
+# Frame: action_filters is the filter sequence as descriptors; filter is the descriptor. GD duplicates and appends; the filter is only registered, never invoked.
+static func source_administration_add_action_filter_state(action_filters: Array, filter: Variant) -> Dictionary:
+	var updated: Array = action_filters.duplicate()
+	updated.append(filter)
+	return {"action_filters": updated}
 
 # Administration.getPlayerLimit() (Administration.java:190-192):
 #     public int getPlayerLimit(){

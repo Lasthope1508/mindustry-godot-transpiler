@@ -505,6 +505,14 @@ static func source_net_get_packet_id_state(packet_class_name: String, packet_to_
 static func source_net_new_packet_state(packet_id: int, packet_types: Array) -> Dictionary:
 	return {"packet": {"type": packet_types[packet_id & 0xff]}}
 
+# Net.setClientConnected() (N2684, Net.java):
+#     public void setClientConnected(){
+#         active = true;
+#         server = false;
+# Frame: Zero-param field setter: both fields are overwritten unconditionally, so the frame carries nothing and GD returns the fixed post-call state.
+static func source_net_set_client_connected_state() -> Dictionary:
+	return {"active": true, "server": false}
+
 # Net.getConnections() (N2671, Net.java:239-241):
 #     public Iterable<NetConnection> getConnections(){
 #         return (Iterable<NetConnection>)provider.getConnections();
@@ -516,6 +524,20 @@ static func source_net_new_packet_state(packet_id: int, packet_types: Array) -> 
 # active (390) in Java order.
 static func source_net_get_connections_state(connections: Array) -> Dictionary:
 	return {"connections": connections}
+
+# Net.getCurrentStream() (N2684, Net.java):
+#     public @Nullable StreamBuilder getCurrentStream(){
+#         return currentStream;
+# Frame: current_stream is the precomputed field descriptor; GD returns it as-is, preserving identity for Dictionary descriptors.
+static func source_net_get_current_stream_state(current_stream: Variant) -> Dictionary:
+	return {"current_stream": current_stream}
+
+# Net.setConnectFilter(ServerConnectFilter) (N2684, Net.java):
+#     public void setConnectFilter(@Nullable ServerConnectFilter filter){
+#         provider.setConnectFilter(filter);
+# Frame: One-line provider delegate: connect_filter is the filter descriptor; GD models the provider state as the returned descriptor. The filter is only registered, never invoked.
+static func source_net_set_connect_filter_state(connect_filter: Variant) -> Dictionary:
+	return {"connect_filter": connect_filter}
 
 # Net.getConnectFilter() (N2671, Net.java:375-377):
 #     public @Nullable ServerConnectFilter getConnectFilter(){

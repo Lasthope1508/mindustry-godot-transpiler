@@ -301414,6 +301414,639 @@
       },
       "runtime_proof": "/root/C08WavesGetProof",
       "rule": "Source-backed Waves.get() state from Waves.java."
+    },
+    "source_save_version_add_custom_chunk_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_add_custom_chunk_state",
+      "source_slice": "N2684",
+      "keys": {
+        "custom_chunks": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        customChunks.put(name, chunk);",
+          "rule": "The precomputed customChunks OrderedMap (SaveVersion.java:31) as a Dictionary of chunk descriptors by name.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_add_custom_chunk_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "    public static void addCustomChunk(String name, CustomChunk chunk){",
+          "rule": "The chunk name argument (SaveVersion.java:39).",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_add_custom_chunk_state"
+          ]
+        },
+        "chunk": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        customChunks.put(name, chunk);",
+          "rule": "The CustomChunk descriptor argument (SaveVersion.java:39); the live chunk is never carried into the frame.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_add_custom_chunk_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionAddCustomChunkProof",
+      "rule": "Source-backed SaveVersion.addCustomChunk(String, CustomChunk) state from SaveVersion.java."
+    },
+    "source_save_version_add_custom_chunk_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_add_custom_chunk_state",
+      "source_slice": "N2684",
+      "keys": {
+        "custom_chunks": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        customChunks.put(name, chunk);",
+          "rule": "The customChunks map after the put (SaveVersion.java:40): a fresh Dictionary, the input map unmutated.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_add_custom_chunk_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionAddCustomChunkProof",
+      "rule": "Source-backed SaveVersion.addCustomChunk(String, CustomChunk) state from SaveVersion.java."
+    },
+    "source_mods_get_mod_by_class_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_mod_by_class_state",
+      "source_slice": "N2684",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods.find(m -> m.main != null && m.main.getClass() == type);",
+          "rule": "The loaded mods as descriptor Dictionaries with name and main_class (the main instance class name, null when the mod has no main).",
+          "used_by": [
+            "SourceModsState.source_mods_get_mod_by_class_state"
+          ]
+        },
+        "mod_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public @Nullable LoadedMod getMod(Class<? extends Mod> type){",
+          "rule": "The queried Mod subclass descriptor (Mods.java:98); class_name is a GDScript keyword so the input is mod_type.",
+          "used_by": [
+            "SourceModsState.source_mods_get_mod_by_class_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetModByClassProof",
+      "rule": "Source-backed Mods.getMod(Class) state from Mods.java."
+    },
+    "source_mods_get_mod_by_class_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_mod_by_class_state",
+      "source_slice": "N2684",
+      "keys": {
+        "mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return mods.find(m -> m.main != null && m.main.getClass() == type);",
+          "rule": "The first matching mod name, or null when no loaded mod has that main class (Mods.java:99).",
+          "used_by": [
+            "SourceModsState.source_mods_get_mod_by_class_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetModByClassProof",
+      "rule": "Source-backed Mods.getMod(Class) state from Mods.java."
+    },
+    "source_mods_add_parse_listener_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_add_parse_listener_state",
+      "source_slice": "N2684",
+      "keys": {
+        "listeners": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        parser.listeners.add(hook);",
+          "rule": "The parser listener sequence as descriptors (Mods.java:986); listeners are only registered, never invoked.",
+          "used_by": [
+            "SourceModsState.source_mods_add_parse_listener_state"
+          ]
+        },
+        "hook": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public void addParseListener(ParseListener hook){",
+          "rule": "The ParseListener descriptor argument (Mods.java:985).",
+          "used_by": [
+            "SourceModsState.source_mods_add_parse_listener_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsAddParseListenerProof",
+      "rule": "Source-backed Mods.addParseListener(ParseListener) state from Mods.java."
+    },
+    "source_mods_add_parse_listener_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_add_parse_listener_state",
+      "source_slice": "N2684",
+      "keys": {
+        "listeners": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        parser.listeners.add(hook);",
+          "rule": "The sequence after the append: a fresh Array, the input sequence unmutated.",
+          "used_by": [
+            "SourceModsState.source_mods_add_parse_listener_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsAddParseListenerProof",
+      "rule": "Source-backed Mods.addParseListener(ParseListener) state from Mods.java."
+    },
+    "source_data_manager_get_missing_assets_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_missing_assets_state",
+      "source_slice": "N2684",
+      "keys": {
+        "ordered_external_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return orderedExternalAssets.select(d -> !d.isCached());",
+          "rule": "The ordered external assets as descriptor Dictionaries carrying name plus the three isCached predicate inputs (override_cache_file_present, string_hash_present, asset_cache_has_hash).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_missing_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetMissingAssetsProof",
+      "rule": "Source-backed DataManager.getMissingAssets() state from DataManager.java."
+    },
+    "source_data_manager_get_missing_assets_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_get_missing_assets_state",
+      "source_slice": "N2684",
+      "keys": {
+        "missing_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        return orderedExternalAssets.select(d -> !d.isCached());",
+          "rule": "The names of the external assets with no cache file, in order (DataManager.java:244).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_get_missing_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerGetMissingAssetsProof",
+      "rule": "Source-backed DataManager.getMissingAssets() state from DataManager.java."
+    },
+    "source_data_manager_clear_generated_images_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_clear_generated_images_state",
+      "source_slice": "N2684",
+      "keys": {
+        "type_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        getImages().removeAll(ImageAsset::isGenerated);",
+          "rule": "The image-type assets as descriptor Dictionaries carrying name and path; getImages() is the already-ported delegate over this list.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_clear_generated_images_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerClearGeneratedImagesProof",
+      "rule": "Source-backed DataManager.clearGeneratedImages() state from DataManager.java."
+    },
+    "source_data_manager_clear_generated_images_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_clear_generated_images_state",
+      "source_slice": "N2684",
+      "keys": {
+        "images": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        getImages().removeAll(ImageAsset::isGenerated);",
+          "rule": "The names of the images kept after removing the generated ones, in order (DataManager.java:282).",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_clear_generated_images_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerClearGeneratedImagesProof",
+      "rule": "Source-backed DataManager.clearGeneratedImages() state from DataManager.java."
+    },
+    "source_data_asset_cache_add_override_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_add_override_state",
+      "source_slice": "N2684",
+      "keys": {
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        hashToFile.put(hash, source);",
+          "rule": "The precomputed hashToFile ObjectMap as a Dictionary of file path descriptors by hash.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_add_override_state"
+          ]
+        },
+        "hash": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "    public synchronized void addOverride(String hash, Fi source){",
+          "rule": "The hash key argument (DataAssetCache.java:21).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_add_override_state"
+          ]
+        },
+        "source": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        hashToFile.put(hash, source);",
+          "rule": "The source Fi descriptor argument (DataAssetCache.java:21), as a path String or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_add_override_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheAddOverrideProof",
+      "rule": "Source-backed DataAssetCache.addOverride(String, Fi) state from DataAssetCache.java."
+    },
+    "source_data_asset_cache_add_override_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_add_override_state",
+      "source_slice": "N2684",
+      "keys": {
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        hashToFile.put(hash, source);",
+          "rule": "The hashToFile map after the put (DataAssetCache.java:22): a fresh Dictionary, the input map unmutated.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_add_override_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheAddOverrideProof",
+      "rule": "Source-backed DataAssetCache.addOverride(String, Fi) state from DataAssetCache.java."
+    },
+    "source_mod_class_loader_add_child_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_class_loader_add_child_state",
+      "source_slice": "N2684",
+      "keys": {
+        "children": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "        children.add(child);",
+          "rule": "The child class loader sequence as descriptors (ModClassLoader.java:19); loaders are only registered, never invoked.",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_add_child_state"
+          ]
+        },
+        "child": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "    public void addChild(ClassLoader child){",
+          "rule": "The child ClassLoader descriptor argument (ModClassLoader.java:18).",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_add_child_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModClassLoaderAddChildProof",
+      "rule": "Source-backed ModClassLoader.addChild(ClassLoader) state from ModClassLoader.java."
+    },
+    "source_mod_class_loader_add_child_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_class_loader_add_child_state",
+      "source_slice": "N2684",
+      "keys": {
+        "children": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "        children.add(child);",
+          "rule": "The sequence after the append: a fresh Array, the input sequence unmutated.",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_add_child_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModClassLoaderAddChildProof",
+      "rule": "Source-backed ModClassLoader.addChild(ClassLoader) state from ModClassLoader.java."
+    },
+    "source_net_set_client_connected_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_set_client_connected_state",
+      "source_slice": "N2684",
+      "keys": {
+        "active": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        active = true;",
+          "rule": "The active field after the call (Net.java:161): always true.",
+          "used_by": [
+            "SourceNetState.source_net_set_client_connected_state"
+          ]
+        },
+        "server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        server = false;",
+          "rule": "The server field after the call (Net.java:162): always false.",
+          "used_by": [
+            "SourceNetState.source_net_set_client_connected_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetSetClientConnectedProof",
+      "rule": "Source-backed Net.setClientConnected() state from Net.java."
+    },
+    "source_net_get_current_stream_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_get_current_stream_state",
+      "source_slice": "N2684",
+      "keys": {
+        "current_stream": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return currentStream;",
+          "rule": "The precomputed currentStream field descriptor (Net.java:264), null when no stream is in progress.",
+          "used_by": [
+            "SourceNetState.source_net_get_current_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetGetCurrentStreamProof",
+      "rule": "Source-backed Net.getCurrentStream() state from Net.java."
+    },
+    "source_net_get_current_stream_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_get_current_stream_state",
+      "source_slice": "N2684",
+      "keys": {
+        "current_stream": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return currentStream;",
+          "rule": "The current stream descriptor as-is (Net.java:264), null when unset.",
+          "used_by": [
+            "SourceNetState.source_net_get_current_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetGetCurrentStreamProof",
+      "rule": "Source-backed Net.getCurrentStream() state from Net.java."
+    },
+    "source_net_set_connect_filter_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_set_connect_filter_state",
+      "source_slice": "N2684",
+      "keys": {
+        "connect_filter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        provider.setConnectFilter(filter);",
+          "rule": "The ServerConnectFilter descriptor argument (Net.java:371), null to clear; the filter is only registered, never invoked.",
+          "used_by": [
+            "SourceNetState.source_net_set_connect_filter_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetSetConnectFilterProof",
+      "rule": "Source-backed Net.setConnectFilter(ServerConnectFilter) state from Net.java."
+    },
+    "source_net_set_connect_filter_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_set_connect_filter_state",
+      "source_slice": "N2684",
+      "keys": {
+        "connect_filter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        provider.setConnectFilter(filter);",
+          "rule": "The provider connect filter after the delegate call (Net.java:372): the argument as-is.",
+          "used_by": [
+            "SourceNetState.source_net_set_connect_filter_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetSetConnectFilterProof",
+      "rule": "Source-backed Net.setConnectFilter(ServerConnectFilter) state from Net.java."
+    },
+    "source_administration_blacklist_dos_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_blacklist_dos_state",
+      "source_slice": "N2684",
+      "keys": {
+        "dos_blacklist": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        dosBlacklist.add(address);",
+          "rule": "The precomputed dosBlacklist ObjectSet as an Array of addresses, no duplicates.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_blacklist_dos_state"
+          ]
+        },
+        "address": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public synchronized void blacklistDos(String address){",
+          "rule": "The address argument (Administration.java:95).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_blacklist_dos_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationBlacklistDosProof",
+      "rule": "Source-backed Administration.blacklistDos(String) state from Administration.java."
+    },
+    "source_administration_blacklist_dos_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_blacklist_dos_state",
+      "source_slice": "N2684",
+      "keys": {
+        "dos_blacklist": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        dosBlacklist.add(address);",
+          "rule": "The blacklist after the add (Administration.java:96): a fresh Array, the input unmutated.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_blacklist_dos_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationBlacklistDosProof",
+      "rule": "Source-backed Administration.blacklistDos(String) state from Administration.java."
+    },
+    "source_administration_un_blacklist_dos_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_un_blacklist_dos_state",
+      "source_slice": "N2684",
+      "keys": {
+        "dos_blacklist": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        dosBlacklist.remove(address);",
+          "rule": "The precomputed dosBlacklist ObjectSet as an Array of addresses, no duplicates.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_un_blacklist_dos_state"
+          ]
+        },
+        "address": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public synchronized void unBlacklistDos(String address){",
+          "rule": "The address argument (Administration.java:99).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_un_blacklist_dos_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationUnBlacklistDosProof",
+      "rule": "Source-backed Administration.unBlacklistDos(String) state from Administration.java."
+    },
+    "source_administration_un_blacklist_dos_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_un_blacklist_dos_state",
+      "source_slice": "N2684",
+      "keys": {
+        "dos_blacklist": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        dosBlacklist.remove(address);",
+          "rule": "The blacklist after the remove (Administration.java:100): a fresh Array, the input unmutated.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_un_blacklist_dos_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationUnBlacklistDosProof",
+      "rule": "Source-backed Administration.unBlacklistDos(String) state from Administration.java."
+    },
+    "source_administration_add_chat_filter_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_add_chat_filter_state",
+      "source_slice": "N2684",
+      "keys": {
+        "chat_filters": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        chatFilters.add(filter);",
+          "rule": "The chat filter sequence as descriptors (Administration.java:148); filters are only registered, never invoked.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_chat_filter_state"
+          ]
+        },
+        "filter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public void addChatFilter(ChatFilter filter){",
+          "rule": "The ChatFilter descriptor argument (Administration.java:147).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_chat_filter_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAddChatFilterProof",
+      "rule": "Source-backed Administration.addChatFilter(ChatFilter) state from Administration.java."
+    },
+    "source_administration_add_chat_filter_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_add_chat_filter_state",
+      "source_slice": "N2684",
+      "keys": {
+        "chat_filters": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        chatFilters.add(filter);",
+          "rule": "The sequence after the append: a fresh Array, the input sequence unmutated.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_chat_filter_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAddChatFilterProof",
+      "rule": "Source-backed Administration.addChatFilter(ChatFilter) state from Administration.java."
+    },
+    "source_administration_add_action_filter_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_add_action_filter_state",
+      "source_slice": "N2684",
+      "keys": {
+        "action_filters": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        actionFilters.add(filter);",
+          "rule": "The action filter sequence as descriptors (Administration.java:163); filters are only registered, never invoked.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_action_filter_state"
+          ]
+        },
+        "filter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public void addActionFilter(ActionFilter filter){",
+          "rule": "The ActionFilter descriptor argument (Administration.java:162).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_action_filter_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAddActionFilterProof",
+      "rule": "Source-backed Administration.addActionFilter(ActionFilter) state from Administration.java."
+    },
+    "source_administration_add_action_filter_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_add_action_filter_state",
+      "source_slice": "N2684",
+      "keys": {
+        "action_filters": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        actionFilters.add(filter);",
+          "rule": "The sequence after the append: a fresh Array, the input sequence unmutated.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_action_filter_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAddActionFilterProof",
+      "rule": "Source-backed Administration.addActionFilter(ActionFilter) state from Administration.java."
     }
   },
   "version": 1

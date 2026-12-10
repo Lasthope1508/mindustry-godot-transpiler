@@ -101,3 +101,12 @@ static func source_save_file_reader_custom_chunk_should_write_state() -> Diction
 # order.
 static func source_save_file_reader_custom_chunk_write_net_state() -> Dictionary:
 	return {"write_net": true}
+
+# SaveVersion.addCustomChunk(String, CustomChunk) (N2684, SaveVersion.java):
+#     public static void addCustomChunk(String name, CustomChunk chunk){
+#         customChunks.put(name, chunk);
+# Frame: custom_chunks is the precomputed static OrderedMap as a Dictionary of chunk descriptors; name and chunk are the arguments. GD duplicates the map and puts, so the input map is never mutated; an existing name is overwritten in place (OrderedMap.put).
+static func source_save_version_add_custom_chunk_state(custom_chunks: Dictionary, name: String, chunk: Variant) -> Dictionary:
+	var updated: Dictionary = custom_chunks.duplicate()
+	updated[name] = chunk
+	return {"custom_chunks": updated}
