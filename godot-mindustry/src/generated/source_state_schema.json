@@ -301126,6 +301126,236 @@
       },
       "runtime_proof": "/root/C08CoreItemObjectiveValidateProof",
       "rule": "Source-backed MapObjectives.CoreItemObjective.validate() state from MapObjectives.java."
+    },
+    "source_build_count_objective_validate_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_validate_state",
+      "source_slice": "N2682",
+      "keys": {
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public @Synthetic Block block = Blocks.conveyor;",
+          "rule": "The block field before validation (MapObjectives.java:426): the precomputed descriptor, or null after reading.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_validate_state"
+          ]
+        },
+        "conveyor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(block == null) block = Blocks.conveyor;",
+          "rule": "The Blocks.conveyor descriptor, handed in by the frame as the null default.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildCountObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.BuildCountObjective.validate() state from MapObjectives.java."
+    },
+    "source_build_count_objective_validate_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_validate_state",
+      "source_slice": "N2682",
+      "keys": {
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(block == null) block = Blocks.conveyor;",
+          "rule": "The block field after validation: conveyor when it was null, otherwise the descriptor kept as-is.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_build_count_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildCountObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.BuildCountObjective.validate() state from MapObjectives.java."
+    },
+    "source_unit_count_objective_validate_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_validate_state",
+      "source_slice": "N2682",
+      "keys": {
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public UnitType unit = UnitTypes.dagger;",
+          "rule": "The unit field before validation (MapObjectives.java:459): the precomputed descriptor, or null after reading.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_validate_state"
+          ]
+        },
+        "dagger": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(unit == null) unit = UnitTypes.dagger;",
+          "rule": "The UnitTypes.dagger descriptor, handed in by the frame as the null default.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitCountObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.UnitCountObjective.validate() state from MapObjectives.java."
+    },
+    "source_unit_count_objective_validate_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_validate_state",
+      "source_slice": "N2682",
+      "keys": {
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(unit == null) unit = UnitTypes.dagger;",
+          "rule": "The unit field after validation: dagger when it was null, otherwise the descriptor kept as-is.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_unit_count_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitCountObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.UnitCountObjective.validate() state from MapObjectives.java."
+    },
+    "source_timer_objective_reset_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_reset_state",
+      "source_slice": "N2682",
+      "keys": {
+        "countup": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        protected float countup;",
+          "rule": "The countup field before reset (MapObjectives.java:520): elapsed seconds accumulated by update().",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TimerObjectiveResetProof",
+      "rule": "Source-backed MapObjectives.TimerObjective.reset() state from MapObjectives.java."
+    },
+    "source_timer_objective_reset_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_reset_state",
+      "source_slice": "N2682",
+      "keys": {
+        "countup": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            countup = 0f;",
+          "rule": "The countup field after reset (MapObjectives.java:537): always positive zero.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_timer_objective_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TimerObjectiveResetProof",
+      "rule": "Source-backed MapObjectives.TimerObjective.reset() state from MapObjectives.java."
+    },
+    "source_destroy_block_objective_validate_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_validate_state",
+      "source_slice": "N2682",
+      "keys": {
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public @Synthetic Block block = Blocks.router;",
+          "rule": "The block field before validation (MapObjectives.java:591): the precomputed descriptor, or null after reading.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_validate_state"
+          ]
+        },
+        "router": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(block == null) block = Blocks.router;",
+          "rule": "The Blocks.router descriptor, handed in by the frame as the null default.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlockObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.DestroyBlockObjective.validate() state from MapObjectives.java."
+    },
+    "source_destroy_block_objective_validate_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_validate_state",
+      "source_slice": "N2682",
+      "keys": {
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(block == null) block = Blocks.router;",
+          "rule": "The block field after validation: router when it was null, otherwise the descriptor kept as-is.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlockObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.DestroyBlockObjective.validate() state from MapObjectives.java."
+    },
+    "source_destroy_blocks_objective_validate_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_validate_state",
+      "source_slice": "N2682",
+      "keys": {
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public @Synthetic Block block = Blocks.router;",
+          "rule": "The block field before validation (MapObjectives.java:626): the precomputed descriptor, or null after reading.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_validate_state"
+          ]
+        },
+        "router": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(block == null) block = Blocks.router;",
+          "rule": "The Blocks.router descriptor, handed in by the frame as the null default.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.validate() state from MapObjectives.java."
+    },
+    "source_destroy_blocks_objective_validate_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_validate_state",
+      "source_slice": "N2682",
+      "keys": {
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(block == null) block = Blocks.router;",
+          "rule": "The block field after validation: router when it was null, otherwise the descriptor kept as-is.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.DestroyBlocksObjective.validate() state from MapObjectives.java."
     }
   },
   "version": 1

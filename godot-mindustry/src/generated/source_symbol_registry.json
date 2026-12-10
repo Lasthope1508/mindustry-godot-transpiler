@@ -230730,6 +230730,230 @@
         "test_reference_graph_and_actual_c08_core_item_objective_validate"
       ],
       "runtime_proof": "/root/C08CoreItemObjectiveValidateProof"
+    },
+    "source_build_count_objective_validate_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_validate_state",
+      "godot_symbol": "source_build_count_objective_validate_input.block",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.BuildCountObjective.validate()",
+      "java_expr": "        public @Synthetic Block block = Blocks.conveyor;",
+      "rule": "The block field before validation (MapObjectives.java:426): the precomputed descriptor, or null after reading.",
+      "tests": [
+        "test_c08_build_count_objective_validate_registration",
+        "test_all_c08_build_count_objective_validate_input_evidence_is_exact",
+        "test_build_count_objective_validate_state",
+        "test_reference_graph_and_actual_c08_build_count_objective_validate"
+      ],
+      "runtime_proof": "/root/C08BuildCountObjectiveValidateProof"
+    },
+    "source_build_count_objective_validate_input.conveyor": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_validate_state",
+      "godot_symbol": "source_build_count_objective_validate_input.conveyor",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.BuildCountObjective.validate()",
+      "java_expr": "            if(block == null) block = Blocks.conveyor;",
+      "rule": "The Blocks.conveyor descriptor, handed in by the frame as the null default.",
+      "tests": [
+        "test_c08_build_count_objective_validate_registration",
+        "test_all_c08_build_count_objective_validate_input_evidence_is_exact",
+        "test_build_count_objective_validate_state",
+        "test_reference_graph_and_actual_c08_build_count_objective_validate"
+      ],
+      "runtime_proof": "/root/C08BuildCountObjectiveValidateProof"
+    },
+    "source_build_count_objective_validate_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_build_count_objective_validate_state",
+      "godot_symbol": "source_build_count_objective_validate_result.block",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.BuildCountObjective.validate()",
+      "java_expr": "            if(block == null) block = Blocks.conveyor;",
+      "rule": "The block field after validation: conveyor when it was null, otherwise the descriptor kept as-is.",
+      "tests": [
+        "test_c08_build_count_objective_validate_registration",
+        "test_all_c08_build_count_objective_validate_input_evidence_is_exact",
+        "test_build_count_objective_validate_state",
+        "test_reference_graph_and_actual_c08_build_count_objective_validate"
+      ],
+      "runtime_proof": "/root/C08BuildCountObjectiveValidateProof"
+    },
+    "source_unit_count_objective_validate_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_validate_state",
+      "godot_symbol": "source_unit_count_objective_validate_input.unit",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.UnitCountObjective.validate()",
+      "java_expr": "        public UnitType unit = UnitTypes.dagger;",
+      "rule": "The unit field before validation (MapObjectives.java:459): the precomputed descriptor, or null after reading.",
+      "tests": [
+        "test_c08_unit_count_objective_validate_registration",
+        "test_all_c08_unit_count_objective_validate_input_evidence_is_exact",
+        "test_unit_count_objective_validate_state",
+        "test_reference_graph_and_actual_c08_unit_count_objective_validate"
+      ],
+      "runtime_proof": "/root/C08UnitCountObjectiveValidateProof"
+    },
+    "source_unit_count_objective_validate_input.dagger": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_validate_state",
+      "godot_symbol": "source_unit_count_objective_validate_input.dagger",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.UnitCountObjective.validate()",
+      "java_expr": "            if(unit == null) unit = UnitTypes.dagger;",
+      "rule": "The UnitTypes.dagger descriptor, handed in by the frame as the null default.",
+      "tests": [
+        "test_c08_unit_count_objective_validate_registration",
+        "test_all_c08_unit_count_objective_validate_input_evidence_is_exact",
+        "test_unit_count_objective_validate_state",
+        "test_reference_graph_and_actual_c08_unit_count_objective_validate"
+      ],
+      "runtime_proof": "/root/C08UnitCountObjectiveValidateProof"
+    },
+    "source_unit_count_objective_validate_result.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_unit_count_objective_validate_state",
+      "godot_symbol": "source_unit_count_objective_validate_result.unit",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.UnitCountObjective.validate()",
+      "java_expr": "            if(unit == null) unit = UnitTypes.dagger;",
+      "rule": "The unit field after validation: dagger when it was null, otherwise the descriptor kept as-is.",
+      "tests": [
+        "test_c08_unit_count_objective_validate_registration",
+        "test_all_c08_unit_count_objective_validate_input_evidence_is_exact",
+        "test_unit_count_objective_validate_state",
+        "test_reference_graph_and_actual_c08_unit_count_objective_validate"
+      ],
+      "runtime_proof": "/root/C08UnitCountObjectiveValidateProof"
+    },
+    "source_timer_objective_reset_input.countup": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_reset_state",
+      "godot_symbol": "source_timer_objective_reset_input.countup",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.reset()",
+      "java_expr": "        protected float countup;",
+      "rule": "The countup field before reset (MapObjectives.java:520): elapsed seconds accumulated by update().",
+      "tests": [
+        "test_c08_timer_objective_reset_registration",
+        "test_all_c08_timer_objective_reset_input_evidence_is_exact",
+        "test_timer_objective_reset_state",
+        "test_reference_graph_and_actual_c08_timer_objective_reset"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveResetProof"
+    },
+    "source_timer_objective_reset_result.countup": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_timer_objective_reset_state",
+      "godot_symbol": "source_timer_objective_reset_result.countup",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TimerObjective.reset()",
+      "java_expr": "            countup = 0f;",
+      "rule": "The countup field after reset (MapObjectives.java:537): always positive zero.",
+      "tests": [
+        "test_c08_timer_objective_reset_registration",
+        "test_all_c08_timer_objective_reset_input_evidence_is_exact",
+        "test_timer_objective_reset_state",
+        "test_reference_graph_and_actual_c08_timer_objective_reset"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveResetProof"
+    },
+    "source_destroy_block_objective_validate_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_validate_state",
+      "godot_symbol": "source_destroy_block_objective_validate_input.block",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.validate()",
+      "java_expr": "        public @Synthetic Block block = Blocks.router;",
+      "rule": "The block field before validation (MapObjectives.java:591): the precomputed descriptor, or null after reading.",
+      "tests": [
+        "test_c08_destroy_block_objective_validate_registration",
+        "test_all_c08_destroy_block_objective_validate_input_evidence_is_exact",
+        "test_destroy_block_objective_validate_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_validate"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveValidateProof"
+    },
+    "source_destroy_block_objective_validate_input.router": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_validate_state",
+      "godot_symbol": "source_destroy_block_objective_validate_input.router",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.validate()",
+      "java_expr": "            if(block == null) block = Blocks.router;",
+      "rule": "The Blocks.router descriptor, handed in by the frame as the null default.",
+      "tests": [
+        "test_c08_destroy_block_objective_validate_registration",
+        "test_all_c08_destroy_block_objective_validate_input_evidence_is_exact",
+        "test_destroy_block_objective_validate_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_validate"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveValidateProof"
+    },
+    "source_destroy_block_objective_validate_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_block_objective_validate_state",
+      "godot_symbol": "source_destroy_block_objective_validate_result.block",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlockObjective.validate()",
+      "java_expr": "            if(block == null) block = Blocks.router;",
+      "rule": "The block field after validation: router when it was null, otherwise the descriptor kept as-is.",
+      "tests": [
+        "test_c08_destroy_block_objective_validate_registration",
+        "test_all_c08_destroy_block_objective_validate_input_evidence_is_exact",
+        "test_destroy_block_objective_validate_state",
+        "test_reference_graph_and_actual_c08_destroy_block_objective_validate"
+      ],
+      "runtime_proof": "/root/C08DestroyBlockObjectiveValidateProof"
+    },
+    "source_destroy_blocks_objective_validate_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_validate_state",
+      "godot_symbol": "source_destroy_blocks_objective_validate_input.block",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.validate()",
+      "java_expr": "        public @Synthetic Block block = Blocks.router;",
+      "rule": "The block field before validation (MapObjectives.java:626): the precomputed descriptor, or null after reading.",
+      "tests": [
+        "test_c08_destroy_blocks_objective_validate_registration",
+        "test_all_c08_destroy_blocks_objective_validate_input_evidence_is_exact",
+        "test_destroy_blocks_objective_validate_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_validate"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveValidateProof"
+    },
+    "source_destroy_blocks_objective_validate_input.router": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_validate_state",
+      "godot_symbol": "source_destroy_blocks_objective_validate_input.router",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.validate()",
+      "java_expr": "            if(block == null) block = Blocks.router;",
+      "rule": "The Blocks.router descriptor, handed in by the frame as the null default.",
+      "tests": [
+        "test_c08_destroy_blocks_objective_validate_registration",
+        "test_all_c08_destroy_blocks_objective_validate_input_evidence_is_exact",
+        "test_destroy_blocks_objective_validate_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_validate"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveValidateProof"
+    },
+    "source_destroy_blocks_objective_validate_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_destroy_blocks_objective_validate_state",
+      "godot_symbol": "source_destroy_blocks_objective_validate_result.block",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.DestroyBlocksObjective.validate()",
+      "java_expr": "            if(block == null) block = Blocks.router;",
+      "rule": "The block field after validation: router when it was null, otherwise the descriptor kept as-is.",
+      "tests": [
+        "test_c08_destroy_blocks_objective_validate_registration",
+        "test_all_c08_destroy_blocks_objective_validate_input_evidence_is_exact",
+        "test_destroy_blocks_objective_validate_state",
+        "test_reference_graph_and_actual_c08_destroy_blocks_objective_validate"
+      ],
+      "runtime_proof": "/root/C08DestroyBlocksObjectiveValidateProof"
     }
   },
   "version": 1

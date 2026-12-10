@@ -610,6 +610,47 @@ static func source_map_objectives_core_item_objective_validate_state(item: Varia
 	return {"item": copper if item == null else item}
 
 
+# MapObjectives.BuildCountObjective.validate() (MapObjectives.java:447-449):
+#     public void validate(){
+#         if(block == null) block = Blocks.conveyor;
+# Frame: block is the nullable descriptor; conveyor is the frame default.
+static func source_map_objectives_build_count_objective_validate_state(block: Variant, conveyor: Variant) -> Dictionary:
+	return {"block": conveyor if block == null else block}
+
+
+# MapObjectives.UnitCountObjective.validate() (MapObjectives.java:480-482):
+#     public void validate(){
+#         if(unit == null) unit = UnitTypes.dagger;
+# Frame: unit is the nullable descriptor; dagger is the frame default.
+static func source_map_objectives_unit_count_objective_validate_state(unit: Variant, dagger: Variant) -> Dictionary:
+	return {"unit": dagger if unit == null else unit}
+
+
+# MapObjectives.TimerObjective.reset() (MapObjectives.java:536-538):
+#     public void reset(){
+#         countup = 0f;
+# Frame: countup is the precomputed elapsed-seconds value; reset always
+# returns positive zero regardless of the input.
+static func source_map_objectives_timer_objective_reset_state(countup: float) -> Dictionary:
+	return {"countup": 0.0}
+
+
+# MapObjectives.DestroyBlockObjective.validate() (MapObjectives.java:613-615):
+#     public void validate(){
+#         if(block == null) block = Blocks.router;
+# Frame: block is the nullable descriptor; router is the frame default.
+static func source_map_objectives_destroy_block_objective_validate_state(block: Variant, router: Variant) -> Dictionary:
+	return {"block": router if block == null else block}
+
+
+# MapObjectives.DestroyBlocksObjective.validate() (MapObjectives.java:658-660):
+#     public void validate(){
+#         if(block == null) block = Blocks.router;
+# Frame: block is the nullable descriptor; router is the frame default.
+static func source_map_objectives_destroy_blocks_objective_validate_state(block: Variant, router: Variant) -> Dictionary:
+	return {"block": router if block == null else block}
+
+
 # MapObjectives.ObjectiveMarker.typeName() (MapObjectives.java:773-776):
 #     public String typeName(){
 #         String className = getClass().getSimpleName().replace("Marker", "");
