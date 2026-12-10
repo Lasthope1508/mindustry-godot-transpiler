@@ -135027,6 +135027,53 @@
         "TRAP (plane orientation): arc Plane.set(p1, p2, p3) computes normal = (p1-p2) x (p2-p3), d = -p1.normal (Plane.java:53-55, extensions/g3d); Godot Plane(p1, p2, p3) computes the same direction ((p2-p1) x (p3-p1) = (p2-p1) x (p3-p2)) -- and Plane.project is invariant to a normal sign flip anyway, since d flips with it.",
         "Mirror (single-method): the N2663 java_source contains \"/type/\" (Sector.java), so the contract keyed by the single godot_owner mirrors into source_modules/type_api_contracts.json and the N2663 ledger entry mirrors into source_modules/type_slices.json (the N2656 precedent); the merged contract is created by /tmp/merge_n2663.py (for one method the merged key IS the single owner). The GD return is a Dictionary {radius, center, top, right, rotation} whose keys match the SectorRect constructor/fields (radius, center, top, right, rotation -- Sector.java:285-288); the N2653 validator rule (return_type Dictionary/void only) applies."
       ]
+    },
+    "N2664": {
+      "status": "done",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_class": "mindustry.mod.DataAssetCache",
+      "java_method": "DataAssetCache.get(byte[]); DataAssetCache.encodeHash(byte[])",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_get_array_state; SourceDataAssetState.source_data_asset_cache_encode_hash_state",
+      "exact_exprs": [
+        "    public @Nullable Fi get(byte[] shaHash){",
+        "        return get(encodeHash(shaHash));",
+        "public class DataAssetCache{",
+        "    public static String encodeHash(byte[] data){",
+        "        if(data.length != 32) throw new IllegalArgumentException(\"Data must be exactly 32 bytes (length: \" + data.length + \")\");",
+        "        return new String(out);"
+      ],
+      "source_symbols": [
+        "source_data_asset_cache_get_array_state_input.sha_hash_bytes",
+        "source_data_asset_cache_get_array_state_input.file_by_hash",
+        "source_data_asset_cache_get_array_state_result.file",
+        "source_data_asset_cache_get_array_state_result.error",
+        "source_data_asset_cache_encode_hash_state_input.data",
+        "source_data_asset_cache_encode_hash_state_result.hash",
+        "source_data_asset_cache_encode_hash_state_result.error"
+      ],
+      "tests": [
+        "test_c08_data_asset_cache_get_array_registration",
+        "test_all_c08_data_asset_cache_get_array_input_evidence_is_exact",
+        "test_data_asset_cache_get_array_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_get_array",
+        "test_c08_data_asset_cache_encode_hash_registration",
+        "test_all_c08_data_asset_cache_encode_hash_input_evidence_is_exact",
+        "test_data_asset_cache_encode_hash_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_encode_hash"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheGetArrayProof; /root/C08DataAssetCacheEncodeHashProof",
+      "deferred_exprs": [
+        "DataAssetCache.get(byte[]) Windows Godot proof -- debt in GOAL.md section 5: the N2664 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "DataAssetCache.get(byte[]) is CLEAN, verified by the main thread (2026-12-10, HEAD f2db7130): java_method 0-hit (overload-aware, `(` terminator so the N2651 get(String) hit does not false-positive), the decl+return pair 0-hit in ledger exact_exprs, the registry has 0 `source_data_asset_cache_get_array_state` symbols before this slice, and the GD symbol is 0-hit. No twin-register needed.",
+        "Frame (C8-31 SLOT-C4): GD receives `sha_hash_bytes` (Array of ints 0-255) and `file_by_hash` (Dictionary hash -> path) precomputed; GD calls this slice's own encodeHash and then the N2651 get(String) GD function, and passes the encodeHash error through with a null file (DataAssetCache.java:47-49). The byte[] overload has its own _array-suffixed symbol (the N2654 precedent); it does NOT reuse source_data_asset_cache_get_state.",
+        "Bundled-slice note: this script registers ONLY DataAssetCache.get(byte[]). The other method of the bundle (encodeHash) has its own register script and merges into the SAME N2664 ledger entry (combined java_method / godot_owner / runtime_proof joined with \"; \", the N1800/N2585 precedent); the merge is idempotent and order preserving, so the scripts run in bundle order and any single run leaves the entry coherent.",
+        "NOT DataAssetCache.get(String) (DataAssetCache.java:42-45, N2651): a different overload, already ported, owning source_data_asset_cache_get_state. This slice is the byte[] overload only.",
+        "DataAssetCache.encodeHash(byte[]) Windows Godot proof -- debt in GOAL.md section 5: the N2664 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "DataAssetCache.encodeHash(byte[]) is CLEAN, verified by the main thread (2026-12-10, HEAD f2db7130): java_method 0-hit (whitespace-normalized), only the CALL line sits in N2645's exact_exprs (evidence-only, inside ContentAsset.hashData -- the encodeHash body itself is 0-hit), the registry has 0 `source_data_asset_cache_encode_hash_state` symbols before this slice, and the GD symbol is 0-hit. No twin-register needed.",
+        "Frame (C8-31 SLOT-C4): GD receives `data` (Array of 32 ints 0-255) precomputed and implements the base32-without-padding algorithm itself; the 40-bit accumulator is non-negative so GD >> equals Java >>>. A wrong-length array is the Java throw, modeled as the error envelope carrying the Java message verbatim (DataAssetCache.java:53). This DUPLICATES the algorithm N2645 inlined in hashData; it does NOT refactor N2645.",
+        "Bundled-slice note: this script registers ONLY DataAssetCache.encodeHash(byte[]). The other method of the bundle (get(byte[])) has its own register script and merges into the SAME N2664 ledger entry (combined java_method / godot_owner / runtime_proof joined with \"; \", the N1800/N2585 precedent); the merge is idempotent and order preserving, so the scripts run in bundle order and any single run leaves the entry coherent.",
+        "Reference vectors (cross-checked 2026-12-10 against an independent Python implementation of the same Java algorithm, which also reproduces both N2645 pinned vectors for sha256(\"hello\") and sha256(\"\")): 32 zero bytes -> 52x \"A\"; bytes 0..31 -> \"AAAQEAYEAUDAOCAJBIFQYDIOB4IBCEQTCQKRMFYYDENBWHA5DYPQ\"; 32x 0xFF -> 51x \"7\" + \"Q\"."
+      ]
     }
   },
   "version": 1

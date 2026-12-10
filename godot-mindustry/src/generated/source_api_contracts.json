@@ -104640,6 +104640,63 @@
       ],
       "runtime_proof": "/root/C08SectorMakeRectProof",
       "rule": "Source-backed Sector.makeRect() state from Sector.java (N2663 single-method mirror)."
+    },
+    "SourceDataAssetState.source_data_asset_cache_get_array_state": {
+      "status": "active",
+      "source_slice": "N2664",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "source_method": "DataAssetCache.get(byte[])",
+      "params": [
+        {
+          "name": "sha_hash_bytes",
+          "type": "Array",
+          "schema": "source_data_asset_cache_get_array_state_input.sha_hash_bytes"
+        },
+        {
+          "name": "file_by_hash",
+          "type": "Dictionary",
+          "schema": "source_data_asset_cache_get_array_state_input.file_by_hash"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "error"
+      ],
+      "tests": [
+        "test_c08_data_asset_cache_get_array_registration",
+        "test_all_c08_data_asset_cache_get_array_input_evidence_is_exact",
+        "test_data_asset_cache_get_array_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_get_array"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheGetArrayProof",
+      "rule": "Source-backed DataAssetCache.get(byte[]) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "SourceDataAssetState.source_data_asset_cache_encode_hash_state": {
+      "status": "active",
+      "source_slice": "N2664",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "source_method": "DataAssetCache.encodeHash(byte[])",
+      "params": [
+        {
+          "name": "data",
+          "type": "Array",
+          "schema": "source_data_asset_cache_encode_hash_state_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "hash",
+        "error"
+      ],
+      "tests": [
+        "test_c08_data_asset_cache_encode_hash_registration",
+        "test_all_c08_data_asset_cache_encode_hash_input_evidence_is_exact",
+        "test_data_asset_cache_encode_hash_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_encode_hash"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheEncodeHashProof",
+      "rule": "Source-backed DataAssetCache.encodeHash(byte[]) state from core/src/mindustry/mod/DataAssetCache.java."
     }
   },
   "policy": {
