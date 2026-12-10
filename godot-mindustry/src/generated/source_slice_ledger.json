@@ -134981,6 +134981,52 @@
         "Bundled-slice note: this script registers ONLY UnitType.getRequirements(UnitType[], float[]). The other method of the N2662 bundle has its own register script and merges into the SAME N2662 ledger entry (combined java_method / godot_owner / runtime_proof joined with \"; \", the N1800/N2585 precedent); the merge is idempotent and order preserving, so the scripts run in bundle order and any single run leaves the entry coherent.",
         "Mirror (bundle-level): the N2662 java_source contains \"/type/\" (UnitType.java), so the merged contract keyed by the \"; \"-joined godot_owner mirrors into source_modules/type_api_contracts.json and the N2662 ledger entry mirrors into source_modules/type_slices.json (the N2656 precedent). ORDER NOTE (ItemSeq.toArray, ItemSeq.java:58-71): see the getTotalRequirements deferred entry -- the assembler accumulation also preserves first-seen (add) order and skips zero totals, because the GD frame carries no item-id table."
       ]
+    },
+    "N2663": {
+      "status": "done",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_class": "mindustry.type.Sector",
+      "java_method": "Sector.makeRect()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "exact_exprs": [
+        "    protected SectorRect makeRect(){",
+        "        Vec3[] corners = new Vec3[tile.corners.length];",
+        "            corners[i] = tile.corners[i].v.cpy().setLength(planet.radius);",
+        "        Vec3 center = Tmp.v33.scl(1f / corners.length).cpy();",
+        "        float radius = Tmp.v33.dst(corners[0]) * 0.98f;",
+        "        plane.set(corners[0], corners[2], corners[4]);",
+        "        Vec3 planeTop = plane.project(center.cpy().add(0f, 1f, 0f)).sub(center).setLength(radius);",
+        "        Vec3 planeRight = plane.project(center.cpy().rotate(Vec3.Y, -4f)).sub(center).setLength(radius);",
+        "        Vec3 first = corners[1].cpy().sub(center); //first vector relative to center",
+        "        float angle = first.angle(planeTop);",
+        "        return new SectorRect(radius, center, planeTop, planeRight, angle);",
+        "    public static class SectorRect{"
+      ],
+      "source_symbols": [
+        "source_sector_make_rect_state_input.corners",
+        "source_sector_make_rect_state_input.planet_radius",
+        "source_sector_make_rect_state_result.radius",
+        "source_sector_make_rect_state_result.center",
+        "source_sector_make_rect_state_result.top",
+        "source_sector_make_rect_state_result.right",
+        "source_sector_make_rect_state_result.rotation"
+      ],
+      "tests": [
+        "test_c08_sector_make_rect_registration",
+        "test_all_c08_sector_make_rect_input_evidence_is_exact",
+        "test_sector_make_rect_state",
+        "test_reference_graph_and_actual_c08_sector_make_rect"
+      ],
+      "runtime_proof": "/root/C08SectorMakeRectProof",
+      "deferred_exprs": [
+        "Sector.makeRect() Windows Godot proof -- debt in GOAL.md section 5: the N2663 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Sector.makeRect() is CLEAN, verified by the main thread (2026-12-10, HEAD 80d880d7): java_method 0-hit (whitespace-normalized, \"(\" terminator), the decl+return pair is 0-hit in ledger exact_exprs, the registry has no sibling symbol and the GD symbol is 0-hit. No twin-register needed.",
+        "Frame (C8-31 SLOT-C3): the frame supplies the precomputed tile corners (tile.corners[i].v, unit direction vectors, Sector.java:256-258) + the planet radius (planet.radius, Sector.java:257); GD scales each corner to the radius (Vec3.setLength) and does the Vec3/plane math itself. The live Sector, Ptile and Planet are never carried into the frame.",
+        "TRAP (degrees, not radians): arc Vec3.rotate(Vec3.Y, -4f) takes DEGREES (Vec3.java:437-440) and arc Vec3.angle returns DEGREES (Vec3.java:363-365, angleRad * Mathf.radDeg), while GDScript Vector3.rotated and Vector3.angle_to take/return RADIANS -- the GD port converts with deg_to_rad(-4.0) and rad_to_deg(...) (N2608 precedent).",
+        "TRAP (setLength on a zero vector): arc Vec3.setLength2 leaves a zero-length vector unchanged (Vec3.java:602-605); GD normalized() * radius on a zero vector is also the zero vector, so both sides agree. A tile whose corners are exactly coplanar with center+(0,1,0) projecting onto the center would make planeTop the zero vector (and the Java angle NaN via acos); real Ptile corners lie on the sphere, so this never occurs in practice -- the proof uses tilted inputs whose pre-setLength vectors are 0.09-0.43 long.",
+        "TRAP (plane orientation): arc Plane.set(p1, p2, p3) computes normal = (p1-p2) x (p2-p3), d = -p1.normal (Plane.java:53-55, extensions/g3d); Godot Plane(p1, p2, p3) computes the same direction ((p2-p1) x (p3-p1) = (p2-p1) x (p3-p2)) -- and Plane.project is invariant to a normal sign flip anyway, since d flips with it.",
+        "Mirror (single-method): the N2663 java_source contains \"/type/\" (Sector.java), so the contract keyed by the single godot_owner mirrors into source_modules/type_api_contracts.json and the N2663 ledger entry mirrors into source_modules/type_slices.json (the N2656 precedent); the merged contract is created by /tmp/merge_n2663.py (for one method the merged key IS the single owner). The GD return is a Dictionary {radius, center, top, right, rotation} whose keys match the SectorRect constructor/fields (radius, center, top, right, rotation -- Sector.java:285-288); the N2653 validator rule (return_type Dictionary/void only) applies."
+      ]
     }
   },
   "version": 1

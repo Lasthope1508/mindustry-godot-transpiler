@@ -295053,6 +295053,94 @@
       },
       "runtime_proof": "/root/C08UnitTypeGetRequirementsProof",
       "rule": "Source-backed UnitType.getRequirements(UnitType[], float[]) state from UnitType.java."
+    },
+    "source_sector_make_rect_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "source_slice": "N2663",
+      "keys": {
+        "corners": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        Vec3[] corners = new Vec3[tile.corners.length];",
+          "rule": "The tile corners (Sector.java:256-258, `tile.corners[i].v`): an Array of precomputed unit direction Vector3s, one per tile corner (6 for a hex tile, 5 for a pentagon); GD scales each to planet_radius (Vec3.setLength, Sector.java:257).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        },
+        "planet_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            corners[i] = tile.corners[i].v.cpy().setLength(planet.radius);",
+          "rule": "The planet radius (Sector.java:257, `planet.radius`): the length each corner is scaled to.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorMakeRectProof",
+      "rule": "Source-backed Sector.makeRect() state from Sector.java."
+    },
+    "source_sector_make_rect_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "source_slice": "N2663",
+      "keys": {
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        float radius = Tmp.v33.dst(corners[0]) * 0.98f;",
+          "rule": "The rect radius (Sector.java:268): center.dst(corners[0]) * 0.98f.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        },
+        "center": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        Vec3 center = Tmp.v33.scl(1f / corners.length).cpy();",
+          "rule": "The rect center (Sector.java:266): the mean of the scaled corners.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        },
+        "top": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        Vec3 planeTop = plane.project(center.cpy().add(0f, 1f, 0f)).sub(center).setLength(radius);",
+          "rule": "The rect top vector (Sector.java:274): center+(0,1,0) projected onto the tile plane, minus center, scaled to radius.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        },
+        "right": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        Vec3 planeRight = plane.project(center.cpy().rotate(Vec3.Y, -4f)).sub(center).setLength(radius);",
+          "rule": "The rect right vector (Sector.java:275): center rotated -4 degrees about Y, projected onto the tile plane, minus center, scaled to radius.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        float angle = first.angle(planeTop);",
+          "rule": "The rect rotation in DEGREES (Sector.java:279, `first.angle(planeTop)`; Vec3.angle returns degrees): the angle from corners[1]-center to planeTop. Stored under the SectorRect field name `rotation` (Sector.java:287).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorMakeRectProof",
+      "rule": "Source-backed Sector.makeRect() state from Sector.java."
     }
   },
   "version": 1

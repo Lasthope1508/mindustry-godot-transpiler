@@ -4455,6 +4455,41 @@
       "rule": "Source-backed Sector.iconChar()/Planet.addParentOffset(Vec3)/Planet.getWorldPosition(Vec3)/Planet.intersect(Ray, float)/PlanetGenerator.getLockedText(Sector, StringBuilder)/SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder) state from Sector.java, Planet.java, PlanetGenerator.java and SerpuloPlanetGenerator.java (N2657 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_sector_make_rect_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "status": "active",
+      "source_slice": "N2663",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.makeRect()",
+      "params": [
+        {
+          "name": "corners",
+          "type": "Array",
+          "schema": "source_sector_make_rect_state_input.corners"
+        },
+        {
+          "name": "planet_radius",
+          "type": "float",
+          "schema": "source_sector_make_rect_state_input.planet_radius"
+        }
+      ],
+      "return_keys": [
+        "radius",
+        "center",
+        "top",
+        "right",
+        "rotation"
+      ],
+      "tests": [
+        "test_c08_sector_make_rect_registration",
+        "test_all_c08_sector_make_rect_input_evidence_is_exact",
+        "test_sector_make_rect_state",
+        "test_reference_graph_and_actual_c08_sector_make_rect"
+      ],
+      "runtime_proof": "/root/C08SectorMakeRectProof",
+      "rule": "Source-backed Sector.makeRect() state from Sector.java (N2663 single-method mirror).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_sector_name_state; SourceContentRegistryRuntimeState.source_planet_get_last_sector_state; SourceWorldState.source_world_get_quad_bounds_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state; SourceModsState.source_mod_meta_get_min_major_state; SourceModsState.source_mod_listing_to_string_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_name_state; SourceContentRegistryRuntimeState.source_planet_get_last_sector_state; SourceWorldState.source_world_get_quad_bounds_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state; SourceModsState.source_mod_meta_get_min_major_state; SourceModsState.source_mod_listing_to_string_state",
       "status": "active",

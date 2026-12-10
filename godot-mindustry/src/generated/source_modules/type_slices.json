@@ -1730,6 +1730,29 @@
       ],
       "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof; /root/C08UnitTypeGetRequirementsProof"
     },
+    "N2663": {
+      "canonical_ledger": "source_slice_ledger.N2663",
+      "status": "done",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.makeRect()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "source_symbols": [
+        "source_sector_make_rect_state_input.corners",
+        "source_sector_make_rect_state_input.planet_radius",
+        "source_sector_make_rect_state_result.radius",
+        "source_sector_make_rect_state_result.center",
+        "source_sector_make_rect_state_result.top",
+        "source_sector_make_rect_state_result.right",
+        "source_sector_make_rect_state_result.rotation"
+      ],
+      "tests": [
+        "test_c08_sector_make_rect_registration",
+        "test_all_c08_sector_make_rect_input_evidence_is_exact",
+        "test_sector_make_rect_state",
+        "test_reference_graph_and_actual_c08_sector_make_rect"
+      ],
+      "runtime_proof": "/root/C08SectorMakeRectProof"
+    },
     "N779": {
       "canonical_ledger": "source_slice_ledger.N779",
       "status": "done",

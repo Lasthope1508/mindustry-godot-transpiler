@@ -104606,6 +104606,40 @@
       ],
       "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof; /root/C08UnitTypeGetRequirementsProof",
       "rule": "Source-backed UnitType.getTotalRequirements()/UnitType.getRequirements(UnitType[], float[]) state from UnitType.java (N2662 bundled)."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_make_rect_state": {
+      "status": "active",
+      "source_slice": "N2663",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.makeRect()",
+      "params": [
+        {
+          "name": "corners",
+          "type": "Array",
+          "schema": "source_sector_make_rect_state_input.corners"
+        },
+        {
+          "name": "planet_radius",
+          "type": "float",
+          "schema": "source_sector_make_rect_state_input.planet_radius"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "radius",
+        "center",
+        "top",
+        "right",
+        "rotation"
+      ],
+      "tests": [
+        "test_c08_sector_make_rect_registration",
+        "test_all_c08_sector_make_rect_input_evidence_is_exact",
+        "test_sector_make_rect_state",
+        "test_reference_graph_and_actual_c08_sector_make_rect"
+      ],
+      "runtime_proof": "/root/C08SectorMakeRectProof",
+      "rule": "Source-backed Sector.makeRect() state from Sector.java (N2663 single-method mirror)."
     }
   },
   "policy": {

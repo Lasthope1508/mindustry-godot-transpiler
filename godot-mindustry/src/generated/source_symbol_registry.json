@@ -223418,6 +223418,118 @@
         "test_reference_graph_and_actual_c08_unit_type_get_requirements"
       ],
       "runtime_proof": "/root/C08UnitTypeGetRequirementsProof"
+    },
+    "source_sector_make_rect_state_input.corners": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "godot_symbol": "source_sector_make_rect_state_input.corners",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.makeRect()",
+      "java_expr": "        Vec3[] corners = new Vec3[tile.corners.length];",
+      "rule": "The tile corners (Sector.java:256-258, `tile.corners[i].v`): an Array of precomputed unit direction Vector3s, one per tile corner (6 for a hex tile, 5 for a pentagon); GD scales each to planet_radius (Vec3.setLength, Sector.java:257).",
+      "tests": [
+        "test_c08_sector_make_rect_registration",
+        "test_all_c08_sector_make_rect_input_evidence_is_exact",
+        "test_sector_make_rect_state",
+        "test_reference_graph_and_actual_c08_sector_make_rect"
+      ],
+      "runtime_proof": "/root/C08SectorMakeRectProof"
+    },
+    "source_sector_make_rect_state_input.planet_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "godot_symbol": "source_sector_make_rect_state_input.planet_radius",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.makeRect()",
+      "java_expr": "            corners[i] = tile.corners[i].v.cpy().setLength(planet.radius);",
+      "rule": "The planet radius (Sector.java:257, `planet.radius`): the length each corner is scaled to.",
+      "tests": [
+        "test_c08_sector_make_rect_registration",
+        "test_all_c08_sector_make_rect_input_evidence_is_exact",
+        "test_sector_make_rect_state",
+        "test_reference_graph_and_actual_c08_sector_make_rect"
+      ],
+      "runtime_proof": "/root/C08SectorMakeRectProof"
+    },
+    "source_sector_make_rect_state_result.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "godot_symbol": "source_sector_make_rect_state_result.radius",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.makeRect()",
+      "java_expr": "        float radius = Tmp.v33.dst(corners[0]) * 0.98f;",
+      "rule": "The rect radius (Sector.java:268): center.dst(corners[0]) * 0.98f.",
+      "tests": [
+        "test_c08_sector_make_rect_registration",
+        "test_all_c08_sector_make_rect_input_evidence_is_exact",
+        "test_sector_make_rect_state",
+        "test_reference_graph_and_actual_c08_sector_make_rect"
+      ],
+      "runtime_proof": "/root/C08SectorMakeRectProof"
+    },
+    "source_sector_make_rect_state_result.center": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "godot_symbol": "source_sector_make_rect_state_result.center",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.makeRect()",
+      "java_expr": "        Vec3 center = Tmp.v33.scl(1f / corners.length).cpy();",
+      "rule": "The rect center (Sector.java:266): the mean of the scaled corners.",
+      "tests": [
+        "test_c08_sector_make_rect_registration",
+        "test_all_c08_sector_make_rect_input_evidence_is_exact",
+        "test_sector_make_rect_state",
+        "test_reference_graph_and_actual_c08_sector_make_rect"
+      ],
+      "runtime_proof": "/root/C08SectorMakeRectProof"
+    },
+    "source_sector_make_rect_state_result.top": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "godot_symbol": "source_sector_make_rect_state_result.top",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.makeRect()",
+      "java_expr": "        Vec3 planeTop = plane.project(center.cpy().add(0f, 1f, 0f)).sub(center).setLength(radius);",
+      "rule": "The rect top vector (Sector.java:274): center+(0,1,0) projected onto the tile plane, minus center, scaled to radius.",
+      "tests": [
+        "test_c08_sector_make_rect_registration",
+        "test_all_c08_sector_make_rect_input_evidence_is_exact",
+        "test_sector_make_rect_state",
+        "test_reference_graph_and_actual_c08_sector_make_rect"
+      ],
+      "runtime_proof": "/root/C08SectorMakeRectProof"
+    },
+    "source_sector_make_rect_state_result.right": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "godot_symbol": "source_sector_make_rect_state_result.right",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.makeRect()",
+      "java_expr": "        Vec3 planeRight = plane.project(center.cpy().rotate(Vec3.Y, -4f)).sub(center).setLength(radius);",
+      "rule": "The rect right vector (Sector.java:275): center rotated -4 degrees about Y, projected onto the tile plane, minus center, scaled to radius.",
+      "tests": [
+        "test_c08_sector_make_rect_registration",
+        "test_all_c08_sector_make_rect_input_evidence_is_exact",
+        "test_sector_make_rect_state",
+        "test_reference_graph_and_actual_c08_sector_make_rect"
+      ],
+      "runtime_proof": "/root/C08SectorMakeRectProof"
+    },
+    "source_sector_make_rect_state_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "godot_symbol": "source_sector_make_rect_state_result.rotation",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.makeRect()",
+      "java_expr": "        float angle = first.angle(planeTop);",
+      "rule": "The rect rotation in DEGREES (Sector.java:279, `first.angle(planeTop)`; Vec3.angle returns degrees): the angle from corners[1]-center to planeTop. Stored under the SectorRect field name `rotation` (Sector.java:287).",
+      "tests": [
+        "test_c08_sector_make_rect_registration",
+        "test_all_c08_sector_make_rect_input_evidence_is_exact",
+        "test_sector_make_rect_state",
+        "test_reference_graph_and_actual_c08_sector_make_rect"
+      ],
+      "runtime_proof": "/root/C08SectorMakeRectProof"
     }
   },
   "version": 1
