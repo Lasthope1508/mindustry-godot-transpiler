@@ -105585,6 +105585,412 @@
       ],
       "runtime_proof": "/root/C08NetServerCheckColorProof",
       "rule": "Source-backed NetServer.checkColor(String) state from NetServer.java."
+    },
+    "SourceGenerateFilterState.source_clear_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2670",
+      "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+      "source_method": "ClearFilter.apply(GenerateInput)",
+      "params": [
+        {
+          "name": "in_block",
+          "type": "String",
+          "schema": "source_clear_filter_apply_state_input.in_block"
+        },
+        {
+          "name": "in_floor",
+          "type": "String",
+          "schema": "source_clear_filter_apply_state_input.in_floor"
+        },
+        {
+          "name": "in_overlay",
+          "type": "String",
+          "schema": "source_clear_filter_apply_state_input.in_overlay"
+        },
+        {
+          "name": "target",
+          "type": "String",
+          "schema": "source_clear_filter_apply_state_input.target"
+        },
+        {
+          "name": "replace",
+          "type": "String",
+          "schema": "source_clear_filter_apply_state_input.replace"
+        },
+        {
+          "name": "ignore",
+          "type": "String",
+          "schema": "source_clear_filter_apply_state_input.ignore"
+        },
+        {
+          "name": "target_is_overlay",
+          "type": "bool",
+          "schema": "source_clear_filter_apply_state_input.target_is_overlay"
+        },
+        {
+          "name": "replace_is_overlay",
+          "type": "bool",
+          "schema": "source_clear_filter_apply_state_input.replace_is_overlay"
+        },
+        {
+          "name": "replace_is_floor",
+          "type": "bool",
+          "schema": "source_clear_filter_apply_state_input.replace_is_floor"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "floor",
+        "overlay"
+      ],
+      "tests": [
+        "test_c08_clear_filter_apply_registration",
+        "test_all_c08_clear_filter_apply_input_evidence_is_exact",
+        "test_clear_filter_apply_state",
+        "test_reference_graph_and_actual_c08_clear_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ClearFilterApplyProof",
+      "rule": "Source-backed ClearFilter.apply(GenerateInput) state from ClearFilter.java."
+    },
+    "SourceGenerateFilterState.source_blend_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2670",
+      "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+      "source_method": "BlendFilter.apply(GenerateInput)",
+      "params": [
+        {
+          "name": "in_block",
+          "type": "String",
+          "schema": "source_blend_filter_apply_state_input.in_block"
+        },
+        {
+          "name": "in_floor",
+          "type": "String",
+          "schema": "source_blend_filter_apply_state_input.in_floor"
+        },
+        {
+          "name": "in_overlay",
+          "type": "String",
+          "schema": "source_blend_filter_apply_state_input.in_overlay"
+        },
+        {
+          "name": "block",
+          "type": "String",
+          "schema": "source_blend_filter_apply_state_input.block"
+        },
+        {
+          "name": "floor",
+          "type": "String",
+          "schema": "source_blend_filter_apply_state_input.floor"
+        },
+        {
+          "name": "ignore",
+          "type": "String",
+          "schema": "source_blend_filter_apply_state_input.ignore"
+        },
+        {
+          "name": "floor_is_floor",
+          "type": "bool",
+          "schema": "source_blend_filter_apply_state_input.floor_is_floor"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_blend_filter_apply_state_input.radius"
+        },
+        {
+          "name": "in_x",
+          "type": "int",
+          "schema": "source_blend_filter_apply_state_input.in_x"
+        },
+        {
+          "name": "in_y",
+          "type": "int",
+          "schema": "source_blend_filter_apply_state_input.in_y"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_blend_filter_apply_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_blend_filter_apply_state_input.height"
+        },
+        {
+          "name": "neighborhood",
+          "type": "Dictionary",
+          "schema": "source_blend_filter_apply_state_input.neighborhood"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "floor",
+        "overlay"
+      ],
+      "tests": [
+        "test_c08_blend_filter_apply_registration",
+        "test_all_c08_blend_filter_apply_input_evidence_is_exact",
+        "test_blend_filter_apply_state",
+        "test_reference_graph_and_actual_c08_blend_filter_apply"
+      ],
+      "runtime_proof": "/root/C08BlendFilterApplyProof",
+      "rule": "Source-backed BlendFilter.apply(GenerateInput) state from BlendFilter.java."
+    },
+    "SourceGenerateFilterState.source_median_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2670",
+      "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+      "source_method": "MedianFilter.apply(GenerateInput)",
+      "params": [
+        {
+          "name": "in_block",
+          "type": "String",
+          "schema": "source_median_filter_apply_state_input.in_block"
+        },
+        {
+          "name": "in_block_synthetic",
+          "type": "bool",
+          "schema": "source_median_filter_apply_state_input.in_block_synthetic"
+        },
+        {
+          "name": "in_overlay",
+          "type": "String",
+          "schema": "source_median_filter_apply_state_input.in_overlay"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_median_filter_apply_state_input.radius"
+        },
+        {
+          "name": "percentile",
+          "type": "float",
+          "schema": "source_median_filter_apply_state_input.percentile"
+        },
+        {
+          "name": "in_x",
+          "type": "int",
+          "schema": "source_median_filter_apply_state_input.in_x"
+        },
+        {
+          "name": "in_y",
+          "type": "int",
+          "schema": "source_median_filter_apply_state_input.in_y"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_median_filter_apply_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_median_filter_apply_state_input.height"
+        },
+        {
+          "name": "neighborhood",
+          "type": "Dictionary",
+          "schema": "source_median_filter_apply_state_input.neighborhood"
+        },
+        {
+          "name": "block_name_by_id",
+          "type": "Dictionary",
+          "schema": "source_median_filter_apply_state_input.block_name_by_id"
+        },
+        {
+          "name": "block_synthetic_by_id",
+          "type": "Dictionary",
+          "schema": "source_median_filter_apply_state_input.block_synthetic_by_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "floor",
+        "overlay"
+      ],
+      "tests": [
+        "test_c08_median_filter_apply_registration",
+        "test_all_c08_median_filter_apply_input_evidence_is_exact",
+        "test_median_filter_apply_state",
+        "test_reference_graph_and_actual_c08_median_filter_apply"
+      ],
+      "runtime_proof": "/root/C08MedianFilterApplyProof",
+      "rule": "Source-backed MedianFilter.apply(GenerateInput) state from MedianFilter.java."
+    },
+    "SourceGenerateFilterState.source_ore_median_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2670",
+      "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+      "source_method": "OreMedianFilter.apply(GenerateInput)",
+      "params": [
+        {
+          "name": "in_block",
+          "type": "String",
+          "schema": "source_ore_median_filter_apply_state_input.in_block"
+        },
+        {
+          "name": "in_floor",
+          "type": "String",
+          "schema": "source_ore_median_filter_apply_state_input.in_floor"
+        },
+        {
+          "name": "in_overlay_id",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.in_overlay_id"
+        },
+        {
+          "name": "in_x",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.in_x"
+        },
+        {
+          "name": "in_y",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.in_y"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.height"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_ore_median_filter_apply_state_input.radius"
+        },
+        {
+          "name": "percentile",
+          "type": "float",
+          "schema": "source_ore_median_filter_apply_state_input.percentile"
+        },
+        {
+          "name": "air_id",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.air_id"
+        },
+        {
+          "name": "spawn_id",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.spawn_id"
+        },
+        {
+          "name": "neighborhood",
+          "type": "Dictionary",
+          "schema": "source_ore_median_filter_apply_state_input.neighborhood"
+        },
+        {
+          "name": "block_name_by_id",
+          "type": "Dictionary",
+          "schema": "source_ore_median_filter_apply_state_input.block_name_by_id"
+        },
+        {
+          "name": "block_static_by_id",
+          "type": "Dictionary",
+          "schema": "source_ore_median_filter_apply_state_input.block_static_by_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "floor",
+        "overlay"
+      ],
+      "tests": [
+        "test_c08_ore_median_filter_apply_registration",
+        "test_all_c08_ore_median_filter_apply_input_evidence_is_exact",
+        "test_ore_median_filter_apply_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_apply"
+      ],
+      "runtime_proof": "/root/C08OreMedianFilterApplyProof",
+      "rule": "Source-backed OreMedianFilter.apply(GenerateInput) state from OreMedianFilter.java."
+    },
+    "SourceGenerateFilterState.source_mirror_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2670",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "source_method": "MirrorFilter.apply(GenerateInput)",
+      "params": [
+        {
+          "name": "in_block",
+          "type": "String",
+          "schema": "source_mirror_filter_apply_state_input.in_block"
+        },
+        {
+          "name": "in_floor",
+          "type": "String",
+          "schema": "source_mirror_filter_apply_state_input.in_floor"
+        },
+        {
+          "name": "in_overlay",
+          "type": "String",
+          "schema": "source_mirror_filter_apply_state_input.in_overlay"
+        },
+        {
+          "name": "in_packed_data",
+          "type": "int",
+          "schema": "source_mirror_filter_apply_state_input.in_packed_data"
+        },
+        {
+          "name": "in_x",
+          "type": "int",
+          "schema": "source_mirror_filter_apply_state_input.in_x"
+        },
+        {
+          "name": "in_y",
+          "type": "int",
+          "schema": "source_mirror_filter_apply_state_input.in_y"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_mirror_filter_apply_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_mirror_filter_apply_state_input.height"
+        },
+        {
+          "name": "angle",
+          "type": "int",
+          "schema": "source_mirror_filter_apply_state_input.angle"
+        },
+        {
+          "name": "rotate",
+          "type": "bool",
+          "schema": "source_mirror_filter_apply_state_input.rotate"
+        },
+        {
+          "name": "grid",
+          "type": "Dictionary",
+          "schema": "source_mirror_filter_apply_state_input.grid"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "floor",
+        "overlay",
+        "packed_data"
+      ],
+      "tests": [
+        "test_c08_mirror_filter_apply_registration",
+        "test_all_c08_mirror_filter_apply_input_evidence_is_exact",
+        "test_mirror_filter_apply_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_apply"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterApplyProof",
+      "rule": "Source-backed MirrorFilter.apply(GenerateInput) state from MirrorFilter.java."
     }
   },
   "policy": {

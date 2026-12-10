@@ -296327,6 +296327,846 @@
       },
       "runtime_proof": "/root/C08NetServerCheckColorProof",
       "rule": "Source-backed NetServer.checkColor(String) state from NetServer.java."
+    },
+    "source_clear_filter_apply_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_clear_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "in.block == target",
+          "rule": "The input block name (ClearFilter.java:32): matched against the target, cleared to air when replace is air and the overlay is not the target.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "in.floor == target",
+          "rule": "The input floor name (ClearFilter.java:32): matched against the target alongside the block.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "in.overlay == target",
+          "rule": "The input overlay name (ClearFilter.java:32): matched against the target only when the target is an overlay; cleared to air when replace is air and it is the target.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "target": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "        if(in.block == target || in.floor == target || (target.isOverlay() && in.overlay == target)){",
+          "rule": "The target block name to replace (ClearFilter.java:32): the match fires on block, floor, or overlay-when-target-is-overlay.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "replace": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "            if(replace == Blocks.air){",
+          "rule": "The replacement block name (ClearFilter.java:34): \"air\" is the special case, otherwise it lands on the slot matching its own type.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "ignore": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "        if(ignore != Blocks.air && (in.block == ignore || in.floor == ignore || in.overlay == ignore)) return;",
+          "rule": "The ignored block name (ClearFilter.java:30): when it is not air and any input slot equals it, the tile is left unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "target_is_overlay": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "target.isOverlay()",
+          "rule": "Whether the target is an overlay (ClearFilter.java:32): precomputed by the frame, gates the overlay disjunct of the match.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "replace_is_overlay": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "replace.isOverlay()",
+          "rule": "Whether the replacement is an overlay (ClearFilter.java:39): precomputed by the frame, routes a non-air replacement to the overlay slot.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "replace_is_floor": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "replace.isFloor()",
+          "rule": "Whether the replacement is a floor (ClearFilter.java:41): precomputed by the frame, routes a non-air replacement to the floor slot.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ClearFilterApplyProof",
+      "rule": "Source-backed ClearFilter.apply(GenerateInput) state from ClearFilter.java."
+    },
+    "source_clear_filter_apply_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_clear_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "in.block = Blocks.air;",
+          "rule": "The output block name (ClearFilter.java:36/44): air when replace is air and the overlay is not the target, the replacement when it is a plain block, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "in.floor = replace;",
+          "rule": "The output floor name (ClearFilter.java:42): the replacement when it is a floor, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "in.overlay = replace;",
+          "rule": "The output overlay name (ClearFilter.java:35/40): air when replace is air and the overlay is the target, the replacement when it is an overlay, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ClearFilterApplyProof",
+      "rule": "Source-backed ClearFilter.apply(GenerateInput) state from ClearFilter.java."
+    },
+    "source_blend_filter_apply_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_blend_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "in.block == block",
+          "rule": "The input block name (BlendFilter.java:35): when the configured floor is not a floor, a neighborhood block match also guards the tile.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "in.floor == block",
+          "rule": "The input floor name (BlendFilter.java:35): the guard leg -- when it already is the configured block, or the ignored block, the tile is left unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The input overlay name (GenerateFilter.java:151): untouched by BlendFilter, carried through to the output triple.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "block == Blocks.air",
+          "rule": "The block name to blend towards (BlendFilter.java:35): when it is air, the tile is left unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "floor.isFloor()",
+          "rule": "The floor name to blend in (BlendFilter.java:35): when it is a floor it replaces the floor, otherwise it replaces the block.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "ignore": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "in.floor == ignore",
+          "rule": "The ignored block name (BlendFilter.java:35): when the input floor equals it, the tile is left unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "floor_is_floor": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "!floor.isFloor()",
+          "rule": "Whether the configured floor is a floor (BlendFilter.java:35): precomputed by the frame, guards the tile and routes the replacement.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "        int rad = (int)radius;",
+          "rule": "The blend radius (BlendFilter.java:37): truncated to int for the scan -- Java (int)radius keeps the floor, it does not round.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The input tile x (BlendFilter.java:44): the scan origin -- neighborhood tiles are looked up at (in.x + x, in.y + y).",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The input tile y (BlendFilter.java:44): the scan origin -- neighborhood tiles are looked up at (in.x + x, in.y + y).",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input width (GenerateFilter.java:148): the frame clamps neighborhood lookups to it, as GenerateInput.tile() does.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input height (GenerateFilter.java:148): the frame clamps neighborhood lookups to it, as GenerateInput.tile() does.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "neighborhood": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The precomputed neighborhood tiles (BlendFilter.java:44): a Dictionary keyed \"x,y\" of tile triples, with GenerateInput.tile() clamping already applied.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlendFilterApplyProof",
+      "rule": "Source-backed BlendFilter.apply(GenerateInput) state from BlendFilter.java."
+    },
+    "source_blend_filter_apply_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_blend_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "                in.block = floor;",
+          "rule": "The output block name (BlendFilter.java:56): the configured floor when a neighbor matched and the floor is not a floor, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "                in.floor = floor;",
+          "rule": "The output floor name (BlendFilter.java:58): the configured floor when a neighbor matched and the floor is a floor, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The output overlay name (GenerateFilter.java:151): untouched by BlendFilter, carried through from the input.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlendFilterApplyProof",
+      "rule": "Source-backed BlendFilter.apply(GenerateInput) state from BlendFilter.java."
+    },
+    "source_median_filter_apply_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_median_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "!in.block.synthetic()",
+          "rule": "The input block name (MedianFilter.java:56): kept when it is synthetic -- the chosen block is only applied when the input block is not synthetic.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "in_block_synthetic": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "!in.block.synthetic()",
+          "rule": "Whether the input block is synthetic (MedianFilter.java:56): precomputed by the frame, gates the block replacement alongside the chosen block being synthetic.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The input overlay name (GenerateFilter.java:151): untouched by MedianFilter, carried through to the output triple.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        int rad = (int)radius;",
+          "rule": "The median radius (MedianFilter.java:37): truncated to int for the scan -- Java (int)radius keeps the floor, it does not round.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "percentile": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        int floor = floors.get(Math.min((int)(floors.size * percentile), floors.size - 1)), block = blocks.get(Math.min((int)(blocks.size * percentile), blocks.size - 1));",
+          "rule": "The percentile into the sorted id lists (MedianFilter.java:54): the index (int)(size * percentile) truncates, clamped to size - 1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The input tile x (MedianFilter.java:44): the scan origin -- neighborhood tiles are looked up at (in.x + x, in.y + y).",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The input tile y (MedianFilter.java:44): the scan origin -- neighborhood tiles are looked up at (in.x + x, in.y + y).",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input width (GenerateFilter.java:148): the frame clamps neighborhood lookups to it, as GenerateInput.tile() does.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input height (GenerateFilter.java:148): the frame clamps neighborhood lookups to it, as GenerateInput.tile() does.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "neighborhood": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The precomputed neighborhood tiles (MedianFilter.java:44): a Dictionary keyed \"x,y\" of {block_id, floor_id} pairs, with GenerateInput.tile() clamping already applied.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "block_name_by_id": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        in.floor = content.block(floor);",
+          "rule": "The id -> block name map (MedianFilter.java:55): the frame read it from content -- resolves the chosen block/floor ids to names.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "block_synthetic_by_id": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        if(!content.block(block).synthetic() && !in.block.synthetic()) in.block = content.block(block);",
+          "rule": "The id -> synthetic flag map (MedianFilter.java:56): precomputed by the frame from content.block(id).synthetic().",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MedianFilterApplyProof",
+      "rule": "Source-backed MedianFilter.apply(GenerateInput) state from MedianFilter.java."
+    },
+    "source_median_filter_apply_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_median_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        if(!content.block(block).synthetic() && !in.block.synthetic()) in.block = content.block(block);",
+          "rule": "The output block name (MedianFilter.java:56): the median block, applied only when neither the chosen block nor the input block is synthetic, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        in.floor = content.block(floor);",
+          "rule": "The output floor name (MedianFilter.java:55): always the median floor, resolved from its id through the name map.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The output overlay name (GenerateFilter.java:151): untouched by MedianFilter, carried through from the input.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MedianFilterApplyProof",
+      "rule": "Source-backed MedianFilter.apply(GenerateInput) state from MedianFilter.java."
+    },
+    "source_ore_median_filter_apply_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_ore_median_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The input block name (GenerateFilter.java:151): untouched by OreMedianFilter, carried through to the output triple.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The input floor name (GenerateFilter.java:151): untouched by OreMedianFilter, carried through to the output triple.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "in_overlay_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        if(in.overlay == Blocks.spawn) return;",
+          "rule": "The input overlay id (OreMedianFilter.java:37): spawn returns early; air skips the 2x2 check; otherwise it is the 2x2 match target.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        int cx = (in.x / 2) * 2;",
+          "rule": "The input tile x (OreMedianFilter.java:39): halved-and-doubled to the 2x2 origin cx, and the scan origin.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        int cy = (in.y / 2) * 2;",
+          "rule": "The input tile y (OreMedianFilter.java:40): halved-and-doubled to the 2x2 origin cy, and the scan origin.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input width (GenerateFilter.java:148): the frame clamps neighborhood lookups to it, as GenerateInput.tile() does.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input height (GenerateFilter.java:148): the frame clamps neighborhood lookups to it, as GenerateInput.tile() does.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        int rad = (int)radius;",
+          "rule": "The median radius (OreMedianFilter.java:49): truncated to int for the scan -- Java (int)radius keeps the floor, it does not round.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "percentile": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        int index = Math.min((int)(blocks.size * percentile), blocks.size - 1);",
+          "rule": "The percentile into the sorted overlay ids (OreMedianFilter.java:64): the index (int)(size * percentile) truncates, clamped to size - 1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "air_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "                in.overlay = Blocks.air;",
+          "rule": "The air block id (OreMedianFilter.java:46): the 2x2 reset value when the four tiles do not all match and are non-static.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "spawn_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        if(in.overlay == Blocks.spawn) return;",
+          "rule": "The spawn block id (OreMedianFilter.java:37): the early-return guard, and the scan exclusion.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "neighborhood": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The precomputed neighborhood tiles (OreMedianFilter.java:58): a Dictionary keyed \"x,y\" of {overlay_id, block_id} pairs, with GenerateInput.tile() clamping already applied.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "block_name_by_id": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        in.overlay = Vars.content.block(overlay);",
+          "rule": "The id -> block name map (OreMedianFilter.java:67): the frame read it from Vars.content -- resolves the chosen overlay id to a name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "block_static_by_id": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "!in.tile(cx + 1, cy).block().isStatic()",
+          "rule": "The id -> static flag map (OreMedianFilter.java:44): precomputed by the frame from block().isStatic() -- gates the 2x2 reset.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08OreMedianFilterApplyProof",
+      "rule": "Source-backed OreMedianFilter.apply(GenerateInput) state from OreMedianFilter.java."
+    },
+    "source_ore_median_filter_apply_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_ore_median_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The output block name (GenerateFilter.java:151): untouched by OreMedianFilter, carried through from the input.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The output floor name (GenerateFilter.java:151): untouched by OreMedianFilter, carried through from the input.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        in.overlay = Vars.content.block(overlay);",
+          "rule": "The output overlay name (OreMedianFilter.java:67): the median scanned overlay id, resolved through the name map -- the 2x2 reset is always overwritten by it.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08OreMedianFilterApplyProof",
+      "rule": "Source-backed OreMedianFilter.apply(GenerateInput) state from OreMedianFilter.java."
+    },
+    "source_mirror_filter_apply_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_mirror_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "                in.block = tile.block();",
+          "rule": "The input block name (MirrorFilter.java:47): kept when the tile is on the left side of the mirror line, or when the mirrored tile block is synthetic.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            in.floor = tile.floor();",
+          "rule": "The input floor name (MirrorFilter.java:46): replaced by the mirrored tile floor when the tile is on the right side.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            in.overlay = tile.overlay();",
+          "rule": "The input overlay name (MirrorFilter.java:50): replaced by the mirrored tile overlay when the tile is on the right side.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "in_packed_data": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            in.packedData = tile.getPackedData();",
+          "rule": "The input packed data (MirrorFilter.java:51): replaced by the mirrored tile packed data when the tile is on the right side.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v3.set(in.x, in.y);",
+          "rule": "The input tile x (MirrorFilter.java:41): the point to test against the mirror line and to mirror.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v3.set(in.x, in.y);",
+          "rule": "The input tile y (MirrorFilter.java:41): the point to test against the mirror line and to mirror.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v1.add(in.width/2f - 0.5f, in.height/2f - 0.5f);",
+          "rule": "The map width in tiles (MirrorFilter.java:38): centers the mirror line and gates the non-square special case.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v1.add(in.width/2f - 0.5f, in.height/2f - 0.5f);",
+          "rule": "The map height in tiles (MirrorFilter.java:38): centers the mirror line and gates the non-square special case.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "angle": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v1.trnsExact(angle - 90, 1f);",
+          "rule": "The mirror angle in degrees (MirrorFilter.java:34): the mirror line direction -- trnsExact(angle - 90, 1).",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "rotate": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        if((width != height && angle % 90 != 0) || rotate){",
+          "rule": "Whether to rotate-mirror the point itself (MirrorFilter.java:74): forces the non-square special case.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "grid": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            Tile tile = in.tile(v3.x, v3.y);",
+          "rule": "The precomputed map tiles (MirrorFilter.java:44): a Dictionary keyed \"x,y\" of tile records {block, floor, overlay, packed_data, block_synthetic}, with GenerateInput.tile() clamping already applied.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MirrorFilterApplyProof",
+      "rule": "Source-backed MirrorFilter.apply(GenerateInput) state from MirrorFilter.java."
+    },
+    "source_mirror_filter_apply_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_mirror_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "                in.block = tile.block();",
+          "rule": "The output block name (MirrorFilter.java:47): the mirrored tile block when on the right side and it is not synthetic, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            in.floor = tile.floor();",
+          "rule": "The output floor name (MirrorFilter.java:46): the mirrored tile floor when on the right side, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            in.overlay = tile.overlay();",
+          "rule": "The output overlay name (MirrorFilter.java:50): the mirrored tile overlay when on the right side, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "packed_data": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            in.packedData = tile.getPackedData();",
+          "rule": "The output packed data (MirrorFilter.java:51): the mirrored tile packed data when on the right side, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MirrorFilterApplyProof",
+      "rule": "Source-backed MirrorFilter.apply(GenerateInput) state from MirrorFilter.java."
     }
   },
   "version": 1
