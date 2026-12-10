@@ -3,6 +3,9 @@
 # Do not edit by hand.
 extends RefCounted
 
+const JAVA_QUALIFIED_NAME := "mindustry.logic.LVar"
+const JAVA_ENCLOSING_TYPE := ""
+const JAVA_RESOLVED_SIGNATURES := [{"method": "java_invoke_obj__", "resolved_parameter_types": [], "source_descriptor": "mindustry.logic.LVar.obj()"}, {"method": "java_invoke_num__", "resolved_parameter_types": [], "source_descriptor": "mindustry.logic.LVar.num()"}]
 const JAVA_PACKAGE := "mindustry.logic"
 const JAVA_KIND := "class"
 const JAVA_NAME := "LVar"
@@ -31,6 +34,10 @@ func _init(name: Variant, id: int = -1, constant: bool = false):
 func java_method_building_0(_args: Array = []) -> Variant:
 	return null
 
+func java_invoke_obj__(_args: Array = []) -> Variant:
+	assert(_args.size() == 0, "LVar.obj requires 0 source arguments")
+	return load("res://src/runtime/JavaCompletion.gd").normal_value(objval if isobj else null)
+
 func java_method_obj_1(_args: Array = []) -> Variant:
 	assert(_args.size() == 0, "LVar.obj requires 0 source arguments")
 	return objval if isobj else null
@@ -41,6 +48,12 @@ func java_method_team_2(_args: Array = []) -> Variant:
 func java_method_bool_3(_args: Array = []) -> bool:
 	assert(_args.size() == 0, "LVar.bool requires 0 source arguments")
 	return objval != null if isobj else absf(numval) >= 0.00001
+
+func java_invoke_num__(_args: Array = []) -> Variant:
+	assert(_args.size() == 0, "LVar.num requires 0 source arguments")
+	if isobj:
+		return load("res://src/runtime/JavaCompletion.gd").normal_value(1.0 if objval != null else 0.0)
+	return load("res://src/runtime/JavaCompletion.gd").normal_value(0.0 if load("res://src/generated/classes/mindustry/logic/LVar.gd").java_method_invalid_15([numval]) else numval)
 
 func java_method_num_4(_args: Array = []) -> float:
 	assert(_args.size() == 0, "LVar.num requires 0 source arguments")

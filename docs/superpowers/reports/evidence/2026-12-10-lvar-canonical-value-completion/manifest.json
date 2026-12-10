@@ -1,0 +1,256 @@
+{
+  "base": "7e604732c355ea7964945f55d5832cfea19a9317",
+  "source_method_credit": 0,
+  "full_gate": false,
+  "published": false,
+  "native_gui_mcp_flags": 43,
+  "affected_tests": 70,
+  "subtests": 169,
+  "seti_tests": 4,
+  "wiring_tests": 32,
+  "validators_errors": 0,
+  "source_hashes": {
+    "tools/mindustry_godot_transpiler/mindustry_port/emitter.py": "8f45c856d68f1a9a8e1f85e4a0fd37589d278484891d9c42b04ec67ba48d4557",
+    "tools/mindustry_godot_transpiler/mindustry_port/generated_bindings.py": "bfd3d1a67ba2226c45156aea726bb1117be02518762ac30abe520d675f5f429b",
+    "tools/mindustry_godot_transpiler/mindustry_port/java_signatures.py": "acdf26ff02b0337ed7991309c56ab7a9ae0105010c12c27746c67fa70670d66e",
+    "tools/mindustry_godot_transpiler/mindustry_port/value_cohorts.py": "c1d4a90f899a1306df4727d9e1a6916c31a9eb46b076670c6f650fb41ad86194",
+    "tools/mindustry_godot_transpiler/register_lvar_value_completion.py": "c9a3495fd58163139597a277af55039001b359c3b60bed5c4dc7914550ea47a7",
+    "godot-mindustry/src/generated/classes/mindustry/logic/LVar.gd": "7faaa7663c1a7e83fd42aa599096471a748699b0938cee9beb1f236f17ec88a6",
+    "godot-mindustry/src/generated/source_symbol_registry.json": "2bd549bc758c7502262c805e02cb02acd16e5d3d2b8fbfa37420c373fe80f5ee",
+    "godot-mindustry/src/generated/value_dispatch/LVarValueCohort.gd": "f7c04d5e5f1bb4de1d20e65ddef5c3b7d800203dbc51913a9a983b0238eb9b9d",
+    "godot-mindustry/src/runtime/JavaInfrastructureFailure.gd": "1c05676993122db0ebf3ae7a39cf608c00ea28107a40eae7347f9689efd7e7c4",
+    "godot-mindustry/src/runtime/LVarValueDispatch.gd": "393287fc31f3ae28ca384000c08dcd9256ed3b64f2fe00b3547a619519ae69c8",
+    "godot-mindustry/tools/runtime_proofs/JavaInfrastructureFailureProof.gd": "981bf512755bec9e3ef799a849b4bed8ea7133c2d0489f0e19232dc7f76fa17f",
+    "godot-mindustry/tools/runtime_proofs/LVarValueDispatchProof.gd": "7e39021576a9d61fb8b810d2df3b401163747710630a6b8612de581f7ec62f95",
+    "godot-mindustry/tools/runtime_proofs/LVarValueDispatchNativeProof.gd": "d784a6591d03fa26dca5c95a6c28d0170df16510cb7b5d348999a62aae71e253",
+    "godot-mindustry/tools/runtime_proofs/LVarValueDispatchNativeProof.tscn": "3e91420c162e33902566f9b8fb8793cdf1d4d3dce7e7aa4d34baa271b1876996",
+    "docs/superpowers/reports/2026-12-10-lvar-canonical-value-completion.md": "ed6e1945c6f9094947fde2a2f684a13720af4943d3ab88e393d2fbe5001e3d4c",
+    "tools/mindustry_godot_transpiler/tests/test_c08_l_var_generated_receiver.py": "2485fa80042378ae4935c4382053308005582785e11eef0d9c4d4b61d6739246",
+    "tools/mindustry_godot_transpiler/tests/test_c08_l_var_numeric_accessors.py": "c1d9fcb760ba38432a8e299a2da49941173ff068f634bb8cecc62c1340fff8ad",
+    "tools/mindustry_godot_transpiler/tests/test_c08_l_var_set.py": "8a884f837261f6fd3f0ac2e360f0579f316121c58513167f6f92c5c0ef9c1e71",
+    "tools/mindustry_godot_transpiler/tests/test_lvar_value_selected_signatures.py": "5183e04c1a97156e0d5a5347ef92fdccf29da139c76daf76ad199656281ef552",
+    "tools/mindustry_godot_transpiler/tests/test_generated_value_binding.py": "4519e51a5f19680701ea979647ec890fc657054926ef3bfd72914f57ddc304b3",
+    "tools/mindustry_godot_transpiler/tests/lvar_value_compatibility_fixture.py": "fdda7973eee3ceee9d4154a559a9198a0c5d00b482b0abea7b0217551ea152ba",
+    "tools/mindustry_godot_transpiler/tests/test_java_infrastructure_failure.py": "9bc245e904336f15f0564ca77e3abafc4cf9b2a184890d4d661d748d9c36a477",
+    "tools/mindustry_godot_transpiler/tests/test_lvar_value_cohort.py": "468834b7686e0d16abd2c9961c8426edd8ed5e0508ab3b7cc3f3e40363b4fdb8",
+    "tools/mindustry_godot_transpiler/tests/test_lvar_value_dispatch.py": "b7c6baa5a47e6994410248ebef4f3865488e525d612ea9921d0d0b24a1a85725",
+    "tools/mindustry_godot_transpiler/tests/test_lvar_value_inheritance.py": "977d6991976b0c9d9be7e607b3f4f2952f4bdee67dc6ae032d81ef8ce5946362",
+    "tools/mindustry_godot_transpiler/tests/lvar_value_witness_cohorts.py": "47080c25641eec322c318750ee2a01d7cfaf1a0ac85c7e395830ad01d274a06f",
+    "tools/mindustry_godot_transpiler/tests/test_lvar_value_registration.py": "10b4b99047968944edeb0f1012ce9d8f5e7ea3019c89643766c1bc9801433cad",
+    "godot-mindustry/tools/runtime_proofs/lvar_value_witnesses/Parent.gd": "c8767e356aa4be3720afb91175181c158e9f1139585b407d27f3b82b7b61b162",
+    "godot-mindustry/tools/runtime_proofs/lvar_value_witnesses/Grandchild.gd": "7ea6ce989715b1b1a9e1b640b90ecb13511fef1e6d478f072fdb75a1ca15e0d0",
+    "godot-mindustry/tools/runtime_proofs/lvar_value_witnesses/NoOverride.gd": "2d13d321ab75134c54555cb456696435d4e442ad0dca9f5a37c79dcf1fefa406",
+    "godot-mindustry/tools/runtime_proofs/lvar_value_witnesses/ObjOnly.gd": "a4612448ed3ab1679136880b3ba9b04013833e6ab75e31040b67ca28d79cbf65",
+    "godot-mindustry/tools/runtime_proofs/lvar_value_witnesses/Malformed.gd": "478e36328878e3babd061e597cefb2006c83a9d484f77965e1ea1aee5b197940",
+    "godot-mindustry/tools/runtime_proofs/lvar_value_witnesses/InheritanceProof.gd": "cfb032b23758f203db11f3584bc55664b6519259fd2d798bd1c6a8c5a49831b1",
+    "godot-mindustry/tools/runtime_proofs/lvar_value_witnesses/Cohort.gd": "3b44656c847584316384a2fea852b2cbebfd8df0c0433536c9293289f1e85120"
+  },
+  "archive_sha256": "2aca1a5d9616bb4c65d4139546eb22ba6239719d9e9e93b9b31f8446f1c5b1d6",
+  "entries": {
+    "historical-byte-fixtures-red-result.json": {
+      "bytes": 706,
+      "sha256": "44566c4d8f2f7f241ca459a39184496ad4a7c51a36f2b080cdbd8f9be3ba5c3e"
+    },
+    "historical-byte-fixtures-red.log": {
+      "bytes": 3576,
+      "sha256": "cc266df5f50f6e16f784bb9e5870f18ffb56f15273c2fadd088e7bcbaa866f81"
+    },
+    "infrastructure-refusal-green-final.log": {
+      "bytes": 941,
+      "sha256": "ceb2f4714056047f615f22c87da84c895c276d5b2bceafa9387cba7964ebc77f"
+    },
+    "infrastructure-refusal-green-rerun1.log": {
+      "bytes": 1223,
+      "sha256": "055fe341a91ab6acc5c754879ac8b948ea6e54840a2a8b314aa0e8809bfa88a6"
+    },
+    "infrastructure-refusal-green-rerun2.log": {
+      "bytes": 332,
+      "sha256": "97ad5a7778b0957ab1886cf64a8558be0dcf15a92063cdfda7165c21a76527e5"
+    },
+    "infrastructure-refusal-green.log": {
+      "bytes": 1806,
+      "sha256": "0de141eb61d6ceb22f0962689dd6d3e1984e5ae72f55972db1800c0aeb0e39b6"
+    },
+    "infrastructure-refusal-protocol-result.json": {
+      "bytes": 2183,
+      "sha256": "6944a7ddd3572fbc2d192213fd8dbad1ecd4d68f3885e6b74c3d2c106e719656"
+    },
+    "infrastructure-refusal-red.log": {
+      "bytes": 1174,
+      "sha256": "3960ecffa12a41a683a81254b49f9b4f23c8f7e4217560fbd38ee07c138c846b"
+    },
+    "lvar-before-value-abi.gd": {
+      "bytes": 8204,
+      "sha256": "be287ec34d89137d923487434e7ecf2b500c27bb1dc0d4a4f546b94140186328"
+    },
+    "lvar-value-regeneration-result.json": {
+      "bytes": 356,
+      "sha256": "1d49363cd243c164675f0d7e99051e6dfd05d6a10fb4546e093e5cfbbddfc9d8"
+    },
+    "signature-green-and-bindings-result.json": {
+      "bytes": 1243,
+      "sha256": "51e80d3d6373ea8b981ff3843a63d0febe4c826d63065525f6cdc06ffa27dad1"
+    },
+    "signature-green-and-bindings.log": {
+      "bytes": 5099,
+      "sha256": "867b851aa6e1b17579b7417a46a4622b89109561525539e3089333b9b38cb793"
+    },
+    "signature-red-result.json": {
+      "bytes": 934,
+      "sha256": "471075462a3593179e738fbb1ffdf9831f95f83b00e08de77fb238a301fe15c0"
+    },
+    "signature-red.log": {
+      "bytes": 4714,
+      "sha256": "72aac5f4968d939e2acabe31fcbbefd054567b7890dd343a347c47249684cb69"
+    },
+    "ssot-before-value-integration.json": {
+      "bytes": 19582,
+      "sha256": "91511f36e3f44a7935161d328d5c3c1dd95fef8048a9ba82fe500fad24c22ee8"
+    },
+    "value-binding-and-legacy-static-result.json": {
+      "bytes": 2089,
+      "sha256": "b8f1fb1504f8936431e070b4106823c02f86573578bea54c4679630ce8ac10a2"
+    },
+    "value-binding-and-legacy-static.log": {
+      "bytes": 8952,
+      "sha256": "95ad093b720737134e1ddca3712dc4c2cb25530b2cb6b7a15057d6c026f01375"
+    },
+    "value-binding-red-result.json": {
+      "bytes": 479,
+      "sha256": "48141224db8c4c014559eb677f6d622ed5bf1bcfd92e169e3c1f276249d8d33b"
+    },
+    "value-binding-red.log": {
+      "bytes": 12154,
+      "sha256": "c5f888416f9f82d09764bc6c0bb637b18ac6629519b2e1af879169f6a32dd5af"
+    },
+    "value-cohort-and-dispatch-final.log": {
+      "bytes": 2049,
+      "sha256": "1d4d475132b8dd675d559351d4121c76e5a4bdb20969872dd5cbc68ad350f7b2"
+    },
+    "value-cohort-and-dispatch-result.json": {
+      "bytes": 3463,
+      "sha256": "00cd55551b48ad9d1b90d9c4985580a03f2f2dfdda82af94ae8f4ce5f87c4c1e"
+    },
+    "value-cohort-crlf-red.log": {
+      "bytes": 254,
+      "sha256": "0a3f58c0655172530b9fcbde79fce5c8a94553fa6de3679bb66c217c4686dba3"
+    },
+    "value-cohort-green.log": {
+      "bytes": 1117,
+      "sha256": "5778dceaf43b9e5888aa9e523f3c7bf48651df7c466f0db6c34b1fe021b4fb83"
+    },
+    "value-cohort-line-endings-red.log": {
+      "bytes": 1424,
+      "sha256": "894b77aa41761423181a8b6a379e08c7b7f2842cec5394e14083b353497a9d1d"
+    },
+    "value-cohort-red.log": {
+      "bytes": 6609,
+      "sha256": "dd9f06bcb59174114a81d2c5832284dc415aa87dc18921e4d0d8dd84212959a9"
+    },
+    "value-dispatch-final-headless.log": {
+      "bytes": 990,
+      "sha256": "7eb85b8fc86cf132b7bd30342b7716ecc8635b50727d793056dd7668f6a9d801"
+    },
+    "value-dispatch-green.log": {
+      "bytes": 990,
+      "sha256": "cb4893ee9c8f8d0a99182937aee9fecca306dde24c262e681e84f1aa9e2a81fb"
+    },
+    "value-dispatch-mcp-final-transcript.json": {
+      "bytes": 13065,
+      "sha256": "7a946e6db8c123d036719b129171965b10e48a8887ee18ad22068283f8abd8f0"
+    },
+    "value-dispatch-mcp-transcript.json": {
+      "bytes": 13065,
+      "sha256": "40df3255728d620d4ef53d86c44988518d4c837340f9a556f16234d6daed6741"
+    },
+    "value-dispatch-native-debug.json": {
+      "bytes": 3862,
+      "sha256": "0dc858efbb3ee8b383a554d12a9f45e1fa8282d60eb1d5f28cad5d0b72ec9391"
+    },
+    "value-dispatch-native-final-debug.json": {
+      "bytes": 3749,
+      "sha256": "420e083a778732b3956758b5517e264668b85ac652186291818346c19c875354"
+    },
+    "value-dispatch-red.log": {
+      "bytes": 984,
+      "sha256": "0396a65e140a300cc928ceebb8e3613a826a7fab2677543ca49312015d190a18"
+    },
+    "value-inheritance-and-base-green.log": {
+      "bytes": 3306,
+      "sha256": "46648a09300ae311a7cf080e13490aa6803aa24616c068822c68329254946bbc"
+    },
+    "value-inheritance-and-integration-result.json": {
+      "bytes": 7481,
+      "sha256": "e3eb494f4a8a70f39c53e2acd1b5a023ef5a25f321beb3985eb534f5f9cf1631"
+    },
+    "value-inheritance-mcp-transcript.json": {
+      "bytes": 17079,
+      "sha256": "14d7b11a2de51d8ed6990f9b9d0509267a5a0ed2f168cf3ff184276b6bad9695"
+    },
+    "value-inheritance-native-debug.json": {
+      "bytes": 6249,
+      "sha256": "103c75e8a57a211c7fe130dbc2975205b2a2a4f60c0163424708220fa283d5b7"
+    },
+    "value-inheritance-parent-integrity-clean-red.log": {
+      "bytes": 2057,
+      "sha256": "22972e30818762e8daee2990201771fe78b9ed5e117a19a2b1c73a148b5c3396"
+    },
+    "value-inheritance-parent-integrity-red.log": {
+      "bytes": 2818,
+      "sha256": "9d50c5b90756c1ea03e5ef18b428feb04e3605a77bb8399fe7da49e5fdd4cc12"
+    },
+    "value-inheritance-parent-integrity-red2.log": {
+      "bytes": 2298,
+      "sha256": "18c995843d8e356e55d47b0a29bf53564ece30a8dbdf2568a03ad4eb5024a183"
+    },
+    "value-inheritance-red.log": {
+      "bytes": 1042,
+      "sha256": "d22d54253a4763b95c0144099a9d8416d210342a82ae22d60e497441a9c2acfe"
+    },
+    "value-integration-affected-regressions-result.json": {
+      "bytes": 952,
+      "sha256": "4990cde0d03f0805216110e7bbdaf01a6960ef04468b982acbec1fa884b155af"
+    },
+    "value-integration-affected-regressions.log": {
+      "bytes": 13042,
+      "sha256": "a784f805d63ae3e7ccdc4ac8623dc21d859bfb1c4059c902854f3e95cf4fc88e"
+    },
+    "value-integration-seti-regression.log": {
+      "bytes": 727,
+      "sha256": "a353090cc489644461f1aad8ce8f63ca90c3f332b49d45d994841029615875fb"
+    },
+    "value-integration-six-validators.json": {
+      "bytes": 73363,
+      "sha256": "2ad74d9bf0eb484d1aa3d2dbec17a586a3f2b7e07c31ab082ce3b6649b09cf87"
+    },
+    "value-integration-wiring.log": {
+      "bytes": 5725,
+      "sha256": "d8b65e9aa99fa52fec8d1258ec04d14559d8fef87e29b4d41012cd4c44d5effd"
+    },
+    "value-line-endings-and-inheritance-green.log": {
+      "bytes": 4595,
+      "sha256": "bcb7fe0835c2c74b79a5e8a7bbea566e8f70e9a795f27483501e64f6439e2c6e"
+    },
+    "value-line-endings-mcp-transcript.json": {
+      "bytes": 17079,
+      "sha256": "a9952d42c5ca5542db83a051ccbe5a36390b69549de8183ba1dba35a61a00097"
+    },
+    "value-line-endings-native-debug.json": {
+      "bytes": 6249,
+      "sha256": "103c75e8a57a211c7fe130dbc2975205b2a2a4f60c0163424708220fa283d5b7"
+    },
+    "value-registration-green.log": {
+      "bytes": 639,
+      "sha256": "07cdfd24eace3c3999c238c80714ad7fb785935008dfd45d2d6c10f76bbe100b"
+    },
+    "value-registration-line-endings-green.log": {
+      "bytes": 639,
+      "sha256": "88e8acf76d15f04f02c02a0dc5abd858089e812083008aa8c787d68378d0c4a6"
+    },
+    "value-registration-red.log": {
+      "bytes": 67275320,
+      "sha256": "931f2c05fac40d300a71107cbc40d1afaefafee4ea119595d940036079f51f7c"
+    }
+  },
+  "focused_line_ending_tests": 12
+}

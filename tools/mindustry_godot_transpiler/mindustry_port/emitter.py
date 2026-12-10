@@ -14191,6 +14191,44 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
         text = _shoot_pattern_actual_text(java_file, type_entry, text)
     if java_file.get('path') == 'mindustry/entities/pattern/ShootSpread.java' and type_entry.get('name') == 'ShootSpread':
         text = _shoot_spread_actual_text(java_file, type_entry)
+    if java_file.get('path') == 'mindustry/logic/LVar.java' and type_entry.get('name') == 'LVar':
+        text = _l_var_value_actual_text(java_file, type_entry, text)
+    return text
+
+
+def _l_var_value_actual_text(java_file: dict, type_entry: dict, text: str) -> str:
+    """Additive value Completion ABI; legacy typed entrypoints remain intact."""
+    from mindustry_port.java_signatures import selected_virtual_signature
+    if not _l_var_receiver_lines(java_file, type_entry):
+        raise ValueError('LVar value ABI requires the exact guarded receiver')
+    signatures = [selected_virtual_signature('mindustry.logic.LVar', type_entry['methods'][index])
+                  for index in (1, 4)]
+    anchor = 'const JAVA_PACKAGE := '
+    metadata = '\n'.join([
+        'const JAVA_QUALIFIED_NAME := "mindustry.logic.LVar"',
+        'const JAVA_ENCLOSING_TYPE := ""',
+        'const JAVA_RESOLVED_SIGNATURES := ' + gdscript_literal(signatures),
+    ]) + '\n'
+    assert text.count(anchor) == 1
+    text = text.replace(anchor, metadata + anchor, 1)
+    completion = 'load("res://src/runtime/JavaCompletion.gd")'
+    bodies = {
+        'obj': [
+            '\tassert(_args.size() == 0, "LVar.obj requires 0 source arguments")',
+            '\treturn ' + completion + '.normal_value(objval if isobj else null)',
+        ],
+        'num': [
+            '\tassert(_args.size() == 0, "LVar.num requires 0 source arguments")',
+            '\tif isobj:',
+            '\t\treturn ' + completion + '.normal_value(1.0 if objval != null else 0.0)',
+            '\treturn ' + completion + '.normal_value(0.0 if load("res://src/generated/classes/mindustry/logic/LVar.gd").java_method_invalid_15([numval]) else numval)',
+        ],
+    }
+    for index, name in [(1, 'obj'), (4, 'num')]:
+        anchor = 'func java_method_' + name + '_' + str(index) + '('
+        assert text.count(anchor) == 1
+        definition = '\n'.join(['func java_invoke_' + name + '__(_args: Array = []) -> Variant:', *bodies[name]]) + '\n\n'
+        text = text.replace(anchor, definition + anchor, 1)
     return text
 
 
