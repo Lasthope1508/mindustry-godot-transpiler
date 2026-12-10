@@ -299904,6 +299904,220 @@
       },
       "runtime_proof": "/root/C08ItemSeqRemoveItemAmountProof",
       "rule": "Source-backed ItemSeq.remove(Item, int) state from ItemSeq.java."
+    },
+    "source_unlockable_content_unlocked_host_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state",
+      "source_slice": "N2678",
+      "keys": {
+        "net_is_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return net != null && net.client() ?",
+          "rule": "The precomputed net != null && net.client() bool (UnlockableContent.java:267): net null reads false. The Net.client() callee body is NOT quoted or ported here -- it stays twin-pending via N804; the frame passes the bool.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state"
+          ]
+        },
+        "researched_contains": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            alwaysUnlocked || state.rules.researched.contains(this) :",
+          "rule": "The precomputed state.rules.researched.contains(this) bool (UnlockableContent.java:268): whether the host researched set contains this content. The live Rules are never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state"
+          ]
+        },
+        "unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            unlocked || alwaysUnlocked;",
+          "rule": "The unlocked field bool (UnlockableContent.java:269): whether this content is unlocked locally. Read only on the non-client branch.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state"
+          ]
+        },
+        "always_unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            unlocked || alwaysUnlocked;",
+          "rule": "The alwaysUnlocked field bool (UnlockableContent.java:268-269): whether this content is always unlocked. Read on both branches.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentUnlockedHostProof",
+      "rule": "Source-backed UnlockableContent.unlockedHost() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_unlocked_host_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state",
+      "source_slice": "N2678",
+      "keys": {
+        "unlocked_host": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            unlocked || alwaysUnlocked;",
+          "rule": "The unlocked_host output (UnlockableContent.java:266-270).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentUnlockedHostProof",
+      "rule": "Source-backed UnlockableContent.unlockedHost() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_unlocked_now_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state",
+      "source_slice": "N2678",
+      "keys": {
+        "net_is_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return net != null && net.client() ?",
+          "rule": "The precomputed net != null && net.client() bool read by the delegated unlocked() (UnlockableContent.java:278): net null reads false. The Net.client() callee body is NOT quoted or ported here -- it stays twin-pending via N804; the frame passes the bool.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state"
+          ]
+        },
+        "researched_contains": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            alwaysUnlocked || unlocked || state.rules.researched.contains(this) :",
+          "rule": "The precomputed state.rules.researched.contains(this) bool read by the delegated unlocked() (UnlockableContent.java:279). The live Rules are never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state"
+          ]
+        },
+        "unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            unlocked || alwaysUnlocked;",
+          "rule": "The unlocked field bool read by the delegated unlocked() (UnlockableContent.java:279-280).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state"
+          ]
+        },
+        "always_unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            unlocked || alwaysUnlocked;",
+          "rule": "The alwaysUnlocked field bool read by the delegated unlocked() (UnlockableContent.java:279-280).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state"
+          ]
+        },
+        "is_campaign": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return unlocked() || !state.isCampaign();",
+          "rule": "The precomputed state.isCampaign() bool (UnlockableContent.java:274): call-line only -- the callee body is not quoted here; the frame passes the bool and GD negates it after the delegated unlocked() call, Java order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowProof",
+      "rule": "Source-backed UnlockableContent.unlockedNow() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_unlocked_now_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state",
+      "source_slice": "N2678",
+      "keys": {
+        "unlocked_now": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return unlocked() || !state.isCampaign();",
+          "rule": "The unlocked_now output (UnlockableContent.java:273-275).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowProof",
+      "rule": "Source-backed UnlockableContent.unlockedNow() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_unlocked_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state",
+      "source_slice": "N2678",
+      "keys": {
+        "net_is_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return net != null && net.client() ?",
+          "rule": "The precomputed net != null && net.client() bool (UnlockableContent.java:278): net null reads false. The Net.client() callee body is NOT quoted or ported here -- it stays twin-pending via N804; the frame passes the bool.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state"
+          ]
+        },
+        "researched_contains": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            alwaysUnlocked || unlocked || state.rules.researched.contains(this) :",
+          "rule": "The precomputed state.rules.researched.contains(this) bool (UnlockableContent.java:279): whether the host researched set contains this content. The live Rules are never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state"
+          ]
+        },
+        "unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            unlocked || alwaysUnlocked;",
+          "rule": "The unlocked field bool (UnlockableContent.java:279-280): whether this content is unlocked locally. Read on both branches.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state"
+          ]
+        },
+        "always_unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            unlocked || alwaysUnlocked;",
+          "rule": "The alwaysUnlocked field bool (UnlockableContent.java:279-280): whether this content is always unlocked. Read on both branches.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentUnlockedProof",
+      "rule": "Source-backed UnlockableContent.unlocked() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_unlocked_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state",
+      "source_slice": "N2678",
+      "keys": {
+        "unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            unlocked || alwaysUnlocked;",
+          "rule": "The unlocked output (UnlockableContent.java:277-281).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentUnlockedProof",
+      "rule": "Source-backed UnlockableContent.unlocked() state from UnlockableContent.java."
     }
   },
   "version": 1

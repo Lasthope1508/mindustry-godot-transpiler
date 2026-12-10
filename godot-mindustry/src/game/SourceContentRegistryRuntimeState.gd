@@ -615,6 +615,76 @@ static func source_unlockable_content_is_hidden_state() -> Dictionary:
 static func source_unlockable_content_logic_visible_state() -> Dictionary:
 	return {"logic_visible": not source_unlockable_content_is_hidden_state()["is_hidden"]}
 
+# UnlockableContent.unlockedHost() (N2678,
+# UnlockableContent.java:266-270):
+#     public boolean unlockedHost(){
+#         return net != null && net.client() ?
+#             alwaysUnlocked || state.rules.researched.contains(this) :
+#             unlocked || alwaysUnlocked;
+#     }
+# Frame (C8-32 SLOT-B13): net_is_client is the
+# precomputed net != null && net.client() bool
+# (net null reads false; the Net.client() callee
+# body is NOT quoted or ported here -- it stays
+# twin-pending via N804); researched_contains is
+# the precomputed state.rules.researched
+# .contains(this) bool; unlocked and
+# always_unlocked are the two content fields.
+# The client branch deliberately does NOT read
+# the unlocked field -- on a client the host
+# unlock state is alwaysUnlocked or the host
+# researched set only. First of the three N2678
+# bundled methods (Java 266), after logicVisible
+# (N2605, Java 238). unlockedNowHost() (Java
+# 261) is NOT ported here -- its decl+return
+# pair is owned by N2124 (twin-pending). This
+# function ports ONLY unlockedHost.
+static func source_unlockable_content_unlocked_host_state(net_is_client: bool, researched_contains: bool, unlocked: bool, always_unlocked: bool) -> Dictionary:
+	if net_is_client:
+		return {"unlocked_host": always_unlocked or researched_contains}
+	return {"unlocked_host": unlocked or always_unlocked}
+
+# UnlockableContent.unlockedNow() (N2678,
+# UnlockableContent.java:273-275):
+#     public boolean unlockedNow(){
+#         return unlocked() || !state.isCampaign();
+#     }
+# Frame (C8-32 SLOT-B13): the four unlocked()
+# frame bools plus is_campaign, the precomputed
+# state.isCampaign() bool (call-line only; the
+# callee body is not quoted here). The GD
+# function delegates into the GD unlocked()
+# function of this same slice (right below) --
+# the branch logic is NOT duplicated here -- and
+# ORs in not is_campaign, Java order (unlocked()
+# first). Second of the three N2678 bundled
+# methods (Java 273). This function ports ONLY
+# unlockedNow.
+static func source_unlockable_content_unlocked_now_state(net_is_client: bool, researched_contains: bool, unlocked: bool, always_unlocked: bool, is_campaign: bool) -> Dictionary:
+	return {"unlocked_now": source_unlockable_content_unlocked_state(net_is_client, researched_contains, unlocked, always_unlocked)["unlocked"] or not is_campaign}
+
+# UnlockableContent.unlocked() (N2678,
+# UnlockableContent.java:277-281):
+#     public boolean unlocked(){
+#         return net != null && net.client() ?
+#             alwaysUnlocked || unlocked || state.rules.researched.contains(this) :
+#             unlocked || alwaysUnlocked;
+#     }
+# Frame (C8-32 SLOT-B13): same four precomputed
+# bools as unlockedHost above. Unlike
+# unlockedHost, the client branch DOES read the
+# unlocked field. Third and last of the three
+# N2678 bundled methods (Java 277), before the
+# N2607 Content.toString family. locked() (Java
+# 291) stays F4 frame-blocked and
+# researchRequirements() stays twin-pending;
+# neither is ported here. This function ports
+# ONLY unlocked.
+static func source_unlockable_content_unlocked_state(net_is_client: bool, researched_contains: bool, unlocked: bool, always_unlocked: bool) -> Dictionary:
+	if net_is_client:
+		return {"unlocked": always_unlocked or unlocked or researched_contains}
+	return {"unlocked": unlocked or always_unlocked}
+
 # Content.toString() (N2607, Content.java:74-76):
 #     public String toString(){
 #         return getContentType().name() + "#" + id;

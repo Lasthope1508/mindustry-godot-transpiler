@@ -136593,6 +136593,76 @@
         "The other five methods of the N2677 bundle (ItemSeq.checkNegative(), ItemSeq.min(int), ItemSeq.set(Item, int), ItemSeq.remove(ItemStack), ItemSeq.remove(Item)) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY ItemSeq.remove(Item, int).",
         "Third of the three remove overloads in Java order remove(Item, int) (139) -> the Planet family. The decl line text is shared with anonymous ItemModule-subclass overrides in consumers (N1453/N1465/N1473/N2117 exact_exprs, different classes); the body line add(item, -amount); is 0-hit, so the decl+body pair is clean -- not a twin."
       ]
+    },
+    "N2678": {
+      "status": "done",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_class": "mindustry.ctype.UnlockableContent",
+      "java_method": "UnlockableContent.unlockedHost(); UnlockableContent.unlockedNow(); UnlockableContent.unlocked()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state; SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state; SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state",
+      "exact_exprs": [
+        "    public boolean unlockedHost(){",
+        "        return net != null && net.client() ?",
+        "            alwaysUnlocked || state.rules.researched.contains(this) :",
+        "            unlocked || alwaysUnlocked;",
+        "public abstract class UnlockableContent extends MappableContent{",
+        "    public boolean unlockedNow(){",
+        "        return unlocked() || !state.isCampaign();",
+        "    public boolean unlocked(){",
+        "            alwaysUnlocked || unlocked || state.rules.researched.contains(this) :"
+      ],
+      "source_symbols": [
+        "source_unlockable_content_unlocked_host_input.net_is_client",
+        "source_unlockable_content_unlocked_host_input.researched_contains",
+        "source_unlockable_content_unlocked_host_input.unlocked",
+        "source_unlockable_content_unlocked_host_input.always_unlocked",
+        "source_unlockable_content_unlocked_host_result.unlocked_host",
+        "source_unlockable_content_unlocked_now_input.net_is_client",
+        "source_unlockable_content_unlocked_now_input.researched_contains",
+        "source_unlockable_content_unlocked_now_input.unlocked",
+        "source_unlockable_content_unlocked_now_input.always_unlocked",
+        "source_unlockable_content_unlocked_now_input.is_campaign",
+        "source_unlockable_content_unlocked_now_result.unlocked_now",
+        "source_unlockable_content_unlocked_input.net_is_client",
+        "source_unlockable_content_unlocked_input.researched_contains",
+        "source_unlockable_content_unlocked_input.unlocked",
+        "source_unlockable_content_unlocked_input.always_unlocked",
+        "source_unlockable_content_unlocked_result.unlocked"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_unlocked_host_registration",
+        "test_all_c08_unlockable_content_unlocked_host_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_host_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_host",
+        "test_c08_unlockable_content_unlocked_now_registration",
+        "test_all_c08_unlockable_content_unlocked_now_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_now_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_now",
+        "test_c08_unlockable_content_unlocked_registration",
+        "test_all_c08_unlockable_content_unlocked_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedHostProof; /root/C08UnlockableContentUnlockedNowProof; /root/C08UnlockableContentUnlockedProof",
+      "deferred_exprs": [
+        "UnlockableContent.unlockedHost() Windows Godot proof -- debt in GOAL.md section 5: the N2678 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "UnlockableContent.unlockedHost() is CLEAN, verified at HEAD b2ba4e81: java_method `UnlockableContent.unlockedHost()` is 0-hit in the ledger, every distinctive body line is 0-hit in ledger exact_exprs, and the registry has 0 `source_unlockable_content_unlocked_host` symbols before this slice. No twin-register needed.",
+        "Frame (C8-32 SLOT-B13): net_is_client is the precomputed net != null && net.client() bool (net null reads false; the Net.client() callee body is NOT quoted or ported here -- it stays twin-pending via N804, call-line only); researched_contains is the precomputed state.rules.researched.contains(this) bool; unlocked and always_unlocked are the two content fields. The client branch deliberately does NOT read the unlocked field. The live UnlockableContent, Net, GameState and Rules are never carried into the frame.",
+        "UnlockableContent.unlockedHost() client branch reads alwaysUnlocked || researched only -- the unlocked field is ignored on a client (unlike unlocked(), same slice); the proof pins this host trap.",
+        "UnlockableContent.unlockedNowHost() (UnlockableContent.java:261-263) is NOT ported in N2678 -- its decl+return pair is owned by N2124 as exact_expr (twin, awaiting group twin-register approval); its body is not quoted in this slice exact_exprs. locked() stays F4 frame-blocked and researchRequirements() stays twin-pending via N1311/N1312.",
+        "The other two methods of the N2678 bundle (UnlockableContent.unlockedNow(), UnlockableContent.unlocked()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY UnlockableContent.unlockedHost().",
+        "CANONICAL-ONLY bundle (java_source under ctype/, not /type/): no mirror contract is created in the type JSONs for N2678.",
+        "UnlockableContent.unlockedNow() Windows Godot proof -- debt in GOAL.md section 5: the N2678 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "UnlockableContent.unlockedNow() is CLEAN, verified at HEAD b2ba4e81: java_method `UnlockableContent.unlockedNow()` is 0-hit in the ledger, every distinctive body line is 0-hit in ledger exact_exprs, and the registry has 0 `source_unlockable_content_unlocked_now` symbols before this slice. No twin-register needed.",
+        "Frame (C8-32 SLOT-B13): the four unlocked() frame bools (net_is_client, researched_contains, unlocked, always_unlocked -- see the unlocked() register of this same slice) plus is_campaign, the precomputed state.isCampaign() bool (call-line only; the callee body is not quoted here). The GD function delegates into the GD unlocked() function of this same slice and ORs in not is_campaign, Java order. The live UnlockableContent, Net, GameState and Rules are never carried into the frame.",
+        "UnlockableContent.unlockedNow() delegates to unlocked() (same slice, internal GD call with the four frame bools); the branch logic is not duplicated -- a non-campaign (custom) game reads unlocked even when locked.",
+        "The other two methods of the N2678 bundle (UnlockableContent.unlockedHost(), UnlockableContent.unlocked()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY UnlockableContent.unlockedNow().",
+        "UnlockableContent.unlocked() Windows Godot proof -- debt in GOAL.md section 5: the N2678 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "UnlockableContent.unlocked() is CLEAN, verified at HEAD b2ba4e81: java_method `UnlockableContent.unlocked()` is 0-hit in the ledger and every distinctive body line is 0-hit in ledger exact_exprs; the decl line `public boolean unlocked(){` substring-matches Sector.unlocked() in N2673 (different class), so the decl+body pair is clean. The registry has 0 `source_unlockable_content_unlocked_state` symbols before this slice. No twin-register needed.",
+        "Frame (C8-32 SLOT-B13): net_is_client is the precomputed net != null && net.client() bool (net null reads false; the Net.client() callee body is NOT quoted or ported here -- it stays twin-pending via N804, call-line only); researched_contains is the precomputed state.rules.researched.contains(this) bool; unlocked and always_unlocked are the two content fields. Unlike unlockedHost (same slice), the client branch DOES read the unlocked field. The live UnlockableContent, Net, GameState and Rules are never carried into the frame.",
+        "UnlockableContent.unlocked() client branch reads alwaysUnlocked || unlocked || researched -- the unlocked field counts on a client (unlike unlockedHost, same slice); the proof pins this contrast.",
+        "The other two methods of the N2678 bundle (UnlockableContent.unlockedHost(), UnlockableContent.unlockedNow()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY UnlockableContent.unlocked()."
+      ]
     }
   },
   "version": 1

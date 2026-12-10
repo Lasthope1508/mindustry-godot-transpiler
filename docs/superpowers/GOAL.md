@@ -908,6 +908,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2675 `C08PlanetUpdateTotalRadiusProof` + `C08PlanetGetOrbitAngleProof` + `C08PlanetGetTransformProof` + `C08PlanetLookAtProof` — Linux GREEN 2026-12-10 (8 key each). First commit: cfee5ef4
 - [ ] N2676 `C08ItemSeqAddItemStackArrayProof` + `C08ItemSeqAddItemSeqProof` + `C08ItemSeqAddItemStackProof` + `C08ItemSeqAddItemProof` + `C08ItemSeqAddItemAmountProof` — Linux GREEN 2026-12-10 (8 key each). First commit: dd46a9d8.
 - [ ] N2677 `C08ItemSeqCheckNegativeProof` + `C08ItemSeqMinProof` + `C08ItemSeqSetProof` + `C08ItemSeqRemoveItemStackProof` + `C08ItemSeqRemoveItemProof` + `C08ItemSeqRemoveItemAmountProof` — Linux GREEN 2026-12-10 (8 key each). First commit: 845f7bf6.
+- [ ] N2678 `C08UnlockableContentUnlockedHostProof` + `C08UnlockableContentUnlockedNowProof` + `C08UnlockableContentUnlockedProof` — Linux GREEN 2026-12-10 (8 key each). First commit: e23bdf65.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

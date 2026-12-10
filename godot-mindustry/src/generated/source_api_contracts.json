@@ -108453,6 +108453,131 @@
       ],
       "runtime_proof": "/root/C08ItemSeqCheckNegativeProof; /root/C08ItemSeqMinProof; /root/C08ItemSeqSetProof; /root/C08ItemSeqRemoveItemStackProof; /root/C08ItemSeqRemoveItemProof; /root/C08ItemSeqRemoveItemAmountProof",
       "rule": "Source-backed ItemSeq remove/misc (ItemSeq.checkNegative(), ItemSeq.min(int), ItemSeq.set(Item, int), ItemSeq.remove(ItemStack), ItemSeq.remove(Item), ItemSeq.remove(Item, int)) state from type (N2677 bundled)."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state": {
+      "status": "active",
+      "source_slice": "N2678",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.unlockedHost()",
+      "params": [
+        {
+          "name": "net_is_client",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_host_input.net_is_client"
+        },
+        {
+          "name": "researched_contains",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_host_input.researched_contains"
+        },
+        {
+          "name": "unlocked",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_host_input.unlocked"
+        },
+        {
+          "name": "always_unlocked",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_host_input.always_unlocked"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unlocked_host"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_unlocked_host_registration",
+        "test_all_c08_unlockable_content_unlocked_host_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_host_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_host"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedHostProof",
+      "rule": "Source-backed UnlockableContent.unlockedHost() state from UnlockableContent.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state": {
+      "status": "active",
+      "source_slice": "N2678",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.unlockedNow()",
+      "params": [
+        {
+          "name": "net_is_client",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_now_input.net_is_client"
+        },
+        {
+          "name": "researched_contains",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_now_input.researched_contains"
+        },
+        {
+          "name": "unlocked",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_now_input.unlocked"
+        },
+        {
+          "name": "always_unlocked",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_now_input.always_unlocked"
+        },
+        {
+          "name": "is_campaign",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_now_input.is_campaign"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unlocked_now"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_unlocked_now_registration",
+        "test_all_c08_unlockable_content_unlocked_now_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_now_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_now"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowProof",
+      "rule": "Source-backed UnlockableContent.unlockedNow() state from UnlockableContent.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state": {
+      "status": "active",
+      "source_slice": "N2678",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.unlocked()",
+      "params": [
+        {
+          "name": "net_is_client",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_input.net_is_client"
+        },
+        {
+          "name": "researched_contains",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_input.researched_contains"
+        },
+        {
+          "name": "unlocked",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_input.unlocked"
+        },
+        {
+          "name": "always_unlocked",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_input.always_unlocked"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unlocked"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_unlocked_registration",
+        "test_all_c08_unlockable_content_unlocked_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedProof",
+      "rule": "Source-backed UnlockableContent.unlocked() state from UnlockableContent.java."
     }
   },
   "policy": {

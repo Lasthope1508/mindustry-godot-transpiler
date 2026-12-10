@@ -229322,6 +229322,262 @@
         "test_reference_graph_and_actual_c08_item_seq_remove_item_amount"
       ],
       "runtime_proof": "/root/C08ItemSeqRemoveItemAmountProof"
+    },
+    "source_unlockable_content_unlocked_host_input.net_is_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state",
+      "godot_symbol": "source_unlockable_content_unlocked_host_input.net_is_client",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedHost()",
+      "java_expr": "        return net != null && net.client() ?",
+      "rule": "The precomputed net != null && net.client() bool (UnlockableContent.java:267): net null reads false. The Net.client() callee body is NOT quoted or ported here -- it stays twin-pending via N804; the frame passes the bool.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_host_registration",
+        "test_all_c08_unlockable_content_unlocked_host_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_host_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_host"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedHostProof"
+    },
+    "source_unlockable_content_unlocked_host_input.researched_contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state",
+      "godot_symbol": "source_unlockable_content_unlocked_host_input.researched_contains",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedHost()",
+      "java_expr": "            alwaysUnlocked || state.rules.researched.contains(this) :",
+      "rule": "The precomputed state.rules.researched.contains(this) bool (UnlockableContent.java:268): whether the host researched set contains this content. The live Rules are never carried into the frame.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_host_registration",
+        "test_all_c08_unlockable_content_unlocked_host_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_host_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_host"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedHostProof"
+    },
+    "source_unlockable_content_unlocked_host_input.unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state",
+      "godot_symbol": "source_unlockable_content_unlocked_host_input.unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedHost()",
+      "java_expr": "            unlocked || alwaysUnlocked;",
+      "rule": "The unlocked field bool (UnlockableContent.java:269): whether this content is unlocked locally. Read only on the non-client branch.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_host_registration",
+        "test_all_c08_unlockable_content_unlocked_host_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_host_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_host"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedHostProof"
+    },
+    "source_unlockable_content_unlocked_host_input.always_unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state",
+      "godot_symbol": "source_unlockable_content_unlocked_host_input.always_unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedHost()",
+      "java_expr": "            unlocked || alwaysUnlocked;",
+      "rule": "The alwaysUnlocked field bool (UnlockableContent.java:268-269): whether this content is always unlocked. Read on both branches.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_host_registration",
+        "test_all_c08_unlockable_content_unlocked_host_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_host_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_host"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedHostProof"
+    },
+    "source_unlockable_content_unlocked_host_result.unlocked_host": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_host_state",
+      "godot_symbol": "source_unlockable_content_unlocked_host_result.unlocked_host",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedHost()",
+      "java_expr": "            unlocked || alwaysUnlocked;",
+      "rule": "The unlocked_host output (UnlockableContent.java:266-270).",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_host_registration",
+        "test_all_c08_unlockable_content_unlocked_host_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_host_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_host"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedHostProof"
+    },
+    "source_unlockable_content_unlocked_now_input.net_is_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state",
+      "godot_symbol": "source_unlockable_content_unlocked_now_input.net_is_client",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedNow()",
+      "java_expr": "        return net != null && net.client() ?",
+      "rule": "The precomputed net != null && net.client() bool read by the delegated unlocked() (UnlockableContent.java:278): net null reads false. The Net.client() callee body is NOT quoted or ported here -- it stays twin-pending via N804; the frame passes the bool.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_now_registration",
+        "test_all_c08_unlockable_content_unlocked_now_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_now_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_now"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowProof"
+    },
+    "source_unlockable_content_unlocked_now_input.researched_contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state",
+      "godot_symbol": "source_unlockable_content_unlocked_now_input.researched_contains",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedNow()",
+      "java_expr": "            alwaysUnlocked || unlocked || state.rules.researched.contains(this) :",
+      "rule": "The precomputed state.rules.researched.contains(this) bool read by the delegated unlocked() (UnlockableContent.java:279). The live Rules are never carried into the frame.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_now_registration",
+        "test_all_c08_unlockable_content_unlocked_now_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_now_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_now"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowProof"
+    },
+    "source_unlockable_content_unlocked_now_input.unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state",
+      "godot_symbol": "source_unlockable_content_unlocked_now_input.unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedNow()",
+      "java_expr": "            unlocked || alwaysUnlocked;",
+      "rule": "The unlocked field bool read by the delegated unlocked() (UnlockableContent.java:279-280).",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_now_registration",
+        "test_all_c08_unlockable_content_unlocked_now_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_now_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_now"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowProof"
+    },
+    "source_unlockable_content_unlocked_now_input.always_unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state",
+      "godot_symbol": "source_unlockable_content_unlocked_now_input.always_unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedNow()",
+      "java_expr": "            unlocked || alwaysUnlocked;",
+      "rule": "The alwaysUnlocked field bool read by the delegated unlocked() (UnlockableContent.java:279-280).",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_now_registration",
+        "test_all_c08_unlockable_content_unlocked_now_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_now_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_now"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowProof"
+    },
+    "source_unlockable_content_unlocked_now_input.is_campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state",
+      "godot_symbol": "source_unlockable_content_unlocked_now_input.is_campaign",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedNow()",
+      "java_expr": "        return unlocked() || !state.isCampaign();",
+      "rule": "The precomputed state.isCampaign() bool (UnlockableContent.java:274): call-line only -- the callee body is not quoted here; the frame passes the bool and GD negates it after the delegated unlocked() call, Java order.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_now_registration",
+        "test_all_c08_unlockable_content_unlocked_now_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_now_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_now"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowProof"
+    },
+    "source_unlockable_content_unlocked_now_result.unlocked_now": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_state",
+      "godot_symbol": "source_unlockable_content_unlocked_now_result.unlocked_now",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedNow()",
+      "java_expr": "        return unlocked() || !state.isCampaign();",
+      "rule": "The unlocked_now output (UnlockableContent.java:273-275).",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_now_registration",
+        "test_all_c08_unlockable_content_unlocked_now_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_now_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_now"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowProof"
+    },
+    "source_unlockable_content_unlocked_input.net_is_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state",
+      "godot_symbol": "source_unlockable_content_unlocked_input.net_is_client",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlocked()",
+      "java_expr": "        return net != null && net.client() ?",
+      "rule": "The precomputed net != null && net.client() bool (UnlockableContent.java:278): net null reads false. The Net.client() callee body is NOT quoted or ported here -- it stays twin-pending via N804; the frame passes the bool.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_registration",
+        "test_all_c08_unlockable_content_unlocked_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedProof"
+    },
+    "source_unlockable_content_unlocked_input.researched_contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state",
+      "godot_symbol": "source_unlockable_content_unlocked_input.researched_contains",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlocked()",
+      "java_expr": "            alwaysUnlocked || unlocked || state.rules.researched.contains(this) :",
+      "rule": "The precomputed state.rules.researched.contains(this) bool (UnlockableContent.java:279): whether the host researched set contains this content. The live Rules are never carried into the frame.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_registration",
+        "test_all_c08_unlockable_content_unlocked_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedProof"
+    },
+    "source_unlockable_content_unlocked_input.unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state",
+      "godot_symbol": "source_unlockable_content_unlocked_input.unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlocked()",
+      "java_expr": "            unlocked || alwaysUnlocked;",
+      "rule": "The unlocked field bool (UnlockableContent.java:279-280): whether this content is unlocked locally. Read on both branches.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_registration",
+        "test_all_c08_unlockable_content_unlocked_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedProof"
+    },
+    "source_unlockable_content_unlocked_input.always_unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state",
+      "godot_symbol": "source_unlockable_content_unlocked_input.always_unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlocked()",
+      "java_expr": "            unlocked || alwaysUnlocked;",
+      "rule": "The alwaysUnlocked field bool (UnlockableContent.java:279-280): whether this content is always unlocked. Read on both branches.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_registration",
+        "test_all_c08_unlockable_content_unlocked_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedProof"
+    },
+    "source_unlockable_content_unlocked_result.unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_state",
+      "godot_symbol": "source_unlockable_content_unlocked_result.unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlocked()",
+      "java_expr": "            unlocked || alwaysUnlocked;",
+      "rule": "The unlocked output (UnlockableContent.java:277-281).",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_registration",
+        "test_all_c08_unlockable_content_unlocked_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedProof"
     }
   },
   "version": 1
