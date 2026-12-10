@@ -2037,6 +2037,47 @@
       ],
       "runtime_proof": "/root/C08ItemSenseProof; /root/C08LiquidSenseProof; /root/C08UnitTypeSenseProof"
     },
+    "N2675": {
+      "canonical_ledger": "source_slice_ledger.N2675",
+      "status": "done",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.updateTotalRadius(); Planet.getOrbitAngle(); Planet.getTransform(Mat3D); Planet.lookAt(Sector, Vec3)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_update_total_radius_state; SourceContentRegistryRuntimeState.source_planet_get_orbit_angle_state; SourceContentRegistryRuntimeState.source_planet_get_transform_state; SourceContentRegistryRuntimeState.source_planet_look_at_state",
+      "source_symbols": [
+        "source_planet_update_total_radius_input.radius",
+        "source_planet_update_total_radius_input.children",
+        "source_planet_update_total_radius_result.total_radius",
+        "source_planet_get_orbit_angle_input.orbit_offset",
+        "source_planet_get_orbit_angle_input.seconds",
+        "source_planet_get_orbit_angle_input.orbit_time",
+        "source_planet_get_orbit_angle_result.orbit_angle",
+        "source_planet_get_transform_input.position",
+        "source_planet_get_transform_input.rotation",
+        "source_planet_get_transform_result.transform",
+        "source_planet_look_at_input.tile_v",
+        "source_planet_look_at_input.rotation",
+        "source_planet_look_at_result.look_at"
+      ],
+      "tests": [
+        "test_c08_planet_update_total_radius_registration",
+        "test_all_c08_planet_update_total_radius_input_evidence_is_exact",
+        "test_planet_update_total_radius_state",
+        "test_reference_graph_and_actual_c08_planet_update_total_radius",
+        "test_c08_planet_get_orbit_angle_registration",
+        "test_all_c08_planet_get_orbit_angle_input_evidence_is_exact",
+        "test_planet_get_orbit_angle_state",
+        "test_reference_graph_and_actual_c08_planet_get_orbit_angle",
+        "test_c08_planet_get_transform_registration",
+        "test_all_c08_planet_get_transform_input_evidence_is_exact",
+        "test_planet_get_transform_state",
+        "test_reference_graph_and_actual_c08_planet_get_transform",
+        "test_c08_planet_look_at_registration",
+        "test_all_c08_planet_look_at_input_evidence_is_exact",
+        "test_planet_look_at_state",
+        "test_reference_graph_and_actual_c08_planet_look_at"
+      ],
+      "runtime_proof": "/root/C08PlanetUpdateTotalRadiusProof; /root/C08PlanetGetOrbitAngleProof; /root/C08PlanetGetTransformProof; /root/C08PlanetLookAtProof"
+    },
     "N779": {
       "canonical_ledger": "source_slice_ledger.N779",
       "status": "done",

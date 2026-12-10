@@ -1684,6 +1684,36 @@ static func source_planet_has_grid_state(grid_present: bool, generator_present: 
 static func source_planet_is_landable_state(sectors_size: int) -> Dictionary:
 	return {"is_landable": sectors_size > 0}
 
+# Planet.updateTotalRadius() (N2675, Planet.java:337-343):
+#     public void updateTotalRadius(){
+#         totalRadius = radius;
+#         for(Planet planet : children){
+#             //max with highest outer bound planet
+#             totalRadius = Math.max(totalRadius, planet.orbitRadius + planet.totalRadius);
+#         }
+#     }
+# VOID in Java (mutates the totalRadius field,
+# Planet.java:73); GD returns the recomputed
+# value in the Dictionary envelope. The frame
+# carries the radius (Planet.java:57) and the
+# children (Planet.java:157) as an Array of
+# step dicts (orbit_radius, total_radius) --
+# never the live Planet objects. The total
+# starts at the own radius and takes the max
+# with each child outer bound (orbitRadius +
+# totalRadius). After isLandable (Java 333)
+# and before getLightNormal (Java 345).
+# TRAP (own radius floor): with no children
+# the total is exactly the own radius, never
+# zero.
+static func source_planet_update_total_radius_state(radius: float, children: Array) -> Dictionary:
+	var total_radius: float = radius
+	for child in children:
+		var orbit_radius: float = child.get("orbit_radius", 0.0)
+		var child_total_radius: float = child.get("total_radius", 0.0)
+		total_radius = maxf(total_radius, orbit_radius + child_total_radius)
+	return {"total_radius": total_radius}
+
 # Planet.getLightNormal() (N2608, Planet.java:345-347):
 #     public Vec3 getLightNormal(){
 #         return Tmp.v31.set(solarSystem.position).sub(position).nor();
@@ -1703,6 +1733,29 @@ static func source_planet_is_landable_state(sectors_size: int) -> Dictionary:
 # coincident positions give Vector3.ZERO.
 static func source_planet_get_light_normal_state(solar_system_position: Vector3, position: Vector3) -> Dictionary:
 	return {"light_normal": (solar_system_position - position).normalized()}
+
+# Planet.getOrbitAngle() (N2675, Planet.java:350-352):
+#     public float getOrbitAngle(){
+#         return (orbitOffset + universe.secondsf() / (orbitTime / 360f)) % 360f;
+#     }
+# The orbital angle in degrees from universe
+# time: the random orbit offset (Planet.java:79)
+# plus elapsed seconds over seconds-per-degree
+# (orbitTime Planet.java:75), wrapped by the
+# Java float remainder. The frame carries the
+# offset, the precomputed universe.secondsf()
+# value and the orbit time -- never the live
+# Universe. GD fmod matches the Java float %
+# (truncated, sign of the dividend), so a
+# negative total stays negative instead of
+# wrapping to 360. After getLightNormal
+# (Java 345) and before addParentOffset
+# (Java 366).
+# TRAP (remainder, not modulo): Java % keeps
+# the dividend sign -- GD must use fmod, not
+# fposmod.
+static func source_planet_get_orbit_angle_state(orbit_offset: float, seconds: float, orbit_time: float) -> Dictionary:
+	return {"orbit_angle": fmod(orbit_offset + seconds / (orbit_time / 360.0), 360.0)}
 
 # Planet.addParentOffset(Vec3) (N2657, Planet.java:366-373):
 #     public Vec3 addParentOffset(Vec3 in){
@@ -1755,6 +1808,34 @@ static func source_planet_get_world_position_state(chain: Array) -> Dictionary:
 			var orbit_angle: float = step.get("orbit_angle", 0.0)
 			result = Vector3(result.x + orbit_radius * cos(deg_to_rad(orbit_angle)), result.y, result.z + orbit_radius * sin(deg_to_rad(orbit_angle)))
 	return {"world_position": result}
+
+# Planet.getTransform(Mat3D) (N2675, Planet.java:406-408):
+#     public Mat3D getTransform(Mat3D mat){
+#         return mat.setToTranslation(position).rotate(Vec3.Y, getRotation());
+#     }
+# The planet transform: a translation to the
+# position (Planet.java:47) postmultiplied by
+# the Y-axis self-rotation. getRotation() is
+# NOT ported here (randomSeed frame) -- the
+# frame passes the rotation in degrees
+# precomputed. GD returns the arc Mat3D val
+# array: 16 floats, column-major (Mat3D.java
+# M00=0, M20=2, M02=8, M22=10, translation in
+# the 4th column M03/M13/M23=12/13/14). The Y
+# rotation has cos on M00/M22, sin on M02 and
+# -sin on M20 (arc quaternion convention);
+# the translation column is untouched by the
+# postmultiplied rotation. After
+# getWorldPosition (Java 377) and before
+# getSector (Java 494).
+# TRAP (column-major): val index order is
+# column by column -- M02 (sin) sits at index
+# 8, M20 (-sin) at index 2.
+static func source_planet_get_transform_state(position: Vector3, rotation: float) -> Dictionary:
+	var angle: float = deg_to_rad(rotation)
+	var c: float = cos(angle)
+	var s: float = sin(angle)
+	return {"transform": [c, 0.0, -s, 0.0, 0.0, 1.0, 0.0, 0.0, s, 0.0, c, 0.0, position.x, position.y, position.z, 1.0]}
 
 # Planet.getSector(Ptile) (N2613, Planet.java:494-495):
 #     public Sector getSector(Ptile tile){
@@ -1820,6 +1901,32 @@ static func source_planet_intersect_state(ray_origin: Vector3, ray_direction: Ve
 # beyond the precomputed input.
 static func source_planet_visible_state(visible: bool) -> Dictionary:
 	return {"visible": visible}
+
+# Planet.lookAt(Sector, Vec3) (N2675, Planet.java:692-694):
+#     public Vec3 lookAt(Sector sector, Vec3 out){
+#         return out.set(sector.tile.v).rotate(Vec3.Y, -getRotation());
+#     }
+# The sector tile direction un-rotated by the
+# planet self-rotation: the tile vector
+# (Sector.tile, Sector.java:29) rotated around
+# Y by the NEGATED rotation. getRotation() is
+# NOT ported here (randomSeed frame) -- the
+# frame carries the tile vector and the
+# rotation in degrees precomputed, never the
+# live Sector. GD applies the arc Vec3.rotate
+# Y formula directly (Mat3D M02=sin, M20=-sin
+# at angle -rotation): x' = cos*x + sin*z,
+# z' = -sin*x + cos*z, y untouched. After
+# visible (Java 529), last Planet method in
+# this home.
+# TRAP (negated angle): lookAt rotates by
+# -getRotation(), opposite sign to
+# getTransform.
+static func source_planet_look_at_state(tile_v: Vector3, rotation: float) -> Dictionary:
+	var angle: float = deg_to_rad(-rotation)
+	var c: float = cos(angle)
+	var s: float = sin(angle)
+	return {"look_at": Vector3(c * tile_v.x + s * tile_v.z, tile_v.y, -s * tile_v.x + c * tile_v.z)}
 
 # Planets.makeAsteroid() (N2648, Planets.java:172-210):
 #     private static Planet makeAsteroid(String name, Planet parent, Block base, Block tint, int seed, float tintThresh, int pieces, float scale, Cons<AsteroidGenerator> cgen){

@@ -107561,6 +107561,211 @@
       ],
       "runtime_proof": "/root/C08ItemSenseProof; /root/C08LiquidSenseProof; /root/C08UnitTypeSenseProof",
       "rule": "Source-backed sense (double) (Item.sense, Liquid.sense, UnitType.sense) state from type (N2674 bundled)."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_update_total_radius_state": {
+      "status": "active",
+      "source_slice": "N2675",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.updateTotalRadius()",
+      "params": [
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_update_total_radius_input.radius"
+        },
+        {
+          "name": "children",
+          "type": "Array",
+          "schema": "source_planet_update_total_radius_input.children"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "total_radius"
+      ],
+      "tests": [
+        "test_c08_planet_update_total_radius_registration",
+        "test_all_c08_planet_update_total_radius_input_evidence_is_exact",
+        "test_planet_update_total_radius_state",
+        "test_reference_graph_and_actual_c08_planet_update_total_radius"
+      ],
+      "runtime_proof": "/root/C08PlanetUpdateTotalRadiusProof",
+      "rule": "Source-backed Planet.updateTotalRadius() state from Planet.java."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_get_orbit_angle_state": {
+      "status": "active",
+      "source_slice": "N2675",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.getOrbitAngle()",
+      "params": [
+        {
+          "name": "orbit_offset",
+          "type": "float",
+          "schema": "source_planet_get_orbit_angle_input.orbit_offset"
+        },
+        {
+          "name": "seconds",
+          "type": "float",
+          "schema": "source_planet_get_orbit_angle_input.seconds"
+        },
+        {
+          "name": "orbit_time",
+          "type": "float",
+          "schema": "source_planet_get_orbit_angle_input.orbit_time"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "orbit_angle"
+      ],
+      "tests": [
+        "test_c08_planet_get_orbit_angle_registration",
+        "test_all_c08_planet_get_orbit_angle_input_evidence_is_exact",
+        "test_planet_get_orbit_angle_state",
+        "test_reference_graph_and_actual_c08_planet_get_orbit_angle"
+      ],
+      "runtime_proof": "/root/C08PlanetGetOrbitAngleProof",
+      "rule": "Source-backed Planet.getOrbitAngle() state from Planet.java."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_get_transform_state": {
+      "status": "active",
+      "source_slice": "N2675",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.getTransform(Mat3D)",
+      "params": [
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_planet_get_transform_input.position"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_planet_get_transform_input.rotation"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "transform"
+      ],
+      "tests": [
+        "test_c08_planet_get_transform_registration",
+        "test_all_c08_planet_get_transform_input_evidence_is_exact",
+        "test_planet_get_transform_state",
+        "test_reference_graph_and_actual_c08_planet_get_transform"
+      ],
+      "runtime_proof": "/root/C08PlanetGetTransformProof",
+      "rule": "Source-backed Planet.getTransform(Mat3D) state from Planet.java."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_look_at_state": {
+      "status": "active",
+      "source_slice": "N2675",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.lookAt(Sector, Vec3)",
+      "params": [
+        {
+          "name": "tile_v",
+          "type": "Vector3",
+          "schema": "source_planet_look_at_input.tile_v"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_planet_look_at_input.rotation"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "look_at"
+      ],
+      "tests": [
+        "test_c08_planet_look_at_registration",
+        "test_all_c08_planet_look_at_input_evidence_is_exact",
+        "test_planet_look_at_state",
+        "test_reference_graph_and_actual_c08_planet_look_at"
+      ],
+      "runtime_proof": "/root/C08PlanetLookAtProof",
+      "rule": "Source-backed Planet.lookAt(Sector, Vec3) state from Planet.java."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_update_total_radius_state; SourceContentRegistryRuntimeState.source_planet_get_orbit_angle_state; SourceContentRegistryRuntimeState.source_planet_get_transform_state; SourceContentRegistryRuntimeState.source_planet_look_at_state": {
+      "status": "active",
+      "source_slice": "N2675",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.updateTotalRadius(); Planet.getOrbitAngle(); Planet.getTransform(Mat3D); Planet.lookAt(Sector, Vec3)",
+      "params": [
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_update_total_radius_input.radius"
+        },
+        {
+          "name": "children",
+          "type": "Array",
+          "schema": "source_planet_update_total_radius_input.children"
+        },
+        {
+          "name": "orbit_offset",
+          "type": "float",
+          "schema": "source_planet_get_orbit_angle_input.orbit_offset"
+        },
+        {
+          "name": "seconds",
+          "type": "float",
+          "schema": "source_planet_get_orbit_angle_input.seconds"
+        },
+        {
+          "name": "orbit_time",
+          "type": "float",
+          "schema": "source_planet_get_orbit_angle_input.orbit_time"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_planet_get_transform_input.position"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_planet_get_transform_input.rotation"
+        },
+        {
+          "name": "tile_v",
+          "type": "Vector3",
+          "schema": "source_planet_look_at_input.tile_v"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_planet_look_at_input.rotation"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "total_radius",
+        "orbit_angle",
+        "transform",
+        "look_at"
+      ],
+      "tests": [
+        "test_c08_planet_update_total_radius_registration",
+        "test_all_c08_planet_update_total_radius_input_evidence_is_exact",
+        "test_planet_update_total_radius_state",
+        "test_reference_graph_and_actual_c08_planet_update_total_radius",
+        "test_c08_planet_get_orbit_angle_registration",
+        "test_all_c08_planet_get_orbit_angle_input_evidence_is_exact",
+        "test_planet_get_orbit_angle_state",
+        "test_reference_graph_and_actual_c08_planet_get_orbit_angle",
+        "test_c08_planet_get_transform_registration",
+        "test_all_c08_planet_get_transform_input_evidence_is_exact",
+        "test_planet_get_transform_state",
+        "test_reference_graph_and_actual_c08_planet_get_transform",
+        "test_c08_planet_look_at_registration",
+        "test_all_c08_planet_look_at_input_evidence_is_exact",
+        "test_planet_look_at_state",
+        "test_reference_graph_and_actual_c08_planet_look_at"
+      ],
+      "runtime_proof": "/root/C08PlanetUpdateTotalRadiusProof; /root/C08PlanetGetOrbitAngleProof; /root/C08PlanetGetTransformProof; /root/C08PlanetLookAtProof",
+      "rule": "Source-backed Planet compute (Planet.updateTotalRadius, Planet.getOrbitAngle, Planet.getTransform, Planet.lookAt) state from type (N2675 bundled)."
     }
   },
   "policy": {

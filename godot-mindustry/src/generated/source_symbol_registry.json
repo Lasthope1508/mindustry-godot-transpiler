@@ -228186,6 +228186,214 @@
         "test_reference_graph_and_actual_c08_unit_type_sense"
       ],
       "runtime_proof": "/root/C08UnitTypeSenseProof"
+    },
+    "source_planet_update_total_radius_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_update_total_radius_state",
+      "godot_symbol": "source_planet_update_total_radius_input.radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.updateTotalRadius()",
+      "java_expr": "        totalRadius = radius;",
+      "rule": "The precomputed radius field (Planet.java:57, read at 338): the sphere radius the total starts from before child outer bounds are considered.",
+      "tests": [
+        "test_c08_planet_update_total_radius_registration",
+        "test_all_c08_planet_update_total_radius_input_evidence_is_exact",
+        "test_planet_update_total_radius_state",
+        "test_reference_graph_and_actual_c08_planet_update_total_radius"
+      ],
+      "runtime_proof": "/root/C08PlanetUpdateTotalRadiusProof"
+    },
+    "source_planet_update_total_radius_input.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_update_total_radius_state",
+      "godot_symbol": "source_planet_update_total_radius_input.children",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.updateTotalRadius()",
+      "java_expr": "        for(Planet planet : children){",
+      "rule": "The precomputed children (Planet.java:157, iterated at 339) as an Array of step dicts (orbit_radius Planet.java:71, total_radius Planet.java:73); each child outer bound is orbitRadius + totalRadius (Planet.java:341). The live Planet objects are never carried into the frame.",
+      "tests": [
+        "test_c08_planet_update_total_radius_registration",
+        "test_all_c08_planet_update_total_radius_input_evidence_is_exact",
+        "test_planet_update_total_radius_state",
+        "test_reference_graph_and_actual_c08_planet_update_total_radius"
+      ],
+      "runtime_proof": "/root/C08PlanetUpdateTotalRadiusProof"
+    },
+    "source_planet_update_total_radius_result.total_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_update_total_radius_state",
+      "godot_symbol": "source_planet_update_total_radius_result.total_radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.updateTotalRadius()",
+      "java_expr": "            totalRadius = Math.max(totalRadius, planet.orbitRadius + planet.totalRadius);",
+      "rule": "The recomputed totalRadius (Planet.java:73, assigned at 338 and 341): the max of the own radius and every child outer bound; returned in the envelope because the Java method is VOID.",
+      "tests": [
+        "test_c08_planet_update_total_radius_registration",
+        "test_all_c08_planet_update_total_radius_input_evidence_is_exact",
+        "test_planet_update_total_radius_state",
+        "test_reference_graph_and_actual_c08_planet_update_total_radius"
+      ],
+      "runtime_proof": "/root/C08PlanetUpdateTotalRadiusProof"
+    },
+    "source_planet_get_orbit_angle_input.orbit_offset": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_orbit_angle_state",
+      "godot_symbol": "source_planet_get_orbit_angle_input.orbit_offset",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getOrbitAngle()",
+      "java_expr": "        return (orbitOffset + universe.secondsf() / (orbitTime / 360f)) % 360f;",
+      "rule": "The precomputed orbitOffset field (Planet.java:79, read at 351): the random orbit angle offset in degrees.",
+      "tests": [
+        "test_c08_planet_get_orbit_angle_registration",
+        "test_all_c08_planet_get_orbit_angle_input_evidence_is_exact",
+        "test_planet_get_orbit_angle_state",
+        "test_reference_graph_and_actual_c08_planet_get_orbit_angle"
+      ],
+      "runtime_proof": "/root/C08PlanetGetOrbitAngleProof"
+    },
+    "source_planet_get_orbit_angle_input.seconds": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_orbit_angle_state",
+      "godot_symbol": "source_planet_get_orbit_angle_input.seconds",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getOrbitAngle()",
+      "java_expr": "        return (orbitOffset + universe.secondsf() / (orbitTime / 360f)) % 360f;",
+      "rule": "The precomputed universe.secondsf() value (Planet.java:351, Universe.java:289-291): elapsed universe time in seconds. The live Universe is never carried into the frame.",
+      "tests": [
+        "test_c08_planet_get_orbit_angle_registration",
+        "test_all_c08_planet_get_orbit_angle_input_evidence_is_exact",
+        "test_planet_get_orbit_angle_state",
+        "test_reference_graph_and_actual_c08_planet_get_orbit_angle"
+      ],
+      "runtime_proof": "/root/C08PlanetGetOrbitAngleProof"
+    },
+    "source_planet_get_orbit_angle_input.orbit_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_orbit_angle_state",
+      "godot_symbol": "source_planet_get_orbit_angle_input.orbit_time",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getOrbitAngle()",
+      "java_expr": "        return (orbitOffset + universe.secondsf() / (orbitTime / 360f)) % 360f;",
+      "rule": "The precomputed orbitTime field (Planet.java:75, read at 351): seconds for one full orbit; orbitTime / 360 is seconds per degree.",
+      "tests": [
+        "test_c08_planet_get_orbit_angle_registration",
+        "test_all_c08_planet_get_orbit_angle_input_evidence_is_exact",
+        "test_planet_get_orbit_angle_state",
+        "test_reference_graph_and_actual_c08_planet_get_orbit_angle"
+      ],
+      "runtime_proof": "/root/C08PlanetGetOrbitAngleProof"
+    },
+    "source_planet_get_orbit_angle_result.orbit_angle": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_orbit_angle_state",
+      "godot_symbol": "source_planet_get_orbit_angle_result.orbit_angle",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getOrbitAngle()",
+      "java_expr": "        return (orbitOffset + universe.secondsf() / (orbitTime / 360f)) % 360f;",
+      "rule": "The orbit angle output (Planet.java:350-352): offset plus elapsed degrees, wrapped by the Java float remainder into (-360, 360).",
+      "tests": [
+        "test_c08_planet_get_orbit_angle_registration",
+        "test_all_c08_planet_get_orbit_angle_input_evidence_is_exact",
+        "test_planet_get_orbit_angle_state",
+        "test_reference_graph_and_actual_c08_planet_get_orbit_angle"
+      ],
+      "runtime_proof": "/root/C08PlanetGetOrbitAngleProof"
+    },
+    "source_planet_get_transform_input.position": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_transform_state",
+      "godot_symbol": "source_planet_get_transform_input.position",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getTransform(Mat3D)",
+      "java_expr": "        return mat.setToTranslation(position).rotate(Vec3.Y, getRotation());",
+      "rule": "The precomputed position field (Planet.java:47, read at 407) as a Vector3: the global planet position the translation matrix is set to.",
+      "tests": [
+        "test_c08_planet_get_transform_registration",
+        "test_all_c08_planet_get_transform_input_evidence_is_exact",
+        "test_planet_get_transform_state",
+        "test_reference_graph_and_actual_c08_planet_get_transform"
+      ],
+      "runtime_proof": "/root/C08PlanetGetTransformProof"
+    },
+    "source_planet_get_transform_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_transform_state",
+      "godot_symbol": "source_planet_get_transform_input.rotation",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getTransform(Mat3D)",
+      "java_expr": "        return mat.setToTranslation(position).rotate(Vec3.Y, getRotation());",
+      "rule": "The precomputed getRotation() value in degrees (Planet.java:407): the Y-axis self-rotation postmultiplied onto the translation. getRotation() itself is not ported here (randomSeed frame).",
+      "tests": [
+        "test_c08_planet_get_transform_registration",
+        "test_all_c08_planet_get_transform_input_evidence_is_exact",
+        "test_planet_get_transform_state",
+        "test_reference_graph_and_actual_c08_planet_get_transform"
+      ],
+      "runtime_proof": "/root/C08PlanetGetTransformProof"
+    },
+    "source_planet_get_transform_result.transform": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_transform_state",
+      "godot_symbol": "source_planet_get_transform_result.transform",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getTransform(Mat3D)",
+      "java_expr": "        return mat.setToTranslation(position).rotate(Vec3.Y, getRotation());",
+      "rule": "The transform output (Planet.java:406-408): the arc Mat3D val array, 16 floats column-major -- Y-rotation part plus the position in the 4th column.",
+      "tests": [
+        "test_c08_planet_get_transform_registration",
+        "test_all_c08_planet_get_transform_input_evidence_is_exact",
+        "test_planet_get_transform_state",
+        "test_reference_graph_and_actual_c08_planet_get_transform"
+      ],
+      "runtime_proof": "/root/C08PlanetGetTransformProof"
+    },
+    "source_planet_look_at_input.tile_v": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_look_at_state",
+      "godot_symbol": "source_planet_look_at_input.tile_v",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.lookAt(Sector, Vec3)",
+      "java_expr": "        return out.set(sector.tile.v).rotate(Vec3.Y, -getRotation());",
+      "rule": "The precomputed sector.tile.v vector (Planet.java:693, Sector.tile Sector.java:29) as a Vector3: the sector tile direction on the unit sphere. The live Sector is never carried into the frame.",
+      "tests": [
+        "test_c08_planet_look_at_registration",
+        "test_all_c08_planet_look_at_input_evidence_is_exact",
+        "test_planet_look_at_state",
+        "test_reference_graph_and_actual_c08_planet_look_at"
+      ],
+      "runtime_proof": "/root/C08PlanetLookAtProof"
+    },
+    "source_planet_look_at_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_look_at_state",
+      "godot_symbol": "source_planet_look_at_input.rotation",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.lookAt(Sector, Vec3)",
+      "java_expr": "        return out.set(sector.tile.v).rotate(Vec3.Y, -getRotation());",
+      "rule": "The precomputed getRotation() value in degrees (Planet.java:693): GD rotates by its negation around Y. getRotation() itself is not ported here (randomSeed frame).",
+      "tests": [
+        "test_c08_planet_look_at_registration",
+        "test_all_c08_planet_look_at_input_evidence_is_exact",
+        "test_planet_look_at_state",
+        "test_reference_graph_and_actual_c08_planet_look_at"
+      ],
+      "runtime_proof": "/root/C08PlanetLookAtProof"
+    },
+    "source_planet_look_at_result.look_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_look_at_state",
+      "godot_symbol": "source_planet_look_at_result.look_at",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.lookAt(Sector, Vec3)",
+      "java_expr": "        return out.set(sector.tile.v).rotate(Vec3.Y, -getRotation());",
+      "rule": "The lookAt output (Planet.java:692-694): the tile vector rotated around Y by -rotation, y component untouched.",
+      "tests": [
+        "test_c08_planet_look_at_registration",
+        "test_all_c08_planet_look_at_input_evidence_is_exact",
+        "test_planet_look_at_state",
+        "test_reference_graph_and_actual_c08_planet_look_at"
+      ],
+      "runtime_proof": "/root/C08PlanetLookAtProof"
     }
   },
   "version": 1
