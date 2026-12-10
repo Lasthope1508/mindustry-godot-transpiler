@@ -1,0 +1,88 @@
+{
+  "updated_at": "2026-12-10T11:19:32.738624+00:00",
+  "stage": "OBJECT_REFERENCE_CHECKS_GREEN_READY_FOR_LOCAL_COMMIT",
+  "base": "ebaa7b0243a62ec74a0b7ce8cad0d2e4ba15c8ed",
+  "source_method_credit": 0,
+  "new_n": null,
+  "native_gui_flags": 14,
+  "engine": "4.6.2.stable.official.71f334935",
+  "runtime_errors": 0,
+  "warnings": 0,
+  "mcp_repeat": true,
+  "targeted_tests": 3,
+  "affected_tests": 11,
+  "wiring_tests": 32,
+  "validators_errors": 0,
+  "affected_terminal": true,
+  "wiring_terminal": true,
+  "ssot_registered": true,
+  "committed": false,
+  "pushed": false,
+  "batch_gate_accepted": false,
+  "source_hashes": {
+    "godot-mindustry/src/runtime/JavaObjectReference.gd": "c4deee122cd8014f8f036dd54303070deee69b460852b52c02cf52ca37df52ac",
+    "godot-mindustry/tools/runtime_proofs/JavaObjectReferenceProof.gd": "c74306684e1044fd4894b50432fd73c90f58482a897adfc6c1182365a806b0c6",
+    "godot-mindustry/tools/runtime_proofs/JavaObjectReferenceNativeProof.gd": "f8ceb9ef448998c7de18108df424ca823b85df7dfe45667f14aa0ab2ac92c6da",
+    "godot-mindustry/tools/runtime_proofs/JavaObjectReferenceNativeProof.tscn": "55ca21373801e1421dcb966a149794141a5d9e9ecc19859222b9ebf948adb760",
+    "tools/mindustry_godot_transpiler/tests/test_java_object_reference.py": "484bb0ae7f5cf6e48700f3f92eee563536f228f08da9c88887f340b92137b20e",
+    "tools/mindustry_godot_transpiler/register_java_object_reference.py": "2775929dfde6dc6ee94c4c1b3cd5decd542ff92ff1009b1af3b7ac4d4561d8ff",
+    "godot-mindustry/src/generated/source_symbol_registry.json": "e327d1b9fc31bf68343ef2ada94d0d98a9640c3ab3fcb31a3d5f5f4c6b4e5a94",
+    "docs/superpowers/reports/2026-12-10-object-reference-identity-prerequisite.md": "55f45feb36298e26b9da971cd329bf97bf2b783680775642d08dbeaf50a187d4"
+  },
+  "next_action": "Review exact Object identity prerequisite files and commit locally; next closed production equals cohort and source-backed String/boxed reference semantics before full ConditionOp. Refresh/integrate main at batch freeze; mirror and full frozen gate before push. No full Object, Structs.eq or ConditionOp acceptance.",
+  "archive_sha256": "79fdd7a807700b6e7026425b6fa5aefd28f2c9f4c298a1e444cb220caf5dea7f",
+  "evidence": {
+    "object-reference-affected-regressions.log": {
+      "bytes": 5895,
+      "sha256": "27d32ed291dde2f3486e0a2e57c79b73dc7eeb85f6ff6ffe5e3b1cb95b153e3e"
+    },
+    "object-reference-authority-red.log": {
+      "bytes": 1047,
+      "sha256": "56b6d6e33069f8f901d65c5d7b9b0041aa2f3b9993fa09a422639b9629a0cb31"
+    },
+    "object-reference-final-green.log": {
+      "bytes": 1270,
+      "sha256": "50dcd20d3646c3ff1eb782ec5a708517ebda39bf1b137154f5938e70c65be66a"
+    },
+    "object-reference-green.log": {
+      "bytes": 931,
+      "sha256": "53448138326c6e542e4a6c41f54f25b8afda34ddbe1597d34faf64e61cbbe845"
+    },
+    "object-reference-mcp-transcript.json": {
+      "bytes": 12498,
+      "sha256": "1416167fed72f424f137dbe92b6b071db7aa57efb26de26d291c14cf341fcec1"
+    },
+    "object-reference-native-debug.json": {
+      "bytes": 2649,
+      "sha256": "46a1d5ed58b36b6bcb637fa3f2ef5a8cd484c0a12a99af543db6816cad211a56"
+    },
+    "object-reference-progress.json": {
+      "bytes": 2134,
+      "sha256": "e608c24a816b1b7c87b69eb3f6da0172505fdeecdefda67ce55e8d52b7a93daa"
+    },
+    "object-reference-red.log": {
+      "bytes": 1142,
+      "sha256": "e4f64e6868991a65941db818b17b048a75136c61291ff44de18344c6e62b13c0"
+    },
+    "object-reference-registered-green.log": {
+      "bytes": 1092,
+      "sha256": "29c1fc74ef10d77198260aa61f52ac2d2eb4de42000b04368d4a1dd0c862ca83"
+    },
+    "object-reference-registration-red.log": {
+      "bytes": 1000,
+      "sha256": "87d021016d04cb20d7bcdc2a564b1050efdd4d749983237447dfc777c64bb938"
+    },
+    "object-reference-six-validators.json": {
+      "bytes": 73363,
+      "sha256": "2ad74d9bf0eb484d1aa3d2dbec17a586a3f2b7e07c31ab082ce3b6649b09cf87"
+    },
+    "object-reference-wiring.log": {
+      "bytes": 5725,
+      "sha256": "ce4d592344992cf36e775d383514357442f9336be3e478cd7db63146bb1e4b4b"
+    },
+    "object-equals-source-read-20261210.json": {
+      "bytes": 319,
+      "sha256": "dc6817fe06f9191ea5c68e98c848b3902014f953f6cc951d690f19ef291b394f"
+    }
+  }
+}
