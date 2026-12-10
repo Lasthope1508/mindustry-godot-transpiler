@@ -108076,6 +108076,383 @@
       ],
       "runtime_proof": "/root/C08ItemSeqAddItemStackArrayProof; /root/C08ItemSeqAddItemSeqProof; /root/C08ItemSeqAddItemStackProof; /root/C08ItemSeqAddItemProof; /root/C08ItemSeqAddItemAmountProof",
       "rule": "Source-backed ItemSeq add (ItemSeq.add(ItemStack[]), ItemSeq.add(ItemSeq), ItemSeq.add(ItemStack), ItemSeq.add(Item), ItemSeq.add(Item, int)) state from type (N2676 bundled)."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_check_negative_state": {
+      "status": "active",
+      "source_slice": "N2677",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.checkNegative()",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_check_negative_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_check_negative_input.total"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "values",
+        "total"
+      ],
+      "tests": [
+        "test_c08_item_seq_check_negative_registration",
+        "test_all_c08_item_seq_check_negative_input_evidence_is_exact",
+        "test_item_seq_check_negative_state",
+        "test_reference_graph_and_actual_c08_item_seq_check_negative"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCheckNegativeProof",
+      "rule": "Source-backed ItemSeq.checkNegative() state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_min_state": {
+      "status": "active",
+      "source_slice": "N2677",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.min(int)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_min_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_min_input.total"
+        },
+        {
+          "name": "item_ids",
+          "type": "Array",
+          "schema": "source_item_seq_min_input.item_ids"
+        },
+        {
+          "name": "number",
+          "type": "int",
+          "schema": "source_item_seq_min_input.number"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "values",
+        "total"
+      ],
+      "tests": [
+        "test_c08_item_seq_min_registration",
+        "test_all_c08_item_seq_min_input_evidence_is_exact",
+        "test_item_seq_min_state",
+        "test_reference_graph_and_actual_c08_item_seq_min"
+      ],
+      "runtime_proof": "/root/C08ItemSeqMinProof",
+      "rule": "Source-backed ItemSeq.min(int) state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_set_state": {
+      "status": "active",
+      "source_slice": "N2677",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.set(Item, int)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_set_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_set_input.total"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_set_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_seq_set_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "values",
+        "total"
+      ],
+      "tests": [
+        "test_c08_item_seq_set_registration",
+        "test_all_c08_item_seq_set_input_evidence_is_exact",
+        "test_item_seq_set_state",
+        "test_reference_graph_and_actual_c08_item_seq_set"
+      ],
+      "runtime_proof": "/root/C08ItemSeqSetProof",
+      "rule": "Source-backed ItemSeq.set(Item, int) state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_remove_item_stack_state": {
+      "status": "active",
+      "source_slice": "N2677",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.remove(ItemStack)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_remove_item_stack_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_remove_item_stack_input.total"
+        },
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_item_seq_remove_item_stack_input.stack"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "values",
+        "total"
+      ],
+      "tests": [
+        "test_c08_item_seq_remove_item_stack_registration",
+        "test_all_c08_item_seq_remove_item_stack_input_evidence_is_exact",
+        "test_item_seq_remove_item_stack_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_stack"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemStackProof",
+      "rule": "Source-backed ItemSeq.remove(ItemStack) state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_remove_item_state": {
+      "status": "active",
+      "source_slice": "N2677",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.remove(Item)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_remove_item_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_remove_item_input.total"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_remove_item_input.item_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "values",
+        "total"
+      ],
+      "tests": [
+        "test_c08_item_seq_remove_item_registration",
+        "test_all_c08_item_seq_remove_item_input_evidence_is_exact",
+        "test_item_seq_remove_item_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemProof",
+      "rule": "Source-backed ItemSeq.remove(Item) state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_remove_item_amount_state": {
+      "status": "active",
+      "source_slice": "N2677",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.remove(Item, int)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_remove_item_amount_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_remove_item_amount_input.total"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_remove_item_amount_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_seq_remove_item_amount_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "values",
+        "total"
+      ],
+      "tests": [
+        "test_c08_item_seq_remove_item_amount_registration",
+        "test_all_c08_item_seq_remove_item_amount_input_evidence_is_exact",
+        "test_item_seq_remove_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemAmountProof",
+      "rule": "Source-backed ItemSeq.remove(Item, int) state from ItemSeq.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_check_negative_state; SourceContentRegistryRuntimeState.source_item_seq_min_state; SourceContentRegistryRuntimeState.source_item_seq_set_state; SourceContentRegistryRuntimeState.source_item_seq_remove_item_stack_state; SourceContentRegistryRuntimeState.source_item_seq_remove_item_state; SourceContentRegistryRuntimeState.source_item_seq_remove_item_amount_state": {
+      "status": "active",
+      "source_slice": "N2677",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.checkNegative(); ItemSeq.min(int); ItemSeq.set(Item, int); ItemSeq.remove(ItemStack); ItemSeq.remove(Item); ItemSeq.remove(Item, int)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_check_negative_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_check_negative_input.total"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_min_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_min_input.total"
+        },
+        {
+          "name": "item_ids",
+          "type": "Array",
+          "schema": "source_item_seq_min_input.item_ids"
+        },
+        {
+          "name": "number",
+          "type": "int",
+          "schema": "source_item_seq_min_input.number"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_set_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_set_input.total"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_set_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_seq_set_input.amount"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_remove_item_stack_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_remove_item_stack_input.total"
+        },
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_item_seq_remove_item_stack_input.stack"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_remove_item_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_remove_item_input.total"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_remove_item_input.item_id"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_remove_item_amount_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_remove_item_amount_input.total"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_remove_item_amount_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_seq_remove_item_amount_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "values",
+        "total",
+        "values",
+        "total",
+        "values",
+        "total",
+        "values",
+        "total",
+        "values",
+        "total",
+        "values",
+        "total"
+      ],
+      "tests": [
+        "test_c08_item_seq_check_negative_registration",
+        "test_all_c08_item_seq_check_negative_input_evidence_is_exact",
+        "test_item_seq_check_negative_state",
+        "test_reference_graph_and_actual_c08_item_seq_check_negative",
+        "test_c08_item_seq_min_registration",
+        "test_all_c08_item_seq_min_input_evidence_is_exact",
+        "test_item_seq_min_state",
+        "test_reference_graph_and_actual_c08_item_seq_min",
+        "test_c08_item_seq_set_registration",
+        "test_all_c08_item_seq_set_input_evidence_is_exact",
+        "test_item_seq_set_state",
+        "test_reference_graph_and_actual_c08_item_seq_set",
+        "test_c08_item_seq_remove_item_stack_registration",
+        "test_all_c08_item_seq_remove_item_stack_input_evidence_is_exact",
+        "test_item_seq_remove_item_stack_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_stack",
+        "test_c08_item_seq_remove_item_registration",
+        "test_all_c08_item_seq_remove_item_input_evidence_is_exact",
+        "test_item_seq_remove_item_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item",
+        "test_c08_item_seq_remove_item_amount_registration",
+        "test_all_c08_item_seq_remove_item_amount_input_evidence_is_exact",
+        "test_item_seq_remove_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCheckNegativeProof; /root/C08ItemSeqMinProof; /root/C08ItemSeqSetProof; /root/C08ItemSeqRemoveItemStackProof; /root/C08ItemSeqRemoveItemProof; /root/C08ItemSeqRemoveItemAmountProof",
+      "rule": "Source-backed ItemSeq remove/misc (ItemSeq.checkNegative(), ItemSeq.min(int), ItemSeq.set(Item, int), ItemSeq.remove(ItemStack), ItemSeq.remove(Item), ItemSeq.remove(Item, int)) state from type (N2677 bundled)."
     }
   },
   "policy": {

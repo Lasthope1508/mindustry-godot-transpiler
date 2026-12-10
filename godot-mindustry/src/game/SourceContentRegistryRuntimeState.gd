@@ -1479,6 +1479,30 @@ static func source_payload_seq_contains_block_state(payloads: Dictionary, block_
 static func source_payload_seq_contains_stack_state(payloads: Dictionary, stack: Dictionary) -> Dictionary:
 	return {"contains": source_payload_seq_get_state(payloads, str(stack.get("item", "")))["amount"] >= int(stack.get("amount", 0))}
 
+# ItemSeq.checkNegative() (N2677, ItemSeq.java:24-28):
+#     public void checkNegative(){
+#         for(int i = 0; i < values.length; i++){
+#             if(values[i] < 0) values[i] = 0;
+# VOID in Java (mutates values in place); GD returns
+# the new state in the Dictionary envelope. The frame
+# carries the values Array and the total; GD
+# duplicates the values and clamps every negative
+# slot to 0. First of the six N2677 bundled
+# remove/misc methods, in Java order checkNegative
+# (24) -> copy (30).
+# TRAP (total not adjusted): clamping a negative
+# slot to 0 does NOT change total, so after clamping
+# total can differ from the sum of values -- exactly
+# as Java.
+# TRAP (duplicate, not alias): mutating the
+# returned values never touches the input Array.
+static func source_item_seq_check_negative_state(values: Array, total: int) -> Dictionary:
+	var new_values: Array = values.duplicate()
+	for i in range(new_values.size()):
+		if int(new_values[i]) < 0:
+			new_values[i] = 0
+	return {"values": new_values, "total": total}
+
 # ItemSeq.copy() (N2623, ItemSeq.java:30-35):
 #     public ItemSeq copy(){
 #         ItemSeq out = new ItemSeq();
@@ -1548,6 +1572,31 @@ static func source_item_seq_to_array_state(values: Array, item_names: Array) -> 
 			array.append({"item": item_names[i], "amount": values[i]})
 	return {"array": array}
 
+# ItemSeq.min(int) (N2677, ItemSeq.java:73-77):
+#     public void min(int number){
+#         for(Item item : Vars.content.items()){
+#             set(item, Math.min(get(item), number));
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total, the item ids list (the
+# Vars.content.items() iteration precomputed) and
+# the cap number; each listed slot is threaded
+# through the set callee below with
+# mini(current, number), mirroring the Java loop.
+# Second of the six N2677 bundled remove/misc
+# methods, in Java order min (73) -> has (79).
+# TRAP (negative cap sets negative): Math.min with
+# a negative number sets slots negative -- nothing
+# clamps at zero.
+# TRAP (unlisted untouched): slots whose id is not
+# in the frame list keep their amount.
+static func source_item_seq_min_state(values: Array, total: int, item_ids: Array, number: int) -> Dictionary:
+	var result: Dictionary = {"values": values.duplicate(), "total": total}
+	for item_id in item_ids:
+		var id: int = int(item_id)
+		result = source_item_seq_set_state(result["values"], int(result["total"]), id, mini(int(result["values"][id]), number))
+	return result
+
 # ItemSeq.has(Item) (N2609, ItemSeq.java:79-81):
 #     public boolean has(Item item){
 #         return values[item.id] > 0;
@@ -1605,6 +1654,23 @@ static func source_item_seq_has_amount_state(values: Array, item_id: int, amount
 # with nothing held reads 0 -- never null, never an error.
 static func source_item_seq_get_state(values: Array, item_id: int) -> Dictionary:
 	return {"amount": values[item_id]}
+
+# ItemSeq.set(Item, int) (N2677, ItemSeq.java:100-102):
+#     public void set(Item item, int amount){
+#         add(item, amount - values[item.id]);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total, the item id and the amount; GD
+# delegates to the N2676 add(Item, int) callee below
+# with the delta amount - values[item_id],
+# mirroring the Java delegation. Third of the six
+# N2677 bundled remove/misc methods, in Java order
+# set (100) -> add(ItemStack[]) (108).
+# TRAP (exact assignment via delta): lowering a
+# slot decreases the total by the same delta;
+# setting the same amount is a no-op.
+static func source_item_seq_set_state(values: Array, total: int, item_id: int, amount: int) -> Dictionary:
+	return source_item_seq_add_item_amount_state(values, total, item_id, amount - int(values[item_id]))
 
 # ItemSeq.add(ItemStack[]) (N2676, ItemSeq.java:108-112):
 #     public void add(ItemStack[] stacks){
@@ -1703,6 +1769,57 @@ static func source_item_seq_add_item_amount_state(values: Array, total: int, ite
 	var new_values: Array = values.duplicate()
 	new_values[item_id] = int(new_values[item_id]) + amount
 	return {"values": new_values, "total": total + amount}
+
+# ItemSeq.remove(ItemStack) (N2677, ItemSeq.java:131-133):
+#     public void remove(ItemStack stack){
+#         add(stack.item, -stack.amount);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total and the stack Dictionary
+# (item_id + amount); GD unpacks the stack and
+# delegates to the N2676 add(Item, int) callee above
+# with the negated amount, mirroring the Java
+# delegation. Fourth of the six N2677 bundled
+# remove/misc methods, in Java order
+# remove(ItemStack) (131) -> remove(Item) (135).
+# TRAP (missing keys read 0): a stack Dictionary
+# without item_id or amount reads that field as 0.
+# TRAP (goes negative): removing more than held
+# lowers the slot below zero -- nothing clamps.
+static func source_item_seq_remove_item_stack_state(values: Array, total: int, stack: Dictionary) -> Dictionary:
+	return source_item_seq_add_item_amount_state(values, total, int(stack.get("item_id", 0)), -int(stack.get("amount", 0)))
+
+# ItemSeq.remove(Item) (N2677, ItemSeq.java:135-137):
+#     public void remove(Item item){
+#         add(item, -1);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total and the item id; GD delegates to
+# the N2676 add(Item, int) callee above with the
+# amount fixed at -1, mirroring the Java
+# delegation. Fifth of the six N2677 bundled
+# remove/misc methods, in Java order remove(Item)
+# (135) -> remove(Item, int) (139).
+# TRAP (exactly one, goes negative): a zero slot
+# goes to -1 -- nothing clamps at zero.
+static func source_item_seq_remove_item_state(values: Array, total: int, item_id: int) -> Dictionary:
+	return source_item_seq_add_item_amount_state(values, total, item_id, -1)
+
+# ItemSeq.remove(Item, int) (N2677, ItemSeq.java:139-141):
+#     public void remove(Item item, int amount){
+#         add(item, -amount);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total, the item id and the amount; GD
+# delegates to the N2676 add(Item, int) callee above
+# with the negated amount, mirroring the Java
+# delegation. Sixth of the six N2677 bundled
+# remove/misc methods, in Java order
+# remove(Item, int) (139) -> the Planet family.
+# TRAP (negative amount adds): negating a negative
+# amount raises both the slot and the total.
+static func source_item_seq_remove_item_amount_state(values: Array, total: int, item_id: int, amount: int) -> Dictionary:
+	return source_item_seq_add_item_amount_state(values, total, item_id, -amount)
 
 # Planet.getStartSector() (N2608, Planet.java:287-289):
 #     public @Nullable Sector getStartSector(){

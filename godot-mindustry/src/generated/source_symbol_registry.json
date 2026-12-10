@@ -228810,6 +228810,518 @@
         "test_reference_graph_and_actual_c08_item_seq_add_item_amount"
       ],
       "runtime_proof": "/root/C08ItemSeqAddItemAmountProof"
+    },
+    "source_item_seq_check_negative_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_check_negative_state",
+      "godot_symbol": "source_item_seq_check_negative_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.checkNegative()",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. GD duplicates it before clamping, so the input is never mutated.",
+      "tests": [
+        "test_c08_item_seq_check_negative_registration",
+        "test_all_c08_item_seq_check_negative_input_evidence_is_exact",
+        "test_item_seq_check_negative_state",
+        "test_reference_graph_and_actual_c08_item_seq_check_negative"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCheckNegativeProof"
+    },
+    "source_item_seq_check_negative_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_check_negative_state",
+      "godot_symbol": "source_item_seq_check_negative_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.checkNegative()",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed total field (ItemSeq.java:14): carried through the frame UNCHANGED -- checkNegative clamps negative slots to 0 but never adjusts total, so after clamping total can differ from the sum of values.",
+      "tests": [
+        "test_c08_item_seq_check_negative_registration",
+        "test_all_c08_item_seq_check_negative_input_evidence_is_exact",
+        "test_item_seq_check_negative_state",
+        "test_reference_graph_and_actual_c08_item_seq_check_negative"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCheckNegativeProof"
+    },
+    "source_item_seq_check_negative_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_check_negative_state",
+      "godot_symbol": "source_item_seq_check_negative_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.checkNegative()",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The values array after ItemSeq.checkNegative() (ItemSeq.java:24-28): a fresh Array with the operation applied; the input Array is left untouched.",
+      "tests": [
+        "test_c08_item_seq_check_negative_registration",
+        "test_all_c08_item_seq_check_negative_input_evidence_is_exact",
+        "test_item_seq_check_negative_state",
+        "test_reference_graph_and_actual_c08_item_seq_check_negative"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCheckNegativeProof"
+    },
+    "source_item_seq_check_negative_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_check_negative_state",
+      "godot_symbol": "source_item_seq_check_negative_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.checkNegative()",
+      "java_expr": "    public int total;",
+      "rule": "The total after ItemSeq.checkNegative() (ItemSeq.java:24-28).",
+      "tests": [
+        "test_c08_item_seq_check_negative_registration",
+        "test_all_c08_item_seq_check_negative_input_evidence_is_exact",
+        "test_item_seq_check_negative_state",
+        "test_reference_graph_and_actual_c08_item_seq_check_negative"
+      ],
+      "runtime_proof": "/root/C08ItemSeqCheckNegativeProof"
+    },
+    "source_item_seq_min_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_min_state",
+      "godot_symbol": "source_item_seq_min_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.min(int)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. GD duplicates it before capping, so the input is never mutated.",
+      "tests": [
+        "test_c08_item_seq_min_registration",
+        "test_all_c08_item_seq_min_input_evidence_is_exact",
+        "test_item_seq_min_state",
+        "test_reference_graph_and_actual_c08_item_seq_min"
+      ],
+      "runtime_proof": "/root/C08ItemSeqMinProof"
+    },
+    "source_item_seq_min_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_min_state",
+      "godot_symbol": "source_item_seq_min_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.min(int)",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed total field (ItemSeq.java:14): carried through the frame and adjusted by every set delta, so it stays the sum of values when the frame total was.",
+      "tests": [
+        "test_c08_item_seq_min_registration",
+        "test_all_c08_item_seq_min_input_evidence_is_exact",
+        "test_item_seq_min_state",
+        "test_reference_graph_and_actual_c08_item_seq_min"
+      ],
+      "runtime_proof": "/root/C08ItemSeqMinProof"
+    },
+    "source_item_seq_min_input.item_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_min_state",
+      "godot_symbol": "source_item_seq_min_input.item_ids",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.min(int)",
+      "java_expr": "        for(Item item : Vars.content.items()){",
+      "rule": "The precomputed Vars.content.items() iteration (ItemSeq.java:74) as an Array of item ids, in content order: every listed slot is capped at number; unlisted slots are untouched. The live content registry is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_min_registration",
+        "test_all_c08_item_seq_min_input_evidence_is_exact",
+        "test_item_seq_min_state",
+        "test_reference_graph_and_actual_c08_item_seq_min"
+      ],
+      "runtime_proof": "/root/C08ItemSeqMinProof"
+    },
+    "source_item_seq_min_input.number": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_min_state",
+      "godot_symbol": "source_item_seq_min_input.number",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.min(int)",
+      "java_expr": "    public void min(int number){",
+      "rule": "The number argument (ItemSeq.java:73): the cap each listed slot is set to via Math.min(get(item), number) -- a negative number sets slots negative, nothing clamps at zero.",
+      "tests": [
+        "test_c08_item_seq_min_registration",
+        "test_all_c08_item_seq_min_input_evidence_is_exact",
+        "test_item_seq_min_state",
+        "test_reference_graph_and_actual_c08_item_seq_min"
+      ],
+      "runtime_proof": "/root/C08ItemSeqMinProof"
+    },
+    "source_item_seq_min_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_min_state",
+      "godot_symbol": "source_item_seq_min_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.min(int)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The values array after ItemSeq.min(int) (ItemSeq.java:73-77): a fresh Array with the operation applied; the input Array is left untouched.",
+      "tests": [
+        "test_c08_item_seq_min_registration",
+        "test_all_c08_item_seq_min_input_evidence_is_exact",
+        "test_item_seq_min_state",
+        "test_reference_graph_and_actual_c08_item_seq_min"
+      ],
+      "runtime_proof": "/root/C08ItemSeqMinProof"
+    },
+    "source_item_seq_min_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_min_state",
+      "godot_symbol": "source_item_seq_min_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.min(int)",
+      "java_expr": "    public int total;",
+      "rule": "The total after ItemSeq.min(int) (ItemSeq.java:73-77).",
+      "tests": [
+        "test_c08_item_seq_min_registration",
+        "test_all_c08_item_seq_min_input_evidence_is_exact",
+        "test_item_seq_min_state",
+        "test_reference_graph_and_actual_c08_item_seq_min"
+      ],
+      "runtime_proof": "/root/C08ItemSeqMinProof"
+    },
+    "source_item_seq_set_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_set_state",
+      "godot_symbol": "source_item_seq_set_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.set(Item, int)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. The add callee duplicates it, so the input is never mutated.",
+      "tests": [
+        "test_c08_item_seq_set_registration",
+        "test_all_c08_item_seq_set_input_evidence_is_exact",
+        "test_item_seq_set_state",
+        "test_reference_graph_and_actual_c08_item_seq_set"
+      ],
+      "runtime_proof": "/root/C08ItemSeqSetProof"
+    },
+    "source_item_seq_set_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_set_state",
+      "godot_symbol": "source_item_seq_set_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.set(Item, int)",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed total field (ItemSeq.java:14): carried through the frame and adjusted by the set delta (amount - values[item.id]), so it stays the sum of values when the frame total was.",
+      "tests": [
+        "test_c08_item_seq_set_registration",
+        "test_all_c08_item_seq_set_input_evidence_is_exact",
+        "test_item_seq_set_state",
+        "test_reference_graph_and_actual_c08_item_seq_set"
+      ],
+      "runtime_proof": "/root/C08ItemSeqSetProof"
+    },
+    "source_item_seq_set_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_set_state",
+      "godot_symbol": "source_item_seq_set_input.item_id",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.set(Item, int)",
+      "java_expr": "        add(item, amount - values[item.id]);",
+      "rule": "The precomputed item.id (ItemSeq.java:101): the values slot being set. The live Item is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_set_registration",
+        "test_all_c08_item_seq_set_input_evidence_is_exact",
+        "test_item_seq_set_state",
+        "test_reference_graph_and_actual_c08_item_seq_set"
+      ],
+      "runtime_proof": "/root/C08ItemSeqSetProof"
+    },
+    "source_item_seq_set_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_set_state",
+      "godot_symbol": "source_item_seq_set_input.amount",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.set(Item, int)",
+      "java_expr": "    public void set(Item item, int amount){",
+      "rule": "The amount argument (ItemSeq.java:100): the exact value the slot ends at, reached by adding the delta amount - values[item.id]; negative amounts set the slot negative.",
+      "tests": [
+        "test_c08_item_seq_set_registration",
+        "test_all_c08_item_seq_set_input_evidence_is_exact",
+        "test_item_seq_set_state",
+        "test_reference_graph_and_actual_c08_item_seq_set"
+      ],
+      "runtime_proof": "/root/C08ItemSeqSetProof"
+    },
+    "source_item_seq_set_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_set_state",
+      "godot_symbol": "source_item_seq_set_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.set(Item, int)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The values array after ItemSeq.set(Item, int) (ItemSeq.java:100-102): a fresh Array with the operation applied; the input Array is left untouched.",
+      "tests": [
+        "test_c08_item_seq_set_registration",
+        "test_all_c08_item_seq_set_input_evidence_is_exact",
+        "test_item_seq_set_state",
+        "test_reference_graph_and_actual_c08_item_seq_set"
+      ],
+      "runtime_proof": "/root/C08ItemSeqSetProof"
+    },
+    "source_item_seq_set_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_set_state",
+      "godot_symbol": "source_item_seq_set_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.set(Item, int)",
+      "java_expr": "    public int total;",
+      "rule": "The total after ItemSeq.set(Item, int) (ItemSeq.java:100-102).",
+      "tests": [
+        "test_c08_item_seq_set_registration",
+        "test_all_c08_item_seq_set_input_evidence_is_exact",
+        "test_item_seq_set_state",
+        "test_reference_graph_and_actual_c08_item_seq_set"
+      ],
+      "runtime_proof": "/root/C08ItemSeqSetProof"
+    },
+    "source_item_seq_remove_item_stack_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_stack_state",
+      "godot_symbol": "source_item_seq_remove_item_stack_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(ItemStack)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. The add callee duplicates it, so the input is never mutated.",
+      "tests": [
+        "test_c08_item_seq_remove_item_stack_registration",
+        "test_all_c08_item_seq_remove_item_stack_input_evidence_is_exact",
+        "test_item_seq_remove_item_stack_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_stack"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemStackProof"
+    },
+    "source_item_seq_remove_item_stack_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_stack_state",
+      "godot_symbol": "source_item_seq_remove_item_stack_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(ItemStack)",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed total field (ItemSeq.java:14): carried through the frame and decreased by the stack amount, so it stays the sum of values when the frame total was.",
+      "tests": [
+        "test_c08_item_seq_remove_item_stack_registration",
+        "test_all_c08_item_seq_remove_item_stack_input_evidence_is_exact",
+        "test_item_seq_remove_item_stack_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_stack"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemStackProof"
+    },
+    "source_item_seq_remove_item_stack_input.stack": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_stack_state",
+      "godot_symbol": "source_item_seq_remove_item_stack_input.stack",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(ItemStack)",
+      "java_expr": "        add(stack.item, -stack.amount);",
+      "rule": "The precomputed ItemStack (ItemSeq.java:132) as a stack Dictionary (item_id for stack.item.id + amount for stack.amount, the frame stack model). The live ItemStack is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_remove_item_stack_registration",
+        "test_all_c08_item_seq_remove_item_stack_input_evidence_is_exact",
+        "test_item_seq_remove_item_stack_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_stack"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemStackProof"
+    },
+    "source_item_seq_remove_item_stack_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_stack_state",
+      "godot_symbol": "source_item_seq_remove_item_stack_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(ItemStack)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The values array after ItemSeq.remove(ItemStack) (ItemSeq.java:131-133): a fresh Array with the operation applied; the input Array is left untouched.",
+      "tests": [
+        "test_c08_item_seq_remove_item_stack_registration",
+        "test_all_c08_item_seq_remove_item_stack_input_evidence_is_exact",
+        "test_item_seq_remove_item_stack_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_stack"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemStackProof"
+    },
+    "source_item_seq_remove_item_stack_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_stack_state",
+      "godot_symbol": "source_item_seq_remove_item_stack_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(ItemStack)",
+      "java_expr": "    public int total;",
+      "rule": "The total after ItemSeq.remove(ItemStack) (ItemSeq.java:131-133).",
+      "tests": [
+        "test_c08_item_seq_remove_item_stack_registration",
+        "test_all_c08_item_seq_remove_item_stack_input_evidence_is_exact",
+        "test_item_seq_remove_item_stack_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_stack"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemStackProof"
+    },
+    "source_item_seq_remove_item_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_state",
+      "godot_symbol": "source_item_seq_remove_item_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(Item)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. The add callee duplicates it, so the input is never mutated.",
+      "tests": [
+        "test_c08_item_seq_remove_item_registration",
+        "test_all_c08_item_seq_remove_item_input_evidence_is_exact",
+        "test_item_seq_remove_item_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemProof"
+    },
+    "source_item_seq_remove_item_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_state",
+      "godot_symbol": "source_item_seq_remove_item_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(Item)",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed total field (ItemSeq.java:14): carried through the frame and decreased by exactly 1, so it stays the sum of values when the frame total was.",
+      "tests": [
+        "test_c08_item_seq_remove_item_registration",
+        "test_all_c08_item_seq_remove_item_input_evidence_is_exact",
+        "test_item_seq_remove_item_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemProof"
+    },
+    "source_item_seq_remove_item_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_state",
+      "godot_symbol": "source_item_seq_remove_item_input.item_id",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(Item)",
+      "java_expr": "        add(item, -1);",
+      "rule": "The precomputed item.id (ItemSeq.java:136): the values slot decremented by 1. The live Item is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_remove_item_registration",
+        "test_all_c08_item_seq_remove_item_input_evidence_is_exact",
+        "test_item_seq_remove_item_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemProof"
+    },
+    "source_item_seq_remove_item_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_state",
+      "godot_symbol": "source_item_seq_remove_item_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(Item)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The values array after ItemSeq.remove(Item) (ItemSeq.java:135-137): a fresh Array with the operation applied; the input Array is left untouched.",
+      "tests": [
+        "test_c08_item_seq_remove_item_registration",
+        "test_all_c08_item_seq_remove_item_input_evidence_is_exact",
+        "test_item_seq_remove_item_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemProof"
+    },
+    "source_item_seq_remove_item_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_state",
+      "godot_symbol": "source_item_seq_remove_item_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(Item)",
+      "java_expr": "    public int total;",
+      "rule": "The total after ItemSeq.remove(Item) (ItemSeq.java:135-137).",
+      "tests": [
+        "test_c08_item_seq_remove_item_registration",
+        "test_all_c08_item_seq_remove_item_input_evidence_is_exact",
+        "test_item_seq_remove_item_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemProof"
+    },
+    "source_item_seq_remove_item_amount_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_amount_state",
+      "godot_symbol": "source_item_seq_remove_item_amount_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(Item, int)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. The add callee duplicates it, so the input is never mutated.",
+      "tests": [
+        "test_c08_item_seq_remove_item_amount_registration",
+        "test_all_c08_item_seq_remove_item_amount_input_evidence_is_exact",
+        "test_item_seq_remove_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemAmountProof"
+    },
+    "source_item_seq_remove_item_amount_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_amount_state",
+      "godot_symbol": "source_item_seq_remove_item_amount_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(Item, int)",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed total field (ItemSeq.java:14): carried through the frame and decreased by the amount, so it stays the sum of values when the frame total was.",
+      "tests": [
+        "test_c08_item_seq_remove_item_amount_registration",
+        "test_all_c08_item_seq_remove_item_amount_input_evidence_is_exact",
+        "test_item_seq_remove_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemAmountProof"
+    },
+    "source_item_seq_remove_item_amount_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_amount_state",
+      "godot_symbol": "source_item_seq_remove_item_amount_input.item_id",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(Item, int)",
+      "java_expr": "        add(item, -amount);",
+      "rule": "The precomputed item.id (ItemSeq.java:140): the values slot the amount is removed from. The live Item is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_remove_item_amount_registration",
+        "test_all_c08_item_seq_remove_item_amount_input_evidence_is_exact",
+        "test_item_seq_remove_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemAmountProof"
+    },
+    "source_item_seq_remove_item_amount_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_amount_state",
+      "godot_symbol": "source_item_seq_remove_item_amount_input.amount",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(Item, int)",
+      "java_expr": "    public void remove(Item item, int amount){",
+      "rule": "The amount argument (ItemSeq.java:139): negated and added to both values[item.id] and total, so a negative amount adds.",
+      "tests": [
+        "test_c08_item_seq_remove_item_amount_registration",
+        "test_all_c08_item_seq_remove_item_amount_input_evidence_is_exact",
+        "test_item_seq_remove_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemAmountProof"
+    },
+    "source_item_seq_remove_item_amount_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_amount_state",
+      "godot_symbol": "source_item_seq_remove_item_amount_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(Item, int)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The values array after ItemSeq.remove(Item, int) (ItemSeq.java:139-141): a fresh Array with the operation applied; the input Array is left untouched.",
+      "tests": [
+        "test_c08_item_seq_remove_item_amount_registration",
+        "test_all_c08_item_seq_remove_item_amount_input_evidence_is_exact",
+        "test_item_seq_remove_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemAmountProof"
+    },
+    "source_item_seq_remove_item_amount_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_remove_item_amount_state",
+      "godot_symbol": "source_item_seq_remove_item_amount_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.remove(Item, int)",
+      "java_expr": "    public int total;",
+      "rule": "The total after ItemSeq.remove(Item, int) (ItemSeq.java:139-141).",
+      "tests": [
+        "test_c08_item_seq_remove_item_amount_registration",
+        "test_all_c08_item_seq_remove_item_amount_input_evidence_is_exact",
+        "test_item_seq_remove_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_remove_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqRemoveItemAmountProof"
     }
   },
   "version": 1
