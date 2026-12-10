@@ -5,12 +5,14 @@ from pathlib import Path
 import shutil
 import socket
 import subprocess
+import sys
 import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = ROOT / 'godot-mindustry'
 FIXTURES = PROJECT / 'tools/runtime_proofs/lvar_value_witnesses'
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 
 class LVarValueInheritanceTests(unittest.TestCase):
