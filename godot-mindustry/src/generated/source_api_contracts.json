@@ -108808,6 +108808,208 @@
       ],
       "runtime_proof": "/root/C08RendererClampScaleProof",
       "rule": "Source-backed Renderer.clampScale() state from Renderer.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_map_objective_child_state": {
+      "status": "active",
+      "source_slice": "N2680",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.MapObjective.child(MapObjective)",
+      "params": [
+        {
+          "name": "child_parents",
+          "type": "Array",
+          "schema": "source_map_objective_child_input.child_parents"
+        },
+        {
+          "name": "children",
+          "type": "Array",
+          "schema": "source_map_objective_child_input.children"
+        },
+        {
+          "name": "self_descriptor",
+          "type": "Variant",
+          "schema": "source_map_objective_child_input.self_descriptor"
+        },
+        {
+          "name": "child_descriptor",
+          "type": "Variant",
+          "schema": "source_map_objective_child_input.child_descriptor"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "child_parents",
+        "children",
+        "objective"
+      ],
+      "tests": [
+        "test_c08_map_objective_child_registration",
+        "test_all_c08_map_objective_child_input_evidence_is_exact",
+        "test_map_objective_child_state",
+        "test_reference_graph_and_actual_c08_map_objective_child"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveChildProof",
+      "rule": "Source-backed MapObjectives.MapObjective.child(MapObjective) state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_map_objective_parent_state": {
+      "status": "active",
+      "source_slice": "N2680",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.MapObjective.parent(MapObjective)",
+      "params": [
+        {
+          "name": "parents",
+          "type": "Array",
+          "schema": "source_map_objective_parent_input.parents"
+        },
+        {
+          "name": "parent_descriptor",
+          "type": "Variant",
+          "schema": "source_map_objective_parent_input.parent_descriptor"
+        },
+        {
+          "name": "self_descriptor",
+          "type": "Variant",
+          "schema": "source_map_objective_parent_input.self_descriptor"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "parents",
+        "objective"
+      ],
+      "tests": [
+        "test_c08_map_objective_parent_registration",
+        "test_all_c08_map_objective_parent_input_evidence_is_exact",
+        "test_map_objective_parent_state",
+        "test_reference_graph_and_actual_c08_map_objective_parent"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveParentProof",
+      "rule": "Source-backed MapObjectives.MapObjective.parent(MapObjective) state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_map_objective_details_builder_state": {
+      "status": "active",
+      "source_slice": "N2680",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.MapObjective.details(String)",
+      "params": [
+        {
+          "name": "details_text",
+          "type": "Variant",
+          "schema": "source_map_objective_details_builder_input.details_text"
+        },
+        {
+          "name": "self_descriptor",
+          "type": "Variant",
+          "schema": "source_map_objective_details_builder_input.self_descriptor"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "details",
+        "objective"
+      ],
+      "tests": [
+        "test_c08_map_objective_details_builder_registration",
+        "test_all_c08_map_objective_details_builder_input_evidence_is_exact",
+        "test_map_objective_details_builder_state",
+        "test_reference_graph_and_actual_c08_map_objective_details_builder"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveDetailsBuilderProof",
+      "rule": "Source-backed MapObjectives.MapObjective.details(String) state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_map_objective_flags_added_state": {
+      "status": "active",
+      "source_slice": "N2680",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.MapObjective.flagsAdded(String...)",
+      "params": [
+        {
+          "name": "flags_added",
+          "type": "Array",
+          "schema": "source_map_objective_flags_added_input.flags_added"
+        },
+        {
+          "name": "self_descriptor",
+          "type": "Variant",
+          "schema": "source_map_objective_flags_added_input.self_descriptor"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "flags_added",
+        "objective"
+      ],
+      "tests": [
+        "test_c08_map_objective_flags_added_registration",
+        "test_all_c08_map_objective_flags_added_input_evidence_is_exact",
+        "test_map_objective_flags_added_state",
+        "test_reference_graph_and_actual_c08_map_objective_flags_added"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveFlagsAddedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.flagsAdded(String...) state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_map_objective_flags_removed_state": {
+      "status": "active",
+      "source_slice": "N2680",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.MapObjective.flagsRemoved(String...)",
+      "params": [
+        {
+          "name": "flags_removed",
+          "type": "Array",
+          "schema": "source_map_objective_flags_removed_input.flags_removed"
+        },
+        {
+          "name": "self_descriptor",
+          "type": "Variant",
+          "schema": "source_map_objective_flags_removed_input.self_descriptor"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "flags_removed",
+        "objective"
+      ],
+      "tests": [
+        "test_c08_map_objective_flags_removed_registration",
+        "test_all_c08_map_objective_flags_removed_input_evidence_is_exact",
+        "test_map_objective_flags_removed_state",
+        "test_reference_graph_and_actual_c08_map_objective_flags_removed"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveFlagsRemovedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.flagsRemoved(String...) state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_map_objective_markers_state": {
+      "status": "active",
+      "source_slice": "N2680",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.MapObjective.markers(ObjectiveMarker...)",
+      "params": [
+        {
+          "name": "markers",
+          "type": "Array",
+          "schema": "source_map_objective_markers_input.markers"
+        },
+        {
+          "name": "self_descriptor",
+          "type": "Variant",
+          "schema": "source_map_objective_markers_input.self_descriptor"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "markers",
+        "objective"
+      ],
+      "tests": [
+        "test_c08_map_objective_markers_registration",
+        "test_all_c08_map_objective_markers_input_evidence_is_exact",
+        "test_map_objective_markers_state",
+        "test_reference_graph_and_actual_c08_map_objective_markers"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveMarkersProof",
+      "rule": "Source-backed MapObjectives.MapObjective.markers(ObjectiveMarker...) state from MapObjectives.java."
     }
   },
   "policy": {

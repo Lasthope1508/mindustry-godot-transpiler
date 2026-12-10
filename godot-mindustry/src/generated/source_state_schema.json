@@ -300546,6 +300546,394 @@
       },
       "runtime_proof": "/root/C08RendererClampScaleProof",
       "rule": "Source-backed Renderer.clampScale() state from Renderer.java."
+    },
+    "source_map_objective_child_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_child_state",
+      "source_slice": "N2680",
+      "keys": {
+        "child_parents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            child.parents.add(this);",
+          "rule": "The child objective parents Seq before the call (MapObjectives.java:192, 239): objective descriptors in order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_child_state"
+          ]
+        },
+        "children": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            children.add(child);",
+          "rule": "The receiver children Seq before the call (MapObjectives.java:194, 240): objective descriptors in order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_child_state"
+          ]
+        },
+        "self_descriptor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            child.parents.add(this);",
+          "rule": "The receiver objective descriptor (this, MapObjectives.java:239), appended to the child parents.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_child_state"
+          ]
+        },
+        "child_descriptor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public MapObjective child(MapObjective child){",
+          "rule": "The child objective descriptor (MapObjectives.java:238), appended to the receiver children.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_child_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveChildProof",
+      "rule": "Source-backed MapObjectives.MapObjective.child(MapObjective) state from MapObjectives.java."
+    },
+    "source_map_objective_child_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_child_state",
+      "source_slice": "N2680",
+      "keys": {
+        "child_parents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            child.parents.add(this);",
+          "rule": "The child parents after the call (MapObjectives.java:239): a fresh Array with the receiver appended; Seq.add does not dedupe.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_child_state"
+          ]
+        },
+        "children": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            children.add(child);",
+          "rule": "The receiver children after the call (MapObjectives.java:240): a fresh Array with the child appended; Seq.add does not dedupe.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_child_state"
+          ]
+        },
+        "objective": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return this;",
+          "rule": "The receiver objective descriptor (return this, MapObjectives.java:241), for chaining.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_child_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveChildProof",
+      "rule": "Source-backed MapObjectives.MapObjective.child(MapObjective) state from MapObjectives.java."
+    },
+    "source_map_objective_parent_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_parent_state",
+      "source_slice": "N2680",
+      "keys": {
+        "parents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            parents.add(parent);",
+          "rule": "The receiver parents Seq before the call (MapObjectives.java:192, 246): objective descriptors in order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_parent_state"
+          ]
+        },
+        "parent_descriptor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public MapObjective parent(MapObjective parent){",
+          "rule": "The parent objective descriptor (MapObjectives.java:245), appended to the receiver parents.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_parent_state"
+          ]
+        },
+        "self_descriptor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return this;",
+          "rule": "The receiver objective descriptor (this, MapObjectives.java:247), returned for chaining.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_parent_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveParentProof",
+      "rule": "Source-backed MapObjectives.MapObjective.parent(MapObjective) state from MapObjectives.java."
+    },
+    "source_map_objective_parent_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_parent_state",
+      "source_slice": "N2680",
+      "keys": {
+        "parents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            parents.add(parent);",
+          "rule": "The receiver parents after the call (MapObjectives.java:246): a fresh Array with the parent appended; Seq.add does not dedupe.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_parent_state"
+          ]
+        },
+        "objective": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return this;",
+          "rule": "The receiver objective descriptor (return this, MapObjectives.java:247), for chaining.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_parent_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveParentProof",
+      "rule": "Source-backed MapObjectives.MapObjective.parent(MapObjective) state from MapObjectives.java."
+    },
+    "source_map_objective_details_builder_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_details_builder_state",
+      "source_slice": "N2680",
+      "keys": {
+        "details_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.details = details;",
+          "rule": "The details message assigned to the field (MapObjectives.java:251-252); the field is @Nullable @Multiline (MapObjectives.java:182), so null is assignable.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_details_builder_state"
+          ]
+        },
+        "self_descriptor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return this;",
+          "rule": "The receiver objective descriptor (this, MapObjectives.java:253), returned for chaining.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_details_builder_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveDetailsBuilderProof",
+      "rule": "Source-backed MapObjectives.MapObjective.details(String) state from MapObjectives.java."
+    },
+    "source_map_objective_details_builder_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_details_builder_state",
+      "source_slice": "N2680",
+      "keys": {
+        "details": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.details = details;",
+          "rule": "The details field after the call (MapObjectives.java:252): exactly the assigned string, or null.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_details_builder_state"
+          ]
+        },
+        "objective": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return this;",
+          "rule": "The receiver objective descriptor (return this, MapObjectives.java:253), for chaining.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_details_builder_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveDetailsBuilderProof",
+      "rule": "Source-backed MapObjectives.MapObjective.details(String) state from MapObjectives.java."
+    },
+    "source_map_objective_flags_added_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_flags_added_state",
+      "source_slice": "N2680",
+      "keys": {
+        "flags_added": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.flagsAdded = flagsAdded;",
+          "rule": "The varargs flags array assigned to the field (MapObjectives.java:257-258); the field defaults to an empty array (MapObjectives.java:184).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_flags_added_state"
+          ]
+        },
+        "self_descriptor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return this;",
+          "rule": "The receiver objective descriptor (this, MapObjectives.java:259), returned for chaining.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_flags_added_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveFlagsAddedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.flagsAdded(String...) state from MapObjectives.java."
+    },
+    "source_map_objective_flags_added_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_flags_added_state",
+      "source_slice": "N2680",
+      "keys": {
+        "flags_added": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.flagsAdded = flagsAdded;",
+          "rule": "The flagsAdded field after the call (MapObjectives.java:258): the assigned array itself, not a copy -- Java assigns the varargs array reference.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_flags_added_state"
+          ]
+        },
+        "objective": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return this;",
+          "rule": "The receiver objective descriptor (return this, MapObjectives.java:259), for chaining.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_flags_added_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveFlagsAddedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.flagsAdded(String...) state from MapObjectives.java."
+    },
+    "source_map_objective_flags_removed_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_flags_removed_state",
+      "source_slice": "N2680",
+      "keys": {
+        "flags_removed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.flagsRemoved = flagsRemoved;",
+          "rule": "The varargs flags array assigned to the field (MapObjectives.java:263-264); the field defaults to an empty array (MapObjectives.java:185).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_flags_removed_state"
+          ]
+        },
+        "self_descriptor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return this;",
+          "rule": "The receiver objective descriptor (this, MapObjectives.java:265), returned for chaining.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_flags_removed_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveFlagsRemovedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.flagsRemoved(String...) state from MapObjectives.java."
+    },
+    "source_map_objective_flags_removed_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_flags_removed_state",
+      "source_slice": "N2680",
+      "keys": {
+        "flags_removed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.flagsRemoved = flagsRemoved;",
+          "rule": "The flagsRemoved field after the call (MapObjectives.java:264): the assigned array itself, not a copy -- Java assigns the varargs array reference.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_flags_removed_state"
+          ]
+        },
+        "objective": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return this;",
+          "rule": "The receiver objective descriptor (return this, MapObjectives.java:265), for chaining.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_flags_removed_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveFlagsRemovedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.flagsRemoved(String...) state from MapObjectives.java."
+    },
+    "source_map_objective_markers_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_markers_state",
+      "source_slice": "N2680",
+      "keys": {
+        "markers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.markers = markers;",
+          "rule": "The varargs markers array assigned to the field (MapObjectives.java:269-270); the field defaults to an empty array (MapObjectives.java:186). Marker descriptors stand in for the live ObjectiveMarker objects.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_markers_state"
+          ]
+        },
+        "self_descriptor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return this;",
+          "rule": "The receiver objective descriptor (this, MapObjectives.java:271), returned for chaining.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_markers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveMarkersProof",
+      "rule": "Source-backed MapObjectives.MapObjective.markers(ObjectiveMarker...) state from MapObjectives.java."
+    },
+    "source_map_objective_markers_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_markers_state",
+      "source_slice": "N2680",
+      "keys": {
+        "markers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.markers = markers;",
+          "rule": "The markers field after the call (MapObjectives.java:270): the assigned array itself, not a copy -- Java assigns the varargs array reference.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_markers_state"
+          ]
+        },
+        "objective": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return this;",
+          "rule": "The receiver objective descriptor (return this, MapObjectives.java:271), for chaining.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_markers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveMarkersProof",
+      "rule": "Source-backed MapObjectives.MapObjective.markers(ObjectiveMarker...) state from MapObjectives.java."
     }
   },
   "version": 1

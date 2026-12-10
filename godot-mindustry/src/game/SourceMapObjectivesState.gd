@@ -93,6 +93,75 @@ static func source_map_objectives_map_objective_qualified_state(completed: bool,
 	return {"qualified": not completed and dependency_finished}
 
 
+# MapObjective builders (N2680, batch C8-40, C8-32
+# SLOT-B10 -- Tier B). Six builder methods of
+# mindustry.game.MapObjectives.MapObjective
+# (MapObjectives.java:238-272), inserted in Java
+# order between qualified() and text(). Each
+# returns this in Java for chaining; GD returns
+# the receiver descriptor as objective.
+
+# MapObjectives.MapObjective.child(MapObjective) (MapObjectives.java:238-242):
+#     public MapObjective child(MapObjective child){
+#         child.parents.add(this);
+#         children.add(child);
+#         return this;
+# Frame: Descriptor Arrays are duplicated before appending; inputs never mutate.
+static func source_map_objectives_map_objective_child_state(child_parents: Array, children: Array, self_descriptor: Variant, child_descriptor: Variant) -> Dictionary:
+	var new_child_parents: Array = child_parents.duplicate()
+	new_child_parents.append(self_descriptor)
+	var new_children: Array = children.duplicate()
+	new_children.append(child_descriptor)
+	return {"child_parents": new_child_parents, "children": new_children, "objective": self_descriptor}
+
+
+# MapObjectives.MapObjective.parent(MapObjective) (MapObjectives.java:245-248):
+#     public MapObjective parent(MapObjective parent){
+#         parents.add(parent);
+#         return this;
+# Frame: One-direction link only; the parents Array is duplicated before appending.
+static func source_map_objectives_map_objective_parent_state(parents: Array, parent_descriptor: Variant, self_descriptor: Variant) -> Dictionary:
+	var new_parents: Array = parents.duplicate()
+	new_parents.append(parent_descriptor)
+	return {"parents": new_parents, "objective": self_descriptor}
+
+
+# MapObjectives.MapObjective.details(String) (MapObjectives.java:251-254):
+#     public MapObjective details(String details){
+#         this.details = details;
+#         return this;
+# Frame: The builder (arity 1); the details field is nullable, null is assignable.
+static func source_map_objectives_map_objective_details_builder_state(details_text: Variant, self_descriptor: Variant) -> Dictionary:
+	return {"details": details_text, "objective": self_descriptor}
+
+
+# MapObjectives.MapObjective.flagsAdded(String...) (MapObjectives.java:257-260):
+#     public MapObjective flagsAdded(String... flagsAdded){
+#         this.flagsAdded = flagsAdded;
+#         return this;
+# Frame: The varargs array is assigned by reference, not copied.
+static func source_map_objectives_map_objective_flags_added_state(flags_added: Array, self_descriptor: Variant) -> Dictionary:
+	return {"flags_added": flags_added, "objective": self_descriptor}
+
+
+# MapObjectives.MapObjective.flagsRemoved(String...) (MapObjectives.java:263-266):
+#     public MapObjective flagsRemoved(String... flagsRemoved){
+#         this.flagsRemoved = flagsRemoved;
+#         return this;
+# Frame: The varargs array is assigned by reference, not copied.
+static func source_map_objectives_map_objective_flags_removed_state(flags_removed: Array, self_descriptor: Variant) -> Dictionary:
+	return {"flags_removed": flags_removed, "objective": self_descriptor}
+
+
+# MapObjectives.MapObjective.markers(ObjectiveMarker...) (MapObjectives.java:269-272):
+#     public MapObjective markers(ObjectiveMarker... markers){
+#         this.markers = markers;
+#         return this;
+# Frame: Marker descriptors; the varargs array is assigned by reference.
+static func source_map_objectives_map_objective_markers_state(markers: Array, self_descriptor: Variant) -> Dictionary:
+	return {"markers": markers, "objective": self_descriptor}
+
+
 # MapObjectives.MapObjective.text() (MapObjectives.java:275-277):
 #     public @Nullable String text(){
 #         return null;

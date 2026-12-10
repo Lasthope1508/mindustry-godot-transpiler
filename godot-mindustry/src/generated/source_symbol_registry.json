@@ -230090,6 +230090,454 @@
         "test_reference_graph_and_actual_c08_renderer_clamp_scale"
       ],
       "runtime_proof": "/root/C08RendererClampScaleProof"
+    },
+    "source_map_objective_child_input.child_parents": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_child_state",
+      "godot_symbol": "source_map_objective_child_input.child_parents",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.child(MapObjective)",
+      "java_expr": "            child.parents.add(this);",
+      "rule": "The child objective parents Seq before the call (MapObjectives.java:192, 239): objective descriptors in order.",
+      "tests": [
+        "test_c08_map_objective_child_registration",
+        "test_all_c08_map_objective_child_input_evidence_is_exact",
+        "test_map_objective_child_state",
+        "test_reference_graph_and_actual_c08_map_objective_child"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveChildProof"
+    },
+    "source_map_objective_child_input.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_child_state",
+      "godot_symbol": "source_map_objective_child_input.children",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.child(MapObjective)",
+      "java_expr": "            children.add(child);",
+      "rule": "The receiver children Seq before the call (MapObjectives.java:194, 240): objective descriptors in order.",
+      "tests": [
+        "test_c08_map_objective_child_registration",
+        "test_all_c08_map_objective_child_input_evidence_is_exact",
+        "test_map_objective_child_state",
+        "test_reference_graph_and_actual_c08_map_objective_child"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveChildProof"
+    },
+    "source_map_objective_child_input.self_descriptor": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_child_state",
+      "godot_symbol": "source_map_objective_child_input.self_descriptor",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.child(MapObjective)",
+      "java_expr": "            child.parents.add(this);",
+      "rule": "The receiver objective descriptor (this, MapObjectives.java:239), appended to the child parents.",
+      "tests": [
+        "test_c08_map_objective_child_registration",
+        "test_all_c08_map_objective_child_input_evidence_is_exact",
+        "test_map_objective_child_state",
+        "test_reference_graph_and_actual_c08_map_objective_child"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveChildProof"
+    },
+    "source_map_objective_child_input.child_descriptor": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_child_state",
+      "godot_symbol": "source_map_objective_child_input.child_descriptor",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.child(MapObjective)",
+      "java_expr": "        public MapObjective child(MapObjective child){",
+      "rule": "The child objective descriptor (MapObjectives.java:238), appended to the receiver children.",
+      "tests": [
+        "test_c08_map_objective_child_registration",
+        "test_all_c08_map_objective_child_input_evidence_is_exact",
+        "test_map_objective_child_state",
+        "test_reference_graph_and_actual_c08_map_objective_child"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveChildProof"
+    },
+    "source_map_objective_child_result.child_parents": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_child_state",
+      "godot_symbol": "source_map_objective_child_result.child_parents",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.child(MapObjective)",
+      "java_expr": "            child.parents.add(this);",
+      "rule": "The child parents after the call (MapObjectives.java:239): a fresh Array with the receiver appended; Seq.add does not dedupe.",
+      "tests": [
+        "test_c08_map_objective_child_registration",
+        "test_all_c08_map_objective_child_input_evidence_is_exact",
+        "test_map_objective_child_state",
+        "test_reference_graph_and_actual_c08_map_objective_child"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveChildProof"
+    },
+    "source_map_objective_child_result.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_child_state",
+      "godot_symbol": "source_map_objective_child_result.children",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.child(MapObjective)",
+      "java_expr": "            children.add(child);",
+      "rule": "The receiver children after the call (MapObjectives.java:240): a fresh Array with the child appended; Seq.add does not dedupe.",
+      "tests": [
+        "test_c08_map_objective_child_registration",
+        "test_all_c08_map_objective_child_input_evidence_is_exact",
+        "test_map_objective_child_state",
+        "test_reference_graph_and_actual_c08_map_objective_child"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveChildProof"
+    },
+    "source_map_objective_child_result.objective": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_child_state",
+      "godot_symbol": "source_map_objective_child_result.objective",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.child(MapObjective)",
+      "java_expr": "            return this;",
+      "rule": "The receiver objective descriptor (return this, MapObjectives.java:241), for chaining.",
+      "tests": [
+        "test_c08_map_objective_child_registration",
+        "test_all_c08_map_objective_child_input_evidence_is_exact",
+        "test_map_objective_child_state",
+        "test_reference_graph_and_actual_c08_map_objective_child"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveChildProof"
+    },
+    "source_map_objective_parent_input.parents": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_parent_state",
+      "godot_symbol": "source_map_objective_parent_input.parents",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.parent(MapObjective)",
+      "java_expr": "            parents.add(parent);",
+      "rule": "The receiver parents Seq before the call (MapObjectives.java:192, 246): objective descriptors in order.",
+      "tests": [
+        "test_c08_map_objective_parent_registration",
+        "test_all_c08_map_objective_parent_input_evidence_is_exact",
+        "test_map_objective_parent_state",
+        "test_reference_graph_and_actual_c08_map_objective_parent"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveParentProof"
+    },
+    "source_map_objective_parent_input.parent_descriptor": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_parent_state",
+      "godot_symbol": "source_map_objective_parent_input.parent_descriptor",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.parent(MapObjective)",
+      "java_expr": "        public MapObjective parent(MapObjective parent){",
+      "rule": "The parent objective descriptor (MapObjectives.java:245), appended to the receiver parents.",
+      "tests": [
+        "test_c08_map_objective_parent_registration",
+        "test_all_c08_map_objective_parent_input_evidence_is_exact",
+        "test_map_objective_parent_state",
+        "test_reference_graph_and_actual_c08_map_objective_parent"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveParentProof"
+    },
+    "source_map_objective_parent_input.self_descriptor": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_parent_state",
+      "godot_symbol": "source_map_objective_parent_input.self_descriptor",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.parent(MapObjective)",
+      "java_expr": "            return this;",
+      "rule": "The receiver objective descriptor (this, MapObjectives.java:247), returned for chaining.",
+      "tests": [
+        "test_c08_map_objective_parent_registration",
+        "test_all_c08_map_objective_parent_input_evidence_is_exact",
+        "test_map_objective_parent_state",
+        "test_reference_graph_and_actual_c08_map_objective_parent"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveParentProof"
+    },
+    "source_map_objective_parent_result.parents": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_parent_state",
+      "godot_symbol": "source_map_objective_parent_result.parents",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.parent(MapObjective)",
+      "java_expr": "            parents.add(parent);",
+      "rule": "The receiver parents after the call (MapObjectives.java:246): a fresh Array with the parent appended; Seq.add does not dedupe.",
+      "tests": [
+        "test_c08_map_objective_parent_registration",
+        "test_all_c08_map_objective_parent_input_evidence_is_exact",
+        "test_map_objective_parent_state",
+        "test_reference_graph_and_actual_c08_map_objective_parent"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveParentProof"
+    },
+    "source_map_objective_parent_result.objective": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_parent_state",
+      "godot_symbol": "source_map_objective_parent_result.objective",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.parent(MapObjective)",
+      "java_expr": "            return this;",
+      "rule": "The receiver objective descriptor (return this, MapObjectives.java:247), for chaining.",
+      "tests": [
+        "test_c08_map_objective_parent_registration",
+        "test_all_c08_map_objective_parent_input_evidence_is_exact",
+        "test_map_objective_parent_state",
+        "test_reference_graph_and_actual_c08_map_objective_parent"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveParentProof"
+    },
+    "source_map_objective_details_builder_input.details_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_details_builder_state",
+      "godot_symbol": "source_map_objective_details_builder_input.details_text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.details(String)",
+      "java_expr": "            this.details = details;",
+      "rule": "The details message assigned to the field (MapObjectives.java:251-252); the field is @Nullable @Multiline (MapObjectives.java:182), so null is assignable.",
+      "tests": [
+        "test_c08_map_objective_details_builder_registration",
+        "test_all_c08_map_objective_details_builder_input_evidence_is_exact",
+        "test_map_objective_details_builder_state",
+        "test_reference_graph_and_actual_c08_map_objective_details_builder"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveDetailsBuilderProof"
+    },
+    "source_map_objective_details_builder_input.self_descriptor": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_details_builder_state",
+      "godot_symbol": "source_map_objective_details_builder_input.self_descriptor",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.details(String)",
+      "java_expr": "            return this;",
+      "rule": "The receiver objective descriptor (this, MapObjectives.java:253), returned for chaining.",
+      "tests": [
+        "test_c08_map_objective_details_builder_registration",
+        "test_all_c08_map_objective_details_builder_input_evidence_is_exact",
+        "test_map_objective_details_builder_state",
+        "test_reference_graph_and_actual_c08_map_objective_details_builder"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveDetailsBuilderProof"
+    },
+    "source_map_objective_details_builder_result.details": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_details_builder_state",
+      "godot_symbol": "source_map_objective_details_builder_result.details",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.details(String)",
+      "java_expr": "            this.details = details;",
+      "rule": "The details field after the call (MapObjectives.java:252): exactly the assigned string, or null.",
+      "tests": [
+        "test_c08_map_objective_details_builder_registration",
+        "test_all_c08_map_objective_details_builder_input_evidence_is_exact",
+        "test_map_objective_details_builder_state",
+        "test_reference_graph_and_actual_c08_map_objective_details_builder"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveDetailsBuilderProof"
+    },
+    "source_map_objective_details_builder_result.objective": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_details_builder_state",
+      "godot_symbol": "source_map_objective_details_builder_result.objective",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.details(String)",
+      "java_expr": "            return this;",
+      "rule": "The receiver objective descriptor (return this, MapObjectives.java:253), for chaining.",
+      "tests": [
+        "test_c08_map_objective_details_builder_registration",
+        "test_all_c08_map_objective_details_builder_input_evidence_is_exact",
+        "test_map_objective_details_builder_state",
+        "test_reference_graph_and_actual_c08_map_objective_details_builder"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveDetailsBuilderProof"
+    },
+    "source_map_objective_flags_added_input.flags_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_flags_added_state",
+      "godot_symbol": "source_map_objective_flags_added_input.flags_added",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.flagsAdded(String...)",
+      "java_expr": "            this.flagsAdded = flagsAdded;",
+      "rule": "The varargs flags array assigned to the field (MapObjectives.java:257-258); the field defaults to an empty array (MapObjectives.java:184).",
+      "tests": [
+        "test_c08_map_objective_flags_added_registration",
+        "test_all_c08_map_objective_flags_added_input_evidence_is_exact",
+        "test_map_objective_flags_added_state",
+        "test_reference_graph_and_actual_c08_map_objective_flags_added"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveFlagsAddedProof"
+    },
+    "source_map_objective_flags_added_input.self_descriptor": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_flags_added_state",
+      "godot_symbol": "source_map_objective_flags_added_input.self_descriptor",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.flagsAdded(String...)",
+      "java_expr": "            return this;",
+      "rule": "The receiver objective descriptor (this, MapObjectives.java:259), returned for chaining.",
+      "tests": [
+        "test_c08_map_objective_flags_added_registration",
+        "test_all_c08_map_objective_flags_added_input_evidence_is_exact",
+        "test_map_objective_flags_added_state",
+        "test_reference_graph_and_actual_c08_map_objective_flags_added"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveFlagsAddedProof"
+    },
+    "source_map_objective_flags_added_result.flags_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_flags_added_state",
+      "godot_symbol": "source_map_objective_flags_added_result.flags_added",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.flagsAdded(String...)",
+      "java_expr": "            this.flagsAdded = flagsAdded;",
+      "rule": "The flagsAdded field after the call (MapObjectives.java:258): the assigned array itself, not a copy -- Java assigns the varargs array reference.",
+      "tests": [
+        "test_c08_map_objective_flags_added_registration",
+        "test_all_c08_map_objective_flags_added_input_evidence_is_exact",
+        "test_map_objective_flags_added_state",
+        "test_reference_graph_and_actual_c08_map_objective_flags_added"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveFlagsAddedProof"
+    },
+    "source_map_objective_flags_added_result.objective": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_flags_added_state",
+      "godot_symbol": "source_map_objective_flags_added_result.objective",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.flagsAdded(String...)",
+      "java_expr": "            return this;",
+      "rule": "The receiver objective descriptor (return this, MapObjectives.java:259), for chaining.",
+      "tests": [
+        "test_c08_map_objective_flags_added_registration",
+        "test_all_c08_map_objective_flags_added_input_evidence_is_exact",
+        "test_map_objective_flags_added_state",
+        "test_reference_graph_and_actual_c08_map_objective_flags_added"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveFlagsAddedProof"
+    },
+    "source_map_objective_flags_removed_input.flags_removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_flags_removed_state",
+      "godot_symbol": "source_map_objective_flags_removed_input.flags_removed",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.flagsRemoved(String...)",
+      "java_expr": "            this.flagsRemoved = flagsRemoved;",
+      "rule": "The varargs flags array assigned to the field (MapObjectives.java:263-264); the field defaults to an empty array (MapObjectives.java:185).",
+      "tests": [
+        "test_c08_map_objective_flags_removed_registration",
+        "test_all_c08_map_objective_flags_removed_input_evidence_is_exact",
+        "test_map_objective_flags_removed_state",
+        "test_reference_graph_and_actual_c08_map_objective_flags_removed"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveFlagsRemovedProof"
+    },
+    "source_map_objective_flags_removed_input.self_descriptor": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_flags_removed_state",
+      "godot_symbol": "source_map_objective_flags_removed_input.self_descriptor",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.flagsRemoved(String...)",
+      "java_expr": "            return this;",
+      "rule": "The receiver objective descriptor (this, MapObjectives.java:265), returned for chaining.",
+      "tests": [
+        "test_c08_map_objective_flags_removed_registration",
+        "test_all_c08_map_objective_flags_removed_input_evidence_is_exact",
+        "test_map_objective_flags_removed_state",
+        "test_reference_graph_and_actual_c08_map_objective_flags_removed"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveFlagsRemovedProof"
+    },
+    "source_map_objective_flags_removed_result.flags_removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_flags_removed_state",
+      "godot_symbol": "source_map_objective_flags_removed_result.flags_removed",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.flagsRemoved(String...)",
+      "java_expr": "            this.flagsRemoved = flagsRemoved;",
+      "rule": "The flagsRemoved field after the call (MapObjectives.java:264): the assigned array itself, not a copy -- Java assigns the varargs array reference.",
+      "tests": [
+        "test_c08_map_objective_flags_removed_registration",
+        "test_all_c08_map_objective_flags_removed_input_evidence_is_exact",
+        "test_map_objective_flags_removed_state",
+        "test_reference_graph_and_actual_c08_map_objective_flags_removed"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveFlagsRemovedProof"
+    },
+    "source_map_objective_flags_removed_result.objective": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_flags_removed_state",
+      "godot_symbol": "source_map_objective_flags_removed_result.objective",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.flagsRemoved(String...)",
+      "java_expr": "            return this;",
+      "rule": "The receiver objective descriptor (return this, MapObjectives.java:265), for chaining.",
+      "tests": [
+        "test_c08_map_objective_flags_removed_registration",
+        "test_all_c08_map_objective_flags_removed_input_evidence_is_exact",
+        "test_map_objective_flags_removed_state",
+        "test_reference_graph_and_actual_c08_map_objective_flags_removed"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveFlagsRemovedProof"
+    },
+    "source_map_objective_markers_input.markers": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_markers_state",
+      "godot_symbol": "source_map_objective_markers_input.markers",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.markers(ObjectiveMarker...)",
+      "java_expr": "            this.markers = markers;",
+      "rule": "The varargs markers array assigned to the field (MapObjectives.java:269-270); the field defaults to an empty array (MapObjectives.java:186). Marker descriptors stand in for the live ObjectiveMarker objects.",
+      "tests": [
+        "test_c08_map_objective_markers_registration",
+        "test_all_c08_map_objective_markers_input_evidence_is_exact",
+        "test_map_objective_markers_state",
+        "test_reference_graph_and_actual_c08_map_objective_markers"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveMarkersProof"
+    },
+    "source_map_objective_markers_input.self_descriptor": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_markers_state",
+      "godot_symbol": "source_map_objective_markers_input.self_descriptor",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.markers(ObjectiveMarker...)",
+      "java_expr": "            return this;",
+      "rule": "The receiver objective descriptor (this, MapObjectives.java:271), returned for chaining.",
+      "tests": [
+        "test_c08_map_objective_markers_registration",
+        "test_all_c08_map_objective_markers_input_evidence_is_exact",
+        "test_map_objective_markers_state",
+        "test_reference_graph_and_actual_c08_map_objective_markers"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveMarkersProof"
+    },
+    "source_map_objective_markers_result.markers": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_markers_state",
+      "godot_symbol": "source_map_objective_markers_result.markers",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.markers(ObjectiveMarker...)",
+      "java_expr": "            this.markers = markers;",
+      "rule": "The markers field after the call (MapObjectives.java:270): the assigned array itself, not a copy -- Java assigns the varargs array reference.",
+      "tests": [
+        "test_c08_map_objective_markers_registration",
+        "test_all_c08_map_objective_markers_input_evidence_is_exact",
+        "test_map_objective_markers_state",
+        "test_reference_graph_and_actual_c08_map_objective_markers"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveMarkersProof"
+    },
+    "source_map_objective_markers_result.objective": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_markers_state",
+      "godot_symbol": "source_map_objective_markers_result.objective",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.markers(ObjectiveMarker...)",
+      "java_expr": "            return this;",
+      "rule": "The receiver objective descriptor (return this, MapObjectives.java:271), for chaining.",
+      "tests": [
+        "test_c08_map_objective_markers_registration",
+        "test_all_c08_map_objective_markers_input_evidence_is_exact",
+        "test_map_objective_markers_state",
+        "test_reference_graph_and_actual_c08_map_objective_markers"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveMarkersProof"
     }
   },
   "version": 1
