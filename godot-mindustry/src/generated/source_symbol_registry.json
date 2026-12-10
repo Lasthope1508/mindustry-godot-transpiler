@@ -225994,6 +225994,550 @@
         "test_reference_graph_and_actual_c08_mirror_filter_apply"
       ],
       "runtime_proof": "/root/C08MirrorFilterApplyProof"
+    },
+    "source_maps_all_input.maps": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_all_state",
+      "godot_symbol": "source_maps_all_input.maps",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.all()",
+      "java_expr": "        return maps;",
+      "rule": "The precomputed map list (Maps.java:86-88): an Array of entry Dictionaries with \"custom\" (bool) and \"mod\" (Variant, null when unmodded) keys (the N2668 customMaps precedent). The live Seq<Map> is never carried into the frame.",
+      "tests": [
+        "test_c08_maps_all_registration",
+        "test_all_c08_maps_all_input_evidence_is_exact",
+        "test_maps_all_state",
+        "test_reference_graph_and_actual_c08_maps_all"
+      ],
+      "runtime_proof": "/root/C08MapsAllProof"
+    },
+    "source_maps_all_result.maps": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_all_state",
+      "godot_symbol": "source_maps_all_result.maps",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.all()",
+      "java_expr": "        return maps;",
+      "rule": "Java returns the live Seq<Map> itself, not a copy (Maps.java:87) -- GD returns the precomputed Array as-is under \"maps\", preserving order and entries.",
+      "tests": [
+        "test_c08_maps_all_registration",
+        "test_all_c08_maps_all_input_evidence_is_exact",
+        "test_maps_all_state",
+        "test_reference_graph_and_actual_c08_maps_all"
+      ],
+      "runtime_proof": "/root/C08MapsAllProof"
+    },
+    "source_core_spawn_filter_options_result.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_core_spawn_filter_options_state",
+      "godot_symbol": "source_core_spawn_filter_options_result.options",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "java_method": "CoreSpawnFilter.options()",
+      "java_expr": "        return new FilterOption[]{};",
+      "rule": "The empty FilterOption array (CoreSpawnFilter.java:18): the SliderOption for amount is commented out (lines 16-17), so options() is a pure empty-array constant -- no UI callback frame needed.",
+      "tests": [
+        "test_c08_core_spawn_filter_options_registration",
+        "test_all_c08_core_spawn_filter_options_input_evidence_is_exact",
+        "test_core_spawn_filter_options_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_options"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterOptionsProof"
+    },
+    "source_data_asset_get_cache_file_input.override_cache_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_get_cache_file_state",
+      "godot_symbol": "source_data_asset_get_cache_file_input.override_cache_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.getCacheFile()",
+      "java_expr": "    private @Nullable Fi overrideCacheFile;",
+      "rule": "The override cache file descriptor (DataAsset.java:15), null when unset; a path String in the frame.",
+      "tests": [
+        "test_c08_data_asset_get_cache_file_registration",
+        "test_all_c08_data_asset_get_cache_file_input_evidence_is_exact",
+        "test_data_asset_get_cache_file_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_cache_file"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetCacheFileProof"
+    },
+    "source_data_asset_get_cache_file_input.string_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_get_cache_file_state",
+      "godot_symbol": "source_data_asset_get_cache_file_input.string_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.getCacheFile()",
+      "java_expr": "    public @Nullable String stringHash;",
+      "rule": "The asset string hash (DataAsset.java:24), null when unset.",
+      "tests": [
+        "test_c08_data_asset_get_cache_file_registration",
+        "test_all_c08_data_asset_get_cache_file_input_evidence_is_exact",
+        "test_data_asset_get_cache_file_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_cache_file"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetCacheFileProof"
+    },
+    "source_data_asset_get_cache_file_input.file_by_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_get_cache_file_state",
+      "godot_symbol": "source_data_asset_get_cache_file_input.file_by_hash",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAsset.getCacheFile()",
+      "java_expr": "    private ObjectMap<String, Fi> hashToFile = new ObjectMap<>();",
+      "rule": "The precomputed DataAssetCache hashToFile map (DataAssetCache.java:13): hash String -> file path String.",
+      "tests": [
+        "test_c08_data_asset_get_cache_file_registration",
+        "test_all_c08_data_asset_get_cache_file_input_evidence_is_exact",
+        "test_data_asset_get_cache_file_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_cache_file"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetCacheFileProof"
+    },
+    "source_data_asset_get_cache_file_result.cache_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_get_cache_file_state",
+      "godot_symbol": "source_data_asset_get_cache_file_result.cache_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.getCacheFile()",
+      "java_expr": "        return overrideCacheFile != null ? overrideCacheFile : Vars.assetCache.get(stringHash);",
+      "rule": "The override file when set, else the cache lookup by stringHash (DataAsset.java:68); null on a miss or a null hash (DataAssetCache.get(String) null guard, DataAssetCache.java:43).",
+      "tests": [
+        "test_c08_data_asset_get_cache_file_registration",
+        "test_all_c08_data_asset_get_cache_file_input_evidence_is_exact",
+        "test_data_asset_get_cache_file_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_cache_file"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetCacheFileProof"
+    },
+    "source_data_asset_get_cache_file_no_null_input.override_cache_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_get_cache_file_no_null_state",
+      "godot_symbol": "source_data_asset_get_cache_file_no_null_input.override_cache_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.getCacheFileNoNull()",
+      "java_expr": "    private @Nullable Fi overrideCacheFile;",
+      "rule": "The override cache file descriptor (DataAsset.java:15), null when unset; a path String in the frame.",
+      "tests": [
+        "test_c08_data_asset_get_cache_file_no_null_registration",
+        "test_all_c08_data_asset_get_cache_file_no_null_input_evidence_is_exact",
+        "test_data_asset_get_cache_file_no_null_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_cache_file_no_null"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetCacheFileNoNullProof"
+    },
+    "source_data_asset_get_cache_file_no_null_input.string_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_get_cache_file_no_null_state",
+      "godot_symbol": "source_data_asset_get_cache_file_no_null_input.string_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.getCacheFileNoNull()",
+      "java_expr": "    public @Nullable String stringHash;",
+      "rule": "The asset string hash (DataAsset.java:24), null when unset.",
+      "tests": [
+        "test_c08_data_asset_get_cache_file_no_null_registration",
+        "test_all_c08_data_asset_get_cache_file_no_null_input_evidence_is_exact",
+        "test_data_asset_get_cache_file_no_null_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_cache_file_no_null"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetCacheFileNoNullProof"
+    },
+    "source_data_asset_get_cache_file_no_null_input.file_by_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_get_cache_file_no_null_state",
+      "godot_symbol": "source_data_asset_get_cache_file_no_null_input.file_by_hash",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAsset.getCacheFileNoNull()",
+      "java_expr": "    private ObjectMap<String, Fi> hashToFile = new ObjectMap<>();",
+      "rule": "The precomputed DataAssetCache hashToFile map (DataAssetCache.java:13): hash String -> file path String.",
+      "tests": [
+        "test_c08_data_asset_get_cache_file_no_null_registration",
+        "test_all_c08_data_asset_get_cache_file_no_null_input_evidence_is_exact",
+        "test_data_asset_get_cache_file_no_null_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_cache_file_no_null"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetCacheFileNoNullProof"
+    },
+    "source_data_asset_get_cache_file_no_null_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_get_cache_file_no_null_state",
+      "godot_symbol": "source_data_asset_get_cache_file_no_null_input.path",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.getCacheFileNoNull()",
+      "java_expr": "    public String path = \"\";",
+      "rule": "The asset path (DataAsset.java:18), interpolated into the RuntimeException message.",
+      "tests": [
+        "test_c08_data_asset_get_cache_file_no_null_registration",
+        "test_all_c08_data_asset_get_cache_file_no_null_input_evidence_is_exact",
+        "test_data_asset_get_cache_file_no_null_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_cache_file_no_null"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetCacheFileNoNullProof"
+    },
+    "source_data_asset_get_cache_file_no_null_result.cache_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_get_cache_file_no_null_state",
+      "godot_symbol": "source_data_asset_get_cache_file_no_null_result.cache_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.getCacheFileNoNull()",
+      "java_expr": "        return file;",
+      "rule": "The non-null cache file (DataAsset.java:64); null in the error envelope when getCacheFile() returned null.",
+      "tests": [
+        "test_c08_data_asset_get_cache_file_no_null_registration",
+        "test_all_c08_data_asset_get_cache_file_no_null_input_evidence_is_exact",
+        "test_data_asset_get_cache_file_no_null_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_cache_file_no_null"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetCacheFileNoNullProof"
+    },
+    "source_data_asset_get_cache_file_no_null_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_get_cache_file_no_null_state",
+      "godot_symbol": "source_data_asset_get_cache_file_no_null_result.error",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.getCacheFileNoNull()",
+      "java_expr": "        if(file == null) throw new RuntimeException(\"Cache file for asset \" + path + \" not found!\");",
+      "rule": "The Java RuntimeException message (DataAsset.java:63), present only in the error envelope (the N2654 error-envelope precedent).",
+      "tests": [
+        "test_c08_data_asset_get_cache_file_no_null_registration",
+        "test_all_c08_data_asset_get_cache_file_no_null_input_evidence_is_exact",
+        "test_data_asset_get_cache_file_no_null_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_cache_file_no_null"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetCacheFileNoNullProof"
+    },
+    "source_mods_load_run_compare_to_input.mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_run_compare_to_state",
+      "godot_symbol": "source_mods_load_run_compare_to_input.mod_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadRun.compareTo(LoadRun)",
+      "java_expr": "                int mod = this.mod.name.compareTo(l.mod.name);",
+      "rule": "This LoadRun mod name (Mods.java:909), precomputed from mod.name.",
+      "tests": [
+        "test_c08_mods_load_run_compare_to_registration",
+        "test_all_c08_mods_load_run_compare_to_input_evidence_is_exact",
+        "test_mods_load_run_compare_to_state",
+        "test_reference_graph_and_actual_c08_mods_load_run_compare_to"
+      ],
+      "runtime_proof": "/root/C08ModsLoadRunCompareToProof"
+    },
+    "source_mods_load_run_compare_to_input.other_mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_run_compare_to_state",
+      "godot_symbol": "source_mods_load_run_compare_to_input.other_mod_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadRun.compareTo(LoadRun)",
+      "java_expr": "                int mod = this.mod.name.compareTo(l.mod.name);",
+      "rule": "The other LoadRun mod name (Mods.java:909), precomputed from l.mod.name.",
+      "tests": [
+        "test_c08_mods_load_run_compare_to_registration",
+        "test_all_c08_mods_load_run_compare_to_input_evidence_is_exact",
+        "test_mods_load_run_compare_to_state",
+        "test_reference_graph_and_actual_c08_mods_load_run_compare_to"
+      ],
+      "runtime_proof": "/root/C08ModsLoadRunCompareToProof"
+    },
+    "source_mods_load_run_compare_to_input.file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_run_compare_to_state",
+      "godot_symbol": "source_mods_load_run_compare_to_input.file_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadRun.compareTo(LoadRun)",
+      "java_expr": "                return this.file.name().compareTo(l.file.name());",
+      "rule": "This LoadRun file name (Mods.java:911), precomputed from file.name().",
+      "tests": [
+        "test_c08_mods_load_run_compare_to_registration",
+        "test_all_c08_mods_load_run_compare_to_input_evidence_is_exact",
+        "test_mods_load_run_compare_to_state",
+        "test_reference_graph_and_actual_c08_mods_load_run_compare_to"
+      ],
+      "runtime_proof": "/root/C08ModsLoadRunCompareToProof"
+    },
+    "source_mods_load_run_compare_to_input.other_file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_run_compare_to_state",
+      "godot_symbol": "source_mods_load_run_compare_to_input.other_file_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadRun.compareTo(LoadRun)",
+      "java_expr": "                return this.file.name().compareTo(l.file.name());",
+      "rule": "The other LoadRun file name (Mods.java:911), precomputed from l.file.name().",
+      "tests": [
+        "test_c08_mods_load_run_compare_to_registration",
+        "test_all_c08_mods_load_run_compare_to_input_evidence_is_exact",
+        "test_mods_load_run_compare_to_state",
+        "test_reference_graph_and_actual_c08_mods_load_run_compare_to"
+      ],
+      "runtime_proof": "/root/C08ModsLoadRunCompareToProof"
+    },
+    "source_mods_load_run_compare_to_result.compare_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_run_compare_to_state",
+      "godot_symbol": "source_mods_load_run_compare_to_result.compare_to",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadRun.compareTo(LoadRun)",
+      "java_expr": "                if(mod != 0) return mod;",
+      "rule": "The Java String.compareTo result (Mods.java:909-911): mod name decides first; the file name only breaks an exact mod-name tie. Exact int value, not just sign.",
+      "tests": [
+        "test_c08_mods_load_run_compare_to_registration",
+        "test_all_c08_mods_load_run_compare_to_input_evidence_is_exact",
+        "test_mods_load_run_compare_to_state",
+        "test_reference_graph_and_actual_c08_mods_load_run_compare_to"
+      ],
+      "runtime_proof": "/root/C08ModsLoadRunCompareToProof"
+    },
+    "source_net_get_connections_input.connections": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_get_connections_state",
+      "godot_symbol": "source_net_get_connections_input.connections",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.getConnections()",
+      "java_expr": "        return (Iterable<NetConnection>)provider.getConnections();",
+      "rule": "The provider connection list precomputed (Net.java:240): an Array of connection id ints. The live NetProvider is never carried into the frame.",
+      "tests": [
+        "test_c08_net_get_connections_registration",
+        "test_all_c08_net_get_connections_input_evidence_is_exact",
+        "test_net_get_connections_state",
+        "test_reference_graph_and_actual_c08_net_get_connections"
+      ],
+      "runtime_proof": "/root/C08NetGetConnectionsProof"
+    },
+    "source_net_get_connections_result.connections": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_get_connections_state",
+      "godot_symbol": "source_net_get_connections_result.connections",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.getConnections()",
+      "java_expr": "        return (Iterable<NetConnection>)provider.getConnections();",
+      "rule": "The provider connections as-is (Net.java:240), order preserved.",
+      "tests": [
+        "test_c08_net_get_connections_registration",
+        "test_all_c08_net_get_connections_input_evidence_is_exact",
+        "test_net_get_connections_state",
+        "test_reference_graph_and_actual_c08_net_get_connections"
+      ],
+      "runtime_proof": "/root/C08NetGetConnectionsProof"
+    },
+    "source_net_get_connect_filter_input.connect_filter": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_get_connect_filter_state",
+      "godot_symbol": "source_net_get_connect_filter_input.connect_filter",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.getConnectFilter()",
+      "java_expr": "        return provider.getConnectFilter();",
+      "rule": "The provider ServerConnectFilter descriptor precomputed (Net.java:376), null when unset; a name String in the frame. The live provider is never carried into the frame.",
+      "tests": [
+        "test_c08_net_get_connect_filter_registration",
+        "test_all_c08_net_get_connect_filter_input_evidence_is_exact",
+        "test_net_get_connect_filter_state",
+        "test_reference_graph_and_actual_c08_net_get_connect_filter"
+      ],
+      "runtime_proof": "/root/C08NetGetConnectFilterProof"
+    },
+    "source_net_get_connect_filter_result.connect_filter": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_get_connect_filter_state",
+      "godot_symbol": "source_net_get_connect_filter_result.connect_filter",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.getConnectFilter()",
+      "java_expr": "        return provider.getConnectFilter();",
+      "rule": "The provider connect filter as-is (Net.java:376), null when unset.",
+      "tests": [
+        "test_c08_net_get_connect_filter_registration",
+        "test_all_c08_net_get_connect_filter_input_evidence_is_exact",
+        "test_net_get_connect_filter_state",
+        "test_reference_graph_and_actual_c08_net_get_connect_filter"
+      ],
+      "runtime_proof": "/root/C08NetGetConnectFilterProof"
+    },
+    "source_renderer_min_scale_input.logic_cutscene": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_min_scale_state",
+      "godot_symbol": "source_renderer_min_scale_input.logic_cutscene",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.minScale()",
+      "java_expr": "        if(control.input.logicCutscene) return Scl.scl(minZoom);",
+      "rule": "The precomputed control.input.logicCutscene flag (Renderer.java:522).",
+      "tests": [
+        "test_c08_renderer_min_scale_registration",
+        "test_all_c08_renderer_min_scale_input_evidence_is_exact",
+        "test_renderer_min_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_min_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMinScaleProof"
+    },
+    "source_renderer_min_scale_input.min_zoom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_min_scale_state",
+      "godot_symbol": "source_renderer_min_scale_input.min_zoom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.minScale()",
+      "java_expr": "    public float minZoom = 1.5f, maxZoom = 6f;",
+      "rule": "The cutscene min zoom field (Renderer.java:45, default 1.5).",
+      "tests": [
+        "test_c08_renderer_min_scale_registration",
+        "test_all_c08_renderer_min_scale_input_evidence_is_exact",
+        "test_renderer_min_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_min_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMinScaleProof"
+    },
+    "source_renderer_min_scale_input.min_zoom_in_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_min_scale_state",
+      "godot_symbol": "source_renderer_min_scale_input.min_zoom_in_game",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.minScale()",
+      "java_expr": "    public float minZoomInGame = 0.5f, maxZoomInGame = 6f;",
+      "rule": "The in-game min zoom field (Renderer.java:48, default 0.5; settings-adjusted at Renderer.java:174).",
+      "tests": [
+        "test_c08_renderer_min_scale_registration",
+        "test_all_c08_renderer_min_scale_input_evidence_is_exact",
+        "test_renderer_min_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_min_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMinScaleProof"
+    },
+    "source_renderer_min_scale_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_min_scale_state",
+      "godot_symbol": "source_renderer_min_scale_input.scl",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.minScale()",
+      "java_expr": "        if(control.input.logicCutscene) return Scl.scl(minZoom);",
+      "rule": "The precomputed arc Scl static scale factor: Scl.scl(amount) returns amount * scl * debugScale (arc Scl.java:37).",
+      "tests": [
+        "test_c08_renderer_min_scale_registration",
+        "test_all_c08_renderer_min_scale_input_evidence_is_exact",
+        "test_renderer_min_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_min_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMinScaleProof"
+    },
+    "source_renderer_min_scale_input.debug_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_min_scale_state",
+      "godot_symbol": "source_renderer_min_scale_input.debug_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.minScale()",
+      "java_expr": "        if(control.input.logicCutscene) return Scl.scl(minZoom);",
+      "rule": "The precomputed arc Scl debugScale factor (arc Scl.java:37).",
+      "tests": [
+        "test_c08_renderer_min_scale_registration",
+        "test_all_c08_renderer_min_scale_input_evidence_is_exact",
+        "test_renderer_min_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_min_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMinScaleProof"
+    },
+    "source_renderer_min_scale_result.min_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_min_scale_state",
+      "godot_symbol": "source_renderer_min_scale_result.min_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.minScale()",
+      "java_expr": "        return Scl.scl(minZoomInGame);",
+      "rule": "Scl.scl of minZoom in a logic cutscene, else of minZoomInGame (Renderer.java:522-523): amount * scl * debugScale.",
+      "tests": [
+        "test_c08_renderer_min_scale_registration",
+        "test_all_c08_renderer_min_scale_input_evidence_is_exact",
+        "test_renderer_min_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_min_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMinScaleProof"
+    },
+    "source_renderer_max_scale_input.logic_cutscene": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_max_scale_state",
+      "godot_symbol": "source_renderer_max_scale_input.logic_cutscene",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.maxScale()",
+      "java_expr": "        if(control.input.logicCutscene) return Mathf.round(Scl.scl(maxZoom));",
+      "rule": "The precomputed control.input.logicCutscene flag (Renderer.java:527).",
+      "tests": [
+        "test_c08_renderer_max_scale_registration",
+        "test_all_c08_renderer_max_scale_input_evidence_is_exact",
+        "test_renderer_max_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_max_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMaxScaleProof"
+    },
+    "source_renderer_max_scale_input.max_zoom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_max_scale_state",
+      "godot_symbol": "source_renderer_max_scale_input.max_zoom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.maxScale()",
+      "java_expr": "    public float minZoom = 1.5f, maxZoom = 6f;",
+      "rule": "The cutscene max zoom field (Renderer.java:45, default 6).",
+      "tests": [
+        "test_c08_renderer_max_scale_registration",
+        "test_all_c08_renderer_max_scale_input_evidence_is_exact",
+        "test_renderer_max_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_max_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMaxScaleProof"
+    },
+    "source_renderer_max_scale_input.max_zoom_in_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_max_scale_state",
+      "godot_symbol": "source_renderer_max_scale_input.max_zoom_in_game",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.maxScale()",
+      "java_expr": "    public float minZoomInGame = 0.5f, maxZoomInGame = 6f;",
+      "rule": "The in-game max zoom field (Renderer.java:48, default 6; settings-adjusted at Renderer.java:173).",
+      "tests": [
+        "test_c08_renderer_max_scale_registration",
+        "test_all_c08_renderer_max_scale_input_evidence_is_exact",
+        "test_renderer_max_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_max_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMaxScaleProof"
+    },
+    "source_renderer_max_scale_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_max_scale_state",
+      "godot_symbol": "source_renderer_max_scale_input.scl",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.maxScale()",
+      "java_expr": "        if(control.input.logicCutscene) return Mathf.round(Scl.scl(maxZoom));",
+      "rule": "The precomputed arc Scl static scale factor: Scl.scl(amount) returns amount * scl * debugScale (arc Scl.java:37).",
+      "tests": [
+        "test_c08_renderer_max_scale_registration",
+        "test_all_c08_renderer_max_scale_input_evidence_is_exact",
+        "test_renderer_max_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_max_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMaxScaleProof"
+    },
+    "source_renderer_max_scale_input.debug_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_max_scale_state",
+      "godot_symbol": "source_renderer_max_scale_input.debug_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.maxScale()",
+      "java_expr": "        if(control.input.logicCutscene) return Mathf.round(Scl.scl(maxZoom));",
+      "rule": "The precomputed arc Scl debugScale factor (arc Scl.java:37).",
+      "tests": [
+        "test_c08_renderer_max_scale_registration",
+        "test_all_c08_renderer_max_scale_input_evidence_is_exact",
+        "test_renderer_max_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_max_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMaxScaleProof"
+    },
+    "source_renderer_max_scale_result.max_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_max_scale_state",
+      "godot_symbol": "source_renderer_max_scale_result.max_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.maxScale()",
+      "java_expr": "        return Mathf.round(Scl.scl(maxZoomInGame));",
+      "rule": "Mathf.round of Scl.scl(maxZoom) in a logic cutscene, else of Scl.scl(maxZoomInGame) (Renderer.java:527-528), returned as float. arc Mathf.round(float) is round-half-up: (int)(value + BIG_ENOUGH_ROUND) - BIG_ENOUGH_INT (arc Mathf.java:500-502).",
+      "tests": [
+        "test_c08_renderer_max_scale_registration",
+        "test_all_c08_renderer_max_scale_input_evidence_is_exact",
+        "test_renderer_max_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_max_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMaxScaleProof"
     }
   },
   "version": 1

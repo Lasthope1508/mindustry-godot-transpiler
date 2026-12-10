@@ -27,6 +27,20 @@ class_name SourceMapsState
 static func source_maps_get_shuffle_mode_state(shuffle_mode: String) -> Dictionary:
 	return {"shuffle_mode": "ShuffleMode." + shuffle_mode}
 
+# Maps.all() (N2671, Maps.java:86-88):
+#     public Seq<Map> all(){
+#         return maps;
+#     }
+# Frame: the precomputed map list -- an Array of entry
+# Dictionaries with "custom" (bool) and "mod" (Variant, null
+# when unmodded) keys (the N2668 customMaps precedent); the
+# live Seq<Map> is never carried into the frame. Java returns
+# the live list itself, not a copy -- GD returns the Array
+# as-is. Between getShuffleMode (55) and customMaps (91) in
+# Java order.
+static func source_maps_all_state(maps: Array) -> Dictionary:
+	return {"maps": maps}
+
 # Maps.customMaps() (N2668, Maps.java:91-92):
 #     public Seq<Map> customMaps(){
 #         return maps.select(m -> m.custom);

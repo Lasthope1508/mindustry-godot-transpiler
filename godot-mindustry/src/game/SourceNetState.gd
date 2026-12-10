@@ -478,6 +478,29 @@ static func source_net_get_packet_id_state(packet_class_name: String, packet_to_
 static func source_net_new_packet_state(packet_id: int, packet_types: Array) -> Dictionary:
 	return {"packet": {"type": packet_types[packet_id & 0xff]}}
 
+# Net.getConnections() (N2671, Net.java:239-241):
+#     public Iterable<NetConnection> getConnections(){
+#         return (Iterable<NetConnection>)provider.getConnections();
+#     }
+# One-line provider delegate. Frame: the provider connection
+# list precomputed as an Array of connection ids; GD returns
+# it as-is. The unchecked cast has no GD counterpart.
+# Between newPacket and getConnectFilter (375) here, before
+# active (390) in Java order.
+static func source_net_get_connections_state(connections: Array) -> Dictionary:
+	return {"connections": connections}
+
+# Net.getConnectFilter() (N2671, Net.java:375-377):
+#     public @Nullable ServerConnectFilter getConnectFilter(){
+#         return provider.getConnectFilter();
+#     }
+# One-line provider delegate. Frame: the provider filter
+# descriptor precomputed, null when unset; GD returns it
+# as-is. Between getConnections (239) and active (390) in
+# Java order.
+static func source_net_get_connect_filter_state(connect_filter: Variant) -> Dictionary:
+	return {"connect_filter": connect_filter}
+
 # Net.active() (Net.java:390-391):
 #     public boolean active(){
 #         return active;

@@ -105991,6 +105991,306 @@
       ],
       "runtime_proof": "/root/C08MirrorFilterApplyProof",
       "rule": "Source-backed MirrorFilter.apply(GenerateInput) state from MirrorFilter.java."
+    },
+    "SourceMapsState.source_maps_all_state": {
+      "status": "active",
+      "source_slice": "N2671",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.all()",
+      "params": [
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_all_input.maps"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "maps"
+      ],
+      "tests": [
+        "test_c08_maps_all_registration",
+        "test_all_c08_maps_all_input_evidence_is_exact",
+        "test_maps_all_state",
+        "test_reference_graph_and_actual_c08_maps_all"
+      ],
+      "runtime_proof": "/root/C08MapsAllProof",
+      "rule": "Source-backed Maps.all() state."
+    },
+    "SourceGenerateFilterState.source_core_spawn_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2671",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "source_method": "CoreSpawnFilter.options()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options"
+      ],
+      "tests": [
+        "test_c08_core_spawn_filter_options_registration",
+        "test_all_c08_core_spawn_filter_options_input_evidence_is_exact",
+        "test_core_spawn_filter_options_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_options"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterOptionsProof",
+      "rule": "Source-backed CoreSpawnFilter.options() state."
+    },
+    "SourceDataAssetState.source_data_asset_get_cache_file_state": {
+      "status": "active",
+      "source_slice": "N2671",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "source_method": "DataAsset.getCacheFile()",
+      "params": [
+        {
+          "name": "override_cache_file",
+          "type": "Variant",
+          "schema": "source_data_asset_get_cache_file_input.override_cache_file"
+        },
+        {
+          "name": "string_hash",
+          "type": "Variant",
+          "schema": "source_data_asset_get_cache_file_input.string_hash"
+        },
+        {
+          "name": "file_by_hash",
+          "type": "Dictionary",
+          "schema": "source_data_asset_get_cache_file_input.file_by_hash"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "cache_file"
+      ],
+      "tests": [
+        "test_c08_data_asset_get_cache_file_registration",
+        "test_all_c08_data_asset_get_cache_file_input_evidence_is_exact",
+        "test_data_asset_get_cache_file_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_cache_file"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetCacheFileProof",
+      "rule": "Source-backed DataAsset.getCacheFile() state."
+    },
+    "SourceDataAssetState.source_data_asset_get_cache_file_no_null_state": {
+      "status": "active",
+      "source_slice": "N2671",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "source_method": "DataAsset.getCacheFileNoNull()",
+      "params": [
+        {
+          "name": "override_cache_file",
+          "type": "Variant",
+          "schema": "source_data_asset_get_cache_file_no_null_input.override_cache_file"
+        },
+        {
+          "name": "string_hash",
+          "type": "Variant",
+          "schema": "source_data_asset_get_cache_file_no_null_input.string_hash"
+        },
+        {
+          "name": "file_by_hash",
+          "type": "Dictionary",
+          "schema": "source_data_asset_get_cache_file_no_null_input.file_by_hash"
+        },
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_data_asset_get_cache_file_no_null_input.path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "cache_file",
+        "error"
+      ],
+      "tests": [
+        "test_c08_data_asset_get_cache_file_no_null_registration",
+        "test_all_c08_data_asset_get_cache_file_no_null_input_evidence_is_exact",
+        "test_data_asset_get_cache_file_no_null_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_cache_file_no_null"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetCacheFileNoNullProof",
+      "rule": "Source-backed DataAsset.getCacheFileNoNull() state."
+    },
+    "SourceModsState.source_mods_load_run_compare_to_state": {
+      "status": "active",
+      "source_slice": "N2671",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.LoadRun.compareTo(LoadRun)",
+      "params": [
+        {
+          "name": "mod_name",
+          "type": "String",
+          "schema": "source_mods_load_run_compare_to_input.mod_name"
+        },
+        {
+          "name": "other_mod_name",
+          "type": "String",
+          "schema": "source_mods_load_run_compare_to_input.other_mod_name"
+        },
+        {
+          "name": "file_name",
+          "type": "String",
+          "schema": "source_mods_load_run_compare_to_input.file_name"
+        },
+        {
+          "name": "other_file_name",
+          "type": "String",
+          "schema": "source_mods_load_run_compare_to_input.other_file_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "compare_to"
+      ],
+      "tests": [
+        "test_c08_mods_load_run_compare_to_registration",
+        "test_all_c08_mods_load_run_compare_to_input_evidence_is_exact",
+        "test_mods_load_run_compare_to_state",
+        "test_reference_graph_and_actual_c08_mods_load_run_compare_to"
+      ],
+      "runtime_proof": "/root/C08ModsLoadRunCompareToProof",
+      "rule": "Source-backed Mods.LoadRun.compareTo(LoadRun) state."
+    },
+    "SourceNetState.source_net_get_connections_state": {
+      "status": "active",
+      "source_slice": "N2671",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.getConnections()",
+      "params": [
+        {
+          "name": "connections",
+          "type": "Array",
+          "schema": "source_net_get_connections_input.connections"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "connections"
+      ],
+      "tests": [
+        "test_c08_net_get_connections_registration",
+        "test_all_c08_net_get_connections_input_evidence_is_exact",
+        "test_net_get_connections_state",
+        "test_reference_graph_and_actual_c08_net_get_connections"
+      ],
+      "runtime_proof": "/root/C08NetGetConnectionsProof",
+      "rule": "Source-backed Net.getConnections() state."
+    },
+    "SourceNetState.source_net_get_connect_filter_state": {
+      "status": "active",
+      "source_slice": "N2671",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.getConnectFilter()",
+      "params": [
+        {
+          "name": "connect_filter",
+          "type": "Variant",
+          "schema": "source_net_get_connect_filter_input.connect_filter"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "connect_filter"
+      ],
+      "tests": [
+        "test_c08_net_get_connect_filter_registration",
+        "test_all_c08_net_get_connect_filter_input_evidence_is_exact",
+        "test_net_get_connect_filter_state",
+        "test_reference_graph_and_actual_c08_net_get_connect_filter"
+      ],
+      "runtime_proof": "/root/C08NetGetConnectFilterProof",
+      "rule": "Source-backed Net.getConnectFilter() state."
+    },
+    "SourceRendererState.source_renderer_min_scale_state": {
+      "status": "active",
+      "source_slice": "N2671",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.minScale()",
+      "params": [
+        {
+          "name": "logic_cutscene",
+          "type": "bool",
+          "schema": "source_renderer_min_scale_input.logic_cutscene"
+        },
+        {
+          "name": "min_zoom",
+          "type": "float",
+          "schema": "source_renderer_min_scale_input.min_zoom"
+        },
+        {
+          "name": "min_zoom_in_game",
+          "type": "float",
+          "schema": "source_renderer_min_scale_input.min_zoom_in_game"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_renderer_min_scale_input.scl"
+        },
+        {
+          "name": "debug_scale",
+          "type": "float",
+          "schema": "source_renderer_min_scale_input.debug_scale"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "min_scale"
+      ],
+      "tests": [
+        "test_c08_renderer_min_scale_registration",
+        "test_all_c08_renderer_min_scale_input_evidence_is_exact",
+        "test_renderer_min_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_min_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMinScaleProof",
+      "rule": "Source-backed Renderer.minScale() state."
+    },
+    "SourceRendererState.source_renderer_max_scale_state": {
+      "status": "active",
+      "source_slice": "N2671",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.maxScale()",
+      "params": [
+        {
+          "name": "logic_cutscene",
+          "type": "bool",
+          "schema": "source_renderer_max_scale_input.logic_cutscene"
+        },
+        {
+          "name": "max_zoom",
+          "type": "float",
+          "schema": "source_renderer_max_scale_input.max_zoom"
+        },
+        {
+          "name": "max_zoom_in_game",
+          "type": "float",
+          "schema": "source_renderer_max_scale_input.max_zoom_in_game"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_renderer_max_scale_input.scl"
+        },
+        {
+          "name": "debug_scale",
+          "type": "float",
+          "schema": "source_renderer_max_scale_input.debug_scale"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "max_scale"
+      ],
+      "tests": [
+        "test_c08_renderer_max_scale_registration",
+        "test_all_c08_renderer_max_scale_input_evidence_is_exact",
+        "test_renderer_max_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_max_scale"
+      ],
+      "runtime_proof": "/root/C08RendererMaxScaleProof",
+      "rule": "Source-backed Renderer.maxScale() state."
     }
   },
   "policy": {

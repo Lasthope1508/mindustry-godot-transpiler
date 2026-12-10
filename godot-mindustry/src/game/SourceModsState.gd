@@ -896,3 +896,28 @@ static func source_loaded_mod_to_string_state(file_path: String, root_path: Stri
 # Second of the two Mods toStrings, after LoadedMod in Java order.
 static func source_mod_meta_to_string_state(name, min_game_version, display_name, author, description, subtitle, version, main, repo, dependencies_text: String, soft_dependencies_text: String, hidden: bool, java: bool, texturescale_text: String, pregenerated: bool) -> Dictionary:
 	return {"to_string": "ModMeta{name='" + ("null" if name == null else str(name)) + "', minGameVersion='" + ("null" if min_game_version == null else str(min_game_version)) + "', displayName='" + ("null" if display_name == null else str(display_name)) + "', author='" + ("null" if author == null else str(author)) + "', description='" + ("null" if description == null else str(description)) + "', subtitle='" + ("null" if subtitle == null else str(subtitle)) + "', version='" + ("null" if version == null else str(version)) + "', main='" + ("null" if main == null else str(main)) + "', repo='" + ("null" if repo == null else str(repo)) + "', dependencies=" + dependencies_text + ", softDependencies=" + soft_dependencies_text + ", hidden=" + str(hidden).to_lower() + ", java=" + str(java).to_lower() + ", texturescale=" + texturescale_text + ", pregenerated=" + str(pregenerated).to_lower() + "}"}
+
+# Mods.LoadRun.compareTo(LoadRun) (N2671, Mods.java:908-912):
+#     public int compareTo(LoadRun l){
+#         int mod = this.mod.name.compareTo(l.mod.name);
+#         if(mod != 0) return mod;
+#         return this.file.name().compareTo(l.file.name());
+#     }
+# Inner class LoadRun (Mods.java:896). Frame: the four name
+# strings precomputed. GD implements Java String.compareTo
+# exactly via the helper below -- GD String comparison
+# operators do not return the Java int. Appended at the end
+# of the Mods family in this file.
+static func _java_string_compare_to(a: String, b: String) -> int:
+	var limit: int = mini(a.length(), b.length())
+	for i in limit:
+		var diff: int = a.unicode_at(i) - b.unicode_at(i)
+		if diff != 0:
+			return diff
+	return a.length() - b.length()
+
+static func source_mods_load_run_compare_to_state(mod_name: String, file_name: String, other_mod_name: String, other_file_name: String) -> Dictionary:
+	var mod: int = _java_string_compare_to(mod_name, other_mod_name)
+	if mod != 0:
+		return {"compare_to": mod}
+	return {"compare_to": _java_string_compare_to(file_name, other_file_name)}

@@ -194,6 +194,38 @@ static func source_data_asset_is_always_embedded_state(type_embedded: bool) -> D
 static func source_data_asset_is_cached_state(override_cache_file_present: bool, string_hash_present: bool, asset_cache_has_hash: bool) -> Dictionary:
 	return {"is_cached": override_cache_file_present or (string_hash_present and asset_cache_has_hash)}
 
+# DataAsset.getCacheFileNoNull() (N2671, DataAsset.java:61-65):
+#     public Fi getCacheFileNoNull(){
+#         Fi file = getCacheFile();
+#         if(file == null) throw new RuntimeException(...);
+#         return file;
+#     }
+# Frame: override descriptor + string hash + the precomputed
+# hashToFile map + path. GD calls this slice own getCacheFile
+# below; the Java throw is the error envelope (the N2654
+# precedent) -- success carries only cache_file, failure
+# carries cache_file null plus the exact Java message.
+# Between isCached (57) and getCacheFile (67) in Java order.
+static func source_data_asset_get_cache_file_no_null_state(override_cache_file: Variant, string_hash: Variant, file_by_hash: Dictionary, path: String) -> Dictionary:
+	var file: Variant = source_data_asset_get_cache_file_state(override_cache_file, string_hash, file_by_hash).get("cache_file")
+	if file == null:
+		return {"cache_file": null, "error": "Cache file for asset " + path + " not found!"}
+	return {"cache_file": file}
+
+# DataAsset.getCacheFile() (N2671, DataAsset.java:67-69):
+#     public @Nullable Fi getCacheFile(){
+#         return overrideCacheFile != null ? overrideCacheFile : Vars.assetCache.get(stringHash);
+#     }
+# Frame: override descriptor + string hash + the precomputed
+# hashToFile map. The cache lookup calls the already-ported
+# N2651 get(String) function (call-share), which carries the
+# DataAssetCache.get(String) null-hash guard. Between
+# getCacheFileNoNull (61) and toString (118) in Java order.
+static func source_data_asset_get_cache_file_state(override_cache_file: Variant, string_hash: Variant, file_by_hash: Dictionary) -> Dictionary:
+	if override_cache_file != null:
+		return {"cache_file": override_cache_file}
+	return {"cache_file": source_data_asset_cache_get_state(string_hash, file_by_hash).get("file")}
+
 # DataAsset.toString() (DataAsset.java:118-120):
 #     @Override
 #     public String toString(){

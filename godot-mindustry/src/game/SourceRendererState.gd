@@ -40,6 +40,35 @@ static func source_renderer_land_scale_state(land_time: float, camera_scale: flo
 static func source_renderer_get_display_scale_state(camera_scale: float) -> Dictionary:
 	return {"display_scale": camera_scale}
 
+# Renderer.minScale() (N2671, Renderer.java:521-524):
+#     public float minScale(){
+#         if(control.input.logicCutscene) return Scl.scl(minZoom);
+#         return Scl.scl(minZoomInGame);
+#     }
+# Frame: the logicCutscene bool, both zoom fields and the
+# arc Scl factors precomputed -- Scl.scl(amount) returns
+# amount * scl * debugScale (arc Scl.java:37). GD does the
+# branch and the multiply itself. Between getDisplayScale
+# (517) and maxScale (526) in Java order.
+static func source_renderer_min_scale_state(logic_cutscene: bool, min_zoom: float, min_zoom_in_game: float, scl: float, debug_scale: float) -> Dictionary:
+	var amount: float = min_zoom if logic_cutscene else min_zoom_in_game
+	return {"min_scale": amount * scl * debug_scale}
+
+# Renderer.maxScale() (N2671, Renderer.java:526-529):
+#     public float maxScale(){
+#         if(control.input.logicCutscene) return Mathf.round(Scl.scl(maxZoom));
+#         return Mathf.round(Scl.scl(maxZoomInGame));
+#     }
+# Frame as minScale above. arc Mathf.round(float) is
+# round-half-up ((int)(value + BIG_ENOUGH_ROUND) -
+# BIG_ENOUGH_INT, arc Mathf.java:500-502), modeled as
+# floor(value + 0.5) for these positive scales and returned
+# as float like Java. Between minScale (521) and getScale
+# (531) in Java order.
+static func source_renderer_max_scale_state(logic_cutscene: bool, max_zoom: float, max_zoom_in_game: float, scl: float, debug_scale: float) -> Dictionary:
+	var amount: float = max_zoom if logic_cutscene else max_zoom_in_game
+	return {"max_scale": floor(amount * scl * debug_scale + 0.5)}
+
 # Renderer.getScale() (Renderer.java:531-532):
 #    public float getScale(){
 #        return targetscale;
