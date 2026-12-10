@@ -294622,6 +294622,2646 @@
       },
       "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
       "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings."
+    },
+    "source_crash_handler_get_mod_cause_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_crash_handler_get_mod_cause_state",
+      "source_slice": "N2661",
+      "keys": {
+        "mods_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        if(Vars.mods == null) return null;",
+          "rule": "Whether Vars.mods exists (CrashHandler.java:121): the frame model of the null guard -- false means no mod list, so GD returns null without scanning.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_get_mod_cause_state"
+          ]
+        },
+        "stack_trace": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "            for(var element : e.getStackTrace()){",
+          "rule": "The precomputed stack-trace entries (CrashHandler.java:123), each {\"class_name\": String, \"file_name\": String-or-null}: the frame model of Throwable.getStackTrace(), since no live Throwable exists in GD.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_get_mod_cause_state"
+          ]
+        },
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                    for(var mod : mods.list()){",
+          "rule": "The precomputed mod list in mods.list() order (CrashHandler.java:126), each {\"name\": String, \"main\": String-or-null}: the frame model of the loaded mods; first match wins.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_get_mod_cause_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CrashHandlerGetModCauseProof",
+      "rule": "Source-backed CrashHandler.getModCause(Throwable) state from CrashHandler.java."
+    },
+    "source_crash_handler_get_mod_cause_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_crash_handler_get_mod_cause_state",
+      "source_slice": "N2661",
+      "keys": {
+        "mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                            return mod;",
+          "rule": "mod (CrashHandler.java:128): the NAME of the first mod whose main matches a non-system class (getMatches > 0) or whose name prefixes a .js file name, or null when no mod matches (CrashHandler.java:136).",
+          "used_by": [
+            "SourceNetState.source_crash_handler_get_mod_cause_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CrashHandlerGetModCauseProof",
+      "rule": "Source-backed CrashHandler.getModCause(Throwable) state from CrashHandler.java."
+    },
+    "source_crash_handler_get_matches_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_crash_handler_get_matches_state",
+      "source_slice": "N2661",
+      "keys": {
+        "name1": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "    private static int getMatches(String name1, String name2){",
+          "rule": "The first dotted name to compare (CrashHandler.java:139).",
+          "used_by": [
+            "SourceNetState.source_crash_handler_get_matches_state"
+          ]
+        },
+        "name2": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "    private static int getMatches(String name1, String name2){",
+          "rule": "The second dotted name to compare (CrashHandler.java:139).",
+          "used_by": [
+            "SourceNetState.source_crash_handler_get_matches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CrashHandlerGetMatchesProof",
+      "rule": "Source-backed CrashHandler.getMatches(String, String) state from CrashHandler.java."
+    },
+    "source_crash_handler_get_matches_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_crash_handler_get_matches_state",
+      "source_slice": "N2661",
+      "keys": {
+        "matches": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        return matches;",
+          "rule": "matches (CrashHandler.java:150): the count of equal leading dot-segments excluding net/org/com/io, or the first mismatch index when the names diverge (CrashHandler.java:144-148).",
+          "used_by": [
+            "SourceNetState.source_crash_handler_get_matches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CrashHandlerGetMatchesProof",
+      "rule": "Source-backed CrashHandler.getMatches(String, String) state from CrashHandler.java."
+    },
+    "source_unit_type_get_build_time_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_build_time_state",
+      "source_slice": "N2661",
+      "keys": {
+        "build_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return buildTime;",
+          "rule": "The accumulated buildTime after getTotalRequirements() (UnitType.java:1318-1319), precomputed by the frame: getTotalRequirements() sums stack.item.cost * stack.amount into buildTime (UnitType.java:1342-1344) and lives in C8-30 SLOT-C1.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_build_time_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetBuildTimeProof",
+      "rule": "Source-backed UnitType.getBuildTime() state from UnitType.java."
+    },
+    "source_unit_type_get_build_time_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_build_time_state",
+      "source_slice": "N2661",
+      "keys": {
+        "build_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return buildTime;",
+          "rule": "buildTime (UnitType.java:1319): the time required to build this unit, taking reconstructors into account.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_build_time_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetBuildTimeProof",
+      "rule": "Source-backed UnitType.getBuildTime() state from UnitType.java."
+    },
+    "source_unit_type_get_first_requirements_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_first_requirements_state",
+      "source_slice": "N2661",
+      "keys": {
+        "first_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(firstRequirements == null){",
+          "rule": "The memoized firstRequirements field (UnitType.java:1401), null when not yet computed: the frame model of the memo -- GD is stateless, so the memo travels in and out.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_first_requirements_state"
+          ]
+        },
+        "requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            firstRequirements = getRequirements(null, null);",
+          "rule": "The precomputed getRequirements(null, null) result (UnitType.java:1402), an Array of {\"item\", \"amount\"} dicts or null: the frame model of the requirements search, which lives in C8-30 SLOT-C1.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_first_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetFirstRequirementsProof",
+      "rule": "Source-backed UnitType.getFirstRequirements() state from UnitType.java."
+    },
+    "source_unit_type_get_first_requirements_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_first_requirements_state",
+      "source_slice": "N2661",
+      "keys": {
+        "requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return firstRequirements;",
+          "rule": "firstRequirements (UnitType.java:1404): the first requirements, or null when getRequirements returned null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_first_requirements_state"
+          ]
+        },
+        "first_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return firstRequirements;",
+          "rule": "The memo after this call (UnitType.java:1402-1404): the previous memo when present, else the precomputed requirements -- same value as requirements.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_first_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetFirstRequirementsProof",
+      "rule": "Source-backed UnitType.getFirstRequirements() state from UnitType.java."
+    },
+    "source_unit_type_research_requirements_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_research_requirements_state",
+      "source_slice": "N2661",
+      "keys": {
+        "cached_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(cachedRequirements != null){",
+          "rule": "The memoized cachedRequirements field (UnitType.java:1409), null when not yet computed: the frame model of the memo -- GD is stateless, so the memo travels in and out.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_research_requirements_state"
+          ]
+        },
+        "stacks": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        ItemStack[] stacks = getRequirements(null, null);",
+          "rule": "The precomputed getRequirements(null, null) result (UnitType.java:1413), an Array of {\"item\", \"amount\"} dicts or null: the frame model of the requirements search, which lives in C8-30 SLOT-C1.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_research_requirements_state"
+          ]
+        },
+        "research_cost_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                out[i] = new ItemStack(stacks[i].item, UI.roundAmount((int)(stacks[i].amount * researchCostMultiplier)));",
+          "rule": "The researchCostMultiplier field (UnitType.java:112, default 50): the multiplier for the cost of research in the tech tree.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_research_requirements_state"
+          ]
+        },
+        "super_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return super.researchRequirements();",
+          "rule": "The precomputed UnlockableContent.researchRequirements() fallback result (UnitType.java:1429), an Array of {\"item\", \"amount\"} dicts or null: the twin-pending super is never called from GD.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_research_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeResearchRequirementsProof",
+      "rule": "Source-backed UnitType.researchRequirements() state from UnitType.java."
+    },
+    "source_unit_type_research_requirements_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_research_requirements_state",
+      "source_slice": "N2661",
+      "keys": {
+        "requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            return out;",
+          "rule": "out (UnitType.java:1426): the rounded, zero-filtered requirements -- or the cached value on the cached branch, or the super result on the fallback branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_research_requirements_state"
+          ]
+        },
+        "cached_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            cachedRequirements = out;",
+          "rule": "The memo after this call (UnitType.java:1424): out on the computed branch, the previous memo on the cached branch, null on the fallback branch (Java returns the super result without caching it).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_research_requirements_state"
+          ]
+        },
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(cachedRequirements != null){",
+          "rule": "Which leg ran: \"cached\" when the memo hit (UnitType.java:1409), \"computed\" when stacks were rounded and filtered (UnitType.java:1415-1426), \"fallback\" when stacks were null (UnitType.java:1429).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_research_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeResearchRequirementsProof",
+      "rule": "Source-backed UnitType.researchRequirements() state from UnitType.java."
+    },
+    "source_unit_type_get_total_requirements_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "source_slice": "N2662",
+      "keys": {
+        "total_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(totalRequirements == null){",
+          "rule": "The memoized totalRequirements field (UnitType.java:1324), null when not yet computed: the frame model of the memo -- GD is stateless, so the memo travels in and out.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "build_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                buildTime += stack.item.cost * stack.amount;",
+          "rule": "The current buildTime field (UnitType.java:1343): GD adds the computed cost sum onto it, exactly as Java accumulates into the field.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "requirements_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            ItemStack[] result = getRequirements(ret, timeret);",
+          "rule": "The precomputed getRequirements(ret, timeret) result (UnitType.java:1326), an Array of {\"item\", \"amount\"} dicts or null: the frame model of the requirements search, which lives in this same slice as getRequirements but arrives precomputed -- GD never calls it from here.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "prev_unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                if(ret[0] != null){",
+          "rule": "The prev unit ret[0] (UnitType.java:1337): the reconstructor upgrade predecessor, a unit-type name string, or null when getRequirements found no reconstructor.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "prev_total_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                    total.add(ret[0].getTotalRequirements());",
+          "rule": "The prev unit's precomputed getTotalRequirements() result (UnitType.java:1338), an Array of {\"item\", \"amount\"} dicts: the frame model of the recursive call -- GD never recurses into Java. Null is treated as empty (Java never returns null here).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "item_costs": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                buildTime += stack.item.cost * stack.amount;",
+          "rule": "The item->cost table (Item.cost, Item.java:35, default 1f): the frame model of stack.item.cost for the buildTime sum (UnitType.java:1343).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof",
+      "rule": "Source-backed UnitType.getTotalRequirements() state from UnitType.java."
+    },
+    "source_unit_type_get_total_requirements_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "source_slice": "N2662",
+      "keys": {
+        "requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return totalRequirements;",
+          "rule": "totalRequirements after this call (UnitType.java:1346): the accumulated stacks, or the memo on the cached branch, or empty on the empty branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "total_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                totalRequirements = total.toArray();",
+          "rule": "The memo after this call (UnitType.java:1340): the accumulated stacks on the computed branch, the previous memo on the cached branch, empty on the empty branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "build_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                buildTime += stack.item.cost * stack.amount;",
+          "rule": "The buildTime field after this call (UnitType.java:1343): the incoming value plus stack.item.cost * stack.amount per accumulated stack; unchanged on the cached and empty branches.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(totalRequirements == null){",
+          "rule": "Which leg ran: \"cached\" when the memo hit (UnitType.java:1324), \"empty\" when the getRequirements result was null (UnitType.java:1329-1330), \"computed\" when stacks were accumulated (UnitType.java:1331-1344).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof",
+      "rule": "Source-backed UnitType.getTotalRequirements() state from UnitType.java."
+    },
+    "source_unit_type_get_requirements_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "source_slice": "N2662",
+      "keys": {
+        "lookup_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        var rec = (Reconstructor)content.blocks().find(b -> b instanceof Reconstructor re && re.upgrades.contains(u -> u[1] == this));",
+          "rule": "Which block lookup matched (UnitType.java:1352-1376): \"reconstructor\" when a Reconstructor with a ConsumeItems consumer was found, \"factory\" for a UnitFactory plan, \"assembler\" for a UnitAssembler plan, \"none\" when nothing matched.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "prev_unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                prevReturn[0] = rec.upgrades.find(u -> u[1] == this)[0];",
+          "rule": "The reconstructor upgrade predecessor (UnitType.java:1356): the unit-type name string from rec.upgrades.find(u -> u[1] == this)[0], or null on the factory/assembler/none branches.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "construct_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                timeReturn[0] = rec.constructTime;",
+          "rule": "The reconstructor constructTime (UnitType.java:1359): the time for the reconstructor branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "consumer_items": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            return ci.items;",
+          "rule": "The ConsumeItems items (UnitType.java:1361): the precomputed ci.items, an Array of {\"item\", \"amount\"} dicts, for the reconstructor branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "plan_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                    timeReturn[0] = plan.time;",
+          "rule": "The plan time (UnitType.java:1368/1380): plan.time for the factory/assembler branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "plan_requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                return plan.requirements;",
+          "rule": "The plan requirements (UnitType.java:1370/1381): the precomputed plan.requirements, an Array of {\"item\", \"amount\"} dicts -- on the assembler branch each entry also carries \"kind\" (\"block\" / \"unit\") and the precomputed \"requirements\" expansion.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof",
+      "rule": "Source-backed UnitType.getRequirements(UnitType[], float[]) state from UnitType.java."
+    },
+    "source_unit_type_get_requirements_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "source_slice": "N2662",
+      "keys": {
+        "requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                    return reqs.toArray();",
+          "rule": "The requirements (UnitType.java:1361/1370/1393/1397): ci.items on the reconstructor branch, plan.requirements on the factory branch, the accumulated expansion on the assembler branch, null on the none branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "prev_unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                prevReturn[0] = rec.upgrades.find(u -> u[1] == this)[0];",
+          "rule": "The prevReturn[0] out-param after this call (UnitType.java:1356): the reconstructor predecessor, or null on every other branch (Java only writes it on the reconstructor leg).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                    timeReturn[0] = plan.time;",
+          "rule": "The timeReturn[0] out-param after this call (UnitType.java:1359/1368/1380): constructTime on the reconstructor branch, plan.time on the factory/assembler branches, 0.0 on the none branch (the caller initializes it to 0f and Java never writes it).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(rec != null && rec.findConsumer(i -> i instanceof ConsumeItems) instanceof ConsumeItems ci){",
+          "rule": "Which leg ran: \"reconstructor\" (UnitType.java:1354), \"factory\" (UnitType.java:1364), \"assembler\" (UnitType.java:1375), \"none\" (UnitType.java:1397).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof",
+      "rule": "Source-backed UnitType.getRequirements(UnitType[], float[]) state from UnitType.java."
+    },
+    "source_sector_make_rect_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "source_slice": "N2663",
+      "keys": {
+        "corners": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        Vec3[] corners = new Vec3[tile.corners.length];",
+          "rule": "The tile corners (Sector.java:256-258, `tile.corners[i].v`): an Array of precomputed unit direction Vector3s, one per tile corner (6 for a hex tile, 5 for a pentagon); GD scales each to planet_radius (Vec3.setLength, Sector.java:257).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        },
+        "planet_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            corners[i] = tile.corners[i].v.cpy().setLength(planet.radius);",
+          "rule": "The planet radius (Sector.java:257, `planet.radius`): the length each corner is scaled to.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorMakeRectProof",
+      "rule": "Source-backed Sector.makeRect() state from Sector.java."
+    },
+    "source_sector_make_rect_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "source_slice": "N2663",
+      "keys": {
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        float radius = Tmp.v33.dst(corners[0]) * 0.98f;",
+          "rule": "The rect radius (Sector.java:268): center.dst(corners[0]) * 0.98f.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        },
+        "center": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        Vec3 center = Tmp.v33.scl(1f / corners.length).cpy();",
+          "rule": "The rect center (Sector.java:266): the mean of the scaled corners.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        },
+        "top": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        Vec3 planeTop = plane.project(center.cpy().add(0f, 1f, 0f)).sub(center).setLength(radius);",
+          "rule": "The rect top vector (Sector.java:274): center+(0,1,0) projected onto the tile plane, minus center, scaled to radius.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        },
+        "right": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        Vec3 planeRight = plane.project(center.cpy().rotate(Vec3.Y, -4f)).sub(center).setLength(radius);",
+          "rule": "The rect right vector (Sector.java:275): center rotated -4 degrees about Y, projected onto the tile plane, minus center, scaled to radius.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        float angle = first.angle(planeTop);",
+          "rule": "The rect rotation in DEGREES (Sector.java:279, `first.angle(planeTop)`; Vec3.angle returns degrees): the angle from corners[1]-center to planeTop. Stored under the SectorRect field name `rotation` (Sector.java:287).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_make_rect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorMakeRectProof",
+      "rule": "Source-backed Sector.makeRect() state from Sector.java."
+    },
+    "source_data_asset_cache_get_array_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_get_array_state",
+      "source_slice": "N2664",
+      "keys": {
+        "sha_hash_bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        return get(encodeHash(shaHash));",
+          "rule": "The 32-byte hash to look up (DataAssetCache.java:48), precomputed as an Array of ints 0-255.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_get_array_state"
+          ]
+        },
+        "file_by_hash": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        return get(encodeHash(shaHash));",
+          "rule": "The `hashToFile` map (DataAssetCache.java:48, via get(String)), precomputed as a Dictionary from hash String to file path String.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_get_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheGetArrayProof",
+      "rule": "Source-backed DataAssetCache.get(byte[]) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "source_data_asset_cache_get_array_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_get_array_state",
+      "source_slice": "N2664",
+      "keys": {
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        return get(encodeHash(shaHash));",
+          "rule": "The cached file path (DataAssetCache.java:48, via get(String)), or null when the hash is absent from the map.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_get_array_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        if(data.length != 32) throw new IllegalArgumentException(\"Data must be exactly 32 bytes (length: \" + data.length + \")\");",
+          "rule": "The encodeHash length error (DataAssetCache.java:53), passed through with a null file when the byte array is not 32 bytes.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_get_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheGetArrayProof",
+      "rule": "Source-backed DataAssetCache.get(byte[]) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "source_data_asset_cache_encode_hash_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_encode_hash_state",
+      "source_slice": "N2664",
+      "keys": {
+        "data": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "    public static String encodeHash(byte[] data){",
+          "rule": "The 32 digest bytes to encode (DataAssetCache.java:52), precomputed as an Array of ints 0-255.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_encode_hash_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheEncodeHashProof",
+      "rule": "Source-backed DataAssetCache.encodeHash(byte[]) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "source_data_asset_cache_encode_hash_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_encode_hash_state",
+      "source_slice": "N2664",
+      "keys": {
+        "hash": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        return new String(out);",
+          "rule": "The 52-char base32 encoding without padding (DataAssetCache.java:83).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_encode_hash_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        if(data.length != 32) throw new IllegalArgumentException(\"Data must be exactly 32 bytes (length: \" + data.length + \")\");",
+          "rule": "The length error (DataAssetCache.java:53) when the input is not exactly 32 bytes; the hash is null then.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_encode_hash_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheEncodeHashProof",
+      "rule": "Source-backed DataAssetCache.encodeHash(byte[]) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "source_mods_resolve_dependencies_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_resolve_dependencies_state",
+      "source_slice": "N2665",
+      "keys": {
+        "metas": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public OrderedMap<String, ModState> resolveDependencies(Seq<ModMeta> metas){",
+          "rule": "The mod metas to order (Mods.java:1059), precomputed as an Array of {internal_name, dependencies, soft_dependencies} dicts (ModMeta.java fields).",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_dependencies_state"
+          ]
+        },
+        "keys": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        for(var key : context.dependencies.keys()){",
+          "rule": "The top-level iteration order (Mods.java:1073), precomputed as an Array of internal names in Java context.dependencies.keys() order (arc ObjectMap hash order).",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_dependencies_state"
+          ]
+        },
+        "settings_enabled": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                if(((!context.ordered.contains(dependency.name) && !resolve(dependency.name, context)) || !Core.settings.getBool(\"mod-\" + dependency.name + \"-enabled\", true)) && dependency.required){",
+          "rule": "The \"mod-<name>-enabled\" settings bools (Mods.java:1098), precomputed as a Dictionary keyed by mod name; absent names default to true. Consumed by the resolve() recursion.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsResolveDependenciesProof",
+      "rule": "Source-backed Mods.resolveDependencies(Seq) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_mods_resolve_dependencies_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_resolve_dependencies_state",
+      "source_slice": "N2665",
+      "keys": {
+        "result": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return result;",
+          "rule": "The ordered loading map (Mods.java:1086): context.ordered names first with ModState.enabled, then context.invalid entries in putAll order.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsResolveDependenciesProof",
+      "rule": "Source-backed Mods.resolveDependencies(Seq) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_mods_resolve_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_resolve_state",
+      "source_slice": "N2665",
+      "keys": {
+        "element": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    private boolean resolve(String element, ModResolutionContext context){",
+          "rule": "The mod internal name to resolve (Mods.java:1089).",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_state"
+          ]
+        },
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        context.visited.add(element);",
+          "rule": "The ModResolutionContext (Mods.java:1090-1514), precomputed as a Dictionary {dependencies: name -> Array of {name, required}, ordered: Array, visited: Array, invalid: Dictionary name -> ModState name}.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_state"
+          ]
+        },
+        "settings_enabled": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                if(((!context.ordered.contains(dependency.name) && !resolve(dependency.name, context)) || !Core.settings.getBool(\"mod-\" + dependency.name + \"-enabled\", true)) && dependency.required){",
+          "rule": "The \"mod-<name>-enabled\" settings bools (Mods.java:1098), precomputed as a Dictionary keyed by mod name; absent names default to true.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsResolveProof",
+      "rule": "Source-backed Mods.resolve(String, ModResolutionContext) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_mods_resolve_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_resolve_state",
+      "source_slice": "N2665",
+      "keys": {
+        "result": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return true;",
+          "rule": "Whether the element resolved (Mods.java:1111) -- false when a required dependency is circular, incomplete or missing.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_state"
+          ]
+        },
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        context.visited.add(element);",
+          "rule": "The mutated ModResolutionContext (Mods.java:1090): visited gained the element, ordered gained it on success, invalid gained the failure entry on failure.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsResolveProof",
+      "rule": "Source-backed Mods.resolve(String, ModResolutionContext) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_data_patcher_resolve_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "source_slice": "N2666",
+      "keys": {
+        "field": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    Object[] resolve(Object object, String field, @Nullable FieldData metadata) throws Exception{",
+          "rule": "The patch path segment to resolve (DataPatcher.java:684): a content-type name on the root leg, an index on the Seq/array leg, a map key string on the ObjectMap leg, or a field name on the reflection leg.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "object_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(object == null) return null;",
+          "rule": "Which runtime kind the object is (DataPatcher.java:685-716 + final else): \"null\" when object is null, \"root\" for the static root object, \"seq\" / \"array\" for Seq / Java arrays, \"map\" for ObjectMap, \"object\" for the reflection leg.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "content_type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            ContentType ctype = nameToType.get(field);",
+          "rule": "The content type for the field on the root leg (DataPatcher.java:688, nameToType.get(field)): the type name string, or null when the field names no known content type.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "content_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            return new Object[]{Vars.content.getNamesBy(ctype), new FieldData(ObjectMap.class, MappableContent.class, String.class)};",
+          "rule": "The content names for the type on the root leg (DataPatcher.java:693, Vars.content.getNamesBy(ctype)): an Array of content name strings.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            int i = Strings.parseInt(field);",
+          "rule": "The parsed index on the Seq/array leg (DataPatcher.java:695, Strings.parseInt(field)): arc Strings.parseInt returns Integer.MIN_VALUE (-2147483648) when the field is not a number.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            int length = object instanceof Seq s ? s.size : Array.getLength(object);",
+          "rule": "The sequence length on the Seq/array leg (DataPatcher.java:696): Seq.size or Array.getLength(object).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "prev_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            Object prev = object instanceof Seq s ? s.get(i) : Array.get(object, i);",
+          "rule": "The element at the index on the Seq/array leg (DataPatcher.java:700): Seq.get(i) or Array.get(object, i).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "is_seq": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        }else if(object instanceof Seq<?> || object.getClass().isArray()){",
+          "rule": "Whether the object is a Seq (true) or a Java array (false) on the Seq/array leg (DataPatcher.java:694): selects the Seq.set branch of the reset callback.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "seq_field_data": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            return new Object[]{prev, metadata != null ? new FieldData(object instanceof Seq<?> ? metadata.elementType : metadata.type.getComponentType(), null, null) : null};",
+          "rule": "The FieldData returned on the Seq/array leg (DataPatcher.java:715): {type_name, element_type_name, key_type_name}, precomputed from metadata (elementType for a Seq, the component type for an array) -- null exactly when metadata is null.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "converted_key": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            Object key = convertKeyType(field, metadata.keyType);",
+          "rule": "The converted map key on the ObjectMap leg (DataPatcher.java:717, convertKeyType(field, metadata.keyType)): convertKeyType is F2, not ported here, so the key arrives precomputed; null when conversion yields no key.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "map_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            Object mapValue = map.get(key);",
+          "rule": "The map value for the converted key on the ObjectMap leg (DataPatcher.java:722, map.get(key)): null when the key is absent (Java warns \"No key found\" for a null value, whether absent or null-valued).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "field_data": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            var fdata = fields.get(field);",
+          "rule": "The field metadata on the reflection leg (DataPatcher.java:733, parser.getJson().getFields(actualType).get(field)): {field_value, type_name, element_type_name, key_type_name}, precomputed -- null when the type has no such field.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "field_cannot_edit": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                if(checkField(fdata.field)) return null;",
+          "rule": "The checkField result on the reflection leg (DataPatcher.java:735, checkField(fdata.field), ported in N2651): true when the field or its declaring class carries @NoPatch.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "actual_type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                warn(\"Unknown field: '@' for '@'\", field, actualType.getName());",
+          "rule": "The runtime type name on the reflection leg (DataPatcher.java:739, actualType.getName()): used only in the \"Unknown field\" warning.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherResolveProof",
+      "rule": "Source-backed DataPatcher.resolve(Object, String, FieldData) state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_data_patcher_resolve_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_resolve_state",
+      "source_slice": "N2666",
+      "keys": {
+        "result": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            return new Object[]{mapValue, null};",
+          "rule": "The resolved pair (DataPatcher.java:693/715/727/737): an Array [value, FieldData dict] -- the FieldData dict is {type_name, element_type_name, key_type_name}, or null on the ObjectMap leg -- or null when resolution fails (with the failure in warnings).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "warnings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                warn(\"Invalid content type: \" + field);",
+          "rule": "The formatted warn() lines emitted along the resolve path (DataPatcher.java:690/699/702/719/724/739): an Array of Strings, empty on success.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        },
+        "reset": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            reset(() -> {",
+          "rule": "The reset() callback registered on the Seq/array leg (DataPatcher.java:704-712): a descriptor {index, prev_value, is_seq} for the frame to restore the previous element -- null on every other leg.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_resolve_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherResolveProof",
+      "rule": "Source-backed DataPatcher.resolve(Object, String, FieldData) state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "source_blend_filter_icon_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_blend_filter_icon_state",
+      "source_slice": "N2667",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "        return Iconc.blockSandFloor;",
+          "rule": "The filter icon (BlendFilter.java:29-30, `return Iconc.blockSandFloor;`): Iconc.blockSandFloor is the generated char constant for codepoint 63102 (U+F67E) -- icons.properties `63102=...|block-sand-floor-ui`, generated by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns the one-char String char(63102), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlendFilterIconProof",
+      "rule": "Source-backed BlendFilter.icon() state from BlendFilter.java."
+    },
+    "source_clear_filter_icon_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_clear_filter_icon_state",
+      "source_slice": "N2667",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "        return Iconc.blockSnow;",
+          "rule": "The filter icon (ClearFilter.java:24-25, `return Iconc.blockSnow;`): Iconc.blockSnow is the generated char constant for codepoint 63724 (U+F8EC) -- icons.properties `63724=...|block-snow-ui`, generated by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns the one-char String char(63724), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ClearFilterIconProof",
+      "rule": "Source-backed ClearFilter.icon() state from ClearFilter.java."
+    },
+    "source_core_spawn_filter_icon_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_core_spawn_filter_icon_state",
+      "source_slice": "N2667",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+          "java_expr": "        return Iconc.blockCoreShard;",
+          "rule": "The filter icon (CoreSpawnFilter.java:22-23, `return Iconc.blockCoreShard;`): Iconc.blockCoreShard is the generated char constant for codepoint 63593 (U+F869) -- icons.properties `63593=...|block-core-shard-ui`, generated by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns the one-char String char(63593), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_core_spawn_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreSpawnFilterIconProof",
+      "rule": "Source-backed CoreSpawnFilter.icon() state from CoreSpawnFilter.java."
+    },
+    "source_distort_filter_icon_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_distort_filter_icon_state",
+      "source_slice": "N2667",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        return Iconc.blockTendrils;",
+          "rule": "The filter icon (DistortFilter.java:24-25, `return Iconc.blockTendrils;`): Iconc.blockTendrils is the generated char constant for codepoint 63685 (U+F8C5) -- icons.properties `63685=...|block-tendrils-ui`, generated by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns the one-char String char(63685), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DistortFilterIconProof",
+      "rule": "Source-backed DistortFilter.icon() state from DistortFilter.java."
+    },
+    "source_enemy_spawn_filter_icon_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_enemy_spawn_filter_icon_state",
+      "source_slice": "N2667",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+          "java_expr": "        return Iconc.blockSpawn;",
+          "rule": "The filter icon (EnemySpawnFilter.java:21-22, `return Iconc.blockSpawn;`): Iconc.blockSpawn is the generated char constant for codepoint 63743 (U+F8FF) -- icons.properties `63743=...|block-spawn-ui`, generated by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns the one-char String char(63743), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_enemy_spawn_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EnemySpawnFilterIconProof",
+      "rule": "Source-backed EnemySpawnFilter.icon() state from EnemySpawnFilter.java."
+    },
+    "source_generate_filter_icon_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_icon_state",
+      "source_slice": "N2667",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return '\\0';",
+          "rule": "The base icon (GenerateFilter.java:87-88, `return '\\0';`): the '\\0' sentinel means 'no icon' -- the only consumer (MapGenerateDialog.java:349) renders it as the empty string. GD returns the empty String (Godot replaces a NUL char with U+FFFD, verified live 2026-12-10).",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterIconProof",
+      "rule": "Source-backed GenerateFilter.icon() state from GenerateFilter.java."
+    },
+    "source_logic_filter_icon_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_logic_filter_icon_state",
+      "source_slice": "N2667",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+          "java_expr": "        return Iconc.blockMicroProcessor;",
+          "rule": "The filter icon (LogicFilter.java:43-44, `return Iconc.blockMicroProcessor;`): Iconc.blockMicroProcessor is the generated char constant for codepoint 63460 (U+F7E4) -- icons.properties `63460=...|block-micro-processor-ui`, generated by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns the one-char String char(63460), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_logic_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicFilterIconProof",
+      "rule": "Source-backed LogicFilter.icon() state from LogicFilter.java."
+    },
+    "source_median_filter_icon_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_median_filter_icon_state",
+      "source_slice": "N2667",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        return Iconc.blockSporePine;",
+          "rule": "The filter icon (MedianFilter.java:31-32, `return Iconc.blockSporePine;`): Iconc.blockSporePine is the generated char constant for codepoint 63711 (U+F8DF) -- icons.properties `63711=...|block-spore-pine-ui`, generated by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns the one-char String char(63711), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MedianFilterIconProof",
+      "rule": "Source-backed MedianFilter.icon() state from MedianFilter.java."
+    },
+    "source_mirror_filter_icon_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_mirror_filter_icon_state",
+      "source_slice": "N2667",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        return Iconc.blockMetalFloor5;",
+          "rule": "The filter icon (MirrorFilter.java:28-29, `return Iconc.blockMetalFloor5;`): Iconc.blockMetalFloor5 is the generated char constant for codepoint 63694 (U+F8CE) -- icons.properties `63694=...|block-metal-floor-5-ui`, generated by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns the one-char String char(63694), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MirrorFilterIconProof",
+      "rule": "Source-backed MirrorFilter.icon() state from MirrorFilter.java."
+    },
+    "source_noise_filter_icon_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_noise_filter_icon_state",
+      "source_slice": "N2667",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "        return Iconc.blockPebbles;",
+          "rule": "The filter icon (NoiseFilter.java:28-29, `return Iconc.blockPebbles;`): Iconc.blockPebbles is the generated char constant for codepoint 63686 (U+F8C6) -- icons.properties `63686=...|block-pebbles-ui`, generated by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns the one-char String char(63686), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NoiseFilterIconProof",
+      "rule": "Source-backed NoiseFilter.icon() state from NoiseFilter.java."
+    },
+    "source_ore_filter_icon_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_ore_filter_icon_state",
+      "source_slice": "N2668",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "        return Iconc.blockOreCopper;",
+          "rule": "The filter icon (OreFilter.java.java:27/28, `return Iconc.blockOreCopper;`): Iconc.blockOreCopper is the generated char constant for codepoint 63684 (U+F8C4) -- icons.properties `63684=ore-copper|block-ore-copper-ui`, generated by AssetsProcess (kebabToCamel + strip Ui). GD returns the one-char String char(63684), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08OreFilterIconProof",
+      "rule": "Source-backed OreFilter.icon() state from OreFilter.java."
+    },
+    "source_ore_median_filter_icon_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_ore_median_filter_icon_state",
+      "source_slice": "N2668",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        return Iconc.blockOreLead;",
+          "rule": "The filter icon (OreMedianFilter.java.java:31/32, `return Iconc.blockOreLead;`): Iconc.blockOreLead is the generated char constant for codepoint 63683 (U+F8C3) -- icons.properties `63683=ore-lead|block-ore-lead-ui`, generated by AssetsProcess (kebabToCamel + strip Ui). GD returns the one-char String char(63683), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08OreMedianFilterIconProof",
+      "rule": "Source-backed OreMedianFilter.icon() state from OreMedianFilter.java."
+    },
+    "source_river_noise_filter_icon_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_river_noise_filter_icon_state",
+      "source_slice": "N2668",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "        return Iconc.blockShallowWater;",
+          "rule": "The filter icon (RiverNoiseFilter.java.java:29/30, `return Iconc.blockShallowWater;`): Iconc.blockShallowWater is the generated char constant for codepoint 63741 (U+F8FD) -- icons.properties `63741=shallow-water|block-shallow-water-ui`, generated by AssetsProcess (kebabToCamel + strip Ui). GD returns the one-char String char(63741), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RiverNoiseFilterIconProof",
+      "rule": "Source-backed RiverNoiseFilter.icon() state from RiverNoiseFilter.java."
+    },
+    "source_scatter_filter_icon_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_scatter_filter_icon_state",
+      "source_slice": "N2668",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "        return Iconc.blockBoulder;",
+          "rule": "The filter icon (ScatterFilter.java.java:24/25, `return Iconc.blockBoulder;`): Iconc.blockBoulder is the generated char constant for codepoint 63435 (U+F7CB) -- icons.properties `63435=boulder|block-boulder-ui`, generated by AssetsProcess (kebabToCamel + strip Ui). GD returns the one-char String char(63435), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScatterFilterIconProof",
+      "rule": "Source-backed ScatterFilter.icon() state from ScatterFilter.java."
+    },
+    "source_spawn_path_filter_icon_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_spawn_path_filter_icon_state",
+      "source_slice": "N2668",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "        return Iconc.blockCoreZone;",
+          "rule": "The filter icon (SpawnPathFilter.java.java:30/31, `return Iconc.blockCoreZone;`): Iconc.blockCoreZone is the generated char constant for codepoint 63159 (U+F6B7) -- icons.properties `63159=core-zone|block-core-zone-ui`, generated by AssetsProcess (kebabToCamel + strip Ui). GD returns the one-char String char(63159), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SpawnPathFilterIconProof",
+      "rule": "Source-backed SpawnPathFilter.icon() state from SpawnPathFilter.java."
+    },
+    "source_terrain_filter_icon_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_terrain_filter_icon_state",
+      "source_slice": "N2668",
+      "keys": {
+        "icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "        return Iconc.blockStoneWall;",
+          "rule": "The filter icon (TerrainFilter.java.java:30/31, `return Iconc.blockStoneWall;`): Iconc.blockStoneWall is the generated char constant for codepoint 63447 (U+F7D7) -- icons.properties `63447=stone-wall|block-stone-wall-ui`, generated by AssetsProcess (kebabToCamel + strip Ui). GD returns the one-char String char(63447), a real String (TYPE_STRING), not int.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TerrainFilterIconProof",
+      "rule": "Source-backed TerrainFilter.icon() state from TerrainFilter.java."
+    },
+    "source_unlockable_content_emoji_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_state",
+      "source_slice": "N2668",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return Fonts.getUnicodeStr(name);",
+          "rule": "The content name (UnlockableContent.java:205/206, `return Fonts.getUnicodeStr(name);`): the lookup key into the precomputed Fonts maps (Fonts.java:39-49, unicodeIcons/stringIcons keyed by content name).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_state"
+          ]
+        },
+        "string_icons": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return Fonts.getUnicodeStr(name);",
+          "rule": "The precomputed Fonts stringIcons map (Fonts.java:141, stringIcons.put(name, ((char)ch) + \"\")): content name -> one-char String. The live Fonts class is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentEmojiProof",
+      "rule": "Source-backed UnlockableContent.emoji() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_emoji_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_state",
+      "source_slice": "N2668",
+      "keys": {
+        "emoji": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return Fonts.getUnicodeStr(name);",
+          "rule": "The emoji output (UnlockableContent.java:205/206, `return Fonts.getUnicodeStr(name);`).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentEmojiProof",
+      "rule": "Source-backed UnlockableContent.emoji() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_emoji_char_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_char_state",
+      "source_slice": "N2668",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return Fonts.getUnicode(name);",
+          "rule": "The content name (UnlockableContent.java:209/210, `return Fonts.getUnicode(name);`): the lookup key into the precomputed Fonts maps (Fonts.java:39-49, unicodeIcons/stringIcons keyed by content name).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_char_state"
+          ]
+        },
+        "unicode_icons": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return Fonts.getUnicode(name);",
+          "rule": "The precomputed Fonts unicodeIcons map (Fonts.java:140, unicodeIcons.put(name, ch)): content name -> Iconc codepoint (int). The live Fonts class is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_char_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentEmojiCharProof",
+      "rule": "Source-backed UnlockableContent.emojiChar() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_emoji_char_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_char_state",
+      "source_slice": "N2668",
+      "keys": {
+        "emoji_char": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return Fonts.getUnicode(name);",
+          "rule": "The emoji output (UnlockableContent.java:209/210, `return Fonts.getUnicode(name);`).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_char_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentEmojiCharProof",
+      "rule": "Source-backed UnlockableContent.emojiChar() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_has_emoji_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_has_emoji_state",
+      "source_slice": "N2668",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return Fonts.hasUnicodeStr(name);",
+          "rule": "The content name (UnlockableContent.java:214/215, `return Fonts.hasUnicodeStr(name);`): the lookup key into the precomputed Fonts maps (Fonts.java:39-49, unicodeIcons/stringIcons keyed by content name).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_has_emoji_state"
+          ]
+        },
+        "string_icons": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return Fonts.hasUnicodeStr(name);",
+          "rule": "The precomputed Fonts stringIcons map (Fonts.java:141, stringIcons.put(name, ((char)ch) + \"\")): content name -> one-char String. The live Fonts class is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_has_emoji_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentHasEmojiProof",
+      "rule": "Source-backed UnlockableContent.hasEmoji() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_has_emoji_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_has_emoji_state",
+      "source_slice": "N2668",
+      "keys": {
+        "has_emoji": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return Fonts.hasUnicodeStr(name);",
+          "rule": "The emoji output (UnlockableContent.java:214/215, `return Fonts.hasUnicodeStr(name);`).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_has_emoji_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentHasEmojiProof",
+      "rule": "Source-backed UnlockableContent.hasEmoji() state from UnlockableContent.java."
+    },
+    "source_maps_custom_maps_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_custom_maps_state",
+      "source_slice": "N2668",
+      "keys": {
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return maps.select(m -> m.custom);",
+          "rule": "The precomputed map list (Maps.java:%s, `%s`): an Array of entry Dictionaries with \"custom\" (bool) and \"mod\" (Variant, null when unmodded) keys (the N2651 byName precedent). The live Seq<Map> is never carried into the frame.",
+          "used_by": [
+            "SourceMapsState.source_maps_custom_maps_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsCustomMapsProof",
+      "rule": "Source-backed Maps.customMaps() state from Maps.java."
+    },
+    "source_maps_custom_maps_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_custom_maps_state",
+      "source_slice": "N2668",
+      "keys": {
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return maps.select(m -> m.custom);",
+          "rule": "The precomputed map list (Maps.java:%s, `%s`): an Array of entry Dictionaries with \"custom\" (bool) and \"mod\" (Variant, null when unmodded) keys (the N2651 byName precedent). The live Seq<Map> is never carried into the frame.",
+          "used_by": [
+            "SourceMapsState.source_maps_custom_maps_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsCustomMapsProof",
+      "rule": "Source-backed Maps.customMaps() state from Maps.java."
+    },
+    "source_maps_default_maps_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_default_maps_state",
+      "source_slice": "N2668",
+      "keys": {
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return maps.select(m -> !m.custom && m.mod == null);",
+          "rule": "The precomputed map list (Maps.java:%s, `%s`): an Array of entry Dictionaries with \"custom\" (bool) and \"mod\" (Variant, null when unmodded) keys (the N2651 byName precedent). The live Seq<Map> is never carried into the frame.",
+          "used_by": [
+            "SourceMapsState.source_maps_default_maps_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsDefaultMapsProof",
+      "rule": "Source-backed Maps.defaultMaps() state from Maps.java."
+    },
+    "source_maps_default_maps_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_default_maps_state",
+      "source_slice": "N2668",
+      "keys": {
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return maps.select(m -> !m.custom && m.mod == null);",
+          "rule": "The precomputed map list (Maps.java:%s, `%s`): an Array of entry Dictionaries with \"custom\" (bool) and \"mod\" (Variant, null when unmodded) keys (the N2651 byName precedent). The live Seq<Map> is never carried into the frame.",
+          "used_by": [
+            "SourceMapsState.source_maps_default_maps_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsDefaultMapsProof",
+      "rule": "Source-backed Maps.defaultMaps() state from Maps.java."
+    },
+    "source_maps_modded_maps_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_modded_maps_state",
+      "source_slice": "N2668",
+      "keys": {
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return maps.select(m -> m.mod != null);",
+          "rule": "The precomputed map list (Maps.java:%s, `%s`): an Array of entry Dictionaries with \"custom\" (bool) and \"mod\" (Variant, null when unmodded) keys (the N2651 byName precedent). The live Seq<Map> is never carried into the frame.",
+          "used_by": [
+            "SourceMapsState.source_maps_modded_maps_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsModdedMapsProof",
+      "rule": "Source-backed Maps.moddedMaps() state from Maps.java."
+    },
+    "source_maps_modded_maps_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_modded_maps_state",
+      "source_slice": "N2668",
+      "keys": {
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return maps.select(m -> m.mod != null);",
+          "rule": "The precomputed map list (Maps.java:%s, `%s`): an Array of entry Dictionaries with \"custom\" (bool) and \"mod\" (Variant, null when unmodded) keys (the N2651 byName precedent). The live Seq<Map> is never carried into the frame.",
+          "used_by": [
+            "SourceMapsState.source_maps_modded_maps_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsModdedMapsProof",
+      "rule": "Source-backed Maps.moddedMaps() state from Maps.java."
+    },
+    "source_unit_engine_copy_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_engine_copy_state",
+      "source_slice": "N2668",
+      "keys": {
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            this.x = x;",
+          "rule": "The UnitEngine field x (UnitType.java:2007, `public float x, y, radius, rotation;`, set by the constructor UnitType.java:2010-2014): the precomputed field value of the engine being copied.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_engine_copy_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            this.y = y;",
+          "rule": "The UnitEngine field y (UnitType.java:2007, `public float x, y, radius, rotation;`, set by the constructor UnitType.java:2010-2014): the precomputed field value of the engine being copied.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_engine_copy_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            this.radius = radius;",
+          "rule": "The UnitEngine field radius (UnitType.java:2007, `public float x, y, radius, rotation;`, set by the constructor UnitType.java:2010-2014): the precomputed field value of the engine being copied.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_engine_copy_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            this.rotation = rotation;",
+          "rule": "The UnitEngine field rotation (UnitType.java:2007, `public float x, y, radius, rotation;`, set by the constructor UnitType.java:2010-2014): the precomputed field value of the engine being copied.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_engine_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitEngineCopyProof",
+      "rule": "Source-backed UnitType.UnitEngine.copy() state from UnitType.java."
+    },
+    "source_unit_engine_copy_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_engine_copy_state",
+      "source_slice": "N2668",
+      "keys": {
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                return (UnitEngine)clone();",
+          "rule": "The UnitEngine field x (UnitType.java:2007, `public float x, y, radius, rotation;`, set by the constructor UnitType.java:2010-2014): the precomputed field value of the engine being copied.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_engine_copy_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                return (UnitEngine)clone();",
+          "rule": "The UnitEngine field y (UnitType.java:2007, `public float x, y, radius, rotation;`, set by the constructor UnitType.java:2010-2014): the precomputed field value of the engine being copied.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_engine_copy_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                return (UnitEngine)clone();",
+          "rule": "The UnitEngine field radius (UnitType.java:2007, `public float x, y, radius, rotation;`, set by the constructor UnitType.java:2010-2014): the precomputed field value of the engine being copied.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_engine_copy_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                return (UnitEngine)clone();",
+          "rule": "The UnitEngine field rotation (UnitType.java:2007, `public float x, y, radius, rotation;`, set by the constructor UnitType.java:2010-2014): the precomputed field value of the engine being copied.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_engine_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitEngineCopyProof",
+      "rule": "Source-backed UnitType.UnitEngine.copy() state from UnitType.java."
+    },
+    "source_net_server_fix_name_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_fix_name_state",
+      "source_slice": "N2669",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public String fixName(String name){",
+          "rule": "The raw player name to clean (NetServer.java:1145): trimmed, stripped of newlines/tabs and transparent color tags, then truncated.",
+          "used_by": [
+            "SourceNetState.source_net_server_fix_name_state"
+          ]
+        },
+        "colors": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                String result = checkColor(next);",
+          "rule": "The arc Colors name -> alpha map the frame read (NetServer.java:1156): used by the sibling checkColor call on each bracketed tag.",
+          "used_by": [
+            "SourceNetState.source_net_server_fix_name_state"
+          ]
+        },
+        "max_name_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        while(curChar < name.length() && result.toString().getBytes(Strings.utf8).length < maxNameLength){",
+          "rule": "The Vars.maxNameLength limit the frame read (NetServer.java:1163, Vars.java:113 = 40): the truncation cap in UTF-8 bytes.",
+          "used_by": [
+            "SourceNetState.source_net_server_fix_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerFixNameProof",
+      "rule": "Source-backed NetServer.fixName(String) state from NetServer.java."
+    },
+    "source_net_server_fix_name_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_fix_name_state",
+      "source_slice": "N2669",
+      "keys": {
+        "result": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return result.toString();",
+          "rule": "The cleaned name (NetServer.java:1166): \"\" for a lone bracket, else the trimmed/stripped name truncated to the byte limit -- a real String.",
+          "used_by": [
+            "SourceNetState.source_net_server_fix_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerFixNameProof",
+      "rule": "Source-backed NetServer.fixName(String) state from NetServer.java."
+    },
+    "source_net_server_check_color_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_check_color_state",
+      "source_slice": "N2669",
+      "keys": {
+        "str": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public String checkColor(String str){",
+          "rule": "The raw string possibly starting with a [color] tag (NetServer.java:1169): the input to strip.",
+          "used_by": [
+            "SourceNetState.source_net_server_check_color_state"
+          ]
+        },
+        "colors": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                if(Colors.get(color.toUpperCase()) != null || Colors.get(color.toLowerCase()) != null){",
+          "rule": "The arc Colors name -> alpha map the frame read (NetServer.java:1173-1174): exact-name lookup on toUpperCase() then toLowerCase(), lower preferred when both exist.",
+          "used_by": [
+            "SourceNetState.source_net_server_check_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerCheckColorProof",
+      "rule": "Source-backed NetServer.checkColor(String) state from NetServer.java."
+    },
+    "source_net_server_check_color_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_check_color_state",
+      "source_slice": "N2669",
+      "keys": {
+        "result": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                        return str.substring(i + 1);",
+          "rule": "The stripped string when a transparent color tag is found (NetServer.java:1176), else the input unchanged -- a real String.",
+          "used_by": [
+            "SourceNetState.source_net_server_check_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerCheckColorProof",
+      "rule": "Source-backed NetServer.checkColor(String) state from NetServer.java."
+    },
+    "source_clear_filter_apply_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_clear_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "in.block == target",
+          "rule": "The input block name (ClearFilter.java:32): matched against the target, cleared to air when replace is air and the overlay is not the target.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "in.floor == target",
+          "rule": "The input floor name (ClearFilter.java:32): matched against the target alongside the block.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "in.overlay == target",
+          "rule": "The input overlay name (ClearFilter.java:32): matched against the target only when the target is an overlay; cleared to air when replace is air and it is the target.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "target": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "        if(in.block == target || in.floor == target || (target.isOverlay() && in.overlay == target)){",
+          "rule": "The target block name to replace (ClearFilter.java:32): the match fires on block, floor, or overlay-when-target-is-overlay.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "replace": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "            if(replace == Blocks.air){",
+          "rule": "The replacement block name (ClearFilter.java:34): \"air\" is the special case, otherwise it lands on the slot matching its own type.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "ignore": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "        if(ignore != Blocks.air && (in.block == ignore || in.floor == ignore || in.overlay == ignore)) return;",
+          "rule": "The ignored block name (ClearFilter.java:30): when it is not air and any input slot equals it, the tile is left unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "target_is_overlay": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "target.isOverlay()",
+          "rule": "Whether the target is an overlay (ClearFilter.java:32): precomputed by the frame, gates the overlay disjunct of the match.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "replace_is_overlay": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "replace.isOverlay()",
+          "rule": "Whether the replacement is an overlay (ClearFilter.java:39): precomputed by the frame, routes a non-air replacement to the overlay slot.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "replace_is_floor": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "replace.isFloor()",
+          "rule": "Whether the replacement is a floor (ClearFilter.java:41): precomputed by the frame, routes a non-air replacement to the floor slot.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ClearFilterApplyProof",
+      "rule": "Source-backed ClearFilter.apply(GenerateInput) state from ClearFilter.java."
+    },
+    "source_clear_filter_apply_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_clear_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "in.block = Blocks.air;",
+          "rule": "The output block name (ClearFilter.java:36/44): air when replace is air and the overlay is not the target, the replacement when it is a plain block, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "in.floor = replace;",
+          "rule": "The output floor name (ClearFilter.java:42): the replacement when it is a floor, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+          "java_expr": "in.overlay = replace;",
+          "rule": "The output overlay name (ClearFilter.java:35/40): air when replace is air and the overlay is the target, the replacement when it is an overlay, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_clear_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ClearFilterApplyProof",
+      "rule": "Source-backed ClearFilter.apply(GenerateInput) state from ClearFilter.java."
+    },
+    "source_blend_filter_apply_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_blend_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "in.block == block",
+          "rule": "The input block name (BlendFilter.java:35): when the configured floor is not a floor, a neighborhood block match also guards the tile.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "in.floor == block",
+          "rule": "The input floor name (BlendFilter.java:35): the guard leg -- when it already is the configured block, or the ignored block, the tile is left unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The input overlay name (GenerateFilter.java:151): untouched by BlendFilter, carried through to the output triple.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "block == Blocks.air",
+          "rule": "The block name to blend towards (BlendFilter.java:35): when it is air, the tile is left unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "floor.isFloor()",
+          "rule": "The floor name to blend in (BlendFilter.java:35): when it is a floor it replaces the floor, otherwise it replaces the block.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "ignore": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "in.floor == ignore",
+          "rule": "The ignored block name (BlendFilter.java:35): when the input floor equals it, the tile is left unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "floor_is_floor": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "!floor.isFloor()",
+          "rule": "Whether the configured floor is a floor (BlendFilter.java:35): precomputed by the frame, guards the tile and routes the replacement.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "        int rad = (int)radius;",
+          "rule": "The blend radius (BlendFilter.java:37): truncated to int for the scan -- Java (int)radius keeps the floor, it does not round.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The input tile x (BlendFilter.java:44): the scan origin -- neighborhood tiles are looked up at (in.x + x, in.y + y).",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The input tile y (BlendFilter.java:44): the scan origin -- neighborhood tiles are looked up at (in.x + x, in.y + y).",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input width (GenerateFilter.java:148): the frame clamps neighborhood lookups to it, as GenerateInput.tile() does.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input height (GenerateFilter.java:148): the frame clamps neighborhood lookups to it, as GenerateInput.tile() does.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "neighborhood": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The precomputed neighborhood tiles (BlendFilter.java:44): a Dictionary keyed \"x,y\" of tile triples, with GenerateInput.tile() clamping already applied.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlendFilterApplyProof",
+      "rule": "Source-backed BlendFilter.apply(GenerateInput) state from BlendFilter.java."
+    },
+    "source_blend_filter_apply_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_blend_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "                in.block = floor;",
+          "rule": "The output block name (BlendFilter.java:56): the configured floor when a neighbor matched and the floor is not a floor, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+          "java_expr": "                in.floor = floor;",
+          "rule": "The output floor name (BlendFilter.java:58): the configured floor when a neighbor matched and the floor is a floor, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The output overlay name (GenerateFilter.java:151): untouched by BlendFilter, carried through from the input.",
+          "used_by": [
+            "SourceGenerateFilterState.source_blend_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlendFilterApplyProof",
+      "rule": "Source-backed BlendFilter.apply(GenerateInput) state from BlendFilter.java."
+    },
+    "source_median_filter_apply_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_median_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "!in.block.synthetic()",
+          "rule": "The input block name (MedianFilter.java:56): kept when it is synthetic -- the chosen block is only applied when the input block is not synthetic.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "in_block_synthetic": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "!in.block.synthetic()",
+          "rule": "Whether the input block is synthetic (MedianFilter.java:56): precomputed by the frame, gates the block replacement alongside the chosen block being synthetic.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The input overlay name (GenerateFilter.java:151): untouched by MedianFilter, carried through to the output triple.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        int rad = (int)radius;",
+          "rule": "The median radius (MedianFilter.java:37): truncated to int for the scan -- Java (int)radius keeps the floor, it does not round.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "percentile": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        int floor = floors.get(Math.min((int)(floors.size * percentile), floors.size - 1)), block = blocks.get(Math.min((int)(blocks.size * percentile), blocks.size - 1));",
+          "rule": "The percentile into the sorted id lists (MedianFilter.java:54): the index (int)(size * percentile) truncates, clamped to size - 1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The input tile x (MedianFilter.java:44): the scan origin -- neighborhood tiles are looked up at (in.x + x, in.y + y).",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The input tile y (MedianFilter.java:44): the scan origin -- neighborhood tiles are looked up at (in.x + x, in.y + y).",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input width (GenerateFilter.java:148): the frame clamps neighborhood lookups to it, as GenerateInput.tile() does.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input height (GenerateFilter.java:148): the frame clamps neighborhood lookups to it, as GenerateInput.tile() does.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "neighborhood": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The precomputed neighborhood tiles (MedianFilter.java:44): a Dictionary keyed \"x,y\" of {block_id, floor_id} pairs, with GenerateInput.tile() clamping already applied.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "block_name_by_id": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        in.floor = content.block(floor);",
+          "rule": "The id -> block name map (MedianFilter.java:55): the frame read it from content -- resolves the chosen block/floor ids to names.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "block_synthetic_by_id": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        if(!content.block(block).synthetic() && !in.block.synthetic()) in.block = content.block(block);",
+          "rule": "The id -> synthetic flag map (MedianFilter.java:56): precomputed by the frame from content.block(id).synthetic().",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MedianFilterApplyProof",
+      "rule": "Source-backed MedianFilter.apply(GenerateInput) state from MedianFilter.java."
+    },
+    "source_median_filter_apply_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_median_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        if(!content.block(block).synthetic() && !in.block.synthetic()) in.block = content.block(block);",
+          "rule": "The output block name (MedianFilter.java:56): the median block, applied only when neither the chosen block nor the input block is synthetic, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+          "java_expr": "        in.floor = content.block(floor);",
+          "rule": "The output floor name (MedianFilter.java:55): always the median floor, resolved from its id through the name map.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The output overlay name (GenerateFilter.java:151): untouched by MedianFilter, carried through from the input.",
+          "used_by": [
+            "SourceGenerateFilterState.source_median_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MedianFilterApplyProof",
+      "rule": "Source-backed MedianFilter.apply(GenerateInput) state from MedianFilter.java."
+    },
+    "source_ore_median_filter_apply_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_ore_median_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The input block name (GenerateFilter.java:151): untouched by OreMedianFilter, carried through to the output triple.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The input floor name (GenerateFilter.java:151): untouched by OreMedianFilter, carried through to the output triple.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "in_overlay_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        if(in.overlay == Blocks.spawn) return;",
+          "rule": "The input overlay id (OreMedianFilter.java:37): spawn returns early; air skips the 2x2 check; otherwise it is the 2x2 match target.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        int cx = (in.x / 2) * 2;",
+          "rule": "The input tile x (OreMedianFilter.java:39): halved-and-doubled to the 2x2 origin cx, and the scan origin.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        int cy = (in.y / 2) * 2;",
+          "rule": "The input tile y (OreMedianFilter.java:40): halved-and-doubled to the 2x2 origin cy, and the scan origin.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input width (GenerateFilter.java:148): the frame clamps neighborhood lookups to it, as GenerateInput.tile() does.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The input height (GenerateFilter.java:148): the frame clamps neighborhood lookups to it, as GenerateInput.tile() does.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        int rad = (int)radius;",
+          "rule": "The median radius (OreMedianFilter.java:49): truncated to int for the scan -- Java (int)radius keeps the floor, it does not round.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "percentile": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        int index = Math.min((int)(blocks.size * percentile), blocks.size - 1);",
+          "rule": "The percentile into the sorted overlay ids (OreMedianFilter.java:64): the index (int)(size * percentile) truncates, clamped to size - 1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "air_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "                in.overlay = Blocks.air;",
+          "rule": "The air block id (OreMedianFilter.java:46): the 2x2 reset value when the four tiles do not all match and are non-static.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "spawn_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        if(in.overlay == Blocks.spawn) return;",
+          "rule": "The spawn block id (OreMedianFilter.java:37): the early-return guard, and the scan exclusion.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "neighborhood": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "                Tile tile = in.tile(in.x + x, in.y + y);",
+          "rule": "The precomputed neighborhood tiles (OreMedianFilter.java:58): a Dictionary keyed \"x,y\" of {overlay_id, block_id} pairs, with GenerateInput.tile() clamping already applied.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "block_name_by_id": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        in.overlay = Vars.content.block(overlay);",
+          "rule": "The id -> block name map (OreMedianFilter.java:67): the frame read it from Vars.content -- resolves the chosen overlay id to a name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "block_static_by_id": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "!in.tile(cx + 1, cy).block().isStatic()",
+          "rule": "The id -> static flag map (OreMedianFilter.java:44): precomputed by the frame from block().isStatic() -- gates the 2x2 reset.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08OreMedianFilterApplyProof",
+      "rule": "Source-backed OreMedianFilter.apply(GenerateInput) state from OreMedianFilter.java."
+    },
+    "source_ore_median_filter_apply_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_ore_median_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The output block name (GenerateFilter.java:151): untouched by OreMedianFilter, carried through from the input.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public Block floor, block, overlay;",
+          "rule": "The output floor name (GenerateFilter.java:151): untouched by OreMedianFilter, carried through from the input.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+          "java_expr": "        in.overlay = Vars.content.block(overlay);",
+          "rule": "The output overlay name (OreMedianFilter.java:67): the median scanned overlay id, resolved through the name map -- the 2x2 reset is always overwritten by it.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_median_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08OreMedianFilterApplyProof",
+      "rule": "Source-backed OreMedianFilter.apply(GenerateInput) state from OreMedianFilter.java."
+    },
+    "source_mirror_filter_apply_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_mirror_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "                in.block = tile.block();",
+          "rule": "The input block name (MirrorFilter.java:47): kept when the tile is on the left side of the mirror line, or when the mirrored tile block is synthetic.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            in.floor = tile.floor();",
+          "rule": "The input floor name (MirrorFilter.java:46): replaced by the mirrored tile floor when the tile is on the right side.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            in.overlay = tile.overlay();",
+          "rule": "The input overlay name (MirrorFilter.java:50): replaced by the mirrored tile overlay when the tile is on the right side.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "in_packed_data": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            in.packedData = tile.getPackedData();",
+          "rule": "The input packed data (MirrorFilter.java:51): replaced by the mirrored tile packed data when the tile is on the right side.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v3.set(in.x, in.y);",
+          "rule": "The input tile x (MirrorFilter.java:41): the point to test against the mirror line and to mirror.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v3.set(in.x, in.y);",
+          "rule": "The input tile y (MirrorFilter.java:41): the point to test against the mirror line and to mirror.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v1.add(in.width/2f - 0.5f, in.height/2f - 0.5f);",
+          "rule": "The map width in tiles (MirrorFilter.java:38): centers the mirror line and gates the non-square special case.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v1.add(in.width/2f - 0.5f, in.height/2f - 0.5f);",
+          "rule": "The map height in tiles (MirrorFilter.java:38): centers the mirror line and gates the non-square special case.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "angle": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v1.trnsExact(angle - 90, 1f);",
+          "rule": "The mirror angle in degrees (MirrorFilter.java:34): the mirror line direction -- trnsExact(angle - 90, 1).",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "rotate": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        if((width != height && angle % 90 != 0) || rotate){",
+          "rule": "Whether to rotate-mirror the point itself (MirrorFilter.java:74): forces the non-square special case.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "grid": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            Tile tile = in.tile(v3.x, v3.y);",
+          "rule": "The precomputed map tiles (MirrorFilter.java:44): a Dictionary keyed \"x,y\" of tile records {block, floor, overlay, packed_data, block_synthetic}, with GenerateInput.tile() clamping already applied.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MirrorFilterApplyProof",
+      "rule": "Source-backed MirrorFilter.apply(GenerateInput) state from MirrorFilter.java."
+    },
+    "source_mirror_filter_apply_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_mirror_filter_apply_state",
+      "source_slice": "N2670",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "                in.block = tile.block();",
+          "rule": "The output block name (MirrorFilter.java:47): the mirrored tile block when on the right side and it is not synthetic, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            in.floor = tile.floor();",
+          "rule": "The output floor name (MirrorFilter.java:46): the mirrored tile floor when on the right side, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            in.overlay = tile.overlay();",
+          "rule": "The output overlay name (MirrorFilter.java:50): the mirrored tile overlay when on the right side, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        },
+        "packed_data": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            in.packedData = tile.getPackedData();",
+          "rule": "The output packed data (MirrorFilter.java:51): the mirrored tile packed data when on the right side, else unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MirrorFilterApplyProof",
+      "rule": "Source-backed MirrorFilter.apply(GenerateInput) state from MirrorFilter.java."
     }
   },
   "version": 1

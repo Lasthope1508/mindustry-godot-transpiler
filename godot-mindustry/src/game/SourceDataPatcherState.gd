@@ -46,6 +46,117 @@ static func source_data_patcher_is_patched_state(patched: bool) -> Dictionary:
 static func source_data_patcher_get_added_content_state(added_content: Array) -> Dictionary:
 	return {"added_content": added_content}
 
+# DataPatcher.resolve(Object, String, FieldData) (N2666, DataPatcher.java:684-743):
+#     Object[] resolve(Object object, String field, @Nullable FieldData metadata) throws Exception{
+#         if(object == null) return null;
+#         if(object == root){
+#             ContentType ctype = nameToType.get(field);
+#             if(ctype == null){
+#                 warn("Invalid content type: " + field);
+#                 return null;
+#             }
+#             return new Object[]{Vars.content.getNamesBy(ctype), new FieldData(ObjectMap.class, MappableContent.class, String.class)};
+#         }else if(object instanceof Seq<?> || object.getClass().isArray()){
+#             int i = Strings.parseInt(field);
+#             int length = object instanceof Seq s ? s.size : Array.getLength(object);
+#             if(i == Integer.MIN_VALUE){
+#                 warn("Invalid number for array access: '@'", field);
+#                 return null;
+#             }else if(i < 0 || i >= length){
+#                 warn("Number outside of array bounds: '" + field + "' (length is " + length + ")");
+#                 return null;
+#             }
+#             Object prev = object instanceof Seq s ? s.get(i) : Array.get(object, i);
+#             reset(() -> {
+#                 if(object instanceof Seq seq){
+#                     seq.set(i, prev);
+#                 }else{
+#                     Array.set(object, i, prev);
+#                 }
+#             });
+#             return new Object[]{prev, metadata != null ? new FieldData(object instanceof Seq<?> ? metadata.elementType : metadata.type.getComponentType(), null, null) : null};
+#         }else if(object instanceof ObjectMap map){
+#             Object key = convertKeyType(field, metadata.keyType);
+#             if(key == null){
+#                 warn("Null key: '@'", field);
+#                 return null;
+#             }
+#             Object mapValue = map.get(key);
+#             if(mapValue == null){
+#                 warn("No key found: '@'", field);
+#                 return null;
+#             }
+#             return new Object[]{mapValue, null};
+#         }else{
+#             Class<?> actualType = object.getClass();
+#             if(actualType.isAnonymousClass()) actualType = actualType.getSuperclass();
+#             var fields = parser.getJson().getFields(actualType);
+#             var fdata = fields.get(field);
+#             if(fdata != null){
+#                 if(checkField(fdata.field)) return null;
+#                 return new Object[]{fdata.field.get(object), new FieldData(fdata)};
+#             }else{
+#                 warn("Unknown field: '@' for '@'", field, actualType.getName());
+#                 return null;
+#             }
+#         }
+#     }
+# Frame: the object kind arrives precomputed as `object_kind`
+# ("null" / "root" / "seq" / "array" / "map" / "object") and
+# every live lookup arrives precomputed with it: the content
+# type + names for the root leg, the parsed index (arc
+# Strings.parseInt returns Integer.MIN_VALUE when the field
+# is not a number) + length + prev value for the Seq/array
+# leg, the converted key (convertKeyType is F2, not ported
+# here) + map value for the ObjectMap leg, and the field
+# data {field_value, type_name, element_type_name,
+# key_type_name} + the checkField result for the reflection
+# leg. The metadata FieldData arrives folded into
+# `seq_field_data` (null exactly when metadata is null) and
+# into `converted_key`. GD only runs the branch decisions.
+# The warn() lines are NOT dropped: each formats into the
+# `warnings` list (Strings.format '@' substitution), and
+# the "Field '@' cannot be edited." line is the checkField
+# callee's warn as observed through resolve (N2651 models
+# only the boolean). The reset() callback registered in the
+# Seq/array leg is described as a `reset` descriptor
+# {index, prev_value, is_seq} for the frame to apply.
+# resolve (DataPatcher.java:684) sits after getAddedContent
+# (DataPatcher.java:298) and before checkField (745) in
+# Java order.
+static func source_data_patcher_resolve_state(field: String, object_kind: String, content_type, content_names: Array, index: int, length: int, prev_value, is_seq: bool, seq_field_data, converted_key, map_value, field_data, field_cannot_edit: bool, actual_type_name: String) -> Dictionary:
+	var warnings: Array = []
+	if object_kind == "null":
+		return {"result": null, "warnings": warnings, "reset": null}
+	if object_kind == "root":
+		if content_type == null:
+			warnings.append("Invalid content type: " + field)
+			return {"result": null, "warnings": warnings, "reset": null}
+		return {"result": [content_names, {"type_name": "ObjectMap", "element_type_name": "MappableContent", "key_type_name": "String"}], "warnings": warnings, "reset": null}
+	if object_kind == "seq" or object_kind == "array":
+		if index == -2147483648:
+			warnings.append("Invalid number for array access: '" + field + "'")
+			return {"result": null, "warnings": warnings, "reset": null}
+		if index < 0 or index >= length:
+			warnings.append("Number outside of array bounds: '" + field + "' (length is " + str(length) + ")")
+			return {"result": null, "warnings": warnings, "reset": null}
+		return {"result": [prev_value, seq_field_data], "warnings": warnings, "reset": {"index": index, "prev_value": prev_value, "is_seq": is_seq}}
+	if object_kind == "map":
+		if converted_key == null:
+			warnings.append("Null key: '" + field + "'")
+			return {"result": null, "warnings": warnings, "reset": null}
+		if map_value == null:
+			warnings.append("No key found: '" + field + "'")
+			return {"result": null, "warnings": warnings, "reset": null}
+		return {"result": [map_value, null], "warnings": warnings, "reset": null}
+	if field_data == null:
+		warnings.append("Unknown field: '" + field + "' for '" + actual_type_name + "'")
+		return {"result": null, "warnings": warnings, "reset": null}
+	if field_cannot_edit:
+		warnings.append("Field '" + field + "' cannot be edited.")
+		return {"result": null, "warnings": warnings, "reset": null}
+	return {"result": [field_data.get("field_value"), {"type_name": field_data.get("type_name"), "element_type_name": field_data.get("element_type_name"), "key_type_name": field_data.get("key_type_name")}], "warnings": warnings, "reset": null}
+
 # DataPatcher.checkField(Field) (N2651, DataPatcher.java:745-751):
 #     boolean checkField(Field field){
 #         if(field.isAnnotationPresent(NoPatch.class) || field.getDeclaringClass().isAnnotationPresent(NoPatch.class)){

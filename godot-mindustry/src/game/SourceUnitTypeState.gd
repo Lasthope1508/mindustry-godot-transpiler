@@ -262,6 +262,339 @@ static func source_unit_type_weapons_dps_sum_state(weapons_dps: Array) -> Dictio
 		total += float(value)
 	return {"weapons_dps_sum": total}
 
+# UnitType.getBuildTime() (N2661, UnitType.java:1317-1320):
+#     public float getBuildTime(){
+#         getTotalRequirements();
+#         return buildTime;
+#     }
+# Frame: the frame supplies the accumulated buildTime
+# precomputed -- the getTotalRequirements() call and its
+# totalRequirements memo live in C8-30 SLOT-C1, not here.
+# GD returns the precomputed value in the envelope. First
+# of the three UnitType methods in this slice
+# (UnitType.java:1317), after weapons_dps_sum
+# (UnitType.java:1136) in Java order.
+# LIVE CONSEQUENCE: DORMANT live today.
+# getBuildTime() is a read, not per-tick, and no caller
+# reads the new function today (the C1 requirements chain
+# is not ported yet; C11 stats display reads `build_time`
+# in a later slice) -> live behavior does NOT change.
+# No gameplay change: one pure function + register +
+# test + proof only. NO driver tick call site.
+static func source_unit_type_get_build_time_state(build_time: float) -> Dictionary:
+	return {"build_time": build_time}
+
+# UnitType requirements-chain accumulation helper (N2662):
+# adds one {"item", "amount"} stack, scaled, into the
+# merged Dictionary + first-seen order Array (the N2658
+# ItemSeq-accumulation precedent: a Dictionary, item name
+# -> total amount, not a live ItemSeq object). Java
+# ItemSeq.add(Item, int) sums into values[item.id]
+# (ItemSeq.java:126-131); GD merges by item name.
+static func _unit_type_add_stack_amounts(merged: Dictionary, order: Array, stack: Dictionary, scale: int) -> void:
+	var item_name: String = str(stack.get("item", ""))
+	var amount: int = int(stack.get("amount", 0)) * scale
+	if not merged.has(item_name):
+		merged[item_name] = 0
+		order.append(item_name)
+	merged[item_name] = int(merged[item_name]) + amount
+
+# UnitType.getTotalRequirements() (N2662, UnitType.java:1323-1347):
+#     public ItemStack[] getTotalRequirements(){
+#         if(totalRequirements == null){
+#             UnitType[] ret = {null};
+#             float[] timeret = {0f};
+#             ItemStack[] result = getRequirements(ret, timeret);
+#             //prevents stack overflow if requirements are circular and result != null
+#             totalRequirements = ItemStack.empty;
+#             if(result != null){
+#                 ItemSeq total = new ItemSeq();
+#                 total.add(result);
+#                 if(ret[0] != null){
+#                     total.add(ret[0].getTotalRequirements());
+#                 }
+#                 totalRequirements = total.toArray();
+#             }
+#             for(var stack : totalRequirements){
+#                 buildTime += stack.item.cost * stack.amount;
+#             }
+#         }
+#         return totalRequirements;
+#     }
+# Frame: the frame supplies the totalRequirements memo (null
+# when not yet computed), the current buildTime field, the
+# precomputed getRequirements(ret, timeret) result (an Array
+# of {"item", "amount"} dicts, or null), the prev unit ret[0]
+# (a unit-type name string, or null), that prev unit's
+# precomputed getTotalRequirements() result, and the item->cost
+# table (Item.cost, Item.java:35, default 1f). GD does the
+# ItemSeq accumulation and the buildTime sum itself. The
+# timeret out-param is computed by getRequirements but never
+# read here, so it is not a param. The memo travels in and
+# out (the estimateDps cached_dps precedent). First of the
+# two UnitType methods in this slice (UnitType.java:1323),
+# after getBuildTime (UnitType.java:1317) in Java order.
+# TRAP (empty result is not null): when the getRequirements
+# result is null, Java sets the memo to ItemStack.empty and
+# the loop adds nothing -- GD returns an empty Array and the
+# incoming buildTime unchanged, NOT null.
+# TRAP (zero totals are skipped): ItemSeq.toArray()
+# (ItemSeq.java:58-71) only emits values[i] != 0, so an item
+# whose merged amount is exactly 0 produces no stack at all
+# -- the proof pins the skipped slot.
+# TRAP (order): Java ItemSeq.toArray() emits in
+# Vars.content.item(id) order; the GD frame carries no id
+# table, so the envelope preserves first-seen (add) order --
+# result stacks first, then prev-unit stacks.
+# LIVE CONSEQUENCE: DORMANT live today.
+# getTotalRequirements() is a read, not per-tick, and no
+# caller reads the new function today (N2661's getBuildTime
+# takes build_time as a precomputed float param; the consumer
+# that calls this function and passes its build_time into
+# source_unit_type_get_build_time_state is a later slice; C11
+# stats display reads `requirements` in a later slice) ->
+# live behavior does NOT change. No gameplay change: one pure
+# function + register + test + proof only. NO driver tick
+# call site.
+static func source_unit_type_get_total_requirements_state(total_requirements: Variant, build_time: float, requirements_result: Variant, prev_unit: Variant, prev_total_requirements: Variant, item_costs: Dictionary) -> Dictionary:
+	if total_requirements != null:
+		return {"requirements": total_requirements, "total_requirements": total_requirements, "build_time": build_time, "branch": "cached"}
+	if requirements_result == null:
+		return {"requirements": [], "total_requirements": [], "build_time": build_time, "branch": "empty"}
+	var merged: Dictionary = {}
+	var order: Array = []
+	for stack_variant in requirements_result:
+		var stack: Dictionary = stack_variant if stack_variant is Dictionary else {}
+		_unit_type_add_stack_amounts(merged, order, stack, 1)
+	if prev_unit != null:
+		var prev_stacks: Array = prev_total_requirements if prev_total_requirements is Array else []
+		for stack_variant in prev_stacks:
+			var stack: Dictionary = stack_variant if stack_variant is Dictionary else {}
+			_unit_type_add_stack_amounts(merged, order, stack, 1)
+	var requirements: Array = []
+	var computed_build_time: float = build_time
+	for item_name in order:
+		var amount: int = int(merged[item_name])
+		if amount != 0:
+			requirements.append({"item": item_name, "amount": amount})
+			computed_build_time += float(amount) * float(item_costs.get(item_name, 0.0))
+	return {"requirements": requirements, "total_requirements": requirements, "build_time": computed_build_time, "branch": "computed"}
+
+# UnitType.getRequirements(UnitType[], float[]) (N2662, UnitType.java:1350-1398):
+#     public @Nullable ItemStack[] getRequirements(@Nullable UnitType[] prevReturn, @Nullable float[] timeReturn){
+#         //find reconstructor
+#         var rec = (Reconstructor)content.blocks().find(b -> b instanceof Reconstructor re && re.upgrades.contains(u -> u[1] == this));
+#         if(rec != null && rec.findConsumer(i -> i instanceof ConsumeItems) instanceof ConsumeItems ci){
+#             if(prevReturn != null){
+#                 prevReturn[0] = rec.upgrades.find(u -> u[1] == this)[0];
+#             }
+#             if(timeReturn != null){
+#                 timeReturn[0] = rec.constructTime;
+#             }
+#             return ci.items;
+#         }else{
+#             //find a factory
+#             var factory = (UnitFactory)content.blocks().find(u -> u instanceof UnitFactory uf && uf.plans.contains(p -> p.unit == this));
+#             if(factory != null){
+#                 var plan = factory.plans.find(p -> p.unit == this);
+#                 if(timeReturn != null){
+#                     timeReturn[0] = plan.time;
+#                 }
+#                 return plan.requirements;
+#             }else{
+#                 //find an assembler
+#                 var assembler = (UnitAssembler)content.blocks().find(u -> u instanceof UnitAssembler a && a.plans.contains(p -> p.unit == this));
+#                 if(assembler != null){
+#                     var plan = assembler.plans.find(p -> p.unit == this);
+#                     if(timeReturn != null){
+#                         timeReturn[0] = plan.time;
+#                     }
+#                     ItemSeq reqs = new ItemSeq();
+#                     for(var bstack : plan.requirements){
+#                         if(bstack.item instanceof Block block){
+#                             for(var stack : block.requirements){
+#                                 reqs.add(stack.item, stack.amount * bstack.amount);
+#                             }
+#                         }else if(bstack.item instanceof UnitType unit){
+#                             for(var stack : unit.getTotalRequirements()){
+#                                 reqs.add(stack.item, stack.amount * bstack.amount);
+#                             }
+#                         }
+#                     }
+#                     return reqs.toArray();
+#                 }
+#             }
+#         }
+#         return null;
+#     }
+# Frame: the frame supplies the precomputed block lookup --
+# lookup_kind ("reconstructor" / "factory" / "assembler" /
+# "none") and its data: the reconstructor prev unit +
+# constructTime + ConsumeItems items, or the factory/assembler
+# plan time + plan requirements. The content.blocks() search
+# itself is NOT ported here. Assembler plan entries are
+# PayloadStacks (PayloadStack.java:8, item is
+# UnlockableContent): each entry carries {"item", "amount",
+# "kind", "requirements"} where "requirements" is the
+# precomputed expansion -- block.requirements
+# (Block.java:356) for a Block entry, the unit's precomputed
+# getTotalRequirements() for a UnitType entry. An entry whose
+# item is neither a Block nor a UnitType is skipped, exactly
+# as Java falls through both instanceof checks. Second of the
+# two UnitType methods in this slice (UnitType.java:1350),
+# after getTotalRequirements in Java order, before
+# getFirstRequirements (UnitType.java:1400).
+# TRAP (factory returns the plan as-is): the factory leg
+# returns plan.requirements directly, with no ItemSeq pass --
+# GD strips only the assembler frame scaffolding ("kind" /
+# "requirements") and keeps every stack, including any
+# zero-amount stack. Only the assembler leg accumulates (and
+# skips zero totals, the ItemSeq.toArray rule).
+# TRAP (none leaves the out-params untouched): when no block
+# matches, Java returns null without writing prevReturn or
+# timeReturn -- GD returns prev_unit null and time 0.0, the
+# values the caller initializes (getTotalRequirements uses
+# ret = {null} and timeret = {0f}).
+# LIVE CONSEQUENCE: DORMANT live today.
+# getRequirements() is a read, not per-tick, and no caller
+# reads the new function today (N2661's getFirstRequirements
+# and researchRequirements take the getRequirements result
+# as a precomputed param; the consumer that calls this
+# function is a later slice) -> live behavior does NOT
+# change. No gameplay change: one pure function + register
+# + test + proof only. NO driver tick call site.
+static func source_unit_type_get_requirements_state(lookup_kind: String, prev_unit: Variant, construct_time: float, consumer_items: Variant, plan_time: float, plan_requirements: Array) -> Dictionary:
+	if lookup_kind == "reconstructor":
+		return {"requirements": consumer_items, "prev_unit": prev_unit, "time": construct_time, "branch": "reconstructor"}
+	if lookup_kind == "factory":
+		var factory_requirements: Array = []
+		for stack_variant in plan_requirements:
+			var entry: Dictionary = stack_variant if stack_variant is Dictionary else {}
+			factory_requirements.append({"item": entry.get("item"), "amount": entry.get("amount", 0)})
+		return {"requirements": factory_requirements, "prev_unit": null, "time": plan_time, "branch": "factory"}
+	if lookup_kind == "assembler":
+		var merged: Dictionary = {}
+		var order: Array = []
+		for entry_variant in plan_requirements:
+			var entry: Dictionary = entry_variant if entry_variant is Dictionary else {}
+			var entry_amount: int = int(entry.get("amount", 0))
+			var kind: String = str(entry.get("kind", ""))
+			if kind != "block" and kind != "unit":
+				continue
+			var expansions: Array = entry.get("requirements", [])
+			for stack_variant in expansions:
+				var stack: Dictionary = stack_variant if stack_variant is Dictionary else {}
+				_unit_type_add_stack_amounts(merged, order, stack, entry_amount)
+		var requirements: Array = []
+		for item_name in order:
+			var amount: int = int(merged[item_name])
+			if amount != 0:
+				requirements.append({"item": item_name, "amount": amount})
+		return {"requirements": requirements, "prev_unit": null, "time": plan_time, "branch": "assembler"}
+	return {"requirements": null, "prev_unit": null, "time": 0.0, "branch": "none"}
+
+# UnitType.getFirstRequirements() (N2661, UnitType.java:1400-1405):
+#     public @Nullable ItemStack[] getFirstRequirements(){
+#         if(firstRequirements == null){
+#             firstRequirements = getRequirements(null, null);
+#         }
+#         return firstRequirements;
+#     }
+# Frame: the frame supplies the memoized firstRequirements
+# (null when not yet computed) plus the precomputed
+# getRequirements(null, null) result (an Array of {"item",
+# "amount"} dicts, or null). GD returns both the returned
+# array and the updated memo in the envelope (the
+# estimateDps cached_dps precedent). getRequirements itself
+# lives in C8-30 SLOT-C1, not here. The result is
+# @Nullable: a null computed result stays null. Second of
+# the three UnitType methods (UnitType.java:1400), after
+# getBuildTime in Java order.
+# LIVE CONSEQUENCE: DORMANT live today.
+# getFirstRequirements() is a read, not per-tick, and no
+# caller reads the new function today (the C1 requirements
+# chain is not ported yet) -> live behavior does NOT change.
+# No gameplay change: one pure function + register +
+# test + proof only. NO driver tick call site.
+static func source_unit_type_get_first_requirements_state(first_requirements: Variant, requirements: Variant) -> Dictionary:
+	if first_requirements != null:
+		return {"requirements": first_requirements, "first_requirements": first_requirements}
+	return {"requirements": requirements, "first_requirements": requirements}
+
+# UnitType.researchRequirements() (N2661, UnitType.java:1408-1430):
+#     @Override
+#     public ItemStack[] researchRequirements(){
+#         if(cachedRequirements != null){
+#             return cachedRequirements;
+#         }
+#         ItemStack[] stacks = getRequirements(null, null);
+#         if(stacks != null){
+#             ItemStack[] out = new ItemStack[stacks.length];
+#             for(int i = 0; i < out.length; i++){
+#                 out[i] = new ItemStack(stacks[i].item, UI.roundAmount((int)(stacks[i].amount * researchCostMultiplier)));
+#             }
+#             //remove zero-requirements for automatic unlocks
+#             out = Structs.filter(ItemStack.class, out, stack -> stack.amount > 0);
+#             cachedRequirements = out;
+#             return out;
+#         }
+#         return super.researchRequirements();
+#     }
+# Frame: the frame supplies the memoized cachedRequirements
+# (null when not yet computed), the precomputed
+# getRequirements(null, null) stacks (an Array of {"item",
+# "amount"} dicts, or null), the researchCostMultiplier field
+# (UnitType.java:112, default 50) and the precomputed super
+# result for the fallback leg. GD returns the requirements
+# plus the updated memo plus the branch ("cached" /
+# "computed" / "fallback") in the envelope. The per-stack
+# rounding reuses SourceUIState.source_ui_round_amount_state
+# (N2641) -- GD calls it, it is not re-ported. The zero
+# filter runs AFTER rounding, in order. The super fallback
+# result is never cached (Java returns it without assigning
+# the memo). Third of the three UnitType methods
+# (UnitType.java:1408), after getFirstRequirements in Java
+# order, before the generated bridges.
+# LIVE CONSEQUENCE: DORMANT live today.
+# researchRequirements() is a read, not per-tick, and no
+# caller reads the new function today (the C1 requirements
+# chain and the tech-tree consumer are not ported yet) ->
+# live behavior does NOT change. No gameplay change: one
+# pure function + register + test + proof only. NO driver
+# tick call site.
+static func source_unit_type_research_requirements_state(cached_requirements: Variant, stacks: Variant, research_cost_multiplier: float, super_requirements: Variant) -> Dictionary:
+	if cached_requirements != null:
+		return {"requirements": cached_requirements, "cached_requirements": cached_requirements, "branch": "cached"}
+	if stacks == null:
+		return {"requirements": super_requirements, "cached_requirements": null, "branch": "fallback"}
+	var out: Array = []
+	for stack in stacks:
+		var entry: Dictionary = stack if stack is Dictionary else {}
+		var amount: int = int(float(entry.get("amount", 0)) * research_cost_multiplier)
+		var rounded: int = int(SourceUIState.source_ui_round_amount_state(amount).get("rounded", amount))
+		if rounded > 0:
+			out.append({"item": entry.get("item"), "amount": rounded})
+	return {"requirements": out, "cached_requirements": out, "branch": "computed"}
+
+# UnitType.UnitEngine.copy() (N2668, UnitType.java:2057-2059):
+#     public UnitEngine copy(){
+#         try{
+#             return (UnitEngine)clone();
+#         }catch(CloneNotSupportedException awful){
+#             throw new RuntimeException("fantastic", awful);
+#         }
+#     }
+# Frame: clone() copies the four fields (x, y, radius, rotation --
+# UnitType.java:2007, set by the constructor at 2010-2014); the frame
+# supplies the four precomputed field values and GD returns them as a
+# Dictionary. The catch branch is not modeled: a GD copy of four plain
+# floats cannot fail, so there is no failure mode to port. The live
+# UnitEngine is never carried into the frame.
+# After researchRequirements (1408) in Java order, before the
+# generated bridges.
+static func source_unit_engine_copy_state(x: float, y: float, radius: float, rotation: float) -> Dictionary:
+	return {"x": x, "y": y, "radius": radius, "rotation": rotation}
+
 static func generated_create_controller_bridge_state(controller_get: Callable, unit: Variant) -> Dictionary:
 	var result: Variant = _generated_call(source_text.SOURCE_UNIT_TYPE_CREATE_CONTROLLER_GENERATED_METHOD, [controller_get, unit])
 	var canonical := create_controller_state(controller_get, unit)

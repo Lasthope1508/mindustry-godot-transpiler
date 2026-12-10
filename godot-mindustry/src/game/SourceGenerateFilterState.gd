@@ -488,3 +488,544 @@ static func source_terrain_filter_options_state(scl: float, magnitude: float, th
 # after the B9/B10 options() family.
 static func source_generate_input_tile_state(buffer: Array, width: int, height: int, x: float, y: float) -> Dictionary:
 	return {"tile": buffer[clampi(int(y), 0, height - 1) * width + clampi(int(x), 0, width - 1)]}
+
+# BlendFilter.icon() (N2667, BlendFilter.java:29-30):
+#     public char icon(){
+#         return Iconc.blockSandFloor;
+#     }
+# Iconc.blockSandFloor is the generated char constant for codepoint 63102
+# (U+F67E) -- icons.properties `63102=...|block-sand-floor-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63102), a real String (TYPE_STRING).
+# First of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_blend_filter_icon_state() -> Dictionary:
+	return {"icon": char(63102)}
+
+# ClearFilter.icon() (N2667, ClearFilter.java:24-25):
+#     public char icon(){
+#         return Iconc.blockSnow;
+#     }
+# Iconc.blockSnow is the generated char constant for codepoint 63724
+# (U+F8EC) -- icons.properties `63724=...|block-snow-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63724), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_clear_filter_icon_state() -> Dictionary:
+	return {"icon": char(63724)}
+
+# CoreSpawnFilter.icon() (N2667, CoreSpawnFilter.java:22-23):
+#     public char icon(){
+#         return Iconc.blockCoreShard;
+#     }
+# Iconc.blockCoreShard is the generated char constant for codepoint 63593
+# (U+F869) -- icons.properties `63593=...|block-core-shard-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63593), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_core_spawn_filter_icon_state() -> Dictionary:
+	return {"icon": char(63593)}
+
+# DistortFilter.icon() (N2667, DistortFilter.java:24-25):
+#     public char icon(){
+#         return Iconc.blockTendrils;
+#     }
+# Iconc.blockTendrils is the generated char constant for codepoint 63685
+# (U+F8C5) -- icons.properties `63685=...|block-tendrils-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63685), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_distort_filter_icon_state() -> Dictionary:
+	return {"icon": char(63685)}
+
+# EnemySpawnFilter.icon() (N2667, EnemySpawnFilter.java:21-22):
+#     public char icon(){
+#         return Iconc.blockSpawn;
+#     }
+# Iconc.blockSpawn is the generated char constant for codepoint 63743
+# (U+F8FF) -- icons.properties `63743=...|block-spawn-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63743), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_enemy_spawn_filter_icon_state() -> Dictionary:
+	return {"icon": char(63743)}
+
+# GenerateFilter.icon() (N2667, GenerateFilter.java:87-88):
+#     public char icon(){
+#         return '\0';
+#     }
+# The base icon is the '\0' sentinel (no icon): the only
+# consumer (MapGenerateDialog.java:349) renders it as the empty
+# string (`icon == '\0' ? "" : icon + " "`). GD returns the
+# empty String -- Godot replaces a NUL char with U+FFFD
+# (verified live 2026-12-10: char(0) reads back as code
+# 65533), so the sentinel must NOT travel as char(0).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_generate_filter_icon_state() -> Dictionary:
+	return {"icon": ""}
+
+# LogicFilter.icon() (N2667, LogicFilter.java:43-44):
+#     public char icon(){
+#         return Iconc.blockMicroProcessor;
+#     }
+# Iconc.blockMicroProcessor is the generated char constant for codepoint 63460
+# (U+F7E4) -- icons.properties `63460=...|block-micro-processor-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63460), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_logic_filter_icon_state() -> Dictionary:
+	return {"icon": char(63460)}
+
+# MedianFilter.icon() (N2667, MedianFilter.java:31-32):
+#     public char icon(){
+#         return Iconc.blockSporePine;
+#     }
+# Iconc.blockSporePine is the generated char constant for codepoint 63711
+# (U+F8DF) -- icons.properties `63711=...|block-spore-pine-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63711), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_median_filter_icon_state() -> Dictionary:
+	return {"icon": char(63711)}
+
+# MirrorFilter.icon() (N2667, MirrorFilter.java:28-29):
+#     public char icon(){
+#         return Iconc.blockMetalFloor5;
+#     }
+# Iconc.blockMetalFloor5 is the generated char constant for codepoint 63694
+# (U+F8CE) -- icons.properties `63694=...|block-metal-floor-5-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63694), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_mirror_filter_icon_state() -> Dictionary:
+	return {"icon": char(63694)}
+
+# NoiseFilter.icon() (N2667, NoiseFilter.java:28-29):
+#     public char icon(){
+#         return Iconc.blockPebbles;
+#     }
+# Iconc.blockPebbles is the generated char constant for codepoint 63686
+# (U+F8C6) -- icons.properties `63686=...|block-pebbles-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63686), a real String (TYPE_STRING).
+# Next of the ten N2667 icon() methods, appended at the end of
+# the file in draft order (Blend, Clear, CoreSpawn, Distort,
+# EnemySpawn, Generate, Logic, Median, Mirror, Noise); the
+# icon() family is new in this file.
+static func source_noise_filter_icon_state() -> Dictionary:
+	return {"icon": char(63686)}
+
+# OreFilter.icon() (N2668, OreFilter.java:27-28):
+#     public char icon(){
+#         return Iconc.blockOreCopper;
+#     }
+# Iconc.blockOreCopper is the generated char constant for codepoint 63684
+# (U+F8C4) -- icons.properties `63684=ore-copper|block-ore-copper-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63684), a real String (TYPE_STRING).
+# First of the six N2668 icon() methods, appended at the end of
+# the file in draft order (Ore, OreMedian, RiverNoise, Scatter,
+# SpawnPath, Terrain); the icon() family continues from N2667.
+static func source_ore_filter_icon_state() -> Dictionary:
+	return {"icon": char(63684)}
+
+# OreMedianFilter.icon() (N2668, OreMedianFilter.java:31-32):
+#     public char icon(){
+#         return Iconc.blockOreLead;
+#     }
+# Iconc.blockOreLead is the generated char constant for codepoint 63683
+# (U+F8C3) -- icons.properties `63683=ore-lead|block-ore-lead-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63683), a real String (TYPE_STRING).
+# Second of the six N2668 icon() methods, appended at the end of
+# the file in draft order (Ore, OreMedian, RiverNoise, Scatter,
+# SpawnPath, Terrain); the icon() family continues from N2667.
+static func source_ore_median_filter_icon_state() -> Dictionary:
+	return {"icon": char(63683)}
+
+# RiverNoiseFilter.icon() (N2668, RiverNoiseFilter.java:29-30):
+#     public char icon(){
+#         return Iconc.blockShallowWater;
+#     }
+# Iconc.blockShallowWater is the generated char constant for codepoint 63741
+# (U+F8FD) -- icons.properties `63741=shallow-water|block-shallow-water-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63741), a real String (TYPE_STRING).
+# Third of the six N2668 icon() methods, appended at the end of
+# the file in draft order (Ore, OreMedian, RiverNoise, Scatter,
+# SpawnPath, Terrain); the icon() family continues from N2667.
+static func source_river_noise_filter_icon_state() -> Dictionary:
+	return {"icon": char(63741)}
+
+# ScatterFilter.icon() (N2668, ScatterFilter.java:24-25):
+#     public char icon(){
+#         return Iconc.blockBoulder;
+#     }
+# Iconc.blockBoulder is the generated char constant for codepoint 63435
+# (U+F7CB) -- icons.properties `63435=boulder|block-boulder-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63435), a real String (TYPE_STRING).
+# Fourth of the six N2668 icon() methods, appended at the end of
+# the file in draft order (Ore, OreMedian, RiverNoise, Scatter,
+# SpawnPath, Terrain); the icon() family continues from N2667.
+static func source_scatter_filter_icon_state() -> Dictionary:
+	return {"icon": char(63435)}
+
+# SpawnPathFilter.icon() (N2668, SpawnPathFilter.java:30-31):
+#     public char icon(){
+#         return Iconc.blockCoreZone;
+#     }
+# Iconc.blockCoreZone is the generated char constant for codepoint 63159
+# (U+F6B7) -- icons.properties `63159=core-zone|block-core-zone-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63159), a real String (TYPE_STRING).
+# Fifth of the six N2668 icon() methods, appended at the end of
+# the file in draft order (Ore, OreMedian, RiverNoise, Scatter,
+# SpawnPath, Terrain); the icon() family continues from N2667.
+static func source_spawn_path_filter_icon_state() -> Dictionary:
+	return {"icon": char(63159)}
+
+# TerrainFilter.icon() (N2668, TerrainFilter.java:30-31):
+#     public char icon(){
+#         return Iconc.blockStoneWall;
+#     }
+# Iconc.blockStoneWall is the generated char constant for codepoint 63447
+# (U+F7D7) -- icons.properties `63447=stone-wall|block-stone-wall-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63447), a real String (TYPE_STRING).
+# Sixth and last of the six N2668 icon() methods, appended at the end of
+# the file in draft order (Ore, OreMedian, RiverNoise, Scatter,
+# SpawnPath, Terrain); the icon() family continues from N2667.
+static func source_terrain_filter_icon_state() -> Dictionary:
+	return {"icon": char(63447)}
+
+# ClearFilter.apply(GenerateInput) (N2670, ClearFilter.java:29-48):
+#     public void apply(GenerateInput in){
+#         if(ignore != Blocks.air && (in.block == ignore || in.floor == ignore || in.overlay == ignore)) return;
+#         if(in.block == target || in.floor == target || (target.isOverlay() && in.overlay == target)){
+#             //special case: when air is the result, replace only the overlay or wall
+#             if(replace == Blocks.air){
+#                 if(in.overlay == target){
+#                     in.overlay = Blocks.air;
+#                 }else{
+#                     in.block = Blocks.air;
+#                 }
+#             }else if(replace.isOverlay()){ //replace the best match based on type
+#                 in.overlay = replace;
+#             }else if(replace.isFloor()){
+#                 in.floor = replace;
+#             }else{
+#                 in.block = replace;
+#             }
+#         }
+#     }
+# Blocks travel by name String (the options() precedent in this file);
+# "air" is Blocks.air. target.isOverlay() / replace.isOverlay() /
+# replace.isFloor() are live type tests, so the frame carries them
+# precomputed as bools. First of the five N2670 apply() methods,
+# appended at the end of the file in draft order (Clear, Blend,
+# Median, OreMedian, Mirror), after the icon() family.
+static func source_clear_filter_apply_state(in_block: String, in_floor: String, in_overlay: String, target: String, replace: String, ignore: String, target_is_overlay: bool, replace_is_overlay: bool, replace_is_floor: bool) -> Dictionary:
+	var out_block: String = in_block
+	var out_floor: String = in_floor
+	var out_overlay: String = in_overlay
+	if ignore != "air" and (in_block == ignore or in_floor == ignore or in_overlay == ignore):
+		return {"block": out_block, "floor": out_floor, "overlay": out_overlay}
+	if in_block == target or in_floor == target or (target_is_overlay and in_overlay == target):
+		if replace == "air":
+			if in_overlay == target:
+				out_overlay = "air"
+			else:
+				out_block = "air"
+		elif replace_is_overlay:
+			out_overlay = replace
+		elif replace_is_floor:
+			out_floor = replace
+		else:
+			out_block = replace
+	return {"block": out_block, "floor": out_floor, "overlay": out_overlay}
+
+# BlendFilter.apply(GenerateInput) (N2670, BlendFilter.java:34-60):
+#     public void apply(GenerateInput in){
+#         if(in.floor == block || block == Blocks.air || in.floor == ignore || (!floor.isFloor() && (in.block == block || in.block == ignore))) return;
+#         int rad = (int)radius;
+#         boolean found = false;
+#         outer:
+#         for(int x = -rad; x <= rad; x++){
+#             for(int y = -rad; y <= rad; y++){
+#                 if(x*x + y*y > rad*rad) continue;
+#                 Tile tile = in.tile(in.x + x, in.y + y);
+#                 if(tile.floor() == block || tile.block() == block || tile.overlay() == block){
+#                     found = true;
+#                     break outer;
+#                 }
+#             }
+#         }
+#         if(found){
+#             if(!floor.isFloor()){
+#                 in.block = floor;
+#             }else{
+#                 in.floor = floor;
+#             }
+#         }
+#     }
+# Java has a labeled break (outer:); GDScript has none, so the found
+# flag plus an outer break after the inner loop is the equivalent.
+# in.tile() clamps (GenerateInput.tile, N2645 precedent), so the
+# frame carries the neighborhood as a Dictionary keyed "x,y" of
+# {block, floor, overlay} name triples and GD clamps the lookup.
+# floor.isFloor() is a live type test, carried precomputed.
+# Second of the five N2670 apply() methods, after Clear.
+static func source_blend_filter_apply_state(in_block: String, in_floor: String, in_overlay: String, block: String, floor: String, ignore: String, floor_is_floor: bool, radius: float, in_x: int, in_y: int, width: int, height: int, neighborhood: Dictionary) -> Dictionary:
+	var out_block: String = in_block
+	var out_floor: String = in_floor
+	var out_overlay: String = in_overlay
+	if in_floor == block or block == "air" or in_floor == ignore or (not floor_is_floor and (in_block == block or in_block == ignore)):
+		return {"block": out_block, "floor": out_floor, "overlay": out_overlay}
+	var rad: int = int(radius)
+	var found: bool = false
+	for dx in range(-rad, rad + 1):
+		for dy in range(-rad, rad + 1):
+			if dx * dx + dy * dy > rad * rad:
+				continue
+			var tx: int = clampi(in_x + dx, 0, width - 1)
+			var ty: int = clampi(in_y + dy, 0, height - 1)
+			var tile: Dictionary = neighborhood.get("%d,%d" % [tx, ty], {})
+			if tile.get("floor", "") == block or tile.get("block", "") == block or tile.get("overlay", "") == block:
+				found = true
+				break
+		if found:
+			break
+	if found:
+		if not floor_is_floor:
+			out_block = floor
+		else:
+			out_floor = floor
+	return {"block": out_block, "floor": out_floor, "overlay": out_overlay}
+
+# MedianFilter.apply(GenerateInput) (N2670, MedianFilter.java:36-57):
+#     public void apply(GenerateInput in){
+#         int rad = (int)radius;
+#         blocks.clear();
+#         floors.clear();
+#         for(int x = -rad; x <= rad; x++){
+#             for(int y = -rad; y <= rad; y++){
+#                 if(Mathf.dst2(x, y) > rad*rad) continue;
+#                 Tile tile = in.tile(in.x + x, in.y + y);
+#                 blocks.add(tile.block().id);
+#                 floors.add(tile.floor().id);
+#             }
+#         }
+#         floors.sort();
+#         blocks.sort();
+#         int floor = floors.get(Math.min((int)(floors.size * percentile), floors.size - 1)), block = blocks.get(Math.min((int)(blocks.size * percentile), blocks.size - 1));
+#         in.floor = content.block(floor);
+#         if(!content.block(block).synthetic() && !in.block.synthetic()) in.block = content.block(block);
+#     }
+# Java sorts by block ID (int), so the frame carries the neighborhood
+# as {block_id, floor_id} int triples plus the id -> name and
+# id -> synthetic lookups precomputed (content.block(id) is a live
+# lookup). The static IntSeqs are cleared per call in Java; GD uses
+# fresh local Arrays (no shared mutable state). The center tile is
+# always in the circle, so both lists are non-empty. in.overlay is
+# untouched and carried through. Third of the five N2670 apply()
+# methods, after Blend.
+static func source_median_filter_apply_state(in_block: String, in_block_synthetic: bool, in_overlay: String, radius: float, percentile: float, in_x: int, in_y: int, width: int, height: int, neighborhood: Dictionary, block_name_by_id: Dictionary, block_synthetic_by_id: Dictionary) -> Dictionary:
+	var rad: int = int(radius)
+	var block_ids: Array = []
+	var floor_ids: Array = []
+	for dx in range(-rad, rad + 1):
+		for dy in range(-rad, rad + 1):
+			if dx * dx + dy * dy > rad * rad:
+				continue
+			var tx: int = clampi(in_x + dx, 0, width - 1)
+			var ty: int = clampi(in_y + dy, 0, height - 1)
+			var tile: Dictionary = neighborhood.get("%d,%d" % [tx, ty], {})
+			block_ids.append(int(tile.get("block_id", 0)))
+			floor_ids.append(int(tile.get("floor_id", 0)))
+	block_ids.sort()
+	floor_ids.sort()
+	var floor_index: int = mini(int(floor_ids.size() * percentile), floor_ids.size() - 1)
+	var block_index: int = mini(int(block_ids.size() * percentile), block_ids.size() - 1)
+	var out_floor: String = String(block_name_by_id.get(int(floor_ids[floor_index]), ""))
+	var out_block: String = in_block
+	if not bool(block_synthetic_by_id.get(int(block_ids[block_index]), false)) and not in_block_synthetic:
+		out_block = String(block_name_by_id.get(int(block_ids[block_index]), ""))
+	return {"block": out_block, "floor": out_floor, "overlay": in_overlay}
+
+# OreMedianFilter.apply(GenerateInput) (N2670, OreMedianFilter.java:36-67):
+#     public void apply(GenerateInput in){
+#         if(in.overlay == Blocks.spawn) return;
+#         int cx = (in.x / 2) * 2;
+#         int cy = (in.y / 2) * 2;
+#         if(in.overlay != Blocks.air){
+#             if(!(in.tile(cx + 1, cy).overlay() == in.overlay && ... )){
+#                 in.overlay = Blocks.air;
+#             }
+#         }
+#         int rad = (int)radius;
+#         blocks.clear();
+#         for(int x = -rad; x <= rad; x++){
+#             for(int y = -rad; y <= rad; y++){
+#                 if(Mathf.dst2(x, y) > rad*rad) continue;
+#                 Tile tile = in.tile(in.x + x, in.y + y);
+#                 if(tile.overlay() != Blocks.spawn)
+#                 blocks.add(tile.overlay().id);
+#             }
+#         }
+#         blocks.sort();
+#         int index = Math.min((int)(blocks.size * percentile), blocks.size - 1);
+#         int overlay = blocks.get(index);
+#         in.overlay = Vars.content.block(overlay);
+#     }
+# Overlay identity is by id (Java sorts overlay ids); the frame
+# carries air/spawn ids, the neighborhood as {overlay_id, block_id}
+# triples, and the id -> name / id -> static lookups precomputed.
+# The 2x2 reset is implemented faithfully even though the median
+# assignment afterwards always overwrites in.overlay -- in the
+# original Java the reset is unobservable through the returned
+# triple (see DEFERRED). The scan always finds at least the center
+# tile (its overlay is not spawn past the early return), so the
+# list is non-empty. Fourth of the five N2670 apply() methods,
+# after Median.
+static func source_ore_median_filter_apply_state(in_block: String, in_floor: String, in_overlay_id: int, in_x: int, in_y: int, width: int, height: int, radius: float, percentile: float, air_id: int, spawn_id: int, neighborhood: Dictionary, block_name_by_id: Dictionary, block_static_by_id: Dictionary) -> Dictionary:
+	var out_overlay_id: int = in_overlay_id
+	if in_overlay_id != spawn_id:
+		var cx: int = (in_x / 2) * 2
+		var cy: int = (in_y / 2) * 2
+		var all_match: bool = true
+		for pos in [[cx + 1, cy], [cx, cy], [cx + 1, cy + 1], [cx, cy + 1]]:
+			var tx: int = clampi(int(pos[0]), 0, width - 1)
+			var ty: int = clampi(int(pos[1]), 0, height - 1)
+			var tile: Dictionary = neighborhood.get("%d,%d" % [tx, ty], {})
+			if int(tile.get("overlay_id", -1)) != in_overlay_id or bool(block_static_by_id.get(int(tile.get("block_id", 0)), false)):
+				all_match = false
+				break
+		if not all_match:
+			out_overlay_id = air_id
+		var rad: int = int(radius)
+		var overlay_ids: Array = []
+		for dx in range(-rad, rad + 1):
+			for dy in range(-rad, rad + 1):
+				if dx * dx + dy * dy > rad * rad:
+					continue
+				var tx2: int = clampi(in_x + dx, 0, width - 1)
+				var ty2: int = clampi(in_y + dy, 0, height - 1)
+				var tile2: Dictionary = neighborhood.get("%d,%d" % [tx2, ty2], {})
+				var oid: int = int(tile2.get("overlay_id", -1))
+				if oid != spawn_id:
+					overlay_ids.append(oid)
+		overlay_ids.sort()
+		var index: int = mini(int(overlay_ids.size() * percentile), overlay_ids.size() - 1)
+		out_overlay_id = int(overlay_ids[index])
+	return {"block": in_block, "floor": in_floor, "overlay": String(block_name_by_id.get(out_overlay_id, ""))}
+
+# MirrorFilter.apply(GenerateInput) (N2670, MirrorFilter.java:33-52):
+#     public void apply(GenerateInput in){
+#         v1.trnsExact(angle - 90, 1f);
+#         v2.set(v1).scl(-1f);
+#         v1.add(in.width/2f - 0.5f, in.height/2f - 0.5f);
+#         v2.add(in.width/2f - 0.5f, in.height/2f - 0.5f);
+#         v3.set(in.x, in.y);
+#         if(!left(v1, v2, v3)){
+#             mirror(in.width, in.height, v3, v1.x, v1.y, v2.x, v2.y);
+#             Tile tile = in.tile(v3.x, v3.y);
+#             in.floor = tile.floor();
+#             if(!tile.block().synthetic()){
+#                 in.block = tile.block();
+#             }
+#             in.overlay = tile.overlay();
+#             in.packedData = tile.getPackedData();
+#         }
+#     }
+# The left() test reuses the N2613 GD function
+# source_mirror_filter_left_state (call-share, not re-registered).
+# mirror() (MirrorFilter.java:71-81) is inlined below -- it is only
+# ever called from apply(). trnsExact rotates (1,0) with double trig
+# (Vec2.rotateRadExact uses Math.cos/Math.sin, not the Mathf table);
+# GD cos/sin are double too, but the Java radians are float32
+# ((angle-90) * 0.017453292f) while GD deg_to_rad is double -- a
+# ~1e-8 approximation, noted in DEFERRED. The mirrored point is
+# looked up through the clamped grid (GenerateInput.tile, N2645
+# precedent). Fifth and last of the five N2670 apply() methods,
+# after OreMedian.
+static func source_mirror_filter_apply_state(in_block: String, in_floor: String, in_overlay: String, in_packed_data: int, in_x: int, in_y: int, width: int, height: int, angle: int, rotate: bool, grid: Dictionary) -> Dictionary:
+	var out_block: String = in_block
+	var out_floor: String = in_floor
+	var out_overlay: String = in_overlay
+	var out_packed_data: int = in_packed_data
+	var theta: float = deg_to_rad(float(angle - 90))
+	var v1x: float = cos(theta)
+	var v1y: float = sin(theta)
+	var v2x: float = -v1x
+	var v2y: float = -v1y
+	var center_x: float = float(width) / 2.0 - 0.5
+	var center_y: float = float(height) / 2.0 - 0.5
+	v1x += center_x
+	v1y += center_y
+	v2x += center_x
+	v2y += center_y
+	var v3x: float = float(in_x)
+	var v3y: float = float(in_y)
+	if not bool(source_mirror_filter_left_state(v1x, v1y, v2x, v2y, v3x, v3y).get("left", false)):
+		var mx: float = v3x
+		var my: float = v3y
+		if (width != height and angle % 90 != 0) or rotate:
+			mx = float(width) - v3x - 1.0
+			my = float(height) - v3y - 1.0
+		else:
+			var dx: float = v2x - v1x
+			var dy: float = v2y - v1y
+			var a: float = (dx * dx - dy * dy) / (dx * dx + dy * dy)
+			var b: float = 2.0 * dx * dy / (dx * dx + dy * dy)
+			mx = a * (v3x - v1x) + b * (v3y - v1y) + v1x
+			my = b * (v3x - v1x) - a * (v3y - v1y) + v1y
+		var tx: int = clampi(int(mx), 0, width - 1)
+		var ty: int = clampi(int(my), 0, height - 1)
+		var tile: Dictionary = grid.get("%d,%d" % [tx, ty], {})
+		out_floor = String(tile.get("floor", in_floor))
+		if not bool(tile.get("block_synthetic", false)):
+			out_block = String(tile.get("block", in_block))
+		out_overlay = String(tile.get("overlay", in_overlay))
+		out_packed_data = int(tile.get("packed_data", in_packed_data))
+	return {"block": out_block, "floor": out_floor, "overlay": out_overlay, "packed_data": out_packed_data}
+
+# MirrorFilter.clipHalfLine(Vec2, float, float, float, float) (MirrorFilter.java:96-99):
+#     void clipHalfLine(Vec2 v, float xmin, float ymin, float xmax, float ymax){
+#         //finds the coordinates of the intersection of the half line created by the vector at (0,0) with the clipping rectangle
+#         v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));
+#     }
+# A draw()-only helper riding unregistered in this slice (not a
+# separate method, not its own slice): it scales v so the half line
+# from (0,0) through v meets the clipping rectangle. Plain helper
+# (no source_ prefix) so the SSOT validator does not discover it as
+# an owner; it returns the scaled vector instead of mutating in place.
+static func _mirror_filter_clip_half_line(vx: float, vy: float, xmin: float, ymin: float, xmax: float, ymax: float) -> Vector2:
+	var s: float = 1.0 / maxf(absf((vx / xmin) if vx < 0.0 else (vx / xmax)), absf((vy / ymin) if vy < 0.0 else (vy / ymax)))
+	return Vector2(vx * s, vy * s)

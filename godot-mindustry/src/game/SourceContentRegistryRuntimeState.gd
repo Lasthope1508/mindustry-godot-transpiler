@@ -536,6 +536,50 @@ static func source_unlockable_content_get_logic_id_state(logic_id: int) -> Dicti
 static func source_unlockable_content_display_description_state(description: String, mod_present: bool, mod_suffix: String) -> Dictionary:
 	return {"display_description": description if not mod_present else description + mod_suffix}
 
+# UnlockableContent.emoji() (N2668, UnlockableContent.java:205-206):
+#     public String emoji(){
+#         return Fonts.getUnicodeStr(name);
+#     }
+# Frame: the lookup key is the precomputed content `name` and the
+# Fonts stringIcons map is precomputed (Fonts.java:141,
+# stringIcons.put(name, ((char)ch) + "")); GD reads the map with
+# the Java default "" for a missing name. The live Fonts class is
+# never carried into the frame.
+# First of the three N2668 emoji methods, in Java order (emoji 205,
+# emojiChar 209, hasEmoji 214), between displayDescription (140)
+# and isHidden (229).
+static func source_unlockable_content_emoji_state(name: String, string_icons: Dictionary) -> Dictionary:
+	return {"emoji": string_icons.get(name, "")}
+
+# UnlockableContent.emojiChar() (N2668, UnlockableContent.java:209-210):
+#     public int emojiChar(){
+#         return Fonts.getUnicode(name);
+#     }
+# Frame: the lookup key is the precomputed content `name` and the
+# Fonts unicodeIcons map is precomputed (Fonts.java:140,
+# unicodeIcons.put(name, ch)); GD reads the map with the Java
+# default 0 for a missing name. The live Fonts class is never
+# carried into the frame.
+# Second of the three N2668 emoji methods, in Java order (emoji 205,
+# emojiChar 209, hasEmoji 214), between displayDescription (140)
+# and isHidden (229).
+static func source_unlockable_content_emoji_char_state(name: String, unicode_icons: Dictionary) -> Dictionary:
+	return {"emoji_char": unicode_icons.get(name, 0)}
+
+# UnlockableContent.hasEmoji() (N2668, UnlockableContent.java:214-215):
+#     public boolean hasEmoji(){
+#         return Fonts.hasUnicodeStr(name);
+#     }
+# Frame: the lookup key is the precomputed content `name` and the
+# Fonts stringIcons map is precomputed (Fonts.java:141); GD checks
+# membership with the Java semantics (containsKey). The live Fonts
+# class is never carried into the frame.
+# Third and last of the three N2668 emoji methods, in Java order
+# (emoji 205, emojiChar 209, hasEmoji 214), between
+# displayDescription (140) and isHidden (229).
+static func source_unlockable_content_has_emoji_state(name: String, string_icons: Dictionary) -> Dictionary:
+	return {"has_emoji": string_icons.has(name)}
+
 # UnlockableContent.isHidden() (N2605, UnlockableContent.java:229-231):
 #     public boolean isHidden(){
 #         return false;
@@ -2025,6 +2069,68 @@ static func source_sector_get_size_state(generator_present: bool, sector_size: i
 # never hex.
 static func source_sector_to_string_state(planet_name: String, id: int, sector_name: String) -> Dictionary:
 	return {"to_string": planet_name + "#" + str(id) + " (" + sector_name + ")"}
+
+# Sector.makeRect() (N2663, Sector.java:255-282):
+#     protected SectorRect makeRect(){
+#         Vec3[] corners = new Vec3[tile.corners.length];
+#         for(int i = 0; i < corners.length; i++){
+#             corners[i] = tile.corners[i].v.cpy().setLength(planet.radius);
+#         }
+#         Tmp.v33.setZero();
+#         for(Vec3 c : corners){
+#             Tmp.v33.add(c);
+#         }
+#         Vec3 center = Tmp.v33.scl(1f / corners.length).cpy();
+#         float radius = Tmp.v33.dst(corners[0]) * 0.98f;
+#         plane.set(corners[0], corners[2], corners[4]);
+#         Vec3 planeTop = plane.project(center.cpy().add(0f, 1f, 0f)).sub(center).setLength(radius);
+#         Vec3 planeRight = plane.project(center.cpy().rotate(Vec3.Y, -4f)).sub(center).setLength(radius);
+#         Vec3 first = corners[1].cpy().sub(center);
+#         float angle = first.angle(planeTop);
+#         return new SectorRect(radius, center, planeTop, planeRight, angle);
+#     }
+# Pure Vec3/plane math on precomputed values: each
+# tile corner scaled to the planet radius, their
+# mean as center, the circle radius from the first
+# corner, the tile plane through corners 0/2/4,
+# and the top/right basis vectors projected onto
+# that plane. The frame carries the corner unit
+# vectors (tile.corners[i].v) + the planet radius
+# -- never the live Sector, Ptile or Planet. The
+# single method of N2663, in Java order toString
+# (249) -> makeRect (255) -> project (299). TRAP
+# (degrees, not radians): arc Vec3.rotate takes
+# DEGREES and Vec3.angle returns DEGREES, while
+# GDScript Vector3.rotated takes RADIANS and
+# Vector3.angle_to returns RADIANS -- converted
+# with deg_to_rad(-4.0) and rad_to_deg(...)
+# (N2608 precedent). TRAP (setLength on a zero
+# vector): arc leaves a zero vector unchanged
+# and GD normalized() * radius on a zero vector
+# is also zero, so both sides agree. TRAP
+# (plane): arc Plane.set normal is
+# (p1-p2) x (p2-p3) and Godot Plane(p1, p2, p3)
+# computes the same direction; Plane.project is
+# invariant to a normal sign flip anyway. The
+# return Dictionary keys match the SectorRect
+# constructor/fields (radius, center, top, right,
+# rotation -- Sector.java:285-288).
+static func source_sector_make_rect_state(corners: Array, planet_radius: float) -> Dictionary:
+	var scaled: Array[Vector3] = []
+	for corner in corners:
+		var v: Vector3 = corner
+		scaled.append(v.normalized() * planet_radius)
+	var center := Vector3.ZERO
+	for corner in scaled:
+		center += corner
+	center /= float(scaled.size())
+	var radius: float = center.distance_to(scaled[0]) * 0.98
+	var plane := Plane(scaled[0], scaled[2], scaled[4])
+	var plane_top: Vector3 = (plane.project(center + Vector3.UP) - center).normalized() * radius
+	var plane_right: Vector3 = (plane.project(center.rotated(Vector3.UP, deg_to_rad(-4.0))) - center).normalized() * radius
+	var first: Vector3 = scaled[1] - center
+	var angle: float = rad_to_deg(first.angle_to(plane_top))
+	return {"radius": radius, "center": center, "top": plane_top, "right": plane_right, "rotation": angle}
 
 # SectorRect.project(float, float) (N2608, Sector.java:299-302):
 #     public Vec3 project(float x, float y){

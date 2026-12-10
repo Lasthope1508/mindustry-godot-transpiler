@@ -104143,6 +104143,1854 @@
       ],
       "runtime_proof": "/root/C08AdministrationFindByIPProof",
       "rule": "Source-backed Administration.findByIP(String) state from Administration.java."
+    },
+    "SourceNetState.source_crash_handler_get_mod_cause_state": {
+      "status": "active",
+      "source_slice": "N2661",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "source_method": "CrashHandler.getModCause(Throwable)",
+      "params": [
+        {
+          "name": "mods_present",
+          "type": "bool",
+          "schema": "source_crash_handler_get_mod_cause_state_input.mods_present"
+        },
+        {
+          "name": "stack_trace",
+          "type": "Array",
+          "schema": "source_crash_handler_get_mod_cause_state_input.stack_trace"
+        },
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_crash_handler_get_mod_cause_state_input.mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mod"
+      ],
+      "tests": [
+        "test_c08_crash_handler_get_mod_cause_registration",
+        "test_all_c08_crash_handler_get_mod_cause_input_evidence_is_exact",
+        "test_crash_handler_get_mod_cause_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_mod_cause"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetModCauseProof",
+      "rule": "Source-backed CrashHandler.getModCause(Throwable) state from CrashHandler.java."
+    },
+    "SourceNetState.source_crash_handler_get_matches_state": {
+      "status": "active",
+      "source_slice": "N2661",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "source_method": "CrashHandler.getMatches(String, String)",
+      "params": [
+        {
+          "name": "name1",
+          "type": "String",
+          "schema": "source_crash_handler_get_matches_state_input.name1"
+        },
+        {
+          "name": "name2",
+          "type": "String",
+          "schema": "source_crash_handler_get_matches_state_input.name2"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "matches"
+      ],
+      "tests": [
+        "test_c08_crash_handler_get_matches_registration",
+        "test_all_c08_crash_handler_get_matches_input_evidence_is_exact",
+        "test_crash_handler_get_matches_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_matches"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetMatchesProof",
+      "rule": "Source-backed CrashHandler.getMatches(String, String) state from CrashHandler.java."
+    },
+    "SourceUnitTypeState.source_unit_type_get_build_time_state": {
+      "status": "active",
+      "source_slice": "N2661",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.getBuildTime()",
+      "params": [
+        {
+          "name": "build_time",
+          "type": "float",
+          "schema": "source_unit_type_get_build_time_state_input.build_time"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "build_time"
+      ],
+      "tests": [
+        "test_c08_unit_type_get_build_time_registration",
+        "test_all_c08_unit_type_get_build_time_input_evidence_is_exact",
+        "test_unit_type_get_build_time_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_build_time"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetBuildTimeProof",
+      "rule": "Source-backed UnitType.getBuildTime() state from UnitType.java."
+    },
+    "SourceUnitTypeState.source_unit_type_get_first_requirements_state": {
+      "status": "active",
+      "source_slice": "N2661",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.getFirstRequirements()",
+      "params": [
+        {
+          "name": "first_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_first_requirements_state_input.first_requirements"
+        },
+        {
+          "name": "requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_first_requirements_state_input.requirements"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "requirements",
+        "first_requirements"
+      ],
+      "tests": [
+        "test_c08_unit_type_get_first_requirements_registration",
+        "test_all_c08_unit_type_get_first_requirements_input_evidence_is_exact",
+        "test_unit_type_get_first_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_first_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetFirstRequirementsProof",
+      "rule": "Source-backed UnitType.getFirstRequirements() state from UnitType.java."
+    },
+    "SourceUnitTypeState.source_unit_type_research_requirements_state": {
+      "status": "active",
+      "source_slice": "N2661",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.researchRequirements()",
+      "params": [
+        {
+          "name": "cached_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.cached_requirements"
+        },
+        {
+          "name": "stacks",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.stacks"
+        },
+        {
+          "name": "research_cost_multiplier",
+          "type": "float",
+          "schema": "source_unit_type_research_requirements_state_input.research_cost_multiplier"
+        },
+        {
+          "name": "super_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.super_requirements"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "requirements",
+        "cached_requirements",
+        "branch"
+      ],
+      "tests": [
+        "test_c08_unit_type_research_requirements_registration",
+        "test_all_c08_unit_type_research_requirements_input_evidence_is_exact",
+        "test_unit_type_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_research_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeResearchRequirementsProof",
+      "rule": "Source-backed UnitType.researchRequirements() state from UnitType.java."
+    },
+    "SourceNetState.source_crash_handler_get_mod_cause_state; SourceNetState.source_crash_handler_get_matches_state; SourceUnitTypeState.source_unit_type_get_build_time_state; SourceUnitTypeState.source_unit_type_get_first_requirements_state; SourceUnitTypeState.source_unit_type_research_requirements_state": {
+      "status": "active",
+      "source_slice": "N2661",
+      "java_source": "core/src/mindustry/net/CrashHandler.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "CrashHandler.getModCause(Throwable); CrashHandler.getMatches(String, String); UnitType.getBuildTime(); UnitType.getFirstRequirements(); UnitType.researchRequirements()",
+      "params": [
+        {
+          "name": "mods_present",
+          "type": "bool",
+          "schema": "source_crash_handler_get_mod_cause_state_input.mods_present"
+        },
+        {
+          "name": "stack_trace",
+          "type": "Array",
+          "schema": "source_crash_handler_get_mod_cause_state_input.stack_trace"
+        },
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_crash_handler_get_mod_cause_state_input.mods"
+        },
+        {
+          "name": "name1",
+          "type": "String",
+          "schema": "source_crash_handler_get_matches_state_input.name1"
+        },
+        {
+          "name": "name2",
+          "type": "String",
+          "schema": "source_crash_handler_get_matches_state_input.name2"
+        },
+        {
+          "name": "build_time",
+          "type": "float",
+          "schema": "source_unit_type_get_build_time_state_input.build_time"
+        },
+        {
+          "name": "first_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_first_requirements_state_input.first_requirements"
+        },
+        {
+          "name": "requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_first_requirements_state_input.requirements"
+        },
+        {
+          "name": "cached_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.cached_requirements"
+        },
+        {
+          "name": "stacks",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.stacks"
+        },
+        {
+          "name": "research_cost_multiplier",
+          "type": "float",
+          "schema": "source_unit_type_research_requirements_state_input.research_cost_multiplier"
+        },
+        {
+          "name": "super_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.super_requirements"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mod",
+        "matches",
+        "build_time",
+        "requirements",
+        "first_requirements",
+        "requirements",
+        "cached_requirements",
+        "branch"
+      ],
+      "tests": [
+        "test_c08_crash_handler_get_mod_cause_registration",
+        "test_all_c08_crash_handler_get_mod_cause_input_evidence_is_exact",
+        "test_crash_handler_get_mod_cause_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_mod_cause",
+        "test_c08_crash_handler_get_matches_registration",
+        "test_all_c08_crash_handler_get_matches_input_evidence_is_exact",
+        "test_crash_handler_get_matches_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_matches",
+        "test_c08_unit_type_get_build_time_registration",
+        "test_all_c08_unit_type_get_build_time_input_evidence_is_exact",
+        "test_unit_type_get_build_time_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_build_time",
+        "test_c08_unit_type_get_first_requirements_registration",
+        "test_all_c08_unit_type_get_first_requirements_input_evidence_is_exact",
+        "test_unit_type_get_first_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_first_requirements",
+        "test_c08_unit_type_research_requirements_registration",
+        "test_all_c08_unit_type_research_requirements_input_evidence_is_exact",
+        "test_unit_type_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_research_requirements"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetModCauseProof; /root/C08CrashHandlerGetMatchesProof; /root/C08UnitTypeGetBuildTimeProof; /root/C08UnitTypeGetFirstRequirementsProof; /root/C08UnitTypeResearchRequirementsProof",
+      "rule": "Source-backed CrashHandler.getModCause(Throwable)/CrashHandler.getMatches(String, String)/UnitType.getBuildTime()/UnitType.getFirstRequirements()/UnitType.researchRequirements() state from CrashHandler.java and UnitType.java (N2661 bundled)."
+    },
+    "SourceUnitTypeState.source_unit_type_get_total_requirements_state": {
+      "status": "active",
+      "source_slice": "N2662",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.getTotalRequirements()",
+      "params": [
+        {
+          "name": "total_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_total_requirements_state_input.total_requirements"
+        },
+        {
+          "name": "build_time",
+          "type": "float",
+          "schema": "source_unit_type_get_total_requirements_state_input.build_time"
+        },
+        {
+          "name": "requirements_result",
+          "type": "Variant",
+          "schema": "source_unit_type_get_total_requirements_state_input.requirements_result"
+        },
+        {
+          "name": "prev_unit",
+          "type": "Variant",
+          "schema": "source_unit_type_get_total_requirements_state_input.prev_unit"
+        },
+        {
+          "name": "prev_total_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_total_requirements_state_input.prev_total_requirements"
+        },
+        {
+          "name": "item_costs",
+          "type": "Dictionary",
+          "schema": "source_unit_type_get_total_requirements_state_input.item_costs"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "requirements",
+        "total_requirements",
+        "build_time",
+        "branch"
+      ],
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof",
+      "rule": "Source-backed UnitType.getTotalRequirements() state from UnitType.java."
+    },
+    "SourceUnitTypeState.source_unit_type_get_requirements_state": {
+      "status": "active",
+      "source_slice": "N2662",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.getRequirements(UnitType[], float[])",
+      "params": [
+        {
+          "name": "lookup_kind",
+          "type": "String",
+          "schema": "source_unit_type_get_requirements_state_input.lookup_kind"
+        },
+        {
+          "name": "prev_unit",
+          "type": "Variant",
+          "schema": "source_unit_type_get_requirements_state_input.prev_unit"
+        },
+        {
+          "name": "construct_time",
+          "type": "float",
+          "schema": "source_unit_type_get_requirements_state_input.construct_time"
+        },
+        {
+          "name": "consumer_items",
+          "type": "Variant",
+          "schema": "source_unit_type_get_requirements_state_input.consumer_items"
+        },
+        {
+          "name": "plan_time",
+          "type": "float",
+          "schema": "source_unit_type_get_requirements_state_input.plan_time"
+        },
+        {
+          "name": "plan_requirements",
+          "type": "Array",
+          "schema": "source_unit_type_get_requirements_state_input.plan_requirements"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "requirements",
+        "prev_unit",
+        "time",
+        "branch"
+      ],
+      "tests": [
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof",
+      "rule": "Source-backed UnitType.getRequirements(UnitType[], float[]) state from UnitType.java."
+    },
+    "SourceUnitTypeState.source_unit_type_get_total_requirements_state; SourceUnitTypeState.source_unit_type_get_requirements_state": {
+      "status": "active",
+      "source_slice": "N2662",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.getTotalRequirements(); UnitType.getRequirements(UnitType[], float[])",
+      "params": [
+        {
+          "name": "total_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_total_requirements_state_input.total_requirements"
+        },
+        {
+          "name": "build_time",
+          "type": "float",
+          "schema": "source_unit_type_get_total_requirements_state_input.build_time"
+        },
+        {
+          "name": "requirements_result",
+          "type": "Variant",
+          "schema": "source_unit_type_get_total_requirements_state_input.requirements_result"
+        },
+        {
+          "name": "prev_unit",
+          "type": "Variant",
+          "schema": "source_unit_type_get_total_requirements_state_input.prev_unit"
+        },
+        {
+          "name": "prev_total_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_total_requirements_state_input.prev_total_requirements"
+        },
+        {
+          "name": "item_costs",
+          "type": "Dictionary",
+          "schema": "source_unit_type_get_total_requirements_state_input.item_costs"
+        },
+        {
+          "name": "lookup_kind",
+          "type": "String",
+          "schema": "source_unit_type_get_requirements_state_input.lookup_kind"
+        },
+        {
+          "name": "prev_unit",
+          "type": "Variant",
+          "schema": "source_unit_type_get_requirements_state_input.prev_unit"
+        },
+        {
+          "name": "construct_time",
+          "type": "float",
+          "schema": "source_unit_type_get_requirements_state_input.construct_time"
+        },
+        {
+          "name": "consumer_items",
+          "type": "Variant",
+          "schema": "source_unit_type_get_requirements_state_input.consumer_items"
+        },
+        {
+          "name": "plan_time",
+          "type": "float",
+          "schema": "source_unit_type_get_requirements_state_input.plan_time"
+        },
+        {
+          "name": "plan_requirements",
+          "type": "Array",
+          "schema": "source_unit_type_get_requirements_state_input.plan_requirements"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "requirements",
+        "total_requirements",
+        "build_time",
+        "branch",
+        "requirements",
+        "prev_unit",
+        "time",
+        "branch"
+      ],
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements",
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof; /root/C08UnitTypeGetRequirementsProof",
+      "rule": "Source-backed UnitType.getTotalRequirements()/UnitType.getRequirements(UnitType[], float[]) state from UnitType.java (N2662 bundled)."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_make_rect_state": {
+      "status": "active",
+      "source_slice": "N2663",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.makeRect()",
+      "params": [
+        {
+          "name": "corners",
+          "type": "Array",
+          "schema": "source_sector_make_rect_state_input.corners"
+        },
+        {
+          "name": "planet_radius",
+          "type": "float",
+          "schema": "source_sector_make_rect_state_input.planet_radius"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "radius",
+        "center",
+        "top",
+        "right",
+        "rotation"
+      ],
+      "tests": [
+        "test_c08_sector_make_rect_registration",
+        "test_all_c08_sector_make_rect_input_evidence_is_exact",
+        "test_sector_make_rect_state",
+        "test_reference_graph_and_actual_c08_sector_make_rect"
+      ],
+      "runtime_proof": "/root/C08SectorMakeRectProof",
+      "rule": "Source-backed Sector.makeRect() state from Sector.java (N2663 single-method mirror)."
+    },
+    "SourceDataAssetState.source_data_asset_cache_get_array_state": {
+      "status": "active",
+      "source_slice": "N2664",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "source_method": "DataAssetCache.get(byte[])",
+      "params": [
+        {
+          "name": "sha_hash_bytes",
+          "type": "Array",
+          "schema": "source_data_asset_cache_get_array_state_input.sha_hash_bytes"
+        },
+        {
+          "name": "file_by_hash",
+          "type": "Dictionary",
+          "schema": "source_data_asset_cache_get_array_state_input.file_by_hash"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "error"
+      ],
+      "tests": [
+        "test_c08_data_asset_cache_get_array_registration",
+        "test_all_c08_data_asset_cache_get_array_input_evidence_is_exact",
+        "test_data_asset_cache_get_array_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_get_array"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheGetArrayProof",
+      "rule": "Source-backed DataAssetCache.get(byte[]) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "SourceDataAssetState.source_data_asset_cache_encode_hash_state": {
+      "status": "active",
+      "source_slice": "N2664",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "source_method": "DataAssetCache.encodeHash(byte[])",
+      "params": [
+        {
+          "name": "data",
+          "type": "Array",
+          "schema": "source_data_asset_cache_encode_hash_state_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "hash",
+        "error"
+      ],
+      "tests": [
+        "test_c08_data_asset_cache_encode_hash_registration",
+        "test_all_c08_data_asset_cache_encode_hash_input_evidence_is_exact",
+        "test_data_asset_cache_encode_hash_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_encode_hash"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheEncodeHashProof",
+      "rule": "Source-backed DataAssetCache.encodeHash(byte[]) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "SourceModsState.source_mods_resolve_dependencies_state": {
+      "status": "active",
+      "source_slice": "N2665",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.resolveDependencies(Seq)",
+      "params": [
+        {
+          "name": "metas",
+          "type": "Array",
+          "schema": "source_mods_resolve_dependencies_state_input.metas"
+        },
+        {
+          "name": "keys",
+          "type": "Array",
+          "schema": "source_mods_resolve_dependencies_state_input.keys"
+        },
+        {
+          "name": "settings_enabled",
+          "type": "Dictionary",
+          "schema": "source_mods_resolve_dependencies_state_input.settings_enabled"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result"
+      ],
+      "tests": [
+        "test_c08_mods_resolve_dependencies_registration",
+        "test_all_c08_mods_resolve_dependencies_input_evidence_is_exact",
+        "test_mods_resolve_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_resolve_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsResolveDependenciesProof",
+      "rule": "Source-backed Mods.resolveDependencies(Seq) state from core/src/mindustry/mod/Mods.java."
+    },
+    "SourceModsState.source_mods_resolve_state": {
+      "status": "active",
+      "source_slice": "N2665",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.resolve(String, ModResolutionContext)",
+      "params": [
+        {
+          "name": "element",
+          "type": "String",
+          "schema": "source_mods_resolve_state_input.element"
+        },
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_mods_resolve_state_input.context"
+        },
+        {
+          "name": "settings_enabled",
+          "type": "Dictionary",
+          "schema": "source_mods_resolve_state_input.settings_enabled"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "context"
+      ],
+      "tests": [
+        "test_c08_mods_resolve_registration",
+        "test_all_c08_mods_resolve_input_evidence_is_exact",
+        "test_mods_resolve_state",
+        "test_reference_graph_and_actual_c08_mods_resolve"
+      ],
+      "runtime_proof": "/root/C08ModsResolveProof",
+      "rule": "Source-backed Mods.resolve(String, ModResolutionContext) state from core/src/mindustry/mod/Mods.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_resolve_state": {
+      "status": "active",
+      "source_slice": "N2666",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.resolve(Object, String, FieldData)",
+      "params": [
+        {
+          "name": "field",
+          "type": "String",
+          "schema": "source_data_patcher_resolve_state_input.field"
+        },
+        {
+          "name": "object_kind",
+          "type": "String",
+          "schema": "source_data_patcher_resolve_state_input.object_kind"
+        },
+        {
+          "name": "content_type",
+          "type": "String",
+          "schema": "source_data_patcher_resolve_state_input.content_type"
+        },
+        {
+          "name": "content_names",
+          "type": "Array",
+          "schema": "source_data_patcher_resolve_state_input.content_names"
+        },
+        {
+          "name": "index",
+          "type": "int",
+          "schema": "source_data_patcher_resolve_state_input.index"
+        },
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_data_patcher_resolve_state_input.length"
+        },
+        {
+          "name": "prev_value",
+          "type": "Variant",
+          "schema": "source_data_patcher_resolve_state_input.prev_value"
+        },
+        {
+          "name": "is_seq",
+          "type": "bool",
+          "schema": "source_data_patcher_resolve_state_input.is_seq"
+        },
+        {
+          "name": "seq_field_data",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_resolve_state_input.seq_field_data"
+        },
+        {
+          "name": "converted_key",
+          "type": "Variant",
+          "schema": "source_data_patcher_resolve_state_input.converted_key"
+        },
+        {
+          "name": "map_value",
+          "type": "Variant",
+          "schema": "source_data_patcher_resolve_state_input.map_value"
+        },
+        {
+          "name": "field_data",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_resolve_state_input.field_data"
+        },
+        {
+          "name": "field_cannot_edit",
+          "type": "bool",
+          "schema": "source_data_patcher_resolve_state_input.field_cannot_edit"
+        },
+        {
+          "name": "actual_type_name",
+          "type": "String",
+          "schema": "source_data_patcher_resolve_state_input.actual_type_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "warnings",
+        "reset"
+      ],
+      "tests": [
+        "test_c08_data_patcher_resolve_registration",
+        "test_all_c08_data_patcher_resolve_input_evidence_is_exact",
+        "test_data_patcher_resolve_state",
+        "test_reference_graph_and_actual_c08_data_patcher_resolve"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResolveProof",
+      "rule": "Source-backed DataPatcher.resolve(Object, String, FieldData) state from core/src/mindustry/mod/DataPatcher.java."
+    },
+    "SourceGenerateFilterState.source_blend_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+      "source_method": "BlendFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_blend_filter_icon_registration",
+        "test_all_c08_blend_filter_icon_input_evidence_is_exact",
+        "test_blend_filter_icon_state",
+        "test_reference_graph_and_actual_c08_blend_filter_icon"
+      ],
+      "runtime_proof": "/root/C08BlendFilterIconProof",
+      "rule": "Source-backed BlendFilter.icon() state from BlendFilter.java."
+    },
+    "SourceGenerateFilterState.source_clear_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+      "source_method": "ClearFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_clear_filter_icon_registration",
+        "test_all_c08_clear_filter_icon_input_evidence_is_exact",
+        "test_clear_filter_icon_state",
+        "test_reference_graph_and_actual_c08_clear_filter_icon"
+      ],
+      "runtime_proof": "/root/C08ClearFilterIconProof",
+      "rule": "Source-backed ClearFilter.icon() state from ClearFilter.java."
+    },
+    "SourceGenerateFilterState.source_core_spawn_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "source_method": "CoreSpawnFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_core_spawn_filter_icon_registration",
+        "test_all_c08_core_spawn_filter_icon_input_evidence_is_exact",
+        "test_core_spawn_filter_icon_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_icon"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterIconProof",
+      "rule": "Source-backed CoreSpawnFilter.icon() state from CoreSpawnFilter.java."
+    },
+    "SourceGenerateFilterState.source_distort_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "source_method": "DistortFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_distort_filter_icon_registration",
+        "test_all_c08_distort_filter_icon_input_evidence_is_exact",
+        "test_distort_filter_icon_state",
+        "test_reference_graph_and_actual_c08_distort_filter_icon"
+      ],
+      "runtime_proof": "/root/C08DistortFilterIconProof",
+      "rule": "Source-backed DistortFilter.icon() state from DistortFilter.java."
+    },
+    "SourceGenerateFilterState.source_enemy_spawn_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "source_method": "EnemySpawnFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_enemy_spawn_filter_icon_registration",
+        "test_all_c08_enemy_spawn_filter_icon_input_evidence_is_exact",
+        "test_enemy_spawn_filter_icon_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_icon"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterIconProof",
+      "rule": "Source-backed EnemySpawnFilter.icon() state from EnemySpawnFilter.java."
+    },
+    "SourceGenerateFilterState.source_generate_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_generate_filter_icon_registration",
+        "test_all_c08_generate_filter_icon_input_evidence_is_exact",
+        "test_generate_filter_icon_state",
+        "test_reference_graph_and_actual_c08_generate_filter_icon"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterIconProof",
+      "rule": "Source-backed GenerateFilter.icon() state from GenerateFilter.java."
+    },
+    "SourceGenerateFilterState.source_logic_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+      "source_method": "LogicFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_logic_filter_icon_registration",
+        "test_all_c08_logic_filter_icon_input_evidence_is_exact",
+        "test_logic_filter_icon_state",
+        "test_reference_graph_and_actual_c08_logic_filter_icon"
+      ],
+      "runtime_proof": "/root/C08LogicFilterIconProof",
+      "rule": "Source-backed LogicFilter.icon() state from LogicFilter.java."
+    },
+    "SourceGenerateFilterState.source_median_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+      "source_method": "MedianFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_median_filter_icon_registration",
+        "test_all_c08_median_filter_icon_input_evidence_is_exact",
+        "test_median_filter_icon_state",
+        "test_reference_graph_and_actual_c08_median_filter_icon"
+      ],
+      "runtime_proof": "/root/C08MedianFilterIconProof",
+      "rule": "Source-backed MedianFilter.icon() state from MedianFilter.java."
+    },
+    "SourceGenerateFilterState.source_mirror_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "source_method": "MirrorFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_mirror_filter_icon_registration",
+        "test_all_c08_mirror_filter_icon_input_evidence_is_exact",
+        "test_mirror_filter_icon_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_icon"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterIconProof",
+      "rule": "Source-backed MirrorFilter.icon() state from MirrorFilter.java."
+    },
+    "SourceGenerateFilterState.source_noise_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2667",
+      "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+      "source_method": "NoiseFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_noise_filter_icon_registration",
+        "test_all_c08_noise_filter_icon_input_evidence_is_exact",
+        "test_noise_filter_icon_state",
+        "test_reference_graph_and_actual_c08_noise_filter_icon"
+      ],
+      "runtime_proof": "/root/C08NoiseFilterIconProof",
+      "rule": "Source-backed NoiseFilter.icon() state from NoiseFilter.java."
+    },
+    "SourceGenerateFilterState.source_ore_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+      "source_method": "OreFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_ore_filter_icon_registration",
+        "test_all_c08_ore_filter_icon_input_evidence_is_exact",
+        "test_ore_filter_icon_state",
+        "test_reference_graph_and_actual_c08_ore_filter_icon"
+      ],
+      "runtime_proof": "/root/C08OreFilterIconProof",
+      "rule": "Source-backed OreFilter.icon() state from OreFilter.java."
+    },
+    "SourceGenerateFilterState.source_ore_median_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+      "source_method": "OreMedianFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_ore_median_filter_icon_registration",
+        "test_all_c08_ore_median_filter_icon_input_evidence_is_exact",
+        "test_ore_median_filter_icon_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_icon"
+      ],
+      "runtime_proof": "/root/C08OreMedianFilterIconProof",
+      "rule": "Source-backed OreMedianFilter.icon() state from OreMedianFilter.java."
+    },
+    "SourceGenerateFilterState.source_river_noise_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "source_method": "RiverNoiseFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_river_noise_filter_icon_registration",
+        "test_all_c08_river_noise_filter_icon_input_evidence_is_exact",
+        "test_river_noise_filter_icon_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_icon"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterIconProof",
+      "rule": "Source-backed RiverNoiseFilter.icon() state from RiverNoiseFilter.java."
+    },
+    "SourceGenerateFilterState.source_scatter_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "source_method": "ScatterFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_scatter_filter_icon_registration",
+        "test_all_c08_scatter_filter_icon_input_evidence_is_exact",
+        "test_scatter_filter_icon_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_icon"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterIconProof",
+      "rule": "Source-backed ScatterFilter.icon() state from ScatterFilter.java."
+    },
+    "SourceGenerateFilterState.source_spawn_path_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+      "source_method": "SpawnPathFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_spawn_path_filter_icon_registration",
+        "test_all_c08_spawn_path_filter_icon_input_evidence_is_exact",
+        "test_spawn_path_filter_icon_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_icon"
+      ],
+      "runtime_proof": "/root/C08SpawnPathFilterIconProof",
+      "rule": "Source-backed SpawnPathFilter.icon() state from SpawnPathFilter.java."
+    },
+    "SourceGenerateFilterState.source_terrain_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "source_method": "TerrainFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_terrain_filter_icon_registration",
+        "test_all_c08_terrain_filter_icon_input_evidence_is_exact",
+        "test_terrain_filter_icon_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_icon"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterIconProof",
+      "rule": "Source-backed TerrainFilter.icon() state from TerrainFilter.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.emoji()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_emoji_input.name"
+        },
+        {
+          "name": "string_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_emoji_input.string_icons"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "emoji"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_emoji_registration",
+        "test_all_c08_unlockable_content_emoji_input_evidence_is_exact",
+        "test_unlockable_content_emoji_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_emoji"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentEmojiProof",
+      "rule": "Source-backed UnlockableContent.emoji() state from UnlockableContent.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_char_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.emojiChar()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_emoji_char_input.name"
+        },
+        {
+          "name": "unicode_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_emoji_char_input.unicode_icons"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "emoji_char"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_emoji_char_registration",
+        "test_all_c08_unlockable_content_emoji_char_input_evidence_is_exact",
+        "test_unlockable_content_emoji_char_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_emoji_char"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentEmojiCharProof",
+      "rule": "Source-backed UnlockableContent.emojiChar() state from UnlockableContent.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_has_emoji_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.hasEmoji()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_has_emoji_input.name"
+        },
+        {
+          "name": "string_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_has_emoji_input.string_icons"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_emoji"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_has_emoji_registration",
+        "test_all_c08_unlockable_content_has_emoji_input_evidence_is_exact",
+        "test_unlockable_content_has_emoji_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_has_emoji"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentHasEmojiProof",
+      "rule": "Source-backed UnlockableContent.hasEmoji() state from UnlockableContent.java."
+    },
+    "SourceMapsState.source_maps_custom_maps_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.customMaps()",
+      "params": [
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_custom_maps_input.maps"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "maps"
+      ],
+      "tests": [
+        "test_c08_maps_custom_maps_registration",
+        "test_all_c08_maps_custom_maps_input_evidence_is_exact",
+        "test_maps_custom_maps_state",
+        "test_reference_graph_and_actual_c08_maps_custom_maps"
+      ],
+      "runtime_proof": "/root/C08MapsCustomMapsProof",
+      "rule": "Source-backed Maps.customMaps() state from Maps.java."
+    },
+    "SourceMapsState.source_maps_default_maps_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.defaultMaps()",
+      "params": [
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_default_maps_input.maps"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "maps"
+      ],
+      "tests": [
+        "test_c08_maps_default_maps_registration",
+        "test_all_c08_maps_default_maps_input_evidence_is_exact",
+        "test_maps_default_maps_state",
+        "test_reference_graph_and_actual_c08_maps_default_maps"
+      ],
+      "runtime_proof": "/root/C08MapsDefaultMapsProof",
+      "rule": "Source-backed Maps.defaultMaps() state from Maps.java."
+    },
+    "SourceMapsState.source_maps_modded_maps_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.moddedMaps()",
+      "params": [
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_modded_maps_input.maps"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "maps"
+      ],
+      "tests": [
+        "test_c08_maps_modded_maps_registration",
+        "test_all_c08_maps_modded_maps_input_evidence_is_exact",
+        "test_maps_modded_maps_state",
+        "test_reference_graph_and_actual_c08_maps_modded_maps"
+      ],
+      "runtime_proof": "/root/C08MapsModdedMapsProof",
+      "rule": "Source-backed Maps.moddedMaps() state from Maps.java."
+    },
+    "SourceUnitTypeState.source_unit_engine_copy_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.UnitEngine.copy()",
+      "params": [
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.y"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.radius"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.rotation"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "x",
+        "y",
+        "radius",
+        "rotation"
+      ],
+      "tests": [
+        "test_c08_unit_engine_copy_registration",
+        "test_all_c08_unit_engine_copy_input_evidence_is_exact",
+        "test_unit_engine_copy_state",
+        "test_reference_graph_and_actual_c08_unit_engine_copy"
+      ],
+      "runtime_proof": "/root/C08UnitEngineCopyProof",
+      "rule": "Source-backed UnitType.UnitEngine.copy() state from UnitType.java."
+    },
+    "SourceGenerateFilterState.source_ore_filter_icon_state; SourceGenerateFilterState.source_ore_median_filter_icon_state; SourceGenerateFilterState.source_river_noise_filter_icon_state; SourceGenerateFilterState.source_scatter_filter_icon_state; SourceGenerateFilterState.source_spawn_path_filter_icon_state; SourceGenerateFilterState.source_terrain_filter_icon_state; SourceContentRegistryRuntimeState.source_unlockable_content_emoji_state; SourceContentRegistryRuntimeState.source_unlockable_content_emoji_char_state; SourceContentRegistryRuntimeState.source_unlockable_content_has_emoji_state; SourceMapsState.source_maps_custom_maps_state; SourceMapsState.source_maps_default_maps_state; SourceMapsState.source_maps_modded_maps_state; SourceUnitTypeState.source_unit_engine_copy_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java; core/src/mindustry/maps/filters/OreMedianFilter.java; core/src/mindustry/maps/filters/RiverNoiseFilter.java; core/src/mindustry/maps/filters/ScatterFilter.java; core/src/mindustry/maps/filters/SpawnPathFilter.java; core/src/mindustry/maps/filters/TerrainFilter.java; core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/maps/Maps.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "OreFilter.icon(); OreMedianFilter.icon(); RiverNoiseFilter.icon(); ScatterFilter.icon(); SpawnPathFilter.icon(); TerrainFilter.icon(); UnlockableContent.emoji(); UnlockableContent.emojiChar(); UnlockableContent.hasEmoji(); Maps.customMaps(); Maps.defaultMaps(); Maps.moddedMaps(); UnitType.UnitEngine.copy()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_emoji_input.name"
+        },
+        {
+          "name": "string_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_emoji_input.string_icons"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_emoji_char_input.name"
+        },
+        {
+          "name": "unicode_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_emoji_char_input.unicode_icons"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_has_emoji_input.name"
+        },
+        {
+          "name": "string_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_has_emoji_input.string_icons"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_custom_maps_input.maps"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_default_maps_input.maps"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_modded_maps_input.maps"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.y"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.radius"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.rotation"
+        }
+      ],
+      "return_keys": [
+        "icon",
+        "icon",
+        "icon",
+        "icon",
+        "icon",
+        "icon",
+        "emoji",
+        "emoji_char",
+        "has_emoji",
+        "maps",
+        "maps",
+        "maps",
+        "x",
+        "y",
+        "radius",
+        "rotation"
+      ],
+      "tests": [
+        "test_c08_ore_filter_icon_registration",
+        "test_all_c08_ore_filter_icon_input_evidence_is_exact",
+        "test_ore_filter_icon_state",
+        "test_reference_graph_and_actual_c08_ore_filter_icon",
+        "test_c08_ore_median_filter_icon_registration",
+        "test_all_c08_ore_median_filter_icon_input_evidence_is_exact",
+        "test_ore_median_filter_icon_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_icon",
+        "test_c08_river_noise_filter_icon_registration",
+        "test_all_c08_river_noise_filter_icon_input_evidence_is_exact",
+        "test_river_noise_filter_icon_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_icon",
+        "test_c08_scatter_filter_icon_registration",
+        "test_all_c08_scatter_filter_icon_input_evidence_is_exact",
+        "test_scatter_filter_icon_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_icon",
+        "test_c08_spawn_path_filter_icon_registration",
+        "test_all_c08_spawn_path_filter_icon_input_evidence_is_exact",
+        "test_spawn_path_filter_icon_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_icon",
+        "test_c08_terrain_filter_icon_registration",
+        "test_all_c08_terrain_filter_icon_input_evidence_is_exact",
+        "test_terrain_filter_icon_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_icon",
+        "test_c08_unlockable_content_emoji_registration",
+        "test_all_c08_unlockable_content_emoji_input_evidence_is_exact",
+        "test_unlockable_content_emoji_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_emoji",
+        "test_c08_unlockable_content_emoji_char_registration",
+        "test_all_c08_unlockable_content_emoji_char_input_evidence_is_exact",
+        "test_unlockable_content_emoji_char_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_emoji_char",
+        "test_c08_unlockable_content_has_emoji_registration",
+        "test_all_c08_unlockable_content_has_emoji_input_evidence_is_exact",
+        "test_unlockable_content_has_emoji_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_has_emoji",
+        "test_c08_maps_custom_maps_registration",
+        "test_all_c08_maps_custom_maps_input_evidence_is_exact",
+        "test_maps_custom_maps_state",
+        "test_reference_graph_and_actual_c08_maps_custom_maps",
+        "test_c08_maps_default_maps_registration",
+        "test_all_c08_maps_default_maps_input_evidence_is_exact",
+        "test_maps_default_maps_state",
+        "test_reference_graph_and_actual_c08_maps_default_maps",
+        "test_c08_maps_modded_maps_registration",
+        "test_all_c08_maps_modded_maps_input_evidence_is_exact",
+        "test_maps_modded_maps_state",
+        "test_reference_graph_and_actual_c08_maps_modded_maps",
+        "test_c08_unit_engine_copy_registration",
+        "test_all_c08_unit_engine_copy_input_evidence_is_exact",
+        "test_unit_engine_copy_state",
+        "test_reference_graph_and_actual_c08_unit_engine_copy"
+      ],
+      "runtime_proof": "/root/C08OreFilterIconProof; /root/C08OreMedianFilterIconProof; /root/C08RiverNoiseFilterIconProof; /root/C08ScatterFilterIconProof; /root/C08SpawnPathFilterIconProof; /root/C08TerrainFilterIconProof; /root/C08UnlockableContentEmojiProof; /root/C08UnlockableContentEmojiCharProof; /root/C08UnlockableContentHasEmojiProof; /root/C08MapsCustomMapsProof; /root/C08MapsDefaultMapsProof; /root/C08MapsModdedMapsProof; /root/C08UnitEngineCopyProof",
+      "rule": "Source-backed mixed accessors (6 filter icon(), 3 UnlockableContent emoji, 3 Maps selects, UnitEngine.copy()) state from maps/filters, ctype, maps, type (N2668 bundled).",
+      "return_type": "Dictionary"
+    },
+    "SourceNetState.source_net_server_fix_name_state": {
+      "status": "active",
+      "source_slice": "N2669",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.fixName(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_net_server_fix_name_state_input.name"
+        },
+        {
+          "name": "colors",
+          "type": "Dictionary",
+          "schema": "source_net_server_fix_name_state_input.colors"
+        },
+        {
+          "name": "max_name_length",
+          "type": "int",
+          "schema": "source_net_server_fix_name_state_input.max_name_length"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result"
+      ],
+      "tests": [
+        "test_c08_net_server_fix_name_registration",
+        "test_all_c08_net_server_fix_name_input_evidence_is_exact",
+        "test_net_server_fix_name_state",
+        "test_reference_graph_and_actual_c08_net_server_fix_name"
+      ],
+      "runtime_proof": "/root/C08NetServerFixNameProof",
+      "rule": "Source-backed NetServer.fixName(String) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_check_color_state": {
+      "status": "active",
+      "source_slice": "N2669",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.checkColor(String)",
+      "params": [
+        {
+          "name": "str",
+          "type": "String",
+          "schema": "source_net_server_check_color_state_input.str"
+        },
+        {
+          "name": "colors",
+          "type": "Dictionary",
+          "schema": "source_net_server_check_color_state_input.colors"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result"
+      ],
+      "tests": [
+        "test_c08_net_server_check_color_registration",
+        "test_all_c08_net_server_check_color_input_evidence_is_exact",
+        "test_net_server_check_color_state",
+        "test_reference_graph_and_actual_c08_net_server_check_color"
+      ],
+      "runtime_proof": "/root/C08NetServerCheckColorProof",
+      "rule": "Source-backed NetServer.checkColor(String) state from NetServer.java."
+    },
+    "SourceGenerateFilterState.source_clear_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2670",
+      "java_source": "core/src/mindustry/maps/filters/ClearFilter.java",
+      "source_method": "ClearFilter.apply(GenerateInput)",
+      "params": [
+        {
+          "name": "in_block",
+          "type": "String",
+          "schema": "source_clear_filter_apply_state_input.in_block"
+        },
+        {
+          "name": "in_floor",
+          "type": "String",
+          "schema": "source_clear_filter_apply_state_input.in_floor"
+        },
+        {
+          "name": "in_overlay",
+          "type": "String",
+          "schema": "source_clear_filter_apply_state_input.in_overlay"
+        },
+        {
+          "name": "target",
+          "type": "String",
+          "schema": "source_clear_filter_apply_state_input.target"
+        },
+        {
+          "name": "replace",
+          "type": "String",
+          "schema": "source_clear_filter_apply_state_input.replace"
+        },
+        {
+          "name": "ignore",
+          "type": "String",
+          "schema": "source_clear_filter_apply_state_input.ignore"
+        },
+        {
+          "name": "target_is_overlay",
+          "type": "bool",
+          "schema": "source_clear_filter_apply_state_input.target_is_overlay"
+        },
+        {
+          "name": "replace_is_overlay",
+          "type": "bool",
+          "schema": "source_clear_filter_apply_state_input.replace_is_overlay"
+        },
+        {
+          "name": "replace_is_floor",
+          "type": "bool",
+          "schema": "source_clear_filter_apply_state_input.replace_is_floor"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "floor",
+        "overlay"
+      ],
+      "tests": [
+        "test_c08_clear_filter_apply_registration",
+        "test_all_c08_clear_filter_apply_input_evidence_is_exact",
+        "test_clear_filter_apply_state",
+        "test_reference_graph_and_actual_c08_clear_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ClearFilterApplyProof",
+      "rule": "Source-backed ClearFilter.apply(GenerateInput) state from ClearFilter.java."
+    },
+    "SourceGenerateFilterState.source_blend_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2670",
+      "java_source": "core/src/mindustry/maps/filters/BlendFilter.java",
+      "source_method": "BlendFilter.apply(GenerateInput)",
+      "params": [
+        {
+          "name": "in_block",
+          "type": "String",
+          "schema": "source_blend_filter_apply_state_input.in_block"
+        },
+        {
+          "name": "in_floor",
+          "type": "String",
+          "schema": "source_blend_filter_apply_state_input.in_floor"
+        },
+        {
+          "name": "in_overlay",
+          "type": "String",
+          "schema": "source_blend_filter_apply_state_input.in_overlay"
+        },
+        {
+          "name": "block",
+          "type": "String",
+          "schema": "source_blend_filter_apply_state_input.block"
+        },
+        {
+          "name": "floor",
+          "type": "String",
+          "schema": "source_blend_filter_apply_state_input.floor"
+        },
+        {
+          "name": "ignore",
+          "type": "String",
+          "schema": "source_blend_filter_apply_state_input.ignore"
+        },
+        {
+          "name": "floor_is_floor",
+          "type": "bool",
+          "schema": "source_blend_filter_apply_state_input.floor_is_floor"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_blend_filter_apply_state_input.radius"
+        },
+        {
+          "name": "in_x",
+          "type": "int",
+          "schema": "source_blend_filter_apply_state_input.in_x"
+        },
+        {
+          "name": "in_y",
+          "type": "int",
+          "schema": "source_blend_filter_apply_state_input.in_y"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_blend_filter_apply_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_blend_filter_apply_state_input.height"
+        },
+        {
+          "name": "neighborhood",
+          "type": "Dictionary",
+          "schema": "source_blend_filter_apply_state_input.neighborhood"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "floor",
+        "overlay"
+      ],
+      "tests": [
+        "test_c08_blend_filter_apply_registration",
+        "test_all_c08_blend_filter_apply_input_evidence_is_exact",
+        "test_blend_filter_apply_state",
+        "test_reference_graph_and_actual_c08_blend_filter_apply"
+      ],
+      "runtime_proof": "/root/C08BlendFilterApplyProof",
+      "rule": "Source-backed BlendFilter.apply(GenerateInput) state from BlendFilter.java."
+    },
+    "SourceGenerateFilterState.source_median_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2670",
+      "java_source": "core/src/mindustry/maps/filters/MedianFilter.java",
+      "source_method": "MedianFilter.apply(GenerateInput)",
+      "params": [
+        {
+          "name": "in_block",
+          "type": "String",
+          "schema": "source_median_filter_apply_state_input.in_block"
+        },
+        {
+          "name": "in_block_synthetic",
+          "type": "bool",
+          "schema": "source_median_filter_apply_state_input.in_block_synthetic"
+        },
+        {
+          "name": "in_overlay",
+          "type": "String",
+          "schema": "source_median_filter_apply_state_input.in_overlay"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_median_filter_apply_state_input.radius"
+        },
+        {
+          "name": "percentile",
+          "type": "float",
+          "schema": "source_median_filter_apply_state_input.percentile"
+        },
+        {
+          "name": "in_x",
+          "type": "int",
+          "schema": "source_median_filter_apply_state_input.in_x"
+        },
+        {
+          "name": "in_y",
+          "type": "int",
+          "schema": "source_median_filter_apply_state_input.in_y"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_median_filter_apply_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_median_filter_apply_state_input.height"
+        },
+        {
+          "name": "neighborhood",
+          "type": "Dictionary",
+          "schema": "source_median_filter_apply_state_input.neighborhood"
+        },
+        {
+          "name": "block_name_by_id",
+          "type": "Dictionary",
+          "schema": "source_median_filter_apply_state_input.block_name_by_id"
+        },
+        {
+          "name": "block_synthetic_by_id",
+          "type": "Dictionary",
+          "schema": "source_median_filter_apply_state_input.block_synthetic_by_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "floor",
+        "overlay"
+      ],
+      "tests": [
+        "test_c08_median_filter_apply_registration",
+        "test_all_c08_median_filter_apply_input_evidence_is_exact",
+        "test_median_filter_apply_state",
+        "test_reference_graph_and_actual_c08_median_filter_apply"
+      ],
+      "runtime_proof": "/root/C08MedianFilterApplyProof",
+      "rule": "Source-backed MedianFilter.apply(GenerateInput) state from MedianFilter.java."
+    },
+    "SourceGenerateFilterState.source_ore_median_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2670",
+      "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+      "source_method": "OreMedianFilter.apply(GenerateInput)",
+      "params": [
+        {
+          "name": "in_block",
+          "type": "String",
+          "schema": "source_ore_median_filter_apply_state_input.in_block"
+        },
+        {
+          "name": "in_floor",
+          "type": "String",
+          "schema": "source_ore_median_filter_apply_state_input.in_floor"
+        },
+        {
+          "name": "in_overlay_id",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.in_overlay_id"
+        },
+        {
+          "name": "in_x",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.in_x"
+        },
+        {
+          "name": "in_y",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.in_y"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.height"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_ore_median_filter_apply_state_input.radius"
+        },
+        {
+          "name": "percentile",
+          "type": "float",
+          "schema": "source_ore_median_filter_apply_state_input.percentile"
+        },
+        {
+          "name": "air_id",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.air_id"
+        },
+        {
+          "name": "spawn_id",
+          "type": "int",
+          "schema": "source_ore_median_filter_apply_state_input.spawn_id"
+        },
+        {
+          "name": "neighborhood",
+          "type": "Dictionary",
+          "schema": "source_ore_median_filter_apply_state_input.neighborhood"
+        },
+        {
+          "name": "block_name_by_id",
+          "type": "Dictionary",
+          "schema": "source_ore_median_filter_apply_state_input.block_name_by_id"
+        },
+        {
+          "name": "block_static_by_id",
+          "type": "Dictionary",
+          "schema": "source_ore_median_filter_apply_state_input.block_static_by_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "floor",
+        "overlay"
+      ],
+      "tests": [
+        "test_c08_ore_median_filter_apply_registration",
+        "test_all_c08_ore_median_filter_apply_input_evidence_is_exact",
+        "test_ore_median_filter_apply_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_apply"
+      ],
+      "runtime_proof": "/root/C08OreMedianFilterApplyProof",
+      "rule": "Source-backed OreMedianFilter.apply(GenerateInput) state from OreMedianFilter.java."
+    },
+    "SourceGenerateFilterState.source_mirror_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2670",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "source_method": "MirrorFilter.apply(GenerateInput)",
+      "params": [
+        {
+          "name": "in_block",
+          "type": "String",
+          "schema": "source_mirror_filter_apply_state_input.in_block"
+        },
+        {
+          "name": "in_floor",
+          "type": "String",
+          "schema": "source_mirror_filter_apply_state_input.in_floor"
+        },
+        {
+          "name": "in_overlay",
+          "type": "String",
+          "schema": "source_mirror_filter_apply_state_input.in_overlay"
+        },
+        {
+          "name": "in_packed_data",
+          "type": "int",
+          "schema": "source_mirror_filter_apply_state_input.in_packed_data"
+        },
+        {
+          "name": "in_x",
+          "type": "int",
+          "schema": "source_mirror_filter_apply_state_input.in_x"
+        },
+        {
+          "name": "in_y",
+          "type": "int",
+          "schema": "source_mirror_filter_apply_state_input.in_y"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_mirror_filter_apply_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_mirror_filter_apply_state_input.height"
+        },
+        {
+          "name": "angle",
+          "type": "int",
+          "schema": "source_mirror_filter_apply_state_input.angle"
+        },
+        {
+          "name": "rotate",
+          "type": "bool",
+          "schema": "source_mirror_filter_apply_state_input.rotate"
+        },
+        {
+          "name": "grid",
+          "type": "Dictionary",
+          "schema": "source_mirror_filter_apply_state_input.grid"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "floor",
+        "overlay",
+        "packed_data"
+      ],
+      "tests": [
+        "test_c08_mirror_filter_apply_registration",
+        "test_all_c08_mirror_filter_apply_input_evidence_is_exact",
+        "test_mirror_filter_apply_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_apply"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterApplyProof",
+      "rule": "Source-backed MirrorFilter.apply(GenerateInput) state from MirrorFilter.java."
     }
   },
   "policy": {

@@ -4455,6 +4455,41 @@
       "rule": "Source-backed Sector.iconChar()/Planet.addParentOffset(Vec3)/Planet.getWorldPosition(Vec3)/Planet.intersect(Ray, float)/PlanetGenerator.getLockedText(Sector, StringBuilder)/SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder) state from Sector.java, Planet.java, PlanetGenerator.java and SerpuloPlanetGenerator.java (N2657 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_sector_make_rect_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_make_rect_state",
+      "status": "active",
+      "source_slice": "N2663",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.makeRect()",
+      "params": [
+        {
+          "name": "corners",
+          "type": "Array",
+          "schema": "source_sector_make_rect_state_input.corners"
+        },
+        {
+          "name": "planet_radius",
+          "type": "float",
+          "schema": "source_sector_make_rect_state_input.planet_radius"
+        }
+      ],
+      "return_keys": [
+        "radius",
+        "center",
+        "top",
+        "right",
+        "rotation"
+      ],
+      "tests": [
+        "test_c08_sector_make_rect_registration",
+        "test_all_c08_sector_make_rect_input_evidence_is_exact",
+        "test_sector_make_rect_state",
+        "test_reference_graph_and_actual_c08_sector_make_rect"
+      ],
+      "runtime_proof": "/root/C08SectorMakeRectProof",
+      "rule": "Source-backed Sector.makeRect() state from Sector.java (N2663 single-method mirror).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_sector_name_state; SourceContentRegistryRuntimeState.source_planet_get_last_sector_state; SourceWorldState.source_world_get_quad_bounds_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state; SourceModsState.source_mod_meta_get_min_major_state; SourceModsState.source_mod_listing_to_string_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_name_state; SourceContentRegistryRuntimeState.source_planet_get_last_sector_state; SourceWorldState.source_world_get_quad_bounds_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_seq_state; SourceModsState.source_mod_meta_get_min_major_state; SourceModsState.source_mod_listing_to_string_state",
       "status": "active",
@@ -5073,6 +5108,259 @@
       "rule": "Source-backed N2645 mixed singles x6 bundle (C8-29 SLOT-B12, Tier B): GenerateFilter.GenerateInput.tile(float, float), SectorDamage.cost(Tile), SerpuloPlanetGenerator.allowNumberedLaunch(Sector), Item.getAllOres(), ContentAsset.hashData(), Liquid.getAnimationFrame().",
       "return_type": "Dictionary"
     },
+    "SourceGenerateFilterState.source_ore_filter_icon_state; SourceGenerateFilterState.source_ore_median_filter_icon_state; SourceGenerateFilterState.source_river_noise_filter_icon_state; SourceGenerateFilterState.source_scatter_filter_icon_state; SourceGenerateFilterState.source_spawn_path_filter_icon_state; SourceGenerateFilterState.source_terrain_filter_icon_state; SourceContentRegistryRuntimeState.source_unlockable_content_emoji_state; SourceContentRegistryRuntimeState.source_unlockable_content_emoji_char_state; SourceContentRegistryRuntimeState.source_unlockable_content_has_emoji_state; SourceMapsState.source_maps_custom_maps_state; SourceMapsState.source_maps_default_maps_state; SourceMapsState.source_maps_modded_maps_state; SourceUnitTypeState.source_unit_engine_copy_state": {
+      "canonical_contract": "source_api_contracts.SourceGenerateFilterState.source_ore_filter_icon_state; SourceGenerateFilterState.source_ore_median_filter_icon_state; SourceGenerateFilterState.source_river_noise_filter_icon_state; SourceGenerateFilterState.source_scatter_filter_icon_state; SourceGenerateFilterState.source_spawn_path_filter_icon_state; SourceGenerateFilterState.source_terrain_filter_icon_state; SourceContentRegistryRuntimeState.source_unlockable_content_emoji_state; SourceContentRegistryRuntimeState.source_unlockable_content_emoji_char_state; SourceContentRegistryRuntimeState.source_unlockable_content_has_emoji_state; SourceMapsState.source_maps_custom_maps_state; SourceMapsState.source_maps_default_maps_state; SourceMapsState.source_maps_modded_maps_state; SourceUnitTypeState.source_unit_engine_copy_state",
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java; core/src/mindustry/maps/filters/OreMedianFilter.java; core/src/mindustry/maps/filters/RiverNoiseFilter.java; core/src/mindustry/maps/filters/ScatterFilter.java; core/src/mindustry/maps/filters/SpawnPathFilter.java; core/src/mindustry/maps/filters/TerrainFilter.java; core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/maps/Maps.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "OreFilter.icon(); OreMedianFilter.icon(); RiverNoiseFilter.icon(); ScatterFilter.icon(); SpawnPathFilter.icon(); TerrainFilter.icon(); UnlockableContent.emoji(); UnlockableContent.emojiChar(); UnlockableContent.hasEmoji(); Maps.customMaps(); Maps.defaultMaps(); Maps.moddedMaps(); UnitType.UnitEngine.copy()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_emoji_input.name"
+        },
+        {
+          "name": "string_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_emoji_input.string_icons"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_emoji_char_input.name"
+        },
+        {
+          "name": "unicode_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_emoji_char_input.unicode_icons"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_has_emoji_input.name"
+        },
+        {
+          "name": "string_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_has_emoji_input.string_icons"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_custom_maps_input.maps"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_default_maps_input.maps"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_modded_maps_input.maps"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.y"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.radius"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.rotation"
+        }
+      ],
+      "return_keys": [
+        "icon",
+        "icon",
+        "icon",
+        "icon",
+        "icon",
+        "icon",
+        "emoji",
+        "emoji_char",
+        "has_emoji",
+        "maps",
+        "maps",
+        "maps",
+        "x",
+        "y",
+        "radius",
+        "rotation"
+      ],
+      "tests": [
+        "test_c08_ore_filter_icon_registration",
+        "test_all_c08_ore_filter_icon_input_evidence_is_exact",
+        "test_ore_filter_icon_state",
+        "test_reference_graph_and_actual_c08_ore_filter_icon",
+        "test_c08_ore_median_filter_icon_registration",
+        "test_all_c08_ore_median_filter_icon_input_evidence_is_exact",
+        "test_ore_median_filter_icon_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_icon",
+        "test_c08_river_noise_filter_icon_registration",
+        "test_all_c08_river_noise_filter_icon_input_evidence_is_exact",
+        "test_river_noise_filter_icon_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_icon",
+        "test_c08_scatter_filter_icon_registration",
+        "test_all_c08_scatter_filter_icon_input_evidence_is_exact",
+        "test_scatter_filter_icon_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_icon",
+        "test_c08_spawn_path_filter_icon_registration",
+        "test_all_c08_spawn_path_filter_icon_input_evidence_is_exact",
+        "test_spawn_path_filter_icon_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_icon",
+        "test_c08_terrain_filter_icon_registration",
+        "test_all_c08_terrain_filter_icon_input_evidence_is_exact",
+        "test_terrain_filter_icon_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_icon",
+        "test_c08_unlockable_content_emoji_registration",
+        "test_all_c08_unlockable_content_emoji_input_evidence_is_exact",
+        "test_unlockable_content_emoji_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_emoji",
+        "test_c08_unlockable_content_emoji_char_registration",
+        "test_all_c08_unlockable_content_emoji_char_input_evidence_is_exact",
+        "test_unlockable_content_emoji_char_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_emoji_char",
+        "test_c08_unlockable_content_has_emoji_registration",
+        "test_all_c08_unlockable_content_has_emoji_input_evidence_is_exact",
+        "test_unlockable_content_has_emoji_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_has_emoji",
+        "test_c08_maps_custom_maps_registration",
+        "test_all_c08_maps_custom_maps_input_evidence_is_exact",
+        "test_maps_custom_maps_state",
+        "test_reference_graph_and_actual_c08_maps_custom_maps",
+        "test_c08_maps_default_maps_registration",
+        "test_all_c08_maps_default_maps_input_evidence_is_exact",
+        "test_maps_default_maps_state",
+        "test_reference_graph_and_actual_c08_maps_default_maps",
+        "test_c08_maps_modded_maps_registration",
+        "test_all_c08_maps_modded_maps_input_evidence_is_exact",
+        "test_maps_modded_maps_state",
+        "test_reference_graph_and_actual_c08_maps_modded_maps",
+        "test_c08_unit_engine_copy_registration",
+        "test_all_c08_unit_engine_copy_input_evidence_is_exact",
+        "test_unit_engine_copy_state",
+        "test_reference_graph_and_actual_c08_unit_engine_copy"
+      ],
+      "runtime_proof": "/root/C08OreFilterIconProof; /root/C08OreMedianFilterIconProof; /root/C08RiverNoiseFilterIconProof; /root/C08ScatterFilterIconProof; /root/C08SpawnPathFilterIconProof; /root/C08TerrainFilterIconProof; /root/C08UnlockableContentEmojiProof; /root/C08UnlockableContentEmojiCharProof; /root/C08UnlockableContentHasEmojiProof; /root/C08MapsCustomMapsProof; /root/C08MapsDefaultMapsProof; /root/C08MapsModdedMapsProof; /root/C08UnitEngineCopyProof",
+      "rule": "Source-backed mixed accessors (6 filter icon(), 3 UnlockableContent emoji, 3 Maps selects, UnitEngine.copy()) state from maps/filters, ctype, maps, type (N2668 bundled).",
+      "return_type": "Dictionary"
+    },
+    "SourceNetState.source_crash_handler_get_mod_cause_state; SourceNetState.source_crash_handler_get_matches_state; SourceUnitTypeState.source_unit_type_get_build_time_state; SourceUnitTypeState.source_unit_type_get_first_requirements_state; SourceUnitTypeState.source_unit_type_research_requirements_state": {
+      "canonical_contract": "source_api_contracts.SourceNetState.source_crash_handler_get_mod_cause_state; SourceNetState.source_crash_handler_get_matches_state; SourceUnitTypeState.source_unit_type_get_build_time_state; SourceUnitTypeState.source_unit_type_get_first_requirements_state; SourceUnitTypeState.source_unit_type_research_requirements_state",
+      "status": "active",
+      "source_slice": "N2661",
+      "java_source": "core/src/mindustry/net/CrashHandler.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "CrashHandler.getModCause(Throwable); CrashHandler.getMatches(String, String); UnitType.getBuildTime(); UnitType.getFirstRequirements(); UnitType.researchRequirements()",
+      "params": [
+        {
+          "name": "mods_present",
+          "type": "bool",
+          "schema": "source_crash_handler_get_mod_cause_state_input.mods_present"
+        },
+        {
+          "name": "stack_trace",
+          "type": "Array",
+          "schema": "source_crash_handler_get_mod_cause_state_input.stack_trace"
+        },
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_crash_handler_get_mod_cause_state_input.mods"
+        },
+        {
+          "name": "name1",
+          "type": "String",
+          "schema": "source_crash_handler_get_matches_state_input.name1"
+        },
+        {
+          "name": "name2",
+          "type": "String",
+          "schema": "source_crash_handler_get_matches_state_input.name2"
+        },
+        {
+          "name": "build_time",
+          "type": "float",
+          "schema": "source_unit_type_get_build_time_state_input.build_time"
+        },
+        {
+          "name": "first_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_first_requirements_state_input.first_requirements"
+        },
+        {
+          "name": "requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_first_requirements_state_input.requirements"
+        },
+        {
+          "name": "cached_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.cached_requirements"
+        },
+        {
+          "name": "stacks",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.stacks"
+        },
+        {
+          "name": "research_cost_multiplier",
+          "type": "float",
+          "schema": "source_unit_type_research_requirements_state_input.research_cost_multiplier"
+        },
+        {
+          "name": "super_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.super_requirements"
+        }
+      ],
+      "return_keys": [
+        "mod",
+        "matches",
+        "build_time",
+        "requirements",
+        "first_requirements",
+        "requirements",
+        "cached_requirements",
+        "branch"
+      ],
+      "tests": [
+        "test_c08_crash_handler_get_mod_cause_registration",
+        "test_all_c08_crash_handler_get_mod_cause_input_evidence_is_exact",
+        "test_crash_handler_get_mod_cause_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_mod_cause",
+        "test_c08_crash_handler_get_matches_registration",
+        "test_all_c08_crash_handler_get_matches_input_evidence_is_exact",
+        "test_crash_handler_get_matches_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_matches",
+        "test_c08_unit_type_get_build_time_registration",
+        "test_all_c08_unit_type_get_build_time_input_evidence_is_exact",
+        "test_unit_type_get_build_time_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_build_time",
+        "test_c08_unit_type_get_first_requirements_registration",
+        "test_all_c08_unit_type_get_first_requirements_input_evidence_is_exact",
+        "test_unit_type_get_first_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_first_requirements",
+        "test_c08_unit_type_research_requirements_registration",
+        "test_all_c08_unit_type_research_requirements_input_evidence_is_exact",
+        "test_unit_type_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_research_requirements"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetModCauseProof; /root/C08CrashHandlerGetMatchesProof; /root/C08UnitTypeGetBuildTimeProof; /root/C08UnitTypeGetFirstRequirementsProof; /root/C08UnitTypeResearchRequirementsProof",
+      "rule": "Source-backed CrashHandler.getModCause(Throwable)/CrashHandler.getMatches(String, String)/UnitType.getBuildTime()/UnitType.getFirstRequirements()/UnitType.researchRequirements() state from CrashHandler.java and UnitType.java (N2661 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceUnitTypeState.source_unit_type_estimate_dps_state": {
       "canonical_contract": "source_api_contracts.SourceUnitTypeState.source_unit_type_estimate_dps_state",
       "status": "active",
@@ -5109,6 +5397,98 @@
       ],
       "runtime_proof": "/root/C07UnitTypeEstimateDpsProof",
       "rule": "Source-backed UnitType estimateDps() read from UnitType.java:1132-1144.",
+      "return_type": "Dictionary"
+    },
+    "SourceUnitTypeState.source_unit_type_get_total_requirements_state; SourceUnitTypeState.source_unit_type_get_requirements_state": {
+      "canonical_contract": "source_api_contracts.SourceUnitTypeState.source_unit_type_get_total_requirements_state; SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "status": "active",
+      "source_slice": "N2662",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.getTotalRequirements(); UnitType.getRequirements(UnitType[], float[])",
+      "params": [
+        {
+          "name": "total_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_total_requirements_state_input.total_requirements"
+        },
+        {
+          "name": "build_time",
+          "type": "float",
+          "schema": "source_unit_type_get_total_requirements_state_input.build_time"
+        },
+        {
+          "name": "requirements_result",
+          "type": "Variant",
+          "schema": "source_unit_type_get_total_requirements_state_input.requirements_result"
+        },
+        {
+          "name": "prev_unit",
+          "type": "Variant",
+          "schema": "source_unit_type_get_total_requirements_state_input.prev_unit"
+        },
+        {
+          "name": "prev_total_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_total_requirements_state_input.prev_total_requirements"
+        },
+        {
+          "name": "item_costs",
+          "type": "Dictionary",
+          "schema": "source_unit_type_get_total_requirements_state_input.item_costs"
+        },
+        {
+          "name": "lookup_kind",
+          "type": "String",
+          "schema": "source_unit_type_get_requirements_state_input.lookup_kind"
+        },
+        {
+          "name": "prev_unit",
+          "type": "Variant",
+          "schema": "source_unit_type_get_requirements_state_input.prev_unit"
+        },
+        {
+          "name": "construct_time",
+          "type": "float",
+          "schema": "source_unit_type_get_requirements_state_input.construct_time"
+        },
+        {
+          "name": "consumer_items",
+          "type": "Variant",
+          "schema": "source_unit_type_get_requirements_state_input.consumer_items"
+        },
+        {
+          "name": "plan_time",
+          "type": "float",
+          "schema": "source_unit_type_get_requirements_state_input.plan_time"
+        },
+        {
+          "name": "plan_requirements",
+          "type": "Array",
+          "schema": "source_unit_type_get_requirements_state_input.plan_requirements"
+        }
+      ],
+      "return_keys": [
+        "requirements",
+        "total_requirements",
+        "build_time",
+        "branch",
+        "requirements",
+        "prev_unit",
+        "time",
+        "branch"
+      ],
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements",
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof; /root/C08UnitTypeGetRequirementsProof",
+      "rule": "Source-backed UnitType.getTotalRequirements()/UnitType.getRequirements(UnitType[], float[]) state from UnitType.java (N2662 bundled).",
       "return_type": "Dictionary"
     },
     "SourceUnitTypeState.source_unit_type_weapons_dps_sum_state": {

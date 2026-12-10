@@ -316,3 +316,65 @@ static func source_patch_asset_to_string_state(is_object: bool, patch: String, p
 # get(byte[]) depends on this.
 static func source_data_asset_cache_get_state(sha_hash: Variant, file_by_hash: Dictionary) -> Dictionary:
 	return {"file": null if sha_hash == null else file_by_hash.get(sha_hash, null)}
+
+# DataAssetCache.get(byte[]) (N2664, DataAssetCache.java:47-49):
+#     public @Nullable Fi get(byte[] shaHash){
+#         return get(encodeHash(shaHash));
+#     }
+# Frame: the byte array and the hashToFile map arrive precomputed;
+# GD calls this slice's own encodeHash and then the N2651
+# get(String) function. The byte[] overload has its own
+# _array-suffixed symbol (the N2654 precedent) -- it does NOT
+# reuse source_data_asset_cache_get_state (N2651, the String
+# overload). A wrong-length byte array is the encodeHash error,
+# passed through with a null file (the N2654 error-envelope
+# precedent). First of the two N2664 methods (DataAssetCache.java:47),
+# before encodeHash (Java 52) in Java order.
+static func source_data_asset_cache_get_array_state(sha_hash_bytes: Array, file_by_hash: Dictionary) -> Dictionary:
+	var hash_result: Dictionary = source_data_asset_cache_encode_hash_state(sha_hash_bytes)
+	if hash_result.has("error"):
+		return {"file": null, "error": hash_result.get("error")}
+	return source_data_asset_cache_get_state(hash_result.get("hash"), file_by_hash)
+
+# DataAssetCache.encodeHash(byte[]) (N2664, DataAssetCache.java:52-84):
+#     public static String encodeHash(byte[] data){
+#         if(data.length != 32) throw new IllegalArgumentException("Data must be exactly 32 bytes (length: " + data.length + ")");
+#         char[] out = new char[52];
+#         ...
+#         return new String(out);
+#     }
+# Frame: the 32 digest bytes arrive precomputed as an Array of
+# ints (0-255). GD implements the base32-without-padding algorithm
+# itself -- 6 groups of 5 bytes -> 8 chars plus the last 2 bytes ->
+# 4 chars, 52 chars total, alphabet ABCDEFGHIJKLMNOPQRSTUVWXYZ234567.
+# This DUPLICATES the algorithm N2645 inlined in hashData; it does
+# NOT refactor N2645 (the N2645 function stays untouched). GD has
+# no unsigned right shift, but the 40-bit accumulator is
+# non-negative so >> equals >>> here. A wrong-length array is the
+# Java throw, modeled as the error envelope (the N2654 precedent).
+# Second of the two N2664 methods (DataAssetCache.java:52), after
+# get(byte[]) (Java 47) in Java order.
+static func source_data_asset_cache_encode_hash_state(data: Array) -> Dictionary:
+	if data.size() != 32:
+		return {"hash": null, "error": "Data must be exactly 32 bytes (length: " + str(data.size()) + ")"}
+	var alphabet := "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
+	var encoded := ""
+	var di := 0
+	for i in 6:
+		var bits: int = ((data[di] & 0xFF) << 32) | ((data[di + 1] & 0xFF) << 24) | ((data[di + 2] & 0xFF) << 16) | ((data[di + 3] & 0xFF) << 8) | (data[di + 4] & 0xFF)
+		di += 5
+		encoded += alphabet.substr((bits >> 35) & 0x1F, 1)
+		encoded += alphabet.substr((bits >> 30) & 0x1F, 1)
+		encoded += alphabet.substr((bits >> 25) & 0x1F, 1)
+		encoded += alphabet.substr((bits >> 20) & 0x1F, 1)
+		encoded += alphabet.substr((bits >> 15) & 0x1F, 1)
+		encoded += alphabet.substr((bits >> 10) & 0x1F, 1)
+		encoded += alphabet.substr((bits >> 5) & 0x1F, 1)
+		encoded += alphabet.substr(bits & 0x1F, 1)
+	var b0: int = data[di] & 0xFF
+	var b1: int = data[di + 1] & 0xFF
+	encoded += alphabet.substr((b0 >> 3) & 0x1F, 1)
+	encoded += alphabet.substr(((b0 << 2) & 0x1C) | ((b1 >> 6) & 0x03), 1)
+	encoded += alphabet.substr((b1 >> 1) & 0x1F, 1)
+	encoded += alphabet.substr((b1 << 4) & 0x1F, 1)
+	return {"hash": encoded}

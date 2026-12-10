@@ -200,6 +200,138 @@ static func source_net_server_assign_team_iterable_state(assigned_team: int) -> 
 static func source_net_server_invalid_state(f: float) -> Dictionary:
 	return {"invalid": is_inf(f) or is_nan(f)}
 
+# arc Color.valueOf(String) alpha, modelled for checkColor
+# (Color.java:114-132): a leading '#' shifts the offset by 1;
+# fewer than 6 hex digits after the offset throws
+# StringIndexOutOfBounds in Java (null here, and checkColor
+# returns the input unchanged); the alpha byte is read only
+# for an exactly-8-digit hex, else 255. Non-hex digits do
+# NOT throw in Java (Character.digit returns -1) and are
+# folded in the same way here, so a garbage alpha can be
+# negative and still strip.
+static func _net_server_hex_digit_value(ch: String) -> int:
+	if ch >= "0" and ch <= "9":
+		return ch.unicode_at(0) - 48
+	if ch >= "a" and ch <= "f":
+		return ch.unicode_at(0) - 87
+	if ch >= "A" and ch <= "F":
+		return ch.unicode_at(0) - 55
+	return -1
+
+
+static func _net_server_color_value_of_alpha(color: String) -> Variant:
+	var offset := 1 if color.begins_with("#") else 0
+	if color.length() - offset < 6:
+		return null
+	if color.length() - offset != 8:
+		return 1.0
+	var d1 := _net_server_hex_digit_value(color.substr(offset + 6, 1))
+	var d2 := _net_server_hex_digit_value(color.substr(offset + 7, 1))
+	return (d1 * 16 + d2) / 255.0
+
+# NetServer.fixName(String) (NetServer.java:1145-1166):
+#     public String fixName(String name){
+#         name = name.trim().replace("\n", "").replace("\t", "");
+#         if(name.equals("[") || name.equals("]")){
+#             return "";
+#         }
+#         for(int i = 0; i < name.length(); i++){
+#             if(name.charAt(i) == '[' && i != name.length() - 1 && name.charAt(i + 1) != '[' && (i == 0 || name.charAt(i - 1) != '[')){
+#                 String prev = name.substring(0, i);
+#                 String next = name.substring(i);
+#                 String result = checkColor(next);
+#                 name = prev + result;
+#             }
+#         }
+#         StringBuilder result = new StringBuilder();
+#         int curChar = 0;
+#         while(curChar < name.length() && result.toString().getBytes(Strings.utf8).length < maxNameLength){
+#             result.append(name.charAt(curChar++));
+#         }
+#         return result.toString();
+#     }
+# The frame supplies the arc Colors name -> alpha map
+# (colors) and the Vars.maxNameLength limit (40,
+# Vars.java:113) already read. The bracket loop calls
+# the sibling checkColor of this slice. The truncation
+# limit counts UTF-8 BYTES of the result so far, checked
+# before each appended char; Java trim() removes chars
+# <= U+0020 while GD strip_edges() removes whitespace
+# (they agree on ASCII names). Java String.length()
+# counts UTF-16 units, GD counts Unicode chars (they
+# agree on BMP text).
+static func source_net_server_fix_name_state(name: String, colors: Dictionary, max_name_length: int) -> Dictionary:
+	name = name.strip_edges().replace("\n", "").replace("\t", "")
+	if name == "[" or name == "]":
+		return {"result": ""}
+	var i := 0
+	while i < name.length():
+		if name.substr(i, 1) == "[" and i != name.length() - 1 and name.substr(i + 1, 1) != "[" and (i == 0 or name.substr(i - 1, 1) != "["):
+			var prev: String = name.substr(0, i)
+			var next: String = name.substr(i)
+			var checked: Dictionary = source_net_server_check_color_state(next, colors)
+			name = prev + String(checked.get("result", ""))
+		i += 1
+	var result := ""
+	var cur_char := 0
+	while cur_char < name.length() and result.to_utf8_buffer().size() < max_name_length:
+		result += name.substr(cur_char, 1)
+		cur_char += 1
+	return {"result": result}
+
+# NetServer.checkColor(String) (NetServer.java:1169-1192):
+#     public String checkColor(String str){
+#         for(int i = 1; i < str.length(); i++){
+#             if(str.charAt(i) == ']'){
+#                 String color = str.substring(1, i);
+#                 if(Colors.get(color.toUpperCase()) != null || Colors.get(color.toLowerCase()) != null){
+#                     Color result = (Colors.get(color.toLowerCase()) == null ? Colors.get(color.toUpperCase()) : Colors.get(color.toLowerCase()));
+#                     if(result.a < 1f){
+#                         return str.substring(i + 1);
+#                     }
+#                 }else{
+#                     try{
+#                         Color result = Color.valueOf(color);
+#                         if(result.a < 1f){
+#                             return str.substring(i + 1);
+#                         }
+#                     }catch(Exception e){
+#                         return str;
+#                     }
+#                 }
+#             }
+#         }
+#         return str;
+#     }
+# The frame supplies the arc Colors name -> alpha map
+# (colors) already read; only the looked-up color's alpha
+# is ever read, so the map carries alpha floats. A named
+# color is looked up lowercase first, then uppercase; a
+# found color strips the tag only when its alpha is below
+# 1, otherwise the scan continues. An unknown name falls
+# back to Color.valueOf hex parsing: a too-short hex
+# throws in Java and returns the input unchanged, a
+# parsed hex strips only when its alpha is below 1.
+static func source_net_server_check_color_state(str: String, colors: Dictionary) -> Dictionary:
+	var i := 1
+	while i < str.length():
+		if str.substr(i, 1) == "]":
+			var color: String = str.substr(1, i - 1)
+			var lower_alpha: Variant = colors.get(color.to_lower(), null)
+			var upper_alpha: Variant = colors.get(color.to_upper(), null)
+			if lower_alpha != null or upper_alpha != null:
+				var alpha: float = lower_alpha if lower_alpha != null else upper_alpha
+				if alpha < 1.0:
+					return {"result": str.substr(i + 1)}
+			else:
+				var parsed_alpha: Variant = _net_server_color_value_of_alpha(color)
+				if parsed_alpha == null:
+					return {"result": str}
+				if parsed_alpha < 1.0:
+					return {"result": str.substr(i + 1)}
+		i += 1
+	return {"result": str}
+
 # Net connection / BeControl / ServerGroup
 # reads (N2630, batch C8-30 SLOT-A12 -- Tier
 # A), appended after the NetClient + NetServer
@@ -423,3 +555,103 @@ static func source_steam_admin_is_admin_state(id: String, admins: Array) -> Dict
 # the four N2655 bundled methods (NetworkIO.java:223).
 static func source_network_io_read_string_state(length: int, bytes: PackedByteArray) -> Dictionary:
 	return {"string": bytes.get_string_from_utf8()}
+
+# CrashHandler.getModCause(Throwable) (N2661, CrashHandler.java:120-137):
+#     public static @Nullable LoadedMod getModCause(Throwable e){
+#         if(Vars.mods == null) return null;
+#         try{
+#             for(var element : e.getStackTrace()){
+#                 String name = element.getClassName();
+#                 if(!name.matches("(mindustry|arc|java|javax|sun|jdk)\\..*")){
+#                     for(var mod : mods.list()){
+#                         if(mod.meta.main != null && getMatches(mod.meta.main, name) > 0){
+#                             return mod;
+#                         }else if(element.getFileName() != null && element.getFileName().endsWith(".js") && element.getFileName().startsWith(mod.name + "/")){
+#                             return mod;
+#                         }
+#                     }
+#                 }
+#             }
+#         }catch(Throwable ignored){}
+#         return null;
+#     }
+# Frame: the frame supplies mods_present (Vars.mods != null),
+# the precomputed stack-trace entries (each {"class_name",
+# "file_name"}) and the mod list in mods.list() order (each
+# {"name", "main"}). GD returns the matching mod NAME, not a
+# LoadedMod object. The system-class regex is a full match, so
+# GD checks begins_with on each prefix with its trailing dot.
+# The .js leg is an else-if on the main-match leg, so it runs
+# whenever the main leg did not return -- GD mirrors the
+# if/elif shape exactly. The try/catch(Throwable ignored){}
+# is not modeled: no frame operation throws. First of the two
+# CrashHandler methods in this slice (CrashHandler.java:120),
+# after the NetworkIO function at the end of the file.
+# LIVE CONSEQUENCE: DORMANT live today.
+# getModCause() is only called from the crash path
+# (CrashHandler.handle, unported) -- no caller reads the new
+# function today -> live behavior does NOT change.
+# No gameplay change: one pure function + register +
+# test + proof only. NO driver tick call site.
+static func source_crash_handler_get_mod_cause_state(mods_present: bool, stack_trace: Array, mods: Array) -> Dictionary:
+	if not mods_present:
+		return {"mod": null}
+	for element in stack_trace:
+		var entry: Dictionary = element if element is Dictionary else {}
+		var element_class_name: String = str(entry.get("class_name", ""))
+		if not _crash_handler_is_system_class(element_class_name):
+			for mod in mods:
+				var mod_entry: Dictionary = mod if mod is Dictionary else {}
+				var main: Variant = mod_entry.get("main", null)
+				var file_name: Variant = entry.get("file_name", null)
+				if main != null and source_crash_handler_get_matches_state(str(main), element_class_name).get("matches", 0) > 0:
+					return {"mod": mod_entry.get("name", null)}
+				elif file_name != null and str(file_name).ends_with(".js") and str(file_name).begins_with(str(mod_entry.get("name", "")) + "/"):
+					return {"mod": mod_entry.get("name", null)}
+	return {"mod": null}
+
+# CrashHandler.getMatches(String, String) (N2661, CrashHandler.java:139-151):
+#     private static int getMatches(String name1, String name2){
+#         String[] arr1 = name1.split("\\."), arr2 = name2.split("\\.");
+#         int matches = 0;
+#         for(int i = 0; i < Math.min(arr1.length, arr2.length); i++){
+#             if(!arr1[i].equals(arr2[i])){
+#                 return i;
+#             }else if(!arr1[i].matches("net|org|com|io")){
+#                 matches ++;
+#             }
+#         }
+#         return matches;
+#     }
+# Frame: the two dotted names arrive precomputed. Java
+# String.split drops trailing empty segments, but a trailing
+# dot never changes the result (the loop bound is the shorter
+# length and the empty segment only sits at or past it), so GD
+# splits plainly -- except the both-empty pair, where Java's
+# split is [""] (length 1) and scores 1 while a plain GD split
+# scores 0: GD pins the Java result directly.
+# `String.matches("net|org|com|io")` is a FULL match, so GD
+# checks segment equality against the four words. Second of
+# the two CrashHandler methods (CrashHandler.java:139), after
+# getModCause in Java order.
+# LIVE CONSEQUENCE: DORMANT live today.
+# getMatches() is only called from getModCause (same slice) --
+# no other caller reads the new function today -> live behavior
+# does NOT change. No gameplay change: one pure function +
+# register + test + proof only. NO driver tick call site.
+static func source_crash_handler_get_matches_state(name1: String, name2: String) -> Dictionary:
+	if name1.is_empty() and name2.is_empty():
+		return {"matches": 1}
+	var arr1: PackedStringArray = name1.split(".")
+	var arr2: PackedStringArray = name2.split(".")
+	var matches: int = 0
+	var limit: int = mini(arr1.size(), arr2.size())
+	for i in limit:
+		if arr1[i] != arr2[i]:
+			return {"matches": i}
+		elif arr1[i] != "net" and arr1[i] != "org" and arr1[i] != "com" and arr1[i] != "io":
+			matches += 1
+	return {"matches": matches}
+
+static func _crash_handler_is_system_class(element_class_name: String) -> bool:
+	return element_class_name.begins_with("mindustry.") or element_class_name.begins_with("arc.") or element_class_name.begins_with("java.") or element_class_name.begins_with("javax.") or element_class_name.begins_with("sun.") or element_class_name.begins_with("jdk.")
