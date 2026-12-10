@@ -109010,6 +109010,126 @@
       ],
       "runtime_proof": "/root/C08MapObjectiveMarkersProof",
       "rule": "Source-backed MapObjectives.MapObjective.markers(ObjectiveMarker...) state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_research_objective_validate_state": {
+      "status": "active",
+      "source_slice": "N2681",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ResearchObjective.validate()",
+      "params": [
+        {
+          "name": "content",
+          "type": "Variant",
+          "schema": "source_research_objective_validate_input.content"
+        },
+        {
+          "name": "copper",
+          "type": "Variant",
+          "schema": "source_research_objective_validate_input.copper"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content"
+      ],
+      "tests": [
+        "test_c08_research_objective_validate_registration",
+        "test_all_c08_research_objective_validate_input_evidence_is_exact",
+        "test_research_objective_validate_state",
+        "test_reference_graph_and_actual_c08_research_objective_validate"
+      ],
+      "runtime_proof": "/root/C08ResearchObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.validate() state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_produce_objective_validate_state": {
+      "status": "active",
+      "source_slice": "N2681",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ProduceObjective.validate()",
+      "params": [
+        {
+          "name": "content",
+          "type": "Variant",
+          "schema": "source_produce_objective_validate_input.content"
+        },
+        {
+          "name": "copper",
+          "type": "Variant",
+          "schema": "source_produce_objective_validate_input.copper"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content"
+      ],
+      "tests": [
+        "test_c08_produce_objective_validate_registration",
+        "test_all_c08_produce_objective_validate_input_evidence_is_exact",
+        "test_produce_objective_validate_state",
+        "test_reference_graph_and_actual_c08_produce_objective_validate"
+      ],
+      "runtime_proof": "/root/C08ProduceObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.validate() state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_item_objective_validate_state": {
+      "status": "active",
+      "source_slice": "N2681",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ItemObjective.validate()",
+      "params": [
+        {
+          "name": "item",
+          "type": "Variant",
+          "schema": "source_item_objective_validate_input.item"
+        },
+        {
+          "name": "copper",
+          "type": "Variant",
+          "schema": "source_item_objective_validate_input.copper"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "item"
+      ],
+      "tests": [
+        "test_c08_item_objective_validate_registration",
+        "test_all_c08_item_objective_validate_input_evidence_is_exact",
+        "test_item_objective_validate_state",
+        "test_reference_graph_and_actual_c08_item_objective_validate"
+      ],
+      "runtime_proof": "/root/C08ItemObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.validate() state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_core_item_objective_validate_state": {
+      "status": "active",
+      "source_slice": "N2681",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.CoreItemObjective.validate()",
+      "params": [
+        {
+          "name": "item",
+          "type": "Variant",
+          "schema": "source_core_item_objective_validate_input.item"
+        },
+        {
+          "name": "copper",
+          "type": "Variant",
+          "schema": "source_core_item_objective_validate_input.copper"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "item"
+      ],
+      "tests": [
+        "test_c08_core_item_objective_validate_registration",
+        "test_all_c08_core_item_objective_validate_input_evidence_is_exact",
+        "test_core_item_objective_validate_state",
+        "test_reference_graph_and_actual_c08_core_item_objective_validate"
+      ],
+      "runtime_proof": "/root/C08CoreItemObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.validate() state from MapObjectives.java."
     }
   },
   "policy": {

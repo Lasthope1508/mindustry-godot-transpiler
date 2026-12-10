@@ -570,6 +570,46 @@ static func source_map_objectives_destroy_core_objective_text_state(formatted_te
 	return {"text": formatted_text}
 
 
+# Objective validate null-guards (N2681, batch C8-41,
+# C8-32 SLOT-B11 -- Tier B). Four validate() overrides
+# of MapObjectives subclasses (MapObjectives.java:317-415)
+# defaulting a null field to Items.copper after reading.
+# Java mutates the field in place and returns void; GD
+# returns the validated field in a single-key envelope.
+# The empty base MapObjective.validate() is not ported.
+
+# MapObjectives.ResearchObjective.validate() (MapObjectives.java:317-319):
+#     public void validate(){
+#         if(content == null) content = Items.copper;
+# Frame: content is the nullable descriptor; copper is the frame default.
+static func source_map_objectives_research_objective_validate_state(content: Variant, copper: Variant) -> Dictionary:
+	return {"content": copper if content == null else content}
+
+
+# MapObjectives.ProduceObjective.validate() (MapObjectives.java:348-350):
+#     public void validate(){
+#         if(content == null) content = Items.copper;
+# Frame: content is the nullable descriptor; copper is the frame default.
+static func source_map_objectives_produce_objective_validate_state(content: Variant, copper: Variant) -> Dictionary:
+	return {"content": copper if content == null else content}
+
+
+# MapObjectives.ItemObjective.validate() (MapObjectives.java:381-383):
+#     public void validate(){
+#         if(item == null) item = Items.copper;
+# Frame: item is the nullable descriptor; copper is the frame default.
+static func source_map_objectives_item_objective_validate_state(item: Variant, copper: Variant) -> Dictionary:
+	return {"item": copper if item == null else item}
+
+
+# MapObjectives.CoreItemObjective.validate() (MapObjectives.java:414-416):
+#     public void validate(){
+#         if(item == null) item = Items.copper;
+# Frame: item is the nullable descriptor; copper is the frame default.
+static func source_map_objectives_core_item_objective_validate_state(item: Variant, copper: Variant) -> Dictionary:
+	return {"item": copper if item == null else item}
+
+
 # MapObjectives.ObjectiveMarker.typeName() (MapObjectives.java:773-776):
 #     public String typeName(){
 #         String className = getClass().getSimpleName().replace("Marker", "");

@@ -136914,6 +136914,72 @@
         "The varargs array is assigned by reference, not copied -- the proof pins aliasing (mutating the input Array after the call is visible in the result), order, duplicates, and the empty-markers case.",
         "The other five methods of the N2680 bundle (MapObjectives.MapObjective.child(MapObjective); MapObjectives.MapObjective.parent(MapObjective); MapObjectives.MapObjective.details(String); MapObjectives.MapObjective.flagsAdded(String...); MapObjectives.MapObjective.flagsRemoved(String...)) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY MapObjectives.MapObjective.markers(ObjectiveMarker...)."
       ]
+    },
+    "N2681": {
+      "status": "done",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_class": "mindustry.game.MapObjectives",
+      "java_method": "MapObjectives.ResearchObjective.validate(); MapObjectives.ProduceObjective.validate(); MapObjectives.ItemObjective.validate(); MapObjectives.CoreItemObjective.validate()",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_research_objective_validate_state; SourceMapObjectivesState.source_map_objectives_produce_objective_validate_state; SourceMapObjectivesState.source_map_objectives_item_objective_validate_state; SourceMapObjectivesState.source_map_objectives_core_item_objective_validate_state",
+      "exact_exprs": [
+        "        public void validate(){",
+        "            if(content == null) content = Items.copper;",
+        "    public static class ResearchObjective extends MapObjective{",
+        "    public static class ProduceObjective extends MapObjective{",
+        "            if(item == null) item = Items.copper;",
+        "    public static class ItemObjective extends MapObjective{",
+        "    public static class CoreItemObjective extends MapObjective{"
+      ],
+      "source_symbols": [
+        "source_research_objective_validate_input.content",
+        "source_research_objective_validate_input.copper",
+        "source_research_objective_validate_result.content",
+        "source_produce_objective_validate_input.content",
+        "source_produce_objective_validate_input.copper",
+        "source_produce_objective_validate_result.content",
+        "source_item_objective_validate_input.item",
+        "source_item_objective_validate_input.copper",
+        "source_item_objective_validate_result.item",
+        "source_core_item_objective_validate_input.item",
+        "source_core_item_objective_validate_input.copper",
+        "source_core_item_objective_validate_result.item"
+      ],
+      "tests": [
+        "test_c08_research_objective_validate_registration",
+        "test_all_c08_research_objective_validate_input_evidence_is_exact",
+        "test_research_objective_validate_state",
+        "test_reference_graph_and_actual_c08_research_objective_validate",
+        "test_c08_produce_objective_validate_registration",
+        "test_all_c08_produce_objective_validate_input_evidence_is_exact",
+        "test_produce_objective_validate_state",
+        "test_reference_graph_and_actual_c08_produce_objective_validate",
+        "test_c08_item_objective_validate_registration",
+        "test_all_c08_item_objective_validate_input_evidence_is_exact",
+        "test_item_objective_validate_state",
+        "test_reference_graph_and_actual_c08_item_objective_validate",
+        "test_c08_core_item_objective_validate_registration",
+        "test_all_c08_core_item_objective_validate_input_evidence_is_exact",
+        "test_core_item_objective_validate_state",
+        "test_reference_graph_and_actual_c08_core_item_objective_validate"
+      ],
+      "runtime_proof": "/root/C08ResearchObjectiveValidateProof; /root/C08ProduceObjectiveValidateProof; /root/C08ItemObjectiveValidateProof; /root/C08CoreItemObjectiveValidateProof",
+      "deferred_exprs": [
+        "MapObjectives.ResearchObjective.validate() Windows Godot proof -- debt in GOAL.md section 5: the N2681 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "MapObjectives.ResearchObjective.validate() is CLEAN, verified at HEAD 85f0ab63: java_method `MapObjectives.ResearchObjective.validate()` is 0-hit in the ledger (both the full inner-class form and the short ResearchObjective form) and the distinctive body line is 0-hit in ledger exact_exprs, so the decl+body pair is clean. The generic decl is shared with the base class and sibling subclasses -- decl-share only, not a twin. The registry has 0 `source_research_objective_validate` symbols before this slice. No twin-register needed.",
+        "Frame (C8-32 SLOT-B11): content is the precomputed content descriptor (nullable) and copper is the Items.copper descriptor handed in by the frame. Java mutates the field in place and returns void; GD returns the validated content in a single-key envelope. Only null defaults to copper; any non-null descriptor is kept.",
+        "The empty base MapObjective.validate() (MapObjectives.java:291-293) is NOT ported -- it is not a slot. The other three methods of the N2681 bundle (MapObjectives.ProduceObjective.validate(); MapObjectives.ItemObjective.validate(); MapObjectives.CoreItemObjective.validate()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY MapObjectives.ResearchObjective.validate().",
+        "CANONICAL-ONLY bundle (java_source game/MapObjectives.java, no /type/): no mirror contract is created in the type JSONs for N2681.",
+        "MapObjectives.ProduceObjective.validate() Windows Godot proof -- debt in GOAL.md section 5: the N2681 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "MapObjectives.ProduceObjective.validate() is CLEAN, verified at HEAD 85f0ab63: java_method `MapObjectives.ProduceObjective.validate()` is 0-hit in the ledger (both the full inner-class form and the short ProduceObjective form) and the distinctive body line is 0-hit in ledger exact_exprs, so the decl+body pair is clean. The generic decl is shared with the base class and sibling subclasses -- decl-share only, not a twin. The registry has 0 `source_produce_objective_validate` symbols before this slice. No twin-register needed.",
+        "The empty base MapObjective.validate() (MapObjectives.java:291-293) is NOT ported -- it is not a slot. The other three methods of the N2681 bundle (MapObjectives.ResearchObjective.validate(); MapObjectives.ItemObjective.validate(); MapObjectives.CoreItemObjective.validate()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY MapObjectives.ProduceObjective.validate().",
+        "MapObjectives.ItemObjective.validate() Windows Godot proof -- debt in GOAL.md section 5: the N2681 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "MapObjectives.ItemObjective.validate() is CLEAN, verified at HEAD 85f0ab63: java_method `MapObjectives.ItemObjective.validate()` is 0-hit in the ledger (both the full inner-class form and the short ItemObjective form) and the distinctive body line is 0-hit in ledger exact_exprs, so the decl+body pair is clean. The generic decl is shared with the base class and sibling subclasses -- decl-share only, not a twin. The registry has 0 `source_item_objective_validate` symbols before this slice. No twin-register needed.",
+        "Frame (C8-32 SLOT-B11): item is the precomputed item descriptor (nullable) and copper is the Items.copper descriptor handed in by the frame. Java mutates the field in place and returns void; GD returns the validated item in a single-key envelope. Only null defaults to copper; any non-null descriptor is kept.",
+        "The empty base MapObjective.validate() (MapObjectives.java:291-293) is NOT ported -- it is not a slot. The other three methods of the N2681 bundle (MapObjectives.ResearchObjective.validate(); MapObjectives.ProduceObjective.validate(); MapObjectives.CoreItemObjective.validate()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY MapObjectives.ItemObjective.validate().",
+        "MapObjectives.CoreItemObjective.validate() Windows Godot proof -- debt in GOAL.md section 5: the N2681 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "MapObjectives.CoreItemObjective.validate() is CLEAN, verified at HEAD 85f0ab63: java_method `MapObjectives.CoreItemObjective.validate()` is 0-hit in the ledger (both the full inner-class form and the short CoreItemObjective form) and the distinctive body line is 0-hit in ledger exact_exprs, so the decl+body pair is clean. The generic decl is shared with the base class and sibling subclasses -- decl-share only, not a twin. The registry has 0 `source_core_item_objective_validate` symbols before this slice. No twin-register needed.",
+        "The empty base MapObjective.validate() (MapObjectives.java:291-293) is NOT ported -- it is not a slot. The other three methods of the N2681 bundle (MapObjectives.ResearchObjective.validate(); MapObjectives.ProduceObjective.validate(); MapObjectives.ItemObjective.validate()) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY MapObjectives.CoreItemObjective.validate()."
+      ]
     }
   },
   "version": 1

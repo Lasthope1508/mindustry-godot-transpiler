@@ -230538,6 +230538,198 @@
         "test_reference_graph_and_actual_c08_map_objective_markers"
       ],
       "runtime_proof": "/root/C08MapObjectiveMarkersProof"
+    },
+    "source_research_objective_validate_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_research_objective_validate_state",
+      "godot_symbol": "source_research_objective_validate_input.content",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ResearchObjective.validate()",
+      "java_expr": "        public @Researchable UnlockableContent content = Items.copper;",
+      "rule": "The content field before validation (MapObjectives.java:298, 318): the precomputed UnlockableContent descriptor, or null after reading.",
+      "tests": [
+        "test_c08_research_objective_validate_registration",
+        "test_all_c08_research_objective_validate_input_evidence_is_exact",
+        "test_research_objective_validate_state",
+        "test_reference_graph_and_actual_c08_research_objective_validate"
+      ],
+      "runtime_proof": "/root/C08ResearchObjectiveValidateProof"
+    },
+    "source_research_objective_validate_input.copper": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_research_objective_validate_state",
+      "godot_symbol": "source_research_objective_validate_input.copper",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ResearchObjective.validate()",
+      "java_expr": "            if(content == null) content = Items.copper;",
+      "rule": "The Items.copper descriptor (MapObjectives.java:318), handed in by the frame as the null default.",
+      "tests": [
+        "test_c08_research_objective_validate_registration",
+        "test_all_c08_research_objective_validate_input_evidence_is_exact",
+        "test_research_objective_validate_state",
+        "test_reference_graph_and_actual_c08_research_objective_validate"
+      ],
+      "runtime_proof": "/root/C08ResearchObjectiveValidateProof"
+    },
+    "source_research_objective_validate_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_research_objective_validate_state",
+      "godot_symbol": "source_research_objective_validate_result.content",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ResearchObjective.validate()",
+      "java_expr": "            if(content == null) content = Items.copper;",
+      "rule": "The content field after validation (MapObjectives.java:318): copper when it was null, otherwise the descriptor kept as-is.",
+      "tests": [
+        "test_c08_research_objective_validate_registration",
+        "test_all_c08_research_objective_validate_input_evidence_is_exact",
+        "test_research_objective_validate_state",
+        "test_reference_graph_and_actual_c08_research_objective_validate"
+      ],
+      "runtime_proof": "/root/C08ResearchObjectiveValidateProof"
+    },
+    "source_produce_objective_validate_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_validate_state",
+      "godot_symbol": "source_produce_objective_validate_input.content",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ProduceObjective.validate()",
+      "java_expr": "        public @Researchable UnlockableContent content = Items.copper;",
+      "rule": "The content field before validation (MapObjectives.java:329, 349): the precomputed UnlockableContent descriptor, or null after reading.",
+      "tests": [
+        "test_c08_produce_objective_validate_registration",
+        "test_all_c08_produce_objective_validate_input_evidence_is_exact",
+        "test_produce_objective_validate_state",
+        "test_reference_graph_and_actual_c08_produce_objective_validate"
+      ],
+      "runtime_proof": "/root/C08ProduceObjectiveValidateProof"
+    },
+    "source_produce_objective_validate_input.copper": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_validate_state",
+      "godot_symbol": "source_produce_objective_validate_input.copper",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ProduceObjective.validate()",
+      "java_expr": "            if(content == null) content = Items.copper;",
+      "rule": "The Items.copper descriptor (MapObjectives.java:349), handed in by the frame as the null default.",
+      "tests": [
+        "test_c08_produce_objective_validate_registration",
+        "test_all_c08_produce_objective_validate_input_evidence_is_exact",
+        "test_produce_objective_validate_state",
+        "test_reference_graph_and_actual_c08_produce_objective_validate"
+      ],
+      "runtime_proof": "/root/C08ProduceObjectiveValidateProof"
+    },
+    "source_produce_objective_validate_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_validate_state",
+      "godot_symbol": "source_produce_objective_validate_result.content",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ProduceObjective.validate()",
+      "java_expr": "            if(content == null) content = Items.copper;",
+      "rule": "The content field after validation (MapObjectives.java:349): copper when it was null, otherwise the descriptor kept as-is.",
+      "tests": [
+        "test_c08_produce_objective_validate_registration",
+        "test_all_c08_produce_objective_validate_input_evidence_is_exact",
+        "test_produce_objective_validate_state",
+        "test_reference_graph_and_actual_c08_produce_objective_validate"
+      ],
+      "runtime_proof": "/root/C08ProduceObjectiveValidateProof"
+    },
+    "source_item_objective_validate_input.item": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_item_objective_validate_state",
+      "godot_symbol": "source_item_objective_validate_input.item",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ItemObjective.validate()",
+      "java_expr": "        public Item item = Items.copper;",
+      "rule": "The item field before validation (MapObjectives.java:360, 382): the precomputed Item descriptor, or null after reading.",
+      "tests": [
+        "test_c08_item_objective_validate_registration",
+        "test_all_c08_item_objective_validate_input_evidence_is_exact",
+        "test_item_objective_validate_state",
+        "test_reference_graph_and_actual_c08_item_objective_validate"
+      ],
+      "runtime_proof": "/root/C08ItemObjectiveValidateProof"
+    },
+    "source_item_objective_validate_input.copper": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_item_objective_validate_state",
+      "godot_symbol": "source_item_objective_validate_input.copper",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ItemObjective.validate()",
+      "java_expr": "            if(item == null) item = Items.copper;",
+      "rule": "The Items.copper descriptor (MapObjectives.java:382), handed in by the frame as the null default.",
+      "tests": [
+        "test_c08_item_objective_validate_registration",
+        "test_all_c08_item_objective_validate_input_evidence_is_exact",
+        "test_item_objective_validate_state",
+        "test_reference_graph_and_actual_c08_item_objective_validate"
+      ],
+      "runtime_proof": "/root/C08ItemObjectiveValidateProof"
+    },
+    "source_item_objective_validate_result.item": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_item_objective_validate_state",
+      "godot_symbol": "source_item_objective_validate_result.item",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ItemObjective.validate()",
+      "java_expr": "            if(item == null) item = Items.copper;",
+      "rule": "The item field after validation (MapObjectives.java:382): copper when it was null, otherwise the descriptor kept as-is.",
+      "tests": [
+        "test_c08_item_objective_validate_registration",
+        "test_all_c08_item_objective_validate_input_evidence_is_exact",
+        "test_item_objective_validate_state",
+        "test_reference_graph_and_actual_c08_item_objective_validate"
+      ],
+      "runtime_proof": "/root/C08ItemObjectiveValidateProof"
+    },
+    "source_core_item_objective_validate_input.item": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_validate_state",
+      "godot_symbol": "source_core_item_objective_validate_input.item",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.CoreItemObjective.validate()",
+      "java_expr": "        public Item item = Items.copper;",
+      "rule": "The item field before validation (MapObjectives.java:393, 415): the precomputed Item descriptor, or null after reading.",
+      "tests": [
+        "test_c08_core_item_objective_validate_registration",
+        "test_all_c08_core_item_objective_validate_input_evidence_is_exact",
+        "test_core_item_objective_validate_state",
+        "test_reference_graph_and_actual_c08_core_item_objective_validate"
+      ],
+      "runtime_proof": "/root/C08CoreItemObjectiveValidateProof"
+    },
+    "source_core_item_objective_validate_input.copper": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_validate_state",
+      "godot_symbol": "source_core_item_objective_validate_input.copper",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.CoreItemObjective.validate()",
+      "java_expr": "            if(item == null) item = Items.copper;",
+      "rule": "The Items.copper descriptor (MapObjectives.java:415), handed in by the frame as the null default.",
+      "tests": [
+        "test_c08_core_item_objective_validate_registration",
+        "test_all_c08_core_item_objective_validate_input_evidence_is_exact",
+        "test_core_item_objective_validate_state",
+        "test_reference_graph_and_actual_c08_core_item_objective_validate"
+      ],
+      "runtime_proof": "/root/C08CoreItemObjectiveValidateProof"
+    },
+    "source_core_item_objective_validate_result.item": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_validate_state",
+      "godot_symbol": "source_core_item_objective_validate_result.item",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.CoreItemObjective.validate()",
+      "java_expr": "            if(item == null) item = Items.copper;",
+      "rule": "The item field after validation (MapObjectives.java:415): copper when it was null, otherwise the descriptor kept as-is.",
+      "tests": [
+        "test_c08_core_item_objective_validate_registration",
+        "test_all_c08_core_item_objective_validate_input_evidence_is_exact",
+        "test_core_item_objective_validate_state",
+        "test_reference_graph_and_actual_c08_core_item_objective_validate"
+      ],
+      "runtime_proof": "/root/C08CoreItemObjectiveValidateProof"
     }
   },
   "version": 1

@@ -300934,6 +300934,198 @@
       },
       "runtime_proof": "/root/C08MapObjectiveMarkersProof",
       "rule": "Source-backed MapObjectives.MapObjective.markers(ObjectiveMarker...) state from MapObjectives.java."
+    },
+    "source_research_objective_validate_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_research_objective_validate_state",
+      "source_slice": "N2681",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public @Researchable UnlockableContent content = Items.copper;",
+          "rule": "The content field before validation (MapObjectives.java:298, 318): the precomputed UnlockableContent descriptor, or null after reading.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_research_objective_validate_state"
+          ]
+        },
+        "copper": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(content == null) content = Items.copper;",
+          "rule": "The Items.copper descriptor (MapObjectives.java:318), handed in by the frame as the null default.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_research_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ResearchObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.validate() state from MapObjectives.java."
+    },
+    "source_research_objective_validate_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_research_objective_validate_state",
+      "source_slice": "N2681",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(content == null) content = Items.copper;",
+          "rule": "The content field after validation (MapObjectives.java:318): copper when it was null, otherwise the descriptor kept as-is.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_research_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ResearchObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.ResearchObjective.validate() state from MapObjectives.java."
+    },
+    "source_produce_objective_validate_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_validate_state",
+      "source_slice": "N2681",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public @Researchable UnlockableContent content = Items.copper;",
+          "rule": "The content field before validation (MapObjectives.java:329, 349): the precomputed UnlockableContent descriptor, or null after reading.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_produce_objective_validate_state"
+          ]
+        },
+        "copper": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(content == null) content = Items.copper;",
+          "rule": "The Items.copper descriptor (MapObjectives.java:349), handed in by the frame as the null default.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_produce_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ProduceObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.validate() state from MapObjectives.java."
+    },
+    "source_produce_objective_validate_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_produce_objective_validate_state",
+      "source_slice": "N2681",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(content == null) content = Items.copper;",
+          "rule": "The content field after validation (MapObjectives.java:349): copper when it was null, otherwise the descriptor kept as-is.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_produce_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ProduceObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.ProduceObjective.validate() state from MapObjectives.java."
+    },
+    "source_item_objective_validate_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_item_objective_validate_state",
+      "source_slice": "N2681",
+      "keys": {
+        "item": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public Item item = Items.copper;",
+          "rule": "The item field before validation (MapObjectives.java:360, 382): the precomputed Item descriptor, or null after reading.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_validate_state"
+          ]
+        },
+        "copper": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(item == null) item = Items.copper;",
+          "rule": "The Items.copper descriptor (MapObjectives.java:382), handed in by the frame as the null default.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.validate() state from MapObjectives.java."
+    },
+    "source_item_objective_validate_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_item_objective_validate_state",
+      "source_slice": "N2681",
+      "keys": {
+        "item": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(item == null) item = Items.copper;",
+          "rule": "The item field after validation (MapObjectives.java:382): copper when it was null, otherwise the descriptor kept as-is.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_item_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.ItemObjective.validate() state from MapObjectives.java."
+    },
+    "source_core_item_objective_validate_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_validate_state",
+      "source_slice": "N2681",
+      "keys": {
+        "item": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public Item item = Items.copper;",
+          "rule": "The item field before validation (MapObjectives.java:393, 415): the precomputed Item descriptor, or null after reading.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_validate_state"
+          ]
+        },
+        "copper": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(item == null) item = Items.copper;",
+          "rule": "The Items.copper descriptor (MapObjectives.java:415), handed in by the frame as the null default.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreItemObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.validate() state from MapObjectives.java."
+    },
+    "source_core_item_objective_validate_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_core_item_objective_validate_state",
+      "source_slice": "N2681",
+      "keys": {
+        "item": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(item == null) item = Items.copper;",
+          "rule": "The item field after validation (MapObjectives.java:415): copper when it was null, otherwise the descriptor kept as-is.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_core_item_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreItemObjectiveValidateProof",
+      "rule": "Source-backed MapObjectives.CoreItemObjective.validate() state from MapObjectives.java."
     }
   },
   "version": 1
