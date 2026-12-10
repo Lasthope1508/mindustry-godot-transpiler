@@ -223642,6 +223642,150 @@
         "test_reference_graph_and_actual_c08_data_asset_cache_encode_hash"
       ],
       "runtime_proof": "/root/C08DataAssetCacheEncodeHashProof"
+    },
+    "source_mods_resolve_dependencies_state_input.metas": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_resolve_dependencies_state",
+      "godot_symbol": "source_mods_resolve_dependencies_state_input.metas",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.resolveDependencies(Seq)",
+      "java_expr": "    public OrderedMap<String, ModState> resolveDependencies(Seq<ModMeta> metas){",
+      "rule": "The mod metas to order (Mods.java:1059), precomputed as an Array of {internal_name, dependencies, soft_dependencies} dicts (ModMeta.java fields).",
+      "tests": [
+        "test_c08_mods_resolve_dependencies_registration",
+        "test_all_c08_mods_resolve_dependencies_input_evidence_is_exact",
+        "test_mods_resolve_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_resolve_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsResolveDependenciesProof"
+    },
+    "source_mods_resolve_dependencies_state_input.keys": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_resolve_dependencies_state",
+      "godot_symbol": "source_mods_resolve_dependencies_state_input.keys",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.resolveDependencies(Seq)",
+      "java_expr": "        for(var key : context.dependencies.keys()){",
+      "rule": "The top-level iteration order (Mods.java:1073), precomputed as an Array of internal names in Java context.dependencies.keys() order (arc ObjectMap hash order).",
+      "tests": [
+        "test_c08_mods_resolve_dependencies_registration",
+        "test_all_c08_mods_resolve_dependencies_input_evidence_is_exact",
+        "test_mods_resolve_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_resolve_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsResolveDependenciesProof"
+    },
+    "source_mods_resolve_dependencies_state_input.settings_enabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_resolve_dependencies_state",
+      "godot_symbol": "source_mods_resolve_dependencies_state_input.settings_enabled",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.resolveDependencies(Seq)",
+      "java_expr": "                if(((!context.ordered.contains(dependency.name) && !resolve(dependency.name, context)) || !Core.settings.getBool(\"mod-\" + dependency.name + \"-enabled\", true)) && dependency.required){",
+      "rule": "The \"mod-<name>-enabled\" settings bools (Mods.java:1098), precomputed as a Dictionary keyed by mod name; absent names default to true. Consumed by the resolve() recursion.",
+      "tests": [
+        "test_c08_mods_resolve_dependencies_registration",
+        "test_all_c08_mods_resolve_dependencies_input_evidence_is_exact",
+        "test_mods_resolve_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_resolve_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsResolveDependenciesProof"
+    },
+    "source_mods_resolve_dependencies_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_resolve_dependencies_state",
+      "godot_symbol": "source_mods_resolve_dependencies_state_result.result",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.resolveDependencies(Seq)",
+      "java_expr": "        return result;",
+      "rule": "The ordered loading map (Mods.java:1086): context.ordered names first with ModState.enabled, then context.invalid entries in putAll order.",
+      "tests": [
+        "test_c08_mods_resolve_dependencies_registration",
+        "test_all_c08_mods_resolve_dependencies_input_evidence_is_exact",
+        "test_mods_resolve_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_resolve_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsResolveDependenciesProof"
+    },
+    "source_mods_resolve_state_input.element": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_resolve_state",
+      "godot_symbol": "source_mods_resolve_state_input.element",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.resolve(String, ModResolutionContext)",
+      "java_expr": "    private boolean resolve(String element, ModResolutionContext context){",
+      "rule": "The mod internal name to resolve (Mods.java:1089).",
+      "tests": [
+        "test_c08_mods_resolve_registration",
+        "test_all_c08_mods_resolve_input_evidence_is_exact",
+        "test_mods_resolve_state",
+        "test_reference_graph_and_actual_c08_mods_resolve"
+      ],
+      "runtime_proof": "/root/C08ModsResolveProof"
+    },
+    "source_mods_resolve_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_resolve_state",
+      "godot_symbol": "source_mods_resolve_state_input.context",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.resolve(String, ModResolutionContext)",
+      "java_expr": "        context.visited.add(element);",
+      "rule": "The ModResolutionContext (Mods.java:1090-1514), precomputed as a Dictionary {dependencies: name -> Array of {name, required}, ordered: Array, visited: Array, invalid: Dictionary name -> ModState name}.",
+      "tests": [
+        "test_c08_mods_resolve_registration",
+        "test_all_c08_mods_resolve_input_evidence_is_exact",
+        "test_mods_resolve_state",
+        "test_reference_graph_and_actual_c08_mods_resolve"
+      ],
+      "runtime_proof": "/root/C08ModsResolveProof"
+    },
+    "source_mods_resolve_state_input.settings_enabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_resolve_state",
+      "godot_symbol": "source_mods_resolve_state_input.settings_enabled",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.resolve(String, ModResolutionContext)",
+      "java_expr": "                if(((!context.ordered.contains(dependency.name) && !resolve(dependency.name, context)) || !Core.settings.getBool(\"mod-\" + dependency.name + \"-enabled\", true)) && dependency.required){",
+      "rule": "The \"mod-<name>-enabled\" settings bools (Mods.java:1098), precomputed as a Dictionary keyed by mod name; absent names default to true.",
+      "tests": [
+        "test_c08_mods_resolve_registration",
+        "test_all_c08_mods_resolve_input_evidence_is_exact",
+        "test_mods_resolve_state",
+        "test_reference_graph_and_actual_c08_mods_resolve"
+      ],
+      "runtime_proof": "/root/C08ModsResolveProof"
+    },
+    "source_mods_resolve_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_resolve_state",
+      "godot_symbol": "source_mods_resolve_state_result.result",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.resolve(String, ModResolutionContext)",
+      "java_expr": "        return true;",
+      "rule": "Whether the element resolved (Mods.java:1111) -- false when a required dependency is circular, incomplete or missing.",
+      "tests": [
+        "test_c08_mods_resolve_registration",
+        "test_all_c08_mods_resolve_input_evidence_is_exact",
+        "test_mods_resolve_state",
+        "test_reference_graph_and_actual_c08_mods_resolve"
+      ],
+      "runtime_proof": "/root/C08ModsResolveProof"
+    },
+    "source_mods_resolve_state_result.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_resolve_state",
+      "godot_symbol": "source_mods_resolve_state_result.context",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.resolve(String, ModResolutionContext)",
+      "java_expr": "        context.visited.add(element);",
+      "rule": "The mutated ModResolutionContext (Mods.java:1090): visited gained the element, ordered gained it on success, invalid gained the failure entry on failure.",
+      "tests": [
+        "test_c08_mods_resolve_registration",
+        "test_all_c08_mods_resolve_input_evidence_is_exact",
+        "test_mods_resolve_state",
+        "test_reference_graph_and_actual_c08_mods_resolve"
+      ],
+      "runtime_proof": "/root/C08ModsResolveProof"
     }
   },
   "version": 1

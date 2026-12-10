@@ -104697,6 +104697,77 @@
       ],
       "runtime_proof": "/root/C08DataAssetCacheEncodeHashProof",
       "rule": "Source-backed DataAssetCache.encodeHash(byte[]) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "SourceModsState.source_mods_resolve_dependencies_state": {
+      "status": "active",
+      "source_slice": "N2665",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.resolveDependencies(Seq)",
+      "params": [
+        {
+          "name": "metas",
+          "type": "Array",
+          "schema": "source_mods_resolve_dependencies_state_input.metas"
+        },
+        {
+          "name": "keys",
+          "type": "Array",
+          "schema": "source_mods_resolve_dependencies_state_input.keys"
+        },
+        {
+          "name": "settings_enabled",
+          "type": "Dictionary",
+          "schema": "source_mods_resolve_dependencies_state_input.settings_enabled"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result"
+      ],
+      "tests": [
+        "test_c08_mods_resolve_dependencies_registration",
+        "test_all_c08_mods_resolve_dependencies_input_evidence_is_exact",
+        "test_mods_resolve_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_resolve_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsResolveDependenciesProof",
+      "rule": "Source-backed Mods.resolveDependencies(Seq) state from core/src/mindustry/mod/Mods.java."
+    },
+    "SourceModsState.source_mods_resolve_state": {
+      "status": "active",
+      "source_slice": "N2665",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.resolve(String, ModResolutionContext)",
+      "params": [
+        {
+          "name": "element",
+          "type": "String",
+          "schema": "source_mods_resolve_state_input.element"
+        },
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_mods_resolve_state_input.context"
+        },
+        {
+          "name": "settings_enabled",
+          "type": "Dictionary",
+          "schema": "source_mods_resolve_state_input.settings_enabled"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "context"
+      ],
+      "tests": [
+        "test_c08_mods_resolve_registration",
+        "test_all_c08_mods_resolve_input_evidence_is_exact",
+        "test_mods_resolve_state",
+        "test_reference_graph_and_actual_c08_mods_resolve"
+      ],
+      "runtime_proof": "/root/C08ModsResolveProof",
+      "rule": "Source-backed Mods.resolve(String, ModResolutionContext) state from core/src/mindustry/mod/Mods.java."
     }
   },
   "policy": {

@@ -295247,6 +295247,132 @@
       },
       "runtime_proof": "/root/C08DataAssetCacheEncodeHashProof",
       "rule": "Source-backed DataAssetCache.encodeHash(byte[]) state from core/src/mindustry/mod/DataAssetCache.java."
+    },
+    "source_mods_resolve_dependencies_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_resolve_dependencies_state",
+      "source_slice": "N2665",
+      "keys": {
+        "metas": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public OrderedMap<String, ModState> resolveDependencies(Seq<ModMeta> metas){",
+          "rule": "The mod metas to order (Mods.java:1059), precomputed as an Array of {internal_name, dependencies, soft_dependencies} dicts (ModMeta.java fields).",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_dependencies_state"
+          ]
+        },
+        "keys": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        for(var key : context.dependencies.keys()){",
+          "rule": "The top-level iteration order (Mods.java:1073), precomputed as an Array of internal names in Java context.dependencies.keys() order (arc ObjectMap hash order).",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_dependencies_state"
+          ]
+        },
+        "settings_enabled": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                if(((!context.ordered.contains(dependency.name) && !resolve(dependency.name, context)) || !Core.settings.getBool(\"mod-\" + dependency.name + \"-enabled\", true)) && dependency.required){",
+          "rule": "The \"mod-<name>-enabled\" settings bools (Mods.java:1098), precomputed as a Dictionary keyed by mod name; absent names default to true. Consumed by the resolve() recursion.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsResolveDependenciesProof",
+      "rule": "Source-backed Mods.resolveDependencies(Seq) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_mods_resolve_dependencies_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_resolve_dependencies_state",
+      "source_slice": "N2665",
+      "keys": {
+        "result": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return result;",
+          "rule": "The ordered loading map (Mods.java:1086): context.ordered names first with ModState.enabled, then context.invalid entries in putAll order.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsResolveDependenciesProof",
+      "rule": "Source-backed Mods.resolveDependencies(Seq) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_mods_resolve_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_resolve_state",
+      "source_slice": "N2665",
+      "keys": {
+        "element": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    private boolean resolve(String element, ModResolutionContext context){",
+          "rule": "The mod internal name to resolve (Mods.java:1089).",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_state"
+          ]
+        },
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        context.visited.add(element);",
+          "rule": "The ModResolutionContext (Mods.java:1090-1514), precomputed as a Dictionary {dependencies: name -> Array of {name, required}, ordered: Array, visited: Array, invalid: Dictionary name -> ModState name}.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_state"
+          ]
+        },
+        "settings_enabled": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                if(((!context.ordered.contains(dependency.name) && !resolve(dependency.name, context)) || !Core.settings.getBool(\"mod-\" + dependency.name + \"-enabled\", true)) && dependency.required){",
+          "rule": "The \"mod-<name>-enabled\" settings bools (Mods.java:1098), precomputed as a Dictionary keyed by mod name; absent names default to true.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsResolveProof",
+      "rule": "Source-backed Mods.resolve(String, ModResolutionContext) state from core/src/mindustry/mod/Mods.java."
+    },
+    "source_mods_resolve_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_resolve_state",
+      "source_slice": "N2665",
+      "keys": {
+        "result": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return true;",
+          "rule": "Whether the element resolved (Mods.java:1111) -- false when a required dependency is circular, incomplete or missing.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_state"
+          ]
+        },
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        context.visited.add(element);",
+          "rule": "The mutated ModResolutionContext (Mods.java:1090): visited gained the element, ordered gained it on success, invalid gained the failure entry on failure.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsResolveProof",
+      "rule": "Source-backed Mods.resolve(String, ModResolutionContext) state from core/src/mindustry/mod/Mods.java."
     }
   },
   "version": 1

@@ -16,7 +16,8 @@ class_name SourceModsState
 # getConfig (74), getMod (93), hasScripts (488), requiresReload
 # (492), skipModLoading (497), locateMod (610),
 # hasContentErrors (845), getModStrings (990),
-# list (1018), Mod.getConfigFolder,
+# list (1018), resolveDependencies (1059), resolve (1089),
+# Mod.getConfigFolder,
 # Mod.getConfig, LoadedMod.isJava (1293),
 # LoadedMod.getRepo (1298), LoadedMod.enabled
 # (1306), LoadedMod.shouldBeEnabled (1310),
@@ -38,6 +39,10 @@ class_name SourceModsState
 # getModStrings and list, plus ModMeta.cleanup
 # (1455) between shortDescription and
 # getMinMajor, in Java order.)
+# (N2665, batch C8-37 SLOT-C5 -- Tier C, adds
+# Mods.resolveDependencies (1059) and Mods.resolve
+# (1089) between list and Mod.getConfigFolder,
+# in Java order.)
 
 
 # Mods.mainLoader() — Mods.java:59-61:
@@ -210,6 +215,130 @@ static func source_mods_get_incompatibility_state(mods: Array, out: Array) -> Di
 # the GD alias must not copy or sort.
 static func source_mods_list_state(mods: Array) -> Dictionary:
 	return {"mods": mods}
+
+
+# Mods.resolveDependencies(Seq) — Mods.java:1059-1087:
+#     public OrderedMap<String, ModState> resolveDependencies(Seq<ModMeta> metas){
+#         var context = new ModResolutionContext();
+#         ...
+#         for(var key : context.dependencies.keys()){
+#             if(context.ordered.contains(key)){
+#                 continue;
+#             }
+#             resolve(key, context);
+#             context.visited.clear();
+#         }
+#         ...
+#         result.putAll(context.invalid);
+#         return result;
+#     }
+# Frame: the metas arrive precomputed as an Array of
+# {internal_name, dependencies, soft_dependencies} dicts
+# (ModMeta.dependencies / softDependencies are Seq<String>);
+# the settings bools arrive precomputed as a Dictionary
+# keyed by mod name (Java reads Core.settings.getBool(
+# "mod-" + name + "-enabled", true) inside resolve(),
+# default true); the top-level key order arrives
+# precomputed as `keys` (Java iterates
+# context.dependencies.keys(), arc ObjectMap hash order --
+# not insertion order -- so the caller supplies the
+# order). GD builds the ModResolutionContext itself and
+# recurses through source_mods_resolve_state (this slice).
+# The result is an ordered Dictionary: context.ordered
+# names first (ModState.enabled), then context.invalid
+# entries in putAll order (GD Dictionary assignment to
+# an existing key keeps its insertion position, like
+# arc OrderedMap.put).
+static func source_mods_resolve_dependencies_state(metas: Array, keys: Array, settings_enabled: Dictionary) -> Dictionary:
+	var dependencies: Dictionary = {}
+	for meta in metas:
+		var dep_list: Array = []
+		for dep_name in meta.get("dependencies", []):
+			dep_list.append({"name": dep_name, "required": true})
+		for dep_name in meta.get("soft_dependencies", []):
+			dep_list.append({"name": dep_name, "required": false})
+		dependencies[meta.get("internal_name", "")] = dep_list
+	var context: Dictionary = {"dependencies": dependencies, "ordered": [], "visited": [], "invalid": {}}
+	for key in keys:
+		if context["ordered"].has(key):
+			continue
+		var resolved: Dictionary = source_mods_resolve_state(key, context, settings_enabled)
+		context = resolved.get("context", context)
+		context["visited"] = []
+	var result: Dictionary = {}
+	for name in context["ordered"]:
+		result[name] = "enabled"
+	for name in context["invalid"]:
+		result[name] = context["invalid"][name]
+	return {"result": result}
+
+
+# Mods.resolve(String, ModResolutionContext) — Mods.java:1089-1112:
+#     private boolean resolve(String element, ModResolutionContext context){
+#         context.visited.add(element);
+#         for(final var dependency : context.dependencies.get(element)){
+#             // Circular dependencies ?
+#             if(context.visited.contains(dependency.name) && !context.ordered.contains(dependency.name)){
+#                 context.invalid.put(dependency.name, ModState.circularDependencies);
+#                 return false;
+#             }else if(context.dependencies.containsKey(dependency.name)){
+#                 if(((!context.ordered.contains(dependency.name) && !resolve(dependency.name, context)) || !Core.settings.getBool("mod-" + dependency.name + "-enabled", true)) && dependency.required){
+#                     context.invalid.put(element, ModState.incompleteDependencies);
+#                     return false;
+#                 }
+#             }else if(dependency.required){
+#                 context.invalid.put(element, ModState.missingDependencies);
+#                 return false;
+#             }
+#         }
+#         if(!context.ordered.contains(element)){
+#             context.ordered.add(element);
+#         }
+#         return true;
+#     }
+# Frame: the element and the ModResolutionContext arrive
+# precomputed (dependencies map, ordered list, visited
+# list, invalid map) plus the settings bools map. GD
+# recurses itself and mirrors the Java short-circuit
+# order exactly: !ordered is evaluated before the
+# recursive resolve() call (captured as was_ordered),
+# and the call happens only when the dependency is not
+# already ordered. GD returns the boolean result
+# together with the mutated context (memo in/out). A
+# dependency name absent from the dependencies map is
+# treated as an empty dependency list (unreachable in
+# Java: resolve() is only called for keys and for names
+# that passed the containsKey check).
+static func source_mods_resolve_state(element: String, context: Dictionary, settings_enabled: Dictionary) -> Dictionary:
+	var visited: Array = context.get("visited", [])
+	if not visited.has(element):
+		visited.append(element)
+	context["visited"] = visited
+	var dependencies: Dictionary = context.get("dependencies", {})
+	var dep_list: Array = dependencies.get(element, [])
+	for dependency in dep_list:
+		var dep_name: String = dependency.get("name", "")
+		var dep_required: bool = dependency.get("required", false)
+		if visited.has(dep_name) and not context["ordered"].has(dep_name):
+			context["invalid"][dep_name] = "circularDependencies"
+			return {"result": false, "context": context}
+		elif dependencies.has(dep_name):
+			var was_ordered: bool = context["ordered"].has(dep_name)
+			var recurse_ok := true
+			if not was_ordered:
+				var sub: Dictionary = source_mods_resolve_state(dep_name, context, settings_enabled)
+				context = sub.get("context", context)
+				recurse_ok = bool(sub.get("result", false))
+			var enabled: bool = bool(settings_enabled.get(dep_name, true))
+			if ((not was_ordered and not recurse_ok) or not enabled) and dep_required:
+				context["invalid"][element] = "incompleteDependencies"
+				return {"result": false, "context": context}
+		elif dep_required:
+			context["invalid"][element] = "missingDependencies"
+			return {"result": false, "context": context}
+	if not context["ordered"].has(element):
+		context["ordered"].append(element)
+	return {"result": true, "context": context}
 
 
 # Mod.getConfigFolder() (Mod.java:11-12):
