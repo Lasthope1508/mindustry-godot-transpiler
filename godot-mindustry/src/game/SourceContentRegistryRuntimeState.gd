@@ -661,6 +661,21 @@ static func source_content_to_string_state(content_type_name: String, id: int) -
 static func source_item_to_string_state(localized_name: String) -> Dictionary:
 	return {"to_string": localized_name}
 
+# Item.sense(LAccess) (N2674, Item.java:149-153): the color sensor
+# returns the item color packed as double bits, the id sensor the
+# logic id, every other sensor NaN. Frame: the sensor name plus the
+# precomputed color double bits and logic id; the live Item, its
+# Color and the logic registry are never carried into the frame.
+# First of the three N2674 bundled sense() overrides, after
+# toString (Java 114) in the Item family, before getAllOres
+# (Java 162). senseObject() is NOT ported here (twin via N1365).
+static func source_item_sense_state(sensor: String, color_double_bits: float, logic_id: int) -> Dictionary:
+	if sensor == "color":
+		return {"sense": color_double_bits}
+	if sensor == "id":
+		return {"sense": float(logic_id)}
+	return {"sense": NAN}
+
 # Item.getAllOres() (N2645, Item.java:162-163):
 #     public static Seq<Item> getAllOres(){
 #         return content.blocks().select(b -> b instanceof OreBlock).map(b -> b.itemDrop);
@@ -676,6 +691,21 @@ static func source_item_get_all_ores_state(blocks: Array) -> Dictionary:
 		if b["is_ore"]:
 			ores.append(b["item_drop"])
 	return {"ores": ores}
+
+# Liquid.sense(LAccess) (N2674, Liquid.java:171-175): the color
+# sensor returns the liquid color packed as double bits, the id
+# sensor the logic id, every other sensor NaN. Frame: the sensor
+# name plus the precomputed color double bits and logic id; the
+# live Liquid, its Color and the logic registry are never carried
+# into the frame. Second of the three N2674 bundled sense()
+# overrides, before the Liquid toString (Java 184) that follows
+# it. senseObject() is NOT ported here (twin via N1365).
+static func source_liquid_sense_state(sensor: String, color_double_bits: float, logic_id: int) -> Dictionary:
+	if sensor == "color":
+		return {"sense": color_double_bits}
+	if sensor == "id":
+		return {"sense": float(logic_id)}
+	return {"sense": NAN}
 
 # Liquid.toString() (N2584, Liquid.java:184-186):
 #     public String toString(){

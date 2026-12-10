@@ -227850,6 +227850,342 @@
         "test_reference_graph_and_actual_c08_sector_items"
       ],
       "runtime_proof": "/root/C08SectorItemsProof"
+    },
+    "source_item_sense_input.sensor": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_sense_state",
+      "godot_symbol": "source_item_sense_input.sensor",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.sense(LAccess)",
+      "java_expr": "    public double sense(LAccess sensor){",
+      "rule": "The LAccess sensor name (Item.java:149): compared against the color and id sensors; every other sensor falls through to NaN.",
+      "tests": [
+        "test_c08_item_sense_registration",
+        "test_all_c08_item_sense_input_evidence_is_exact",
+        "test_item_sense_state",
+        "test_reference_graph_and_actual_c08_item_sense"
+      ],
+      "runtime_proof": "/root/C08ItemSenseProof"
+    },
+    "source_item_sense_input.color_double_bits": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_sense_state",
+      "godot_symbol": "source_item_sense_input.color_double_bits",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.sense(LAccess)",
+      "java_expr": "        if(sensor == LAccess.color) return color.toDoubleBits();",
+      "rule": "The precomputed color.toDoubleBits() value (Item.java:150): the item Color (Item.java:19) packed as double bits by arc Color.toDoubleBits. The live Color is never carried into the frame.",
+      "tests": [
+        "test_c08_item_sense_registration",
+        "test_all_c08_item_sense_input_evidence_is_exact",
+        "test_item_sense_state",
+        "test_reference_graph_and_actual_c08_item_sense"
+      ],
+      "runtime_proof": "/root/C08ItemSenseProof"
+    },
+    "source_item_sense_input.logic_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_sense_state",
+      "godot_symbol": "source_item_sense_input.logic_id",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.sense(LAccess)",
+      "java_expr": "        if(sensor == LAccess.id) return getLogicId();",
+      "rule": "The precomputed getLogicId() value (Item.java:151, UnlockableContent.java:136-138): the logic registry id of this item, returned as a double. The live logic registry is never carried into the frame.",
+      "tests": [
+        "test_c08_item_sense_registration",
+        "test_all_c08_item_sense_input_evidence_is_exact",
+        "test_item_sense_state",
+        "test_reference_graph_and_actual_c08_item_sense"
+      ],
+      "runtime_proof": "/root/C08ItemSenseProof"
+    },
+    "source_item_sense_result.sense": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_sense_state",
+      "godot_symbol": "source_item_sense_result.sense",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.sense(LAccess)",
+      "java_expr": "        return Float.NaN;",
+      "rule": "The sense output (Item.java:149-153): color double bits for the color sensor, the logic id for the id sensor, NaN (Java Float.NaN widened to double) otherwise.",
+      "tests": [
+        "test_c08_item_sense_registration",
+        "test_all_c08_item_sense_input_evidence_is_exact",
+        "test_item_sense_state",
+        "test_reference_graph_and_actual_c08_item_sense"
+      ],
+      "runtime_proof": "/root/C08ItemSenseProof"
+    },
+    "source_liquid_sense_input.sensor": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_sense_state",
+      "godot_symbol": "source_liquid_sense_input.sensor",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.sense(LAccess)",
+      "java_expr": "    public double sense(LAccess sensor){",
+      "rule": "The LAccess sensor name (Liquid.java:171): compared against the color and id sensors; every other sensor falls through to NaN.",
+      "tests": [
+        "test_c08_liquid_sense_registration",
+        "test_all_c08_liquid_sense_input_evidence_is_exact",
+        "test_liquid_sense_state",
+        "test_reference_graph_and_actual_c08_liquid_sense"
+      ],
+      "runtime_proof": "/root/C08LiquidSenseProof"
+    },
+    "source_liquid_sense_input.color_double_bits": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_sense_state",
+      "godot_symbol": "source_liquid_sense_input.color_double_bits",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.sense(LAccess)",
+      "java_expr": "        if(sensor == LAccess.color) return color.toDoubleBits();",
+      "rule": "The precomputed color.toDoubleBits() value (Liquid.java:172): the liquid Color (Liquid.java:30) packed as double bits by arc Color.toDoubleBits. The live Color is never carried into the frame.",
+      "tests": [
+        "test_c08_liquid_sense_registration",
+        "test_all_c08_liquid_sense_input_evidence_is_exact",
+        "test_liquid_sense_state",
+        "test_reference_graph_and_actual_c08_liquid_sense"
+      ],
+      "runtime_proof": "/root/C08LiquidSenseProof"
+    },
+    "source_liquid_sense_input.logic_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_sense_state",
+      "godot_symbol": "source_liquid_sense_input.logic_id",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.sense(LAccess)",
+      "java_expr": "        if(sensor == LAccess.id) return getLogicId();",
+      "rule": "The precomputed getLogicId() value (Liquid.java:173, UnlockableContent.java:136-138): the logic registry id of this liquid, returned as a double. The live logic registry is never carried into the frame.",
+      "tests": [
+        "test_c08_liquid_sense_registration",
+        "test_all_c08_liquid_sense_input_evidence_is_exact",
+        "test_liquid_sense_state",
+        "test_reference_graph_and_actual_c08_liquid_sense"
+      ],
+      "runtime_proof": "/root/C08LiquidSenseProof"
+    },
+    "source_liquid_sense_result.sense": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_sense_state",
+      "godot_symbol": "source_liquid_sense_result.sense",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.sense(LAccess)",
+      "java_expr": "        return Double.NaN;",
+      "rule": "The sense output (Liquid.java:171-175): color double bits for the color sensor, the logic id for the id sensor, NaN otherwise.",
+      "tests": [
+        "test_c08_liquid_sense_registration",
+        "test_all_c08_liquid_sense_input_evidence_is_exact",
+        "test_liquid_sense_state",
+        "test_reference_graph_and_actual_c08_liquid_sense"
+      ],
+      "runtime_proof": "/root/C08LiquidSenseProof"
+    },
+    "source_unit_type_sense_input.sensor": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "godot_symbol": "source_unit_type_sense_input.sensor",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.sense(LAccess)",
+      "java_expr": "    public double sense(LAccess sensor){",
+      "rule": "The LAccess sensor name (UnitType.java:1433): the switch selector; unmatched sensors fall through to the NaN default.",
+      "tests": [
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseProof"
+    },
+    "source_unit_type_sense_input.health": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "godot_symbol": "source_unit_type_sense_input.health",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.sense(LAccess)",
+      "java_expr": "            case health, maxHealth -> health;",
+      "rule": "The precomputed health field (UnitType.java:86, read at 1435): returned for both the health and maxHealth sensors.",
+      "tests": [
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseProof"
+    },
+    "source_unit_type_sense_input.armor": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "godot_symbol": "source_unit_type_sense_input.armor",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.sense(LAccess)",
+      "java_expr": "            case armor -> armor;",
+      "rule": "The precomputed armor field (UnitType.java:88, read at 1436): returned for the armor sensor.",
+      "tests": [
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseProof"
+    },
+    "source_unit_type_sense_input.max_range_tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "godot_symbol": "source_unit_type_sense_input.max_range_tiles",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.sense(LAccess)",
+      "java_expr": "            case range -> World.conv(maxRange);",
+      "rule": "The precomputed World.conv(maxRange) value (UnitType.java:1437): the max range (UnitType.java:92) already converted from pixels to tiles frame-side; the World.conv callee body is not quoted or ported here.",
+      "tests": [
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseProof"
+    },
+    "source_unit_type_sense_input.hit_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "godot_symbol": "source_unit_type_sense_input.hit_size",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.sense(LAccess)",
+      "java_expr": "            case size -> hitSize / tilesize;",
+      "rule": "The precomputed hitSize field (UnitType.java:70, read at 1438): divided by tilesize in GD for the size sensor.",
+      "tests": [
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseProof"
+    },
+    "source_unit_type_sense_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "godot_symbol": "source_unit_type_sense_input.tilesize",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.sense(LAccess)",
+      "java_expr": "            case size -> hitSize / tilesize;",
+      "rule": "The precomputed Vars.tilesize value (Vars.java:135, read at UnitType.java:1438 and 1440): pixels per tile, the divisor for the size and speed sensors.",
+      "tests": [
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseProof"
+    },
+    "source_unit_type_sense_input.item_capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "godot_symbol": "source_unit_type_sense_input.item_capacity",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.sense(LAccess)",
+      "java_expr": "            case itemCapacity -> itemCapacity;",
+      "rule": "The precomputed itemCapacity field (UnitType.java:378, read at 1439): returned as a double for the itemCapacity sensor.",
+      "tests": [
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseProof"
+    },
+    "source_unit_type_sense_input.speed": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "godot_symbol": "source_unit_type_sense_input.speed",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.sense(LAccess)",
+      "java_expr": "            case speed -> speed * 60f / tilesize;",
+      "rule": "The precomputed speed field (UnitType.java:56, read at 1440): GD computes speed * 60 / tilesize (tiles per second) for the speed sensor.",
+      "tests": [
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseProof"
+    },
+    "source_unit_type_sense_input.sample_is_payloadc": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "godot_symbol": "source_unit_type_sense_input.sample_is_payloadc",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.sense(LAccess)",
+      "java_expr": "            case payloadCapacity -> sample instanceof Payloadc ? payloadCapacity / tilePayload : 0f;",
+      "rule": "The precomputed sample instanceof Payloadc bool (UnitType.java:1441): whether the sample unit (UnitType.java:356) is a payload carrier; false senses zero payload capacity. The live sample unit is never carried into the frame.",
+      "tests": [
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseProof"
+    },
+    "source_unit_type_sense_input.payload_capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "godot_symbol": "source_unit_type_sense_input.payload_capacity",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.sense(LAccess)",
+      "java_expr": "            case payloadCapacity -> sample instanceof Payloadc ? payloadCapacity / tilePayload : 0f;",
+      "rule": "The precomputed payloadCapacity field (UnitType.java:119, read at 1441): divided by tilePayload in GD for the payloadCapacity sensor.",
+      "tests": [
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseProof"
+    },
+    "source_unit_type_sense_input.tile_payload": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "godot_symbol": "source_unit_type_sense_input.tile_payload",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.sense(LAccess)",
+      "java_expr": "            case payloadCapacity -> sample instanceof Payloadc ? payloadCapacity / tilePayload : 0f;",
+      "rule": "The precomputed Vars.tilePayload value (Vars.java:137, read at UnitType.java:1441): tilesize squared, the divisor converting payload capacity to tiles.",
+      "tests": [
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseProof"
+    },
+    "source_unit_type_sense_input.logic_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "godot_symbol": "source_unit_type_sense_input.logic_id",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.sense(LAccess)",
+      "java_expr": "            case id -> getLogicId();",
+      "rule": "The precomputed getLogicId() value (UnitType.java:1442, UnlockableContent.java:136-138): the logic registry id of this unit type, returned as a double. The live logic registry is never carried into the frame.",
+      "tests": [
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseProof"
+    },
+    "source_unit_type_sense_result.sense": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "godot_symbol": "source_unit_type_sense_result.sense",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.sense(LAccess)",
+      "java_expr": "            default -> Double.NaN;",
+      "rule": "The sense output (UnitType.java:1433-1445): the switched field value for the nine named sensors, NaN by default.",
+      "tests": [
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseProof"
     }
   },
   "version": 1

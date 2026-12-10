@@ -3112,6 +3112,127 @@
       "rule": "Merged C8-30 SLOT-A2 mirror contract for N2651 (13 misc accessors); canonical owners joined with \"; \", per the N2645 precedent. Mirrors into type_api_contracts.json because the bundle java_source contains /type/.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_item_sense_state; SourceContentRegistryRuntimeState.source_liquid_sense_state; SourceUnitTypeState.source_unit_type_sense_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_sense_state; SourceContentRegistryRuntimeState.source_liquid_sense_state; SourceUnitTypeState.source_unit_type_sense_state",
+      "status": "active",
+      "source_slice": "N2674",
+      "java_source": "core/src/mindustry/type/Item.java; core/src/mindustry/type/Liquid.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "Item.sense(LAccess); Liquid.sense(LAccess); UnitType.sense(LAccess)",
+      "params": [
+        {
+          "name": "sensor",
+          "type": "String",
+          "schema": "source_item_sense_input.sensor"
+        },
+        {
+          "name": "color_double_bits",
+          "type": "float",
+          "schema": "source_item_sense_input.color_double_bits"
+        },
+        {
+          "name": "logic_id",
+          "type": "int",
+          "schema": "source_item_sense_input.logic_id"
+        },
+        {
+          "name": "sensor",
+          "type": "String",
+          "schema": "source_liquid_sense_input.sensor"
+        },
+        {
+          "name": "color_double_bits",
+          "type": "float",
+          "schema": "source_liquid_sense_input.color_double_bits"
+        },
+        {
+          "name": "logic_id",
+          "type": "int",
+          "schema": "source_liquid_sense_input.logic_id"
+        },
+        {
+          "name": "sensor",
+          "type": "String",
+          "schema": "source_unit_type_sense_input.sensor"
+        },
+        {
+          "name": "health",
+          "type": "float",
+          "schema": "source_unit_type_sense_input.health"
+        },
+        {
+          "name": "armor",
+          "type": "float",
+          "schema": "source_unit_type_sense_input.armor"
+        },
+        {
+          "name": "max_range_tiles",
+          "type": "float",
+          "schema": "source_unit_type_sense_input.max_range_tiles"
+        },
+        {
+          "name": "hit_size",
+          "type": "float",
+          "schema": "source_unit_type_sense_input.hit_size"
+        },
+        {
+          "name": "tilesize",
+          "type": "float",
+          "schema": "source_unit_type_sense_input.tilesize"
+        },
+        {
+          "name": "item_capacity",
+          "type": "int",
+          "schema": "source_unit_type_sense_input.item_capacity"
+        },
+        {
+          "name": "speed",
+          "type": "float",
+          "schema": "source_unit_type_sense_input.speed"
+        },
+        {
+          "name": "sample_is_payloadc",
+          "type": "bool",
+          "schema": "source_unit_type_sense_input.sample_is_payloadc"
+        },
+        {
+          "name": "payload_capacity",
+          "type": "float",
+          "schema": "source_unit_type_sense_input.payload_capacity"
+        },
+        {
+          "name": "tile_payload",
+          "type": "float",
+          "schema": "source_unit_type_sense_input.tile_payload"
+        },
+        {
+          "name": "logic_id",
+          "type": "int",
+          "schema": "source_unit_type_sense_input.logic_id"
+        }
+      ],
+      "return_keys": [
+        "sense",
+        "sense",
+        "sense"
+      ],
+      "tests": [
+        "test_c08_item_sense_registration",
+        "test_all_c08_item_sense_input_evidence_is_exact",
+        "test_item_sense_state",
+        "test_reference_graph_and_actual_c08_item_sense",
+        "test_c08_liquid_sense_registration",
+        "test_all_c08_liquid_sense_input_evidence_is_exact",
+        "test_liquid_sense_state",
+        "test_reference_graph_and_actual_c08_liquid_sense",
+        "test_c08_unit_type_sense_registration",
+        "test_all_c08_unit_type_sense_input_evidence_is_exact",
+        "test_unit_type_sense_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense"
+      ],
+      "runtime_proof": "/root/C08ItemSenseProof; /root/C08LiquidSenseProof; /root/C08UnitTypeSenseProof",
+      "rule": "Source-backed sense (double) (Item.sense, Liquid.sense, UnitType.sense) state from type (N2674 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_item_seq_copy_state; SourceContentRegistryRuntimeState.source_item_seq_to_seq_state; SourceContentRegistryRuntimeState.source_item_seq_to_array_state; SourceContentRegistryRuntimeState.source_item_seq_has_seq_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_seq_copy_state; SourceContentRegistryRuntimeState.source_item_seq_to_seq_state; SourceContentRegistryRuntimeState.source_item_seq_to_array_state; SourceContentRegistryRuntimeState.source_item_seq_has_seq_state",
       "status": "active",

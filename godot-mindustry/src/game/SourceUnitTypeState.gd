@@ -576,6 +576,40 @@ static func source_unit_type_research_requirements_state(cached_requirements: Va
 			out.append({"item": entry.get("item"), "amount": rounded})
 	return {"requirements": out, "cached_requirements": out, "branch": "computed"}
 
+# UnitType.sense(LAccess) (N2674, UnitType.java:1433-1445): a
+# switch over the sensor -- health/maxHealth, armor, range in
+# tiles, size in tiles, item capacity, speed in tiles per second,
+# payload capacity in tiles (zero when the sample unit is not a
+# payload carrier), logic id, NaN otherwise. Frame: the sensor
+# name plus the precomputed field values; the range arrives
+# already converted to tiles (the World.conv call-line is not
+# quoted or ported here) and GD does the size, speed and payload
+# divisions itself. The live UnitType and its sample unit are
+# never carried into the frame. Third of the three N2674 bundled
+# sense() overrides, after researchRequirements (1408) in Java
+# order, before the UnitEngine copy. senseObject() is NOT ported
+# here (twin via N1365).
+static func source_unit_type_sense_state(sensor: String, health: float, armor: float, max_range_tiles: float, hit_size: float, tilesize: float, item_capacity: int, speed: float, sample_is_payloadc: bool, payload_capacity: float, tile_payload: float, logic_id: int) -> Dictionary:
+	match sensor:
+		"health", "maxHealth":
+			return {"sense": health}
+		"armor":
+			return {"sense": armor}
+		"range":
+			return {"sense": max_range_tiles}
+		"size":
+			return {"sense": hit_size / tilesize}
+		"itemCapacity":
+			return {"sense": float(item_capacity)}
+		"speed":
+			return {"sense": speed * 60.0 / tilesize}
+		"payloadCapacity":
+			return {"sense": payload_capacity / tile_payload if sample_is_payloadc else 0.0}
+		"id":
+			return {"sense": float(logic_id)}
+		_:
+			return {"sense": NAN}
+
 # UnitType.UnitEngine.copy() (N2668, UnitType.java:2057-2059):
 #     public UnitEngine copy(){
 #         try{

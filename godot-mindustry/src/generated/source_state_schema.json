@@ -298660,6 +298660,270 @@
       },
       "runtime_proof": "/root/C08SectorItemsProof",
       "rule": "Source-backed Sector.items() state from Sector.java."
+    },
+    "source_item_sense_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_sense_state",
+      "source_slice": "N2674",
+      "keys": {
+        "sensor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "    public double sense(LAccess sensor){",
+          "rule": "The LAccess sensor name (Item.java:149): compared against the color and id sensors; every other sensor falls through to NaN.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_sense_state"
+          ]
+        },
+        "color_double_bits": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        if(sensor == LAccess.color) return color.toDoubleBits();",
+          "rule": "The precomputed color.toDoubleBits() value (Item.java:150): the item Color (Item.java:19) packed as double bits by arc Color.toDoubleBits. The live Color is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_sense_state"
+          ]
+        },
+        "logic_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        if(sensor == LAccess.id) return getLogicId();",
+          "rule": "The precomputed getLogicId() value (Item.java:151, UnlockableContent.java:136-138): the logic registry id of this item, returned as a double. The live logic registry is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_sense_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSenseProof",
+      "rule": "Source-backed Item.sense(LAccess) state from Item.java."
+    },
+    "source_item_sense_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_sense_state",
+      "source_slice": "N2674",
+      "keys": {
+        "sense": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return Float.NaN;",
+          "rule": "The sense output (Item.java:149-153): color double bits for the color sensor, the logic id for the id sensor, NaN (Java Float.NaN widened to double) otherwise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_sense_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSenseProof",
+      "rule": "Source-backed Item.sense(LAccess) state from Item.java."
+    },
+    "source_liquid_sense_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_sense_state",
+      "source_slice": "N2674",
+      "keys": {
+        "sensor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public double sense(LAccess sensor){",
+          "rule": "The LAccess sensor name (Liquid.java:171): compared against the color and id sensors; every other sensor falls through to NaN.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_sense_state"
+          ]
+        },
+        "color_double_bits": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        if(sensor == LAccess.color) return color.toDoubleBits();",
+          "rule": "The precomputed color.toDoubleBits() value (Liquid.java:172): the liquid Color (Liquid.java:30) packed as double bits by arc Color.toDoubleBits. The live Color is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_sense_state"
+          ]
+        },
+        "logic_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        if(sensor == LAccess.id) return getLogicId();",
+          "rule": "The precomputed getLogicId() value (Liquid.java:173, UnlockableContent.java:136-138): the logic registry id of this liquid, returned as a double. The live logic registry is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_sense_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidSenseProof",
+      "rule": "Source-backed Liquid.sense(LAccess) state from Liquid.java."
+    },
+    "source_liquid_sense_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_sense_state",
+      "source_slice": "N2674",
+      "keys": {
+        "sense": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        return Double.NaN;",
+          "rule": "The sense output (Liquid.java:171-175): color double bits for the color sensor, the logic id for the id sensor, NaN otherwise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_sense_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidSenseProof",
+      "rule": "Source-backed Liquid.sense(LAccess) state from Liquid.java."
+    },
+    "source_unit_type_sense_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "source_slice": "N2674",
+      "keys": {
+        "sensor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public double sense(LAccess sensor){",
+          "rule": "The LAccess sensor name (UnitType.java:1433): the switch selector; unmatched sensors fall through to the NaN default.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_state"
+          ]
+        },
+        "health": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            case health, maxHealth -> health;",
+          "rule": "The precomputed health field (UnitType.java:86, read at 1435): returned for both the health and maxHealth sensors.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_state"
+          ]
+        },
+        "armor": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            case armor -> armor;",
+          "rule": "The precomputed armor field (UnitType.java:88, read at 1436): returned for the armor sensor.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_state"
+          ]
+        },
+        "max_range_tiles": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            case range -> World.conv(maxRange);",
+          "rule": "The precomputed World.conv(maxRange) value (UnitType.java:1437): the max range (UnitType.java:92) already converted from pixels to tiles frame-side; the World.conv callee body is not quoted or ported here.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_state"
+          ]
+        },
+        "hit_size": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            case size -> hitSize / tilesize;",
+          "rule": "The precomputed hitSize field (UnitType.java:70, read at 1438): divided by tilesize in GD for the size sensor.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_state"
+          ]
+        },
+        "tilesize": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            case size -> hitSize / tilesize;",
+          "rule": "The precomputed Vars.tilesize value (Vars.java:135, read at UnitType.java:1438 and 1440): pixels per tile, the divisor for the size and speed sensors.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_state"
+          ]
+        },
+        "item_capacity": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            case itemCapacity -> itemCapacity;",
+          "rule": "The precomputed itemCapacity field (UnitType.java:378, read at 1439): returned as a double for the itemCapacity sensor.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_state"
+          ]
+        },
+        "speed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            case speed -> speed * 60f / tilesize;",
+          "rule": "The precomputed speed field (UnitType.java:56, read at 1440): GD computes speed * 60 / tilesize (tiles per second) for the speed sensor.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_state"
+          ]
+        },
+        "sample_is_payloadc": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            case payloadCapacity -> sample instanceof Payloadc ? payloadCapacity / tilePayload : 0f;",
+          "rule": "The precomputed sample instanceof Payloadc bool (UnitType.java:1441): whether the sample unit (UnitType.java:356) is a payload carrier; false senses zero payload capacity. The live sample unit is never carried into the frame.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_state"
+          ]
+        },
+        "payload_capacity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            case payloadCapacity -> sample instanceof Payloadc ? payloadCapacity / tilePayload : 0f;",
+          "rule": "The precomputed payloadCapacity field (UnitType.java:119, read at 1441): divided by tilePayload in GD for the payloadCapacity sensor.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_state"
+          ]
+        },
+        "tile_payload": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            case payloadCapacity -> sample instanceof Payloadc ? payloadCapacity / tilePayload : 0f;",
+          "rule": "The precomputed Vars.tilePayload value (Vars.java:137, read at UnitType.java:1441): tilesize squared, the divisor converting payload capacity to tiles.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_state"
+          ]
+        },
+        "logic_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            case id -> getLogicId();",
+          "rule": "The precomputed getLogicId() value (UnitType.java:1442, UnlockableContent.java:136-138): the logic registry id of this unit type, returned as a double. The live logic registry is never carried into the frame.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSenseProof",
+      "rule": "Source-backed UnitType.sense(LAccess) state from UnitType.java."
+    },
+    "source_unit_type_sense_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_sense_state",
+      "source_slice": "N2674",
+      "keys": {
+        "sense": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            default -> Double.NaN;",
+          "rule": "The sense output (UnitType.java:1433-1445): the switched field value for the nine named sensors, NaN by default.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSenseProof",
+      "rule": "Source-backed UnitType.sense(LAccess) state from UnitType.java."
     }
   },
   "version": 1
