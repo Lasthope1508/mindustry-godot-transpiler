@@ -31,6 +31,28 @@ static func source_renderer_is_cutscene_state(land_time: float) -> Dictionary:
 static func source_renderer_land_scale_state(land_time: float, camera_scale: float) -> Dictionary:
 	return {"land_scale": camera_scale if land_time > 0.0 else 1.0}
 
+# Renderer.clampScale() (N2679,
+# Renderer.java:513-515):
+#     public void clampScale(){
+#         targetscale = Mathf.clamp(targetscale, minScale(), maxScale());
+#     }
+# Frame: the targetscale field plus the N2671
+# minScale/maxScale frame inputs, passed through
+# to those already-ported functions, called
+# directly. arc Mathf.clamp tests below-min first,
+# then above-max; GD mirrors that order. Between
+# landScale (261) and getDisplayScale (517) in
+# Java order.
+static func source_renderer_clamp_scale_state(target_scale: float, logic_cutscene: bool, min_zoom: float, min_zoom_in_game: float, max_zoom: float, max_zoom_in_game: float, scl: float, debug_scale: float) -> Dictionary:
+	var min_scale: float = source_renderer_min_scale_state(logic_cutscene, min_zoom, min_zoom_in_game, scl, debug_scale).get("min_scale")
+	var max_scale: float = source_renderer_max_scale_state(logic_cutscene, max_zoom, max_zoom_in_game, scl, debug_scale).get("max_scale")
+	var clamped := target_scale
+	if clamped < min_scale:
+		clamped = min_scale
+	elif clamped > max_scale:
+		clamped = max_scale
+	return {"target_scale": clamped}
+
 # Renderer.getDisplayScale() (Renderer.java:517-518):
 #    public float getDisplayScale(){
 #        return camerascale;

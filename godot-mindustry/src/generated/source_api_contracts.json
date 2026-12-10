@@ -108578,6 +108578,236 @@
       ],
       "runtime_proof": "/root/C08UnlockableContentUnlockedProof",
       "rule": "Source-backed UnlockableContent.unlocked() state from UnlockableContent.java."
+    },
+    "SourceMapsState.source_maps_get_next_map_state": {
+      "status": "active",
+      "source_slice": "N2679",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.getNextMap(Gamemode, Map)",
+      "params": [
+        {
+          "name": "next_map_override",
+          "type": "Variant",
+          "schema": "source_maps_get_next_map_input.next_map_override"
+        },
+        {
+          "name": "shuffler_present",
+          "type": "bool",
+          "schema": "source_maps_get_next_map_input.shuffler_present"
+        },
+        {
+          "name": "shuffler_next",
+          "type": "Variant",
+          "schema": "source_maps_get_next_map_input.shuffler_next"
+        },
+        {
+          "name": "shuffle_mode_next",
+          "type": "Variant",
+          "schema": "source_maps_get_next_map_input.shuffle_mode_next"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "next_map",
+        "next_map_override"
+      ],
+      "tests": [
+        "test_c08_maps_get_next_map_registration",
+        "test_all_c08_maps_get_next_map_input_evidence_is_exact",
+        "test_maps_get_next_map_state",
+        "test_reference_graph_and_actual_c08_maps_get_next_map"
+      ],
+      "runtime_proof": "/root/C08MapsGetNextMapProof",
+      "rule": "Source-backed Maps.getNextMap(Gamemode, Map) state from Maps.java."
+    },
+    "SourceNetState.source_net_server_is_waiting_for_players_state": {
+      "status": "active",
+      "source_slice": "N2679",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.isWaitingForPlayers()",
+      "params": [
+        {
+          "name": "pvp",
+          "type": "bool",
+          "schema": "source_net_server_is_waiting_for_players_input.pvp"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_net_server_is_waiting_for_players_input.game_over"
+        },
+        {
+          "name": "active_team_player_counts",
+          "type": "Array",
+          "schema": "source_net_server_is_waiting_for_players_input.active_team_player_counts"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_waiting_for_players"
+      ],
+      "tests": [
+        "test_c08_net_server_is_waiting_for_players_registration",
+        "test_all_c08_net_server_is_waiting_for_players_input_evidence_is_exact",
+        "test_net_server_is_waiting_for_players_state",
+        "test_reference_graph_and_actual_c08_net_server_is_waiting_for_players"
+      ],
+      "runtime_proof": "/root/C08NetServerIsWaitingForPlayersProof",
+      "rule": "Source-backed NetServer.isWaitingForPlayers() state from NetServer.java."
+    },
+    "SourceModsState.source_mods_ordered_mods_state": {
+      "status": "active",
+      "source_slice": "N2679",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.orderedMods()",
+      "params": [
+        {
+          "name": "last_ordered_mods",
+          "type": "Variant",
+          "schema": "source_mods_ordered_mods_input.last_ordered_mods"
+        },
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_ordered_mods_input.mods"
+        },
+        {
+          "name": "keys",
+          "type": "Array",
+          "schema": "source_mods_ordered_mods_input.keys"
+        },
+        {
+          "name": "settings_enabled",
+          "type": "Dictionary",
+          "schema": "source_mods_ordered_mods_input.settings_enabled"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ordered_mods",
+        "last_ordered_mods"
+      ],
+      "tests": [
+        "test_c08_mods_ordered_mods_registration",
+        "test_all_c08_mods_ordered_mods_input_evidence_is_exact",
+        "test_mods_ordered_mods_state",
+        "test_reference_graph_and_actual_c08_mods_ordered_mods"
+      ],
+      "runtime_proof": "/root/C08ModsOrderedModsProof",
+      "rule": "Source-backed Mods.orderedMods() state from Mods.java."
+    },
+    "SourceDataAssetState.source_data_asset_set_hash_state": {
+      "status": "active",
+      "source_slice": "N2679",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "source_method": "DataAsset.setHash(byte[])",
+      "params": [
+        {
+          "name": "value",
+          "type": "Array",
+          "schema": "source_data_asset_set_hash_input.value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "byte_hash",
+        "string_hash",
+        "error"
+      ],
+      "tests": [
+        "test_c08_data_asset_set_hash_registration",
+        "test_all_c08_data_asset_set_hash_input_evidence_is_exact",
+        "test_data_asset_set_hash_state",
+        "test_reference_graph_and_actual_c08_data_asset_set_hash"
+      ],
+      "runtime_proof": "/root/C08DataAssetSetHashProof",
+      "rule": "Source-backed DataAsset.setHash(byte[]) state from DataAsset.java."
+    },
+    "SourceDataAssetState.source_data_asset_set_path_state": {
+      "status": "active",
+      "source_slice": "N2679",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "source_method": "DataAsset.setPath(String)",
+      "params": [
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_data_asset_set_path_input.path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "path",
+        "name"
+      ],
+      "tests": [
+        "test_c08_data_asset_set_path_registration",
+        "test_all_c08_data_asset_set_path_input_evidence_is_exact",
+        "test_data_asset_set_path_state",
+        "test_reference_graph_and_actual_c08_data_asset_set_path"
+      ],
+      "runtime_proof": "/root/C08DataAssetSetPathProof",
+      "rule": "Source-backed DataAsset.setPath(String) state from DataAsset.java."
+    },
+    "SourceRendererState.source_renderer_clamp_scale_state": {
+      "status": "active",
+      "source_slice": "N2679",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.clampScale()",
+      "params": [
+        {
+          "name": "target_scale",
+          "type": "float",
+          "schema": "source_renderer_clamp_scale_input.target_scale"
+        },
+        {
+          "name": "logic_cutscene",
+          "type": "bool",
+          "schema": "source_renderer_clamp_scale_input.logic_cutscene"
+        },
+        {
+          "name": "min_zoom",
+          "type": "float",
+          "schema": "source_renderer_clamp_scale_input.min_zoom"
+        },
+        {
+          "name": "min_zoom_in_game",
+          "type": "float",
+          "schema": "source_renderer_clamp_scale_input.min_zoom_in_game"
+        },
+        {
+          "name": "max_zoom",
+          "type": "float",
+          "schema": "source_renderer_clamp_scale_input.max_zoom"
+        },
+        {
+          "name": "max_zoom_in_game",
+          "type": "float",
+          "schema": "source_renderer_clamp_scale_input.max_zoom_in_game"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_renderer_clamp_scale_input.scl"
+        },
+        {
+          "name": "debug_scale",
+          "type": "float",
+          "schema": "source_renderer_clamp_scale_input.debug_scale"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "target_scale"
+      ],
+      "tests": [
+        "test_c08_renderer_clamp_scale_registration",
+        "test_all_c08_renderer_clamp_scale_input_evidence_is_exact",
+        "test_renderer_clamp_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_clamp_scale"
+      ],
+      "runtime_proof": "/root/C08RendererClampScaleProof",
+      "rule": "Source-backed Renderer.clampScale() state from Renderer.java."
     }
   },
   "policy": {

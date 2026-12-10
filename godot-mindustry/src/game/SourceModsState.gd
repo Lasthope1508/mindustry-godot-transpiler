@@ -138,6 +138,44 @@ static func source_mods_skip_mod_loading_state(failed_to_launch: bool, modcrashd
 	return {"skip_mod_loading": failed_to_launch and modcrashdisable}
 
 
+# Mods.orderedMods() (N2679, Mods.java:598-608):
+#     public Seq<LoadedMod> orderedMods(){
+#         if(lastOrderedMods == null){
+#             Seq<LoadedMod> enabled = mods.select(LoadedMod::enabled);
+#             var mapping = enabled.asMap(m -> m.meta.internalName);
+#             lastOrderedMods = resolveDependencies(enabled.map(m -> m.meta)).orderedKeys().map(mapping::get);
+#         }
+#         return lastOrderedMods;
+#     }
+# Frame: the lastOrderedMods cache (Array of mod
+# names, or null when dirty), the mod list entries
+# {name, internal_name, enabled, dependencies,
+# soft_dependencies}, plus the keys/settings frame
+# passed through to the already-ported N2665
+# resolveDependencies function, called directly.
+# The cache test is null, not emptiness: a cached
+# empty Array is a hit. orderedKeys includes invalid
+# entries, so a mod with a missing dependency still
+# appears; a key absent from the mapping maps to
+# null, like Java mapping::get. Between
+# skipModLoading (497) and locateMod (610) in Java
+# order.
+static func source_mods_ordered_mods_state(last_ordered_mods: Variant, mods: Array, keys: Array, settings_enabled: Dictionary) -> Dictionary:
+	if last_ordered_mods != null:
+		return {"ordered_mods": last_ordered_mods, "last_ordered_mods": last_ordered_mods}
+	var enabled: Array = []
+	var mapping: Dictionary = {}
+	for entry in mods:
+		if entry.get("enabled", false):
+			enabled.append(entry)
+			mapping[entry.get("internal_name", "")] = entry.get("name")
+	var resolved: Dictionary = source_mods_resolve_dependencies_state(enabled, keys, settings_enabled).get("result", {})
+	var ordered: Array = []
+	for key in resolved:
+		ordered.append(mapping.get(key))
+	return {"ordered_mods": ordered, "last_ordered_mods": ordered}
+
+
 # Mods.locateMod(String) — Mods.java:610-612:
 #     public LoadedMod locateMod(String name){
 #         return mods.find(mod -> mod.enabled() && mod.name.equals(name));

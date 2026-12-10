@@ -229578,6 +229578,518 @@
         "test_reference_graph_and_actual_c08_unlockable_content_unlocked"
       ],
       "runtime_proof": "/root/C08UnlockableContentUnlockedProof"
+    },
+    "source_maps_get_next_map_input.next_map_override": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_get_next_map_state",
+      "godot_symbol": "source_maps_get_next_map_input.next_map_override",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.getNextMap(Gamemode, Map)",
+      "java_expr": "        if(nextMapOverride != null){",
+      "rule": "The precomputed nextMapOverride field (Maps.java:75): a map descriptor String, or null when no override is set.",
+      "tests": [
+        "test_c08_maps_get_next_map_registration",
+        "test_all_c08_maps_get_next_map_input_evidence_is_exact",
+        "test_maps_get_next_map_state",
+        "test_reference_graph_and_actual_c08_maps_get_next_map"
+      ],
+      "runtime_proof": "/root/C08MapsGetNextMapProof"
+    },
+    "source_maps_get_next_map_input.shuffler_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_get_next_map_state",
+      "godot_symbol": "source_maps_get_next_map_input.shuffler_present",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.getNextMap(Gamemode, Map)",
+      "java_expr": "        if(shuffler != null) return shuffler.next(mode, previous);",
+      "rule": "The shuffler != null bool (Maps.java:81): whether a custom MapProvider was set via setMapProvider.",
+      "tests": [
+        "test_c08_maps_get_next_map_registration",
+        "test_all_c08_maps_get_next_map_input_evidence_is_exact",
+        "test_maps_get_next_map_state",
+        "test_reference_graph_and_actual_c08_maps_get_next_map"
+      ],
+      "runtime_proof": "/root/C08MapsGetNextMapProof"
+    },
+    "source_maps_get_next_map_input.shuffler_next": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_get_next_map_state",
+      "godot_symbol": "source_maps_get_next_map_input.shuffler_next",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.getNextMap(Gamemode, Map)",
+      "java_expr": "        if(shuffler != null) return shuffler.next(mode, previous);",
+      "rule": "The precomputed shuffler.next(mode, previous) result (Maps.java:81): a map descriptor or null. The provider shuffle is never modeled in GD.",
+      "tests": [
+        "test_c08_maps_get_next_map_registration",
+        "test_all_c08_maps_get_next_map_input_evidence_is_exact",
+        "test_maps_get_next_map_state",
+        "test_reference_graph_and_actual_c08_maps_get_next_map"
+      ],
+      "runtime_proof": "/root/C08MapsGetNextMapProof"
+    },
+    "source_maps_get_next_map_input.shuffle_mode_next": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_get_next_map_state",
+      "godot_symbol": "source_maps_get_next_map_input.shuffle_mode_next",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.getNextMap(Gamemode, Map)",
+      "java_expr": "        return shuffleMode.next(mode, previous);",
+      "rule": "The precomputed shuffleMode.next(mode, previous) result (Maps.java:82): a map descriptor or null. The shuffle itself is never modeled in GD.",
+      "tests": [
+        "test_c08_maps_get_next_map_registration",
+        "test_all_c08_maps_get_next_map_input_evidence_is_exact",
+        "test_maps_get_next_map_state",
+        "test_reference_graph_and_actual_c08_maps_get_next_map"
+      ],
+      "runtime_proof": "/root/C08MapsGetNextMapProof"
+    },
+    "source_maps_get_next_map_result.next_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_get_next_map_state",
+      "godot_symbol": "source_maps_get_next_map_result.next_map",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.getNextMap(Gamemode, Map)",
+      "java_expr": "        return shuffleMode.next(mode, previous);",
+      "rule": "The next map descriptor (Maps.java:74-83), or null when the provider returned null.",
+      "tests": [
+        "test_c08_maps_get_next_map_registration",
+        "test_all_c08_maps_get_next_map_input_evidence_is_exact",
+        "test_maps_get_next_map_state",
+        "test_reference_graph_and_actual_c08_maps_get_next_map"
+      ],
+      "runtime_proof": "/root/C08MapsGetNextMapProof"
+    },
+    "source_maps_get_next_map_result.next_map_override": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_get_next_map_state",
+      "godot_symbol": "source_maps_get_next_map_result.next_map_override",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.getNextMap(Gamemode, Map)",
+      "java_expr": "            nextMapOverride = null;",
+      "rule": "The nextMapOverride field after the call (Maps.java:77): always null -- the override branch clears it, and it was already null on the provider branches.",
+      "tests": [
+        "test_c08_maps_get_next_map_registration",
+        "test_all_c08_maps_get_next_map_input_evidence_is_exact",
+        "test_maps_get_next_map_state",
+        "test_reference_graph_and_actual_c08_maps_get_next_map"
+      ],
+      "runtime_proof": "/root/C08MapsGetNextMapProof"
+    },
+    "source_net_server_is_waiting_for_players_input.pvp": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_is_waiting_for_players_state",
+      "godot_symbol": "source_net_server_is_waiting_for_players_input.pvp",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.isWaitingForPlayers()",
+      "java_expr": "        if(state.rules.pvp && !state.gameOver){",
+      "rule": "The precomputed state.rules.pvp bool (NetServer.java:984).",
+      "tests": [
+        "test_c08_net_server_is_waiting_for_players_registration",
+        "test_all_c08_net_server_is_waiting_for_players_input_evidence_is_exact",
+        "test_net_server_is_waiting_for_players_state",
+        "test_reference_graph_and_actual_c08_net_server_is_waiting_for_players"
+      ],
+      "runtime_proof": "/root/C08NetServerIsWaitingForPlayersProof"
+    },
+    "source_net_server_is_waiting_for_players_input.game_over": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_is_waiting_for_players_state",
+      "godot_symbol": "source_net_server_is_waiting_for_players_input.game_over",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.isWaitingForPlayers()",
+      "java_expr": "        if(state.rules.pvp && !state.gameOver){",
+      "rule": "The precomputed state.gameOver bool (NetServer.java:984): a finished game is never waiting.",
+      "tests": [
+        "test_c08_net_server_is_waiting_for_players_registration",
+        "test_all_c08_net_server_is_waiting_for_players_input_evidence_is_exact",
+        "test_net_server_is_waiting_for_players_state",
+        "test_reference_graph_and_actual_c08_net_server_is_waiting_for_players"
+      ],
+      "runtime_proof": "/root/C08NetServerIsWaitingForPlayersProof"
+    },
+    "source_net_server_is_waiting_for_players_input.active_team_player_counts": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_is_waiting_for_players_state",
+      "godot_symbol": "source_net_server_is_waiting_for_players_input.active_team_player_counts",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.isWaitingForPlayers()",
+      "java_expr": "                if(Groups.player.count(p -> p.team() == t.team) > 0){",
+      "rule": "The precomputed player count per active team (NetServer.java:986-987): one int per state.teams.getActive() entry, Groups.player.count already evaluated frame-side.",
+      "tests": [
+        "test_c08_net_server_is_waiting_for_players_registration",
+        "test_all_c08_net_server_is_waiting_for_players_input_evidence_is_exact",
+        "test_net_server_is_waiting_for_players_state",
+        "test_reference_graph_and_actual_c08_net_server_is_waiting_for_players"
+      ],
+      "runtime_proof": "/root/C08NetServerIsWaitingForPlayersProof"
+    },
+    "source_net_server_is_waiting_for_players_result.is_waiting_for_players": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_is_waiting_for_players_state",
+      "godot_symbol": "source_net_server_is_waiting_for_players_result.is_waiting_for_players",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.isWaitingForPlayers()",
+      "java_expr": "            return used < 2;",
+      "rule": "Whether fewer than two active teams have players in a live pvp game (NetServer.java:983-994).",
+      "tests": [
+        "test_c08_net_server_is_waiting_for_players_registration",
+        "test_all_c08_net_server_is_waiting_for_players_input_evidence_is_exact",
+        "test_net_server_is_waiting_for_players_state",
+        "test_reference_graph_and_actual_c08_net_server_is_waiting_for_players"
+      ],
+      "runtime_proof": "/root/C08NetServerIsWaitingForPlayersProof"
+    },
+    "source_mods_ordered_mods_input.last_ordered_mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_ordered_mods_state",
+      "godot_symbol": "source_mods_ordered_mods_input.last_ordered_mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.orderedMods()",
+      "java_expr": "        if(lastOrderedMods == null){",
+      "rule": "The precomputed lastOrderedMods cache (Mods.java:600): an Array of mod name Strings, or null when the cache is dirty.",
+      "tests": [
+        "test_c08_mods_ordered_mods_registration",
+        "test_all_c08_mods_ordered_mods_input_evidence_is_exact",
+        "test_mods_ordered_mods_state",
+        "test_reference_graph_and_actual_c08_mods_ordered_mods"
+      ],
+      "runtime_proof": "/root/C08ModsOrderedModsProof"
+    },
+    "source_mods_ordered_mods_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_ordered_mods_state",
+      "godot_symbol": "source_mods_ordered_mods_input.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.orderedMods()",
+      "java_expr": "            Seq<LoadedMod> enabled = mods.select(LoadedMod::enabled);",
+      "rule": "The precomputed mod list (Mods.java:602): each entry a Dictionary {name, internal_name, enabled, dependencies, soft_dependencies} with meta fields flattened.",
+      "tests": [
+        "test_c08_mods_ordered_mods_registration",
+        "test_all_c08_mods_ordered_mods_input_evidence_is_exact",
+        "test_mods_ordered_mods_state",
+        "test_reference_graph_and_actual_c08_mods_ordered_mods"
+      ],
+      "runtime_proof": "/root/C08ModsOrderedModsProof"
+    },
+    "source_mods_ordered_mods_input.keys": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_ordered_mods_state",
+      "godot_symbol": "source_mods_ordered_mods_input.keys",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.orderedMods()",
+      "java_expr": "            lastOrderedMods = resolveDependencies(enabled.map(m -> m.meta)).orderedKeys().map(mapping::get);",
+      "rule": "The precomputed top-level key order passed through to the N2665 resolveDependencies frame (arc ObjectMap hash order, supplied by the caller).",
+      "tests": [
+        "test_c08_mods_ordered_mods_registration",
+        "test_all_c08_mods_ordered_mods_input_evidence_is_exact",
+        "test_mods_ordered_mods_state",
+        "test_reference_graph_and_actual_c08_mods_ordered_mods"
+      ],
+      "runtime_proof": "/root/C08ModsOrderedModsProof"
+    },
+    "source_mods_ordered_mods_input.settings_enabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_ordered_mods_state",
+      "godot_symbol": "source_mods_ordered_mods_input.settings_enabled",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.orderedMods()",
+      "java_expr": "            lastOrderedMods = resolveDependencies(enabled.map(m -> m.meta)).orderedKeys().map(mapping::get);",
+      "rule": "The precomputed settings bools map passed through to the N2665 resolveDependencies frame.",
+      "tests": [
+        "test_c08_mods_ordered_mods_registration",
+        "test_all_c08_mods_ordered_mods_input_evidence_is_exact",
+        "test_mods_ordered_mods_state",
+        "test_reference_graph_and_actual_c08_mods_ordered_mods"
+      ],
+      "runtime_proof": "/root/C08ModsOrderedModsProof"
+    },
+    "source_mods_ordered_mods_result.ordered_mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_ordered_mods_state",
+      "godot_symbol": "source_mods_ordered_mods_result.ordered_mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.orderedMods()",
+      "java_expr": "        return lastOrderedMods;",
+      "rule": "The ordered mod name Strings (Mods.java:598-608): enabled mods in dependency order, invalid entries included.",
+      "tests": [
+        "test_c08_mods_ordered_mods_registration",
+        "test_all_c08_mods_ordered_mods_input_evidence_is_exact",
+        "test_mods_ordered_mods_state",
+        "test_reference_graph_and_actual_c08_mods_ordered_mods"
+      ],
+      "runtime_proof": "/root/C08ModsOrderedModsProof"
+    },
+    "source_mods_ordered_mods_result.last_ordered_mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_ordered_mods_state",
+      "godot_symbol": "source_mods_ordered_mods_result.last_ordered_mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.orderedMods()",
+      "java_expr": "            lastOrderedMods = resolveDependencies(enabled.map(m -> m.meta)).orderedKeys().map(mapping::get);",
+      "rule": "The lastOrderedMods cache after the call (Mods.java:605): the same list that is returned.",
+      "tests": [
+        "test_c08_mods_ordered_mods_registration",
+        "test_all_c08_mods_ordered_mods_input_evidence_is_exact",
+        "test_mods_ordered_mods_state",
+        "test_reference_graph_and_actual_c08_mods_ordered_mods"
+      ],
+      "runtime_proof": "/root/C08ModsOrderedModsProof"
+    },
+    "source_data_asset_set_hash_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_set_hash_state",
+      "godot_symbol": "source_data_asset_set_hash_input.value",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.setHash(byte[])",
+      "java_expr": "        if(value.length != 32) throw new IllegalArgumentException(\"hash must be 32 bytes long: \" + value.length);",
+      "rule": "The precomputed byte array (DataAsset.java:31-32) as an Array of ints (0-255), the N2664 encodeHash frame shape.",
+      "tests": [
+        "test_c08_data_asset_set_hash_registration",
+        "test_all_c08_data_asset_set_hash_input_evidence_is_exact",
+        "test_data_asset_set_hash_state",
+        "test_reference_graph_and_actual_c08_data_asset_set_hash"
+      ],
+      "runtime_proof": "/root/C08DataAssetSetHashProof"
+    },
+    "source_data_asset_set_hash_result.byte_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_set_hash_state",
+      "godot_symbol": "source_data_asset_set_hash_result.byte_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.setHash(byte[])",
+      "java_expr": "        byteHash = value;",
+      "rule": "The byteHash field after the call (DataAsset.java:33): the input Array as-is on success, null in the error envelope.",
+      "tests": [
+        "test_c08_data_asset_set_hash_registration",
+        "test_all_c08_data_asset_set_hash_input_evidence_is_exact",
+        "test_data_asset_set_hash_state",
+        "test_reference_graph_and_actual_c08_data_asset_set_hash"
+      ],
+      "runtime_proof": "/root/C08DataAssetSetHashProof"
+    },
+    "source_data_asset_set_hash_result.string_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_set_hash_state",
+      "godot_symbol": "source_data_asset_set_hash_result.string_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.setHash(byte[])",
+      "java_expr": "        stringHash = DataAssetCache.encodeHash(value);",
+      "rule": "The stringHash field after the call (DataAsset.java:34): the N2664 encodeHash result on success, null in the error envelope.",
+      "tests": [
+        "test_c08_data_asset_set_hash_registration",
+        "test_all_c08_data_asset_set_hash_input_evidence_is_exact",
+        "test_data_asset_set_hash_state",
+        "test_reference_graph_and_actual_c08_data_asset_set_hash"
+      ],
+      "runtime_proof": "/root/C08DataAssetSetHashProof"
+    },
+    "source_data_asset_set_hash_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_set_hash_state",
+      "godot_symbol": "source_data_asset_set_hash_result.error",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.setHash(byte[])",
+      "java_expr": "        if(value.length != 32) throw new IllegalArgumentException(\"hash must be 32 bytes long: \" + value.length);",
+      "rule": "The Java IllegalArgumentException message (DataAsset.java:32), present only in the error envelope (the N2654 error-envelope precedent).",
+      "tests": [
+        "test_c08_data_asset_set_hash_registration",
+        "test_all_c08_data_asset_set_hash_input_evidence_is_exact",
+        "test_data_asset_set_hash_state",
+        "test_reference_graph_and_actual_c08_data_asset_set_hash"
+      ],
+      "runtime_proof": "/root/C08DataAssetSetHashProof"
+    },
+    "source_data_asset_set_path_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_set_path_state",
+      "godot_symbol": "source_data_asset_set_path_input.path",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.setPath(String)",
+      "java_expr": "    public void setPath(String path){",
+      "rule": "The raw path String argument (DataAsset.java:37), before backslash normalization.",
+      "tests": [
+        "test_c08_data_asset_set_path_registration",
+        "test_all_c08_data_asset_set_path_input_evidence_is_exact",
+        "test_data_asset_set_path_state",
+        "test_reference_graph_and_actual_c08_data_asset_set_path"
+      ],
+      "runtime_proof": "/root/C08DataAssetSetPathProof"
+    },
+    "source_data_asset_set_path_result.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_set_path_state",
+      "godot_symbol": "source_data_asset_set_path_result.path",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.setPath(String)",
+      "java_expr": "        this.path = path.replace('\\\\', '/');",
+      "rule": "The path field after the call (DataAsset.java:38): backslashes replaced with forward slashes.",
+      "tests": [
+        "test_c08_data_asset_set_path_registration",
+        "test_all_c08_data_asset_set_path_input_evidence_is_exact",
+        "test_data_asset_set_path_state",
+        "test_reference_graph_and_actual_c08_data_asset_set_path"
+      ],
+      "runtime_proof": "/root/C08DataAssetSetPathProof"
+    },
+    "source_data_asset_set_path_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_set_path_state",
+      "godot_symbol": "source_data_asset_set_path_result.name",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.setPath(String)",
+      "java_expr": "        this.name = Strings.getFileNameWithoutExtension(path);",
+      "rule": "The name field after the call (DataAsset.java:39): arc getFileNameWithoutExtension of the ORIGINAL path argument.",
+      "tests": [
+        "test_c08_data_asset_set_path_registration",
+        "test_all_c08_data_asset_set_path_input_evidence_is_exact",
+        "test_data_asset_set_path_state",
+        "test_reference_graph_and_actual_c08_data_asset_set_path"
+      ],
+      "runtime_proof": "/root/C08DataAssetSetPathProof"
+    },
+    "source_renderer_clamp_scale_input.target_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_clamp_scale_state",
+      "godot_symbol": "source_renderer_clamp_scale_input.target_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.clampScale()",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "The precomputed targetscale field (Renderer.java:514) before clamping.",
+      "tests": [
+        "test_c08_renderer_clamp_scale_registration",
+        "test_all_c08_renderer_clamp_scale_input_evidence_is_exact",
+        "test_renderer_clamp_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_clamp_scale"
+      ],
+      "runtime_proof": "/root/C08RendererClampScaleProof"
+    },
+    "source_renderer_clamp_scale_input.logic_cutscene": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_clamp_scale_state",
+      "godot_symbol": "source_renderer_clamp_scale_input.logic_cutscene",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.clampScale()",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "The N2671 minScale/maxScale frame bool: control.input.logicCutscene, passed through to both callees.",
+      "tests": [
+        "test_c08_renderer_clamp_scale_registration",
+        "test_all_c08_renderer_clamp_scale_input_evidence_is_exact",
+        "test_renderer_clamp_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_clamp_scale"
+      ],
+      "runtime_proof": "/root/C08RendererClampScaleProof"
+    },
+    "source_renderer_clamp_scale_input.min_zoom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_clamp_scale_state",
+      "godot_symbol": "source_renderer_clamp_scale_input.min_zoom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.clampScale()",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "The minZoom field, passed through to the N2671 minScale callee.",
+      "tests": [
+        "test_c08_renderer_clamp_scale_registration",
+        "test_all_c08_renderer_clamp_scale_input_evidence_is_exact",
+        "test_renderer_clamp_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_clamp_scale"
+      ],
+      "runtime_proof": "/root/C08RendererClampScaleProof"
+    },
+    "source_renderer_clamp_scale_input.min_zoom_in_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_clamp_scale_state",
+      "godot_symbol": "source_renderer_clamp_scale_input.min_zoom_in_game",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.clampScale()",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "The minZoomInGame field, passed through to the N2671 minScale callee.",
+      "tests": [
+        "test_c08_renderer_clamp_scale_registration",
+        "test_all_c08_renderer_clamp_scale_input_evidence_is_exact",
+        "test_renderer_clamp_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_clamp_scale"
+      ],
+      "runtime_proof": "/root/C08RendererClampScaleProof"
+    },
+    "source_renderer_clamp_scale_input.max_zoom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_clamp_scale_state",
+      "godot_symbol": "source_renderer_clamp_scale_input.max_zoom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.clampScale()",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "The maxZoom field, passed through to the N2671 maxScale callee.",
+      "tests": [
+        "test_c08_renderer_clamp_scale_registration",
+        "test_all_c08_renderer_clamp_scale_input_evidence_is_exact",
+        "test_renderer_clamp_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_clamp_scale"
+      ],
+      "runtime_proof": "/root/C08RendererClampScaleProof"
+    },
+    "source_renderer_clamp_scale_input.max_zoom_in_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_clamp_scale_state",
+      "godot_symbol": "source_renderer_clamp_scale_input.max_zoom_in_game",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.clampScale()",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "The maxZoomInGame field, passed through to the N2671 maxScale callee.",
+      "tests": [
+        "test_c08_renderer_clamp_scale_registration",
+        "test_all_c08_renderer_clamp_scale_input_evidence_is_exact",
+        "test_renderer_clamp_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_clamp_scale"
+      ],
+      "runtime_proof": "/root/C08RendererClampScaleProof"
+    },
+    "source_renderer_clamp_scale_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_clamp_scale_state",
+      "godot_symbol": "source_renderer_clamp_scale_input.scl",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.clampScale()",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "The arc Scl scl factor, passed through to both N2671 callees.",
+      "tests": [
+        "test_c08_renderer_clamp_scale_registration",
+        "test_all_c08_renderer_clamp_scale_input_evidence_is_exact",
+        "test_renderer_clamp_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_clamp_scale"
+      ],
+      "runtime_proof": "/root/C08RendererClampScaleProof"
+    },
+    "source_renderer_clamp_scale_input.debug_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_clamp_scale_state",
+      "godot_symbol": "source_renderer_clamp_scale_input.debug_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.clampScale()",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "The arc Scl debugScale factor, passed through to both N2671 callees.",
+      "tests": [
+        "test_c08_renderer_clamp_scale_registration",
+        "test_all_c08_renderer_clamp_scale_input_evidence_is_exact",
+        "test_renderer_clamp_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_clamp_scale"
+      ],
+      "runtime_proof": "/root/C08RendererClampScaleProof"
+    },
+    "source_renderer_clamp_scale_result.target_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_clamp_scale_state",
+      "godot_symbol": "source_renderer_clamp_scale_result.target_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.clampScale()",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "The targetscale field after the call (Renderer.java:514): clamped into [minScale(), maxScale()].",
+      "tests": [
+        "test_c08_renderer_clamp_scale_registration",
+        "test_all_c08_renderer_clamp_scale_input_evidence_is_exact",
+        "test_renderer_clamp_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_clamp_scale"
+      ],
+      "runtime_proof": "/root/C08RendererClampScaleProof"
     }
   },
   "version": 1

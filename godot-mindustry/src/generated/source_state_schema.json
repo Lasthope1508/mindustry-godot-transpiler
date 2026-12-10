@@ -300118,6 +300118,434 @@
       },
       "runtime_proof": "/root/C08UnlockableContentUnlockedProof",
       "rule": "Source-backed UnlockableContent.unlocked() state from UnlockableContent.java."
+    },
+    "source_maps_get_next_map_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_get_next_map_state",
+      "source_slice": "N2679",
+      "keys": {
+        "next_map_override": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        if(nextMapOverride != null){",
+          "rule": "The precomputed nextMapOverride field (Maps.java:75): a map descriptor String, or null when no override is set.",
+          "used_by": [
+            "SourceMapsState.source_maps_get_next_map_state"
+          ]
+        },
+        "shuffler_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        if(shuffler != null) return shuffler.next(mode, previous);",
+          "rule": "The shuffler != null bool (Maps.java:81): whether a custom MapProvider was set via setMapProvider.",
+          "used_by": [
+            "SourceMapsState.source_maps_get_next_map_state"
+          ]
+        },
+        "shuffler_next": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        if(shuffler != null) return shuffler.next(mode, previous);",
+          "rule": "The precomputed shuffler.next(mode, previous) result (Maps.java:81): a map descriptor or null. The provider shuffle is never modeled in GD.",
+          "used_by": [
+            "SourceMapsState.source_maps_get_next_map_state"
+          ]
+        },
+        "shuffle_mode_next": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return shuffleMode.next(mode, previous);",
+          "rule": "The precomputed shuffleMode.next(mode, previous) result (Maps.java:82): a map descriptor or null. The shuffle itself is never modeled in GD.",
+          "used_by": [
+            "SourceMapsState.source_maps_get_next_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsGetNextMapProof",
+      "rule": "Source-backed Maps.getNextMap(Gamemode, Map) state from Maps.java."
+    },
+    "source_maps_get_next_map_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_get_next_map_state",
+      "source_slice": "N2679",
+      "keys": {
+        "next_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return shuffleMode.next(mode, previous);",
+          "rule": "The next map descriptor (Maps.java:74-83), or null when the provider returned null.",
+          "used_by": [
+            "SourceMapsState.source_maps_get_next_map_state"
+          ]
+        },
+        "next_map_override": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            nextMapOverride = null;",
+          "rule": "The nextMapOverride field after the call (Maps.java:77): always null -- the override branch clears it, and it was already null on the provider branches.",
+          "used_by": [
+            "SourceMapsState.source_maps_get_next_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsGetNextMapProof",
+      "rule": "Source-backed Maps.getNextMap(Gamemode, Map) state from Maps.java."
+    },
+    "source_net_server_is_waiting_for_players_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_is_waiting_for_players_state",
+      "source_slice": "N2679",
+      "keys": {
+        "pvp": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(state.rules.pvp && !state.gameOver){",
+          "rule": "The precomputed state.rules.pvp bool (NetServer.java:984).",
+          "used_by": [
+            "SourceNetState.source_net_server_is_waiting_for_players_state"
+          ]
+        },
+        "game_over": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(state.rules.pvp && !state.gameOver){",
+          "rule": "The precomputed state.gameOver bool (NetServer.java:984): a finished game is never waiting.",
+          "used_by": [
+            "SourceNetState.source_net_server_is_waiting_for_players_state"
+          ]
+        },
+        "active_team_player_counts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                if(Groups.player.count(p -> p.team() == t.team) > 0){",
+          "rule": "The precomputed player count per active team (NetServer.java:986-987): one int per state.teams.getActive() entry, Groups.player.count already evaluated frame-side.",
+          "used_by": [
+            "SourceNetState.source_net_server_is_waiting_for_players_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerIsWaitingForPlayersProof",
+      "rule": "Source-backed NetServer.isWaitingForPlayers() state from NetServer.java."
+    },
+    "source_net_server_is_waiting_for_players_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_is_waiting_for_players_state",
+      "source_slice": "N2679",
+      "keys": {
+        "is_waiting_for_players": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            return used < 2;",
+          "rule": "Whether fewer than two active teams have players in a live pvp game (NetServer.java:983-994).",
+          "used_by": [
+            "SourceNetState.source_net_server_is_waiting_for_players_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerIsWaitingForPlayersProof",
+      "rule": "Source-backed NetServer.isWaitingForPlayers() state from NetServer.java."
+    },
+    "source_mods_ordered_mods_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_ordered_mods_state",
+      "source_slice": "N2679",
+      "keys": {
+        "last_ordered_mods": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(lastOrderedMods == null){",
+          "rule": "The precomputed lastOrderedMods cache (Mods.java:600): an Array of mod name Strings, or null when the cache is dirty.",
+          "used_by": [
+            "SourceModsState.source_mods_ordered_mods_state"
+          ]
+        },
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Seq<LoadedMod> enabled = mods.select(LoadedMod::enabled);",
+          "rule": "The precomputed mod list (Mods.java:602): each entry a Dictionary {name, internal_name, enabled, dependencies, soft_dependencies} with meta fields flattened.",
+          "used_by": [
+            "SourceModsState.source_mods_ordered_mods_state"
+          ]
+        },
+        "keys": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            lastOrderedMods = resolveDependencies(enabled.map(m -> m.meta)).orderedKeys().map(mapping::get);",
+          "rule": "The precomputed top-level key order passed through to the N2665 resolveDependencies frame (arc ObjectMap hash order, supplied by the caller).",
+          "used_by": [
+            "SourceModsState.source_mods_ordered_mods_state"
+          ]
+        },
+        "settings_enabled": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            lastOrderedMods = resolveDependencies(enabled.map(m -> m.meta)).orderedKeys().map(mapping::get);",
+          "rule": "The precomputed settings bools map passed through to the N2665 resolveDependencies frame.",
+          "used_by": [
+            "SourceModsState.source_mods_ordered_mods_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsOrderedModsProof",
+      "rule": "Source-backed Mods.orderedMods() state from Mods.java."
+    },
+    "source_mods_ordered_mods_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_ordered_mods_state",
+      "source_slice": "N2679",
+      "keys": {
+        "ordered_mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return lastOrderedMods;",
+          "rule": "The ordered mod name Strings (Mods.java:598-608): enabled mods in dependency order, invalid entries included.",
+          "used_by": [
+            "SourceModsState.source_mods_ordered_mods_state"
+          ]
+        },
+        "last_ordered_mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            lastOrderedMods = resolveDependencies(enabled.map(m -> m.meta)).orderedKeys().map(mapping::get);",
+          "rule": "The lastOrderedMods cache after the call (Mods.java:605): the same list that is returned.",
+          "used_by": [
+            "SourceModsState.source_mods_ordered_mods_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsOrderedModsProof",
+      "rule": "Source-backed Mods.orderedMods() state from Mods.java."
+    },
+    "source_data_asset_set_hash_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_set_hash_state",
+      "source_slice": "N2679",
+      "keys": {
+        "value": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        if(value.length != 32) throw new IllegalArgumentException(\"hash must be 32 bytes long: \" + value.length);",
+          "rule": "The precomputed byte array (DataAsset.java:31-32) as an Array of ints (0-255), the N2664 encodeHash frame shape.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_set_hash_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetSetHashProof",
+      "rule": "Source-backed DataAsset.setHash(byte[]) state from DataAsset.java."
+    },
+    "source_data_asset_set_hash_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_set_hash_state",
+      "source_slice": "N2679",
+      "keys": {
+        "byte_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        byteHash = value;",
+          "rule": "The byteHash field after the call (DataAsset.java:33): the input Array as-is on success, null in the error envelope.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_set_hash_state"
+          ]
+        },
+        "string_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        stringHash = DataAssetCache.encodeHash(value);",
+          "rule": "The stringHash field after the call (DataAsset.java:34): the N2664 encodeHash result on success, null in the error envelope.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_set_hash_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        if(value.length != 32) throw new IllegalArgumentException(\"hash must be 32 bytes long: \" + value.length);",
+          "rule": "The Java IllegalArgumentException message (DataAsset.java:32), present only in the error envelope (the N2654 error-envelope precedent).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_set_hash_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetSetHashProof",
+      "rule": "Source-backed DataAsset.setHash(byte[]) state from DataAsset.java."
+    },
+    "source_data_asset_set_path_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_set_path_state",
+      "source_slice": "N2679",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "    public void setPath(String path){",
+          "rule": "The raw path String argument (DataAsset.java:37), before backslash normalization.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_set_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetSetPathProof",
+      "rule": "Source-backed DataAsset.setPath(String) state from DataAsset.java."
+    },
+    "source_data_asset_set_path_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_set_path_state",
+      "source_slice": "N2679",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        this.path = path.replace('\\\\', '/');",
+          "rule": "The path field after the call (DataAsset.java:38): backslashes replaced with forward slashes.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_set_path_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        this.name = Strings.getFileNameWithoutExtension(path);",
+          "rule": "The name field after the call (DataAsset.java:39): arc getFileNameWithoutExtension of the ORIGINAL path argument.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_set_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetSetPathProof",
+      "rule": "Source-backed DataAsset.setPath(String) state from DataAsset.java."
+    },
+    "source_renderer_clamp_scale_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_clamp_scale_state",
+      "source_slice": "N2679",
+      "keys": {
+        "target_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "The precomputed targetscale field (Renderer.java:514) before clamping.",
+          "used_by": [
+            "SourceRendererState.source_renderer_clamp_scale_state"
+          ]
+        },
+        "logic_cutscene": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "The N2671 minScale/maxScale frame bool: control.input.logicCutscene, passed through to both callees.",
+          "used_by": [
+            "SourceRendererState.source_renderer_clamp_scale_state"
+          ]
+        },
+        "min_zoom": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "The minZoom field, passed through to the N2671 minScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_clamp_scale_state"
+          ]
+        },
+        "min_zoom_in_game": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "The minZoomInGame field, passed through to the N2671 minScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_clamp_scale_state"
+          ]
+        },
+        "max_zoom": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "The maxZoom field, passed through to the N2671 maxScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_clamp_scale_state"
+          ]
+        },
+        "max_zoom_in_game": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "The maxZoomInGame field, passed through to the N2671 maxScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_clamp_scale_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "The arc Scl scl factor, passed through to both N2671 callees.",
+          "used_by": [
+            "SourceRendererState.source_renderer_clamp_scale_state"
+          ]
+        },
+        "debug_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "The arc Scl debugScale factor, passed through to both N2671 callees.",
+          "used_by": [
+            "SourceRendererState.source_renderer_clamp_scale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererClampScaleProof",
+      "rule": "Source-backed Renderer.clampScale() state from Renderer.java."
+    },
+    "source_renderer_clamp_scale_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_clamp_scale_state",
+      "source_slice": "N2679",
+      "keys": {
+        "target_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "The targetscale field after the call (Renderer.java:514): clamped into [minScale(), maxScale()].",
+          "used_by": [
+            "SourceRendererState.source_renderer_clamp_scale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererClampScaleProof",
+      "rule": "Source-backed Renderer.clampScale() state from Renderer.java."
     }
   },
   "version": 1

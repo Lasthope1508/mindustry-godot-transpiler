@@ -200,6 +200,33 @@ static func source_net_server_assign_team_iterable_state(assigned_team: int) -> 
 static func source_net_server_invalid_state(f: float) -> Dictionary:
 	return {"invalid": is_inf(f) or is_nan(f)}
 
+# NetServer.isWaitingForPlayers() (N2679,
+# NetServer.java:983-994):
+#     public boolean isWaitingForPlayers(){
+#         if(state.rules.pvp && !state.gameOver){
+#             int used = 0;
+#             for(TeamData t : state.teams.getActive()){
+#                 if(Groups.player.count(p -> p.team() == t.team) > 0){
+#                     used++;
+#                 }
+#             }
+#             return used < 2;
+#         }
+#         return false;
+#     }
+# Frame: the pvp and gameOver bools plus the player
+# count per active team precomputed; GD counts the
+# teams with at least one player itself. Between
+# invalid (667) and fixName (1145) in Java order.
+static func source_net_server_is_waiting_for_players_state(pvp: bool, game_over: bool, active_team_player_counts: Array) -> Dictionary:
+	if pvp and not game_over:
+		var used := 0
+		for count in active_team_player_counts:
+			if count > 0:
+				used += 1
+		return {"is_waiting_for_players": used < 2}
+	return {"is_waiting_for_players": false}
+
 # arc Color.valueOf(String) alpha, modelled for checkColor
 # (Color.java:114-132): a leading '#' shifts the offset by 1;
 # fewer than 6 hex digits after the offset throws

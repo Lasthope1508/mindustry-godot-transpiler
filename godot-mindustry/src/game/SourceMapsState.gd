@@ -27,6 +27,31 @@ class_name SourceMapsState
 static func source_maps_get_shuffle_mode_state(shuffle_mode: String) -> Dictionary:
 	return {"shuffle_mode": "ShuffleMode." + shuffle_mode}
 
+# Maps.getNextMap(Gamemode, Map) (N2679, Maps.java:74-83):
+#     public @Nullable Map getNextMap(Gamemode mode, @Nullable Map previous){
+#         if(nextMapOverride != null){
+#             Map next = nextMapOverride;
+#             nextMapOverride = null;
+#             return next;
+#         }
+#         if(shuffler != null) return shuffler.next(mode, previous);
+#         return shuffleMode.next(mode, previous);
+#     }
+# Frame: the override descriptor (or null), the
+# shuffler != null bool, and both provider results
+# precomputed -- the shuffle itself is never modeled
+# (the N2629 ShuffleMode.next precedent). The
+# override-clear side effect is part of the return
+# state: next_map_override always reads null after
+# the call. Between getShuffleMode (55) and all
+# (86) in Java order.
+static func source_maps_get_next_map_state(next_map_override: Variant, shuffler_present: bool, shuffler_next: Variant, shuffle_mode_next: Variant) -> Dictionary:
+	if next_map_override != null:
+		return {"next_map": next_map_override, "next_map_override": null}
+	if shuffler_present:
+		return {"next_map": shuffler_next, "next_map_override": null}
+	return {"next_map": shuffle_mode_next, "next_map_override": null}
+
 # Maps.all() (N2671, Maps.java:86-88):
 #     public Seq<Map> all(){
 #         return maps;

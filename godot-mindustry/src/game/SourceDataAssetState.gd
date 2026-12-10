@@ -157,6 +157,46 @@ static func source_data_asset_type_create_state(asset_kind: String) -> Dictionar
 static func source_data_asset_type_localized_state(type_name: String, localized: String) -> Dictionary:
 	return {"localized": localized}
 
+# DataAsset.setHash(byte[]) (N2679,
+# DataAsset.java:31-35):
+#     public void setHash(byte[] value){
+#         if(value.length != 32) throw new IllegalArgumentException(...);
+#         byteHash = value;
+#         stringHash = DataAssetCache.encodeHash(value);
+#     }
+# Frame: the byte array as an Array of ints. GD
+# validates the length itself -- before assigning,
+# so a wrong length leaves both fields null in the
+# error envelope (the N2654 precedent) with the
+# exact Java message -- and calls the already-ported
+# N2664 encodeHash function directly. byteHash is
+# assigned by reference, so the input Array is
+# returned as-is. Before setPath (37) in Java order.
+static func source_data_asset_set_hash_state(value: Array) -> Dictionary:
+	if value.size() != 32:
+		return {"byte_hash": null, "string_hash": null, "error": "hash must be 32 bytes long: " + str(value.size())}
+	return {"byte_hash": value, "string_hash": source_data_asset_cache_encode_hash_state(value).get("hash")}
+
+# DataAsset.setPath(String) (N2679,
+# DataAsset.java:37-40): path is normalized to
+# forward slashes, but name comes from arc
+# Strings.getFileNameWithoutExtension applied to
+# the ORIGINAL argument (Strings.java:64-73:
+# getFileName splits only on the last forward
+# slash, then the last-dot extension is stripped)
+# -- so a backslash path keeps its backslashes in
+# name. GD implements that arc logic itself.
+# Between setHash (31) and getFullPath (44) in
+# Java order.
+static func source_data_asset_set_path_state(path: String) -> Dictionary:
+	var file_name := path
+	var slash_index := path.rfind("/")
+	if slash_index >= 0:
+		file_name = path.substr(slash_index + 1)
+	var dot_index := file_name.rfind(".")
+	var asset_name := file_name if dot_index == -1 else file_name.substr(0, dot_index)
+	return {"path": path.replace("\\", "/"), "name": asset_name}
+
 # DataAsset.getFullPath() (DataAsset.java:44-46):
 #     public String getFullPath(){
 #         return getType().folder + "/" + path;
