@@ -536,6 +536,50 @@ static func source_unlockable_content_get_logic_id_state(logic_id: int) -> Dicti
 static func source_unlockable_content_display_description_state(description: String, mod_present: bool, mod_suffix: String) -> Dictionary:
 	return {"display_description": description if not mod_present else description + mod_suffix}
 
+# UnlockableContent.emoji() (N2668, UnlockableContent.java:205-206):
+#     public String emoji(){
+#         return Fonts.getUnicodeStr(name);
+#     }
+# Frame: the lookup key is the precomputed content `name` and the
+# Fonts stringIcons map is precomputed (Fonts.java:141,
+# stringIcons.put(name, ((char)ch) + "")); GD reads the map with
+# the Java default "" for a missing name. The live Fonts class is
+# never carried into the frame.
+# First of the three N2668 emoji methods, in Java order (emoji 205,
+# emojiChar 209, hasEmoji 214), between displayDescription (140)
+# and isHidden (229).
+static func source_unlockable_content_emoji_state(name: String, string_icons: Dictionary) -> Dictionary:
+	return {"emoji": string_icons.get(name, "")}
+
+# UnlockableContent.emojiChar() (N2668, UnlockableContent.java:209-210):
+#     public int emojiChar(){
+#         return Fonts.getUnicode(name);
+#     }
+# Frame: the lookup key is the precomputed content `name` and the
+# Fonts unicodeIcons map is precomputed (Fonts.java:140,
+# unicodeIcons.put(name, ch)); GD reads the map with the Java
+# default 0 for a missing name. The live Fonts class is never
+# carried into the frame.
+# Second of the three N2668 emoji methods, in Java order (emoji 205,
+# emojiChar 209, hasEmoji 214), between displayDescription (140)
+# and isHidden (229).
+static func source_unlockable_content_emoji_char_state(name: String, unicode_icons: Dictionary) -> Dictionary:
+	return {"emoji_char": unicode_icons.get(name, 0)}
+
+# UnlockableContent.hasEmoji() (N2668, UnlockableContent.java:214-215):
+#     public boolean hasEmoji(){
+#         return Fonts.hasUnicodeStr(name);
+#     }
+# Frame: the lookup key is the precomputed content `name` and the
+# Fonts stringIcons map is precomputed (Fonts.java:141); GD checks
+# membership with the Java semantics (containsKey). The live Fonts
+# class is never carried into the frame.
+# Third and last of the three N2668 emoji methods, in Java order
+# (emoji 205, emojiChar 209, hasEmoji 214), between
+# displayDescription (140) and isHidden (229).
+static func source_unlockable_content_has_emoji_state(name: String, string_icons: Dictionary) -> Dictionary:
+	return {"has_emoji": string_icons.has(name)}
+
 # UnlockableContent.isHidden() (N2605, UnlockableContent.java:229-231):
 #     public boolean isHidden(){
 #         return false;

@@ -105050,6 +105050,476 @@
       ],
       "runtime_proof": "/root/C08NoiseFilterIconProof",
       "rule": "Source-backed NoiseFilter.icon() state from NoiseFilter.java."
+    },
+    "SourceGenerateFilterState.source_ore_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+      "source_method": "OreFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_ore_filter_icon_registration",
+        "test_all_c08_ore_filter_icon_input_evidence_is_exact",
+        "test_ore_filter_icon_state",
+        "test_reference_graph_and_actual_c08_ore_filter_icon"
+      ],
+      "runtime_proof": "/root/C08OreFilterIconProof",
+      "rule": "Source-backed OreFilter.icon() state from OreFilter.java."
+    },
+    "SourceGenerateFilterState.source_ore_median_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/OreMedianFilter.java",
+      "source_method": "OreMedianFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_ore_median_filter_icon_registration",
+        "test_all_c08_ore_median_filter_icon_input_evidence_is_exact",
+        "test_ore_median_filter_icon_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_icon"
+      ],
+      "runtime_proof": "/root/C08OreMedianFilterIconProof",
+      "rule": "Source-backed OreMedianFilter.icon() state from OreMedianFilter.java."
+    },
+    "SourceGenerateFilterState.source_river_noise_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "source_method": "RiverNoiseFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_river_noise_filter_icon_registration",
+        "test_all_c08_river_noise_filter_icon_input_evidence_is_exact",
+        "test_river_noise_filter_icon_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_icon"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterIconProof",
+      "rule": "Source-backed RiverNoiseFilter.icon() state from RiverNoiseFilter.java."
+    },
+    "SourceGenerateFilterState.source_scatter_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "source_method": "ScatterFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_scatter_filter_icon_registration",
+        "test_all_c08_scatter_filter_icon_input_evidence_is_exact",
+        "test_scatter_filter_icon_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_icon"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterIconProof",
+      "rule": "Source-backed ScatterFilter.icon() state from ScatterFilter.java."
+    },
+    "SourceGenerateFilterState.source_spawn_path_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+      "source_method": "SpawnPathFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_spawn_path_filter_icon_registration",
+        "test_all_c08_spawn_path_filter_icon_input_evidence_is_exact",
+        "test_spawn_path_filter_icon_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_icon"
+      ],
+      "runtime_proof": "/root/C08SpawnPathFilterIconProof",
+      "rule": "Source-backed SpawnPathFilter.icon() state from SpawnPathFilter.java."
+    },
+    "SourceGenerateFilterState.source_terrain_filter_icon_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+      "source_method": "TerrainFilter.icon()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_terrain_filter_icon_registration",
+        "test_all_c08_terrain_filter_icon_input_evidence_is_exact",
+        "test_terrain_filter_icon_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_icon"
+      ],
+      "runtime_proof": "/root/C08TerrainFilterIconProof",
+      "rule": "Source-backed TerrainFilter.icon() state from TerrainFilter.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.emoji()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_emoji_input.name"
+        },
+        {
+          "name": "string_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_emoji_input.string_icons"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "emoji"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_emoji_registration",
+        "test_all_c08_unlockable_content_emoji_input_evidence_is_exact",
+        "test_unlockable_content_emoji_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_emoji"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentEmojiProof",
+      "rule": "Source-backed UnlockableContent.emoji() state from UnlockableContent.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_emoji_char_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.emojiChar()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_emoji_char_input.name"
+        },
+        {
+          "name": "unicode_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_emoji_char_input.unicode_icons"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "emoji_char"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_emoji_char_registration",
+        "test_all_c08_unlockable_content_emoji_char_input_evidence_is_exact",
+        "test_unlockable_content_emoji_char_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_emoji_char"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentEmojiCharProof",
+      "rule": "Source-backed UnlockableContent.emojiChar() state from UnlockableContent.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_has_emoji_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.hasEmoji()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_has_emoji_input.name"
+        },
+        {
+          "name": "string_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_has_emoji_input.string_icons"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_emoji"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_has_emoji_registration",
+        "test_all_c08_unlockable_content_has_emoji_input_evidence_is_exact",
+        "test_unlockable_content_has_emoji_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_has_emoji"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentHasEmojiProof",
+      "rule": "Source-backed UnlockableContent.hasEmoji() state from UnlockableContent.java."
+    },
+    "SourceMapsState.source_maps_custom_maps_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.customMaps()",
+      "params": [
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_custom_maps_input.maps"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "maps"
+      ],
+      "tests": [
+        "test_c08_maps_custom_maps_registration",
+        "test_all_c08_maps_custom_maps_input_evidence_is_exact",
+        "test_maps_custom_maps_state",
+        "test_reference_graph_and_actual_c08_maps_custom_maps"
+      ],
+      "runtime_proof": "/root/C08MapsCustomMapsProof",
+      "rule": "Source-backed Maps.customMaps() state from Maps.java."
+    },
+    "SourceMapsState.source_maps_default_maps_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.defaultMaps()",
+      "params": [
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_default_maps_input.maps"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "maps"
+      ],
+      "tests": [
+        "test_c08_maps_default_maps_registration",
+        "test_all_c08_maps_default_maps_input_evidence_is_exact",
+        "test_maps_default_maps_state",
+        "test_reference_graph_and_actual_c08_maps_default_maps"
+      ],
+      "runtime_proof": "/root/C08MapsDefaultMapsProof",
+      "rule": "Source-backed Maps.defaultMaps() state from Maps.java."
+    },
+    "SourceMapsState.source_maps_modded_maps_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.moddedMaps()",
+      "params": [
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_modded_maps_input.maps"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "maps"
+      ],
+      "tests": [
+        "test_c08_maps_modded_maps_registration",
+        "test_all_c08_maps_modded_maps_input_evidence_is_exact",
+        "test_maps_modded_maps_state",
+        "test_reference_graph_and_actual_c08_maps_modded_maps"
+      ],
+      "runtime_proof": "/root/C08MapsModdedMapsProof",
+      "rule": "Source-backed Maps.moddedMaps() state from Maps.java."
+    },
+    "SourceUnitTypeState.source_unit_engine_copy_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.UnitEngine.copy()",
+      "params": [
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.y"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.radius"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.rotation"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "x",
+        "y",
+        "radius",
+        "rotation"
+      ],
+      "tests": [
+        "test_c08_unit_engine_copy_registration",
+        "test_all_c08_unit_engine_copy_input_evidence_is_exact",
+        "test_unit_engine_copy_state",
+        "test_reference_graph_and_actual_c08_unit_engine_copy"
+      ],
+      "runtime_proof": "/root/C08UnitEngineCopyProof",
+      "rule": "Source-backed UnitType.UnitEngine.copy() state from UnitType.java."
+    },
+    "SourceGenerateFilterState.source_ore_filter_icon_state; SourceGenerateFilterState.source_ore_median_filter_icon_state; SourceGenerateFilterState.source_river_noise_filter_icon_state; SourceGenerateFilterState.source_scatter_filter_icon_state; SourceGenerateFilterState.source_spawn_path_filter_icon_state; SourceGenerateFilterState.source_terrain_filter_icon_state; SourceContentRegistryRuntimeState.source_unlockable_content_emoji_state; SourceContentRegistryRuntimeState.source_unlockable_content_emoji_char_state; SourceContentRegistryRuntimeState.source_unlockable_content_has_emoji_state; SourceMapsState.source_maps_custom_maps_state; SourceMapsState.source_maps_default_maps_state; SourceMapsState.source_maps_modded_maps_state; SourceUnitTypeState.source_unit_engine_copy_state": {
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java; core/src/mindustry/maps/filters/OreMedianFilter.java; core/src/mindustry/maps/filters/RiverNoiseFilter.java; core/src/mindustry/maps/filters/ScatterFilter.java; core/src/mindustry/maps/filters/SpawnPathFilter.java; core/src/mindustry/maps/filters/TerrainFilter.java; core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/maps/Maps.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "OreFilter.icon(); OreMedianFilter.icon(); RiverNoiseFilter.icon(); ScatterFilter.icon(); SpawnPathFilter.icon(); TerrainFilter.icon(); UnlockableContent.emoji(); UnlockableContent.emojiChar(); UnlockableContent.hasEmoji(); Maps.customMaps(); Maps.defaultMaps(); Maps.moddedMaps(); UnitType.UnitEngine.copy()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_emoji_input.name"
+        },
+        {
+          "name": "string_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_emoji_input.string_icons"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_emoji_char_input.name"
+        },
+        {
+          "name": "unicode_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_emoji_char_input.unicode_icons"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_has_emoji_input.name"
+        },
+        {
+          "name": "string_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_has_emoji_input.string_icons"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_custom_maps_input.maps"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_default_maps_input.maps"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_modded_maps_input.maps"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.y"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.radius"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.rotation"
+        }
+      ],
+      "return_keys": [
+        "icon",
+        "icon",
+        "icon",
+        "icon",
+        "icon",
+        "icon",
+        "emoji",
+        "emoji_char",
+        "has_emoji",
+        "maps",
+        "maps",
+        "maps",
+        "x",
+        "y",
+        "radius",
+        "rotation"
+      ],
+      "tests": [
+        "test_c08_ore_filter_icon_registration",
+        "test_all_c08_ore_filter_icon_input_evidence_is_exact",
+        "test_ore_filter_icon_state",
+        "test_reference_graph_and_actual_c08_ore_filter_icon",
+        "test_c08_ore_median_filter_icon_registration",
+        "test_all_c08_ore_median_filter_icon_input_evidence_is_exact",
+        "test_ore_median_filter_icon_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_icon",
+        "test_c08_river_noise_filter_icon_registration",
+        "test_all_c08_river_noise_filter_icon_input_evidence_is_exact",
+        "test_river_noise_filter_icon_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_icon",
+        "test_c08_scatter_filter_icon_registration",
+        "test_all_c08_scatter_filter_icon_input_evidence_is_exact",
+        "test_scatter_filter_icon_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_icon",
+        "test_c08_spawn_path_filter_icon_registration",
+        "test_all_c08_spawn_path_filter_icon_input_evidence_is_exact",
+        "test_spawn_path_filter_icon_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_icon",
+        "test_c08_terrain_filter_icon_registration",
+        "test_all_c08_terrain_filter_icon_input_evidence_is_exact",
+        "test_terrain_filter_icon_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_icon",
+        "test_c08_unlockable_content_emoji_registration",
+        "test_all_c08_unlockable_content_emoji_input_evidence_is_exact",
+        "test_unlockable_content_emoji_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_emoji",
+        "test_c08_unlockable_content_emoji_char_registration",
+        "test_all_c08_unlockable_content_emoji_char_input_evidence_is_exact",
+        "test_unlockable_content_emoji_char_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_emoji_char",
+        "test_c08_unlockable_content_has_emoji_registration",
+        "test_all_c08_unlockable_content_has_emoji_input_evidence_is_exact",
+        "test_unlockable_content_has_emoji_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_has_emoji",
+        "test_c08_maps_custom_maps_registration",
+        "test_all_c08_maps_custom_maps_input_evidence_is_exact",
+        "test_maps_custom_maps_state",
+        "test_reference_graph_and_actual_c08_maps_custom_maps",
+        "test_c08_maps_default_maps_registration",
+        "test_all_c08_maps_default_maps_input_evidence_is_exact",
+        "test_maps_default_maps_state",
+        "test_reference_graph_and_actual_c08_maps_default_maps",
+        "test_c08_maps_modded_maps_registration",
+        "test_all_c08_maps_modded_maps_input_evidence_is_exact",
+        "test_maps_modded_maps_state",
+        "test_reference_graph_and_actual_c08_maps_modded_maps",
+        "test_c08_unit_engine_copy_registration",
+        "test_all_c08_unit_engine_copy_input_evidence_is_exact",
+        "test_unit_engine_copy_state",
+        "test_reference_graph_and_actual_c08_unit_engine_copy"
+      ],
+      "runtime_proof": "/root/C08OreFilterIconProof; /root/C08OreMedianFilterIconProof; /root/C08RiverNoiseFilterIconProof; /root/C08ScatterFilterIconProof; /root/C08SpawnPathFilterIconProof; /root/C08TerrainFilterIconProof; /root/C08UnlockableContentEmojiProof; /root/C08UnlockableContentEmojiCharProof; /root/C08UnlockableContentHasEmojiProof; /root/C08MapsCustomMapsProof; /root/C08MapsDefaultMapsProof; /root/C08MapsModdedMapsProof; /root/C08UnitEngineCopyProof",
+      "rule": "Source-backed mixed accessors (6 filter icon(), 3 UnlockableContent emoji, 3 Maps selects, UnitEngine.copy()) state from maps/filters, ctype, maps, type (N2668 bundled).",
+      "return_type": "Dictionary"
     }
   },
   "policy": {

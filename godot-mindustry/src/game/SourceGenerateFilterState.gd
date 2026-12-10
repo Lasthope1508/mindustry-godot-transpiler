@@ -640,3 +640,87 @@ static func source_mirror_filter_icon_state() -> Dictionary:
 # icon() family is new in this file.
 static func source_noise_filter_icon_state() -> Dictionary:
 	return {"icon": char(63686)}
+
+# OreFilter.icon() (N2668, OreFilter.java:27-28):
+#     public char icon(){
+#         return Iconc.blockOreCopper;
+#     }
+# Iconc.blockOreCopper is the generated char constant for codepoint 63684
+# (U+F8C4) -- icons.properties `63684=ore-copper|block-ore-copper-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63684), a real String (TYPE_STRING).
+# First of the six N2668 icon() methods, appended at the end of
+# the file in draft order (Ore, OreMedian, RiverNoise, Scatter,
+# SpawnPath, Terrain); the icon() family continues from N2667.
+static func source_ore_filter_icon_state() -> Dictionary:
+	return {"icon": char(63684)}
+
+# OreMedianFilter.icon() (N2668, OreMedianFilter.java:31-32):
+#     public char icon(){
+#         return Iconc.blockOreLead;
+#     }
+# Iconc.blockOreLead is the generated char constant for codepoint 63683
+# (U+F8C3) -- icons.properties `63683=ore-lead|block-ore-lead-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63683), a real String (TYPE_STRING).
+# Second of the six N2668 icon() methods, appended at the end of
+# the file in draft order (Ore, OreMedian, RiverNoise, Scatter,
+# SpawnPath, Terrain); the icon() family continues from N2667.
+static func source_ore_median_filter_icon_state() -> Dictionary:
+	return {"icon": char(63683)}
+
+# RiverNoiseFilter.icon() (N2668, RiverNoiseFilter.java:29-30):
+#     public char icon(){
+#         return Iconc.blockShallowWater;
+#     }
+# Iconc.blockShallowWater is the generated char constant for codepoint 63741
+# (U+F8FD) -- icons.properties `63741=shallow-water|block-shallow-water-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63741), a real String (TYPE_STRING).
+# Third of the six N2668 icon() methods, appended at the end of
+# the file in draft order (Ore, OreMedian, RiverNoise, Scatter,
+# SpawnPath, Terrain); the icon() family continues from N2667.
+static func source_river_noise_filter_icon_state() -> Dictionary:
+	return {"icon": char(63741)}
+
+# ScatterFilter.icon() (N2668, ScatterFilter.java:24-25):
+#     public char icon(){
+#         return Iconc.blockBoulder;
+#     }
+# Iconc.blockBoulder is the generated char constant for codepoint 63435
+# (U+F7CB) -- icons.properties `63435=boulder|block-boulder-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63435), a real String (TYPE_STRING).
+# Fourth of the six N2668 icon() methods, appended at the end of
+# the file in draft order (Ore, OreMedian, RiverNoise, Scatter,
+# SpawnPath, Terrain); the icon() family continues from N2667.
+static func source_scatter_filter_icon_state() -> Dictionary:
+	return {"icon": char(63435)}
+
+# SpawnPathFilter.icon() (N2668, SpawnPathFilter.java:30-31):
+#     public char icon(){
+#         return Iconc.blockCoreZone;
+#     }
+# Iconc.blockCoreZone is the generated char constant for codepoint 63159
+# (U+F6B7) -- icons.properties `63159=core-zone|block-core-zone-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63159), a real String (TYPE_STRING).
+# Fifth of the six N2668 icon() methods, appended at the end of
+# the file in draft order (Ore, OreMedian, RiverNoise, Scatter,
+# SpawnPath, Terrain); the icon() family continues from N2667.
+static func source_spawn_path_filter_icon_state() -> Dictionary:
+	return {"icon": char(63159)}
+
+# TerrainFilter.icon() (N2668, TerrainFilter.java:30-31):
+#     public char icon(){
+#         return Iconc.blockStoneWall;
+#     }
+# Iconc.blockStoneWall is the generated char constant for codepoint 63447
+# (U+F7D7) -- icons.properties `63447=stone-wall|block-stone-wall-ui`, generated
+# by AssetsProcess (kebabToCamel + strip 'Ui'). GD returns
+# the one-char String char(63447), a real String (TYPE_STRING).
+# Sixth and last of the six N2668 icon() methods, appended at the end of
+# the file in draft order (Ore, OreMedian, RiverNoise, Scatter,
+# SpawnPath, Terrain); the icon() family continues from N2667.
+static func source_terrain_filter_icon_state() -> Dictionary:
+	return {"icon": char(63447)}

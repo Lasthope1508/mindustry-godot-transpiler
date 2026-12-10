@@ -576,6 +576,25 @@ static func source_unit_type_research_requirements_state(cached_requirements: Va
 			out.append({"item": entry.get("item"), "amount": rounded})
 	return {"requirements": out, "cached_requirements": out, "branch": "computed"}
 
+# UnitType.UnitEngine.copy() (N2668, UnitType.java:2057-2059):
+#     public UnitEngine copy(){
+#         try{
+#             return (UnitEngine)clone();
+#         }catch(CloneNotSupportedException awful){
+#             throw new RuntimeException("fantastic", awful);
+#         }
+#     }
+# Frame: clone() copies the four fields (x, y, radius, rotation --
+# UnitType.java:2007, set by the constructor at 2010-2014); the frame
+# supplies the four precomputed field values and GD returns them as a
+# Dictionary. The catch branch is not modeled: a GD copy of four plain
+# floats cannot fail, so there is no failure mode to port. The live
+# UnitEngine is never carried into the frame.
+# After researchRequirements (1408) in Java order, before the
+# generated bridges.
+static func source_unit_engine_copy_state(x: float, y: float, radius: float, rotation: float) -> Dictionary:
+	return {"x": x, "y": y, "radius": radius, "rotation": rotation}
+
 static func generated_create_controller_bridge_state(controller_get: Callable, unit: Variant) -> Dictionary:
 	var result: Variant = _generated_call(source_text.SOURCE_UNIT_TYPE_CREATE_CONTROLLER_GENERATED_METHOD, [controller_get, unit])
 	var canonical := create_controller_state(controller_get, unit)

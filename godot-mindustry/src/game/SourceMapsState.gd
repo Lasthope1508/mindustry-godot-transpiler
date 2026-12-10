@@ -27,6 +27,63 @@ class_name SourceMapsState
 static func source_maps_get_shuffle_mode_state(shuffle_mode: String) -> Dictionary:
 	return {"shuffle_mode": "ShuffleMode." + shuffle_mode}
 
+# Maps.customMaps() (N2668, Maps.java:91-92):
+#     public Seq<Map> customMaps(){
+#         return maps.select(m -> m.custom);
+#     }
+# Frame: a pure select over the precomputed map list -- an Array of
+# entry Dictionaries with "custom" (bool) and "mod" (Variant, null
+# when unmodded) keys (the N2651 byName precedent); the live
+# Seq<Map> is never carried into the frame. GD builds a new Array
+# and never mutates the input.
+# First of the three N2668 Maps selects, in Java order (customMaps 91,
+# defaultMaps 96, moddedMaps 101), between getShuffleMode (55) and
+# byName (105).
+static func source_maps_custom_maps_state(maps: Array) -> Dictionary:
+	var out: Array = []
+	for entry in maps:
+		if entry.get("custom", false):
+			out.append(entry)
+	return {"maps": out}
+
+# Maps.defaultMaps() (N2668, Maps.java:96-97):
+#     public Seq<Map> defaultMaps(){
+#         return maps.select(m -> !m.custom && m.mod == null);
+#     }
+# Frame: a pure select over the precomputed map list -- an Array of
+# entry Dictionaries with "custom" (bool) and "mod" (Variant, null
+# when unmodded) keys (the N2651 byName precedent); the live
+# Seq<Map> is never carried into the frame. GD builds a new Array
+# and never mutates the input.
+# Second of the three N2668 Maps selects, in Java order (customMaps 91,
+# defaultMaps 96, moddedMaps 101), between getShuffleMode (55) and
+# byName (105).
+static func source_maps_default_maps_state(maps: Array) -> Dictionary:
+	var out: Array = []
+	for entry in maps:
+		if not entry.get("custom", false) and entry.get("mod") == null:
+			out.append(entry)
+	return {"maps": out}
+
+# Maps.moddedMaps() (N2668, Maps.java:101-102):
+#     public Seq<Map> moddedMaps(){
+#         return maps.select(m -> m.mod != null);
+#     }
+# Frame: a pure select over the precomputed map list -- an Array of
+# entry Dictionaries with "custom" (bool) and "mod" (Variant, null
+# when unmodded) keys (the N2651 byName precedent); the live
+# Seq<Map> is never carried into the frame. GD builds a new Array
+# and never mutates the input.
+# Third and last of the three N2668 Maps selects, in Java order
+# (customMaps 91, defaultMaps 96, moddedMaps 101), between
+# getShuffleMode (55) and byName (105).
+static func source_maps_modded_maps_state(maps: Array) -> Dictionary:
+	var out: Array = []
+	for entry in maps:
+		if entry.get("mod") != null:
+			out.append(entry)
+	return {"maps": out}
+
 # Maps.byName(String) (N2651, Maps.java:105-107):
 #     public Map byName(String name){
 #         return maps.find(m -> m.name().equals(name));

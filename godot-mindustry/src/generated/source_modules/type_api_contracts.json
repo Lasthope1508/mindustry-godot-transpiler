@@ -5108,6 +5108,155 @@
       "rule": "Source-backed N2645 mixed singles x6 bundle (C8-29 SLOT-B12, Tier B): GenerateFilter.GenerateInput.tile(float, float), SectorDamage.cost(Tile), SerpuloPlanetGenerator.allowNumberedLaunch(Sector), Item.getAllOres(), ContentAsset.hashData(), Liquid.getAnimationFrame().",
       "return_type": "Dictionary"
     },
+    "SourceGenerateFilterState.source_ore_filter_icon_state; SourceGenerateFilterState.source_ore_median_filter_icon_state; SourceGenerateFilterState.source_river_noise_filter_icon_state; SourceGenerateFilterState.source_scatter_filter_icon_state; SourceGenerateFilterState.source_spawn_path_filter_icon_state; SourceGenerateFilterState.source_terrain_filter_icon_state; SourceContentRegistryRuntimeState.source_unlockable_content_emoji_state; SourceContentRegistryRuntimeState.source_unlockable_content_emoji_char_state; SourceContentRegistryRuntimeState.source_unlockable_content_has_emoji_state; SourceMapsState.source_maps_custom_maps_state; SourceMapsState.source_maps_default_maps_state; SourceMapsState.source_maps_modded_maps_state; SourceUnitTypeState.source_unit_engine_copy_state": {
+      "canonical_contract": "source_api_contracts.SourceGenerateFilterState.source_ore_filter_icon_state; SourceGenerateFilterState.source_ore_median_filter_icon_state; SourceGenerateFilterState.source_river_noise_filter_icon_state; SourceGenerateFilterState.source_scatter_filter_icon_state; SourceGenerateFilterState.source_spawn_path_filter_icon_state; SourceGenerateFilterState.source_terrain_filter_icon_state; SourceContentRegistryRuntimeState.source_unlockable_content_emoji_state; SourceContentRegistryRuntimeState.source_unlockable_content_emoji_char_state; SourceContentRegistryRuntimeState.source_unlockable_content_has_emoji_state; SourceMapsState.source_maps_custom_maps_state; SourceMapsState.source_maps_default_maps_state; SourceMapsState.source_maps_modded_maps_state; SourceUnitTypeState.source_unit_engine_copy_state",
+      "status": "active",
+      "source_slice": "N2668",
+      "java_source": "core/src/mindustry/maps/filters/OreFilter.java; core/src/mindustry/maps/filters/OreMedianFilter.java; core/src/mindustry/maps/filters/RiverNoiseFilter.java; core/src/mindustry/maps/filters/ScatterFilter.java; core/src/mindustry/maps/filters/SpawnPathFilter.java; core/src/mindustry/maps/filters/TerrainFilter.java; core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/maps/Maps.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "OreFilter.icon(); OreMedianFilter.icon(); RiverNoiseFilter.icon(); ScatterFilter.icon(); SpawnPathFilter.icon(); TerrainFilter.icon(); UnlockableContent.emoji(); UnlockableContent.emojiChar(); UnlockableContent.hasEmoji(); Maps.customMaps(); Maps.defaultMaps(); Maps.moddedMaps(); UnitType.UnitEngine.copy()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_emoji_input.name"
+        },
+        {
+          "name": "string_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_emoji_input.string_icons"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_emoji_char_input.name"
+        },
+        {
+          "name": "unicode_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_emoji_char_input.unicode_icons"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_has_emoji_input.name"
+        },
+        {
+          "name": "string_icons",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_has_emoji_input.string_icons"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_custom_maps_input.maps"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_default_maps_input.maps"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_modded_maps_input.maps"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.y"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.radius"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_unit_engine_copy_input.rotation"
+        }
+      ],
+      "return_keys": [
+        "icon",
+        "icon",
+        "icon",
+        "icon",
+        "icon",
+        "icon",
+        "emoji",
+        "emoji_char",
+        "has_emoji",
+        "maps",
+        "maps",
+        "maps",
+        "x",
+        "y",
+        "radius",
+        "rotation"
+      ],
+      "tests": [
+        "test_c08_ore_filter_icon_registration",
+        "test_all_c08_ore_filter_icon_input_evidence_is_exact",
+        "test_ore_filter_icon_state",
+        "test_reference_graph_and_actual_c08_ore_filter_icon",
+        "test_c08_ore_median_filter_icon_registration",
+        "test_all_c08_ore_median_filter_icon_input_evidence_is_exact",
+        "test_ore_median_filter_icon_state",
+        "test_reference_graph_and_actual_c08_ore_median_filter_icon",
+        "test_c08_river_noise_filter_icon_registration",
+        "test_all_c08_river_noise_filter_icon_input_evidence_is_exact",
+        "test_river_noise_filter_icon_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_icon",
+        "test_c08_scatter_filter_icon_registration",
+        "test_all_c08_scatter_filter_icon_input_evidence_is_exact",
+        "test_scatter_filter_icon_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_icon",
+        "test_c08_spawn_path_filter_icon_registration",
+        "test_all_c08_spawn_path_filter_icon_input_evidence_is_exact",
+        "test_spawn_path_filter_icon_state",
+        "test_reference_graph_and_actual_c08_spawn_path_filter_icon",
+        "test_c08_terrain_filter_icon_registration",
+        "test_all_c08_terrain_filter_icon_input_evidence_is_exact",
+        "test_terrain_filter_icon_state",
+        "test_reference_graph_and_actual_c08_terrain_filter_icon",
+        "test_c08_unlockable_content_emoji_registration",
+        "test_all_c08_unlockable_content_emoji_input_evidence_is_exact",
+        "test_unlockable_content_emoji_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_emoji",
+        "test_c08_unlockable_content_emoji_char_registration",
+        "test_all_c08_unlockable_content_emoji_char_input_evidence_is_exact",
+        "test_unlockable_content_emoji_char_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_emoji_char",
+        "test_c08_unlockable_content_has_emoji_registration",
+        "test_all_c08_unlockable_content_has_emoji_input_evidence_is_exact",
+        "test_unlockable_content_has_emoji_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_has_emoji",
+        "test_c08_maps_custom_maps_registration",
+        "test_all_c08_maps_custom_maps_input_evidence_is_exact",
+        "test_maps_custom_maps_state",
+        "test_reference_graph_and_actual_c08_maps_custom_maps",
+        "test_c08_maps_default_maps_registration",
+        "test_all_c08_maps_default_maps_input_evidence_is_exact",
+        "test_maps_default_maps_state",
+        "test_reference_graph_and_actual_c08_maps_default_maps",
+        "test_c08_maps_modded_maps_registration",
+        "test_all_c08_maps_modded_maps_input_evidence_is_exact",
+        "test_maps_modded_maps_state",
+        "test_reference_graph_and_actual_c08_maps_modded_maps",
+        "test_c08_unit_engine_copy_registration",
+        "test_all_c08_unit_engine_copy_input_evidence_is_exact",
+        "test_unit_engine_copy_state",
+        "test_reference_graph_and_actual_c08_unit_engine_copy"
+      ],
+      "runtime_proof": "/root/C08OreFilterIconProof; /root/C08OreMedianFilterIconProof; /root/C08RiverNoiseFilterIconProof; /root/C08ScatterFilterIconProof; /root/C08SpawnPathFilterIconProof; /root/C08TerrainFilterIconProof; /root/C08UnlockableContentEmojiProof; /root/C08UnlockableContentEmojiCharProof; /root/C08UnlockableContentHasEmojiProof; /root/C08MapsCustomMapsProof; /root/C08MapsDefaultMapsProof; /root/C08MapsModdedMapsProof; /root/C08UnitEngineCopyProof",
+      "rule": "Source-backed mixed accessors (6 filter icon(), 3 UnlockableContent emoji, 3 Maps selects, UnitEngine.copy()) state from maps/filters, ctype, maps, type (N2668 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceNetState.source_crash_handler_get_mod_cause_state; SourceNetState.source_crash_handler_get_matches_state; SourceUnitTypeState.source_unit_type_get_build_time_state; SourceUnitTypeState.source_unit_type_get_first_requirements_state; SourceUnitTypeState.source_unit_type_research_requirements_state": {
       "canonical_contract": "source_api_contracts.SourceNetState.source_crash_handler_get_mod_cause_state; SourceNetState.source_crash_handler_get_matches_state; SourceUnitTypeState.source_unit_type_get_build_time_state; SourceUnitTypeState.source_unit_type_get_first_requirements_state; SourceUnitTypeState.source_unit_type_research_requirements_state",
       "status": "active",
