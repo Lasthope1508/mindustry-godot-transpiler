@@ -212827,829 +212827,6 @@
       ],
       "runtime_proof": "/root/C08ObjectivesOnPlanetToStringProof"
     },
-    "java_completion.generated_transport": {
-      "status": "generated",
-      "godot_owner": "JavaCompletion",
-      "godot_symbol": "JavaCompletion",
-      "runtime_path": "src/runtime/JavaCompletion.gd",
-      "source_method_credit": 0,
-      "java_expr": "JLS 14.1 normal/abrupt completion; generated transport, not a source field or method",
-      "tests": [
-        "test_java_completion_transport"
-      ],
-      "runtime_proof": "tools/runtime_proofs/JavaCompletionTransportProof.gd",
-      "acceptance_scope": "Carrier and selected fixture graph only; emitter/gameplay lowering, Throwable ancestry, catch/finally and GUI/MCP acceptance pending.",
-      "generated_adapter_state": {
-        "_kind": "Per-result tag; Kind.NORMAL_VALUE / NORMAL_VOID / THROW. Not source receiver state.",
-        "_payload": "Normal return value or same source Throwable Object reference; null only for normal null/void under the protocol preconditions."
-      },
-      "generated_adapter_api": {
-        "kind": "Read completion tag before executing subsequent source statements.",
-        "payload": "Read value/Throwable only after inspecting kind; no conversion or replacement.",
-        "normal_value(value: Variant)": "New NORMAL_VALUE completion; false/zero/null are normal values.",
-        "normal_void()": "New NORMAL_VOID completion, distinct from NORMAL_VALUE(null).",
-        "throwing(throwable: Object)": "New THROW completion. Precondition: participating operation supplies its non-null source Throwable; no native-fault interception.",
-        "_init(completion_kind: Kind, completion_payload: Variant)": "Internal carrier construction; production lowering uses tagged factories."
-      },
-      "generated_adapter_temporaries": {
-        "value": "normal_value input, no persistent source state",
-        "throwable": "throwing input, identity preserved",
-        "completion_kind": "constructor tag input",
-        "completion_payload": "constructor payload input"
-      },
-      "rule": "Explicit per-call transport; no global pending flag, typed fallback, rollback or automatic unwinding. Every participating caller/callback must propagate the same THROW completion before subsequent source statements. Native errors remain unexpected host errors. This ABI alone closes no Java behavior or method debt."
-    },
-    "java_null_reference.generated_compatibility": {
-      "status": "generated",
-      "godot_owner": "JavaReferenceOperations",
-      "godot_symbol": "JavaReferenceOperations.require_receiver",
-      "source_method_credit": 0,
-      "java_expr": "NullPointerException for null instance-field receiver; Java exception ancestry identity only",
-      "tests": [
-        "test_java_null_reference_completion",
-        "test_java_completion_transport"
-      ],
-      "runtime_proof": "tools/runtime_proofs/JavaNullReferenceCompletionProof.gd",
-      "generated_adapter_api": {
-        "JavaReferenceOperations.require_receiver(receiver: Object)": "NORMAL_VALUE(same receiver) or THROW(fresh identity-skeleton NullPointerException); no field access, eager invocation check or host error interception.",
-        "JavaExceptionIdentity.matches_type(throwable: Object, java_type: String)": "Trusted Script resource/base-script identity for the four registered exception skeletons and their Object ancestry; rejects fake JAVA_NAME strings. Not a generic Java instanceof implementation."
-      },
-      "generated_adapter_state": {
-        "JavaExceptionIdentity.CLASS_SCRIPTS": "Immutable adapter mapping source class names to trusted script resources; no source receiver fields or global pending error."
-      },
-      "generated_adapter_temporaries": {
-        "receiver": "exact current receiver reference checked at source dereference point",
-        "throwable": "identity query reference, no mutation",
-        "java_type": "source type query, not a self-reported object marker",
-        "script": "query-local Script/base-script traversal, not source state"
-      },
-      "identity_sources": {
-        "java.lang.Throwable": {
-          "source": "java.base/java/lang/Throwable.java",
-          "line": 114,
-          "sha256": "52cd06b62a1ef85ec8e45a1d30ef6d6fe94339333d38a5704b5883d40eaf54e7",
-          "runtime": "src/runtime/java_lang/Throwable.gd"
-        },
-        "java.lang.Exception": {
-          "source": "java.base/java/lang/Exception.java",
-          "line": 45,
-          "sha256": "d3858121c341cf6b8babc190ac6b369ade54d80a615b7453d420c1ed54fea57f",
-          "runtime": "src/runtime/java_lang/Exception.gd"
-        },
-        "java.lang.RuntimeException": {
-          "source": "java.base/java/lang/RuntimeException.java",
-          "line": 43,
-          "sha256": "4f04cfd6d50341c920fc01917bffe932a0b86f06179fd52ac8eba293a3078e5c",
-          "runtime": "src/runtime/java_lang/RuntimeException.gd"
-        },
-        "java.lang.NullPointerException": {
-          "source": "java.base/java/lang/NullPointerException.java",
-          "line": 51,
-          "sha256": "23ea9df4ac6bc3ae4924b52598e06942deb709e2c4c3fa480b32c832bf0957e1",
-          "runtime": "src/runtime/java_lang/NullPointerException.gd"
-        }
-      },
-      "source_artifact": "Microsoft OpenJDK 17.0.19.10-hotspot lib/src.zip; ancestry facts only, no JDK method bodies copied",
-      "acceptance_scope": "Native headless identity/null fixture graph only. Full Throwable initialization/messages/causes/stack traces/suppression, Java catch/finally, emitter/gameplay lowering, GUI/MCP and batch gate remain pending.",
-      "rule": "Compatibility prerequisites only. Zero methods closed; checked operation must be lowered at exact evaluation point and every caller must propagate THROW. Do not claim these identity skeletons are complete Java Throwable objects or suppress native errors."
-    },
-    "source_bullet_handler_abstract.shoot_declaration": {
-      "status": "source-backed",
-      "source_slice": "N3020",
-      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
-      "tests": [
-        "test_c08_bullet_handler_default"
-      ],
-      "runtime_proof": "/root/C08BulletHandlerDefaultProof.get_proof_state",
-      "rule": "Actual abstract source interface: default four source float arguments dispatch on the same receiver exactly once to virtual five-argument overload with null Mover. Explicit NORMAL_VOID or identical THROW completion/Throwable, retaining callback effects. Abstract declaration and inspection loading have no allocation or extra method credit. Not ShootPattern/Weapon loop closure.",
-      "java_method": "ShootPattern.BulletHandler.shoot(float x,float y,float rotation,float delay,Mover move)",
-      "java_expr": "void shoot(float x, float y, float rotation, float delay, Mover move);",
-      "godot_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float_Mover",
-      "godot_symbol": "source_bullet_handler_abstract.shoot_declaration",
-      "source_method_credit": 0,
-      "declaration_only": true
-    },
-    "source_bullet_handler_default.generated_receiver": {
-      "status": "source-backed",
-      "source_slice": "N3020",
-      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
-      "tests": [
-        "test_c08_bullet_handler_default"
-      ],
-      "runtime_proof": "/root/C08BulletHandlerDefaultProof.get_proof_state",
-      "rule": "Actual abstract source interface: default four source float arguments dispatch on the same receiver exactly once to virtual five-argument overload with null Mover. Explicit NORMAL_VOID or identical THROW completion/Throwable, retaining callback effects. Abstract declaration and inspection loading have no allocation or extra method credit. Not ShootPattern/Weapon loop closure.",
-      "java_method": "ShootPattern.BulletHandler.shoot(float x,float y,float rotation,float delay)",
-      "java_expr": "shoot(x, y, rotation, delay, null);",
-      "godot_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float",
-      "generated_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float",
-      "godot_symbol": "source_bullet_handler_default.generated_receiver",
-      "generated_binding": {
-        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern/BulletHandler.gd",
-        "java_qualified_name": "mindustry.entities.pattern.ShootPattern.BulletHandler",
-        "java_enclosing_type": "mindustry.entities.pattern.ShootPattern",
-        "dispatch_kind": "java_signature_virtual",
-        "method": "java_invoke_shoot__float_float_float_float",
-        "resolved_signature": {
-          "method": "java_invoke_shoot__float_float_float_float",
-          "resolved_parameter_types": [
-            "float",
-            "float",
-            "float",
-            "float"
-          ],
-          "source_descriptor": "mindustry.entities.pattern.ShootPattern.BulletHandler.shoot(float,float,float,float)"
-        },
-        "source_method": "shoot",
-        "source_index": 0,
-        "source_params": [
-          {
-            "name": "x",
-            "type": "float",
-            "varargs": false
-          },
-          {
-            "name": "y",
-            "type": "float",
-            "varargs": false
-          },
-          {
-            "name": "rotation",
-            "type": "float",
-            "varargs": false
-          },
-          {
-            "name": "delay",
-            "type": "float",
-            "varargs": false
-          }
-        ],
-        "source_modifiers": [
-          "default"
-        ],
-        "source_return_type": "void",
-        "return_type": "Variant",
-        "static": false,
-        "fields": {},
-        "completion_transport": {
-          "resource": "res://src/runtime/JavaCompletion.gd",
-          "normal": "NORMAL_VOID",
-          "abrupt": "THROW"
-        },
-        "implicit_noarg_constructor": false,
-        "constructor": {
-          "kind": "interface_abstract",
-          "abstract_source_indices": [
-            1
-          ]
-        }
-      },
-      "source_method_credit": 0,
-      "integration_of": "N734",
-      "generated_adapter_temporaries": {
-        "_java_shoot_completion": "Single source virtual invocation completion, no persistent state."
-      }
-    },
-    "source_l_executor_set_i_constructor.overloads": {
-      "status": "source-backed",
-      "source_slice": "N3019",
-      "java_source": "core/src/mindustry/logic/LExecutor.java",
-      "tests": [
-        "test_c08_l_executor_set_i_run"
-      ],
-      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
-      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
-      "java_method": "LExecutor.SetI(LVar from,LVar to); SetI()",
-      "java_expr": "public SetI(LVar from, LVar to){\nthis.from = from;\nthis.to = to;\nSetI(){}",
-      "godot_owner": "LExecutor.SetI._init",
-      "godot_symbol": "source_l_executor_set_i_constructor.overloads",
-      "source_method_credit": 0
-    },
-    "source_l_executor_set_i_receiver.from": {
-      "status": "source-backed",
-      "source_slice": "N3019",
-      "java_source": "core/src/mindustry/logic/LExecutor.java",
-      "tests": [
-        "test_c08_l_executor_set_i_run"
-      ],
-      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
-      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
-      "java_method": "LExecutor.SetI (constructor/field prerequisite)",
-      "java_expr": "public LVar from, to;",
-      "godot_owner": "LExecutor.SetI.from",
-      "generated_owner": "LExecutor.SetI.from",
-      "godot_symbol": "source_l_executor_set_i_receiver.from",
-      "source_method_credit": 0
-    },
-    "source_l_executor_set_i_receiver.to": {
-      "status": "source-backed",
-      "source_slice": "N3019",
-      "java_source": "core/src/mindustry/logic/LExecutor.java",
-      "tests": [
-        "test_c08_l_executor_set_i_run"
-      ],
-      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
-      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
-      "java_method": "LExecutor.SetI (constructor/field prerequisite)",
-      "java_expr": "public LVar from, to;",
-      "godot_owner": "LExecutor.SetI.to",
-      "generated_owner": "LExecutor.SetI.to",
-      "godot_symbol": "source_l_executor_set_i_receiver.to",
-      "source_method_credit": 0
-    },
-    "source_l_executor_set_i_run.generated_receiver": {
-      "status": "source-backed",
-      "source_slice": "N3019",
-      "java_source": "core/src/mindustry/logic/LExecutor.java",
-      "tests": [
-        "test_c08_l_executor_set_i_run"
-      ],
-      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
-      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
-      "java_method": "LExecutor.SetI.run(LExecutor exec)",
-      "java_expr": "if(!to.constant) to.set(from);",
-      "godot_owner": "LExecutor.SetI.java_method_run_0",
-      "generated_owner": "LExecutor.SetI.java_method_run_0",
-      "godot_symbol": "source_l_executor_set_i_run.generated_receiver",
-      "source_method_credit": 1,
-      "planned_source_method_credit": 1,
-      "receiver_state_schema": "source_l_executor_set_i_receiver",
-      "generated_binding": {
-        "resource": "res://src/generated/classes/mindustry/logic/LExecutor/SetI.gd",
-        "java_qualified_name": "mindustry.logic.LExecutor.SetI",
-        "java_enclosing_type": "mindustry.logic.LExecutor",
-        "implements": [
-          "mindustry.logic.LExecutor.LInstruction"
-        ],
-        "method": "java_method_run_0",
-        "source_method": "run",
-        "source_index": 0,
-        "source_params": [
-          {
-            "name": "exec",
-            "type": "LExecutor",
-            "varargs": false
-          }
-        ],
-        "source_return_type": "void",
-        "return_type": "Variant",
-        "static": false,
-        "fields": {
-          "from": "Object",
-          "to": "Object"
-        },
-        "reference_field_types": {
-          "LVar": "Object"
-        },
-        "completion_transport": {
-          "resource": "res://src/runtime/JavaCompletion.gd",
-          "normal": "NORMAL_VOID",
-          "abrupt": "THROW"
-        },
-        "implicit_noarg_constructor": false,
-        "constructor": {
-          "kind": "source_overloads_array",
-          "source_overloads": [
-            {
-              "name": "SetI",
-              "parameters": [
-                {
-                  "name": "from",
-                  "type": "LVar",
-                  "varargs": false
-                },
-                {
-                  "name": "to",
-                  "type": "LVar",
-                  "varargs": false
-                }
-              ],
-              "modifiers": [
-                "public"
-              ]
-            },
-            {
-              "name": "SetI",
-              "parameters": [],
-              "modifiers": []
-            }
-          ]
-        },
-        "constructor_overloads": [
-          {
-            "source_index": 0,
-            "params": [
-              "from",
-              "to"
-            ],
-            "visibility": "public"
-          },
-          {
-            "source_index": 1,
-            "params": [],
-            "visibility": "package-private"
-          }
-        ],
-        "constructor_host_abi": "_init(_args:Array=[]); explicit zero or two source arguments only"
-      },
-      "source_parameter_semantics": {
-        "exec": {
-          "nullable": true,
-          "used": false
-        }
-      },
-      "generated_completion_contract": {
-        "normal": "NORMAL_VOID",
-        "abrupt": "same THROW and Throwable identity",
-        "virtual_callee": "LVar.java_method_set_14",
-        "caller_obligation": "Propagate THROW before subsequent source statements"
-      },
-      "generated_adapter_temporaries": {
-        "_java_to_completion": "Checked first source field receiver, no persistent state.",
-        "_java_set_completion": "Single virtual source invocation result, no persistent state."
-      }
-    },
-    "source_l_var_set.generated_receiver": {
-      "status": "source-backed",
-      "source_slice": "N3018",
-      "java_source": "core/src/mindustry/logic/LVar.java",
-      "java_method": "LVar.set(LVar other)",
-      "java_expr": "public void set(LVar other){\nisobj = other.isobj;\nif(isobj){\nobjval = other.objval;\nnumval = invalid(other.numval) ? 0 : other.numval;",
-      "godot_owner": "LVar.java_method_set_14",
-      "godot_symbol": "source_l_var_set.generated_receiver",
-      "generated_owner": "LVar.java_method_set_14",
-      "generated_return_type": "Variant",
-      "generated_static": false,
-      "source_params": [
-        {
-          "name": "other",
-          "type": "LVar",
-          "nullable": true
-        }
-      ],
-      "source_method_credit": 1,
-      "planned_source_method_credit": 1,
-      "receiver_prerequisite_slice": "N3014",
-      "receiver_state_schema": "source_l_var_receiver",
-      "generated_completion_contract": {
-        "normal": "JavaCompletion.NORMAL_VOID",
-        "abrupt": "JavaCompletion.THROW(same Throwable object)",
-        "source_return": "void",
-        "caller_obligation": "Propagate THROW before subsequent source statements; only instrumented callers are accepted.",
-        "limits": "NullPointerException identity skeleton only; full Throwable behavior and LExecutor callers pending."
-      },
-      "generated_adapter_temporaries": {
-        "_java_other_completion": "Checked first dereference result; no persistent source state.",
-        "_java_other_script": "Host binding validation walks real Script ancestry; no fake marker or gameplay state."
-      },
-      "tests": [
-        "test_c08_l_var_set"
-      ],
-      "runtime_proof": "/root/C08LVarSetProof.get_proof_state",
-      "rule": "Actual generated seven-field LVar receiver; direct source field reads/writes, no constant guard. Object branch copies same objval and preserves numval bits; numeric branch uses lexical base invalid then +0 or exact binary64, preserving stale objval. Null other produces explicit THROW before any write. Callers must inspect/propagate completion; no typed dummy return or native-error swallowing."
-    },
-    "source_shoot_pattern_actual.shoot2": {
-      "status": "source-backed",
-      "source_slice": "N3021",
-      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
-      "tests": [
-        "test_c08_shoot_pattern_actual",
-        "test_generated_pattern_binding"
-      ],
-      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
-      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
-      "java_method": "ShootPattern.shoot(int totalShots,BulletHandler handler)",
-      "java_expr": "handler.shoot(0, 0, 0, firstShotDelay + shotDelay * i);",
-      "godot_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler",
-      "generated_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler",
-      "godot_symbol": "source_shoot_pattern_actual.shoot2",
-      "generated_binding": {
-        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd",
-        "java_qualified_name": "mindustry.entities.pattern.ShootPattern",
-        "java_enclosing_type": "",
-        "dispatch_kind": "java_signature_virtual",
-        "method": "java_invoke_shoot__int_BulletHandler",
-        "resolved_signature": {
-          "method": "java_invoke_shoot__int_BulletHandler",
-          "resolved_parameter_types": [
-            "int",
-            "mindustry.entities.pattern.ShootPattern.BulletHandler"
-          ],
-          "source_descriptor": "mindustry.entities.pattern.ShootPattern.shoot(int,mindustry.entities.pattern.ShootPattern.BulletHandler)"
-        },
-        "source_method": "shoot",
-        "source_index": 1,
-        "source_params": [
-          {
-            "name": "totalShots",
-            "type": "int",
-            "varargs": false
-          },
-          {
-            "name": "handler",
-            "type": "BulletHandler",
-            "varargs": false
-          }
-        ],
-        "source_modifiers": [
-          "public"
-        ],
-        "source_return_type": "void",
-        "return_type": "Variant",
-        "static": false,
-        "fields": {
-          "shots": "int",
-          "firstShotDelay": "float",
-          "shotDelay": "float"
-        },
-        "completion_transport": {
-          "resource": "res://src/runtime/JavaCompletion.gd",
-          "normal": "NORMAL_VOID",
-          "abrupt": "THROW"
-        },
-        "implicit_noarg_constructor": true
-      },
-      "receiver_state_schema": "source_shoot_pattern_actual_receiver",
-      "source_method_credit": 0,
-      "planned_source_method_credit": 0,
-      "generated_adapter_temporaries": {
-        "_java_first_delay": "Ephemeral source expression or completion transport; no persistent state.",
-        "_java_shot_delay": "Ephemeral source expression or completion transport; no persistent state.",
-        "_java_product": "Ephemeral source expression or completion transport; no persistent state.",
-        "_java_delay": "Ephemeral source expression or completion transport; no persistent state.",
-        "_java_handler_completion": "Ephemeral source expression or completion transport; no persistent state.",
-        "_java_shoot_completion": "Ephemeral source expression or completion transport; no persistent state."
-      },
-      "integration_of": "N734"
-    },
-    "source_shoot_pattern_actual.shoot3": {
-      "status": "source-backed",
-      "source_slice": "N3021",
-      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
-      "tests": [
-        "test_c08_shoot_pattern_actual",
-        "test_generated_pattern_binding"
-      ],
-      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
-      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
-      "java_method": "ShootPattern.shoot(int totalShots,BulletHandler handler,Runnable barrelIncrementer)",
-      "java_expr": "shoot(totalShots, handler);",
-      "godot_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable",
-      "generated_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable",
-      "godot_symbol": "source_shoot_pattern_actual.shoot3",
-      "generated_binding": {
-        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd",
-        "java_qualified_name": "mindustry.entities.pattern.ShootPattern",
-        "java_enclosing_type": "",
-        "dispatch_kind": "java_signature_virtual",
-        "method": "java_invoke_shoot__int_BulletHandler_Runnable",
-        "resolved_signature": {
-          "method": "java_invoke_shoot__int_BulletHandler_Runnable",
-          "resolved_parameter_types": [
-            "int",
-            "mindustry.entities.pattern.ShootPattern.BulletHandler",
-            "java.lang.Runnable"
-          ],
-          "source_descriptor": "mindustry.entities.pattern.ShootPattern.shoot(int,mindustry.entities.pattern.ShootPattern.BulletHandler,java.lang.Runnable)"
-        },
-        "source_method": "shoot",
-        "source_index": 0,
-        "source_params": [
-          {
-            "name": "totalShots",
-            "type": "int",
-            "varargs": false
-          },
-          {
-            "name": "handler",
-            "type": "BulletHandler",
-            "varargs": false
-          },
-          {
-            "name": "barrelIncrementer",
-            "type": "Runnable",
-            "varargs": false
-          }
-        ],
-        "source_modifiers": [
-          "public"
-        ],
-        "source_return_type": "void",
-        "return_type": "Variant",
-        "static": false,
-        "fields": {
-          "shots": "int",
-          "firstShotDelay": "float",
-          "shotDelay": "float"
-        },
-        "completion_transport": {
-          "resource": "res://src/runtime/JavaCompletion.gd",
-          "normal": "NORMAL_VOID",
-          "abrupt": "THROW"
-        },
-        "implicit_noarg_constructor": true
-      },
-      "receiver_state_schema": "source_shoot_pattern_actual_receiver",
-      "source_method_credit": 1,
-      "planned_source_method_credit": 1,
-      "generated_adapter_temporaries": {
-        "_java_shoot_completion": "Ephemeral source expression or completion transport; no persistent state."
-      }
-    },
-    "source_shoot_pattern_actual_receiver.firstShotDelay": {
-      "status": "source-backed",
-      "source_slice": "N3021",
-      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
-      "tests": [
-        "test_c08_shoot_pattern_actual",
-        "test_generated_pattern_binding"
-      ],
-      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
-      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
-      "java_method": "ShootPattern (field/implicit-constructor prerequisite)",
-      "java_expr": "public float firstShotDelay = 0;",
-      "godot_owner": "ShootPattern.firstShotDelay",
-      "generated_owner": "ShootPattern.firstShotDelay",
-      "godot_symbol": "source_shoot_pattern_actual_receiver.firstShotDelay",
-      "source_method_credit": 0
-    },
-    "source_shoot_pattern_actual_receiver.shotDelay": {
-      "status": "source-backed",
-      "source_slice": "N3021",
-      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
-      "tests": [
-        "test_c08_shoot_pattern_actual",
-        "test_generated_pattern_binding"
-      ],
-      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
-      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
-      "java_method": "ShootPattern (field/implicit-constructor prerequisite)",
-      "java_expr": "public float shotDelay = 0;",
-      "godot_owner": "ShootPattern.shotDelay",
-      "generated_owner": "ShootPattern.shotDelay",
-      "godot_symbol": "source_shoot_pattern_actual_receiver.shotDelay",
-      "source_method_credit": 0
-    },
-    "source_shoot_pattern_actual_receiver.shots": {
-      "status": "source-backed",
-      "source_slice": "N3021",
-      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
-      "tests": [
-        "test_c08_shoot_pattern_actual",
-        "test_generated_pattern_binding"
-      ],
-      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
-      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
-      "java_method": "ShootPattern (field/implicit-constructor prerequisite)",
-      "java_expr": "public int shots = 1;",
-      "godot_owner": "ShootPattern.shots",
-      "generated_owner": "ShootPattern.shots",
-      "godot_symbol": "source_shoot_pattern_actual_receiver.shots",
-      "source_method_credit": 0
-    },
-    "source_shoot_spread_actual.circle": {
-      "status": "source-backed",
-      "source_slice": "N3022",
-      "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
-      "tests": [
-        "test_c08_shoot_spread_actual",
-        "test_generated_inherited_binding"
-      ],
-      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
-      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings.",
-      "java_method": "ShootSpread.circle(int points)",
-      "java_expr": "return new ShootSpread(points, 360f / points);",
-      "godot_owner": "ShootSpread.java_method_circle_0",
-      "generated_owner": "ShootSpread.java_method_circle_0",
-      "godot_symbol": "source_shoot_spread_actual.circle",
-      "generated_binding": {
-        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootSpread.gd",
-        "metadata_container": "JAVA_METADATA_mindustry_entities_pattern_ShootSpread",
-        "base_resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd",
-        "base_binding_symbol": "source_shoot_pattern_actual.shoot3",
-        "inherited_fields": {
-          "shots": "int",
-          "firstShotDelay": "float",
-          "shotDelay": "float"
-        },
-        "java_qualified_name": "mindustry.entities.pattern.ShootSpread",
-        "java_enclosing_type": "",
-        "method": "java_method_circle_0",
-        "source_method": "circle",
-        "source_index": 0,
-        "source_params": [
-          {
-            "name": "points",
-            "type": "int",
-            "varargs": false
-          }
-        ],
-        "source_modifiers": [
-          "public",
-          "static"
-        ],
-        "source_return_type": "ShootSpread",
-        "return_type": "Variant",
-        "static": true,
-        "fields": {
-          "spread": "float"
-        },
-        "implicit_noarg_constructor": false,
-        "constructor": {
-          "kind": "source_overloads_array",
-          "source_overloads": [
-            {
-              "name": "ShootSpread",
-              "parameters": [
-                {
-                  "name": "shots",
-                  "type": "int",
-                  "varargs": false
-                },
-                {
-                  "name": "spread",
-                  "type": "float",
-                  "varargs": false
-                }
-              ],
-              "modifiers": [
-                "public"
-              ]
-            },
-            {
-              "name": "ShootSpread",
-              "parameters": [],
-              "modifiers": [
-                "public"
-              ]
-            }
-          ]
-        }
-      },
-      "receiver_state_schema": "source_shoot_spread_actual_receiver",
-      "source_method_credit": 1,
-      "planned_source_method_credit": 1,
-      "generated_adapter_temporaries": {
-        "_java_points_float": "Ephemeral Java expression or completion transport, no persistent state.",
-        "_java_spread": "Ephemeral Java expression or completion transport, no persistent state."
-      }
-    },
-    "source_shoot_spread_actual.shoot": {
-      "status": "source-backed",
-      "source_slice": "N3022",
-      "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
-      "tests": [
-        "test_c08_shoot_spread_actual",
-        "test_generated_inherited_binding"
-      ],
-      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
-      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings.",
-      "java_method": "ShootSpread.shoot(int totalShots,BulletHandler handler,Runnable barrelIncrementer)",
-      "java_expr": "handler.shoot(0, 0, angleOffset, firstShotDelay + shotDelay * i);",
-      "godot_owner": "ShootSpread.java_invoke_shoot__int_BulletHandler_Runnable",
-      "generated_owner": "ShootSpread.java_invoke_shoot__int_BulletHandler_Runnable",
-      "godot_symbol": "source_shoot_spread_actual.shoot",
-      "generated_binding": {
-        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootSpread.gd",
-        "metadata_container": "JAVA_METADATA_mindustry_entities_pattern_ShootSpread",
-        "base_resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd",
-        "base_binding_symbol": "source_shoot_pattern_actual.shoot3",
-        "inherited_fields": {
-          "shots": "int",
-          "firstShotDelay": "float",
-          "shotDelay": "float"
-        },
-        "java_qualified_name": "mindustry.entities.pattern.ShootSpread",
-        "java_enclosing_type": "",
-        "method": "java_invoke_shoot__int_BulletHandler_Runnable",
-        "source_method": "shoot",
-        "source_index": 1,
-        "source_params": [
-          {
-            "name": "totalShots",
-            "type": "int",
-            "varargs": false
-          },
-          {
-            "name": "handler",
-            "type": "BulletHandler",
-            "varargs": false
-          },
-          {
-            "name": "barrelIncrementer",
-            "type": "Runnable",
-            "varargs": false
-          }
-        ],
-        "source_modifiers": [
-          "public"
-        ],
-        "source_return_type": "void",
-        "return_type": "Variant",
-        "static": false,
-        "fields": {
-          "spread": "float"
-        },
-        "implicit_noarg_constructor": false,
-        "constructor": {
-          "kind": "source_overloads_array",
-          "source_overloads": [
-            {
-              "name": "ShootSpread",
-              "parameters": [
-                {
-                  "name": "shots",
-                  "type": "int",
-                  "varargs": false
-                },
-                {
-                  "name": "spread",
-                  "type": "float",
-                  "varargs": false
-                }
-              ],
-              "modifiers": [
-                "public"
-              ]
-            },
-            {
-              "name": "ShootSpread",
-              "parameters": [],
-              "modifiers": [
-                "public"
-              ]
-            }
-          ]
-        },
-        "dispatch_kind": "java_signature_virtual",
-        "resolved_signature": {
-          "method": "java_invoke_shoot__int_BulletHandler_Runnable",
-          "resolved_parameter_types": [
-            "int",
-            "mindustry.entities.pattern.ShootPattern.BulletHandler",
-            "java.lang.Runnable"
-          ],
-          "source_descriptor": "mindustry.entities.pattern.ShootSpread.shoot(int,mindustry.entities.pattern.ShootPattern.BulletHandler,java.lang.Runnable)"
-        },
-        "completion_transport": {
-          "resource": "res://src/runtime/JavaCompletion.gd",
-          "normal": "NORMAL_VOID",
-          "abrupt": "THROW"
-        }
-      },
-      "receiver_state_schema": "source_shoot_spread_actual_receiver",
-      "source_method_credit": 1,
-      "planned_source_method_credit": 1,
-      "generated_adapter_temporaries": {
-        "_java_left": "Ephemeral Java expression or completion transport, no persistent state.",
-        "_java_shots_minus_one": "Ephemeral Java expression or completion transport, no persistent state.",
-        "_java_right_product": "Ephemeral Java expression or completion transport, no persistent state.",
-        "_java_right": "Ephemeral Java expression or completion transport, no persistent state.",
-        "_java_first_delay": "Ephemeral Java expression or completion transport, no persistent state.",
-        "_java_shot_delay": "Ephemeral Java expression or completion transport, no persistent state.",
-        "_java_product": "Ephemeral Java expression or completion transport, no persistent state.",
-        "_java_delay": "Ephemeral Java expression or completion transport, no persistent state.",
-        "_java_handler_completion": "Ephemeral Java expression or completion transport, no persistent state.",
-        "_java_shoot_completion": "Ephemeral Java expression or completion transport, no persistent state."
-      },
-      "legacy_compatibility": {
-        "removed_local_unimplemented_stub": "java_method_shoot_1",
-        "inherited_projection_owner": "ShootPattern.java_method_shoot_1",
-        "role": "Historical projection only; not actual source overload or method credit."
-      }
-    },
-    "source_shoot_spread_actual_constructor.overloads": {
-      "status": "source-backed",
-      "source_slice": "N3022",
-      "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
-      "tests": [
-        "test_c08_shoot_spread_actual",
-        "test_generated_inherited_binding"
-      ],
-      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
-      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings.",
-      "java_method": "ShootSpread(int shots,float spread); ShootSpread()",
-      "java_expr": "public ShootSpread(int shots, float spread){\nthis.shots = shots;\nthis.spread = spread;",
-      "godot_owner": "ShootSpread._init",
-      "godot_symbol": "source_shoot_spread_actual_constructor.overloads",
-      "source_method_credit": 0
-    },
-    "source_shoot_spread_actual_receiver.spread": {
-      "status": "source-backed",
-      "source_slice": "N3022",
-      "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
-      "tests": [
-        "test_c08_shoot_spread_actual",
-        "test_generated_inherited_binding"
-      ],
-      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
-      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings.",
-      "java_method": "ShootSpread (source field/constructor prerequisite)",
-      "java_expr": "public float spread = 5f;",
-      "godot_owner": "ShootSpread.spread",
-      "generated_owner": "ShootSpread.spread",
-      "godot_symbol": "source_shoot_spread_actual_receiver.spread",
-      "source_method_credit": 0
-    },
     "source_map_objective_is_completed_input.completed": {
       "status": "source-backed",
       "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_is_completed_state",
@@ -223601,6 +222778,1149 @@
         "test_reference_graph_and_actual_c08_administration_find_by_ip"
       ],
       "runtime_proof": "/root/C08AdministrationFindByIPProof"
+    },
+    "java_completion.generated_transport": {
+      "status": "generated",
+      "godot_owner": "JavaCompletion",
+      "godot_symbol": "JavaCompletion",
+      "runtime_path": "src/runtime/JavaCompletion.gd",
+      "source_method_credit": 0,
+      "java_expr": "JLS 14.1 normal/abrupt completion; generated transport, not a source field or method",
+      "tests": [
+        "test_java_completion_transport"
+      ],
+      "runtime_proof": "tools/runtime_proofs/JavaCompletionTransportProof.gd",
+      "acceptance_scope": "Carrier and selected fixture graph only; emitter/gameplay lowering, Throwable ancestry, catch/finally and GUI/MCP acceptance pending.",
+      "generated_adapter_state": {
+        "_kind": "Per-result tag; Kind.NORMAL_VALUE / NORMAL_VOID / THROW. Not source receiver state.",
+        "_payload": "Normal return value or same source Throwable Object reference; null only for normal null/void under the protocol preconditions."
+      },
+      "generated_adapter_api": {
+        "kind": "Read completion tag before executing subsequent source statements.",
+        "payload": "Read value/Throwable only after inspecting kind; no conversion or replacement.",
+        "normal_value(value: Variant)": "New NORMAL_VALUE completion; false/zero/null are normal values.",
+        "normal_void()": "New NORMAL_VOID completion, distinct from NORMAL_VALUE(null).",
+        "throwing(throwable: Object)": "New THROW completion. Precondition: participating operation supplies its non-null source Throwable; no native-fault interception.",
+        "_init(completion_kind: Kind, completion_payload: Variant)": "Internal carrier construction; production lowering uses tagged factories."
+      },
+      "generated_adapter_temporaries": {
+        "value": "normal_value input, no persistent source state",
+        "throwable": "throwing input, identity preserved",
+        "completion_kind": "constructor tag input",
+        "completion_payload": "constructor payload input"
+      },
+      "rule": "Explicit per-call transport; no global pending flag, typed fallback, rollback or automatic unwinding. Every participating caller/callback must propagate the same THROW completion before subsequent source statements. Native errors remain unexpected host errors. This ABI alone closes no Java behavior or method debt."
+    },
+    "java_null_reference.generated_compatibility": {
+      "status": "generated",
+      "godot_owner": "JavaReferenceOperations",
+      "godot_symbol": "JavaReferenceOperations.require_receiver",
+      "source_method_credit": 0,
+      "java_expr": "NullPointerException for null instance-field receiver; Java exception ancestry identity only",
+      "tests": [
+        "test_java_null_reference_completion",
+        "test_java_completion_transport"
+      ],
+      "runtime_proof": "tools/runtime_proofs/JavaNullReferenceCompletionProof.gd",
+      "generated_adapter_api": {
+        "JavaReferenceOperations.require_receiver(receiver: Object)": "NORMAL_VALUE(same receiver) or THROW(fresh identity-skeleton NullPointerException); no field access, eager invocation check or host error interception.",
+        "JavaExceptionIdentity.matches_type(throwable: Object, java_type: String)": "Trusted Script resource/base-script identity for the four registered exception skeletons and their Object ancestry; rejects fake JAVA_NAME strings. Not a generic Java instanceof implementation."
+      },
+      "generated_adapter_state": {
+        "JavaExceptionIdentity.CLASS_SCRIPTS": "Immutable adapter mapping source class names to trusted script resources; no source receiver fields or global pending error."
+      },
+      "generated_adapter_temporaries": {
+        "receiver": "exact current receiver reference checked at source dereference point",
+        "throwable": "identity query reference, no mutation",
+        "java_type": "source type query, not a self-reported object marker",
+        "script": "query-local Script/base-script traversal, not source state"
+      },
+      "identity_sources": {
+        "java.lang.Throwable": {
+          "source": "java.base/java/lang/Throwable.java",
+          "line": 114,
+          "sha256": "52cd06b62a1ef85ec8e45a1d30ef6d6fe94339333d38a5704b5883d40eaf54e7",
+          "runtime": "src/runtime/java_lang/Throwable.gd"
+        },
+        "java.lang.Exception": {
+          "source": "java.base/java/lang/Exception.java",
+          "line": 45,
+          "sha256": "d3858121c341cf6b8babc190ac6b369ade54d80a615b7453d420c1ed54fea57f",
+          "runtime": "src/runtime/java_lang/Exception.gd"
+        },
+        "java.lang.RuntimeException": {
+          "source": "java.base/java/lang/RuntimeException.java",
+          "line": 43,
+          "sha256": "4f04cfd6d50341c920fc01917bffe932a0b86f06179fd52ac8eba293a3078e5c",
+          "runtime": "src/runtime/java_lang/RuntimeException.gd"
+        },
+        "java.lang.NullPointerException": {
+          "source": "java.base/java/lang/NullPointerException.java",
+          "line": 51,
+          "sha256": "23ea9df4ac6bc3ae4924b52598e06942deb709e2c4c3fa480b32c832bf0957e1",
+          "runtime": "src/runtime/java_lang/NullPointerException.gd"
+        }
+      },
+      "source_artifact": "Microsoft OpenJDK 17.0.19.10-hotspot lib/src.zip; ancestry facts only, no JDK method bodies copied",
+      "acceptance_scope": "Native headless identity/null fixture graph only. Full Throwable initialization/messages/causes/stack traces/suppression, Java catch/finally, emitter/gameplay lowering, GUI/MCP and batch gate remain pending.",
+      "rule": "Compatibility prerequisites only. Zero methods closed; checked operation must be lowered at exact evaluation point and every caller must propagate THROW. Do not claim these identity skeletons are complete Java Throwable objects or suppress native errors."
+    },
+    "source_bullet_handler_abstract.shoot_declaration": {
+      "status": "source-backed",
+      "source_slice": "N3020",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_bullet_handler_default"
+      ],
+      "runtime_proof": "/root/C08BulletHandlerDefaultProof.get_proof_state",
+      "rule": "Actual abstract source interface: default four source float arguments dispatch on the same receiver exactly once to virtual five-argument overload with null Mover. Explicit NORMAL_VOID or identical THROW completion/Throwable, retaining callback effects. Abstract declaration and inspection loading have no allocation or extra method credit. Not ShootPattern/Weapon loop closure.",
+      "java_method": "ShootPattern.BulletHandler.shoot(float x,float y,float rotation,float delay,Mover move)",
+      "java_expr": "void shoot(float x, float y, float rotation, float delay, Mover move);",
+      "godot_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float_Mover",
+      "godot_symbol": "source_bullet_handler_abstract.shoot_declaration",
+      "source_method_credit": 0,
+      "declaration_only": true
+    },
+    "source_bullet_handler_default.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3020",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_bullet_handler_default"
+      ],
+      "runtime_proof": "/root/C08BulletHandlerDefaultProof.get_proof_state",
+      "rule": "Actual abstract source interface: default four source float arguments dispatch on the same receiver exactly once to virtual five-argument overload with null Mover. Explicit NORMAL_VOID or identical THROW completion/Throwable, retaining callback effects. Abstract declaration and inspection loading have no allocation or extra method credit. Not ShootPattern/Weapon loop closure.",
+      "java_method": "ShootPattern.BulletHandler.shoot(float x,float y,float rotation,float delay)",
+      "java_expr": "shoot(x, y, rotation, delay, null);",
+      "godot_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float",
+      "generated_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float",
+      "godot_symbol": "source_bullet_handler_default.generated_receiver",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern/BulletHandler.gd",
+        "java_qualified_name": "mindustry.entities.pattern.ShootPattern.BulletHandler",
+        "java_enclosing_type": "mindustry.entities.pattern.ShootPattern",
+        "dispatch_kind": "java_signature_virtual",
+        "method": "java_invoke_shoot__float_float_float_float",
+        "resolved_signature": {
+          "method": "java_invoke_shoot__float_float_float_float",
+          "resolved_parameter_types": [
+            "float",
+            "float",
+            "float",
+            "float"
+          ],
+          "source_descriptor": "mindustry.entities.pattern.ShootPattern.BulletHandler.shoot(float,float,float,float)"
+        },
+        "source_method": "shoot",
+        "source_index": 0,
+        "source_params": [
+          {
+            "name": "x",
+            "type": "float",
+            "varargs": false
+          },
+          {
+            "name": "y",
+            "type": "float",
+            "varargs": false
+          },
+          {
+            "name": "rotation",
+            "type": "float",
+            "varargs": false
+          },
+          {
+            "name": "delay",
+            "type": "float",
+            "varargs": false
+          }
+        ],
+        "source_modifiers": [
+          "default"
+        ],
+        "source_return_type": "void",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {},
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VOID",
+          "abrupt": "THROW"
+        },
+        "implicit_noarg_constructor": false,
+        "constructor": {
+          "kind": "interface_abstract",
+          "abstract_source_indices": [
+            1
+          ]
+        }
+      },
+      "source_method_credit": 0,
+      "integration_of": "N734",
+      "generated_adapter_temporaries": {
+        "_java_shoot_completion": "Single source virtual invocation completion, no persistent state."
+      }
+    },
+    "source_l_executor_set_i_constructor.overloads": {
+      "status": "source-backed",
+      "source_slice": "N3019",
+      "java_source": "core/src/mindustry/logic/LExecutor.java",
+      "tests": [
+        "test_c08_l_executor_set_i_run"
+      ],
+      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
+      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
+      "java_method": "LExecutor.SetI(LVar from,LVar to); SetI()",
+      "java_expr": "public SetI(LVar from, LVar to){\nthis.from = from;\nthis.to = to;\nSetI(){}",
+      "godot_owner": "LExecutor.SetI._init",
+      "godot_symbol": "source_l_executor_set_i_constructor.overloads",
+      "source_method_credit": 0
+    },
+    "source_l_executor_set_i_receiver.from": {
+      "status": "source-backed",
+      "source_slice": "N3019",
+      "java_source": "core/src/mindustry/logic/LExecutor.java",
+      "tests": [
+        "test_c08_l_executor_set_i_run"
+      ],
+      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
+      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
+      "java_method": "LExecutor.SetI (constructor/field prerequisite)",
+      "java_expr": "public LVar from, to;",
+      "godot_owner": "LExecutor.SetI.from",
+      "generated_owner": "LExecutor.SetI.from",
+      "godot_symbol": "source_l_executor_set_i_receiver.from",
+      "source_method_credit": 0
+    },
+    "source_l_executor_set_i_receiver.to": {
+      "status": "source-backed",
+      "source_slice": "N3019",
+      "java_source": "core/src/mindustry/logic/LExecutor.java",
+      "tests": [
+        "test_c08_l_executor_set_i_run"
+      ],
+      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
+      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
+      "java_method": "LExecutor.SetI (constructor/field prerequisite)",
+      "java_expr": "public LVar from, to;",
+      "godot_owner": "LExecutor.SetI.to",
+      "generated_owner": "LExecutor.SetI.to",
+      "godot_symbol": "source_l_executor_set_i_receiver.to",
+      "source_method_credit": 0
+    },
+    "source_l_executor_set_i_run.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3019",
+      "java_source": "core/src/mindustry/logic/LExecutor.java",
+      "tests": [
+        "test_c08_l_executor_set_i_run"
+      ],
+      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
+      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance.",
+      "java_method": "LExecutor.SetI.run(LExecutor exec)",
+      "java_expr": "if(!to.constant) to.set(from);",
+      "godot_owner": "LExecutor.SetI.java_method_run_0",
+      "generated_owner": "LExecutor.SetI.java_method_run_0",
+      "godot_symbol": "source_l_executor_set_i_run.generated_receiver",
+      "source_method_credit": 1,
+      "planned_source_method_credit": 1,
+      "receiver_state_schema": "source_l_executor_set_i_receiver",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/logic/LExecutor/SetI.gd",
+        "java_qualified_name": "mindustry.logic.LExecutor.SetI",
+        "java_enclosing_type": "mindustry.logic.LExecutor",
+        "implements": [
+          "mindustry.logic.LExecutor.LInstruction"
+        ],
+        "method": "java_method_run_0",
+        "source_method": "run",
+        "source_index": 0,
+        "source_params": [
+          {
+            "name": "exec",
+            "type": "LExecutor",
+            "varargs": false
+          }
+        ],
+        "source_return_type": "void",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "from": "Object",
+          "to": "Object"
+        },
+        "reference_field_types": {
+          "LVar": "Object"
+        },
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VOID",
+          "abrupt": "THROW"
+        },
+        "implicit_noarg_constructor": false,
+        "constructor": {
+          "kind": "source_overloads_array",
+          "source_overloads": [
+            {
+              "name": "SetI",
+              "parameters": [
+                {
+                  "name": "from",
+                  "type": "LVar",
+                  "varargs": false
+                },
+                {
+                  "name": "to",
+                  "type": "LVar",
+                  "varargs": false
+                }
+              ],
+              "modifiers": [
+                "public"
+              ]
+            },
+            {
+              "name": "SetI",
+              "parameters": [],
+              "modifiers": []
+            }
+          ]
+        },
+        "constructor_overloads": [
+          {
+            "source_index": 0,
+            "params": [
+              "from",
+              "to"
+            ],
+            "visibility": "public"
+          },
+          {
+            "source_index": 1,
+            "params": [],
+            "visibility": "package-private"
+          }
+        ],
+        "constructor_host_abi": "_init(_args:Array=[]); explicit zero or two source arguments only"
+      },
+      "source_parameter_semantics": {
+        "exec": {
+          "nullable": true,
+          "used": false
+        }
+      },
+      "generated_completion_contract": {
+        "normal": "NORMAL_VOID",
+        "abrupt": "same THROW and Throwable identity",
+        "virtual_callee": "LVar.java_method_set_14",
+        "caller_obligation": "Propagate THROW before subsequent source statements"
+      },
+      "generated_adapter_temporaries": {
+        "_java_to_completion": "Checked first source field receiver, no persistent state.",
+        "_java_set_completion": "Single virtual source invocation result, no persistent state."
+      }
+    },
+    "source_l_var_set.generated_receiver": {
+      "status": "source-backed",
+      "source_slice": "N3018",
+      "java_source": "core/src/mindustry/logic/LVar.java",
+      "java_method": "LVar.set(LVar other)",
+      "java_expr": "public void set(LVar other){\nisobj = other.isobj;\nif(isobj){\nobjval = other.objval;\nnumval = invalid(other.numval) ? 0 : other.numval;",
+      "godot_owner": "LVar.java_method_set_14",
+      "godot_symbol": "source_l_var_set.generated_receiver",
+      "generated_owner": "LVar.java_method_set_14",
+      "generated_return_type": "Variant",
+      "generated_static": false,
+      "source_params": [
+        {
+          "name": "other",
+          "type": "LVar",
+          "nullable": true
+        }
+      ],
+      "source_method_credit": 1,
+      "planned_source_method_credit": 1,
+      "receiver_prerequisite_slice": "N3014",
+      "receiver_state_schema": "source_l_var_receiver",
+      "generated_completion_contract": {
+        "normal": "JavaCompletion.NORMAL_VOID",
+        "abrupt": "JavaCompletion.THROW(same Throwable object)",
+        "source_return": "void",
+        "caller_obligation": "Propagate THROW before subsequent source statements; only instrumented callers are accepted.",
+        "limits": "NullPointerException identity skeleton only; full Throwable behavior and LExecutor callers pending."
+      },
+      "generated_adapter_temporaries": {
+        "_java_other_completion": "Checked first dereference result; no persistent source state.",
+        "_java_other_script": "Host binding validation walks real Script ancestry; no fake marker or gameplay state."
+      },
+      "tests": [
+        "test_c08_l_var_set"
+      ],
+      "runtime_proof": "/root/C08LVarSetProof.get_proof_state",
+      "rule": "Actual generated seven-field LVar receiver; direct source field reads/writes, no constant guard. Object branch copies same objval and preserves numval bits; numeric branch uses lexical base invalid then +0 or exact binary64, preserving stale objval. Null other produces explicit THROW before any write. Callers must inspect/propagate completion; no typed dummy return or native-error swallowing."
+    },
+    "source_shoot_pattern_actual.shoot2": {
+      "status": "source-backed",
+      "source_slice": "N3021",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "java_method": "ShootPattern.shoot(int totalShots,BulletHandler handler)",
+      "java_expr": "handler.shoot(0, 0, 0, firstShotDelay + shotDelay * i);",
+      "godot_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler",
+      "generated_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler",
+      "godot_symbol": "source_shoot_pattern_actual.shoot2",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd",
+        "java_qualified_name": "mindustry.entities.pattern.ShootPattern",
+        "java_enclosing_type": "",
+        "dispatch_kind": "java_signature_virtual",
+        "method": "java_invoke_shoot__int_BulletHandler",
+        "resolved_signature": {
+          "method": "java_invoke_shoot__int_BulletHandler",
+          "resolved_parameter_types": [
+            "int",
+            "mindustry.entities.pattern.ShootPattern.BulletHandler"
+          ],
+          "source_descriptor": "mindustry.entities.pattern.ShootPattern.shoot(int,mindustry.entities.pattern.ShootPattern.BulletHandler)"
+        },
+        "source_method": "shoot",
+        "source_index": 1,
+        "source_params": [
+          {
+            "name": "totalShots",
+            "type": "int",
+            "varargs": false
+          },
+          {
+            "name": "handler",
+            "type": "BulletHandler",
+            "varargs": false
+          }
+        ],
+        "source_modifiers": [
+          "public"
+        ],
+        "source_return_type": "void",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "shots": "int",
+          "firstShotDelay": "float",
+          "shotDelay": "float"
+        },
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VOID",
+          "abrupt": "THROW"
+        },
+        "implicit_noarg_constructor": true
+      },
+      "receiver_state_schema": "source_shoot_pattern_actual_receiver",
+      "source_method_credit": 0,
+      "planned_source_method_credit": 0,
+      "generated_adapter_temporaries": {
+        "_java_first_delay": "Ephemeral source expression or completion transport; no persistent state.",
+        "_java_shot_delay": "Ephemeral source expression or completion transport; no persistent state.",
+        "_java_product": "Ephemeral source expression or completion transport; no persistent state.",
+        "_java_delay": "Ephemeral source expression or completion transport; no persistent state.",
+        "_java_handler_completion": "Ephemeral source expression or completion transport; no persistent state.",
+        "_java_shoot_completion": "Ephemeral source expression or completion transport; no persistent state."
+      },
+      "integration_of": "N734"
+    },
+    "source_shoot_pattern_actual.shoot3": {
+      "status": "source-backed",
+      "source_slice": "N3021",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "java_method": "ShootPattern.shoot(int totalShots,BulletHandler handler,Runnable barrelIncrementer)",
+      "java_expr": "shoot(totalShots, handler);",
+      "godot_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable",
+      "generated_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable",
+      "godot_symbol": "source_shoot_pattern_actual.shoot3",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd",
+        "java_qualified_name": "mindustry.entities.pattern.ShootPattern",
+        "java_enclosing_type": "",
+        "dispatch_kind": "java_signature_virtual",
+        "method": "java_invoke_shoot__int_BulletHandler_Runnable",
+        "resolved_signature": {
+          "method": "java_invoke_shoot__int_BulletHandler_Runnable",
+          "resolved_parameter_types": [
+            "int",
+            "mindustry.entities.pattern.ShootPattern.BulletHandler",
+            "java.lang.Runnable"
+          ],
+          "source_descriptor": "mindustry.entities.pattern.ShootPattern.shoot(int,mindustry.entities.pattern.ShootPattern.BulletHandler,java.lang.Runnable)"
+        },
+        "source_method": "shoot",
+        "source_index": 0,
+        "source_params": [
+          {
+            "name": "totalShots",
+            "type": "int",
+            "varargs": false
+          },
+          {
+            "name": "handler",
+            "type": "BulletHandler",
+            "varargs": false
+          },
+          {
+            "name": "barrelIncrementer",
+            "type": "Runnable",
+            "varargs": false
+          }
+        ],
+        "source_modifiers": [
+          "public"
+        ],
+        "source_return_type": "void",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "shots": "int",
+          "firstShotDelay": "float",
+          "shotDelay": "float"
+        },
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VOID",
+          "abrupt": "THROW"
+        },
+        "implicit_noarg_constructor": true
+      },
+      "receiver_state_schema": "source_shoot_pattern_actual_receiver",
+      "source_method_credit": 1,
+      "planned_source_method_credit": 1,
+      "generated_adapter_temporaries": {
+        "_java_shoot_completion": "Ephemeral source expression or completion transport; no persistent state."
+      }
+    },
+    "source_shoot_pattern_actual_receiver.firstShotDelay": {
+      "status": "source-backed",
+      "source_slice": "N3021",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "java_method": "ShootPattern (field/implicit-constructor prerequisite)",
+      "java_expr": "public float firstShotDelay = 0;",
+      "godot_owner": "ShootPattern.firstShotDelay",
+      "generated_owner": "ShootPattern.firstShotDelay",
+      "godot_symbol": "source_shoot_pattern_actual_receiver.firstShotDelay",
+      "source_method_credit": 0
+    },
+    "source_shoot_pattern_actual_receiver.shotDelay": {
+      "status": "source-backed",
+      "source_slice": "N3021",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "java_method": "ShootPattern (field/implicit-constructor prerequisite)",
+      "java_expr": "public float shotDelay = 0;",
+      "godot_owner": "ShootPattern.shotDelay",
+      "generated_owner": "ShootPattern.shotDelay",
+      "godot_symbol": "source_shoot_pattern_actual_receiver.shotDelay",
+      "source_method_credit": 0
+    },
+    "source_shoot_pattern_actual_receiver.shots": {
+      "status": "source-backed",
+      "source_slice": "N3021",
+      "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "java_method": "ShootPattern (field/implicit-constructor prerequisite)",
+      "java_expr": "public int shots = 1;",
+      "godot_owner": "ShootPattern.shots",
+      "generated_owner": "ShootPattern.shots",
+      "godot_symbol": "source_shoot_pattern_actual_receiver.shots",
+      "source_method_credit": 0
+    },
+    "source_shoot_spread_actual.circle": {
+      "status": "source-backed",
+      "source_slice": "N3022",
+      "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
+      "tests": [
+        "test_c08_shoot_spread_actual",
+        "test_generated_inherited_binding"
+      ],
+      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
+      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings.",
+      "java_method": "ShootSpread.circle(int points)",
+      "java_expr": "return new ShootSpread(points, 360f / points);",
+      "godot_owner": "ShootSpread.java_method_circle_0",
+      "generated_owner": "ShootSpread.java_method_circle_0",
+      "godot_symbol": "source_shoot_spread_actual.circle",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootSpread.gd",
+        "metadata_container": "JAVA_METADATA_mindustry_entities_pattern_ShootSpread",
+        "base_resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd",
+        "base_binding_symbol": "source_shoot_pattern_actual.shoot3",
+        "inherited_fields": {
+          "shots": "int",
+          "firstShotDelay": "float",
+          "shotDelay": "float"
+        },
+        "java_qualified_name": "mindustry.entities.pattern.ShootSpread",
+        "java_enclosing_type": "",
+        "method": "java_method_circle_0",
+        "source_method": "circle",
+        "source_index": 0,
+        "source_params": [
+          {
+            "name": "points",
+            "type": "int",
+            "varargs": false
+          }
+        ],
+        "source_modifiers": [
+          "public",
+          "static"
+        ],
+        "source_return_type": "ShootSpread",
+        "return_type": "Variant",
+        "static": true,
+        "fields": {
+          "spread": "float"
+        },
+        "implicit_noarg_constructor": false,
+        "constructor": {
+          "kind": "source_overloads_array",
+          "source_overloads": [
+            {
+              "name": "ShootSpread",
+              "parameters": [
+                {
+                  "name": "shots",
+                  "type": "int",
+                  "varargs": false
+                },
+                {
+                  "name": "spread",
+                  "type": "float",
+                  "varargs": false
+                }
+              ],
+              "modifiers": [
+                "public"
+              ]
+            },
+            {
+              "name": "ShootSpread",
+              "parameters": [],
+              "modifiers": [
+                "public"
+              ]
+            }
+          ]
+        }
+      },
+      "receiver_state_schema": "source_shoot_spread_actual_receiver",
+      "source_method_credit": 1,
+      "planned_source_method_credit": 1,
+      "generated_adapter_temporaries": {
+        "_java_points_float": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_spread": "Ephemeral Java expression or completion transport, no persistent state."
+      }
+    },
+    "source_shoot_spread_actual.shoot": {
+      "status": "source-backed",
+      "source_slice": "N3022",
+      "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
+      "tests": [
+        "test_c08_shoot_spread_actual",
+        "test_generated_inherited_binding"
+      ],
+      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
+      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings.",
+      "java_method": "ShootSpread.shoot(int totalShots,BulletHandler handler,Runnable barrelIncrementer)",
+      "java_expr": "handler.shoot(0, 0, angleOffset, firstShotDelay + shotDelay * i);",
+      "godot_owner": "ShootSpread.java_invoke_shoot__int_BulletHandler_Runnable",
+      "generated_owner": "ShootSpread.java_invoke_shoot__int_BulletHandler_Runnable",
+      "godot_symbol": "source_shoot_spread_actual.shoot",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/entities/pattern/ShootSpread.gd",
+        "metadata_container": "JAVA_METADATA_mindustry_entities_pattern_ShootSpread",
+        "base_resource": "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd",
+        "base_binding_symbol": "source_shoot_pattern_actual.shoot3",
+        "inherited_fields": {
+          "shots": "int",
+          "firstShotDelay": "float",
+          "shotDelay": "float"
+        },
+        "java_qualified_name": "mindustry.entities.pattern.ShootSpread",
+        "java_enclosing_type": "",
+        "method": "java_invoke_shoot__int_BulletHandler_Runnable",
+        "source_method": "shoot",
+        "source_index": 1,
+        "source_params": [
+          {
+            "name": "totalShots",
+            "type": "int",
+            "varargs": false
+          },
+          {
+            "name": "handler",
+            "type": "BulletHandler",
+            "varargs": false
+          },
+          {
+            "name": "barrelIncrementer",
+            "type": "Runnable",
+            "varargs": false
+          }
+        ],
+        "source_modifiers": [
+          "public"
+        ],
+        "source_return_type": "void",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "spread": "float"
+        },
+        "implicit_noarg_constructor": false,
+        "constructor": {
+          "kind": "source_overloads_array",
+          "source_overloads": [
+            {
+              "name": "ShootSpread",
+              "parameters": [
+                {
+                  "name": "shots",
+                  "type": "int",
+                  "varargs": false
+                },
+                {
+                  "name": "spread",
+                  "type": "float",
+                  "varargs": false
+                }
+              ],
+              "modifiers": [
+                "public"
+              ]
+            },
+            {
+              "name": "ShootSpread",
+              "parameters": [],
+              "modifiers": [
+                "public"
+              ]
+            }
+          ]
+        },
+        "dispatch_kind": "java_signature_virtual",
+        "resolved_signature": {
+          "method": "java_invoke_shoot__int_BulletHandler_Runnable",
+          "resolved_parameter_types": [
+            "int",
+            "mindustry.entities.pattern.ShootPattern.BulletHandler",
+            "java.lang.Runnable"
+          ],
+          "source_descriptor": "mindustry.entities.pattern.ShootSpread.shoot(int,mindustry.entities.pattern.ShootPattern.BulletHandler,java.lang.Runnable)"
+        },
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VOID",
+          "abrupt": "THROW"
+        }
+      },
+      "receiver_state_schema": "source_shoot_spread_actual_receiver",
+      "source_method_credit": 1,
+      "planned_source_method_credit": 1,
+      "generated_adapter_temporaries": {
+        "_java_left": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_shots_minus_one": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_right_product": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_right": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_first_delay": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_shot_delay": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_product": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_delay": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_handler_completion": "Ephemeral Java expression or completion transport, no persistent state.",
+        "_java_shoot_completion": "Ephemeral Java expression or completion transport, no persistent state."
+      },
+      "legacy_compatibility": {
+        "removed_local_unimplemented_stub": "java_method_shoot_1",
+        "inherited_projection_owner": "ShootPattern.java_method_shoot_1",
+        "role": "Historical projection only; not actual source overload or method credit."
+      }
+    },
+    "source_shoot_spread_actual_constructor.overloads": {
+      "status": "source-backed",
+      "source_slice": "N3022",
+      "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
+      "tests": [
+        "test_c08_shoot_spread_actual",
+        "test_generated_inherited_binding"
+      ],
+      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
+      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings.",
+      "java_method": "ShootSpread(int shots,float spread); ShootSpread()",
+      "java_expr": "public ShootSpread(int shots, float spread){\nthis.shots = shots;\nthis.spread = spread;",
+      "godot_owner": "ShootSpread._init",
+      "godot_symbol": "source_shoot_spread_actual_constructor.overloads",
+      "source_method_credit": 0
+    },
+    "source_shoot_spread_actual_receiver.spread": {
+      "status": "source-backed",
+      "source_slice": "N3022",
+      "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
+      "tests": [
+        "test_c08_shoot_spread_actual",
+        "test_generated_inherited_binding"
+      ],
+      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
+      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings.",
+      "java_method": "ShootSpread (source field/constructor prerequisite)",
+      "java_expr": "public float spread = 5f;",
+      "godot_owner": "ShootSpread.spread",
+      "generated_owner": "ShootSpread.spread",
+      "godot_symbol": "source_shoot_spread_actual_receiver.spread",
+      "source_method_credit": 0
+    },
+    "java_infrastructure_failure.generated_transport": {
+      "status": "generated",
+      "source_method_credit": 0,
+      "tests": [
+        "test_lvar_value_selected_signatures",
+        "test_generated_value_binding",
+        "test_java_infrastructure_failure",
+        "test_lvar_value_cohort",
+        "test_lvar_value_dispatch",
+        "test_lvar_value_inheritance",
+        "test_lvar_value_registration"
+      ],
+      "runtime_proof": "/root/LVarValueDispatchNativeProof",
+      "godot_owner": "JavaInfrastructureFailure",
+      "godot_symbol": "JavaInfrastructureFailure",
+      "runtime_path": "src/runtime/JavaInfrastructureFailure.gd",
+      "java_expr": "Compatibility-only unsupported invocation infrastructure; neither a Java value nor Throwable or Completion kind.",
+      "generated_adapter_state": {
+        "_reason": "Diagnostic failure reason, not source receiver state.",
+        "_source_descriptor": "Exact selected source-qualified invocation descriptor."
+      },
+      "generated_adapter_api": {
+        "_init(failure_reason: String, descriptor: String)": "Allocate a separate infrastructure carrier.",
+        "reason": "Read diagnostic reason; no source exception classification.",
+        "source_descriptor": "Read selected source invocation identity."
+      },
+      "generated_adapter_temporaries": {
+        "failure_reason": "diagnostic input",
+        "descriptor": "selected source descriptor"
+      },
+      "rule": "Propagate the SAME exact carrier before source catch/Completion inspection or later source effects; no typed defaults, automatic host exception translation, or rollback."
+    },
+    "lvar_value_dispatch.generated_compatibility": {
+      "status": "generated",
+      "source_method_credit": 0,
+      "tests": [
+        "test_lvar_value_selected_signatures",
+        "test_generated_value_binding",
+        "test_java_infrastructure_failure",
+        "test_lvar_value_cohort",
+        "test_lvar_value_dispatch",
+        "test_lvar_value_inheritance",
+        "test_lvar_value_registration"
+      ],
+      "runtime_proof": "/root/LVarValueDispatchNativeProof",
+      "godot_owner": "LVarValueDispatch",
+      "godot_symbol": "LVarValueDispatch",
+      "runtime_path": "src/runtime/LVarValueDispatch.gd",
+      "java_expr": "LVar.java obj()/num() virtual invocation compatibility boundary; JLS null receiver exception and same-receiver dispatch.",
+      "production_enrolled_resources": [
+        "res://src/generated/classes/mindustry/logic/LVar.gd"
+      ],
+      "generated_adapter_state": {
+        "Cohort.METHODS": "Derived per-source-method exact Script, full ancestry and source-digest authority. Not mutable source state."
+      },
+      "generated_adapter_api": {
+        "invoke_obj(receiver: Object)": "Closed source obj descriptor; exact production cohort before getter effects.",
+        "invoke_num(receiver: Object)": "Closed source num descriptor; enrollment independent of obj.",
+        "_invoke(receiver: Object, descriptor: String, methods: Dictionary)": "Internal host helper used by fixed production entrypoints and separately pinned proof-only cohorts; caller-supplied tables grant no production enrollment.",
+        "_validate_result(result: Variant, descriptor: String)": "Exact Completion/refusal Script identity and supported Object/double payload categories; propagate real source THROW and infrastructure carrier unchanged."
+      },
+      "generated_adapter_temporaries": {
+        "receiver": "Invocation-local compatibility metadata; no persistent Java state.",
+        "descriptor": "Invocation-local compatibility metadata; no persistent Java state.",
+        "methods": "Invocation-local compatibility metadata; no persistent Java state.",
+        "actual": "Invocation-local compatibility metadata; no persistent Java state.",
+        "admitted": "Invocation-local compatibility metadata; no persistent Java state.",
+        "entry": "Invocation-local compatibility metadata; no persistent Java state.",
+        "current": "Invocation-local compatibility metadata; no persistent Java state.",
+        "chain_matches": "Invocation-local compatibility metadata; no persistent Java state.",
+        "chain_hashes": "Invocation-local compatibility metadata; no persistent Java state.",
+        "index": "Invocation-local compatibility metadata; no persistent Java state.",
+        "expected": "Invocation-local compatibility metadata; no persistent Java state.",
+        "loaded_digest": "Invocation-local compatibility metadata; no persistent Java state.",
+        "disk_digest": "Invocation-local compatibility metadata; no persistent Java state.",
+        "result": "Invocation-local compatibility metadata; no persistent Java state."
+      },
+      "pending_domains": [
+        "Host primitive/String boxing and reference adapters",
+        "Production subclasses beyond exact LVar",
+        "Generated production caller lowering; canonical numi and other getters",
+        "Full Throwable behavior and Java catch/finally"
+      ],
+      "acceptance_scope": "Base value ABI and pinned proof-only virtual/super/refusal graph; not ConditionOp, general subclass support, full Java Object domain, or completed gameplay.",
+      "rule": "No has_method/inherited-reflection admission or receiver markers. Validate exact loaded Script chain and source/disk hashes of EVERY ancestor before effects; unknown/legacy-only descendants refuse. Existing typed legacy ABI and ownership remain unchanged."
+    },
+    "source_l_var_obj.generated_completion_bridge": {
+      "status": "generated",
+      "source_method_credit": 0,
+      "tests": [
+        "test_lvar_value_selected_signatures",
+        "test_generated_value_binding",
+        "test_java_infrastructure_failure",
+        "test_lvar_value_cohort",
+        "test_lvar_value_dispatch",
+        "test_lvar_value_inheritance",
+        "test_lvar_value_registration"
+      ],
+      "runtime_proof": "/root/LVarValueDispatchNativeProof",
+      "godot_owner": "LVar.java_invoke_obj__",
+      "godot_symbol": "source_l_var_obj.generated_completion_bridge",
+      "generated_owner": "LVar.java_invoke_obj__",
+      "source_method_owner": "source_l_var_obj.generated_receiver",
+      "java_source": "core/src/mindustry/logic/LVar.java",
+      "java_expr": "return isobj ? objval : null;",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/logic/LVar.gd",
+        "java_qualified_name": "mindustry.logic.LVar",
+        "java_enclosing_type": "",
+        "dispatch_kind": "java_signature_virtual",
+        "method": "java_invoke_obj__",
+        "resolved_signature": {
+          "method": "java_invoke_obj__",
+          "resolved_parameter_types": [],
+          "source_descriptor": "mindustry.logic.LVar.obj()"
+        },
+        "source_method": "obj",
+        "source_index": 1,
+        "source_params": [],
+        "source_modifiers": [
+          "public"
+        ],
+        "source_return_type": "Object",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "name": "Variant",
+          "id": "int",
+          "isobj": "bool",
+          "constant": "bool",
+          "objval": "Variant",
+          "numval": "float",
+          "syncTime": "int"
+        },
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VALUE",
+          "abrupt": "THROW",
+          "normal_value_type": "java.lang.Object"
+        },
+        "implicit_noarg_constructor": false,
+        "constructor": {
+          "kind": "lvar_source_defaulted_chain",
+          "source_overloads": [
+            {
+              "modifiers": [
+                "public"
+              ],
+              "name": "LVar",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "varargs": false
+                }
+              ]
+            },
+            {
+              "modifiers": [
+                "public"
+              ],
+              "name": "LVar",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "varargs": false
+                },
+                {
+                  "name": "id",
+                  "type": "int",
+                  "varargs": false
+                }
+              ]
+            },
+            {
+              "modifiers": [
+                "public"
+              ],
+              "name": "LVar",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "varargs": false
+                },
+                {
+                  "name": "id",
+                  "type": "int",
+                  "varargs": false
+                },
+                {
+                  "name": "constant",
+                  "type": "boolean",
+                  "varargs": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "rule": "Additive direct same-receiver canonical body from guarded Java source. N3014 remains sole source-method owner; existing typed getter and constructor ABI unchanged. Generated callers enter through LVarValueDispatch; legacy numi remains its existing normal-only ABI."
+    },
+    "source_l_var_num.generated_completion_bridge": {
+      "status": "generated",
+      "source_method_credit": 0,
+      "tests": [
+        "test_lvar_value_selected_signatures",
+        "test_generated_value_binding",
+        "test_java_infrastructure_failure",
+        "test_lvar_value_cohort",
+        "test_lvar_value_dispatch",
+        "test_lvar_value_inheritance",
+        "test_lvar_value_registration"
+      ],
+      "runtime_proof": "/root/LVarValueDispatchNativeProof",
+      "godot_owner": "LVar.java_invoke_num__",
+      "godot_symbol": "source_l_var_num.generated_completion_bridge",
+      "generated_owner": "LVar.java_invoke_num__",
+      "source_method_owner": "source_l_var_num.generated_receiver",
+      "java_source": "core/src/mindustry/logic/LVar.java",
+      "java_expr": "return isobj ? objval != null ? 1 : 0 : invalid(numval) ? 0 : numval;",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/logic/LVar.gd",
+        "java_qualified_name": "mindustry.logic.LVar",
+        "java_enclosing_type": "",
+        "dispatch_kind": "java_signature_virtual",
+        "method": "java_invoke_num__",
+        "resolved_signature": {
+          "method": "java_invoke_num__",
+          "resolved_parameter_types": [],
+          "source_descriptor": "mindustry.logic.LVar.num()"
+        },
+        "source_method": "num",
+        "source_index": 4,
+        "source_params": [],
+        "source_modifiers": [
+          "public"
+        ],
+        "source_return_type": "double",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "name": "Variant",
+          "id": "int",
+          "isobj": "bool",
+          "constant": "bool",
+          "objval": "Variant",
+          "numval": "float",
+          "syncTime": "int"
+        },
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VALUE",
+          "abrupt": "THROW",
+          "normal_value_type": "double"
+        },
+        "implicit_noarg_constructor": false,
+        "constructor": {
+          "kind": "lvar_source_defaulted_chain",
+          "source_overloads": [
+            {
+              "modifiers": [
+                "public"
+              ],
+              "name": "LVar",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "varargs": false
+                }
+              ]
+            },
+            {
+              "modifiers": [
+                "public"
+              ],
+              "name": "LVar",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "varargs": false
+                },
+                {
+                  "name": "id",
+                  "type": "int",
+                  "varargs": false
+                }
+              ]
+            },
+            {
+              "modifiers": [
+                "public"
+              ],
+              "name": "LVar",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "varargs": false
+                },
+                {
+                  "name": "id",
+                  "type": "int",
+                  "varargs": false
+                },
+                {
+                  "name": "constant",
+                  "type": "boolean",
+                  "varargs": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "rule": "Additive direct same-receiver canonical body from guarded Java source. N3014 remains sole source-method owner; existing typed getter and constructor ABI unchanged. Generated callers enter through LVarValueDispatch; legacy numi remains its existing normal-only ABI."
     },
     "source_crash_handler_get_mod_cause_state_input.mods_present": {
       "status": "source-backed",

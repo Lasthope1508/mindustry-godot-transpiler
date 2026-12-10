@@ -7,7 +7,8 @@ Historical generated_owner records without generated_binding gain no claim.
 import json
 import re
 from pathlib import Path
-from .java_signatures import selected_virtual_signature, selected_virtual_class_contract, selected_inherited_metadata_contract
+from .java_signatures import (selected_virtual_signature, selected_virtual_class_contract,
+                              selected_inherited_metadata_contract, selected_value_binding_contract)
 
 
 def _code_without_strings_or_comments(text: str) -> str:
@@ -111,6 +112,16 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
                 }:
                     raise ValueError('selected child virtual requires explicit source completion transport')
             source_method = methods[index]
+            value_contract = selected_value_binding_contract(qualified, index)
+            if value_contract is not None:
+                if (dispatch != 'java_signature_virtual'
+                    or source_method != value_contract['source_method']
+                    or constant('JAVA_FIELDS') != value_contract['source_fields']
+                    or binding.get('fields') != value_contract['fields']
+                    or binding.get('completion_transport') != value_contract['completion_transport']
+                    or binding.get('implicit_noarg_constructor') is not False
+                    or binding.get('constructor') != value_contract['constructor_binding']):
+                    raise ValueError('selected value binding requires exact LVar source and value ABI')
             if source_method['name'] != binding['source_method']:
                 raise ValueError('source method name/index mismatch')
             if source_method['parameters'] != binding['source_params']:
@@ -153,15 +164,15 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
             result = binding['return_type']
             expected_result = {'void': 'void', 'boolean': 'bool', 'float': 'float', 'double': 'float', 'int': 'int', 'long': 'int'}.get(source_return, 'Variant')
             if 'completion_transport' in binding:
-                # Explicit source control flow is distinct from a typed void
-                # facade. This selected mode supports source void only; normal
-                # values require a separately specified/verified ABI.
                 transport = binding['completion_transport']
-                if source_return != 'void' or transport != {
+                expected_transport = value_contract['completion_transport'] if value_contract is not None else {
                     'resource': 'res://src/runtime/JavaCompletion.gd',
                     'normal': 'NORMAL_VOID', 'abrupt': 'THROW',
-                } or not (root / 'src/runtime/JavaCompletion.gd').is_file():
-                    raise ValueError('invalid explicit source void completion transport')
+                }
+                if ((value_contract is None and source_return != 'void')
+                    or transport != expected_transport
+                    or not (root / 'src/runtime/JavaCompletion.gd').is_file()):
+                    raise ValueError('invalid explicit source completion transport')
                 expected_result = 'Variant'
             if result != expected_result:
                 raise ValueError('generated return ABI does not represent source return')
@@ -178,6 +189,8 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
                 raise ValueError('generated source field ABI mismatch')
             source_fields = {field['name']: field['type'] for field in constant('JAVA_FIELDS')}
             primitive_types = {'float':'float','double':'float','int':'int','boolean':'bool'}
+            if value_contract is not None:
+                primitive_types['long'] = 'int'
             references = binding.get('reference_field_types', {})
             if not isinstance(references, dict) or any(
                 kind in {*primitive_types, 'long', 'byte', 'short', 'char'} or kind not in source_fields.values() or storage != 'Object'
@@ -228,6 +241,11 @@ def validate_generated_bindings(godot_root: Path, registry: dict) -> dict:
                             raise ValueError('missing source abstract virtual declaration')
                 elif dispatch == 'java_signature_virtual' and constant('JAVA_KIND') == 'interface':
                     raise ValueError('source interface requires abstract allocation contract')
+                elif constructor['kind'] == 'lvar_source_defaulted_chain':
+                    if (value_contract is None or constructors != value_contract['constructors']
+                        or constructor != value_contract['constructor_binding']
+                        or len(re.findall(r'^' + re.escape(value_contract['constructor_declaration']) + r'$', code, re.M)) != 1):
+                        raise ValueError('selected LVar source/defaulted constructor mismatch')
                 elif constructor['kind'] == 'source_overloads_array':
                     # Keep the complete source signatures, order and visibility;
                     # do not invent default parameters to emulate overloads.

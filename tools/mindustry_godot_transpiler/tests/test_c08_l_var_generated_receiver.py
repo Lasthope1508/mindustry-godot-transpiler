@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 
 from mindustry_port.emitter import emit_gdscript_classes
+from lvar_value_compatibility_fixture import without_lvar_value_abi
 
 ROOT = Path(__file__).resolve().parents[3]
 GENERATED = ROOT / 'godot-mindustry/src/generated'
@@ -107,6 +108,7 @@ class C08LVarGeneratedReceiverTests(unittest.TestCase):
             self.assertEqual(result['failures'], again['failures'])
             self.assertEqual((left / RELATIVE).read_bytes(), (right / RELATIVE).read_bytes())
             self.assertEqual((left / RELATIVE).read_text(encoding='utf8'), current)
+        current = without_lvar_value_abi(self, current)
         # Later N3017/N3018 wrappers are independently pinned against this slice
         # by their numeric-accessor/set preservation tests. Normalize later bodies
         # before this unchanged historical hash/credit assertion.
