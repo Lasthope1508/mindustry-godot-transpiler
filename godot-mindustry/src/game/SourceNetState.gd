@@ -200,6 +200,138 @@ static func source_net_server_assign_team_iterable_state(assigned_team: int) -> 
 static func source_net_server_invalid_state(f: float) -> Dictionary:
 	return {"invalid": is_inf(f) or is_nan(f)}
 
+# arc Color.valueOf(String) alpha, modelled for checkColor
+# (Color.java:114-132): a leading '#' shifts the offset by 1;
+# fewer than 6 hex digits after the offset throws
+# StringIndexOutOfBounds in Java (null here, and checkColor
+# returns the input unchanged); the alpha byte is read only
+# for an exactly-8-digit hex, else 255. Non-hex digits do
+# NOT throw in Java (Character.digit returns -1) and are
+# folded in the same way here, so a garbage alpha can be
+# negative and still strip.
+static func _net_server_hex_digit_value(ch: String) -> int:
+	if ch >= "0" and ch <= "9":
+		return ch.unicode_at(0) - 48
+	if ch >= "a" and ch <= "f":
+		return ch.unicode_at(0) - 87
+	if ch >= "A" and ch <= "F":
+		return ch.unicode_at(0) - 55
+	return -1
+
+
+static func _net_server_color_value_of_alpha(color: String) -> Variant:
+	var offset := 1 if color.begins_with("#") else 0
+	if color.length() - offset < 6:
+		return null
+	if color.length() - offset != 8:
+		return 1.0
+	var d1 := _net_server_hex_digit_value(color.substr(offset + 6, 1))
+	var d2 := _net_server_hex_digit_value(color.substr(offset + 7, 1))
+	return (d1 * 16 + d2) / 255.0
+
+# NetServer.fixName(String) (NetServer.java:1145-1166):
+#     public String fixName(String name){
+#         name = name.trim().replace("\n", "").replace("\t", "");
+#         if(name.equals("[") || name.equals("]")){
+#             return "";
+#         }
+#         for(int i = 0; i < name.length(); i++){
+#             if(name.charAt(i) == '[' && i != name.length() - 1 && name.charAt(i + 1) != '[' && (i == 0 || name.charAt(i - 1) != '[')){
+#                 String prev = name.substring(0, i);
+#                 String next = name.substring(i);
+#                 String result = checkColor(next);
+#                 name = prev + result;
+#             }
+#         }
+#         StringBuilder result = new StringBuilder();
+#         int curChar = 0;
+#         while(curChar < name.length() && result.toString().getBytes(Strings.utf8).length < maxNameLength){
+#             result.append(name.charAt(curChar++));
+#         }
+#         return result.toString();
+#     }
+# The frame supplies the arc Colors name -> alpha map
+# (colors) and the Vars.maxNameLength limit (40,
+# Vars.java:113) already read. The bracket loop calls
+# the sibling checkColor of this slice. The truncation
+# limit counts UTF-8 BYTES of the result so far, checked
+# before each appended char; Java trim() removes chars
+# <= U+0020 while GD strip_edges() removes whitespace
+# (they agree on ASCII names). Java String.length()
+# counts UTF-16 units, GD counts Unicode chars (they
+# agree on BMP text).
+static func source_net_server_fix_name_state(name: String, colors: Dictionary, max_name_length: int) -> Dictionary:
+	name = name.strip_edges().replace("\n", "").replace("\t", "")
+	if name == "[" or name == "]":
+		return {"result": ""}
+	var i := 0
+	while i < name.length():
+		if name.substr(i, 1) == "[" and i != name.length() - 1 and name.substr(i + 1, 1) != "[" and (i == 0 or name.substr(i - 1, 1) != "["):
+			var prev: String = name.substr(0, i)
+			var next: String = name.substr(i)
+			var checked: Dictionary = source_net_server_check_color_state(next, colors)
+			name = prev + String(checked.get("result", ""))
+		i += 1
+	var result := ""
+	var cur_char := 0
+	while cur_char < name.length() and result.to_utf8_buffer().size() < max_name_length:
+		result += name.substr(cur_char, 1)
+		cur_char += 1
+	return {"result": result}
+
+# NetServer.checkColor(String) (NetServer.java:1169-1192):
+#     public String checkColor(String str){
+#         for(int i = 1; i < str.length(); i++){
+#             if(str.charAt(i) == ']'){
+#                 String color = str.substring(1, i);
+#                 if(Colors.get(color.toUpperCase()) != null || Colors.get(color.toLowerCase()) != null){
+#                     Color result = (Colors.get(color.toLowerCase()) == null ? Colors.get(color.toUpperCase()) : Colors.get(color.toLowerCase()));
+#                     if(result.a < 1f){
+#                         return str.substring(i + 1);
+#                     }
+#                 }else{
+#                     try{
+#                         Color result = Color.valueOf(color);
+#                         if(result.a < 1f){
+#                             return str.substring(i + 1);
+#                         }
+#                     }catch(Exception e){
+#                         return str;
+#                     }
+#                 }
+#             }
+#         }
+#         return str;
+#     }
+# The frame supplies the arc Colors name -> alpha map
+# (colors) already read; only the looked-up color's alpha
+# is ever read, so the map carries alpha floats. A named
+# color is looked up lowercase first, then uppercase; a
+# found color strips the tag only when its alpha is below
+# 1, otherwise the scan continues. An unknown name falls
+# back to Color.valueOf hex parsing: a too-short hex
+# throws in Java and returns the input unchanged, a
+# parsed hex strips only when its alpha is below 1.
+static func source_net_server_check_color_state(str: String, colors: Dictionary) -> Dictionary:
+	var i := 1
+	while i < str.length():
+		if str.substr(i, 1) == "]":
+			var color: String = str.substr(1, i - 1)
+			var lower_alpha: Variant = colors.get(color.to_lower(), null)
+			var upper_alpha: Variant = colors.get(color.to_upper(), null)
+			if lower_alpha != null or upper_alpha != null:
+				var alpha: float = lower_alpha if lower_alpha != null else upper_alpha
+				if alpha < 1.0:
+					return {"result": str.substr(i + 1)}
+			else:
+				var parsed_alpha: Variant = _net_server_color_value_of_alpha(color)
+				if parsed_alpha == null:
+					return {"result": str}
+				if parsed_alpha < 1.0:
+					return {"result": str.substr(i + 1)}
+		i += 1
+	return {"result": str}
+
 # Net connection / BeControl / ServerGroup
 # reads (N2630, batch C8-30 SLOT-A12 -- Tier
 # A), appended after the NetClient + NetServer

@@ -105520,6 +105520,71 @@
       "runtime_proof": "/root/C08OreFilterIconProof; /root/C08OreMedianFilterIconProof; /root/C08RiverNoiseFilterIconProof; /root/C08ScatterFilterIconProof; /root/C08SpawnPathFilterIconProof; /root/C08TerrainFilterIconProof; /root/C08UnlockableContentEmojiProof; /root/C08UnlockableContentEmojiCharProof; /root/C08UnlockableContentHasEmojiProof; /root/C08MapsCustomMapsProof; /root/C08MapsDefaultMapsProof; /root/C08MapsModdedMapsProof; /root/C08UnitEngineCopyProof",
       "rule": "Source-backed mixed accessors (6 filter icon(), 3 UnlockableContent emoji, 3 Maps selects, UnitEngine.copy()) state from maps/filters, ctype, maps, type (N2668 bundled).",
       "return_type": "Dictionary"
+    },
+    "SourceNetState.source_net_server_fix_name_state": {
+      "status": "active",
+      "source_slice": "N2669",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.fixName(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_net_server_fix_name_state_input.name"
+        },
+        {
+          "name": "colors",
+          "type": "Dictionary",
+          "schema": "source_net_server_fix_name_state_input.colors"
+        },
+        {
+          "name": "max_name_length",
+          "type": "int",
+          "schema": "source_net_server_fix_name_state_input.max_name_length"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result"
+      ],
+      "tests": [
+        "test_c08_net_server_fix_name_registration",
+        "test_all_c08_net_server_fix_name_input_evidence_is_exact",
+        "test_net_server_fix_name_state",
+        "test_reference_graph_and_actual_c08_net_server_fix_name"
+      ],
+      "runtime_proof": "/root/C08NetServerFixNameProof",
+      "rule": "Source-backed NetServer.fixName(String) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_check_color_state": {
+      "status": "active",
+      "source_slice": "N2669",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.checkColor(String)",
+      "params": [
+        {
+          "name": "str",
+          "type": "String",
+          "schema": "source_net_server_check_color_state_input.str"
+        },
+        {
+          "name": "colors",
+          "type": "Dictionary",
+          "schema": "source_net_server_check_color_state_input.colors"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result"
+      ],
+      "tests": [
+        "test_c08_net_server_check_color_registration",
+        "test_all_c08_net_server_check_color_input_evidence_is_exact",
+        "test_net_server_check_color_state",
+        "test_reference_graph_and_actual_c08_net_server_check_color"
+      ],
+      "runtime_proof": "/root/C08NetServerCheckColorProof",
+      "rule": "Source-backed NetServer.checkColor(String) state from NetServer.java."
     }
   },
   "policy": {

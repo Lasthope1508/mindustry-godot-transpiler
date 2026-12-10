@@ -135530,6 +135530,76 @@
         "The catch branch (CloneNotSupportedException -> RuntimeException \"fantastic\", UnitType.java:2060-2061) is not modeled: a GD copy of four plain floats cannot fail, so there is no failure mode to port.",
         "The other twelve methods of the N2668 bundle are separate GD functions in the same slice, each with its own register script -- this script ports ONLY UnitType.UnitEngine.copy()."
       ]
+    },
+    "N2669": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_class": "mindustry.core.NetServer",
+      "java_method": "NetServer.fixName(String); NetServer.checkColor(String)",
+      "godot_owner": "SourceNetState.source_net_server_fix_name_state; SourceNetState.source_net_server_check_color_state",
+      "exact_exprs": [
+        "    public String fixName(String name){",
+        "        name = name.trim().replace(\"\\n\", \"\").replace(\"\\t\", \"\");",
+        "        if(name.equals(\"[\") || name.equals(\"]\")){",
+        "            return \"\";",
+        "        for(int i = 0; i < name.length(); i++){",
+        "            if(name.charAt(i) == '[' && i != name.length() - 1 && name.charAt(i + 1) != '[' && (i == 0 || name.charAt(i - 1) != '[')){",
+        "                String prev = name.substring(0, i);",
+        "                String next = name.substring(i);",
+        "                String result = checkColor(next);",
+        "                name = prev + result;",
+        "        StringBuilder result = new StringBuilder();",
+        "        int curChar = 0;",
+        "        while(curChar < name.length() && result.toString().getBytes(Strings.utf8).length < maxNameLength){",
+        "            result.append(name.charAt(curChar++));",
+        "        return result.toString();",
+        "public class NetServer implements ApplicationListener{",
+        "    public String checkColor(String str){",
+        "        for(int i = 1; i < str.length(); i++){",
+        "            if(str.charAt(i) == ']'){",
+        "                String color = str.substring(1, i);",
+        "                if(Colors.get(color.toUpperCase()) != null || Colors.get(color.toLowerCase()) != null){",
+        "                    Color result = (Colors.get(color.toLowerCase()) == null ? Colors.get(color.toUpperCase()) : Colors.get(color.toLowerCase()));",
+        "                    if(result.a < 1f){",
+        "                        return str.substring(i + 1);",
+        "                    try{",
+        "                        Color result = Color.valueOf(color);",
+        "                    }catch(Exception e){",
+        "                        return str;",
+        "        return str;"
+      ],
+      "source_symbols": [
+        "source_net_server_fix_name_state_input.name",
+        "source_net_server_fix_name_state_input.colors",
+        "source_net_server_fix_name_state_input.max_name_length",
+        "source_net_server_fix_name_state_result.result",
+        "source_net_server_check_color_state_input.str",
+        "source_net_server_check_color_state_input.colors",
+        "source_net_server_check_color_state_result.result"
+      ],
+      "tests": [
+        "test_c08_net_server_fix_name_registration",
+        "test_all_c08_net_server_fix_name_input_evidence_is_exact",
+        "test_net_server_fix_name_state",
+        "test_reference_graph_and_actual_c08_net_server_fix_name",
+        "test_c08_net_server_check_color_registration",
+        "test_all_c08_net_server_check_color_input_evidence_is_exact",
+        "test_net_server_check_color_state",
+        "test_reference_graph_and_actual_c08_net_server_check_color"
+      ],
+      "runtime_proof": "/root/C08NetServerFixNameProof; /root/C08NetServerCheckColorProof",
+      "deferred_exprs": [
+        "NetServer.fixName(String) Windows Godot proof -- debt in GOAL.md section 5: the N2669 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "NetServer.fixName(String) is CLEAN, verified by the main thread (2026-12-10, HEAD 6f085ab3): java_method 0-hit (whitespace-normalized), the distinctive body literals 0-hit in ledger exact_exprs, the registry has no sibling symbol and the GD symbol is 0-hit. No twin-register needed. The generic one-liner `return result.toString();` is shared with N2656 (MapLocales.getFormatted, a different method) -- not a twin (the pair decides, the N2493 precedent).",
+        "Frame (C8-31 SLOT-B1): the arc Colors table is live world state and maxNameLength is a Vars constant (Vars.java:113, 40); the frame supplies the name -> alpha map (colors) and the limit already read -- GD only applies the trim/strip/truncate steps. The bracket loop calls the sibling checkColor of this same slice -- GD fixName calls the GD checkColor directly.",
+        "Bundled-slice note: this script registers ONLY NetServer.fixName(String). The sibling checkColor has its own register script and merges into the SAME N2669 ledger entry (combined java_method / godot_owner / runtime_proof joined with \"; \", the N1800/N2585 precedent); the merge is idempotent and order preserving, so the scripts run in bundle order and any single run leaves the entry coherent.",
+        "Java String.trim() removes chars <= U+0020 from both ends; GD strip_edges() removes whitespace -- they agree on ASCII names, which the proof pins. The truncation limit counts UTF-8 BYTES of the result so far (GD to_utf8_buffer().size()); Java charAt() counts UTF-16 units and GD length() counts Unicode chars -- they agree on BMP text; astral-plane names are out of frame. The bracket loop mutates `name` while iterating and re-reads its length every step -- GD keeps the same while-loop shape, including re-reading the mutated string.",
+        "NetServer.checkColor(String) Windows Godot proof -- debt in GOAL.md section 5: the N2669 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "NetServer.checkColor(String) is CLEAN, verified by the main thread (2026-12-10, HEAD 6f085ab3): java_method 0-hit (whitespace-normalized), the distinctive body literals 0-hit in ledger exact_exprs, the registry has no sibling symbol and the GD symbol is 0-hit. No twin-register needed. The generic one-liner `return str;` is shared by many slices -- not a twin (the pair decides, the N2493 precedent).",
+        "Frame (C8-31 SLOT-B1): the arc Colors table is live world state; the frame supplies the name -> alpha map (colors) already read -- GD only applies the strip decision. Only the looked-up color alpha is ever read, so the map carries alpha floats, not full colors.",
+        "Bundled-slice note: this script registers ONLY NetServer.checkColor(String). The sibling fixName has its own register script and merges into the SAME N2669 ledger entry (combined java_method / godot_owner / runtime_proof joined with \"; \", the N1800/N2585 precedent); the merge is idempotent and order preserving, so the scripts run in bundle order and any single run leaves the entry coherent.",
+        "arc Color.valueOf(String) (Color.java:114-132) is modelled alpha-only: a leading `#` shifts the offset by 1; fewer than 6 hex digits after the offset throws StringIndexOutOfBounds in Java (GD returns null -> checkColor returns str); the alpha byte is read only for an exactly-8-digit hex, else 255. Non-hex digits do NOT throw in Java (Character.digit returns -1) and are folded in the same way in GD, so a garbage alpha can be negative and still strip. Java String.length() counts UTF-16 units, GD String.length() counts Unicode chars -- they agree on BMP text; astral-plane names are out of frame."
+      ]
     }
   },
   "version": 1

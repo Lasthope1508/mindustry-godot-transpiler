@@ -296221,6 +296221,112 @@
       },
       "runtime_proof": "/root/C08UnitEngineCopyProof",
       "rule": "Source-backed UnitType.UnitEngine.copy() state from UnitType.java."
+    },
+    "source_net_server_fix_name_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_fix_name_state",
+      "source_slice": "N2669",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public String fixName(String name){",
+          "rule": "The raw player name to clean (NetServer.java:1145): trimmed, stripped of newlines/tabs and transparent color tags, then truncated.",
+          "used_by": [
+            "SourceNetState.source_net_server_fix_name_state"
+          ]
+        },
+        "colors": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                String result = checkColor(next);",
+          "rule": "The arc Colors name -> alpha map the frame read (NetServer.java:1156): used by the sibling checkColor call on each bracketed tag.",
+          "used_by": [
+            "SourceNetState.source_net_server_fix_name_state"
+          ]
+        },
+        "max_name_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        while(curChar < name.length() && result.toString().getBytes(Strings.utf8).length < maxNameLength){",
+          "rule": "The Vars.maxNameLength limit the frame read (NetServer.java:1163, Vars.java:113 = 40): the truncation cap in UTF-8 bytes.",
+          "used_by": [
+            "SourceNetState.source_net_server_fix_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerFixNameProof",
+      "rule": "Source-backed NetServer.fixName(String) state from NetServer.java."
+    },
+    "source_net_server_fix_name_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_fix_name_state",
+      "source_slice": "N2669",
+      "keys": {
+        "result": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return result.toString();",
+          "rule": "The cleaned name (NetServer.java:1166): \"\" for a lone bracket, else the trimmed/stripped name truncated to the byte limit -- a real String.",
+          "used_by": [
+            "SourceNetState.source_net_server_fix_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerFixNameProof",
+      "rule": "Source-backed NetServer.fixName(String) state from NetServer.java."
+    },
+    "source_net_server_check_color_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_check_color_state",
+      "source_slice": "N2669",
+      "keys": {
+        "str": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public String checkColor(String str){",
+          "rule": "The raw string possibly starting with a [color] tag (NetServer.java:1169): the input to strip.",
+          "used_by": [
+            "SourceNetState.source_net_server_check_color_state"
+          ]
+        },
+        "colors": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                if(Colors.get(color.toUpperCase()) != null || Colors.get(color.toLowerCase()) != null){",
+          "rule": "The arc Colors name -> alpha map the frame read (NetServer.java:1173-1174): exact-name lookup on toUpperCase() then toLowerCase(), lower preferred when both exist.",
+          "used_by": [
+            "SourceNetState.source_net_server_check_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerCheckColorProof",
+      "rule": "Source-backed NetServer.checkColor(String) state from NetServer.java."
+    },
+    "source_net_server_check_color_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_check_color_state",
+      "source_slice": "N2669",
+      "keys": {
+        "result": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                        return str.substring(i + 1);",
+          "rule": "The stripped string when a transparent color tag is found (NetServer.java:1176), else the input unchanged -- a real String.",
+          "used_by": [
+            "SourceNetState.source_net_server_check_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerCheckColorProof",
+      "rule": "Source-backed NetServer.checkColor(String) state from NetServer.java."
     }
   },
   "version": 1
