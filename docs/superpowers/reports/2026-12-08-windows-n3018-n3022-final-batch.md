@@ -315,3 +315,41 @@ finds no conflicting changed leaves in the three shared SSOT files; this is
 preparation evidence, not integration acceptance. Publish only this proven
 branch, with main integration/merge pending. Any source-changing integration
 requires fresh matching final-source validation before merge.
+
+## 2026-12-10: terminal acceptance of main 86aa integration
+
+Frozen source `a33b3b49edb3c91752747b5b27c986d82fd6c818`, integrating main
+`86aa152d4ba2e2120ed96dedeb21246729eceef3`, completed **9,553/9,553 tests in
+196 chunks**, **0 failures, 0 errors, 0 skips**, exit 0, in 14,964.69 seconds.
+The independent terminal audit reconciles every chunk with its exact census
+and `Ran N` / `OK` log, and verifies all **6,623 frozen files unchanged**.
+The separate physical emitted-class mirror passed **805/805 resources**.
+Owned watchdog, driver and descendants ended, owned locks are released and
+port 7777 is free. No other agent process was stopped.
+
+Matching integrated checks passed **687 targeted tests / 371 subtests**,
+including all nine wiring modules, six validators / 113 JSON modules and five
+byte-idempotent registers. Original actual Windows GUI/MCP results retain
+matching source/proof/result hashes: **628 cases / 115 true flags**, Godot
+**4.6.2.stable.official.71f334935**, empty unexpected errors and owned engines
+stopped. These unchanged native results are reused without a duplicate engine
+run. Source method credits remain **[1,1,0,1,2]**; historical RED is retained.
+
+[Complete gate, source manifest, logs, native evidence and terminal audits](evidence/2026-12-09-windows-n3018-n3022-shoot-mirror/main86aa-passing-full-gate.zip)
+SHA256: `1283bae70046e21989867b22b988eba6399576beb6416b4c48bd181ebb274043`.
+[Checksums for all 430 archive members](evidence/2026-12-09-windows-n3018-n3022-shoot-mirror/main86aa-passing-full-gate-manifest.json).
+
+This publication update changes only the report, own handoff/status rows and
+archived evidence after the tested SHA. Runtime/test/proof/SSOT source remains
+the tested candidate; the actual publication head is recorded by own PR #52
+and the publication audit. Historical accepted source `ab2130b9b` was already
+published at `c3bb30b91`; its earlier gate retains its original scope.
+
+At terminal audit, remote main is `46d47f999468d73b6ef6b5a804dbbcf1fb3603fa`.
+Its five VM commits N2656–N2660 add 131 changed paths; the reviewed three shared
+SSOT files have no overlapping changed leaves against main 86aa. The main
+GOAL attests 29 Linux GREEN scenes for those changes; absent Windows evidence
+does not create duplicate OS debt. These reviews do not establish integration
+acceptance. **Newer-main integration and merge remain pending**; any integration
+changing source requires matching final-source checks before publication or
+merge. This batch does not close the gameplay or accepted net Tier C backlog.
