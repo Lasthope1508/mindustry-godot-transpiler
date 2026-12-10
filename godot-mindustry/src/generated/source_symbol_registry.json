@@ -223962,6 +223962,51 @@
       "acceptance_scope": "Default Object reference identity plus direct synthetic inheritance/override/THROW witnesses only. No complete Object class, arbitrary receiver admission, String/boxing, Structs.eq or ConditionOp claim.",
       "rule": "Use native reference identity, never Dictionary/deep/value equality or type markers. No new source state. Existing exception skeletons and VM runtime/class owners are untouched; the new adapter is a narrow prerequisite for the accepted Windows logic scope."
     },
+    "java_equals_dispatch.generated_admission": {
+      "status": "generated",
+      "godot_owner": "JavaEqualsDispatch",
+      "godot_symbol": "JavaEqualsDispatch.invoke",
+      "runtime_path": "src/runtime/JavaEqualsDispatch.gd",
+      "source_method_credit": 0,
+      "java_expr": "Compatibility boundary for virtual Object.equals(Object): exact admitted receiver/argument references and NORMAL_VALUE(boolean)/THROW transport.",
+      "tests": [
+        "test_java_equals_admission",
+        "test_java_object_reference"
+      ],
+      "runtime_proof": "/root/JavaEqualsAdmissionNativeProof",
+      "production_enrolled_resources": [
+        "res://src/runtime/JavaObjectReference.gd"
+      ],
+      "generated_adapter_state": {
+        "Cohort.ENTRIES": "Immutable compiler-derived exact Script/full-chain/source-digest entries, separate from proof witnesses.",
+        "DESCRIPTOR": "Selected java.lang.Object.equals(java.lang.Object) source invocation descriptor."
+      },
+      "generated_adapter_api": {
+        "invoke(receiver: Object, obj: Variant)": "Null receiver produces source NPE. Unsupported receiver/argument refuses before effects. Then invokes canonical virtual equals on the same admitted receiver.",
+        "_admitted(receiver: Object, entries: Array)": "Internal exact loaded Script ancestry plus loaded/disk CRLF-to-LF source hash check; no marker or reflection admission.",
+        "_validate_result(result: Variant)": "Exact Completion/refusal identity; NORMAL_VALUE must contain boolean; THROW requires trusted Throwable ancestry. Propagates existing carrier unchanged."
+      },
+      "generated_adapter_temporaries": {
+        "receiver": "Invocation-local compatibility data; no persistent Java state.",
+        "obj": "Invocation-local compatibility data; no persistent Java state.",
+        "entries": "Invocation-local compatibility data; no persistent Java state.",
+        "actual": "Invocation-local compatibility data; no persistent Java state.",
+        "entry": "Invocation-local compatibility data; no persistent Java state.",
+        "current": "Invocation-local compatibility data; no persistent Java state.",
+        "index": "Invocation-local compatibility data; no persistent Java state.",
+        "loaded": "Invocation-local compatibility data; no persistent Java state.",
+        "disk": "Invocation-local compatibility data; no persistent Java state.",
+        "result": "Invocation-local compatibility data; no persistent Java state."
+      },
+      "pending_domains": [
+        "Production String and boxed references",
+        "Source subclass equals implementations and reviewed enrollment",
+        "Full Java Object domain",
+        "Structs.eq, ConditionOp and real generated callers"
+      ],
+      "acceptance_scope": "Closed default Object base invocation and negative native witnesses; neither arbitrary Java equality nor completed ConditionOp.",
+      "rule": "Unknown legacy/canonical subclasses and reference arguments refuse before getter effects. Same-source-body/hash authority comes from independent reviewed adapter pin. Actual source-null is Java THROW; malformed result/unsupported host ABI is infrastructure refusal, never false or source catch input."
+    },
     "source_crash_handler_get_mod_cause_state_input.mods_present": {
       "status": "source-backed",
       "godot_owner": "SourceNetState.source_crash_handler_get_mod_cause_state",
