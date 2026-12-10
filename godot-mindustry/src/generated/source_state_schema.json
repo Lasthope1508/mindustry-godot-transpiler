@@ -294817,6 +294817,242 @@
       },
       "runtime_proof": "/root/C08UnitTypeResearchRequirementsProof",
       "rule": "Source-backed UnitType.researchRequirements() state from UnitType.java."
+    },
+    "source_unit_type_get_total_requirements_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "source_slice": "N2662",
+      "keys": {
+        "total_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(totalRequirements == null){",
+          "rule": "The memoized totalRequirements field (UnitType.java:1324), null when not yet computed: the frame model of the memo -- GD is stateless, so the memo travels in and out.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "build_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                buildTime += stack.item.cost * stack.amount;",
+          "rule": "The current buildTime field (UnitType.java:1343): GD adds the computed cost sum onto it, exactly as Java accumulates into the field.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "requirements_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            ItemStack[] result = getRequirements(ret, timeret);",
+          "rule": "The precomputed getRequirements(ret, timeret) result (UnitType.java:1326), an Array of {\"item\", \"amount\"} dicts or null: the frame model of the requirements search, which lives in this same slice as getRequirements but arrives precomputed -- GD never calls it from here.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "prev_unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                if(ret[0] != null){",
+          "rule": "The prev unit ret[0] (UnitType.java:1337): the reconstructor upgrade predecessor, a unit-type name string, or null when getRequirements found no reconstructor.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "prev_total_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                    total.add(ret[0].getTotalRequirements());",
+          "rule": "The prev unit's precomputed getTotalRequirements() result (UnitType.java:1338), an Array of {\"item\", \"amount\"} dicts: the frame model of the recursive call -- GD never recurses into Java. Null is treated as empty (Java never returns null here).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "item_costs": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                buildTime += stack.item.cost * stack.amount;",
+          "rule": "The item->cost table (Item.cost, Item.java:35, default 1f): the frame model of stack.item.cost for the buildTime sum (UnitType.java:1343).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof",
+      "rule": "Source-backed UnitType.getTotalRequirements() state from UnitType.java."
+    },
+    "source_unit_type_get_total_requirements_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "source_slice": "N2662",
+      "keys": {
+        "requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return totalRequirements;",
+          "rule": "totalRequirements after this call (UnitType.java:1346): the accumulated stacks, or the memo on the cached branch, or empty on the empty branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "total_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                totalRequirements = total.toArray();",
+          "rule": "The memo after this call (UnitType.java:1340): the accumulated stacks on the computed branch, the previous memo on the cached branch, empty on the empty branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "build_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                buildTime += stack.item.cost * stack.amount;",
+          "rule": "The buildTime field after this call (UnitType.java:1343): the incoming value plus stack.item.cost * stack.amount per accumulated stack; unchanged on the cached and empty branches.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        },
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(totalRequirements == null){",
+          "rule": "Which leg ran: \"cached\" when the memo hit (UnitType.java:1324), \"empty\" when the getRequirements result was null (UnitType.java:1329-1330), \"computed\" when stacks were accumulated (UnitType.java:1331-1344).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_total_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof",
+      "rule": "Source-backed UnitType.getTotalRequirements() state from UnitType.java."
+    },
+    "source_unit_type_get_requirements_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "source_slice": "N2662",
+      "keys": {
+        "lookup_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        var rec = (Reconstructor)content.blocks().find(b -> b instanceof Reconstructor re && re.upgrades.contains(u -> u[1] == this));",
+          "rule": "Which block lookup matched (UnitType.java:1352-1376): \"reconstructor\" when a Reconstructor with a ConsumeItems consumer was found, \"factory\" for a UnitFactory plan, \"assembler\" for a UnitAssembler plan, \"none\" when nothing matched.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "prev_unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                prevReturn[0] = rec.upgrades.find(u -> u[1] == this)[0];",
+          "rule": "The reconstructor upgrade predecessor (UnitType.java:1356): the unit-type name string from rec.upgrades.find(u -> u[1] == this)[0], or null on the factory/assembler/none branches.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "construct_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                timeReturn[0] = rec.constructTime;",
+          "rule": "The reconstructor constructTime (UnitType.java:1359): the time for the reconstructor branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "consumer_items": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            return ci.items;",
+          "rule": "The ConsumeItems items (UnitType.java:1361): the precomputed ci.items, an Array of {\"item\", \"amount\"} dicts, for the reconstructor branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "plan_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                    timeReturn[0] = plan.time;",
+          "rule": "The plan time (UnitType.java:1368/1380): plan.time for the factory/assembler branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "plan_requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                return plan.requirements;",
+          "rule": "The plan requirements (UnitType.java:1370/1381): the precomputed plan.requirements, an Array of {\"item\", \"amount\"} dicts -- on the assembler branch each entry also carries \"kind\" (\"block\" / \"unit\") and the precomputed \"requirements\" expansion.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof",
+      "rule": "Source-backed UnitType.getRequirements(UnitType[], float[]) state from UnitType.java."
+    },
+    "source_unit_type_get_requirements_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "source_slice": "N2662",
+      "keys": {
+        "requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                    return reqs.toArray();",
+          "rule": "The requirements (UnitType.java:1361/1370/1393/1397): ci.items on the reconstructor branch, plan.requirements on the factory branch, the accumulated expansion on the assembler branch, null on the none branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "prev_unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                prevReturn[0] = rec.upgrades.find(u -> u[1] == this)[0];",
+          "rule": "The prevReturn[0] out-param after this call (UnitType.java:1356): the reconstructor predecessor, or null on every other branch (Java only writes it on the reconstructor leg).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                    timeReturn[0] = plan.time;",
+          "rule": "The timeReturn[0] out-param after this call (UnitType.java:1359/1368/1380): constructTime on the reconstructor branch, plan.time on the factory/assembler branches, 0.0 on the none branch (the caller initializes it to 0f and Java never writes it).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        },
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(rec != null && rec.findConsumer(i -> i instanceof ConsumeItems) instanceof ConsumeItems ci){",
+          "rule": "Which leg ran: \"reconstructor\" (UnitType.java:1354), \"factory\" (UnitType.java:1364), \"assembler\" (UnitType.java:1375), \"none\" (UnitType.java:1397).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof",
+      "rule": "Source-backed UnitType.getRequirements(UnitType[], float[]) state from UnitType.java."
     }
   },
   "version": 1

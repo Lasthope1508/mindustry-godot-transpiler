@@ -1690,6 +1690,46 @@
       ],
       "runtime_proof": "/root/C08CrashHandlerGetModCauseProof; /root/C08CrashHandlerGetMatchesProof; /root/C08UnitTypeGetBuildTimeProof; /root/C08UnitTypeGetFirstRequirementsProof; /root/C08UnitTypeResearchRequirementsProof"
     },
+    "N2662": {
+      "canonical_ledger": "source_slice_ledger.N2662",
+      "status": "done",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getTotalRequirements(); UnitType.getRequirements(UnitType[], float[])",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state; SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "source_symbols": [
+        "source_unit_type_get_total_requirements_state_input.total_requirements",
+        "source_unit_type_get_total_requirements_state_input.build_time",
+        "source_unit_type_get_total_requirements_state_input.requirements_result",
+        "source_unit_type_get_total_requirements_state_input.prev_unit",
+        "source_unit_type_get_total_requirements_state_input.prev_total_requirements",
+        "source_unit_type_get_total_requirements_state_input.item_costs",
+        "source_unit_type_get_total_requirements_state_result.requirements",
+        "source_unit_type_get_total_requirements_state_result.total_requirements",
+        "source_unit_type_get_total_requirements_state_result.build_time",
+        "source_unit_type_get_total_requirements_state_result.branch",
+        "source_unit_type_get_requirements_state_input.lookup_kind",
+        "source_unit_type_get_requirements_state_input.prev_unit",
+        "source_unit_type_get_requirements_state_input.construct_time",
+        "source_unit_type_get_requirements_state_input.consumer_items",
+        "source_unit_type_get_requirements_state_input.plan_time",
+        "source_unit_type_get_requirements_state_input.plan_requirements",
+        "source_unit_type_get_requirements_state_result.requirements",
+        "source_unit_type_get_requirements_state_result.prev_unit",
+        "source_unit_type_get_requirements_state_result.time",
+        "source_unit_type_get_requirements_state_result.branch"
+      ],
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements",
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof; /root/C08UnitTypeGetRequirementsProof"
+    },
     "N779": {
       "canonical_ledger": "source_slice_ledger.N779",
       "status": "done",

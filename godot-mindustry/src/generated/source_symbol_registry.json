@@ -223098,6 +223098,326 @@
         "test_reference_graph_and_actual_c08_unit_type_research_requirements"
       ],
       "runtime_proof": "/root/C08UnitTypeResearchRequirementsProof"
+    },
+    "source_unit_type_get_total_requirements_state_input.total_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "godot_symbol": "source_unit_type_get_total_requirements_state_input.total_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getTotalRequirements()",
+      "java_expr": "        if(totalRequirements == null){",
+      "rule": "The memoized totalRequirements field (UnitType.java:1324), null when not yet computed: the frame model of the memo -- GD is stateless, so the memo travels in and out.",
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof"
+    },
+    "source_unit_type_get_total_requirements_state_input.build_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "godot_symbol": "source_unit_type_get_total_requirements_state_input.build_time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getTotalRequirements()",
+      "java_expr": "                buildTime += stack.item.cost * stack.amount;",
+      "rule": "The current buildTime field (UnitType.java:1343): GD adds the computed cost sum onto it, exactly as Java accumulates into the field.",
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof"
+    },
+    "source_unit_type_get_total_requirements_state_input.requirements_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "godot_symbol": "source_unit_type_get_total_requirements_state_input.requirements_result",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getTotalRequirements()",
+      "java_expr": "            ItemStack[] result = getRequirements(ret, timeret);",
+      "rule": "The precomputed getRequirements(ret, timeret) result (UnitType.java:1326), an Array of {\"item\", \"amount\"} dicts or null: the frame model of the requirements search, which lives in this same slice as getRequirements but arrives precomputed -- GD never calls it from here.",
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof"
+    },
+    "source_unit_type_get_total_requirements_state_input.prev_unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "godot_symbol": "source_unit_type_get_total_requirements_state_input.prev_unit",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getTotalRequirements()",
+      "java_expr": "                if(ret[0] != null){",
+      "rule": "The prev unit ret[0] (UnitType.java:1337): the reconstructor upgrade predecessor, a unit-type name string, or null when getRequirements found no reconstructor.",
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof"
+    },
+    "source_unit_type_get_total_requirements_state_input.prev_total_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "godot_symbol": "source_unit_type_get_total_requirements_state_input.prev_total_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getTotalRequirements()",
+      "java_expr": "                    total.add(ret[0].getTotalRequirements());",
+      "rule": "The prev unit's precomputed getTotalRequirements() result (UnitType.java:1338), an Array of {\"item\", \"amount\"} dicts: the frame model of the recursive call -- GD never recurses into Java. Null is treated as empty (Java never returns null here).",
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof"
+    },
+    "source_unit_type_get_total_requirements_state_input.item_costs": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "godot_symbol": "source_unit_type_get_total_requirements_state_input.item_costs",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getTotalRequirements()",
+      "java_expr": "                buildTime += stack.item.cost * stack.amount;",
+      "rule": "The item->cost table (Item.cost, Item.java:35, default 1f): the frame model of stack.item.cost for the buildTime sum (UnitType.java:1343).",
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof"
+    },
+    "source_unit_type_get_total_requirements_state_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "godot_symbol": "source_unit_type_get_total_requirements_state_result.requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getTotalRequirements()",
+      "java_expr": "        return totalRequirements;",
+      "rule": "totalRequirements after this call (UnitType.java:1346): the accumulated stacks, or the memo on the cached branch, or empty on the empty branch.",
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof"
+    },
+    "source_unit_type_get_total_requirements_state_result.total_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "godot_symbol": "source_unit_type_get_total_requirements_state_result.total_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getTotalRequirements()",
+      "java_expr": "                totalRequirements = total.toArray();",
+      "rule": "The memo after this call (UnitType.java:1340): the accumulated stacks on the computed branch, the previous memo on the cached branch, empty on the empty branch.",
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof"
+    },
+    "source_unit_type_get_total_requirements_state_result.build_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "godot_symbol": "source_unit_type_get_total_requirements_state_result.build_time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getTotalRequirements()",
+      "java_expr": "                buildTime += stack.item.cost * stack.amount;",
+      "rule": "The buildTime field after this call (UnitType.java:1343): the incoming value plus stack.item.cost * stack.amount per accumulated stack; unchanged on the cached and empty branches.",
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof"
+    },
+    "source_unit_type_get_total_requirements_state_result.branch": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_total_requirements_state",
+      "godot_symbol": "source_unit_type_get_total_requirements_state_result.branch",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getTotalRequirements()",
+      "java_expr": "        if(totalRequirements == null){",
+      "rule": "Which leg ran: \"cached\" when the memo hit (UnitType.java:1324), \"empty\" when the getRequirements result was null (UnitType.java:1329-1330), \"computed\" when stacks were accumulated (UnitType.java:1331-1344).",
+      "tests": [
+        "test_c08_unit_type_get_total_requirements_registration",
+        "test_all_c08_unit_type_get_total_requirements_input_evidence_is_exact",
+        "test_unit_type_get_total_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_total_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetTotalRequirementsProof"
+    },
+    "source_unit_type_get_requirements_state_input.lookup_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "godot_symbol": "source_unit_type_get_requirements_state_input.lookup_kind",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRequirements(UnitType[], float[])",
+      "java_expr": "        var rec = (Reconstructor)content.blocks().find(b -> b instanceof Reconstructor re && re.upgrades.contains(u -> u[1] == this));",
+      "rule": "Which block lookup matched (UnitType.java:1352-1376): \"reconstructor\" when a Reconstructor with a ConsumeItems consumer was found, \"factory\" for a UnitFactory plan, \"assembler\" for a UnitAssembler plan, \"none\" when nothing matched.",
+      "tests": [
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof"
+    },
+    "source_unit_type_get_requirements_state_input.prev_unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "godot_symbol": "source_unit_type_get_requirements_state_input.prev_unit",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRequirements(UnitType[], float[])",
+      "java_expr": "                prevReturn[0] = rec.upgrades.find(u -> u[1] == this)[0];",
+      "rule": "The reconstructor upgrade predecessor (UnitType.java:1356): the unit-type name string from rec.upgrades.find(u -> u[1] == this)[0], or null on the factory/assembler/none branches.",
+      "tests": [
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof"
+    },
+    "source_unit_type_get_requirements_state_input.construct_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "godot_symbol": "source_unit_type_get_requirements_state_input.construct_time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRequirements(UnitType[], float[])",
+      "java_expr": "                timeReturn[0] = rec.constructTime;",
+      "rule": "The reconstructor constructTime (UnitType.java:1359): the time for the reconstructor branch.",
+      "tests": [
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof"
+    },
+    "source_unit_type_get_requirements_state_input.consumer_items": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "godot_symbol": "source_unit_type_get_requirements_state_input.consumer_items",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRequirements(UnitType[], float[])",
+      "java_expr": "            return ci.items;",
+      "rule": "The ConsumeItems items (UnitType.java:1361): the precomputed ci.items, an Array of {\"item\", \"amount\"} dicts, for the reconstructor branch.",
+      "tests": [
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof"
+    },
+    "source_unit_type_get_requirements_state_input.plan_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "godot_symbol": "source_unit_type_get_requirements_state_input.plan_time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRequirements(UnitType[], float[])",
+      "java_expr": "                    timeReturn[0] = plan.time;",
+      "rule": "The plan time (UnitType.java:1368/1380): plan.time for the factory/assembler branch.",
+      "tests": [
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof"
+    },
+    "source_unit_type_get_requirements_state_input.plan_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "godot_symbol": "source_unit_type_get_requirements_state_input.plan_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRequirements(UnitType[], float[])",
+      "java_expr": "                return plan.requirements;",
+      "rule": "The plan requirements (UnitType.java:1370/1381): the precomputed plan.requirements, an Array of {\"item\", \"amount\"} dicts -- on the assembler branch each entry also carries \"kind\" (\"block\" / \"unit\") and the precomputed \"requirements\" expansion.",
+      "tests": [
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof"
+    },
+    "source_unit_type_get_requirements_state_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "godot_symbol": "source_unit_type_get_requirements_state_result.requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRequirements(UnitType[], float[])",
+      "java_expr": "                    return reqs.toArray();",
+      "rule": "The requirements (UnitType.java:1361/1370/1393/1397): ci.items on the reconstructor branch, plan.requirements on the factory branch, the accumulated expansion on the assembler branch, null on the none branch.",
+      "tests": [
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof"
+    },
+    "source_unit_type_get_requirements_state_result.prev_unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "godot_symbol": "source_unit_type_get_requirements_state_result.prev_unit",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRequirements(UnitType[], float[])",
+      "java_expr": "                prevReturn[0] = rec.upgrades.find(u -> u[1] == this)[0];",
+      "rule": "The prevReturn[0] out-param after this call (UnitType.java:1356): the reconstructor predecessor, or null on every other branch (Java only writes it on the reconstructor leg).",
+      "tests": [
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof"
+    },
+    "source_unit_type_get_requirements_state_result.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "godot_symbol": "source_unit_type_get_requirements_state_result.time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRequirements(UnitType[], float[])",
+      "java_expr": "                    timeReturn[0] = plan.time;",
+      "rule": "The timeReturn[0] out-param after this call (UnitType.java:1359/1368/1380): constructTime on the reconstructor branch, plan.time on the factory/assembler branches, 0.0 on the none branch (the caller initializes it to 0f and Java never writes it).",
+      "tests": [
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof"
+    },
+    "source_unit_type_get_requirements_state_result.branch": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_requirements_state",
+      "godot_symbol": "source_unit_type_get_requirements_state_result.branch",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRequirements(UnitType[], float[])",
+      "java_expr": "        if(rec != null && rec.findConsumer(i -> i instanceof ConsumeItems) instanceof ConsumeItems ci){",
+      "rule": "Which leg ran: \"reconstructor\" (UnitType.java:1354), \"factory\" (UnitType.java:1364), \"assembler\" (UnitType.java:1375), \"none\" (UnitType.java:1397).",
+      "tests": [
+        "test_c08_unit_type_get_requirements_registration",
+        "test_all_c08_unit_type_get_requirements_input_evidence_is_exact",
+        "test_unit_type_get_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRequirementsProof"
     }
   },
   "version": 1
