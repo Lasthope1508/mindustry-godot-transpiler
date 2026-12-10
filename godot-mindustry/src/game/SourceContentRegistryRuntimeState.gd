@@ -1606,6 +1606,104 @@ static func source_item_seq_has_amount_state(values: Array, item_id: int, amount
 static func source_item_seq_get_state(values: Array, item_id: int) -> Dictionary:
 	return {"amount": values[item_id]}
 
+# ItemSeq.add(ItemStack[]) (N2676, ItemSeq.java:108-112):
+#     public void add(ItemStack[] stacks){
+#         for(var s : stacks){
+#             add(s);
+# VOID in Java (mutates values/total in place); GD
+# returns the new state in the Dictionary envelope.
+# The frame carries the values Array, the total and
+# the stacks as an Array of stack Dictionaries
+# (item_id + amount); each stack is threaded through
+# the add(ItemStack) callee below, in array order,
+# exactly as the Java for-each delegates. First of
+# the five N2676 bundled add overloads, in Java
+# order add(ItemStack[]) (108) -> add(ItemSeq) (114).
+# TRAP (input never mutated): the callee duplicates
+# the values, so the frame Array is left untouched
+# even for an empty stacks Array.
+static func source_item_seq_add_item_stack_array_state(values: Array, total: int, stacks: Array) -> Dictionary:
+	var result: Dictionary = {"values": values.duplicate(), "total": total}
+	for stack in stacks:
+		result = source_item_seq_add_item_stack_state(result["values"], int(result["total"]), stack)
+	return result
+
+# ItemSeq.add(ItemSeq) (N2676, ItemSeq.java:114-116):
+#     public void add(ItemSeq seq){
+#         seq.each(this::add);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total and the source stacks list --
+# the nonzero entries seq.each would visit, as
+# stack Dictionaries (item_id + amount); each entry
+# is threaded through the add(Item, int) callee
+# below. The live ItemSeq is never in the frame;
+# the callback is internal iteration. Second of
+# the five N2676 bundled add overloads, in Java
+# order add(ItemSeq) (114) -> add(ItemStack) (118).
+# TRAP (zero entries absent): each skips zero
+# amounts, so the frame list holds nonzero entries
+# only -- a zero entry passed anyway adds nothing.
+static func source_item_seq_add_item_seq_state(values: Array, total: int, seq_stacks: Array) -> Dictionary:
+	var result: Dictionary = {"values": values.duplicate(), "total": total}
+	for stack in seq_stacks:
+		result = source_item_seq_add_item_amount_state(result["values"], int(result["total"]), int(stack.get("item_id", 0)), int(stack.get("amount", 0)))
+	return result
+
+# ItemSeq.add(ItemStack) (N2676, ItemSeq.java:118-120):
+#     public void add(ItemStack stack){
+#         add(stack.item, stack.amount);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total and the stack Dictionary
+# (item_id + amount); GD unpacks the stack and
+# delegates to the add(Item, int) callee below,
+# mirroring the Java delegation. Third of the five
+# N2676 bundled add overloads, in Java order
+# add(ItemStack) (118) -> add(Item) (122).
+# TRAP (missing keys read 0): a stack Dictionary
+# without item_id or amount reads that field as 0.
+static func source_item_seq_add_item_stack_state(values: Array, total: int, stack: Dictionary) -> Dictionary:
+	return source_item_seq_add_item_amount_state(values, total, int(stack.get("item_id", 0)), int(stack.get("amount", 0)))
+
+# ItemSeq.add(Item) (N2676, ItemSeq.java:122-124):
+#     public void add(Item item){
+#         add(item, 1);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total and the item id; GD delegates
+# to the add(Item, int) callee below with the
+# amount fixed at 1, mirroring the Java delegation.
+# Fourth of the five N2676 bundled add overloads,
+# in Java order add(Item) (122) ->
+# add(Item, int) (126).
+# TRAP (exactly one): the amount is always 1,
+# never a frame input.
+static func source_item_seq_add_item_state(values: Array, total: int, item_id: int) -> Dictionary:
+	return source_item_seq_add_item_amount_state(values, total, item_id, 1)
+
+# ItemSeq.add(Item, int) (N2676, ItemSeq.java:126-129):
+#     public void add(Item item, int amount){
+#         values[item.id] += amount;
+#         total += amount;
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The leaf overload every
+# other add delegates to: the values Array is
+# duplicated, the amount added to the item slot
+# and to the total. Fifth of the five N2676
+# bundled add overloads, in Java order
+# add(Item, int) (126) -> the Planet family.
+# TRAP (negative amounts subtract): the remove
+# overloads delegate here with negated amounts,
+# so a negative amount lowers both the slot and
+# the total -- nothing is clamped at zero.
+# TRAP (duplicate, not alias): mutating the
+# returned values never touches the input Array.
+static func source_item_seq_add_item_amount_state(values: Array, total: int, item_id: int, amount: int) -> Dictionary:
+	var new_values: Array = values.duplicate()
+	new_values[item_id] = int(new_values[item_id]) + amount
+	return {"values": new_values, "total": total + amount}
+
 # Planet.getStartSector() (N2608, Planet.java:287-289):
 #     public @Nullable Sector getStartSector(){
 #         return sectors.size == 0 ? null : sectors.get(startSector);

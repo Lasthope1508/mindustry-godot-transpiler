@@ -3233,6 +3233,132 @@
       "rule": "Source-backed sense (double) (Item.sense, Liquid.sense, UnitType.sense) state from type (N2674 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state; SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state; SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state; SourceContentRegistryRuntimeState.source_item_seq_add_item_state; SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state; SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state; SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state; SourceContentRegistryRuntimeState.source_item_seq_add_item_state; SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state",
+      "status": "active",
+      "source_slice": "N2676",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.add(ItemStack[]); ItemSeq.add(ItemSeq); ItemSeq.add(ItemStack); ItemSeq.add(Item); ItemSeq.add(Item, int)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_add_item_stack_array_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_add_item_stack_array_input.total"
+        },
+        {
+          "name": "stacks",
+          "type": "Array",
+          "schema": "source_item_seq_add_item_stack_array_input.stacks"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_add_item_seq_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_add_item_seq_input.total"
+        },
+        {
+          "name": "seq_stacks",
+          "type": "Array",
+          "schema": "source_item_seq_add_item_seq_input.seq_stacks"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_add_item_stack_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_add_item_stack_input.total"
+        },
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_item_seq_add_item_stack_input.stack"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_add_item_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_add_item_input.total"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_add_item_input.item_id"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_add_item_amount_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_add_item_amount_input.total"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_item_seq_add_item_amount_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_item_seq_add_item_amount_input.amount"
+        }
+      ],
+      "return_keys": [
+        "values",
+        "total",
+        "values",
+        "total",
+        "values",
+        "total",
+        "values",
+        "total",
+        "values",
+        "total"
+      ],
+      "tests": [
+        "test_c08_item_seq_add_item_stack_array_registration",
+        "test_all_c08_item_seq_add_item_stack_array_input_evidence_is_exact",
+        "test_item_seq_add_item_stack_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_stack_array",
+        "test_c08_item_seq_add_item_seq_registration",
+        "test_all_c08_item_seq_add_item_seq_input_evidence_is_exact",
+        "test_item_seq_add_item_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_seq",
+        "test_c08_item_seq_add_item_stack_registration",
+        "test_all_c08_item_seq_add_item_stack_input_evidence_is_exact",
+        "test_item_seq_add_item_stack_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_stack",
+        "test_c08_item_seq_add_item_registration",
+        "test_all_c08_item_seq_add_item_input_evidence_is_exact",
+        "test_item_seq_add_item_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item",
+        "test_c08_item_seq_add_item_amount_registration",
+        "test_all_c08_item_seq_add_item_amount_input_evidence_is_exact",
+        "test_item_seq_add_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemStackArrayProof; /root/C08ItemSeqAddItemSeqProof; /root/C08ItemSeqAddItemStackProof; /root/C08ItemSeqAddItemProof; /root/C08ItemSeqAddItemAmountProof",
+      "rule": "Source-backed ItemSeq add (ItemSeq.add(ItemStack[]), ItemSeq.add(ItemSeq), ItemSeq.add(ItemStack), ItemSeq.add(Item), ItemSeq.add(Item, int)) state from type (N2676 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_item_seq_copy_state; SourceContentRegistryRuntimeState.source_item_seq_to_seq_state; SourceContentRegistryRuntimeState.source_item_seq_to_array_state; SourceContentRegistryRuntimeState.source_item_seq_has_seq_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_seq_copy_state; SourceContentRegistryRuntimeState.source_item_seq_to_seq_state; SourceContentRegistryRuntimeState.source_item_seq_to_array_state; SourceContentRegistryRuntimeState.source_item_seq_has_seq_state",
       "status": "active",

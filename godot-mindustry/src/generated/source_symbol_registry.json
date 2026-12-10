@@ -228394,6 +228394,422 @@
         "test_reference_graph_and_actual_c08_planet_look_at"
       ],
       "runtime_proof": "/root/C08PlanetLookAtProof"
+    },
+    "source_item_seq_add_item_stack_array_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state",
+      "godot_symbol": "source_item_seq_add_item_stack_array_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemStack[])",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. GD duplicates it before adding, so the input is never mutated.",
+      "tests": [
+        "test_c08_item_seq_add_item_stack_array_registration",
+        "test_all_c08_item_seq_add_item_stack_array_input_evidence_is_exact",
+        "test_item_seq_add_item_stack_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_stack_array"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemStackArrayProof"
+    },
+    "source_item_seq_add_item_stack_array_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state",
+      "godot_symbol": "source_item_seq_add_item_stack_array_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemStack[])",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed total field (ItemSeq.java:14): the running sum of all values, carried through the frame and adjusted by the same amount as the slot.",
+      "tests": [
+        "test_c08_item_seq_add_item_stack_array_registration",
+        "test_all_c08_item_seq_add_item_stack_array_input_evidence_is_exact",
+        "test_item_seq_add_item_stack_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_stack_array"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemStackArrayProof"
+    },
+    "source_item_seq_add_item_stack_array_input.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state",
+      "godot_symbol": "source_item_seq_add_item_stack_array_input.stacks",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemStack[])",
+      "java_expr": "        for(var s : stacks){",
+      "rule": "The precomputed ItemStack array (ItemSeq.java:108) as an Array of stack Dictionaries (item_id + amount, the frame stack model): each stack is added in array order, exactly as the Java for-each delegates add(s) per stack.",
+      "tests": [
+        "test_c08_item_seq_add_item_stack_array_registration",
+        "test_all_c08_item_seq_add_item_stack_array_input_evidence_is_exact",
+        "test_item_seq_add_item_stack_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_stack_array"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemStackArrayProof"
+    },
+    "source_item_seq_add_item_stack_array_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state",
+      "godot_symbol": "source_item_seq_add_item_stack_array_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemStack[])",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The values array after ItemSeq.add(ItemStack[]) (ItemSeq.java:108-112): a fresh Array with the added amounts applied; the input Array is left untouched.",
+      "tests": [
+        "test_c08_item_seq_add_item_stack_array_registration",
+        "test_all_c08_item_seq_add_item_stack_array_input_evidence_is_exact",
+        "test_item_seq_add_item_stack_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_stack_array"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemStackArrayProof"
+    },
+    "source_item_seq_add_item_stack_array_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state",
+      "godot_symbol": "source_item_seq_add_item_stack_array_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemStack[])",
+      "java_expr": "    public int total;",
+      "rule": "The total after ItemSeq.add(ItemStack[]) (ItemSeq.java:108-112): adjusted by exactly the added amount(s), so it stays the sum of values when the frame total was.",
+      "tests": [
+        "test_c08_item_seq_add_item_stack_array_registration",
+        "test_all_c08_item_seq_add_item_stack_array_input_evidence_is_exact",
+        "test_item_seq_add_item_stack_array_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_stack_array"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemStackArrayProof"
+    },
+    "source_item_seq_add_item_seq_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state",
+      "godot_symbol": "source_item_seq_add_item_seq_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemSeq)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. GD duplicates it before adding, so the input is never mutated.",
+      "tests": [
+        "test_c08_item_seq_add_item_seq_registration",
+        "test_all_c08_item_seq_add_item_seq_input_evidence_is_exact",
+        "test_item_seq_add_item_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemSeqProof"
+    },
+    "source_item_seq_add_item_seq_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state",
+      "godot_symbol": "source_item_seq_add_item_seq_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemSeq)",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed total field (ItemSeq.java:14): the running sum of all values, carried through the frame and adjusted by the same amount as the slot.",
+      "tests": [
+        "test_c08_item_seq_add_item_seq_registration",
+        "test_all_c08_item_seq_add_item_seq_input_evidence_is_exact",
+        "test_item_seq_add_item_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemSeqProof"
+    },
+    "source_item_seq_add_item_seq_input.seq_stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state",
+      "godot_symbol": "source_item_seq_add_item_seq_input.seq_stacks",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemSeq)",
+      "java_expr": "        seq.each(this::add);",
+      "rule": "The precomputed source stacks list (ItemSeq.java:115): seq.each visits only nonzero entries and calls add(item, amount) per entry, so the frame passes those entries as an Array of stack Dictionaries (item_id + amount). The live ItemSeq is never carried into the frame; the callback is internal iteration, not a user callback.",
+      "tests": [
+        "test_c08_item_seq_add_item_seq_registration",
+        "test_all_c08_item_seq_add_item_seq_input_evidence_is_exact",
+        "test_item_seq_add_item_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemSeqProof"
+    },
+    "source_item_seq_add_item_seq_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state",
+      "godot_symbol": "source_item_seq_add_item_seq_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemSeq)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The values array after ItemSeq.add(ItemSeq) (ItemSeq.java:114-116): a fresh Array with the added amounts applied; the input Array is left untouched.",
+      "tests": [
+        "test_c08_item_seq_add_item_seq_registration",
+        "test_all_c08_item_seq_add_item_seq_input_evidence_is_exact",
+        "test_item_seq_add_item_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemSeqProof"
+    },
+    "source_item_seq_add_item_seq_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state",
+      "godot_symbol": "source_item_seq_add_item_seq_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemSeq)",
+      "java_expr": "    public int total;",
+      "rule": "The total after ItemSeq.add(ItemSeq) (ItemSeq.java:114-116): adjusted by exactly the added amount(s), so it stays the sum of values when the frame total was.",
+      "tests": [
+        "test_c08_item_seq_add_item_seq_registration",
+        "test_all_c08_item_seq_add_item_seq_input_evidence_is_exact",
+        "test_item_seq_add_item_seq_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_seq"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemSeqProof"
+    },
+    "source_item_seq_add_item_stack_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state",
+      "godot_symbol": "source_item_seq_add_item_stack_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemStack)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. GD duplicates it before adding, so the input is never mutated.",
+      "tests": [
+        "test_c08_item_seq_add_item_stack_registration",
+        "test_all_c08_item_seq_add_item_stack_input_evidence_is_exact",
+        "test_item_seq_add_item_stack_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_stack"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemStackProof"
+    },
+    "source_item_seq_add_item_stack_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state",
+      "godot_symbol": "source_item_seq_add_item_stack_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemStack)",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed total field (ItemSeq.java:14): the running sum of all values, carried through the frame and adjusted by the same amount as the slot.",
+      "tests": [
+        "test_c08_item_seq_add_item_stack_registration",
+        "test_all_c08_item_seq_add_item_stack_input_evidence_is_exact",
+        "test_item_seq_add_item_stack_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_stack"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemStackProof"
+    },
+    "source_item_seq_add_item_stack_input.stack": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state",
+      "godot_symbol": "source_item_seq_add_item_stack_input.stack",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemStack)",
+      "java_expr": "        add(stack.item, stack.amount);",
+      "rule": "The precomputed ItemStack (ItemSeq.java:119) as a stack Dictionary (item_id for stack.item.id + amount for stack.amount, the frame stack model). The live ItemStack is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_add_item_stack_registration",
+        "test_all_c08_item_seq_add_item_stack_input_evidence_is_exact",
+        "test_item_seq_add_item_stack_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_stack"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemStackProof"
+    },
+    "source_item_seq_add_item_stack_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state",
+      "godot_symbol": "source_item_seq_add_item_stack_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemStack)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The values array after ItemSeq.add(ItemStack) (ItemSeq.java:118-120): a fresh Array with the added amounts applied; the input Array is left untouched.",
+      "tests": [
+        "test_c08_item_seq_add_item_stack_registration",
+        "test_all_c08_item_seq_add_item_stack_input_evidence_is_exact",
+        "test_item_seq_add_item_stack_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_stack"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemStackProof"
+    },
+    "source_item_seq_add_item_stack_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state",
+      "godot_symbol": "source_item_seq_add_item_stack_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemStack)",
+      "java_expr": "    public int total;",
+      "rule": "The total after ItemSeq.add(ItemStack) (ItemSeq.java:118-120): adjusted by exactly the added amount(s), so it stays the sum of values when the frame total was.",
+      "tests": [
+        "test_c08_item_seq_add_item_stack_registration",
+        "test_all_c08_item_seq_add_item_stack_input_evidence_is_exact",
+        "test_item_seq_add_item_stack_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_stack"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemStackProof"
+    },
+    "source_item_seq_add_item_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_state",
+      "godot_symbol": "source_item_seq_add_item_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(Item)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. GD duplicates it before adding, so the input is never mutated.",
+      "tests": [
+        "test_c08_item_seq_add_item_registration",
+        "test_all_c08_item_seq_add_item_input_evidence_is_exact",
+        "test_item_seq_add_item_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemProof"
+    },
+    "source_item_seq_add_item_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_state",
+      "godot_symbol": "source_item_seq_add_item_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(Item)",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed total field (ItemSeq.java:14): the running sum of all values, carried through the frame and adjusted by the same amount as the slot.",
+      "tests": [
+        "test_c08_item_seq_add_item_registration",
+        "test_all_c08_item_seq_add_item_input_evidence_is_exact",
+        "test_item_seq_add_item_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemProof"
+    },
+    "source_item_seq_add_item_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_state",
+      "godot_symbol": "source_item_seq_add_item_input.item_id",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(Item)",
+      "java_expr": "        add(item, 1);",
+      "rule": "The precomputed item.id (ItemSeq.java:123): the slot the single added item lands in. The live Item is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_add_item_registration",
+        "test_all_c08_item_seq_add_item_input_evidence_is_exact",
+        "test_item_seq_add_item_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemProof"
+    },
+    "source_item_seq_add_item_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_state",
+      "godot_symbol": "source_item_seq_add_item_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(Item)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The values array after ItemSeq.add(Item) (ItemSeq.java:122-124): a fresh Array with the added amounts applied; the input Array is left untouched.",
+      "tests": [
+        "test_c08_item_seq_add_item_registration",
+        "test_all_c08_item_seq_add_item_input_evidence_is_exact",
+        "test_item_seq_add_item_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemProof"
+    },
+    "source_item_seq_add_item_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_state",
+      "godot_symbol": "source_item_seq_add_item_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(Item)",
+      "java_expr": "    public int total;",
+      "rule": "The total after ItemSeq.add(Item) (ItemSeq.java:122-124): adjusted by exactly the added amount(s), so it stays the sum of values when the frame total was.",
+      "tests": [
+        "test_c08_item_seq_add_item_registration",
+        "test_all_c08_item_seq_add_item_input_evidence_is_exact",
+        "test_item_seq_add_item_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemProof"
+    },
+    "source_item_seq_add_item_amount_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state",
+      "godot_symbol": "source_item_seq_add_item_amount_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(Item, int)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. GD duplicates it before adding, so the input is never mutated.",
+      "tests": [
+        "test_c08_item_seq_add_item_amount_registration",
+        "test_all_c08_item_seq_add_item_amount_input_evidence_is_exact",
+        "test_item_seq_add_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemAmountProof"
+    },
+    "source_item_seq_add_item_amount_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state",
+      "godot_symbol": "source_item_seq_add_item_amount_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(Item, int)",
+      "java_expr": "    public int total;",
+      "rule": "The precomputed total field (ItemSeq.java:14): the running sum of all values, carried through the frame and adjusted by the same amount as the slot.",
+      "tests": [
+        "test_c08_item_seq_add_item_amount_registration",
+        "test_all_c08_item_seq_add_item_amount_input_evidence_is_exact",
+        "test_item_seq_add_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemAmountProof"
+    },
+    "source_item_seq_add_item_amount_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state",
+      "godot_symbol": "source_item_seq_add_item_amount_input.item_id",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(Item, int)",
+      "java_expr": "        values[item.id] += amount;",
+      "rule": "The precomputed item.id (ItemSeq.java:127): the values slot the amount is added to. The live Item is never carried into the frame.",
+      "tests": [
+        "test_c08_item_seq_add_item_amount_registration",
+        "test_all_c08_item_seq_add_item_amount_input_evidence_is_exact",
+        "test_item_seq_add_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemAmountProof"
+    },
+    "source_item_seq_add_item_amount_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state",
+      "godot_symbol": "source_item_seq_add_item_amount_input.amount",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(Item, int)",
+      "java_expr": "        values[item.id] += amount;",
+      "rule": "The amount argument (ItemSeq.java:126): added to both values[item.id] and total, negative amounts subtract (the remove overloads delegate here with negated amounts).",
+      "tests": [
+        "test_c08_item_seq_add_item_amount_registration",
+        "test_all_c08_item_seq_add_item_amount_input_evidence_is_exact",
+        "test_item_seq_add_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemAmountProof"
+    },
+    "source_item_seq_add_item_amount_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state",
+      "godot_symbol": "source_item_seq_add_item_amount_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(Item, int)",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The values array after ItemSeq.add(Item, int) (ItemSeq.java:126-129): a fresh Array with the added amounts applied; the input Array is left untouched.",
+      "tests": [
+        "test_c08_item_seq_add_item_amount_registration",
+        "test_all_c08_item_seq_add_item_amount_input_evidence_is_exact",
+        "test_item_seq_add_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemAmountProof"
+    },
+    "source_item_seq_add_item_amount_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state",
+      "godot_symbol": "source_item_seq_add_item_amount_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(Item, int)",
+      "java_expr": "    public int total;",
+      "rule": "The total after ItemSeq.add(Item, int) (ItemSeq.java:126-129): adjusted by exactly the added amount(s), so it stays the sum of values when the frame total was.",
+      "tests": [
+        "test_c08_item_seq_add_item_amount_registration",
+        "test_all_c08_item_seq_add_item_amount_input_evidence_is_exact",
+        "test_item_seq_add_item_amount_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_item_amount"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddItemAmountProof"
     }
   },
   "version": 1

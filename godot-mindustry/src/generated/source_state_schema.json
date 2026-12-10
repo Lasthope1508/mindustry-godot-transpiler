@@ -299126,6 +299126,356 @@
       },
       "runtime_proof": "/root/C08PlanetLookAtProof",
       "rule": "Source-backed Planet.lookAt(Sector, Vec3) state from Planet.java."
+    },
+    "source_item_seq_add_item_stack_array_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state",
+      "source_slice": "N2676",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. GD duplicates it before adding, so the input is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The precomputed total field (ItemSeq.java:14): the running sum of all values, carried through the frame and adjusted by the same amount as the slot.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state"
+          ]
+        },
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        for(var s : stacks){",
+          "rule": "The precomputed ItemStack array (ItemSeq.java:108) as an Array of stack Dictionaries (item_id + amount, the frame stack model): each stack is added in array order, exactly as the Java for-each delegates add(s) per stack.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqAddItemStackArrayProof",
+      "rule": "Source-backed ItemSeq.add(ItemStack[]) state from ItemSeq.java."
+    },
+    "source_item_seq_add_item_stack_array_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state",
+      "source_slice": "N2676",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The values array after ItemSeq.add(ItemStack[]) (ItemSeq.java:108-112): a fresh Array with the added amounts applied; the input Array is left untouched.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The total after ItemSeq.add(ItemStack[]) (ItemSeq.java:108-112): adjusted by exactly the added amount(s), so it stays the sum of values when the frame total was.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqAddItemStackArrayProof",
+      "rule": "Source-backed ItemSeq.add(ItemStack[]) state from ItemSeq.java."
+    },
+    "source_item_seq_add_item_seq_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state",
+      "source_slice": "N2676",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. GD duplicates it before adding, so the input is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The precomputed total field (ItemSeq.java:14): the running sum of all values, carried through the frame and adjusted by the same amount as the slot.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state"
+          ]
+        },
+        "seq_stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        seq.each(this::add);",
+          "rule": "The precomputed source stacks list (ItemSeq.java:115): seq.each visits only nonzero entries and calls add(item, amount) per entry, so the frame passes those entries as an Array of stack Dictionaries (item_id + amount). The live ItemSeq is never carried into the frame; the callback is internal iteration, not a user callback.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqAddItemSeqProof",
+      "rule": "Source-backed ItemSeq.add(ItemSeq) state from ItemSeq.java."
+    },
+    "source_item_seq_add_item_seq_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state",
+      "source_slice": "N2676",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The values array after ItemSeq.add(ItemSeq) (ItemSeq.java:114-116): a fresh Array with the added amounts applied; the input Array is left untouched.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The total after ItemSeq.add(ItemSeq) (ItemSeq.java:114-116): adjusted by exactly the added amount(s), so it stays the sum of values when the frame total was.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqAddItemSeqProof",
+      "rule": "Source-backed ItemSeq.add(ItemSeq) state from ItemSeq.java."
+    },
+    "source_item_seq_add_item_stack_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state",
+      "source_slice": "N2676",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. GD duplicates it before adding, so the input is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The precomputed total field (ItemSeq.java:14): the running sum of all values, carried through the frame and adjusted by the same amount as the slot.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state"
+          ]
+        },
+        "stack": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        add(stack.item, stack.amount);",
+          "rule": "The precomputed ItemStack (ItemSeq.java:119) as a stack Dictionary (item_id for stack.item.id + amount for stack.amount, the frame stack model). The live ItemStack is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqAddItemStackProof",
+      "rule": "Source-backed ItemSeq.add(ItemStack) state from ItemSeq.java."
+    },
+    "source_item_seq_add_item_stack_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state",
+      "source_slice": "N2676",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The values array after ItemSeq.add(ItemStack) (ItemSeq.java:118-120): a fresh Array with the added amounts applied; the input Array is left untouched.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The total after ItemSeq.add(ItemStack) (ItemSeq.java:118-120): adjusted by exactly the added amount(s), so it stays the sum of values when the frame total was.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_stack_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqAddItemStackProof",
+      "rule": "Source-backed ItemSeq.add(ItemStack) state from ItemSeq.java."
+    },
+    "source_item_seq_add_item_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_state",
+      "source_slice": "N2676",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. GD duplicates it before adding, so the input is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The precomputed total field (ItemSeq.java:14): the running sum of all values, carried through the frame and adjusted by the same amount as the slot.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_state"
+          ]
+        },
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        add(item, 1);",
+          "rule": "The precomputed item.id (ItemSeq.java:123): the slot the single added item lands in. The live Item is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqAddItemProof",
+      "rule": "Source-backed ItemSeq.add(Item) state from ItemSeq.java."
+    },
+    "source_item_seq_add_item_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_state",
+      "source_slice": "N2676",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The values array after ItemSeq.add(Item) (ItemSeq.java:122-124): a fresh Array with the added amounts applied; the input Array is left untouched.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The total after ItemSeq.add(Item) (ItemSeq.java:122-124): adjusted by exactly the added amount(s), so it stays the sum of values when the frame total was.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqAddItemProof",
+      "rule": "Source-backed ItemSeq.add(Item) state from ItemSeq.java."
+    },
+    "source_item_seq_add_item_amount_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state",
+      "source_slice": "N2676",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The precomputed values array (ItemSeq.java:13, sized by Vars.content.items()): the per-item amounts indexed by item id, zero-filled. GD duplicates it before adding, so the input is never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The precomputed total field (ItemSeq.java:14): the running sum of all values, carried through the frame and adjusted by the same amount as the slot.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state"
+          ]
+        },
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        values[item.id] += amount;",
+          "rule": "The precomputed item.id (ItemSeq.java:127): the values slot the amount is added to. The live Item is never carried into the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        values[item.id] += amount;",
+          "rule": "The amount argument (ItemSeq.java:126): added to both values[item.id] and total, negative amounts subtract (the remove overloads delegate here with negated amounts).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqAddItemAmountProof",
+      "rule": "Source-backed ItemSeq.add(Item, int) state from ItemSeq.java."
+    },
+    "source_item_seq_add_item_amount_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state",
+      "source_slice": "N2676",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+          "rule": "The values array after ItemSeq.add(Item, int) (ItemSeq.java:126-129): a fresh Array with the added amounts applied; the input Array is left untouched.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public int total;",
+          "rule": "The total after ItemSeq.add(Item, int) (ItemSeq.java:126-129): adjusted by exactly the added amount(s), so it stays the sum of values when the frame total was.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_item_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqAddItemAmountProof",
+      "rule": "Source-backed ItemSeq.add(Item, int) state from ItemSeq.java."
     }
   },
   "version": 1
