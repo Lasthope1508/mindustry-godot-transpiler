@@ -4940,6 +4940,217 @@
       "rule": "Source-backed SectorPreset.getContentType() state from SectorPreset.java.; Source-backed ErrorContent.getContentType() state from ErrorContent.java.; Source-backed Planet.getContentType() state from Planet.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_sector_unlocked_state; SourceContentRegistryRuntimeState.source_sector_is_shielded_state; SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state; SourceContentRegistryRuntimeState.source_sector_locked_state; SourceContentRegistryRuntimeState.source_sector_items_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_unlocked_state; SourceContentRegistryRuntimeState.source_sector_is_shielded_state; SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state; SourceContentRegistryRuntimeState.source_sector_locked_state; SourceContentRegistryRuntimeState.source_sector_items_state",
+      "status": "active",
+      "source_slice": "N2673",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.unlocked(); Sector.isShielded(); Sector.hasEnemyBase(); Sector.locked(); Sector.items()",
+      "params": [
+        {
+          "name": "save_present",
+          "type": "bool",
+          "schema": "source_sector_unlocked_input.save_present"
+        },
+        {
+          "name": "info_has_core",
+          "type": "bool",
+          "schema": "source_sector_unlocked_input.info_has_core"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_sector_unlocked_input.is_game"
+        },
+        {
+          "name": "rules_sector_is_this",
+          "type": "bool",
+          "schema": "source_sector_unlocked_input.rules_sector_is_this"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_sector_unlocked_input.game_over"
+        },
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_sector_unlocked_input.preset_present"
+        },
+        {
+          "name": "preset_always_unlocked",
+          "type": "bool",
+          "schema": "source_sector_unlocked_input.preset_always_unlocked"
+        },
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_sector_is_shielded_input.preset_present"
+        },
+        {
+          "name": "shield_sectors_size",
+          "type": "int",
+          "schema": "source_sector_is_shielded_input.shield_sectors_size"
+        },
+        {
+          "name": "shield_sector_captured",
+          "type": "Array",
+          "schema": "source_sector_is_shielded_input.shield_sector_captured"
+        },
+        {
+          "name": "generate_enemy_base",
+          "type": "bool",
+          "schema": "source_sector_has_enemy_base_input.generate_enemy_base"
+        },
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_sector_has_enemy_base_input.preset_present"
+        },
+        {
+          "name": "preset_capture_wave",
+          "type": "int",
+          "schema": "source_sector_has_enemy_base_input.preset_capture_wave"
+        },
+        {
+          "name": "save_present",
+          "type": "bool",
+          "schema": "source_sector_has_enemy_base_input.save_present"
+        },
+        {
+          "name": "info_attack",
+          "type": "bool",
+          "schema": "source_sector_has_enemy_base_input.info_attack"
+        },
+        {
+          "name": "info_has_core",
+          "type": "bool",
+          "schema": "source_sector_has_enemy_base_input.info_has_core"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_sector_has_enemy_base_input.is_game"
+        },
+        {
+          "name": "rules_sector_is_this",
+          "type": "bool",
+          "schema": "source_sector_has_enemy_base_input.rules_sector_is_this"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_sector_has_enemy_base_input.game_over"
+        },
+        {
+          "name": "save_present",
+          "type": "bool",
+          "schema": "source_sector_locked_input.save_present"
+        },
+        {
+          "name": "info_has_core",
+          "type": "bool",
+          "schema": "source_sector_locked_input.info_has_core"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_sector_locked_input.is_game"
+        },
+        {
+          "name": "rules_sector_is_this",
+          "type": "bool",
+          "schema": "source_sector_locked_input.rules_sector_is_this"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_sector_locked_input.game_over"
+        },
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_sector_locked_input.preset_present"
+        },
+        {
+          "name": "preset_always_unlocked",
+          "type": "bool",
+          "schema": "source_sector_locked_input.preset_always_unlocked"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_sector_items_input.is_game"
+        },
+        {
+          "name": "rules_sector_is_this",
+          "type": "bool",
+          "schema": "source_sector_items_input.rules_sector_is_this"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_sector_items_input.game_over"
+        },
+        {
+          "name": "net_is_client",
+          "type": "bool",
+          "schema": "source_sector_items_input.net_is_client"
+        },
+        {
+          "name": "core_present",
+          "type": "bool",
+          "schema": "source_sector_items_input.core_present"
+        },
+        {
+          "name": "core_values",
+          "type": "Array",
+          "schema": "source_sector_items_input.core_values"
+        },
+        {
+          "name": "info_values",
+          "type": "Array",
+          "schema": "source_sector_items_input.info_values"
+        },
+        {
+          "name": "item_count",
+          "type": "int",
+          "schema": "source_sector_items_input.item_count"
+        }
+      ],
+      "return_keys": [
+        "unlocked",
+        "is_shielded",
+        "has_enemy_base",
+        "locked",
+        "items"
+      ],
+      "tests": [
+        "test_c08_sector_unlocked_registration",
+        "test_all_c08_sector_unlocked_input_evidence_is_exact",
+        "test_sector_unlocked_state",
+        "test_reference_graph_and_actual_c08_sector_unlocked",
+        "test_c08_sector_is_shielded_registration",
+        "test_all_c08_sector_is_shielded_input_evidence_is_exact",
+        "test_sector_is_shielded_state",
+        "test_reference_graph_and_actual_c08_sector_is_shielded",
+        "test_c08_sector_has_enemy_base_registration",
+        "test_all_c08_sector_has_enemy_base_input_evidence_is_exact",
+        "test_sector_has_enemy_base_state",
+        "test_reference_graph_and_actual_c08_sector_has_enemy_base",
+        "test_c08_sector_locked_registration",
+        "test_all_c08_sector_locked_input_evidence_is_exact",
+        "test_sector_locked_state",
+        "test_reference_graph_and_actual_c08_sector_locked",
+        "test_c08_sector_items_registration",
+        "test_all_c08_sector_items_input_evidence_is_exact",
+        "test_sector_items_state",
+        "test_reference_graph_and_actual_c08_sector_items"
+      ],
+      "runtime_proof": "/root/C08SectorUnlockedProof; /root/C08SectorIsShieldedProof; /root/C08SectorHasEnemyBaseProof; /root/C08SectorLockedProof; /root/C08SectorItemsProof",
+      "rule": "Source-backed Sector state flags + items (unlocked, isShielded, hasEnemyBase, locked, items) state from type/Sector.java (N2673 bundled).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_team_entry_get_content_type_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_team_entry_get_content_type_state",
       "status": "active",

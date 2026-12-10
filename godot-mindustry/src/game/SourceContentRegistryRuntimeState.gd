@@ -1888,6 +1888,21 @@ static func source_planets_make_asteroid_state(name: String, parent_name: String
 static func source_sector_display_threat_state(lerped_color: Color, threat_text: String) -> Dictionary:
 	return {"display_threat": "[#" + lerped_color.to_html(true) + "]" + threat_text}
 
+# Sector.unlocked() (N2673, Sector.java:89-91):
+#     public boolean unlocked(){
+#         return hasBase() || (preset != null && preset.alwaysUnlocked);
+#     }
+# A base (the N2672 hasBase, fed its five frame
+# bools) or an always-unlocked preset (field
+# `preset`, @Nullable, Sector.java:33;
+# SectorPreset.alwaysUnlocked) unlocks the sector.
+# The frame carries precomputed bools only --
+# never the live Sector or SectorPreset. First of
+# the five N2673 bundled Sector methods, after
+# displayThreat (Java 79) in Java order.
+static func source_sector_unlocked_state(save_present: bool, info_has_core: bool, is_game: bool, rules_sector_is_this: bool, game_over: bool, preset_present: bool, preset_always_unlocked: bool) -> Dictionary:
+	return {"unlocked": source_sector_has_base_state(save_present, info_has_core, is_game, rules_sector_is_this, game_over)["has_base"] or (preset_present and preset_always_unlocked)}
+
 # Sector.allowLaunchSchematics() (N2604, Sector.java:93-95):
 #     public boolean allowLaunchSchematics(){
 #         return (preset != null && preset.overrideLaunchDefaults) ? preset.allowLaunchSchematics : planet.allowLaunchSchematics;
@@ -1934,6 +1949,28 @@ static func source_sector_allow_launch_schematics_state(preset_present: bool, pr
 # y`), never the C-style form.
 static func source_sector_allow_launch_loadout_state(preset_present: bool, preset_override_launch_defaults: bool, preset_allow_launch_loadout: bool, planet_allow_launch_loadout: bool) -> Dictionary:
 	return {"allow_launch_loadout": preset_allow_launch_loadout if preset_present and preset_override_launch_defaults else planet_allow_launch_loadout}
+
+# Sector.isShielded() (N2673, Sector.java:125-127):
+#     public boolean isShielded(){
+#         return preset != null && preset.shieldSectors.size > 0 && preset.shieldSectors.contains(s -> !s.isCaptured());
+#     }
+# Shielded exactly when a preset exists, its
+# shield sector list is non-empty, and at least
+# one shield sector is not captured. The frame
+# carries the preset presence, the precomputed
+# shieldSectors size and the per-shield-sector
+# captured bools (each s.isCaptured() precomputed
+# frame-side, the N2672 function on that sector)
+# -- never the live Sector or SectorPreset.
+# Second of the five N2673 bundled Sector
+# methods, after allowLaunchLoadout (Java 97).
+static func source_sector_is_shielded_state(preset_present: bool, shield_sectors_size: int, shield_sector_captured: Array) -> Dictionary:
+	if not preset_present or shield_sectors_size <= 0:
+		return {"is_shielded": false}
+	for captured in shield_sector_captured:
+		if not captured:
+			return {"is_shielded": true}
+	return {"is_shielded": false}
 
 # Sector.isAttacked() (N2672, Sector.java:129-132):
 #     public boolean isAttacked(){
@@ -1982,6 +2019,23 @@ static func source_sector_has_base_state(save_present: bool, info_has_core: bool
 # (Java 135).
 static func source_sector_is_frozen_state(is_game: bool, rules_sector_is_this: bool, game_over: bool, net_is_client: bool, rules_waves: bool, rules_attack_mode: bool, save_present: bool, info_waves: bool, info_attack: bool, info_has_core: bool) -> Dictionary:
 	return {"is_frozen": source_sector_is_attacked_state(is_game, rules_sector_is_this, game_over, net_is_client, rules_waves, rules_attack_mode, save_present, info_waves, info_attack, info_has_core)["is_attacked"] and not source_sector_is_being_played_state(is_game, rules_sector_is_this, game_over, net_is_client)["is_being_played"]}
+
+# Sector.hasEnemyBase() (N2673, Sector.java:144-146):
+#     public boolean hasEnemyBase(){
+#         return ((generateEnemyBase && preset == null) || (preset != null && preset.captureWave == 0)) && (save == null || info.attack || !hasBase());
+#     }
+# An enemy base is generated (field
+# generateEnemyBase, Sector.java:39) with no
+# preset, or the preset captureWave is 0; and
+# either there is no save, the info records an
+# attack, or the player has no base here (the
+# N2672 hasBase, fed its five frame bools).
+# TRAP (grouping): the preset test flips sign
+# between the two generation legs. Third of the
+# five N2673 bundled Sector methods, after
+# isFrozen (Java 139).
+static func source_sector_has_enemy_base_state(generate_enemy_base: bool, preset_present: bool, preset_capture_wave: int, save_present: bool, info_attack: bool, info_has_core: bool, is_game: bool, rules_sector_is_this: bool, game_over: bool) -> Dictionary:
+	return {"has_enemy_base": ((generate_enemy_base and not preset_present) or (preset_present and preset_capture_wave == 0)) and (not save_present or info_attack or not source_sector_has_base_state(save_present, info_has_core, is_game, rules_sector_is_this, game_over)["has_base"])}
 
 # Sector.isBeingPlayed() (N2672, Sector.java:148-151):
 #     public boolean isBeingPlayed(){
@@ -2082,6 +2136,17 @@ static func source_sector_is_captured_state(is_game: bool, rules_sector_is_this:
 static func source_sector_has_save_state(save_present: bool) -> Dictionary:
 	return {"has_save": save_present}
 
+# Sector.locked() (N2673, Sector.java:190-192):
+#     public boolean locked(){
+#         return !unlocked();
+#     }
+# Pure negation of this same slice unlocked,
+# fed the same seven frame bools. Fourth of
+# the five N2673 bundled Sector methods, after
+# hasSave (Java 186).
+static func source_sector_locked_state(save_present: bool, info_has_core: bool, is_game: bool, rules_sector_is_this: bool, game_over: bool, preset_present: bool, preset_always_unlocked: bool) -> Dictionary:
+	return {"locked": not source_sector_unlocked_state(save_present, info_has_core, is_game, rules_sector_is_this, game_over, preset_present, preset_always_unlocked)["unlocked"]}
+
 # Sector.getLight() (N2608, Sector.java:195-199):
 #     public float getLight(){
 #         Vec3 normal = Tmp.v31.set(tile.v).rotate(Vec3.Y, -planet.getRotation()).nor();
@@ -2134,6 +2199,43 @@ static func source_sector_get_light_state(tile_v: Vector3, planet_rotation: floa
 # fallback is the int 1.
 static func source_sector_get_size_state(generator_present: bool, sector_size: int) -> Dictionary:
 	return {"size": sector_size if generator_present else 1}
+
+# Sector.items() (N2673, Sector.java:235-247):
+#     public ItemSeq items(){
+#         ItemSeq count = new ItemSeq();
+#         if(isBeingPlayed()){
+#             if(state.rules.defaultTeam.core() != null) count.add(state.rules.defaultTeam.items());
+#         }else{
+#             count.add(info.items);
+#         }
+#         return count;
+#     }
+# A fresh ItemSeq (the {values, total} model of
+# the N2623 copy): while this sector is being
+# played (the N2672 isBeingPlayed) the default
+# team core items are added when a core exists,
+# otherwise the sector info items. ItemSeq.add
+# adds only nonzero entries, so the result
+# values equal the source values and the total
+# is their sum; the frame carries the precomputed
+# core presence plus both values Arrays and the
+# item count for the empty played-no-core seq --
+# never the live Sector, team or SectorInfo.
+# Fifth of the five N2673 bundled Sector
+# methods, after getSize (Java 203).
+static func source_sector_items_state(is_game: bool, rules_sector_is_this: bool, game_over: bool, net_is_client: bool, core_present: bool, core_values: Array, info_values: Array, item_count: int) -> Dictionary:
+	var values: Array
+	if source_sector_is_being_played_state(is_game, rules_sector_is_this, game_over, net_is_client)["is_being_played"]:
+		values = core_values.duplicate() if core_present else []
+		if not core_present:
+			values.resize(item_count)
+			values.fill(0)
+	else:
+		values = info_values.duplicate()
+	var total := 0
+	for value in values:
+		total += int(value)
+	return {"items": {"values": values, "total": total}}
 
 # Sector.toString() (N2608, Sector.java:249-251):
 #     public String toString(){

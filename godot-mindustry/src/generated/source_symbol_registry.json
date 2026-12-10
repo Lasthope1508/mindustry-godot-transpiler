@@ -227226,6 +227226,630 @@
         "test_reference_graph_and_actual_c08_sector_is_captured"
       ],
       "runtime_proof": "/root/C08SectorIsCapturedProof"
+    },
+    "source_sector_unlocked_input.save_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_unlocked_state",
+      "godot_symbol": "source_sector_unlocked_input.save_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.unlocked()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed presence bool save != null (Sector.java:136, read by the N2672 hasBase callee): whether this sector has a save slot (field `save`, @Nullable, Sector.java:32). The SaveSlot itself is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_unlocked_registration",
+        "test_all_c08_sector_unlocked_input_evidence_is_exact",
+        "test_sector_unlocked_state",
+        "test_reference_graph_and_actual_c08_sector_unlocked"
+      ],
+      "runtime_proof": "/root/C08SectorUnlockedProof"
+    },
+    "source_sector_unlocked_input.info_has_core": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_unlocked_state",
+      "godot_symbol": "source_sector_unlocked_input.info_has_core",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.unlocked()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed info.hasCore bool (Sector.java:136, read by the N2672 hasBase callee): whether the sector info records a core. The live SectorInfo is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_unlocked_registration",
+        "test_all_c08_sector_unlocked_input_evidence_is_exact",
+        "test_sector_unlocked_state",
+        "test_reference_graph_and_actual_c08_sector_unlocked"
+      ],
+      "runtime_proof": "/root/C08SectorUnlockedProof"
+    },
+    "source_sector_unlocked_input.is_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_unlocked_state",
+      "godot_symbol": "source_sector_unlocked_input.is_game",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.unlocked()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed Vars.state.isGame() bool (Sector.java:136, read by the N2672 hasBase callee): whether a game is running. The live GameState is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_unlocked_registration",
+        "test_all_c08_sector_unlocked_input_evidence_is_exact",
+        "test_sector_unlocked_state",
+        "test_reference_graph_and_actual_c08_sector_unlocked"
+      ],
+      "runtime_proof": "/root/C08SectorUnlockedProof"
+    },
+    "source_sector_unlocked_input.rules_sector_is_this": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_unlocked_state",
+      "godot_symbol": "source_sector_unlocked_input.rules_sector_is_this",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.unlocked()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed identity bool Vars.state.rules.sector == this (Sector.java:136, read by the N2672 hasBase callee): whether the running game rules point at this sector.",
+      "tests": [
+        "test_c08_sector_unlocked_registration",
+        "test_all_c08_sector_unlocked_input_evidence_is_exact",
+        "test_sector_unlocked_state",
+        "test_reference_graph_and_actual_c08_sector_unlocked"
+      ],
+      "runtime_proof": "/root/C08SectorUnlockedProof"
+    },
+    "source_sector_unlocked_input.game_over": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_unlocked_state",
+      "godot_symbol": "source_sector_unlocked_input.game_over",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.unlocked()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed state.gameOver bool (Sector.java:136, read by the N2672 hasBase callee): whether the running game is over.",
+      "tests": [
+        "test_c08_sector_unlocked_registration",
+        "test_all_c08_sector_unlocked_input_evidence_is_exact",
+        "test_sector_unlocked_state",
+        "test_reference_graph_and_actual_c08_sector_unlocked"
+      ],
+      "runtime_proof": "/root/C08SectorUnlockedProof"
+    },
+    "source_sector_unlocked_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_unlocked_state",
+      "godot_symbol": "source_sector_unlocked_input.preset_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.unlocked()",
+      "java_expr": "        return hasBase() || (preset != null && preset.alwaysUnlocked);",
+      "rule": "The precomputed presence bool preset != null (Sector.java:90): whether this sector has a preset (field `preset`, @Nullable, Sector.java:33). The live SectorPreset is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_unlocked_registration",
+        "test_all_c08_sector_unlocked_input_evidence_is_exact",
+        "test_sector_unlocked_state",
+        "test_reference_graph_and_actual_c08_sector_unlocked"
+      ],
+      "runtime_proof": "/root/C08SectorUnlockedProof"
+    },
+    "source_sector_unlocked_input.preset_always_unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_unlocked_state",
+      "godot_symbol": "source_sector_unlocked_input.preset_always_unlocked",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.unlocked()",
+      "java_expr": "        return hasBase() || (preset != null && preset.alwaysUnlocked);",
+      "rule": "The precomputed preset.alwaysUnlocked bool (Sector.java:90): whether the preset is always unlocked.",
+      "tests": [
+        "test_c08_sector_unlocked_registration",
+        "test_all_c08_sector_unlocked_input_evidence_is_exact",
+        "test_sector_unlocked_state",
+        "test_reference_graph_and_actual_c08_sector_unlocked"
+      ],
+      "runtime_proof": "/root/C08SectorUnlockedProof"
+    },
+    "source_sector_unlocked_result.unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_unlocked_state",
+      "godot_symbol": "source_sector_unlocked_result.unlocked",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.unlocked()",
+      "java_expr": "        return hasBase() || (preset != null && preset.alwaysUnlocked);",
+      "rule": "The unlocked output (Sector.java:89-91).",
+      "tests": [
+        "test_c08_sector_unlocked_registration",
+        "test_all_c08_sector_unlocked_input_evidence_is_exact",
+        "test_sector_unlocked_state",
+        "test_reference_graph_and_actual_c08_sector_unlocked"
+      ],
+      "runtime_proof": "/root/C08SectorUnlockedProof"
+    },
+    "source_sector_is_shielded_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_is_shielded_state",
+      "godot_symbol": "source_sector_is_shielded_input.preset_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.isShielded()",
+      "java_expr": "        return preset != null && preset.shieldSectors.size > 0 && preset.shieldSectors.contains(s -> !s.isCaptured());",
+      "rule": "The precomputed presence bool preset != null (Sector.java:126): whether this sector has a preset (field `preset`, @Nullable, Sector.java:33). The live SectorPreset is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_is_shielded_registration",
+        "test_all_c08_sector_is_shielded_input_evidence_is_exact",
+        "test_sector_is_shielded_state",
+        "test_reference_graph_and_actual_c08_sector_is_shielded"
+      ],
+      "runtime_proof": "/root/C08SectorIsShieldedProof"
+    },
+    "source_sector_is_shielded_input.shield_sectors_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_is_shielded_state",
+      "godot_symbol": "source_sector_is_shielded_input.shield_sectors_size",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.isShielded()",
+      "java_expr": "        return preset != null && preset.shieldSectors.size > 0 && preset.shieldSectors.contains(s -> !s.isCaptured());",
+      "rule": "The precomputed preset.shieldSectors.size (Sector.java:126): how many shield sectors the preset lists (SectorPreset.shieldSectors, SectorPreset.java:43).",
+      "tests": [
+        "test_c08_sector_is_shielded_registration",
+        "test_all_c08_sector_is_shielded_input_evidence_is_exact",
+        "test_sector_is_shielded_state",
+        "test_reference_graph_and_actual_c08_sector_is_shielded"
+      ],
+      "runtime_proof": "/root/C08SectorIsShieldedProof"
+    },
+    "source_sector_is_shielded_input.shield_sector_captured": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_is_shielded_state",
+      "godot_symbol": "source_sector_is_shielded_input.shield_sector_captured",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.isShielded()",
+      "java_expr": "        return preset != null && preset.shieldSectors.size > 0 && preset.shieldSectors.contains(s -> !s.isCaptured());",
+      "rule": "The per-shield-sector captured bools (Sector.java:126): each s.isCaptured() precomputed frame-side (the N2672 source_sector_is_captured_state on that sector), in shieldSectors order; GD scans for the first uncaptured entry, mirroring Seq.contains.",
+      "tests": [
+        "test_c08_sector_is_shielded_registration",
+        "test_all_c08_sector_is_shielded_input_evidence_is_exact",
+        "test_sector_is_shielded_state",
+        "test_reference_graph_and_actual_c08_sector_is_shielded"
+      ],
+      "runtime_proof": "/root/C08SectorIsShieldedProof"
+    },
+    "source_sector_is_shielded_result.is_shielded": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_is_shielded_state",
+      "godot_symbol": "source_sector_is_shielded_result.is_shielded",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.isShielded()",
+      "java_expr": "        return preset != null && preset.shieldSectors.size > 0 && preset.shieldSectors.contains(s -> !s.isCaptured());",
+      "rule": "The is_shielded output (Sector.java:125-127).",
+      "tests": [
+        "test_c08_sector_is_shielded_registration",
+        "test_all_c08_sector_is_shielded_input_evidence_is_exact",
+        "test_sector_is_shielded_state",
+        "test_reference_graph_and_actual_c08_sector_is_shielded"
+      ],
+      "runtime_proof": "/root/C08SectorIsShieldedProof"
+    },
+    "source_sector_has_enemy_base_input.generate_enemy_base": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state",
+      "godot_symbol": "source_sector_has_enemy_base_input.generate_enemy_base",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasEnemyBase()",
+      "java_expr": "        return ((generateEnemyBase && preset == null) || (preset != null && preset.captureWave == 0)) && (save == null || info.attack || !hasBase());",
+      "rule": "The precomputed generateEnemyBase bool (Sector.java:145): whether an enemy base is generated here (field `generateEnemyBase`, Sector.java:39).",
+      "tests": [
+        "test_c08_sector_has_enemy_base_registration",
+        "test_all_c08_sector_has_enemy_base_input_evidence_is_exact",
+        "test_sector_has_enemy_base_state",
+        "test_reference_graph_and_actual_c08_sector_has_enemy_base"
+      ],
+      "runtime_proof": "/root/C08SectorHasEnemyBaseProof"
+    },
+    "source_sector_has_enemy_base_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state",
+      "godot_symbol": "source_sector_has_enemy_base_input.preset_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasEnemyBase()",
+      "java_expr": "        return ((generateEnemyBase && preset == null) || (preset != null && preset.captureWave == 0)) && (save == null || info.attack || !hasBase());",
+      "rule": "The precomputed presence bool preset != null (Sector.java:145): whether this sector has a preset (field `preset`, @Nullable, Sector.java:33); the test flips sign between the two generation legs. The live SectorPreset is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_has_enemy_base_registration",
+        "test_all_c08_sector_has_enemy_base_input_evidence_is_exact",
+        "test_sector_has_enemy_base_state",
+        "test_reference_graph_and_actual_c08_sector_has_enemy_base"
+      ],
+      "runtime_proof": "/root/C08SectorHasEnemyBaseProof"
+    },
+    "source_sector_has_enemy_base_input.preset_capture_wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state",
+      "godot_symbol": "source_sector_has_enemy_base_input.preset_capture_wave",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasEnemyBase()",
+      "java_expr": "        return ((generateEnemyBase && preset == null) || (preset != null && preset.captureWave == 0)) && (save == null || info.attack || !hasBase());",
+      "rule": "The precomputed preset.captureWave int (Sector.java:145): the preset capture wave (SectorPreset.captureWave, SectorPreset.java:18); only the == 0 test is read.",
+      "tests": [
+        "test_c08_sector_has_enemy_base_registration",
+        "test_all_c08_sector_has_enemy_base_input_evidence_is_exact",
+        "test_sector_has_enemy_base_state",
+        "test_reference_graph_and_actual_c08_sector_has_enemy_base"
+      ],
+      "runtime_proof": "/root/C08SectorHasEnemyBaseProof"
+    },
+    "source_sector_has_enemy_base_input.save_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state",
+      "godot_symbol": "source_sector_has_enemy_base_input.save_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasEnemyBase()",
+      "java_expr": "        return ((generateEnemyBase && preset == null) || (preset != null && preset.captureWave == 0)) && (save == null || info.attack || !hasBase());",
+      "rule": "The precomputed presence bool save != null (Sector.java:145, negated as save == null, and read by the N2672 hasBase callee): whether this sector has a save slot (field `save`, @Nullable, Sector.java:32). The SaveSlot itself is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_has_enemy_base_registration",
+        "test_all_c08_sector_has_enemy_base_input_evidence_is_exact",
+        "test_sector_has_enemy_base_state",
+        "test_reference_graph_and_actual_c08_sector_has_enemy_base"
+      ],
+      "runtime_proof": "/root/C08SectorHasEnemyBaseProof"
+    },
+    "source_sector_has_enemy_base_input.info_attack": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state",
+      "godot_symbol": "source_sector_has_enemy_base_input.info_attack",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasEnemyBase()",
+      "java_expr": "        return ((generateEnemyBase && preset == null) || (preset != null && preset.captureWave == 0)) && (save == null || info.attack || !hasBase());",
+      "rule": "The precomputed info.attack bool (Sector.java:145): whether the sector info records an attack. The live SectorInfo is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_has_enemy_base_registration",
+        "test_all_c08_sector_has_enemy_base_input_evidence_is_exact",
+        "test_sector_has_enemy_base_state",
+        "test_reference_graph_and_actual_c08_sector_has_enemy_base"
+      ],
+      "runtime_proof": "/root/C08SectorHasEnemyBaseProof"
+    },
+    "source_sector_has_enemy_base_input.info_has_core": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state",
+      "godot_symbol": "source_sector_has_enemy_base_input.info_has_core",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasEnemyBase()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed info.hasCore bool (Sector.java:136, read by the N2672 hasBase callee): whether the sector info records a core. The live SectorInfo is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_has_enemy_base_registration",
+        "test_all_c08_sector_has_enemy_base_input_evidence_is_exact",
+        "test_sector_has_enemy_base_state",
+        "test_reference_graph_and_actual_c08_sector_has_enemy_base"
+      ],
+      "runtime_proof": "/root/C08SectorHasEnemyBaseProof"
+    },
+    "source_sector_has_enemy_base_input.is_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state",
+      "godot_symbol": "source_sector_has_enemy_base_input.is_game",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasEnemyBase()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed Vars.state.isGame() bool (Sector.java:136, read by the N2672 hasBase callee): whether a game is running. The live GameState is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_has_enemy_base_registration",
+        "test_all_c08_sector_has_enemy_base_input_evidence_is_exact",
+        "test_sector_has_enemy_base_state",
+        "test_reference_graph_and_actual_c08_sector_has_enemy_base"
+      ],
+      "runtime_proof": "/root/C08SectorHasEnemyBaseProof"
+    },
+    "source_sector_has_enemy_base_input.rules_sector_is_this": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state",
+      "godot_symbol": "source_sector_has_enemy_base_input.rules_sector_is_this",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasEnemyBase()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed identity bool Vars.state.rules.sector == this (Sector.java:136, read by the N2672 hasBase callee): whether the running game rules point at this sector.",
+      "tests": [
+        "test_c08_sector_has_enemy_base_registration",
+        "test_all_c08_sector_has_enemy_base_input_evidence_is_exact",
+        "test_sector_has_enemy_base_state",
+        "test_reference_graph_and_actual_c08_sector_has_enemy_base"
+      ],
+      "runtime_proof": "/root/C08SectorHasEnemyBaseProof"
+    },
+    "source_sector_has_enemy_base_input.game_over": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state",
+      "godot_symbol": "source_sector_has_enemy_base_input.game_over",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasEnemyBase()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed state.gameOver bool (Sector.java:136, read by the N2672 hasBase callee): whether the running game is over.",
+      "tests": [
+        "test_c08_sector_has_enemy_base_registration",
+        "test_all_c08_sector_has_enemy_base_input_evidence_is_exact",
+        "test_sector_has_enemy_base_state",
+        "test_reference_graph_and_actual_c08_sector_has_enemy_base"
+      ],
+      "runtime_proof": "/root/C08SectorHasEnemyBaseProof"
+    },
+    "source_sector_has_enemy_base_result.has_enemy_base": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_has_enemy_base_state",
+      "godot_symbol": "source_sector_has_enemy_base_result.has_enemy_base",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.hasEnemyBase()",
+      "java_expr": "        return ((generateEnemyBase && preset == null) || (preset != null && preset.captureWave == 0)) && (save == null || info.attack || !hasBase());",
+      "rule": "The has_enemy_base output (Sector.java:144-146).",
+      "tests": [
+        "test_c08_sector_has_enemy_base_registration",
+        "test_all_c08_sector_has_enemy_base_input_evidence_is_exact",
+        "test_sector_has_enemy_base_state",
+        "test_reference_graph_and_actual_c08_sector_has_enemy_base"
+      ],
+      "runtime_proof": "/root/C08SectorHasEnemyBaseProof"
+    },
+    "source_sector_locked_input.save_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_locked_state",
+      "godot_symbol": "source_sector_locked_input.save_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.locked()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed presence bool save != null (Sector.java:136, read by the N2672 hasBase callee): whether this sector has a save slot (field `save`, @Nullable, Sector.java:32). The SaveSlot itself is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_locked_registration",
+        "test_all_c08_sector_locked_input_evidence_is_exact",
+        "test_sector_locked_state",
+        "test_reference_graph_and_actual_c08_sector_locked"
+      ],
+      "runtime_proof": "/root/C08SectorLockedProof"
+    },
+    "source_sector_locked_input.info_has_core": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_locked_state",
+      "godot_symbol": "source_sector_locked_input.info_has_core",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.locked()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed info.hasCore bool (Sector.java:136, read by the N2672 hasBase callee): whether the sector info records a core. The live SectorInfo is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_locked_registration",
+        "test_all_c08_sector_locked_input_evidence_is_exact",
+        "test_sector_locked_state",
+        "test_reference_graph_and_actual_c08_sector_locked"
+      ],
+      "runtime_proof": "/root/C08SectorLockedProof"
+    },
+    "source_sector_locked_input.is_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_locked_state",
+      "godot_symbol": "source_sector_locked_input.is_game",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.locked()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed Vars.state.isGame() bool (Sector.java:136, read by the N2672 hasBase callee): whether a game is running. The live GameState is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_locked_registration",
+        "test_all_c08_sector_locked_input_evidence_is_exact",
+        "test_sector_locked_state",
+        "test_reference_graph_and_actual_c08_sector_locked"
+      ],
+      "runtime_proof": "/root/C08SectorLockedProof"
+    },
+    "source_sector_locked_input.rules_sector_is_this": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_locked_state",
+      "godot_symbol": "source_sector_locked_input.rules_sector_is_this",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.locked()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed identity bool Vars.state.rules.sector == this (Sector.java:136, read by the N2672 hasBase callee): whether the running game rules point at this sector.",
+      "tests": [
+        "test_c08_sector_locked_registration",
+        "test_all_c08_sector_locked_input_evidence_is_exact",
+        "test_sector_locked_state",
+        "test_reference_graph_and_actual_c08_sector_locked"
+      ],
+      "runtime_proof": "/root/C08SectorLockedProof"
+    },
+    "source_sector_locked_input.game_over": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_locked_state",
+      "godot_symbol": "source_sector_locked_input.game_over",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.locked()",
+      "java_expr": "        return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);",
+      "rule": "The precomputed state.gameOver bool (Sector.java:136, read by the N2672 hasBase callee): whether the running game is over.",
+      "tests": [
+        "test_c08_sector_locked_registration",
+        "test_all_c08_sector_locked_input_evidence_is_exact",
+        "test_sector_locked_state",
+        "test_reference_graph_and_actual_c08_sector_locked"
+      ],
+      "runtime_proof": "/root/C08SectorLockedProof"
+    },
+    "source_sector_locked_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_locked_state",
+      "godot_symbol": "source_sector_locked_input.preset_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.locked()",
+      "java_expr": "        return hasBase() || (preset != null && preset.alwaysUnlocked);",
+      "rule": "The precomputed presence bool preset != null (Sector.java:90): whether this sector has a preset (field `preset`, @Nullable, Sector.java:33). The live SectorPreset is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_locked_registration",
+        "test_all_c08_sector_locked_input_evidence_is_exact",
+        "test_sector_locked_state",
+        "test_reference_graph_and_actual_c08_sector_locked"
+      ],
+      "runtime_proof": "/root/C08SectorLockedProof"
+    },
+    "source_sector_locked_input.preset_always_unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_locked_state",
+      "godot_symbol": "source_sector_locked_input.preset_always_unlocked",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.locked()",
+      "java_expr": "        return hasBase() || (preset != null && preset.alwaysUnlocked);",
+      "rule": "The precomputed preset.alwaysUnlocked bool (Sector.java:90): whether the preset is always unlocked.",
+      "tests": [
+        "test_c08_sector_locked_registration",
+        "test_all_c08_sector_locked_input_evidence_is_exact",
+        "test_sector_locked_state",
+        "test_reference_graph_and_actual_c08_sector_locked"
+      ],
+      "runtime_proof": "/root/C08SectorLockedProof"
+    },
+    "source_sector_locked_result.locked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_locked_state",
+      "godot_symbol": "source_sector_locked_result.locked",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.locked()",
+      "java_expr": "        return !unlocked();",
+      "rule": "The locked output (Sector.java:190-192).",
+      "tests": [
+        "test_c08_sector_locked_registration",
+        "test_all_c08_sector_locked_input_evidence_is_exact",
+        "test_sector_locked_state",
+        "test_reference_graph_and_actual_c08_sector_locked"
+      ],
+      "runtime_proof": "/root/C08SectorLockedProof"
+    },
+    "source_sector_items_input.is_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_items_state",
+      "godot_symbol": "source_sector_items_input.is_game",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.items()",
+      "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+      "rule": "The precomputed Vars.state.isGame() bool (Sector.java:150, read by the N2672 isBeingPlayed callee): whether a game is running. The live GameState is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_items_registration",
+        "test_all_c08_sector_items_input_evidence_is_exact",
+        "test_sector_items_state",
+        "test_reference_graph_and_actual_c08_sector_items"
+      ],
+      "runtime_proof": "/root/C08SectorItemsProof"
+    },
+    "source_sector_items_input.rules_sector_is_this": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_items_state",
+      "godot_symbol": "source_sector_items_input.rules_sector_is_this",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.items()",
+      "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+      "rule": "The precomputed identity bool Vars.state.rules.sector == this (Sector.java:150, read by the N2672 isBeingPlayed callee): whether the running game rules point at this sector.",
+      "tests": [
+        "test_c08_sector_items_registration",
+        "test_all_c08_sector_items_input_evidence_is_exact",
+        "test_sector_items_state",
+        "test_reference_graph_and_actual_c08_sector_items"
+      ],
+      "runtime_proof": "/root/C08SectorItemsProof"
+    },
+    "source_sector_items_input.game_over": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_items_state",
+      "godot_symbol": "source_sector_items_input.game_over",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.items()",
+      "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+      "rule": "The precomputed Vars.state.gameOver bool (Sector.java:150, read by the N2672 isBeingPlayed callee): whether the running game is over.",
+      "tests": [
+        "test_c08_sector_items_registration",
+        "test_all_c08_sector_items_input_evidence_is_exact",
+        "test_sector_items_state",
+        "test_reference_graph_and_actual_c08_sector_items"
+      ],
+      "runtime_proof": "/root/C08SectorItemsProof"
+    },
+    "source_sector_items_input.net_is_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_items_state",
+      "godot_symbol": "source_sector_items_input.net_is_client",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.items()",
+      "java_expr": "        return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();",
+      "rule": "The precomputed net.client() bool (Sector.java:150, read by the N2672 isBeingPlayed callee): call-line only -- the Net.client() callee body is NOT quoted or ported here (it stays twin-pending via N804); the frame passes the bool.",
+      "tests": [
+        "test_c08_sector_items_registration",
+        "test_all_c08_sector_items_input_evidence_is_exact",
+        "test_sector_items_state",
+        "test_reference_graph_and_actual_c08_sector_items"
+      ],
+      "runtime_proof": "/root/C08SectorItemsProof"
+    },
+    "source_sector_items_input.core_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_items_state",
+      "godot_symbol": "source_sector_items_input.core_present",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.items()",
+      "java_expr": "            if(state.rules.defaultTeam.core() != null) count.add(state.rules.defaultTeam.items());",
+      "rule": "The precomputed presence bool state.rules.defaultTeam.core() != null (Sector.java:240): whether the default team has a core while this sector is being played. The live team and core building are never carried into the frame.",
+      "tests": [
+        "test_c08_sector_items_registration",
+        "test_all_c08_sector_items_input_evidence_is_exact",
+        "test_sector_items_state",
+        "test_reference_graph_and_actual_c08_sector_items"
+      ],
+      "runtime_proof": "/root/C08SectorItemsProof"
+    },
+    "source_sector_items_input.core_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_items_state",
+      "godot_symbol": "source_sector_items_input.core_values",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.items()",
+      "java_expr": "            if(state.rules.defaultTeam.core() != null) count.add(state.rules.defaultTeam.items());",
+      "rule": "The precomputed default team ItemModule values Array (Sector.java:240): per-item amounts in content item order, added into the fresh count via ItemSeq.add(ItemModule) (ItemSeq.java:104-106), which adds only nonzero entries.",
+      "tests": [
+        "test_c08_sector_items_registration",
+        "test_all_c08_sector_items_input_evidence_is_exact",
+        "test_sector_items_state",
+        "test_reference_graph_and_actual_c08_sector_items"
+      ],
+      "runtime_proof": "/root/C08SectorItemsProof"
+    },
+    "source_sector_items_input.info_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_items_state",
+      "godot_symbol": "source_sector_items_input.info_values",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.items()",
+      "java_expr": "            count.add(info.items);",
+      "rule": "The precomputed info.items ItemSeq values Array (Sector.java:243): per-item amounts in content item order, added into the fresh count via ItemSeq.add(ItemSeq) (ItemSeq.java:114-116), which adds only nonzero entries. The live SectorInfo is never carried into the frame.",
+      "tests": [
+        "test_c08_sector_items_registration",
+        "test_all_c08_sector_items_input_evidence_is_exact",
+        "test_sector_items_state",
+        "test_reference_graph_and_actual_c08_sector_items"
+      ],
+      "runtime_proof": "/root/C08SectorItemsProof"
+    },
+    "source_sector_items_input.item_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_items_state",
+      "godot_symbol": "source_sector_items_input.item_count",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "Sector.items()",
+      "java_expr": "    protected final int[] values = new int[Vars.content.items().size];",
+      "rule": "The precomputed content item count (ItemSeq.java:14): the length of a fresh ItemSeq values array, used for the played-without-core empty seq. Cross-file input evidence (the N2645 convention): the field is named in ItemSeq.java, not in the Sector.items body.",
+      "tests": [
+        "test_c08_sector_items_registration",
+        "test_all_c08_sector_items_input_evidence_is_exact",
+        "test_sector_items_state",
+        "test_reference_graph_and_actual_c08_sector_items"
+      ],
+      "runtime_proof": "/root/C08SectorItemsProof"
+    },
+    "source_sector_items_result.items": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_items_state",
+      "godot_symbol": "source_sector_items_result.items",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.items()",
+      "java_expr": "        return count;",
+      "rule": "The items output (Sector.java:235-247): the fresh ItemSeq as {values, total} (the N2623 copy model); values is a duplicate of the source values (or zeros of item_count length when played without a core) and total is the sum ItemSeq.add accumulated.",
+      "tests": [
+        "test_c08_sector_items_registration",
+        "test_all_c08_sector_items_input_evidence_is_exact",
+        "test_sector_items_state",
+        "test_reference_graph_and_actual_c08_sector_items"
+      ],
+      "runtime_proof": "/root/C08SectorItemsProof"
     }
   },
   "version": 1
