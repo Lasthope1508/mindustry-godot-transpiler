@@ -1,0 +1,17 @@
+{
+  "base_sha": "a308216bcba20cde512f32356fee19a933228d5a",
+  "full_gate": false,
+  "published": false,
+  "evidence": {
+    "equals-admission-red.log": "90dadbb1fbd5f5a868d0069d2cb0554edce7a5297d61486455a5e39b5cf45283",
+    "equals-admission-registration-red.log": "43988319a803043e673d001b8740c8299d3c2ad8406cf8c99e6b2730a12951ae",
+    "equals-admission-green.log": "29075afafd45b64ba937ddeb36b2607e01eb4b07404005aceeb9f85aa48f5897",
+    "equals-admission-regression-import-red.log": "545afe4835aa684ee23f542ad922ef76743800490289fa590a0fbd8c750351e8",
+    "equals-admission-final-tests.log": "89d26637e9103b35f370423f75cc411982df5976897c4a17d69af7cdb222e25d",
+    "equals-admission-mcp-transcript.json": "75fecd50292f070d00dc919db5ccba38030d92a7b1c1739ec6332a7e371fa474",
+    "equals-admission-native-debug.json": "c3dd98ed2c0b4ffa3e376f6dc7414ca64d3bbb58920ce954b8299d771fe0b69f",
+    "equals-admission-six-validators.json": "988ef2ff904c20bf161ee38b8b28609760a28b1b9f2c8767aa36cd75c097e457",
+    "equals-admission-wiring.log": "6923426a0a99403ed797c4ec3c961f20ea50722145e58395c24899245b7bef0a"
+  },
+  "archive_sha256": "e0e0555ef8f3c722c48b7bc365147f60a02692e7557a76acea444ac97c405095"
+}
