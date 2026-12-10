@@ -222778,6 +222778,326 @@
         "test_reference_graph_and_actual_c08_administration_find_by_ip"
       ],
       "runtime_proof": "/root/C08AdministrationFindByIPProof"
+    },
+    "source_crash_handler_get_mod_cause_state_input.mods_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_get_mod_cause_state",
+      "godot_symbol": "source_crash_handler_get_mod_cause_state_input.mods_present",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.getModCause(Throwable)",
+      "java_expr": "        if(Vars.mods == null) return null;",
+      "rule": "Whether Vars.mods exists (CrashHandler.java:121): the frame model of the null guard -- false means no mod list, so GD returns null without scanning.",
+      "tests": [
+        "test_c08_crash_handler_get_mod_cause_registration",
+        "test_all_c08_crash_handler_get_mod_cause_input_evidence_is_exact",
+        "test_crash_handler_get_mod_cause_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_mod_cause"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetModCauseProof"
+    },
+    "source_crash_handler_get_mod_cause_state_input.stack_trace": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_get_mod_cause_state",
+      "godot_symbol": "source_crash_handler_get_mod_cause_state_input.stack_trace",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.getModCause(Throwable)",
+      "java_expr": "            for(var element : e.getStackTrace()){",
+      "rule": "The precomputed stack-trace entries (CrashHandler.java:123), each {\"class_name\": String, \"file_name\": String-or-null}: the frame model of Throwable.getStackTrace(), since no live Throwable exists in GD.",
+      "tests": [
+        "test_c08_crash_handler_get_mod_cause_registration",
+        "test_all_c08_crash_handler_get_mod_cause_input_evidence_is_exact",
+        "test_crash_handler_get_mod_cause_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_mod_cause"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetModCauseProof"
+    },
+    "source_crash_handler_get_mod_cause_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_get_mod_cause_state",
+      "godot_symbol": "source_crash_handler_get_mod_cause_state_input.mods",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.getModCause(Throwable)",
+      "java_expr": "                    for(var mod : mods.list()){",
+      "rule": "The precomputed mod list in mods.list() order (CrashHandler.java:126), each {\"name\": String, \"main\": String-or-null}: the frame model of the loaded mods; first match wins.",
+      "tests": [
+        "test_c08_crash_handler_get_mod_cause_registration",
+        "test_all_c08_crash_handler_get_mod_cause_input_evidence_is_exact",
+        "test_crash_handler_get_mod_cause_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_mod_cause"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetModCauseProof"
+    },
+    "source_crash_handler_get_mod_cause_state_result.mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_get_mod_cause_state",
+      "godot_symbol": "source_crash_handler_get_mod_cause_state_result.mod",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.getModCause(Throwable)",
+      "java_expr": "                            return mod;",
+      "rule": "mod (CrashHandler.java:128): the NAME of the first mod whose main matches a non-system class (getMatches > 0) or whose name prefixes a .js file name, or null when no mod matches (CrashHandler.java:136).",
+      "tests": [
+        "test_c08_crash_handler_get_mod_cause_registration",
+        "test_all_c08_crash_handler_get_mod_cause_input_evidence_is_exact",
+        "test_crash_handler_get_mod_cause_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_mod_cause"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetModCauseProof"
+    },
+    "source_crash_handler_get_matches_state_input.name1": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_get_matches_state",
+      "godot_symbol": "source_crash_handler_get_matches_state_input.name1",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.getMatches(String, String)",
+      "java_expr": "    private static int getMatches(String name1, String name2){",
+      "rule": "The first dotted name to compare (CrashHandler.java:139).",
+      "tests": [
+        "test_c08_crash_handler_get_matches_registration",
+        "test_all_c08_crash_handler_get_matches_input_evidence_is_exact",
+        "test_crash_handler_get_matches_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_matches"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetMatchesProof"
+    },
+    "source_crash_handler_get_matches_state_input.name2": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_get_matches_state",
+      "godot_symbol": "source_crash_handler_get_matches_state_input.name2",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.getMatches(String, String)",
+      "java_expr": "    private static int getMatches(String name1, String name2){",
+      "rule": "The second dotted name to compare (CrashHandler.java:139).",
+      "tests": [
+        "test_c08_crash_handler_get_matches_registration",
+        "test_all_c08_crash_handler_get_matches_input_evidence_is_exact",
+        "test_crash_handler_get_matches_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_matches"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetMatchesProof"
+    },
+    "source_crash_handler_get_matches_state_result.matches": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_get_matches_state",
+      "godot_symbol": "source_crash_handler_get_matches_state_result.matches",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.getMatches(String, String)",
+      "java_expr": "        return matches;",
+      "rule": "matches (CrashHandler.java:150): the count of equal leading dot-segments excluding net/org/com/io, or the first mismatch index when the names diverge (CrashHandler.java:144-148).",
+      "tests": [
+        "test_c08_crash_handler_get_matches_registration",
+        "test_all_c08_crash_handler_get_matches_input_evidence_is_exact",
+        "test_crash_handler_get_matches_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_matches"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetMatchesProof"
+    },
+    "source_unit_type_get_build_time_state_input.build_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_build_time_state",
+      "godot_symbol": "source_unit_type_get_build_time_state_input.build_time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getBuildTime()",
+      "java_expr": "        return buildTime;",
+      "rule": "The accumulated buildTime after getTotalRequirements() (UnitType.java:1318-1319), precomputed by the frame: getTotalRequirements() sums stack.item.cost * stack.amount into buildTime (UnitType.java:1342-1344) and lives in C8-30 SLOT-C1.",
+      "tests": [
+        "test_c08_unit_type_get_build_time_registration",
+        "test_all_c08_unit_type_get_build_time_input_evidence_is_exact",
+        "test_unit_type_get_build_time_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_build_time"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetBuildTimeProof"
+    },
+    "source_unit_type_get_build_time_state_result.build_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_build_time_state",
+      "godot_symbol": "source_unit_type_get_build_time_state_result.build_time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getBuildTime()",
+      "java_expr": "        return buildTime;",
+      "rule": "buildTime (UnitType.java:1319): the time required to build this unit, taking reconstructors into account.",
+      "tests": [
+        "test_c08_unit_type_get_build_time_registration",
+        "test_all_c08_unit_type_get_build_time_input_evidence_is_exact",
+        "test_unit_type_get_build_time_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_build_time"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetBuildTimeProof"
+    },
+    "source_unit_type_get_first_requirements_state_input.first_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_first_requirements_state",
+      "godot_symbol": "source_unit_type_get_first_requirements_state_input.first_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getFirstRequirements()",
+      "java_expr": "        if(firstRequirements == null){",
+      "rule": "The memoized firstRequirements field (UnitType.java:1401), null when not yet computed: the frame model of the memo -- GD is stateless, so the memo travels in and out.",
+      "tests": [
+        "test_c08_unit_type_get_first_requirements_registration",
+        "test_all_c08_unit_type_get_first_requirements_input_evidence_is_exact",
+        "test_unit_type_get_first_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_first_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetFirstRequirementsProof"
+    },
+    "source_unit_type_get_first_requirements_state_input.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_first_requirements_state",
+      "godot_symbol": "source_unit_type_get_first_requirements_state_input.requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getFirstRequirements()",
+      "java_expr": "            firstRequirements = getRequirements(null, null);",
+      "rule": "The precomputed getRequirements(null, null) result (UnitType.java:1402), an Array of {\"item\", \"amount\"} dicts or null: the frame model of the requirements search, which lives in C8-30 SLOT-C1.",
+      "tests": [
+        "test_c08_unit_type_get_first_requirements_registration",
+        "test_all_c08_unit_type_get_first_requirements_input_evidence_is_exact",
+        "test_unit_type_get_first_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_first_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetFirstRequirementsProof"
+    },
+    "source_unit_type_get_first_requirements_state_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_first_requirements_state",
+      "godot_symbol": "source_unit_type_get_first_requirements_state_result.requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getFirstRequirements()",
+      "java_expr": "        return firstRequirements;",
+      "rule": "firstRequirements (UnitType.java:1404): the first requirements, or null when getRequirements returned null.",
+      "tests": [
+        "test_c08_unit_type_get_first_requirements_registration",
+        "test_all_c08_unit_type_get_first_requirements_input_evidence_is_exact",
+        "test_unit_type_get_first_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_first_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetFirstRequirementsProof"
+    },
+    "source_unit_type_get_first_requirements_state_result.first_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_first_requirements_state",
+      "godot_symbol": "source_unit_type_get_first_requirements_state_result.first_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getFirstRequirements()",
+      "java_expr": "        return firstRequirements;",
+      "rule": "The memo after this call (UnitType.java:1402-1404): the previous memo when present, else the precomputed requirements -- same value as requirements.",
+      "tests": [
+        "test_c08_unit_type_get_first_requirements_registration",
+        "test_all_c08_unit_type_get_first_requirements_input_evidence_is_exact",
+        "test_unit_type_get_first_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_first_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetFirstRequirementsProof"
+    },
+    "source_unit_type_research_requirements_state_input.cached_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_research_requirements_state",
+      "godot_symbol": "source_unit_type_research_requirements_state_input.cached_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.researchRequirements()",
+      "java_expr": "        if(cachedRequirements != null){",
+      "rule": "The memoized cachedRequirements field (UnitType.java:1409), null when not yet computed: the frame model of the memo -- GD is stateless, so the memo travels in and out.",
+      "tests": [
+        "test_c08_unit_type_research_requirements_registration",
+        "test_all_c08_unit_type_research_requirements_input_evidence_is_exact",
+        "test_unit_type_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_research_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeResearchRequirementsProof"
+    },
+    "source_unit_type_research_requirements_state_input.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_research_requirements_state",
+      "godot_symbol": "source_unit_type_research_requirements_state_input.stacks",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.researchRequirements()",
+      "java_expr": "        ItemStack[] stacks = getRequirements(null, null);",
+      "rule": "The precomputed getRequirements(null, null) result (UnitType.java:1413), an Array of {\"item\", \"amount\"} dicts or null: the frame model of the requirements search, which lives in C8-30 SLOT-C1.",
+      "tests": [
+        "test_c08_unit_type_research_requirements_registration",
+        "test_all_c08_unit_type_research_requirements_input_evidence_is_exact",
+        "test_unit_type_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_research_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeResearchRequirementsProof"
+    },
+    "source_unit_type_research_requirements_state_input.research_cost_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_research_requirements_state",
+      "godot_symbol": "source_unit_type_research_requirements_state_input.research_cost_multiplier",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.researchRequirements()",
+      "java_expr": "                out[i] = new ItemStack(stacks[i].item, UI.roundAmount((int)(stacks[i].amount * researchCostMultiplier)));",
+      "rule": "The researchCostMultiplier field (UnitType.java:112, default 50): the multiplier for the cost of research in the tech tree.",
+      "tests": [
+        "test_c08_unit_type_research_requirements_registration",
+        "test_all_c08_unit_type_research_requirements_input_evidence_is_exact",
+        "test_unit_type_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_research_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeResearchRequirementsProof"
+    },
+    "source_unit_type_research_requirements_state_input.super_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_research_requirements_state",
+      "godot_symbol": "source_unit_type_research_requirements_state_input.super_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.researchRequirements()",
+      "java_expr": "        return super.researchRequirements();",
+      "rule": "The precomputed UnlockableContent.researchRequirements() fallback result (UnitType.java:1429), an Array of {\"item\", \"amount\"} dicts or null: the twin-pending super is never called from GD.",
+      "tests": [
+        "test_c08_unit_type_research_requirements_registration",
+        "test_all_c08_unit_type_research_requirements_input_evidence_is_exact",
+        "test_unit_type_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_research_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeResearchRequirementsProof"
+    },
+    "source_unit_type_research_requirements_state_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_research_requirements_state",
+      "godot_symbol": "source_unit_type_research_requirements_state_result.requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.researchRequirements()",
+      "java_expr": "            return out;",
+      "rule": "out (UnitType.java:1426): the rounded, zero-filtered requirements -- or the cached value on the cached branch, or the super result on the fallback branch.",
+      "tests": [
+        "test_c08_unit_type_research_requirements_registration",
+        "test_all_c08_unit_type_research_requirements_input_evidence_is_exact",
+        "test_unit_type_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_research_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeResearchRequirementsProof"
+    },
+    "source_unit_type_research_requirements_state_result.cached_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_research_requirements_state",
+      "godot_symbol": "source_unit_type_research_requirements_state_result.cached_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.researchRequirements()",
+      "java_expr": "            cachedRequirements = out;",
+      "rule": "The memo after this call (UnitType.java:1424): out on the computed branch, the previous memo on the cached branch, null on the fallback branch (Java returns the super result without caching it).",
+      "tests": [
+        "test_c08_unit_type_research_requirements_registration",
+        "test_all_c08_unit_type_research_requirements_input_evidence_is_exact",
+        "test_unit_type_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_research_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeResearchRequirementsProof"
+    },
+    "source_unit_type_research_requirements_state_result.branch": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_research_requirements_state",
+      "godot_symbol": "source_unit_type_research_requirements_state_result.branch",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.researchRequirements()",
+      "java_expr": "        if(cachedRequirements != null){",
+      "rule": "Which leg ran: \"cached\" when the memo hit (UnitType.java:1409), \"computed\" when stacks were rounded and filtered (UnitType.java:1415-1426), \"fallback\" when stacks were null (UnitType.java:1429).",
+      "tests": [
+        "test_c08_unit_type_research_requirements_registration",
+        "test_all_c08_unit_type_research_requirements_input_evidence_is_exact",
+        "test_unit_type_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_research_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeResearchRequirementsProof"
     }
   },
   "version": 1

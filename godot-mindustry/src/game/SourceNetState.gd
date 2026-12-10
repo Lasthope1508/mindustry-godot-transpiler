@@ -423,3 +423,103 @@ static func source_steam_admin_is_admin_state(id: String, admins: Array) -> Dict
 # the four N2655 bundled methods (NetworkIO.java:223).
 static func source_network_io_read_string_state(length: int, bytes: PackedByteArray) -> Dictionary:
 	return {"string": bytes.get_string_from_utf8()}
+
+# CrashHandler.getModCause(Throwable) (N2661, CrashHandler.java:120-137):
+#     public static @Nullable LoadedMod getModCause(Throwable e){
+#         if(Vars.mods == null) return null;
+#         try{
+#             for(var element : e.getStackTrace()){
+#                 String name = element.getClassName();
+#                 if(!name.matches("(mindustry|arc|java|javax|sun|jdk)\\..*")){
+#                     for(var mod : mods.list()){
+#                         if(mod.meta.main != null && getMatches(mod.meta.main, name) > 0){
+#                             return mod;
+#                         }else if(element.getFileName() != null && element.getFileName().endsWith(".js") && element.getFileName().startsWith(mod.name + "/")){
+#                             return mod;
+#                         }
+#                     }
+#                 }
+#             }
+#         }catch(Throwable ignored){}
+#         return null;
+#     }
+# Frame: the frame supplies mods_present (Vars.mods != null),
+# the precomputed stack-trace entries (each {"class_name",
+# "file_name"}) and the mod list in mods.list() order (each
+# {"name", "main"}). GD returns the matching mod NAME, not a
+# LoadedMod object. The system-class regex is a full match, so
+# GD checks begins_with on each prefix with its trailing dot.
+# The .js leg is an else-if on the main-match leg, so it runs
+# whenever the main leg did not return -- GD mirrors the
+# if/elif shape exactly. The try/catch(Throwable ignored){}
+# is not modeled: no frame operation throws. First of the two
+# CrashHandler methods in this slice (CrashHandler.java:120),
+# after the NetworkIO function at the end of the file.
+# LIVE CONSEQUENCE: DORMANT live today.
+# getModCause() is only called from the crash path
+# (CrashHandler.handle, unported) -- no caller reads the new
+# function today -> live behavior does NOT change.
+# No gameplay change: one pure function + register +
+# test + proof only. NO driver tick call site.
+static func source_crash_handler_get_mod_cause_state(mods_present: bool, stack_trace: Array, mods: Array) -> Dictionary:
+	if not mods_present:
+		return {"mod": null}
+	for element in stack_trace:
+		var entry: Dictionary = element if element is Dictionary else {}
+		var element_class_name: String = str(entry.get("class_name", ""))
+		if not _crash_handler_is_system_class(element_class_name):
+			for mod in mods:
+				var mod_entry: Dictionary = mod if mod is Dictionary else {}
+				var main: Variant = mod_entry.get("main", null)
+				var file_name: Variant = entry.get("file_name", null)
+				if main != null and source_crash_handler_get_matches_state(str(main), element_class_name).get("matches", 0) > 0:
+					return {"mod": mod_entry.get("name", null)}
+				elif file_name != null and str(file_name).ends_with(".js") and str(file_name).begins_with(str(mod_entry.get("name", "")) + "/"):
+					return {"mod": mod_entry.get("name", null)}
+	return {"mod": null}
+
+# CrashHandler.getMatches(String, String) (N2661, CrashHandler.java:139-151):
+#     private static int getMatches(String name1, String name2){
+#         String[] arr1 = name1.split("\\."), arr2 = name2.split("\\.");
+#         int matches = 0;
+#         for(int i = 0; i < Math.min(arr1.length, arr2.length); i++){
+#             if(!arr1[i].equals(arr2[i])){
+#                 return i;
+#             }else if(!arr1[i].matches("net|org|com|io")){
+#                 matches ++;
+#             }
+#         }
+#         return matches;
+#     }
+# Frame: the two dotted names arrive precomputed. Java
+# String.split drops trailing empty segments, but a trailing
+# dot never changes the result (the loop bound is the shorter
+# length and the empty segment only sits at or past it), so GD
+# splits plainly -- except the both-empty pair, where Java's
+# split is [""] (length 1) and scores 1 while a plain GD split
+# scores 0: GD pins the Java result directly.
+# `String.matches("net|org|com|io")` is a FULL match, so GD
+# checks segment equality against the four words. Second of
+# the two CrashHandler methods (CrashHandler.java:139), after
+# getModCause in Java order.
+# LIVE CONSEQUENCE: DORMANT live today.
+# getMatches() is only called from getModCause (same slice) --
+# no other caller reads the new function today -> live behavior
+# does NOT change. No gameplay change: one pure function +
+# register + test + proof only. NO driver tick call site.
+static func source_crash_handler_get_matches_state(name1: String, name2: String) -> Dictionary:
+	if name1.is_empty() and name2.is_empty():
+		return {"matches": 1}
+	var arr1: PackedStringArray = name1.split(".")
+	var arr2: PackedStringArray = name2.split(".")
+	var matches: int = 0
+	var limit: int = mini(arr1.size(), arr2.size())
+	for i in limit:
+		if arr1[i] != arr2[i]:
+			return {"matches": i}
+		elif arr1[i] != "net" and arr1[i] != "org" and arr1[i] != "com" and arr1[i] != "io":
+			matches += 1
+	return {"matches": matches}
+
+static func _crash_handler_is_system_class(element_class_name: String) -> bool:
+	return element_class_name.begins_with("mindustry.") or element_class_name.begins_with("arc.") or element_class_name.begins_with("java.") or element_class_name.begins_with("javax.") or element_class_name.begins_with("sun.") or element_class_name.begins_with("jdk.")

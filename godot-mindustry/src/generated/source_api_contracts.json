@@ -104143,6 +104143,272 @@
       ],
       "runtime_proof": "/root/C08AdministrationFindByIPProof",
       "rule": "Source-backed Administration.findByIP(String) state from Administration.java."
+    },
+    "SourceNetState.source_crash_handler_get_mod_cause_state": {
+      "status": "active",
+      "source_slice": "N2661",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "source_method": "CrashHandler.getModCause(Throwable)",
+      "params": [
+        {
+          "name": "mods_present",
+          "type": "bool",
+          "schema": "source_crash_handler_get_mod_cause_state_input.mods_present"
+        },
+        {
+          "name": "stack_trace",
+          "type": "Array",
+          "schema": "source_crash_handler_get_mod_cause_state_input.stack_trace"
+        },
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_crash_handler_get_mod_cause_state_input.mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mod"
+      ],
+      "tests": [
+        "test_c08_crash_handler_get_mod_cause_registration",
+        "test_all_c08_crash_handler_get_mod_cause_input_evidence_is_exact",
+        "test_crash_handler_get_mod_cause_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_mod_cause"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetModCauseProof",
+      "rule": "Source-backed CrashHandler.getModCause(Throwable) state from CrashHandler.java."
+    },
+    "SourceNetState.source_crash_handler_get_matches_state": {
+      "status": "active",
+      "source_slice": "N2661",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "source_method": "CrashHandler.getMatches(String, String)",
+      "params": [
+        {
+          "name": "name1",
+          "type": "String",
+          "schema": "source_crash_handler_get_matches_state_input.name1"
+        },
+        {
+          "name": "name2",
+          "type": "String",
+          "schema": "source_crash_handler_get_matches_state_input.name2"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "matches"
+      ],
+      "tests": [
+        "test_c08_crash_handler_get_matches_registration",
+        "test_all_c08_crash_handler_get_matches_input_evidence_is_exact",
+        "test_crash_handler_get_matches_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_matches"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetMatchesProof",
+      "rule": "Source-backed CrashHandler.getMatches(String, String) state from CrashHandler.java."
+    },
+    "SourceUnitTypeState.source_unit_type_get_build_time_state": {
+      "status": "active",
+      "source_slice": "N2661",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.getBuildTime()",
+      "params": [
+        {
+          "name": "build_time",
+          "type": "float",
+          "schema": "source_unit_type_get_build_time_state_input.build_time"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "build_time"
+      ],
+      "tests": [
+        "test_c08_unit_type_get_build_time_registration",
+        "test_all_c08_unit_type_get_build_time_input_evidence_is_exact",
+        "test_unit_type_get_build_time_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_build_time"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetBuildTimeProof",
+      "rule": "Source-backed UnitType.getBuildTime() state from UnitType.java."
+    },
+    "SourceUnitTypeState.source_unit_type_get_first_requirements_state": {
+      "status": "active",
+      "source_slice": "N2661",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.getFirstRequirements()",
+      "params": [
+        {
+          "name": "first_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_first_requirements_state_input.first_requirements"
+        },
+        {
+          "name": "requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_first_requirements_state_input.requirements"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "requirements",
+        "first_requirements"
+      ],
+      "tests": [
+        "test_c08_unit_type_get_first_requirements_registration",
+        "test_all_c08_unit_type_get_first_requirements_input_evidence_is_exact",
+        "test_unit_type_get_first_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_first_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetFirstRequirementsProof",
+      "rule": "Source-backed UnitType.getFirstRequirements() state from UnitType.java."
+    },
+    "SourceUnitTypeState.source_unit_type_research_requirements_state": {
+      "status": "active",
+      "source_slice": "N2661",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.researchRequirements()",
+      "params": [
+        {
+          "name": "cached_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.cached_requirements"
+        },
+        {
+          "name": "stacks",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.stacks"
+        },
+        {
+          "name": "research_cost_multiplier",
+          "type": "float",
+          "schema": "source_unit_type_research_requirements_state_input.research_cost_multiplier"
+        },
+        {
+          "name": "super_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.super_requirements"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "requirements",
+        "cached_requirements",
+        "branch"
+      ],
+      "tests": [
+        "test_c08_unit_type_research_requirements_registration",
+        "test_all_c08_unit_type_research_requirements_input_evidence_is_exact",
+        "test_unit_type_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_research_requirements"
+      ],
+      "runtime_proof": "/root/C08UnitTypeResearchRequirementsProof",
+      "rule": "Source-backed UnitType.researchRequirements() state from UnitType.java."
+    },
+    "SourceNetState.source_crash_handler_get_mod_cause_state; SourceNetState.source_crash_handler_get_matches_state; SourceUnitTypeState.source_unit_type_get_build_time_state; SourceUnitTypeState.source_unit_type_get_first_requirements_state; SourceUnitTypeState.source_unit_type_research_requirements_state": {
+      "status": "active",
+      "source_slice": "N2661",
+      "java_source": "core/src/mindustry/net/CrashHandler.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "CrashHandler.getModCause(Throwable); CrashHandler.getMatches(String, String); UnitType.getBuildTime(); UnitType.getFirstRequirements(); UnitType.researchRequirements()",
+      "params": [
+        {
+          "name": "mods_present",
+          "type": "bool",
+          "schema": "source_crash_handler_get_mod_cause_state_input.mods_present"
+        },
+        {
+          "name": "stack_trace",
+          "type": "Array",
+          "schema": "source_crash_handler_get_mod_cause_state_input.stack_trace"
+        },
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_crash_handler_get_mod_cause_state_input.mods"
+        },
+        {
+          "name": "name1",
+          "type": "String",
+          "schema": "source_crash_handler_get_matches_state_input.name1"
+        },
+        {
+          "name": "name2",
+          "type": "String",
+          "schema": "source_crash_handler_get_matches_state_input.name2"
+        },
+        {
+          "name": "build_time",
+          "type": "float",
+          "schema": "source_unit_type_get_build_time_state_input.build_time"
+        },
+        {
+          "name": "first_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_first_requirements_state_input.first_requirements"
+        },
+        {
+          "name": "requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_get_first_requirements_state_input.requirements"
+        },
+        {
+          "name": "cached_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.cached_requirements"
+        },
+        {
+          "name": "stacks",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.stacks"
+        },
+        {
+          "name": "research_cost_multiplier",
+          "type": "float",
+          "schema": "source_unit_type_research_requirements_state_input.research_cost_multiplier"
+        },
+        {
+          "name": "super_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_research_requirements_state_input.super_requirements"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mod",
+        "matches",
+        "build_time",
+        "requirements",
+        "first_requirements",
+        "requirements",
+        "cached_requirements",
+        "branch"
+      ],
+      "tests": [
+        "test_c08_crash_handler_get_mod_cause_registration",
+        "test_all_c08_crash_handler_get_mod_cause_input_evidence_is_exact",
+        "test_crash_handler_get_mod_cause_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_mod_cause",
+        "test_c08_crash_handler_get_matches_registration",
+        "test_all_c08_crash_handler_get_matches_input_evidence_is_exact",
+        "test_crash_handler_get_matches_state",
+        "test_reference_graph_and_actual_c08_crash_handler_get_matches",
+        "test_c08_unit_type_get_build_time_registration",
+        "test_all_c08_unit_type_get_build_time_input_evidence_is_exact",
+        "test_unit_type_get_build_time_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_build_time",
+        "test_c08_unit_type_get_first_requirements_registration",
+        "test_all_c08_unit_type_get_first_requirements_input_evidence_is_exact",
+        "test_unit_type_get_first_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_first_requirements",
+        "test_c08_unit_type_research_requirements_registration",
+        "test_all_c08_unit_type_research_requirements_input_evidence_is_exact",
+        "test_unit_type_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unit_type_research_requirements"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerGetModCauseProof; /root/C08CrashHandlerGetMatchesProof; /root/C08UnitTypeGetBuildTimeProof; /root/C08UnitTypeGetFirstRequirementsProof; /root/C08UnitTypeResearchRequirementsProof",
+      "rule": "Source-backed CrashHandler.getModCause(Throwable)/CrashHandler.getMatches(String, String)/UnitType.getBuildTime()/UnitType.getFirstRequirements()/UnitType.researchRequirements() state from CrashHandler.java and UnitType.java (N2661 bundled)."
     }
   },
   "policy": {

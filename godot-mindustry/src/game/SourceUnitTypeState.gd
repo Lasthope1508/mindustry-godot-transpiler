@@ -262,6 +262,111 @@ static func source_unit_type_weapons_dps_sum_state(weapons_dps: Array) -> Dictio
 		total += float(value)
 	return {"weapons_dps_sum": total}
 
+# UnitType.getBuildTime() (N2661, UnitType.java:1317-1320):
+#     public float getBuildTime(){
+#         getTotalRequirements();
+#         return buildTime;
+#     }
+# Frame: the frame supplies the accumulated buildTime
+# precomputed -- the getTotalRequirements() call and its
+# totalRequirements memo live in C8-30 SLOT-C1, not here.
+# GD returns the precomputed value in the envelope. First
+# of the three UnitType methods in this slice
+# (UnitType.java:1317), after weapons_dps_sum
+# (UnitType.java:1136) in Java order.
+# LIVE CONSEQUENCE: DORMANT live today.
+# getBuildTime() is a read, not per-tick, and no caller
+# reads the new function today (the C1 requirements chain
+# is not ported yet; C11 stats display reads `build_time`
+# in a later slice) -> live behavior does NOT change.
+# No gameplay change: one pure function + register +
+# test + proof only. NO driver tick call site.
+static func source_unit_type_get_build_time_state(build_time: float) -> Dictionary:
+	return {"build_time": build_time}
+
+# UnitType.getFirstRequirements() (N2661, UnitType.java:1400-1405):
+#     public @Nullable ItemStack[] getFirstRequirements(){
+#         if(firstRequirements == null){
+#             firstRequirements = getRequirements(null, null);
+#         }
+#         return firstRequirements;
+#     }
+# Frame: the frame supplies the memoized firstRequirements
+# (null when not yet computed) plus the precomputed
+# getRequirements(null, null) result (an Array of {"item",
+# "amount"} dicts, or null). GD returns both the returned
+# array and the updated memo in the envelope (the
+# estimateDps cached_dps precedent). getRequirements itself
+# lives in C8-30 SLOT-C1, not here. The result is
+# @Nullable: a null computed result stays null. Second of
+# the three UnitType methods (UnitType.java:1400), after
+# getBuildTime in Java order.
+# LIVE CONSEQUENCE: DORMANT live today.
+# getFirstRequirements() is a read, not per-tick, and no
+# caller reads the new function today (the C1 requirements
+# chain is not ported yet) -> live behavior does NOT change.
+# No gameplay change: one pure function + register +
+# test + proof only. NO driver tick call site.
+static func source_unit_type_get_first_requirements_state(first_requirements: Variant, requirements: Variant) -> Dictionary:
+	if first_requirements != null:
+		return {"requirements": first_requirements, "first_requirements": first_requirements}
+	return {"requirements": requirements, "first_requirements": requirements}
+
+# UnitType.researchRequirements() (N2661, UnitType.java:1408-1430):
+#     @Override
+#     public ItemStack[] researchRequirements(){
+#         if(cachedRequirements != null){
+#             return cachedRequirements;
+#         }
+#         ItemStack[] stacks = getRequirements(null, null);
+#         if(stacks != null){
+#             ItemStack[] out = new ItemStack[stacks.length];
+#             for(int i = 0; i < out.length; i++){
+#                 out[i] = new ItemStack(stacks[i].item, UI.roundAmount((int)(stacks[i].amount * researchCostMultiplier)));
+#             }
+#             //remove zero-requirements for automatic unlocks
+#             out = Structs.filter(ItemStack.class, out, stack -> stack.amount > 0);
+#             cachedRequirements = out;
+#             return out;
+#         }
+#         return super.researchRequirements();
+#     }
+# Frame: the frame supplies the memoized cachedRequirements
+# (null when not yet computed), the precomputed
+# getRequirements(null, null) stacks (an Array of {"item",
+# "amount"} dicts, or null), the researchCostMultiplier field
+# (UnitType.java:112, default 50) and the precomputed super
+# result for the fallback leg. GD returns the requirements
+# plus the updated memo plus the branch ("cached" /
+# "computed" / "fallback") in the envelope. The per-stack
+# rounding reuses SourceUIState.source_ui_round_amount_state
+# (N2641) -- GD calls it, it is not re-ported. The zero
+# filter runs AFTER rounding, in order. The super fallback
+# result is never cached (Java returns it without assigning
+# the memo). Third of the three UnitType methods
+# (UnitType.java:1408), after getFirstRequirements in Java
+# order, before the generated bridges.
+# LIVE CONSEQUENCE: DORMANT live today.
+# researchRequirements() is a read, not per-tick, and no
+# caller reads the new function today (the C1 requirements
+# chain and the tech-tree consumer are not ported yet) ->
+# live behavior does NOT change. No gameplay change: one
+# pure function + register + test + proof only. NO driver
+# tick call site.
+static func source_unit_type_research_requirements_state(cached_requirements: Variant, stacks: Variant, research_cost_multiplier: float, super_requirements: Variant) -> Dictionary:
+	if cached_requirements != null:
+		return {"requirements": cached_requirements, "cached_requirements": cached_requirements, "branch": "cached"}
+	if stacks == null:
+		return {"requirements": super_requirements, "cached_requirements": null, "branch": "fallback"}
+	var out: Array = []
+	for stack in stacks:
+		var entry: Dictionary = stack if stack is Dictionary else {}
+		var amount: int = int(float(entry.get("amount", 0)) * research_cost_multiplier)
+		var rounded: int = int(SourceUIState.source_ui_round_amount_state(amount).get("rounded", amount))
+		if rounded > 0:
+			out.append({"item": entry.get("item"), "amount": rounded})
+	return {"requirements": out, "cached_requirements": out, "branch": "computed"}
+
 static func generated_create_controller_bridge_state(controller_get: Callable, unit: Variant) -> Dictionary:
 	var result: Variant = _generated_call(source_text.SOURCE_UNIT_TYPE_CREATE_CONTROLLER_GENERATED_METHOD, [controller_get, unit])
 	var canonical := create_controller_state(controller_get, unit)
