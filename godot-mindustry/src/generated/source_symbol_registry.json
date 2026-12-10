@@ -230954,6 +230954,70 @@
         "test_reference_graph_and_actual_c08_destroy_blocks_objective_validate"
       ],
       "runtime_proof": "/root/C08DestroyBlocksObjectiveValidateProof"
+    },
+    "source_waves_get_input.cached_spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_get_state",
+      "godot_symbol": "source_waves_get_input.cached_spawns",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.get()",
+      "java_expr": "    private Seq<SpawnGroup> spawns;",
+      "rule": "The spawns cache field before the call (Waves.java:15): null until the table is built, then the cached 28-group Array.",
+      "tests": [
+        "test_c08_waves_get_registration",
+        "test_all_c08_waves_get_input_evidence_is_exact",
+        "test_waves_get_state",
+        "test_reference_graph_and_actual_c08_waves_get"
+      ],
+      "runtime_proof": "/root/C08WavesGetProof"
+    },
+    "source_waves_get_input.dagger_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_get_state",
+      "godot_symbol": "source_waves_get_input.dagger_present",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.get()",
+      "java_expr": "        if(spawns == null && dagger != null){",
+      "rule": "The precomputed UnitTypes.dagger != null guard (Waves.java:18): the table only builds once unit types are loaded.",
+      "tests": [
+        "test_c08_waves_get_registration",
+        "test_all_c08_waves_get_input_evidence_is_exact",
+        "test_waves_get_state",
+        "test_reference_graph_and_actual_c08_waves_get"
+      ],
+      "runtime_proof": "/root/C08WavesGetProof"
+    },
+    "source_waves_get_result.spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_get_state",
+      "godot_symbol": "source_waves_get_result.spawns",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.get()",
+      "java_expr": "        return spawns == null ? new Seq<>() : spawns;",
+      "rule": "The returned spawn table (Waves.java:255): the cached/built 28-group Array as-is, or a fresh empty Array while dagger is null.",
+      "tests": [
+        "test_c08_waves_get_registration",
+        "test_all_c08_waves_get_input_evidence_is_exact",
+        "test_waves_get_state",
+        "test_reference_graph_and_actual_c08_waves_get"
+      ],
+      "runtime_proof": "/root/C08WavesGetProof"
+    },
+    "source_waves_get_result.cached_spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_get_state",
+      "godot_symbol": "source_waves_get_result.cached_spawns",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.get()",
+      "java_expr": "            spawns = Seq.with(",
+      "rule": "The spawns cache field after the call (Waves.java:19): the built table once dagger is present, unchanged otherwise.",
+      "tests": [
+        "test_c08_waves_get_registration",
+        "test_all_c08_waves_get_input_evidence_is_exact",
+        "test_waves_get_state",
+        "test_reference_graph_and_actual_c08_waves_get"
+      ],
+      "runtime_proof": "/root/C08WavesGetProof"
     }
   },
   "version": 1

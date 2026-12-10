@@ -301356,6 +301356,64 @@
       },
       "runtime_proof": "/root/C08DestroyBlocksObjectiveValidateProof",
       "rule": "Source-backed MapObjectives.DestroyBlocksObjective.validate() state from MapObjectives.java."
+    },
+    "source_waves_get_input": {
+      "status": "active",
+      "owner": "SourceWavesState.source_waves_get_state",
+      "source_slice": "N2683",
+      "keys": {
+        "cached_spawns": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "    private Seq<SpawnGroup> spawns;",
+          "rule": "The spawns cache field before the call (Waves.java:15): null until the table is built, then the cached 28-group Array.",
+          "used_by": [
+            "SourceWavesState.source_waves_get_state"
+          ]
+        },
+        "dagger_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        if(spawns == null && dagger != null){",
+          "rule": "The precomputed UnitTypes.dagger != null guard (Waves.java:18): the table only builds once unit types are loaded.",
+          "used_by": [
+            "SourceWavesState.source_waves_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WavesGetProof",
+      "rule": "Source-backed Waves.get() state from Waves.java."
+    },
+    "source_waves_get_result": {
+      "status": "active",
+      "owner": "SourceWavesState.source_waves_get_state",
+      "source_slice": "N2683",
+      "keys": {
+        "spawns": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        return spawns == null ? new Seq<>() : spawns;",
+          "rule": "The returned spawn table (Waves.java:255): the cached/built 28-group Array as-is, or a fresh empty Array while dagger is null.",
+          "used_by": [
+            "SourceWavesState.source_waves_get_state"
+          ]
+        },
+        "cached_spawns": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "            spawns = Seq.with(",
+          "rule": "The spawns cache field after the call (Waves.java:19): the built table once dagger is present, unchanged otherwise.",
+          "used_by": [
+            "SourceWavesState.source_waves_get_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WavesGetProof",
+      "rule": "Source-backed Waves.get() state from Waves.java."
     }
   },
   "version": 1

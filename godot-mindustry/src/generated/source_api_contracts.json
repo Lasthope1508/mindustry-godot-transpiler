@@ -109275,6 +109275,37 @@
       ],
       "runtime_proof": "/root/C08DestroyBlocksObjectiveValidateProof",
       "rule": "Source-backed MapObjectives.DestroyBlocksObjective.validate() state from MapObjectives.java."
+    },
+    "SourceWavesState.source_waves_get_state": {
+      "status": "active",
+      "source_slice": "N2683",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "source_method": "Waves.get()",
+      "params": [
+        {
+          "name": "cached_spawns",
+          "type": "Variant",
+          "schema": "source_waves_get_input.cached_spawns"
+        },
+        {
+          "name": "dagger_present",
+          "type": "bool",
+          "schema": "source_waves_get_input.dagger_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "spawns",
+        "cached_spawns"
+      ],
+      "tests": [
+        "test_c08_waves_get_registration",
+        "test_all_c08_waves_get_input_evidence_is_exact",
+        "test_waves_get_state",
+        "test_reference_graph_and_actual_c08_waves_get"
+      ],
+      "runtime_proof": "/root/C08WavesGetProof",
+      "rule": "Source-backed Waves.get() state from Waves.java."
     }
   },
   "policy": {
