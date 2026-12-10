@@ -223601,6 +223601,326 @@
       "generated_owner": "ShootSpread.spread",
       "godot_symbol": "source_shoot_spread_actual_receiver.spread",
       "source_method_credit": 0
+    },
+    "java_infrastructure_failure.generated_transport": {
+      "status": "generated",
+      "source_method_credit": 0,
+      "tests": [
+        "test_lvar_value_selected_signatures",
+        "test_generated_value_binding",
+        "test_java_infrastructure_failure",
+        "test_lvar_value_cohort",
+        "test_lvar_value_dispatch",
+        "test_lvar_value_inheritance",
+        "test_lvar_value_registration"
+      ],
+      "runtime_proof": "/root/LVarValueDispatchNativeProof",
+      "godot_owner": "JavaInfrastructureFailure",
+      "godot_symbol": "JavaInfrastructureFailure",
+      "runtime_path": "src/runtime/JavaInfrastructureFailure.gd",
+      "java_expr": "Compatibility-only unsupported invocation infrastructure; neither a Java value nor Throwable or Completion kind.",
+      "generated_adapter_state": {
+        "_reason": "Diagnostic failure reason, not source receiver state.",
+        "_source_descriptor": "Exact selected source-qualified invocation descriptor."
+      },
+      "generated_adapter_api": {
+        "_init(failure_reason: String, descriptor: String)": "Allocate a separate infrastructure carrier.",
+        "reason": "Read diagnostic reason; no source exception classification.",
+        "source_descriptor": "Read selected source invocation identity."
+      },
+      "generated_adapter_temporaries": {
+        "failure_reason": "diagnostic input",
+        "descriptor": "selected source descriptor"
+      },
+      "rule": "Propagate the SAME exact carrier before source catch/Completion inspection or later source effects; no typed defaults, automatic host exception translation, or rollback."
+    },
+    "lvar_value_dispatch.generated_compatibility": {
+      "status": "generated",
+      "source_method_credit": 0,
+      "tests": [
+        "test_lvar_value_selected_signatures",
+        "test_generated_value_binding",
+        "test_java_infrastructure_failure",
+        "test_lvar_value_cohort",
+        "test_lvar_value_dispatch",
+        "test_lvar_value_inheritance",
+        "test_lvar_value_registration"
+      ],
+      "runtime_proof": "/root/LVarValueDispatchNativeProof",
+      "godot_owner": "LVarValueDispatch",
+      "godot_symbol": "LVarValueDispatch",
+      "runtime_path": "src/runtime/LVarValueDispatch.gd",
+      "java_expr": "LVar.java obj()/num() virtual invocation compatibility boundary; JLS null receiver exception and same-receiver dispatch.",
+      "production_enrolled_resources": [
+        "res://src/generated/classes/mindustry/logic/LVar.gd"
+      ],
+      "generated_adapter_state": {
+        "Cohort.METHODS": "Derived per-source-method exact Script, full ancestry and source-digest authority. Not mutable source state."
+      },
+      "generated_adapter_api": {
+        "invoke_obj(receiver: Object)": "Closed source obj descriptor; exact production cohort before getter effects.",
+        "invoke_num(receiver: Object)": "Closed source num descriptor; enrollment independent of obj.",
+        "_invoke(receiver: Object, descriptor: String, methods: Dictionary)": "Internal host helper used by fixed production entrypoints and separately pinned proof-only cohorts; caller-supplied tables grant no production enrollment.",
+        "_validate_result(result: Variant, descriptor: String)": "Exact Completion/refusal Script identity and supported Object/double payload categories; propagate real source THROW and infrastructure carrier unchanged."
+      },
+      "generated_adapter_temporaries": {
+        "receiver": "Invocation-local compatibility metadata; no persistent Java state.",
+        "descriptor": "Invocation-local compatibility metadata; no persistent Java state.",
+        "methods": "Invocation-local compatibility metadata; no persistent Java state.",
+        "actual": "Invocation-local compatibility metadata; no persistent Java state.",
+        "admitted": "Invocation-local compatibility metadata; no persistent Java state.",
+        "entry": "Invocation-local compatibility metadata; no persistent Java state.",
+        "current": "Invocation-local compatibility metadata; no persistent Java state.",
+        "chain_matches": "Invocation-local compatibility metadata; no persistent Java state.",
+        "chain_hashes": "Invocation-local compatibility metadata; no persistent Java state.",
+        "index": "Invocation-local compatibility metadata; no persistent Java state.",
+        "expected": "Invocation-local compatibility metadata; no persistent Java state.",
+        "loaded_digest": "Invocation-local compatibility metadata; no persistent Java state.",
+        "disk_digest": "Invocation-local compatibility metadata; no persistent Java state.",
+        "result": "Invocation-local compatibility metadata; no persistent Java state."
+      },
+      "pending_domains": [
+        "Host primitive/String boxing and reference adapters",
+        "Production subclasses beyond exact LVar",
+        "Generated production caller lowering; canonical numi and other getters",
+        "Full Throwable behavior and Java catch/finally"
+      ],
+      "acceptance_scope": "Base value ABI and pinned proof-only virtual/super/refusal graph; not ConditionOp, general subclass support, full Java Object domain, or completed gameplay.",
+      "rule": "No has_method/inherited-reflection admission or receiver markers. Validate exact loaded Script chain and source/disk hashes of EVERY ancestor before effects; unknown/legacy-only descendants refuse. Existing typed legacy ABI and ownership remain unchanged."
+    },
+    "source_l_var_obj.generated_completion_bridge": {
+      "status": "generated",
+      "source_method_credit": 0,
+      "tests": [
+        "test_lvar_value_selected_signatures",
+        "test_generated_value_binding",
+        "test_java_infrastructure_failure",
+        "test_lvar_value_cohort",
+        "test_lvar_value_dispatch",
+        "test_lvar_value_inheritance",
+        "test_lvar_value_registration"
+      ],
+      "runtime_proof": "/root/LVarValueDispatchNativeProof",
+      "godot_owner": "LVar.java_invoke_obj__",
+      "godot_symbol": "source_l_var_obj.generated_completion_bridge",
+      "generated_owner": "LVar.java_invoke_obj__",
+      "source_method_owner": "source_l_var_obj.generated_receiver",
+      "java_source": "core/src/mindustry/logic/LVar.java",
+      "java_expr": "return isobj ? objval : null;",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/logic/LVar.gd",
+        "java_qualified_name": "mindustry.logic.LVar",
+        "java_enclosing_type": "",
+        "dispatch_kind": "java_signature_virtual",
+        "method": "java_invoke_obj__",
+        "resolved_signature": {
+          "method": "java_invoke_obj__",
+          "resolved_parameter_types": [],
+          "source_descriptor": "mindustry.logic.LVar.obj()"
+        },
+        "source_method": "obj",
+        "source_index": 1,
+        "source_params": [],
+        "source_modifiers": [
+          "public"
+        ],
+        "source_return_type": "Object",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "name": "Variant",
+          "id": "int",
+          "isobj": "bool",
+          "constant": "bool",
+          "objval": "Variant",
+          "numval": "float",
+          "syncTime": "int"
+        },
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VALUE",
+          "abrupt": "THROW",
+          "normal_value_type": "java.lang.Object"
+        },
+        "implicit_noarg_constructor": false,
+        "constructor": {
+          "kind": "lvar_source_defaulted_chain",
+          "source_overloads": [
+            {
+              "modifiers": [
+                "public"
+              ],
+              "name": "LVar",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "varargs": false
+                }
+              ]
+            },
+            {
+              "modifiers": [
+                "public"
+              ],
+              "name": "LVar",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "varargs": false
+                },
+                {
+                  "name": "id",
+                  "type": "int",
+                  "varargs": false
+                }
+              ]
+            },
+            {
+              "modifiers": [
+                "public"
+              ],
+              "name": "LVar",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "varargs": false
+                },
+                {
+                  "name": "id",
+                  "type": "int",
+                  "varargs": false
+                },
+                {
+                  "name": "constant",
+                  "type": "boolean",
+                  "varargs": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "rule": "Additive direct same-receiver canonical body from guarded Java source. N3014 remains sole source-method owner; existing typed getter and constructor ABI unchanged. Generated callers enter through LVarValueDispatch; legacy numi remains its existing normal-only ABI."
+    },
+    "source_l_var_num.generated_completion_bridge": {
+      "status": "generated",
+      "source_method_credit": 0,
+      "tests": [
+        "test_lvar_value_selected_signatures",
+        "test_generated_value_binding",
+        "test_java_infrastructure_failure",
+        "test_lvar_value_cohort",
+        "test_lvar_value_dispatch",
+        "test_lvar_value_inheritance",
+        "test_lvar_value_registration"
+      ],
+      "runtime_proof": "/root/LVarValueDispatchNativeProof",
+      "godot_owner": "LVar.java_invoke_num__",
+      "godot_symbol": "source_l_var_num.generated_completion_bridge",
+      "generated_owner": "LVar.java_invoke_num__",
+      "source_method_owner": "source_l_var_num.generated_receiver",
+      "java_source": "core/src/mindustry/logic/LVar.java",
+      "java_expr": "return isobj ? objval != null ? 1 : 0 : invalid(numval) ? 0 : numval;",
+      "generated_binding": {
+        "resource": "res://src/generated/classes/mindustry/logic/LVar.gd",
+        "java_qualified_name": "mindustry.logic.LVar",
+        "java_enclosing_type": "",
+        "dispatch_kind": "java_signature_virtual",
+        "method": "java_invoke_num__",
+        "resolved_signature": {
+          "method": "java_invoke_num__",
+          "resolved_parameter_types": [],
+          "source_descriptor": "mindustry.logic.LVar.num()"
+        },
+        "source_method": "num",
+        "source_index": 4,
+        "source_params": [],
+        "source_modifiers": [
+          "public"
+        ],
+        "source_return_type": "double",
+        "return_type": "Variant",
+        "static": false,
+        "fields": {
+          "name": "Variant",
+          "id": "int",
+          "isobj": "bool",
+          "constant": "bool",
+          "objval": "Variant",
+          "numval": "float",
+          "syncTime": "int"
+        },
+        "completion_transport": {
+          "resource": "res://src/runtime/JavaCompletion.gd",
+          "normal": "NORMAL_VALUE",
+          "abrupt": "THROW",
+          "normal_value_type": "double"
+        },
+        "implicit_noarg_constructor": false,
+        "constructor": {
+          "kind": "lvar_source_defaulted_chain",
+          "source_overloads": [
+            {
+              "modifiers": [
+                "public"
+              ],
+              "name": "LVar",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "varargs": false
+                }
+              ]
+            },
+            {
+              "modifiers": [
+                "public"
+              ],
+              "name": "LVar",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "varargs": false
+                },
+                {
+                  "name": "id",
+                  "type": "int",
+                  "varargs": false
+                }
+              ]
+            },
+            {
+              "modifiers": [
+                "public"
+              ],
+              "name": "LVar",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "varargs": false
+                },
+                {
+                  "name": "id",
+                  "type": "int",
+                  "varargs": false
+                },
+                {
+                  "name": "constant",
+                  "type": "boolean",
+                  "varargs": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "rule": "Additive direct same-receiver canonical body from guarded Java source. N3014 remains sole source-method owner; existing typed getter and constructor ABI unchanged. Generated callers enter through LVarValueDispatch; legacy numi remains its existing normal-only ABI."
     }
   },
   "version": 1

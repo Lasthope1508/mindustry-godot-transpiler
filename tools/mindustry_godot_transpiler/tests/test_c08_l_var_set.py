@@ -11,6 +11,7 @@ import tempfile
 import unittest
 
 from mindustry_port.emitter import emit_gdscript_classes
+from lvar_value_compatibility_fixture import without_lvar_value_abi
 
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = ROOT / "godot-mindustry"
@@ -29,6 +30,7 @@ class C08LVarSetTests(unittest.TestCase):
     def test_all_previous_receiver_bytes_preserved_except_selected_set_stub(self):
         source = (GENERATED / "classes" / RELATIVE).read_text(encoding="utf8")
         self.assertIn("require_receiver(other)", source)
+        source = without_lvar_value_abi(self, source)
         normalized, count = re.subn(
             r"(?ms)^func java_method_set_14\([^\n]*\n.*?(?=^(?:static )?func |\Z)",
             "func java_method_set_14(_args: Array = []) -> Variant:\n\treturn null\n\n",

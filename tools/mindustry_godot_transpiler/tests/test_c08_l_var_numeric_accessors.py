@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from mindustry_port.emitter import emit_gdscript_classes
+from lvar_value_compatibility_fixture import without_lvar_value_abi
 
 ROOT = Path(__file__).resolve().parents[3]
 RELATIVE = Path("mindustry/logic/LVar.gd")
@@ -22,6 +23,7 @@ def emit(root, source):
 class C08LVarNumericAccessorsTests(unittest.TestCase):
     def test_all_previous_lvar_bytes_preserved_after_only_three_wrappers_removed(self):
         current = (ROOT / "godot-mindustry/src/generated/classes" / RELATIVE).read_text(encoding="utf8")
+        current = without_lvar_value_abi(self, current)
         for name, (index, result) in NEW.items():
             declaration = f"func java_method_{name}_{index}(_args: Array = []) -> {result}:"
             self.assertIn(declaration, current)
