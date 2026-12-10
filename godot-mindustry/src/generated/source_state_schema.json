@@ -292666,6 +292666,1868 @@
       "runtime_proof": "/root/C08NetworkIOReadStringProof",
       "rule": "Source-backed NetworkIO.readString(ByteBuffer) state from NetworkIO.java."
     },
+    "source_map_locales_copy_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_copy_state",
+      "source_slice": "N2656",
+      "keys": {
+        "locales": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        for(var entry : this.entries()){",
+          "rule": "The locale maps this.entries() would iterate (MapLocales.java:38): locale -> key->value StringMap, precomputed as a Dictionary.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesCopyProof",
+      "rule": "Source-backed MapLocales.copy() state from MapLocales.java."
+    },
+    "source_map_locales_copy_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_copy_state",
+      "source_slice": "N2656",
+      "keys": {
+        "copy": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return out;",
+          "rule": "The deep copy (MapLocales.java:43): a new Dictionary with copied nested maps; never the same object as the input.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesCopyProof",
+      "rule": "Source-backed MapLocales.copy() state from MapLocales.java."
+    },
+    "source_map_locales_get_property_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_state",
+      "source_slice": "N2656",
+      "keys": {
+        "in_current_locale": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        if(!containsProperty(currentLocale(), key)){",
+          "rule": "Whether the key is present in the current locale (MapLocales.java:48, the containsProperty(currentLocale(), key) lookup, precomputed).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        },
+        "current_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return get(currentLocale()).get(key);",
+          "rule": "The current-locale value of the key (MapLocales.java:52), precomputed; only used when in_current_locale is true.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        },
+        "in_english": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            if(containsProperty(\"en\", key)) return get(\"en\").get(key);",
+          "rule": "Whether the key is present in the English fallback (MapLocales.java:49), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        },
+        "english_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            if(containsProperty(\"en\", key)) return get(\"en\").get(key);",
+          "rule": "The English value of the key (MapLocales.java:49), precomputed; only used when in_english is true.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        },
+        "bundle_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            if(bundle.has(key)) return bundle.get(key);",
+          "rule": "Whether the bundle has the key (MapLocales.java:50), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        },
+        "bundle_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            if(bundle.has(key)) return bundle.get(key);",
+          "rule": "The bundle value of the key (MapLocales.java:50), precomputed; only used when bundle_present is true.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        },
+        "key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            return \"???\" + key + \"???\";",
+          "rule": "The lookup key (MapLocales.java:51), used for the \"???\" missing marker.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof",
+      "rule": "Source-backed MapLocales.getProperty(String) state from MapLocales.java."
+    },
+    "source_map_locales_get_property_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_state",
+      "source_slice": "N2656",
+      "keys": {
+        "property": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return get(currentLocale()).get(key);",
+          "rule": "The resolved property (MapLocales.java:49-52): current-locale value, English value, bundle value, or the \"???\" marker; never null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof",
+      "rule": "Source-backed MapLocales.getProperty(String) state from MapLocales.java."
+    },
+    "source_map_locales_get_property_locale_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state",
+      "source_slice": "N2656",
+      "keys": {
+        "in_locale": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        if(!containsProperty(locale, key)){",
+          "rule": "Whether the key is present in the given locale (MapLocales.java:57, the containsProperty(locale, key) lookup, precomputed).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state"
+          ]
+        },
+        "locale_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return get(locale).get(key);",
+          "rule": "The given-locale value of the key (MapLocales.java:60), precomputed; only used when in_locale is true.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state"
+          ]
+        },
+        "in_english": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            if(containsProperty(\"en\", key)) return get(\"en\").get(key);",
+          "rule": "Whether the key is present in the English fallback (MapLocales.java:58), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state"
+          ]
+        },
+        "english_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            if(containsProperty(\"en\", key)) return get(\"en\").get(key);",
+          "rule": "The English value of the key (MapLocales.java:58), precomputed; only used when in_english is true.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state"
+          ]
+        },
+        "key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            return \"???\" + key + \"???\";",
+          "rule": "The lookup key (MapLocales.java:59), used for the \"???\" missing marker.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesGetPropertyLocaleProof",
+      "rule": "Source-backed MapLocales.getProperty(String, String) state from MapLocales.java."
+    },
+    "source_map_locales_get_property_locale_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state",
+      "source_slice": "N2656",
+      "keys": {
+        "property": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return get(locale).get(key);",
+          "rule": "The resolved property (MapLocales.java:58-60): given-locale value, English value, or the \"???\" marker; never null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesGetPropertyLocaleProof",
+      "rule": "Source-backed MapLocales.getProperty(String, String) state from MapLocales.java."
+    },
+    "source_map_locales_get_formatted_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state",
+      "source_slice": "N2656",
+      "keys": {
+        "base_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            result.append(getProperty(currentLocale(), key));",
+          "rule": "The resolved property pattern (MapLocales.java:82-84): the getProperty(currentLocale(), key) / getProperty(\"en\", key) resolution, precomputed as a String.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state"
+          ]
+        },
+        "args": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        for(var arg : args){",
+          "rule": "The substitution values (MapLocales.java:86, the vararg args), precomputed as an Array of Strings; each replaces the next \"@\" in order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesGetFormattedProof",
+      "rule": "Source-backed MapLocales.getFormatted(String, Object...) state from MapLocales.java."
+    },
+    "source_map_locales_get_formatted_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state",
+      "source_slice": "N2656",
+      "keys": {
+        "formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return result.toString();",
+          "rule": "The formatted string (MapLocales.java:93): base_text with each \"@\" replaced by the next arg; extra args ignored once no \"@\" is left.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesGetFormattedProof",
+      "rule": "Source-backed MapLocales.getFormatted(String, Object...) state from MapLocales.java."
+    },
+    "source_map_compare_to_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_compare_to_state",
+      "source_slice": "N2656",
+      "keys": {
+        "workshop": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        int work = -Boolean.compare(workshop, map.workshop);",
+          "rule": "Whether this map is a workshop map (Map.java:236, the first Boolean.compare stage), precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        },
+        "other_workshop": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        int work = -Boolean.compare(workshop, map.workshop);",
+          "rule": "Whether the other map is a workshop map (Map.java:236), precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        },
+        "custom": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        int type = -Boolean.compare(custom, map.custom);",
+          "rule": "Whether this map is custom (Map.java:238, the second Boolean.compare stage), precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        },
+        "other_custom": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        int type = -Boolean.compare(custom, map.custom);",
+          "rule": "Whether the other map is custom (Map.java:238), precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        },
+        "pvp_valid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        int modes = Boolean.compare(Gamemode.pvp.valid(this), Gamemode.pvp.valid(map));",
+          "rule": "Whether Gamemode.pvp is valid for this map (Map.java:240, the third Boolean.compare stage), precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        },
+        "other_pvp_valid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        int modes = Boolean.compare(Gamemode.pvp.valid(this), Gamemode.pvp.valid(map));",
+          "rule": "Whether Gamemode.pvp is valid for the other map (Map.java:240), precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        },
+        "stripped_name_compare": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Strings.stripColors(name()).compareTo(Strings.stripColors(map.name()));",
+          "rule": "The precomputed Strings.stripColors(name()).compareTo(Strings.stripColors(map.name())) magnitude int (Map.java:243); used only when all three bool stages tie.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapCompareToProof",
+      "rule": "Source-backed Map.compareTo(Map) state from Map.java."
+    },
+    "source_map_compare_to_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_compare_to_state",
+      "source_slice": "N2656",
+      "keys": {
+        "compare": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Strings.stripColors(name()).compareTo(Strings.stripColors(map.name()));",
+          "rule": "The compare result (Map.java:236-243): -1/0/1 from the bool stages, or the precomputed name-compare magnitude int when they tie.",
+          "used_by": [
+            "SourceMapState.source_map_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapCompareToProof",
+      "rule": "Source-backed Map.compareTo(Map) state from Map.java."
+    },
+    "source_sector_display_threat_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_display_threat_state",
+      "source_slice": "N2656",
+      "keys": {
+        "lerped_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        String color = Tmp.c1.set(Color.white).lerp(Color.scarlet, Mathf.round(threat, step)).toString();",
+          "rule": "The precomputed white-to-scarlet lerp (Sector.java:81): Color.white lerped toward Color.scarlet by arc Mathf.round(threat, 0.25), clamped by arc Color.lerp.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_display_threat_state"
+          ]
+        },
+        "threat_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return \"[#\" + color + \"]\" + Core.bundle.get(\"threat.\" + threats[index]);",
+          "rule": "The precomputed bundle string for the threat level (Sector.java:84): Core.bundle.get(\"threat.\" + threats[index]) with index = Math.min((int)(threat / 0.25), 4).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_display_threat_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorDisplayThreatProof",
+      "rule": "Source-backed Sector.displayThreat() state from Sector.java."
+    },
+    "source_sector_display_threat_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_display_threat_state",
+      "source_slice": "N2656",
+      "keys": {
+        "display_threat": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return \"[#\" + color + \"]\" + Core.bundle.get(\"threat.\" + threats[index]);",
+          "rule": "The display string (Sector.java:84): \"[#\" + 8-hex color + \"]\" + threat text; never null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_display_threat_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorDisplayThreatProof",
+      "rule": "Source-backed Sector.displayThreat() state from Sector.java."
+    },
+    "source_sector_icon_char_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_icon_char_state",
+      "source_slice": "N2657",
+      "keys": {
+        "content_emoji": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(info.contentIcon != null) return info.contentIcon.emoji();",
+          "rule": "The precomputed content-icon emoji (Sector.java:176): info.contentIcon.emoji(), or null when info.contentIcon is null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_icon_char_state"
+          ]
+        },
+        "icon_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(info.icon != null) return (char)Iconc.codes.get(info.icon) + \"\";",
+          "rule": "Whether info.icon is present (Sector.java:177), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_icon_char_state"
+          ]
+        },
+        "icon_char": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(info.icon != null) return (char)Iconc.codes.get(info.icon) + \"\";",
+          "rule": "The precomputed Iconc code char (Sector.java:177): (char)Iconc.codes.get(info.icon) + \"\"; only used when icon_present is true.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_icon_char_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIconCharProof",
+      "rule": "Source-backed Sector.iconChar() state from Sector.java."
+    },
+    "source_sector_icon_char_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_icon_char_state",
+      "source_slice": "N2657",
+      "keys": {
+        "icon_char": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(info.icon != null) return (char)Iconc.codes.get(info.icon) + \"\";",
+          "rule": "The icon char (Sector.java:175-178): the content emoji, the Iconc code char, or null; never the \"<null>\" string.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_icon_char_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIconCharProof",
+      "rule": "Source-backed Sector.iconChar() state from Sector.java."
+    },
+    "source_planet_add_parent_offset_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state",
+      "source_slice": "N2657",
+      "keys": {
+        "in_vec": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public Vec3 addParentOffset(Vec3 in){",
+          "rule": "The input vector (Planet.java:366), returned unchanged when there is no parent or the orbit radius is zero, offset on x/z otherwise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state"
+          ]
+        },
+        "parent_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(parent == null || Mathf.zero(orbitRadius)){",
+          "rule": "Whether this planet has a parent (Planet.java:368), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state"
+          ]
+        },
+        "orbit_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(parent == null || Mathf.zero(orbitRadius)){",
+          "rule": "The orbit radius (Planet.java:368), precomputed; zero (arc Mathf.zero, |x| <= 1e-6) means no offset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state"
+          ]
+        },
+        "orbit_angle": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float angle = getOrbitAngle();",
+          "rule": "The precomputed orbit angle in degrees (Planet.java:371): the live getOrbitAngle() call, blocked via the Net.client() twin N804 and never ported here.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetAddParentOffsetProof",
+      "rule": "Source-backed Planet.addParentOffset(Vec3) state from Planet.java."
+    },
+    "source_planet_add_parent_offset_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state",
+      "source_slice": "N2657",
+      "keys": {
+        "offset": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return in.add(Angles.trnsx(angle, orbitRadius), 0, Angles.trnsy(angle, orbitRadius));",
+          "rule": "The offset vector (Planet.java:372): in + (orbitRadius * cosDeg(angle), 0, orbitRadius * sinDeg(angle)), or in unchanged.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetAddParentOffsetProof",
+      "rule": "Source-backed Planet.addParentOffset(Vec3) state from Planet.java."
+    },
+    "source_planet_get_world_position_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_world_position_state",
+      "source_slice": "N2657",
+      "keys": {
+        "chain": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            current.addParentOffset(in);",
+          "rule": "The precomputed parent chain (Planet.java:379): an Array of step dicts (parent_present, orbit_radius, orbit_angle in degrees), this planet first, root last; each step feeds the same addParentOffset trig.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_world_position_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetWorldPositionProof",
+      "rule": "Source-backed Planet.getWorldPosition(Vec3) state from Planet.java."
+    },
+    "source_planet_get_world_position_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_world_position_state",
+      "source_slice": "N2657",
+      "keys": {
+        "world_position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            current.addParentOffset(in);",
+          "rule": "The absolute world position (Planet.java:377-382): the zeroed vector plus every ancestor's parent offset, accumulated in chain order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_world_position_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetWorldPositionProof",
+      "rule": "Source-backed Planet.getWorldPosition(Vec3) state from Planet.java."
+    },
+    "source_planet_intersect_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_intersect_state",
+      "source_slice": "N2657",
+      "keys": {
+        "ray_origin": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        boolean found = Intersector3D.intersectRaySphere(ray, position, radius, intersectResult);",
+          "rule": "The ray origin (Planet.java:513), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_intersect_state"
+          ]
+        },
+        "ray_direction": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        boolean found = Intersector3D.intersectRaySphere(ray, position, radius, intersectResult);",
+          "rule": "The ray direction (Planet.java:513), precomputed normalized -- the arc doc requires a normalized direction before calling intersectRaySphere.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_intersect_state"
+          ]
+        },
+        "sphere_center": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        boolean found = Intersector3D.intersectRaySphere(ray, position, radius, intersectResult);",
+          "rule": "The sphere center (Planet.java:513): the planet position, precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_intersect_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        boolean found = Intersector3D.intersectRaySphere(ray, position, radius, intersectResult);",
+          "rule": "The sphere radius (Planet.java:513), precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_intersect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetIntersectProof",
+      "rule": "Source-backed Planet.intersect(Ray, float) state from Planet.java."
+    },
+    "source_planet_intersect_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_intersect_state",
+      "source_slice": "N2657",
+      "keys": {
+        "hit": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return intersectResult;",
+          "rule": "The ray-sphere hit point (Planet.java:514-515): origin + direction * (len - sqrt(r2 - dst2)), or null when there is no hit.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_intersect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetIntersectProof",
+      "rule": "Source-backed Planet.intersect(Ray, float) state from Planet.java."
+    },
+    "source_planet_generator_get_locked_text_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_get_locked_text_state",
+      "source_slice": "N2657",
+      "keys": {
+        "lock_icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        out.append(\"[gray]\").append(Iconc.lock).append(\" \").append(Core.bundle.get(\"locked\"));",
+          "rule": "The precomputed lock icon (PlanetGenerator.java:47): Iconc.lock as a string.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_get_locked_text_state"
+          ]
+        },
+        "locked_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        out.append(\"[gray]\").append(Iconc.lock).append(\" \").append(Core.bundle.get(\"locked\"));",
+          "rule": "The precomputed bundle string (PlanetGenerator.java:47): Core.bundle.get(\"locked\").",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_get_locked_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorGetLockedTextProof",
+      "rule": "Source-backed PlanetGenerator.getLockedText(Sector, StringBuilder) state from PlanetGenerator.java."
+    },
+    "source_planet_generator_get_locked_text_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_get_locked_text_state",
+      "source_slice": "N2657",
+      "keys": {
+        "locked_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        out.append(\"[gray]\").append(Iconc.lock).append(\" \").append(Core.bundle.get(\"locked\"));",
+          "rule": "The locked text (PlanetGenerator.java:47): \"[gray]\" + lock icon + \" \" + the bundle \"locked\" string.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_get_locked_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorGetLockedTextProof",
+      "rule": "Source-backed PlanetGenerator.getLockedText(Sector, StringBuilder) state from PlanetGenerator.java."
+    },
+    "source_serpulo_planet_generator_get_locked_text_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state",
+      "source_slice": "N2657",
+      "keys": {
+        "preset_unlocked_or_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if((hovered.preset == null || !hovered.preset.requireUnlock) && hovered.near().contains(Sector::hasBase)){",
+          "rule": "The precomputed preset gate (SerpuloPlanetGenerator.java:115): hovered.preset == null || !hovered.preset.requireUnlock.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state"
+          ]
+        },
+        "near_has_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if((hovered.preset == null || !hovered.preset.requireUnlock) && hovered.near().contains(Sector::hasBase)){",
+          "rule": "Whether a neighbouring sector has a base (SerpuloPlanetGenerator.java:115): hovered.near().contains(Sector::hasBase), precomputed.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state"
+          ]
+        },
+        "is_shielded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            if(hovered.isShielded()){",
+          "rule": "Whether the hovered sector is shielded (SerpuloPlanetGenerator.java:116): hovered.isShielded(), precomputed.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state"
+          ]
+        },
+        "defense_icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                out.append(\"[red]\").append(Iconc.defense).append(\"[]\").append(Core.bundle.get(\"sector.shielded\"));",
+          "rule": "The precomputed defense icon (SerpuloPlanetGenerator.java:117): Iconc.defense as a string.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state"
+          ]
+        },
+        "cancel_icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                out.append(\"[red]\").append(Iconc.cancel).append(\"[]\").append(Blocks.coreFoundation.emoji()).append(Core.bundle.get(\"sector.foundationrequired\"));",
+          "rule": "The precomputed cancel icon (SerpuloPlanetGenerator.java:119): Iconc.cancel as a string.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state"
+          ]
+        },
+        "core_foundation_emoji": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                out.append(\"[red]\").append(Iconc.cancel).append(\"[]\").append(Blocks.coreFoundation.emoji()).append(Core.bundle.get(\"sector.foundationrequired\"));",
+          "rule": "The precomputed core-foundation emoji (SerpuloPlanetGenerator.java:119): Blocks.coreFoundation.emoji().",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state"
+          ]
+        },
+        "shielded_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                out.append(\"[red]\").append(Iconc.defense).append(\"[]\").append(Core.bundle.get(\"sector.shielded\"));",
+          "rule": "The precomputed bundle string (SerpuloPlanetGenerator.java:117): Core.bundle.get(\"sector.shielded\").",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state"
+          ]
+        },
+        "foundation_required_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                out.append(\"[red]\").append(Iconc.cancel).append(\"[]\").append(Blocks.coreFoundation.emoji()).append(Core.bundle.get(\"sector.foundationrequired\"));",
+          "rule": "The precomputed bundle string (SerpuloPlanetGenerator.java:119): Core.bundle.get(\"sector.foundationrequired\").",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state"
+          ]
+        },
+        "base_locked_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            super.getLockedText(hovered, out);",
+          "rule": "The precomputed super result (SerpuloPlanetGenerator.java:121): base PlanetGenerator.getLockedText (same slice) for the else branch.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder) state from SerpuloPlanetGenerator.java."
+    },
+    "source_serpulo_planet_generator_get_locked_text_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state",
+      "source_slice": "N2657",
+      "keys": {
+        "locked_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                out.append(\"[red]\").append(Iconc.defense).append(\"[]\").append(Core.bundle.get(\"sector.shielded\"));",
+          "rule": "The locked text (SerpuloPlanetGenerator.java:114-122): the red defense line, the red cancel + core-foundation line, or the base locked text.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder) state from SerpuloPlanetGenerator.java."
+    },
+    "source_map_objectives_objective_marker_fetch_text_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state",
+      "source_slice": "N2658",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public static String fetchText(String text){",
+          "rule": "The text to fetch (MapObjectives.java:778), nullable: null returns \"\".",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "mobile": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                if(mobile){",
+          "rule": "The mobile flag (MapObjectives.java:785): picks the mobile-variant branch of the chain.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "mobile_variant": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                        state.mapLocales.getProperty(key + \".mobile\") :",
+          "rule": "The precomputed getProperty(key + \".mobile\") result (MapObjectives.java:788), or null when the locale has no mobile variant.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "base_variant": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                        state.mapLocales.getProperty(key) :",
+          "rule": "The precomputed getProperty(key) result (MapObjectives.java:790), or null when the locale has no base variant.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "bundle_mobile": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                        Core.bundle.get(key + \".mobile\", Core.bundle.get(key));",
+          "rule": "The precomputed bundle fallback (MapObjectives.java:791): bundle.get(key + \".mobile\", bundle.get(key)).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "bundle_base": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                        Core.bundle.get(key);",
+          "rule": "The precomputed bundle fallback (MapObjectives.java:796): bundle.get(key).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "icon_codes": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                return UI.formatIcons(out);",
+          "rule": "The Iconc.codes table for UI.formatIcons (MapObjectives.java:798), precomputed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        },
+        "unicode_strs": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                return UI.formatIcons(text);",
+          "rule": "The Fonts unicode-name fallback table for UI.formatIcons (MapObjectives.java:800), precomputed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.fetchText(String) state from MapObjectives.java."
+    },
+    "source_map_objectives_objective_marker_fetch_text_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state",
+      "source_slice": "N2658",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                return UI.formatIcons(out);",
+          "rule": "The fetched text (MapObjectives.java:798-800): the resolved string with UI.formatIcons applied, or \"\" for null input.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.fetchText(String) state from MapObjectives.java."
+    },
+    "source_map_objectives_objective_marker_type_name_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state",
+      "source_slice": "N2658",
+      "keys": {
+        "class_simple_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            String className = getClass().getSimpleName().replace(\"Marker\", \"\");",
+          "rule": "The marker class simple name (MapObjectives.java:774), e.g. \"ResearchMarker\".",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state"
+          ]
+        },
+        "localized": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle == null ? className : Core.bundle.get(\"marker.\" + className.toLowerCase() + \".name\", className);",
+          "rule": "The precomputed bundle value for \"marker.\" + className.toLowerCase() + \".name\" (MapObjectives.java:775), or null when the bundle has no such key.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveMarkerTypeNameProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.typeName() state from MapObjectives.java."
+    },
+    "source_map_objectives_objective_marker_type_name_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state",
+      "source_slice": "N2658",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return Core.bundle == null ? className : Core.bundle.get(\"marker.\" + className.toLowerCase() + \".name\", className);",
+          "rule": "The localized type name (MapObjectives.java:775): the bundle value when present, else the class simple name with \"Marker\" stripped.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveMarkerTypeNameProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.typeName() state from MapObjectives.java."
+    },
+    "source_map_objectives_map_objective_dependency_finished_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state",
+      "source_slice": "N2658",
+      "keys": {
+        "dep_finished": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(depFinished) return true;",
+          "rule": "The memo flag depFinished (MapObjectives.java:218), precomputed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state"
+          ]
+        },
+        "parents_completed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            for(var parent : parents){",
+          "rule": "The per-parent isCompleted() flags (MapObjectives.java:220-221), precomputed, in parent order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveDependencyFinishedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.dependencyFinished() state from MapObjectives.java."
+    },
+    "source_map_objectives_map_objective_dependency_finished_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state",
+      "source_slice": "N2658",
+      "keys": {
+        "finished": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return depFinished = true;",
+          "rule": "Whether the objective can execute (MapObjectives.java:224): true when the memo flag is set or every parent is completed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveDependencyFinishedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.dependencyFinished() state from MapObjectives.java."
+    },
+    "source_schematic_find_core_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_find_core_state",
+      "source_slice": "N2658",
+      "keys": {
+        "is_core": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        Stile tile = tiles.find(s -> s.block instanceof CoreBlock);",
+          "rule": "The per-tile is-CoreBlock flags (Schematic.java:58), precomputed, in tile order.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_find_core_state"
+          ]
+        },
+        "block_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        Stile tile = tiles.find(s -> s.block instanceof CoreBlock);",
+          "rule": "The per-tile block names (Schematic.java:58), precomputed, in tile order.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_find_core_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicFindCoreProof",
+      "rule": "Source-backed Schematic.findCore() state from Schematic.java."
+    },
+    "source_schematic_find_core_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_find_core_state",
+      "source_slice": "N2658",
+      "keys": {
+        "core": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return (CoreBlock)tile.block;",
+          "rule": "The first CoreBlock tile block name (Schematic.java:60), or null when no tile is a core.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_find_core_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        if(tile == null) throw new IllegalArgumentException(\"Schematic is missing a core!\");",
+          "rule": "The missing-core error (Schematic.java:59): \"Schematic is missing a core!\" when no tile is a core, else null.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_find_core_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicFindCoreProof",
+      "rule": "Source-backed Schematic.findCore() state from Schematic.java."
+    },
+    "source_schematic_requirements_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_requirements_state",
+      "source_slice": "N2658",
+      "keys": {
+        "tile_requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        tiles.each(t -> {",
+          "rule": "The precomputed per-tile requirements (Schematic.java:44-47): each tile an array of {\"item\", \"amount\"} dicts, in tile order.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicRequirementsProof",
+      "rule": "Source-backed Schematic.requirements() state from Schematic.java."
+    },
+    "source_schematic_requirements_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_requirements_state",
+      "source_slice": "N2658",
+      "keys": {
+        "requirements": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return requirements;",
+          "rule": "The accumulated requirements (Schematic.java:50): item name -> total amount across all tiles.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicRequirementsProof",
+      "rule": "Source-backed Schematic.requirements() state from Schematic.java."
+    },
+    "source_schematics_map_config_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_map_config_state",
+      "source_slice": "N2658",
+      "keys": {
+        "block_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    private static Object mapConfig(Block block, int value, int position){",
+          "rule": "The block kind (Schematics.java:672), precomputed: \"Sorter\", \"Unloader\", \"ItemSource\", \"LiquidSource\", \"MassDriver\", \"ItemBridge\", \"LightBlock\", or another kind.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_map_config_state"
+          ]
+        },
+        "value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(block instanceof LightBlock) return value;",
+          "rule": "The config value (Schematics.java:672): item/liquid id, packed point, or raw LightBlock value.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_map_config_state"
+          ]
+        },
+        "position": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(block instanceof MassDriver || block instanceof ItemBridge) return Point2.unpack(value).sub(Point2.x(position), Point2.y(position));",
+          "rule": "The packed tile position (Schematics.java:675), precomputed.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_map_config_state"
+          ]
+        },
+        "item_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(block instanceof Sorter || block instanceof Unloader || block instanceof ItemSource) return content.item(value);",
+          "rule": "The precomputed content.item(value) name (Schematics.java:673), or null when the id has no item.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_map_config_state"
+          ]
+        },
+        "liquid_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(block instanceof LiquidSource) return content.liquid(value);",
+          "rule": "The precomputed content.liquid(value) name (Schematics.java:674), or null when the id has no liquid.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_map_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsMapConfigProof",
+      "rule": "Source-backed Schematics.mapConfig(Block, int, int) state from Schematics.java."
+    },
+    "source_schematics_map_config_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_map_config_state",
+      "source_slice": "N2658",
+      "keys": {
+        "config": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(block instanceof MassDriver || block instanceof ItemBridge) return Point2.unpack(value).sub(Point2.x(position), Point2.y(position));",
+          "rule": "The mapped config (Schematics.java:673-678): the item/liquid name, the unpacked point minus the position point, the raw value, or null.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_map_config_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsMapConfigProof",
+      "rule": "Source-backed Schematics.mapConfig(Block, int, int) state from Schematics.java."
+    },
+    "source_schematics_to_plans_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_to_plans_state",
+      "source_slice": "N2659",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y){",
+          "rule": "The schematic tiles (Schematics.java:282): each a precomputed dict {x, y, rotation, block, config, is_visible, is_core_block, unlocked_now, schematic_priority}, in tile order.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return toPlans(schem, x, y, true);",
+          "rule": "The schematic width (Schematics.java:288, schem.width/2): the centering divisor is Java int division.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return toPlans(schem, x, y, true);",
+          "rule": "The schematic height (Schematics.java:288, schem.height/2): the centering divisor is Java int division.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y){",
+          "rule": "The center x coordinate (Schematics.java:282).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y){",
+          "rule": "The center y coordinate (Schematics.java:282).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsToPlansProof",
+      "rule": "Source-backed Schematics.toPlans(Schematic, int, int) state from Schematics.java."
+    },
+    "source_schematics_to_plans_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_to_plans_state",
+      "source_slice": "N2659",
+      "keys": {
+        "plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return toPlans(schem, x, y, true);",
+          "rule": "The build plans (Schematics.java:282-283): the 4-arg form with checkHidden=true -- fresh 12-field BuildPlan dicts, hidden non-core and locked plans removed, sorted descending by schematicPriority.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsToPlansProof",
+      "rule": "Source-backed Schematics.toPlans(Schematic, int, int) state from Schematics.java."
+    },
+    "source_schematics_to_plans_check_hidden_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_to_plans_check_hidden_state",
+      "source_slice": "N2659",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y, boolean checkHidden){",
+          "rule": "The schematic tiles (Schematics.java:287): each a precomputed dict {x, y, rotation, block, config, is_visible, is_core_block, unlocked_now, schematic_priority}, in tile order.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return schem.tiles.map(t -> new BuildPlan(t.x + x - schem.width/2, t.y + y - schem.height/2, t.rotation, t.block, t.config))",
+          "rule": "The schematic width (Schematics.java:288, schem.width/2): the centering divisor is Java int division.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return schem.tiles.map(t -> new BuildPlan(t.x + x - schem.width/2, t.y + y - schem.height/2, t.rotation, t.block, t.config))",
+          "rule": "The schematic height (Schematics.java:288, schem.height/2): the centering divisor is Java int division.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y, boolean checkHidden){",
+          "rule": "The center x coordinate (Schematics.java:287).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Seq<BuildPlan> toPlans(Schematic schem, int x, int y, boolean checkHidden){",
+          "rule": "The center y coordinate (Schematics.java:287).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        },
+        "check_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            .removeAll(s -> (checkHidden && !s.block.isVisible() && !(s.block instanceof CoreBlock)) || !s.block.unlockedNow()).sort(Structs.comparingInt(s -> -s.block.schematicPriority));",
+          "rule": "The checkHidden flag (Schematics.java:287-289): when true, hidden non-core plans are removed.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsToPlansCheckHiddenProof",
+      "rule": "Source-backed Schematics.toPlans(Schematic, int, int, boolean) state from Schematics.java."
+    },
+    "source_schematics_to_plans_check_hidden_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_to_plans_check_hidden_state",
+      "source_slice": "N2659",
+      "keys": {
+        "plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            .removeAll(s -> (checkHidden && !s.block.isVisible() && !(s.block instanceof CoreBlock)) || !s.block.unlockedNow()).sort(Structs.comparingInt(s -> -s.block.schematicPriority));",
+          "rule": "The build plans (Schematics.java:288-289): fresh 12-field BuildPlan dicts, hidden (when checkHidden) non-core and locked plans removed, sorted descending by schematicPriority.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_to_plans_check_hidden_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsToPlansCheckHiddenProof",
+      "rule": "Source-backed Schematics.toPlans(Schematic, int, int, boolean) state from Schematics.java."
+    },
+    "source_mod_meta_cleanup_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "source_slice": "N2659",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(name != null) name = Strings.stripColors(name);",
+          "rule": "The ModMeta name field (Mods.java:1456): the name String, or null -- Variant because it may be null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "display_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(displayName != null) displayName = Strings.stripColors(displayName);",
+          "rule": "The ModMeta displayName field (Mods.java:1457-1458): the display name String, or null -- Variant because it may be null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "version": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(version == null) version = \"0\";",
+          "rule": "The ModMeta version field (Mods.java:1459): the version String, or null -- Variant because it may be null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "author": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(author != null) author = Strings.stripColors(author);",
+          "rule": "The ModMeta author field (Mods.java:1460): the author String, or null -- Variant because it may be null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "description": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(description != null) description = Strings.stripColors(description);",
+          "rule": "The ModMeta description field (Mods.java:1461): the description String, or null -- Variant because it may be null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "subtitle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(subtitle != null) subtitle = Strings.stripColors(subtitle).replace(\"\\n\", \"\");",
+          "rule": "The ModMeta subtitle field (Mods.java:1462): the subtitle String, or null -- Variant because it may be null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaCleanupProof",
+      "rule": "Source-backed ModMeta.cleanup() state from Mods.java."
+    },
+    "source_mod_meta_cleanup_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_meta_cleanup_state",
+      "source_slice": "N2659",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(name != null) name = Strings.stripColors(name);",
+          "rule": "The cleaned name (Mods.java:1456): color-stripped, or null when the input was null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "display_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(displayName == null) displayName = name;",
+          "rule": "The cleaned displayName (Mods.java:1457-1458): color-stripped, or the cleaned name when the input was null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "version": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(version == null) version = \"0\";",
+          "rule": "The cleaned version (Mods.java:1459): \"0\" when the input was null, else unchanged -- never null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "author": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(author != null) author = Strings.stripColors(author);",
+          "rule": "The cleaned author (Mods.java:1460): color-stripped, or null when the input was null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "description": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(description != null) description = Strings.stripColors(description);",
+          "rule": "The cleaned description (Mods.java:1461): color-stripped, or null when the input was null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "subtitle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(subtitle != null) subtitle = Strings.stripColors(subtitle).replace(\"\\n\", \"\");",
+          "rule": "The cleaned subtitle (Mods.java:1462): color-stripped with newlines removed, or null when the input was null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        },
+        "internal_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(name != null) internalName = name.toLowerCase(Locale.ROOT).replace(\" \", \"-\");",
+          "rule": "The cleaned internalName (Mods.java:1463): the lowercased, space-dashed cleaned name, or null when the name was null.",
+          "used_by": [
+            "SourceModsState.source_mod_meta_cleanup_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModMetaCleanupProof",
+      "rule": "Source-backed ModMeta.cleanup() state from Mods.java."
+    },
+    "source_data_patcher_copy_array_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_copy_array_state",
+      "source_slice": "N2659",
+      "keys": {
+        "kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    static Object copyArray(Object object){",
+          "rule": "The array kind (DataPatcher.java:815-825): one of \"int\", \"long\", \"short\", \"byte\", \"boolean\", \"char\", \"float\", \"double\", \"object\" -- the instanceof branch taken.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_copy_array_state"
+          ]
+        },
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(object instanceof int[] i) return i.clone();",
+          "rule": "The array values (DataPatcher.java:816-824): the elements to clone, in order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_copy_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherCopyArrayProof",
+      "rule": "Source-backed DataPatcher.copyArray(Object) state from DataPatcher.java."
+    },
+    "source_data_patcher_copy_array_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_copy_array_state",
+      "source_slice": "N2659",
+      "keys": {
+        "array": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        else return ((Object[])object).clone();",
+          "rule": "The cloned array (DataPatcher.java:816-824): a fresh Array with the same elements in the same order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_copy_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherCopyArrayProof",
+      "rule": "Source-backed DataPatcher.copyArray(Object) state from DataPatcher.java."
+    },
+    "source_mods_get_incompatibility_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_incompatibility_state",
+      "source_slice": "N2659",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        Seq<String> mods = getModStrings();",
+          "rule": "The getModStrings() result (Mods.java:1008-1010): the \"name:version\" strings of the enabled, non-hidden mods, in order.",
+          "used_by": [
+            "SourceModsState.source_mods_get_incompatibility_state"
+          ]
+        },
+        "out": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public Seq<String> getIncompatibility(Seq<String> out){",
+          "rule": "The caller out Seq (Mods.java:1007): a copy of the mods the other side has -- Java mutates it, so the frame hands a copy.",
+          "used_by": [
+            "SourceModsState.source_mods_get_incompatibility_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetIncompatibilityProof",
+      "rule": "Source-backed Mods.getIncompatibility(Seq) state from Mods.java."
+    },
+    "source_mods_get_incompatibility_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_incompatibility_state",
+      "source_slice": "N2659",
+      "keys": {
+        "incompatible": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return result;",
+          "rule": "The missing mods (Mods.java:1015): the getModStrings() entries not present in out, in original order.",
+          "used_by": [
+            "SourceModsState.source_mods_get_incompatibility_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetIncompatibilityProof",
+      "rule": "Source-backed Mods.getIncompatibility(Seq) state from Mods.java."
+    },
+    "source_administration_get_admins_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_admins_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_infos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+          "rule": "The playerInfo.values() snapshot the frame read (Administration.java:296), supplied as an Array of PlayerInfo dicts, each carrying its admin flag.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_admins_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetAdminsProof",
+      "rule": "Source-backed Administration.getAdmins() state from Administration.java."
+    },
+    "source_administration_get_admins_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_admins_state",
+      "source_slice": "N2660",
+      "keys": {
+        "admins": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return result;",
+          "rule": "admins (Administration.java:300): the PlayerInfo dicts whose admin flag is true, in snapshot order.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_admins_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetAdminsProof",
+      "rule": "Source-backed Administration.getAdmins() state from Administration.java."
+    },
+    "source_administration_get_banned_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_banned_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_infos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+          "rule": "The playerInfo.values() snapshot the frame read (Administration.java:309), supplied as an Array of PlayerInfo dicts, each carrying its banned flag.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetBannedProof",
+      "rule": "Source-backed Administration.getBanned() state from Administration.java."
+    },
+    "source_administration_get_banned_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_banned_state",
+      "source_slice": "N2660",
+      "keys": {
+        "banned": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return result;",
+          "rule": "banned (Administration.java:313): the PlayerInfo dicts whose banned flag is true, in snapshot order.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetBannedProof",
+      "rule": "Source-backed Administration.getBanned() state from Administration.java."
+    },
+    "source_administration_find_by_name_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_find_by_name_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_infos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+          "rule": "The playerInfo.values() snapshot the frame read (Administration.java:402), supplied as an Array of PlayerInfo dicts, each carrying id, last_name, last_name_stripped, names and ips.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_name_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public ObjectSet<PlayerInfo> findByName(String name){",
+          "rule": "The name to find (Administration.java:399).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFindByNameProof",
+      "rule": "Source-backed Administration.findByName(String) state from Administration.java."
+    },
+    "source_administration_find_by_name_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_find_by_name_state",
+      "source_slice": "N2660",
+      "keys": {
+        "found": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return result;",
+          "rule": "found (Administration.java:408): the PlayerInfo dicts matching any of the five conditions, deduped by id, in snapshot order.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFindByNameProof",
+      "rule": "Source-backed Administration.findByName(String) state from Administration.java."
+    },
+    "source_administration_search_names_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_search_names_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_infos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+          "rule": "The playerInfo.values() snapshot the frame read (Administration.java:417), supplied as an Array of PlayerInfo dicts, each carrying names_lower and names_stripped_lower.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_search_names_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public ObjectSet<PlayerInfo> searchNames(String name){",
+          "rule": "The name substring to search (Administration.java:414).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_search_names_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationSearchNamesProof",
+      "rule": "Source-backed Administration.searchNames(String) state from Administration.java."
+    },
+    "source_administration_search_names_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_search_names_state",
+      "source_slice": "N2660",
+      "keys": {
+        "found": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return result;",
+          "rule": "found (Administration.java:421): the PlayerInfo dicts with any name matching either branch, deduped by id, in snapshot order.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_search_names_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationSearchNamesProof",
+      "rule": "Source-backed Administration.searchNames(String) state from Administration.java."
+    },
+    "source_administration_find_by_ips_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_find_by_ips_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_infos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+          "rule": "The playerInfo.values() snapshot the frame read (Administration.java:429), supplied as an Array of PlayerInfo dicts, each carrying its ips Array.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_ips_state"
+          ]
+        },
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public Seq<PlayerInfo> findByIPs(String ip){",
+          "rule": "The ip to find (Administration.java:426).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_ips_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFindByIPsProof",
+      "rule": "Source-backed Administration.findByIPs(String) state from Administration.java."
+    },
+    "source_administration_find_by_ips_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_find_by_ips_state",
+      "source_slice": "N2660",
+      "keys": {
+        "found": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return result;",
+          "rule": "found (Administration.java:434): the PlayerInfo dicts whose ips contain the ip, in snapshot order.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_ips_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFindByIPsProof",
+      "rule": "Source-backed Administration.findByIPs(String) state from Administration.java."
+    },
+    "source_administration_find_by_ip_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_find_by_ip_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_infos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+          "rule": "The playerInfo.values() snapshot the frame read (Administration.java:447), supplied as an Array of PlayerInfo dicts, each carrying its ips Array.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_ip_state"
+          ]
+        },
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public PlayerInfo findByIP(String ip){",
+          "rule": "The ip to find (Administration.java:446).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_ip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFindByIPProof",
+      "rule": "Source-backed Administration.findByIP(String) state from Administration.java."
+    },
+    "source_administration_find_by_ip_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_find_by_ip_state",
+      "source_slice": "N2660",
+      "keys": {
+        "player_info": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "                return info;",
+          "rule": "player_info (Administration.java:449): the first PlayerInfo dict whose ips contain the ip, or null when absent (Administration.java:451).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_find_by_ip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFindByIPProof",
+      "rule": "Source-backed Administration.findByIP(String) state from Administration.java."
+    },
     "source_l_executor_set_i_receiver": {
       "status": "active",
       "owner": "LExecutor.SetI.java_method_run_0",

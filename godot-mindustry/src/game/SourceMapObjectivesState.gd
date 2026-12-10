@@ -59,6 +59,24 @@ static func source_map_objectives_any_state(qualified_count: int) -> Dictionary:
 	return {"any": qualified_count > 0}
 
 
+# MapObjectives.MapObjective.dependencyFinished() (MapObjectives.java:217-225):
+#     public final boolean dependencyFinished(){
+#         if(depFinished) return true;
+#
+#         for(var parent : parents){
+#             if(!parent.isCompleted()) return false;
+#         }
+#
+#         return depFinished = true;
+#     }
+# Frame: The frame hands the memo flag plus the per-parent completion flags;
+# the memo write (depFinished = true) is NOT modeled -- GD is stateless.
+static func source_map_objectives_map_objective_dependency_finished_state(dep_finished: bool, parents_completed: Array) -> Dictionary:
+	if dep_finished:
+		return {"finished": true}
+	return {"finished": not parents_completed.has(false)}
+
+
 # MapObjectives.MapObjective.isCompleted() (MapObjectives.java:228-230):
 #     public final boolean isCompleted(){
 #         return completed;
@@ -481,3 +499,50 @@ static func source_map_objectives_flag_objective_text_state(formatted_text: Vari
 # Frame: Core.bundle.get is live bundle lookup; the frame hands the resolved string.
 static func source_map_objectives_destroy_core_objective_text_state(formatted_text: String) -> Dictionary:
 	return {"text": formatted_text}
+
+
+# MapObjectives.ObjectiveMarker.typeName() (MapObjectives.java:773-776):
+#     public String typeName(){
+#         String className = getClass().getSimpleName().replace("Marker", "");
+#         return Core.bundle == null ? className : Core.bundle.get("marker." + className.toLowerCase() + ".name", className);
+#     }
+# Frame: The frame hands the class simple name plus the localized-or-null
+# bundle value (the "marker." key is resolved by the frame). Decl-share
+# only with the Objective variant (N2636), NOT a twin: the return line
+# with the "marker." prefix is 0-hit in ledger exact_exprs.
+static func source_map_objectives_objective_marker_type_name_state(class_simple_name: String, localized: Variant) -> Dictionary:
+	return {"type_name": localized if localized != null else class_simple_name.replace("Marker", "")}
+
+
+# MapObjectives.ObjectiveMarker.fetchText(String) (MapObjectives.java:778-802):
+#     public static String fetchText(String text){
+#         if(text == null) return "";
+#
+#         if(text.startsWith("@")){
+#             String key = text.substring(1);
+#             ...
+#             return UI.formatIcons(out);
+#         }else{
+#             return UI.formatIcons(text);
+#         }
+#     }
+# Frame: The frame hands the locale/bundle resolution precomputed
+# (mobile_variant / base_variant / bundle_mobile / bundle_base); GD picks
+# per the chain and applies formatIcons via SourceUIState (N2641).
+static func source_map_objectives_objective_marker_fetch_text_state(text: Variant, mobile: bool, mobile_variant: Variant, base_variant: Variant, bundle_mobile: String, bundle_base: String, icon_codes: Dictionary, unicode_strs: Dictionary) -> Dictionary:
+	if text == null:
+		return {"text": ""}
+	var s: String = text
+	if not s.begins_with("@"):
+		return {"text": SourceUIState.source_ui_format_icons_state(s, icon_codes, unicode_strs).get("formatted")}
+	var out: String
+	if mobile:
+		if mobile_variant != null:
+			out = mobile_variant
+		elif base_variant != null:
+			out = base_variant
+		else:
+			out = bundle_mobile
+	else:
+		out = base_variant if base_variant != null else bundle_base
+	return {"text": SourceUIState.source_ui_format_icons_state(out, icon_codes, unicode_strs).get("formatted")}

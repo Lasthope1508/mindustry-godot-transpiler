@@ -102741,6 +102741,1408 @@
       ],
       "runtime_proof": "/root/C08NetworkIOReadStringProof",
       "rule": "Source-backed NetworkIO.readString(ByteBuffer) state from NetworkIO.java."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_copy_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "source_method": "MapLocales.copy()",
+      "params": [
+        {
+          "name": "locales",
+          "type": "Dictionary",
+          "schema": "source_map_locales_copy_state_input.locales"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy"
+      ],
+      "tests": [
+        "test_c08_map_locales_copy_registration",
+        "test_all_c08_map_locales_copy_input_evidence_is_exact",
+        "test_map_locales_copy_state",
+        "test_reference_graph_and_actual_c08_map_locales_copy"
+      ],
+      "runtime_proof": "/root/C08MapLocalesCopyProof",
+      "rule": "Source-backed MapLocales.copy() state from MapLocales.java."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_get_property_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "source_method": "MapLocales.getProperty(String)",
+      "params": [
+        {
+          "name": "in_current_locale",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_state_input.in_current_locale"
+        },
+        {
+          "name": "current_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.current_value"
+        },
+        {
+          "name": "in_english",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_state_input.in_english"
+        },
+        {
+          "name": "english_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.english_value"
+        },
+        {
+          "name": "bundle_present",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_state_input.bundle_present"
+        },
+        {
+          "name": "bundle_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.bundle_value"
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.key"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "property"
+      ],
+      "tests": [
+        "test_c08_map_locales_get_property_registration",
+        "test_all_c08_map_locales_get_property_input_evidence_is_exact",
+        "test_map_locales_get_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyProof",
+      "rule": "Source-backed MapLocales.getProperty(String) state from MapLocales.java."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "source_method": "MapLocales.getProperty(String, String)",
+      "params": [
+        {
+          "name": "in_locale",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_locale_state_input.in_locale"
+        },
+        {
+          "name": "locale_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_locale_state_input.locale_value"
+        },
+        {
+          "name": "in_english",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_locale_state_input.in_english"
+        },
+        {
+          "name": "english_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_locale_state_input.english_value"
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "schema": "source_map_locales_get_property_locale_state_input.key"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "property"
+      ],
+      "tests": [
+        "test_c08_map_locales_get_property_locale_registration",
+        "test_all_c08_map_locales_get_property_locale_input_evidence_is_exact",
+        "test_map_locales_get_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetPropertyLocaleProof",
+      "rule": "Source-backed MapLocales.getProperty(String, String) state from MapLocales.java."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "source_method": "MapLocales.getFormatted(String, Object...)",
+      "params": [
+        {
+          "name": "base_text",
+          "type": "String",
+          "schema": "source_map_locales_get_formatted_state_input.base_text"
+        },
+        {
+          "name": "args",
+          "type": "Array",
+          "schema": "source_map_locales_get_formatted_state_input.args"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "formatted"
+      ],
+      "tests": [
+        "test_c08_map_locales_get_formatted_registration",
+        "test_all_c08_map_locales_get_formatted_input_evidence_is_exact",
+        "test_map_locales_get_formatted_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_formatted"
+      ],
+      "runtime_proof": "/root/C08MapLocalesGetFormattedProof",
+      "rule": "Source-backed MapLocales.getFormatted(String, Object...) state from MapLocales.java."
+    },
+    "SourceMapState.source_map_compare_to_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.compareTo(Map)",
+      "params": [
+        {
+          "name": "workshop",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.workshop"
+        },
+        {
+          "name": "other_workshop",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.other_workshop"
+        },
+        {
+          "name": "custom",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.custom"
+        },
+        {
+          "name": "other_custom",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.other_custom"
+        },
+        {
+          "name": "pvp_valid",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.pvp_valid"
+        },
+        {
+          "name": "other_pvp_valid",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.other_pvp_valid"
+        },
+        {
+          "name": "stripped_name_compare",
+          "type": "int",
+          "schema": "source_map_compare_to_state_input.stripped_name_compare"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "compare"
+      ],
+      "tests": [
+        "test_c08_map_compare_to_registration",
+        "test_all_c08_map_compare_to_input_evidence_is_exact",
+        "test_map_compare_to_state",
+        "test_reference_graph_and_actual_c08_map_compare_to"
+      ],
+      "runtime_proof": "/root/C08MapCompareToProof",
+      "rule": "Source-backed Map.compareTo(Map) state from Map.java."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_display_threat_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.displayThreat()",
+      "params": [
+        {
+          "name": "lerped_color",
+          "type": "Color",
+          "schema": "source_sector_display_threat_state_input.lerped_color"
+        },
+        {
+          "name": "threat_text",
+          "type": "String",
+          "schema": "source_sector_display_threat_state_input.threat_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "display_threat"
+      ],
+      "tests": [
+        "test_c08_sector_display_threat_registration",
+        "test_all_c08_sector_display_threat_input_evidence_is_exact",
+        "test_sector_display_threat_state",
+        "test_reference_graph_and_actual_c08_sector_display_threat"
+      ],
+      "runtime_proof": "/root/C08SectorDisplayThreatProof",
+      "rule": "Source-backed Sector.displayThreat() state from Sector.java."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_copy_state; SourceContentRegistryRuntimeState.source_map_locales_get_property_state; SourceContentRegistryRuntimeState.source_map_locales_get_property_locale_state; SourceContentRegistryRuntimeState.source_map_locales_get_formatted_state; SourceMapState.source_map_compare_to_state; SourceContentRegistryRuntimeState.source_sector_display_threat_state": {
+      "status": "active",
+      "source_slice": "N2656",
+      "java_source": "core/src/mindustry/type/MapLocales.java; core/src/mindustry/maps/Map.java; core/src/mindustry/type/Sector.java",
+      "source_method": "MapLocales.copy(); MapLocales.getProperty(String); MapLocales.getProperty(String, String); MapLocales.getFormatted(String, Object...); Map.compareTo(Map); Sector.displayThreat()",
+      "params": [
+        {
+          "name": "locales",
+          "type": "Dictionary",
+          "schema": "source_map_locales_copy_state_input.locales"
+        },
+        {
+          "name": "in_current_locale",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_state_input.in_current_locale"
+        },
+        {
+          "name": "current_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.current_value"
+        },
+        {
+          "name": "in_english",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_state_input.in_english"
+        },
+        {
+          "name": "english_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.english_value"
+        },
+        {
+          "name": "bundle_present",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_state_input.bundle_present"
+        },
+        {
+          "name": "bundle_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.bundle_value"
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "schema": "source_map_locales_get_property_state_input.key"
+        },
+        {
+          "name": "in_locale",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_locale_state_input.in_locale"
+        },
+        {
+          "name": "locale_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_locale_state_input.locale_value"
+        },
+        {
+          "name": "in_english",
+          "type": "bool",
+          "schema": "source_map_locales_get_property_locale_state_input.in_english"
+        },
+        {
+          "name": "english_value",
+          "type": "String",
+          "schema": "source_map_locales_get_property_locale_state_input.english_value"
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "schema": "source_map_locales_get_property_locale_state_input.key"
+        },
+        {
+          "name": "base_text",
+          "type": "String",
+          "schema": "source_map_locales_get_formatted_state_input.base_text"
+        },
+        {
+          "name": "args",
+          "type": "Array",
+          "schema": "source_map_locales_get_formatted_state_input.args"
+        },
+        {
+          "name": "workshop",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.workshop"
+        },
+        {
+          "name": "other_workshop",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.other_workshop"
+        },
+        {
+          "name": "custom",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.custom"
+        },
+        {
+          "name": "other_custom",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.other_custom"
+        },
+        {
+          "name": "pvp_valid",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.pvp_valid"
+        },
+        {
+          "name": "other_pvp_valid",
+          "type": "bool",
+          "schema": "source_map_compare_to_state_input.other_pvp_valid"
+        },
+        {
+          "name": "stripped_name_compare",
+          "type": "int",
+          "schema": "source_map_compare_to_state_input.stripped_name_compare"
+        },
+        {
+          "name": "lerped_color",
+          "type": "Color",
+          "schema": "source_sector_display_threat_state_input.lerped_color"
+        },
+        {
+          "name": "threat_text",
+          "type": "String",
+          "schema": "source_sector_display_threat_state_input.threat_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy",
+        "property",
+        "property",
+        "formatted",
+        "compare",
+        "display_threat"
+      ],
+      "tests": [
+        "test_c08_map_locales_copy_registration",
+        "test_all_c08_map_locales_copy_input_evidence_is_exact",
+        "test_map_locales_copy_state",
+        "test_reference_graph_and_actual_c08_map_locales_copy",
+        "test_c08_map_locales_get_property_registration",
+        "test_all_c08_map_locales_get_property_input_evidence_is_exact",
+        "test_map_locales_get_property_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property",
+        "test_c08_map_locales_get_property_locale_registration",
+        "test_all_c08_map_locales_get_property_locale_input_evidence_is_exact",
+        "test_map_locales_get_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_property_locale",
+        "test_c08_map_locales_get_formatted_registration",
+        "test_all_c08_map_locales_get_formatted_input_evidence_is_exact",
+        "test_map_locales_get_formatted_state",
+        "test_reference_graph_and_actual_c08_map_locales_get_formatted",
+        "test_c08_map_compare_to_registration",
+        "test_all_c08_map_compare_to_input_evidence_is_exact",
+        "test_map_compare_to_state",
+        "test_reference_graph_and_actual_c08_map_compare_to",
+        "test_c08_sector_display_threat_registration",
+        "test_all_c08_sector_display_threat_input_evidence_is_exact",
+        "test_sector_display_threat_state",
+        "test_reference_graph_and_actual_c08_sector_display_threat"
+      ],
+      "runtime_proof": "/root/C08MapLocalesCopyProof; /root/C08MapLocalesGetPropertyProof; /root/C08MapLocalesGetPropertyLocaleProof; /root/C08MapLocalesGetFormattedProof; /root/C08MapCompareToProof; /root/C08SectorDisplayThreatProof",
+      "rule": "Source-backed MapLocales.copy()/MapLocales.getProperty(String)/MapLocales.getProperty(String, String)/MapLocales.getFormatted(String, Object...)/Map.compareTo(Map)/Sector.displayThreat() state from MapLocales.java, Map.java and Sector.java (N2656 bundled)."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_icon_char_state": {
+      "status": "active",
+      "source_slice": "N2657",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.iconChar()",
+      "params": [
+        {
+          "name": "content_emoji",
+          "type": "String",
+          "schema": "source_sector_icon_char_state_input.content_emoji"
+        },
+        {
+          "name": "icon_present",
+          "type": "bool",
+          "schema": "source_sector_icon_char_state_input.icon_present"
+        },
+        {
+          "name": "icon_char",
+          "type": "String",
+          "schema": "source_sector_icon_char_state_input.icon_char"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon_char"
+      ],
+      "tests": [
+        "test_c08_sector_icon_char_registration",
+        "test_all_c08_sector_icon_char_input_evidence_is_exact",
+        "test_sector_icon_char_state",
+        "test_reference_graph_and_actual_c08_sector_icon_char"
+      ],
+      "runtime_proof": "/root/C08SectorIconCharProof",
+      "rule": "Source-backed Sector.iconChar() state from Sector.java."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state": {
+      "status": "active",
+      "source_slice": "N2657",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.addParentOffset(Vec3)",
+      "params": [
+        {
+          "name": "in_vec",
+          "type": "Vector3",
+          "schema": "source_planet_add_parent_offset_state_input.in_vec"
+        },
+        {
+          "name": "parent_present",
+          "type": "bool",
+          "schema": "source_planet_add_parent_offset_state_input.parent_present"
+        },
+        {
+          "name": "orbit_radius",
+          "type": "float",
+          "schema": "source_planet_add_parent_offset_state_input.orbit_radius"
+        },
+        {
+          "name": "orbit_angle",
+          "type": "float",
+          "schema": "source_planet_add_parent_offset_state_input.orbit_angle"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "offset"
+      ],
+      "tests": [
+        "test_c08_planet_add_parent_offset_registration",
+        "test_all_c08_planet_add_parent_offset_input_evidence_is_exact",
+        "test_planet_add_parent_offset_state",
+        "test_reference_graph_and_actual_c08_planet_add_parent_offset"
+      ],
+      "runtime_proof": "/root/C08PlanetAddParentOffsetProof",
+      "rule": "Source-backed Planet.addParentOffset(Vec3) state from Planet.java."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_get_world_position_state": {
+      "status": "active",
+      "source_slice": "N2657",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.getWorldPosition(Vec3)",
+      "params": [
+        {
+          "name": "chain",
+          "type": "Array",
+          "schema": "source_planet_get_world_position_state_input.chain"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "world_position"
+      ],
+      "tests": [
+        "test_c08_planet_get_world_position_registration",
+        "test_all_c08_planet_get_world_position_input_evidence_is_exact",
+        "test_planet_get_world_position_state",
+        "test_reference_graph_and_actual_c08_planet_get_world_position"
+      ],
+      "runtime_proof": "/root/C08PlanetGetWorldPositionProof",
+      "rule": "Source-backed Planet.getWorldPosition(Vec3) state from Planet.java."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_intersect_state": {
+      "status": "active",
+      "source_slice": "N2657",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.intersect(Ray, float)",
+      "params": [
+        {
+          "name": "ray_origin",
+          "type": "Vector3",
+          "schema": "source_planet_intersect_state_input.ray_origin"
+        },
+        {
+          "name": "ray_direction",
+          "type": "Vector3",
+          "schema": "source_planet_intersect_state_input.ray_direction"
+        },
+        {
+          "name": "sphere_center",
+          "type": "Vector3",
+          "schema": "source_planet_intersect_state_input.sphere_center"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_intersect_state_input.radius"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "hit"
+      ],
+      "tests": [
+        "test_c08_planet_intersect_registration",
+        "test_all_c08_planet_intersect_input_evidence_is_exact",
+        "test_planet_intersect_state",
+        "test_reference_graph_and_actual_c08_planet_intersect"
+      ],
+      "runtime_proof": "/root/C08PlanetIntersectProof",
+      "rule": "Source-backed Planet.intersect(Ray, float) state from Planet.java."
+    },
+    "SourcePlanetGeneratorState.source_planet_generator_get_locked_text_state": {
+      "status": "active",
+      "source_slice": "N2657",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "source_method": "PlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "params": [
+        {
+          "name": "lock_icon",
+          "type": "String",
+          "schema": "source_planet_generator_get_locked_text_state_input.lock_icon"
+        },
+        {
+          "name": "locked_text",
+          "type": "String",
+          "schema": "source_planet_generator_get_locked_text_state_input.locked_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "locked_text"
+      ],
+      "tests": [
+        "test_c08_planet_generator_get_locked_text_registration",
+        "test_all_c08_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGetLockedTextProof",
+      "rule": "Source-backed PlanetGenerator.getLockedText(Sector, StringBuilder) state from PlanetGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state": {
+      "status": "active",
+      "source_slice": "N2657",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "params": [
+        {
+          "name": "preset_unlocked_or_null",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.preset_unlocked_or_null"
+        },
+        {
+          "name": "near_has_base",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.near_has_base"
+        },
+        {
+          "name": "is_shielded",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.is_shielded"
+        },
+        {
+          "name": "defense_icon",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.defense_icon"
+        },
+        {
+          "name": "cancel_icon",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.cancel_icon"
+        },
+        {
+          "name": "core_foundation_emoji",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.core_foundation_emoji"
+        },
+        {
+          "name": "shielded_text",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.shielded_text"
+        },
+        {
+          "name": "foundation_required_text",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.foundation_required_text"
+        },
+        {
+          "name": "base_locked_text",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.base_locked_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "locked_text"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_locked_text_registration",
+        "test_all_c08_serpulo_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetLockedTextProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder) state from SerpuloPlanetGenerator.java."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_icon_char_state; SourceContentRegistryRuntimeState.source_planet_add_parent_offset_state; SourceContentRegistryRuntimeState.source_planet_get_world_position_state; SourceContentRegistryRuntimeState.source_planet_intersect_state; SourcePlanetGeneratorState.source_planet_generator_get_locked_text_state; SourcePlanetGeneratorState.source_serpulo_planet_generator_get_locked_text_state": {
+      "status": "active",
+      "source_slice": "N2657",
+      "java_source": "core/src/mindustry/type/Sector.java; core/src/mindustry/type/Planet.java; core/src/mindustry/maps/generators/PlanetGenerator.java; core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "Sector.iconChar(); Planet.addParentOffset(Vec3); Planet.getWorldPosition(Vec3); Planet.intersect(Ray, float); PlanetGenerator.getLockedText(Sector, StringBuilder); SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder)",
+      "params": [
+        {
+          "name": "content_emoji",
+          "type": "String",
+          "schema": "source_sector_icon_char_state_input.content_emoji"
+        },
+        {
+          "name": "icon_present",
+          "type": "bool",
+          "schema": "source_sector_icon_char_state_input.icon_present"
+        },
+        {
+          "name": "icon_char",
+          "type": "String",
+          "schema": "source_sector_icon_char_state_input.icon_char"
+        },
+        {
+          "name": "in_vec",
+          "type": "Vector3",
+          "schema": "source_planet_add_parent_offset_state_input.in_vec"
+        },
+        {
+          "name": "parent_present",
+          "type": "bool",
+          "schema": "source_planet_add_parent_offset_state_input.parent_present"
+        },
+        {
+          "name": "orbit_radius",
+          "type": "float",
+          "schema": "source_planet_add_parent_offset_state_input.orbit_radius"
+        },
+        {
+          "name": "orbit_angle",
+          "type": "float",
+          "schema": "source_planet_add_parent_offset_state_input.orbit_angle"
+        },
+        {
+          "name": "chain",
+          "type": "Array",
+          "schema": "source_planet_get_world_position_state_input.chain"
+        },
+        {
+          "name": "ray_origin",
+          "type": "Vector3",
+          "schema": "source_planet_intersect_state_input.ray_origin"
+        },
+        {
+          "name": "ray_direction",
+          "type": "Vector3",
+          "schema": "source_planet_intersect_state_input.ray_direction"
+        },
+        {
+          "name": "sphere_center",
+          "type": "Vector3",
+          "schema": "source_planet_intersect_state_input.sphere_center"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_intersect_state_input.radius"
+        },
+        {
+          "name": "lock_icon",
+          "type": "String",
+          "schema": "source_planet_generator_get_locked_text_state_input.lock_icon"
+        },
+        {
+          "name": "locked_text",
+          "type": "String",
+          "schema": "source_planet_generator_get_locked_text_state_input.locked_text"
+        },
+        {
+          "name": "preset_unlocked_or_null",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.preset_unlocked_or_null"
+        },
+        {
+          "name": "near_has_base",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.near_has_base"
+        },
+        {
+          "name": "is_shielded",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.is_shielded"
+        },
+        {
+          "name": "defense_icon",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.defense_icon"
+        },
+        {
+          "name": "cancel_icon",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.cancel_icon"
+        },
+        {
+          "name": "core_foundation_emoji",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.core_foundation_emoji"
+        },
+        {
+          "name": "shielded_text",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.shielded_text"
+        },
+        {
+          "name": "foundation_required_text",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.foundation_required_text"
+        },
+        {
+          "name": "base_locked_text",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_get_locked_text_state_input.base_locked_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon_char",
+        "offset",
+        "world_position",
+        "hit",
+        "locked_text",
+        "locked_text"
+      ],
+      "tests": [
+        "test_c08_sector_icon_char_registration",
+        "test_all_c08_sector_icon_char_input_evidence_is_exact",
+        "test_sector_icon_char_state",
+        "test_reference_graph_and_actual_c08_sector_icon_char",
+        "test_c08_planet_add_parent_offset_registration",
+        "test_all_c08_planet_add_parent_offset_input_evidence_is_exact",
+        "test_planet_add_parent_offset_state",
+        "test_reference_graph_and_actual_c08_planet_add_parent_offset",
+        "test_c08_planet_get_world_position_registration",
+        "test_all_c08_planet_get_world_position_input_evidence_is_exact",
+        "test_planet_get_world_position_state",
+        "test_reference_graph_and_actual_c08_planet_get_world_position",
+        "test_c08_planet_intersect_registration",
+        "test_all_c08_planet_intersect_input_evidence_is_exact",
+        "test_planet_intersect_state",
+        "test_reference_graph_and_actual_c08_planet_intersect",
+        "test_c08_planet_generator_get_locked_text_registration",
+        "test_all_c08_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_locked_text",
+        "test_c08_serpulo_planet_generator_get_locked_text_registration",
+        "test_all_c08_serpulo_planet_generator_get_locked_text_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_locked_text_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_locked_text"
+      ],
+      "runtime_proof": "/root/C08SectorIconCharProof; /root/C08PlanetAddParentOffsetProof; /root/C08PlanetGetWorldPositionProof; /root/C08PlanetIntersectProof; /root/C08PlanetGeneratorGetLockedTextProof; /root/C08SerpuloPlanetGeneratorGetLockedTextProof",
+      "rule": "Source-backed Sector.iconChar()/Planet.addParentOffset(Vec3)/Planet.getWorldPosition(Vec3)/Planet.intersect(Ray, float)/PlanetGenerator.getLockedText(Sector, StringBuilder)/SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder) state from Sector.java, Planet.java, PlanetGenerator.java and SerpuloPlanetGenerator.java (N2657 bundled)."
+    },
+    "SourceMapObjectivesState.source_map_objectives_objective_marker_fetch_text_state": {
+      "status": "active",
+      "source_slice": "N2658",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ObjectiveMarker.fetchText(String)",
+      "params": [
+        {
+          "name": "text",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.text"
+        },
+        {
+          "name": "mobile",
+          "type": "boolean",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.mobile"
+        },
+        {
+          "name": "mobile_variant",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.mobile_variant"
+        },
+        {
+          "name": "base_variant",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.base_variant"
+        },
+        {
+          "name": "bundle_mobile",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.bundle_mobile"
+        },
+        {
+          "name": "bundle_base",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.bundle_base"
+        },
+        {
+          "name": "icon_codes",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.icon_codes"
+        },
+        {
+          "name": "unicode_strs",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_objective_marker_fetch_text_state_input.unicode_strs"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text"
+      ],
+      "tests": [
+        "test_c08_objective_marker_fetch_text_registration",
+        "test_all_c08_objective_marker_fetch_text_input_evidence_is_exact",
+        "test_objective_marker_fetch_text_state",
+        "test_reference_graph_and_actual_c08_objective_marker_fetch_text"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerFetchTextProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.fetchText(String) state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_objective_marker_type_name_state": {
+      "status": "active",
+      "source_slice": "N2658",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ObjectiveMarker.typeName()",
+      "params": [
+        {
+          "name": "class_simple_name",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_type_name_state_input.class_simple_name"
+        },
+        {
+          "name": "localized",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_type_name_state_input.localized"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "type_name"
+      ],
+      "tests": [
+        "test_c08_objective_marker_type_name_registration",
+        "test_all_c08_objective_marker_type_name_input_evidence_is_exact",
+        "test_objective_marker_type_name_state",
+        "test_reference_graph_and_actual_c08_objective_marker_type_name"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerTypeNameProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.typeName() state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_map_objective_dependency_finished_state": {
+      "status": "active",
+      "source_slice": "N2658",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.MapObjective.dependencyFinished()",
+      "params": [
+        {
+          "name": "dep_finished",
+          "type": "boolean",
+          "schema": "source_map_objectives_map_objective_dependency_finished_state_input.dep_finished"
+        },
+        {
+          "name": "parents_completed",
+          "type": "Array",
+          "schema": "source_map_objectives_map_objective_dependency_finished_state_input.parents_completed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "finished"
+      ],
+      "tests": [
+        "test_c08_map_objective_dependency_finished_registration",
+        "test_all_c08_map_objective_dependency_finished_input_evidence_is_exact",
+        "test_map_objective_dependency_finished_state",
+        "test_reference_graph_and_actual_c08_map_objective_dependency_finished"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveDependencyFinishedProof",
+      "rule": "Source-backed MapObjectives.MapObjective.dependencyFinished() state from MapObjectives.java."
+    },
+    "SourceSchematicState.source_schematic_find_core_state": {
+      "status": "active",
+      "source_slice": "N2658",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.findCore()",
+      "params": [
+        {
+          "name": "is_core",
+          "type": "Array",
+          "schema": "source_schematic_find_core_state_input.is_core"
+        },
+        {
+          "name": "block_names",
+          "type": "Array",
+          "schema": "source_schematic_find_core_state_input.block_names"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "core",
+        "error"
+      ],
+      "tests": [
+        "test_c08_schematic_find_core_registration",
+        "test_all_c08_schematic_find_core_input_evidence_is_exact",
+        "test_schematic_find_core_state",
+        "test_reference_graph_and_actual_c08_schematic_find_core"
+      ],
+      "runtime_proof": "/root/C08SchematicFindCoreProof",
+      "rule": "Source-backed Schematic.findCore() state from Schematic.java."
+    },
+    "SourceSchematicState.source_schematic_requirements_state": {
+      "status": "active",
+      "source_slice": "N2658",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.requirements()",
+      "params": [
+        {
+          "name": "tile_requirements",
+          "type": "Array",
+          "schema": "source_schematic_requirements_state_input.tile_requirements"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "requirements"
+      ],
+      "tests": [
+        "test_c08_schematic_requirements_registration",
+        "test_all_c08_schematic_requirements_input_evidence_is_exact",
+        "test_schematic_requirements_state",
+        "test_reference_graph_and_actual_c08_schematic_requirements"
+      ],
+      "runtime_proof": "/root/C08SchematicRequirementsProof",
+      "rule": "Source-backed Schematic.requirements() state from Schematic.java."
+    },
+    "SourceSchematicState.source_schematics_map_config_state": {
+      "status": "active",
+      "source_slice": "N2658",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.mapConfig(Block, int, int)",
+      "params": [
+        {
+          "name": "block_kind",
+          "type": "String",
+          "schema": "source_schematics_map_config_state_input.block_kind"
+        },
+        {
+          "name": "value",
+          "type": "int",
+          "schema": "source_schematics_map_config_state_input.value"
+        },
+        {
+          "name": "position",
+          "type": "int",
+          "schema": "source_schematics_map_config_state_input.position"
+        },
+        {
+          "name": "item_name",
+          "type": "String",
+          "schema": "source_schematics_map_config_state_input.item_name"
+        },
+        {
+          "name": "liquid_name",
+          "type": "String",
+          "schema": "source_schematics_map_config_state_input.liquid_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "config"
+      ],
+      "tests": [
+        "test_c08_schematics_map_config_registration",
+        "test_all_c08_schematics_map_config_input_evidence_is_exact",
+        "test_schematics_map_config_state",
+        "test_reference_graph_and_actual_c08_schematics_map_config"
+      ],
+      "runtime_proof": "/root/C08SchematicsMapConfigProof",
+      "rule": "Source-backed Schematics.mapConfig(Block, int, int) state from Schematics.java."
+    },
+    "SourceSchematicState.source_schematics_to_plans_state": {
+      "status": "active",
+      "source_slice": "N2659",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.toPlans(Schematic, int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_schematics_to_plans_state_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_schematics_to_plans_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_schematics_to_plans_state_input.height"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_schematics_to_plans_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_schematics_to_plans_state_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "plans"
+      ],
+      "tests": [
+        "test_c08_schematics_to_plans_registration",
+        "test_all_c08_schematics_to_plans_input_evidence_is_exact",
+        "test_schematics_to_plans_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansProof",
+      "rule": "Source-backed Schematics.toPlans(Schematic, int, int) state from Schematics.java."
+    },
+    "SourceSchematicState.source_schematics_to_plans_check_hidden_state": {
+      "status": "active",
+      "source_slice": "N2659",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.toPlans(Schematic, int, int, boolean)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_schematics_to_plans_check_hidden_state_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_schematics_to_plans_check_hidden_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_schematics_to_plans_check_hidden_state_input.height"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_schematics_to_plans_check_hidden_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_schematics_to_plans_check_hidden_state_input.y"
+        },
+        {
+          "name": "check_hidden",
+          "type": "bool",
+          "schema": "source_schematics_to_plans_check_hidden_state_input.check_hidden"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "plans"
+      ],
+      "tests": [
+        "test_c08_schematics_to_plans_check_hidden_registration",
+        "test_all_c08_schematics_to_plans_check_hidden_input_evidence_is_exact",
+        "test_schematics_to_plans_check_hidden_state",
+        "test_reference_graph_and_actual_c08_schematics_to_plans_check_hidden"
+      ],
+      "runtime_proof": "/root/C08SchematicsToPlansCheckHiddenProof",
+      "rule": "Source-backed Schematics.toPlans(Schematic, int, int, boolean) state from Schematics.java."
+    },
+    "SourceModsState.source_mod_meta_cleanup_state": {
+      "status": "active",
+      "source_slice": "N2659",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "ModMeta.cleanup()",
+      "params": [
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_mod_meta_cleanup_state_input.name"
+        },
+        {
+          "name": "display_name",
+          "type": "Variant",
+          "schema": "source_mod_meta_cleanup_state_input.display_name"
+        },
+        {
+          "name": "version",
+          "type": "Variant",
+          "schema": "source_mod_meta_cleanup_state_input.version"
+        },
+        {
+          "name": "author",
+          "type": "Variant",
+          "schema": "source_mod_meta_cleanup_state_input.author"
+        },
+        {
+          "name": "description",
+          "type": "Variant",
+          "schema": "source_mod_meta_cleanup_state_input.description"
+        },
+        {
+          "name": "subtitle",
+          "type": "Variant",
+          "schema": "source_mod_meta_cleanup_state_input.subtitle"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "name",
+        "display_name",
+        "version",
+        "author",
+        "description",
+        "subtitle",
+        "internal_name"
+      ],
+      "tests": [
+        "test_c08_mod_meta_cleanup_registration",
+        "test_all_c08_mod_meta_cleanup_input_evidence_is_exact",
+        "test_mod_meta_cleanup_state",
+        "test_reference_graph_and_actual_c08_mod_meta_cleanup"
+      ],
+      "runtime_proof": "/root/C08ModMetaCleanupProof",
+      "rule": "Source-backed ModMeta.cleanup() state from Mods.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_copy_array_state": {
+      "status": "active",
+      "source_slice": "N2659",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.copyArray(Object)",
+      "params": [
+        {
+          "name": "kind",
+          "type": "String",
+          "schema": "source_data_patcher_copy_array_state_input.kind"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_data_patcher_copy_array_state_input.values"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "array"
+      ],
+      "tests": [
+        "test_c08_data_patcher_copy_array_registration",
+        "test_all_c08_data_patcher_copy_array_input_evidence_is_exact",
+        "test_data_patcher_copy_array_state",
+        "test_reference_graph_and_actual_c08_data_patcher_copy_array"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCopyArrayProof",
+      "rule": "Source-backed DataPatcher.copyArray(Object) state from DataPatcher.java."
+    },
+    "SourceModsState.source_mods_get_incompatibility_state": {
+      "status": "active",
+      "source_slice": "N2659",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.getIncompatibility(Seq)",
+      "params": [
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_get_incompatibility_state_input.mods"
+        },
+        {
+          "name": "out",
+          "type": "Array",
+          "schema": "source_mods_get_incompatibility_state_input.out"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "incompatible"
+      ],
+      "tests": [
+        "test_c08_mods_get_incompatibility_registration",
+        "test_all_c08_mods_get_incompatibility_input_evidence_is_exact",
+        "test_mods_get_incompatibility_state",
+        "test_reference_graph_and_actual_c08_mods_get_incompatibility"
+      ],
+      "runtime_proof": "/root/C08ModsGetIncompatibilityProof",
+      "rule": "Source-backed Mods.getIncompatibility(Seq) state from Mods.java."
+    },
+    "SourceAdministrationState.source_administration_get_admins_state": {
+      "status": "active",
+      "source_slice": "N2660",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.getAdmins()",
+      "params": [
+        {
+          "name": "player_infos",
+          "type": "Array",
+          "schema": "source_administration_get_admins_state_input.player_infos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "admins"
+      ],
+      "tests": [
+        "test_c08_administration_get_admins_registration",
+        "test_all_c08_administration_get_admins_input_evidence_is_exact",
+        "test_administration_get_admins_state",
+        "test_reference_graph_and_actual_c08_administration_get_admins"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetAdminsProof",
+      "rule": "Source-backed Administration.getAdmins() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_get_banned_state": {
+      "status": "active",
+      "source_slice": "N2660",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.getBanned()",
+      "params": [
+        {
+          "name": "player_infos",
+          "type": "Array",
+          "schema": "source_administration_get_banned_state_input.player_infos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "banned"
+      ],
+      "tests": [
+        "test_c08_administration_get_banned_registration",
+        "test_all_c08_administration_get_banned_input_evidence_is_exact",
+        "test_administration_get_banned_state",
+        "test_reference_graph_and_actual_c08_administration_get_banned"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetBannedProof",
+      "rule": "Source-backed Administration.getBanned() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_find_by_name_state": {
+      "status": "active",
+      "source_slice": "N2660",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.findByName(String)",
+      "params": [
+        {
+          "name": "player_infos",
+          "type": "Array",
+          "schema": "source_administration_find_by_name_state_input.player_infos"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_administration_find_by_name_state_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "found"
+      ],
+      "tests": [
+        "test_c08_administration_find_by_name_registration",
+        "test_all_c08_administration_find_by_name_input_evidence_is_exact",
+        "test_administration_find_by_name_state",
+        "test_reference_graph_and_actual_c08_administration_find_by_name"
+      ],
+      "runtime_proof": "/root/C08AdministrationFindByNameProof",
+      "rule": "Source-backed Administration.findByName(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_search_names_state": {
+      "status": "active",
+      "source_slice": "N2660",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.searchNames(String)",
+      "params": [
+        {
+          "name": "player_infos",
+          "type": "Array",
+          "schema": "source_administration_search_names_state_input.player_infos"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_administration_search_names_state_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "found"
+      ],
+      "tests": [
+        "test_c08_administration_search_names_registration",
+        "test_all_c08_administration_search_names_input_evidence_is_exact",
+        "test_administration_search_names_state",
+        "test_reference_graph_and_actual_c08_administration_search_names"
+      ],
+      "runtime_proof": "/root/C08AdministrationSearchNamesProof",
+      "rule": "Source-backed Administration.searchNames(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_find_by_ips_state": {
+      "status": "active",
+      "source_slice": "N2660",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.findByIPs(String)",
+      "params": [
+        {
+          "name": "player_infos",
+          "type": "Array",
+          "schema": "source_administration_find_by_ips_state_input.player_infos"
+        },
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_administration_find_by_ips_state_input.ip"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "found"
+      ],
+      "tests": [
+        "test_c08_administration_find_by_ips_registration",
+        "test_all_c08_administration_find_by_ips_input_evidence_is_exact",
+        "test_administration_find_by_ips_state",
+        "test_reference_graph_and_actual_c08_administration_find_by_ips"
+      ],
+      "runtime_proof": "/root/C08AdministrationFindByIPsProof",
+      "rule": "Source-backed Administration.findByIPs(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_find_by_ip_state": {
+      "status": "active",
+      "source_slice": "N2660",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.findByIP(String)",
+      "params": [
+        {
+          "name": "player_infos",
+          "type": "Array",
+          "schema": "source_administration_find_by_ip_state_input.player_infos"
+        },
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_administration_find_by_ip_state_input.ip"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "player_info"
+      ],
+      "tests": [
+        "test_c08_administration_find_by_ip_registration",
+        "test_all_c08_administration_find_by_ip_input_evidence_is_exact",
+        "test_administration_find_by_ip_state",
+        "test_reference_graph_and_actual_c08_administration_find_by_ip"
+      ],
+      "runtime_proof": "/root/C08AdministrationFindByIPProof",
+      "rule": "Source-backed Administration.findByIP(String) state from Administration.java."
     }
   },
   "policy": {
