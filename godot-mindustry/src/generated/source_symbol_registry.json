@@ -233882,6 +233882,822 @@
         "test_reference_graph_and_actual_c08_unit_type_set_engines_mirror"
       ],
       "runtime_proof": "/root/C08UnitTypeSetEnginesMirrorProof"
+    },
+    "source_sector_preset_initialize_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_input.name",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "    public void initialize(Planet planet, int sector){",
+      "rule": "The preset name, the data remap key.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_input.file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_input.file_name",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "        initialize(planet, sector, false);",
+      "rule": "The fileName field, null when unset.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_input.generator_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_input.generator_present",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "        initialize(planet, sector, false);",
+      "rule": "Whether generator is already set.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_input.planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_input.planet",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "    public void initialize(Planet planet, int sector){",
+      "rule": "The planet descriptor.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_input.sector",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "    public void initialize(Planet planet, int sector){",
+      "rule": "The sector index argument.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_input.data_presets": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_input.data_presets",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "        initialize(planet, sector, false);",
+      "rule": "The precomputed planet data presets map, or null.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_input.sectors_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_input.sectors_size",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "        initialize(planet, sector, false);",
+      "rule": "The planet sector count.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_result.planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_result.planet",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "        initialize(planet, sector, false);",
+      "rule": "The planet descriptor stored on the preset.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_result.generator_created": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_result.generator_created",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "        initialize(planet, sector, false);",
+      "rule": "Whether a FileMapGenerator was created.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_result.generator_file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_result.generator_file_name",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "        initialize(planet, sector, false);",
+      "rule": "The generator file name when created, else null.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_result.original_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_result.original_position",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "        initialize(planet, sector, false);",
+      "rule": "The sector argument before any remap.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_result.sector_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_result.sector_index",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "        initialize(planet, sector, false);",
+      "rule": "The resolved sector index after remap and modulo.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_result.assigned_sector_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_result.assigned_sector_index",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "        initialize(planet, sector, false);",
+      "rule": "The index of the assigned sector object.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_result.preset_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_result.preset_called",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "        initialize(planet, sector, false);",
+      "rule": "Whether planet.preset was called.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_result.preset_sector_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_result.preset_sector_index",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "        initialize(planet, sector, false);",
+      "rule": "The preset call index, or null.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_result.warn_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state",
+      "godot_symbol": "source_sector_preset_initialize_result.warn_message",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int)",
+      "java_expr": "        initialize(planet, sector, false);",
+      "rule": "The unassigned-sector warning, or null.",
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof"
+    },
+    "source_sector_preset_initialize_override_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_input.name",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "            this.generator = new FileMapGenerator(fileName == null ? this.name : fileName, this);",
+      "rule": "The preset name, generator fallback and remap key.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_input.file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_input.file_name",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "            this.generator = new FileMapGenerator(fileName == null ? this.name : fileName, this);",
+      "rule": "The fileName field, null when unset.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_input.generator_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_input.generator_present",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "        if(generator == null){",
+      "rule": "Whether generator is already set.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_input.planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_input.planet",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "        this.planet = planet;",
+      "rule": "The planet descriptor.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_input.sector",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "    public void initialize(Planet planet, int sector, boolean override){",
+      "rule": "The sector index argument.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_input.override": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_input.override",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "        if(!override){",
+      "rule": "Whether the data remap is skipped.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_input.data_presets": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_input.data_presets",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "                sector = data.presets.get(name, sector);",
+      "rule": "The precomputed planet data presets map, or null.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_input.sectors_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_input.sectors_size",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "        sector %= planet.sectors.size;",
+      "rule": "The planet sector count.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_result.planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_result.planet",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "        this.planet = planet;",
+      "rule": "The planet descriptor stored on the preset.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_result.generator_created": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_result.generator_created",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "        if(generator == null){",
+      "rule": "Whether a FileMapGenerator was created.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_result.generator_file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_result.generator_file_name",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "            this.generator = new FileMapGenerator(fileName == null ? this.name : fileName, this);",
+      "rule": "The generator file name when created, else null.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_result.original_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_result.original_position",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "        this.originalPosition = sector;",
+      "rule": "The sector argument before any remap.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_result.sector_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_result.sector_index",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "        sector %= planet.sectors.size;",
+      "rule": "The resolved sector index after remap and Java modulo.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_result.assigned_sector_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_result.assigned_sector_index",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "        this.sector = planet.sectors.get(sector == -1 ? 0 : sector);",
+      "rule": "The index of the assigned sector object, 0 when unresolved.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_result.preset_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_result.preset_called",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "        if(sector != -1){",
+      "rule": "Whether planet.preset was called.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_result.preset_sector_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_result.preset_sector_index",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "            planet.preset(sector, this);",
+      "rule": "The preset call index, or null.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_initialize_override_result.warn_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state",
+      "godot_symbol": "source_sector_preset_initialize_override_result.warn_message",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.initialize(Planet, int, boolean)",
+      "java_expr": "            Log.warn(\"Preset '@' doesn't have a sector assigned.\", name);",
+      "rule": "The unassigned-sector warning, or null.",
+      "tests": [
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeOverrideProof"
+    },
+    "source_sector_preset_remove_content_input.sector_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_remove_content_state",
+      "godot_symbol": "source_sector_preset_remove_content_input.sector_present",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.removeContent()",
+      "java_expr": "        if(sector != null && sector.preset == this){",
+      "rule": "Whether the sector field is set.",
+      "tests": [
+        "test_c08_sector_preset_remove_content_registration",
+        "test_all_c08_sector_preset_remove_content_input_evidence_is_exact",
+        "test_sector_preset_remove_content_state",
+        "test_reference_graph_and_actual_c08_sector_preset_remove_content"
+      ],
+      "runtime_proof": "/root/C08SectorPresetRemoveContentProof"
+    },
+    "source_sector_preset_remove_content_input.sector_preset_is_self": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_remove_content_state",
+      "godot_symbol": "source_sector_preset_remove_content_input.sector_preset_is_self",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.removeContent()",
+      "java_expr": "        if(sector != null && sector.preset == this){",
+      "rule": "Whether sector.preset is this preset.",
+      "tests": [
+        "test_c08_sector_preset_remove_content_registration",
+        "test_all_c08_sector_preset_remove_content_input_evidence_is_exact",
+        "test_sector_preset_remove_content_state",
+        "test_reference_graph_and_actual_c08_sector_preset_remove_content"
+      ],
+      "runtime_proof": "/root/C08SectorPresetRemoveContentProof"
+    },
+    "source_sector_preset_remove_content_result.sector_preset_cleared": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_remove_content_state",
+      "godot_symbol": "source_sector_preset_remove_content_result.sector_preset_cleared",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.removeContent()",
+      "java_expr": "            sector.preset = null;",
+      "rule": "Whether the sector preset slot was cleared.",
+      "tests": [
+        "test_c08_sector_preset_remove_content_registration",
+        "test_all_c08_sector_preset_remove_content_input_evidence_is_exact",
+        "test_sector_preset_remove_content_state",
+        "test_reference_graph_and_actual_c08_sector_preset_remove_content"
+      ],
+      "runtime_proof": "/root/C08SectorPresetRemoveContentProof"
+    },
+    "source_sector_preset_init_input.shield_sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_init_state",
+      "godot_symbol": "source_sector_preset_init_input.shield_sectors",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.init()",
+      "java_expr": "        for(var other : shieldSectors){",
+      "rule": "The shield sector names in order.",
+      "tests": [
+        "test_c08_sector_preset_init_registration",
+        "test_all_c08_sector_preset_init_input_evidence_is_exact",
+        "test_sector_preset_init_state",
+        "test_reference_graph_and_actual_c08_sector_preset_init"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitProof"
+    },
+    "source_sector_preset_init_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_init_state",
+      "godot_symbol": "source_sector_preset_init_input.sector",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.init()",
+      "java_expr": "            other.shieldTarget = sector;",
+      "rule": "The sector descriptor assigned as shield target.",
+      "tests": [
+        "test_c08_sector_preset_init_registration",
+        "test_all_c08_sector_preset_init_input_evidence_is_exact",
+        "test_sector_preset_init_state",
+        "test_reference_graph_and_actual_c08_sector_preset_init"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitProof"
+    },
+    "source_sector_preset_init_result.shield_targets": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_init_state",
+      "godot_symbol": "source_sector_preset_init_result.shield_targets",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.init()",
+      "java_expr": "            other.shieldTarget = sector;",
+      "rule": "Ordered [shield sector, sector] assignment entries.",
+      "tests": [
+        "test_c08_sector_preset_init_registration",
+        "test_all_c08_sector_preset_init_input_evidence_is_exact",
+        "test_sector_preset_init_state",
+        "test_reference_graph_and_actual_c08_sector_preset_init"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitProof"
+    },
+    "source_liquid_init_input.gas": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_init_state",
+      "godot_symbol": "source_liquid_init_input.gas",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.init()",
+      "java_expr": "        if(gas){",
+      "rule": "Whether the liquid is a gas.",
+      "tests": [
+        "test_c08_liquid_init_registration",
+        "test_all_c08_liquid_init_input_evidence_is_exact",
+        "test_liquid_init_state",
+        "test_reference_graph_and_actual_c08_liquid_init"
+      ],
+      "runtime_proof": "/root/C08LiquidInitProof"
+    },
+    "source_liquid_init_input.boil_point": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_init_state",
+      "godot_symbol": "source_liquid_init_input.boil_point",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.init()",
+      "java_expr": "            boilPoint = -1;",
+      "rule": "The boilPoint field before init.",
+      "tests": [
+        "test_c08_liquid_init_registration",
+        "test_all_c08_liquid_init_input_evidence_is_exact",
+        "test_liquid_init_state",
+        "test_reference_graph_and_actual_c08_liquid_init"
+      ],
+      "runtime_proof": "/root/C08LiquidInitProof"
+    },
+    "source_liquid_init_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_init_state",
+      "godot_symbol": "source_liquid_init_input.color",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.init()",
+      "java_expr": "            color = color.cpy();",
+      "rule": "The liquid color before init.",
+      "tests": [
+        "test_c08_liquid_init_registration",
+        "test_all_c08_liquid_init_input_evidence_is_exact",
+        "test_liquid_init_state",
+        "test_reference_graph_and_actual_c08_liquid_init"
+      ],
+      "runtime_proof": "/root/C08LiquidInitProof"
+    },
+    "source_liquid_init_input.gas_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_init_state",
+      "godot_symbol": "source_liquid_init_input.gas_color",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.init()",
+      "java_expr": "            gasColor = color;",
+      "rule": "The gasColor field before init.",
+      "tests": [
+        "test_c08_liquid_init_registration",
+        "test_all_c08_liquid_init_input_evidence_is_exact",
+        "test_liquid_init_state",
+        "test_reference_graph_and_actual_c08_liquid_init"
+      ],
+      "runtime_proof": "/root/C08LiquidInitProof"
+    },
+    "source_liquid_init_input.bar_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_init_state",
+      "godot_symbol": "source_liquid_init_input.bar_color",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.init()",
+      "java_expr": "            if(barColor == null){",
+      "rule": "The barColor field, null when unset.",
+      "tests": [
+        "test_c08_liquid_init_registration",
+        "test_all_c08_liquid_init_input_evidence_is_exact",
+        "test_liquid_init_state",
+        "test_reference_graph_and_actual_c08_liquid_init"
+      ],
+      "runtime_proof": "/root/C08LiquidInitProof"
+    },
+    "source_liquid_init_result.boil_point": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_init_state",
+      "godot_symbol": "source_liquid_init_result.boil_point",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.init()",
+      "java_expr": "            boilPoint = -1;",
+      "rule": "Minus one for gases, unchanged otherwise.",
+      "tests": [
+        "test_c08_liquid_init_registration",
+        "test_all_c08_liquid_init_input_evidence_is_exact",
+        "test_liquid_init_state",
+        "test_reference_graph_and_actual_c08_liquid_init"
+      ],
+      "runtime_proof": "/root/C08LiquidInitProof"
+    },
+    "source_liquid_init_result.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_init_state",
+      "godot_symbol": "source_liquid_init_result.color",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.init()",
+      "java_expr": "            color.a = 0.6f;",
+      "rule": "The copied alpha-0.6 color for gases, unchanged otherwise.",
+      "tests": [
+        "test_c08_liquid_init_registration",
+        "test_all_c08_liquid_init_input_evidence_is_exact",
+        "test_liquid_init_state",
+        "test_reference_graph_and_actual_c08_liquid_init"
+      ],
+      "runtime_proof": "/root/C08LiquidInitProof"
+    },
+    "source_liquid_init_result.gas_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_init_state",
+      "godot_symbol": "source_liquid_init_result.gas_color",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.init()",
+      "java_expr": "            gasColor = color;",
+      "rule": "The color itself for gases, unchanged otherwise.",
+      "tests": [
+        "test_c08_liquid_init_registration",
+        "test_all_c08_liquid_init_input_evidence_is_exact",
+        "test_liquid_init_state",
+        "test_reference_graph_and_actual_c08_liquid_init"
+      ],
+      "runtime_proof": "/root/C08LiquidInitProof"
+    },
+    "source_liquid_init_result.bar_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_init_state",
+      "godot_symbol": "source_liquid_init_result.bar_color",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.init()",
+      "java_expr": "                barColor = color.cpy().a(1f);",
+      "rule": "Alpha-1 copy when gas and unset, else as given.",
+      "tests": [
+        "test_c08_liquid_init_registration",
+        "test_all_c08_liquid_init_input_evidence_is_exact",
+        "test_liquid_init_state",
+        "test_reference_graph_and_actual_c08_liquid_init"
+      ],
+      "runtime_proof": "/root/C08LiquidInitProof"
+    },
+    "source_liquid_init_result.gas_color_is_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_init_state",
+      "godot_symbol": "source_liquid_init_result.gas_color_is_color",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.init()",
+      "java_expr": "            gasColor = color;",
+      "rule": "Whether gasColor is the same object as color.",
+      "tests": [
+        "test_c08_liquid_init_registration",
+        "test_all_c08_liquid_init_input_evidence_is_exact",
+        "test_liquid_init_state",
+        "test_reference_graph_and_actual_c08_liquid_init"
+      ],
+      "runtime_proof": "/root/C08LiquidInitProof"
+    },
+    "source_status_effect_init_input.initblock_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_init_state",
+      "godot_symbol": "source_status_effect_init_input.initblock_present",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.init()",
+      "java_expr": "        if(initblock != null){",
+      "rule": "Whether initblock is set.",
+      "tests": [
+        "test_c08_status_effect_init_registration",
+        "test_all_c08_status_effect_init_input_evidence_is_exact",
+        "test_status_effect_init_state",
+        "test_reference_graph_and_actual_c08_status_effect_init"
+      ],
+      "runtime_proof": "/root/C08StatusEffectInitProof"
+    },
+    "source_status_effect_init_result.initblock_ran": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_init_state",
+      "godot_symbol": "source_status_effect_init_result.initblock_ran",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.init()",
+      "java_expr": "            initblock.run();",
+      "rule": "Whether the init block ran.",
+      "tests": [
+        "test_c08_status_effect_init_registration",
+        "test_all_c08_status_effect_init_input_evidence_is_exact",
+        "test_status_effect_init_state",
+        "test_reference_graph_and_actual_c08_status_effect_init"
+      ],
+      "runtime_proof": "/root/C08StatusEffectInitProof"
     }
   },
   "version": 1

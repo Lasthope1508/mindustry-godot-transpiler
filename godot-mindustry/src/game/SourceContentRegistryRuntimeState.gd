@@ -3170,6 +3170,107 @@ static func source_unlockable_content_post_init_state(database_category: Variant
 static func source_unlockable_content_after_patch_state(stats_intialized: bool) -> Dictionary:
 	return {"stats_intialized": false, "stats": []}
 
+# SectorPreset.initialize(Planet, int) (N2688,
+# SectorPreset.java:70-72): delegates to the
+# three-arg initialize with override false. The frame
+# carries the preset fields, the planet descriptor,
+# the sector index, the precomputed data presets
+# map-or-null and the planet sector count. First of
+# the six N2688 bundled methods.
+# TRAP (delegation): override is always false here,
+# so the data remap always applies when data exists.
+static func source_sector_preset_initialize_state(name: String, file_name: Variant, generator_present: bool, planet: Variant, sector: int, data_presets: Variant, sectors_size: int) -> Dictionary:
+	return source_sector_preset_initialize_override_state(name, file_name, generator_present, planet, sector, false, data_presets, sectors_size)
+
+# SectorPreset.initialize(Planet, int, boolean)
+# (N2688, SectorPreset.java:74-95): stores the
+# planet, creates the generator when missing, keeps
+# the original position, remaps the sector from
+# planet data unless override, wraps it with the
+# Java modulo and registers the preset. The frame
+# carries the preset fields, the planet descriptor,
+# the sector index, the override flag, the
+# precomputed data presets map-or-null (the
+# planet.getData result only) and the sector count.
+# Second of the six N2688 bundled methods.
+# TRAP (Java modulo): the remainder keeps the
+# dividend sign, so -1 stays -1; the assigned
+# sector is then index 0 but the preset call is
+# skipped and the warning fires instead. TRAP
+# (original position): stored before the remap.
+static func source_sector_preset_initialize_override_state(name: String, file_name: Variant, generator_present: bool, planet: Variant, sector: int, override: bool, data_presets: Variant, sectors_size: int) -> Dictionary:
+	var generator_created: bool = not generator_present
+	var generator_file_name: Variant = null
+	if generator_created:
+		generator_file_name = name if file_name == null else file_name
+	var resolved: int = sector
+	if not override and data_presets != null:
+		resolved = int(data_presets.get(name, sector))
+	var remainder: int = absi(resolved) % sectors_size
+	if resolved < 0:
+		remainder = -remainder
+	resolved = remainder
+	var preset_called: bool = resolved != -1
+	return {"planet": planet, "generator_created": generator_created, "generator_file_name": generator_file_name, "original_position": sector, "sector_index": resolved, "assigned_sector_index": 0 if resolved == -1 else resolved, "preset_called": preset_called, "preset_sector_index": resolved if preset_called else null, "warn_message": null if preset_called else "Preset '" + name + "' doesn't have a sector assigned."}
+
+# SectorPreset.removeContent() (N2688,
+# SectorPreset.java:98-103): clears the sector
+# preset slot when it points at this preset. The
+# frame carries sector presence and the identity
+# check; the super leg is the empty
+# Content.removeContent, not ported. Third of the
+# six N2688 bundled methods.
+# TRAP (identity): another preset in the slot, or
+# no sector at all, leaves the slot untouched.
+static func source_sector_preset_remove_content_state(sector_present: bool, sector_preset_is_self: bool) -> Dictionary:
+	return {"sector_preset_cleared": sector_present and sector_preset_is_self}
+
+# SectorPreset.init() (N2688, SectorPreset.java:
+# 106-114): every shield sector gets this sector as
+# its shield target. The frame carries the shield
+# sector names and the sector descriptor; the super
+# leg is the empty Content.init, not ported.
+# Fourth of the six N2688 bundled methods.
+# TRAP (order): assignments keep list order,
+# duplicates included; a null sector is assigned
+# as-is.
+static func source_sector_preset_init_state(shield_sectors: Array, sector: Variant) -> Dictionary:
+	var shield_targets: Array = []
+	for other in shield_sectors:
+		shield_targets.append([other, sector])
+	return {"shield_targets": shield_targets}
+
+# Liquid.init() (N2688, Liquid.java:83-98): gases
+# always boil, get a copied transparent color that
+# doubles as the gas color, and a default bar
+# color. The frame carries the gas flag, boil
+# point and the three colors; the super leg is the
+# empty Content.init, not ported. Fifth of the six
+# N2688 bundled methods.
+# TRAP (gas identity): gasColor becomes the very
+# color object, flagged in the envelope; barColor
+# defaults only when unset. Non-gases pass through.
+static func source_liquid_init_state(gas: bool, boil_point: float, color: Color, gas_color: Color, bar_color: Variant) -> Dictionary:
+	if not gas:
+		return {"boil_point": boil_point, "color": color, "gas_color": gas_color, "bar_color": bar_color, "gas_color_is_color": false}
+	var new_color: Color = color
+	new_color.a = 0.6
+	var new_bar_color: Variant = bar_color
+	if bar_color == null:
+		new_bar_color = Color(new_color, 1.0)
+	return {"boil_point": -1.0, "color": new_color, "gas_color": new_color, "bar_color": new_bar_color, "gas_color_is_color": true}
+
+# StatusEffect.init() (N2688, StatusEffect.java:
+# 81-86): runs the init block when one is set. The
+# frame carries block presence (the default is a
+# no-op runnable); the super leg is the empty
+# Content.init, not ported. Sixth of the six N2688
+# bundled methods.
+# TRAP (null block): a null block is skipped
+# silently; the default no-op still counts as run.
+static func source_status_effect_init_state(initblock_present: bool) -> Dictionary:
+	return {"initblock_ran": initblock_present}
+
 # MapLocales.copy() (N2656, MapLocales.java:35-44):
 #     public MapLocales copy(){
 #         MapLocales out = new MapLocales();

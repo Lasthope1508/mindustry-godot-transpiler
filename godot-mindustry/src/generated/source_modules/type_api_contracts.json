@@ -5582,6 +5582,188 @@
       "rule": "Source-backed SectorPreset.getContentType() state from SectorPreset.java.; Source-backed ErrorContent.getContentType() state from ErrorContent.java.; Source-backed Planet.getContentType() state from Planet.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_sector_preset_initialize_state; SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state; SourceContentRegistryRuntimeState.source_sector_preset_remove_content_state; SourceContentRegistryRuntimeState.source_sector_preset_init_state; SourceContentRegistryRuntimeState.source_liquid_init_state; SourceContentRegistryRuntimeState.source_status_effect_init_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_preset_initialize_state; SourceContentRegistryRuntimeState.source_sector_preset_initialize_override_state; SourceContentRegistryRuntimeState.source_sector_preset_remove_content_state; SourceContentRegistryRuntimeState.source_sector_preset_init_state; SourceContentRegistryRuntimeState.source_liquid_init_state; SourceContentRegistryRuntimeState.source_status_effect_init_state",
+      "status": "active",
+      "source_slice": "N2688",
+      "java_source": "core/src/mindustry/type/SectorPreset.java; core/src/mindustry/type/SectorPreset.java; core/src/mindustry/type/SectorPreset.java; core/src/mindustry/type/SectorPreset.java; core/src/mindustry/type/Liquid.java; core/src/mindustry/type/StatusEffect.java",
+      "source_method": "SectorPreset.initialize(Planet, int); SectorPreset.initialize(Planet, int, boolean); SectorPreset.removeContent(); SectorPreset.init(); Liquid.init(); StatusEffect.init()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_sector_preset_initialize_input.name"
+        },
+        {
+          "name": "file_name",
+          "type": "Variant",
+          "schema": "source_sector_preset_initialize_input.file_name"
+        },
+        {
+          "name": "generator_present",
+          "type": "bool",
+          "schema": "source_sector_preset_initialize_input.generator_present"
+        },
+        {
+          "name": "planet",
+          "type": "Variant",
+          "schema": "source_sector_preset_initialize_input.planet"
+        },
+        {
+          "name": "sector",
+          "type": "int",
+          "schema": "source_sector_preset_initialize_input.sector"
+        },
+        {
+          "name": "data_presets",
+          "type": "Variant",
+          "schema": "source_sector_preset_initialize_input.data_presets"
+        },
+        {
+          "name": "sectors_size",
+          "type": "int",
+          "schema": "source_sector_preset_initialize_input.sectors_size"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_sector_preset_initialize_override_input.name"
+        },
+        {
+          "name": "file_name",
+          "type": "Variant",
+          "schema": "source_sector_preset_initialize_override_input.file_name"
+        },
+        {
+          "name": "generator_present",
+          "type": "bool",
+          "schema": "source_sector_preset_initialize_override_input.generator_present"
+        },
+        {
+          "name": "planet",
+          "type": "Variant",
+          "schema": "source_sector_preset_initialize_override_input.planet"
+        },
+        {
+          "name": "sector",
+          "type": "int",
+          "schema": "source_sector_preset_initialize_override_input.sector"
+        },
+        {
+          "name": "override",
+          "type": "bool",
+          "schema": "source_sector_preset_initialize_override_input.override"
+        },
+        {
+          "name": "data_presets",
+          "type": "Variant",
+          "schema": "source_sector_preset_initialize_override_input.data_presets"
+        },
+        {
+          "name": "sectors_size",
+          "type": "int",
+          "schema": "source_sector_preset_initialize_override_input.sectors_size"
+        },
+        {
+          "name": "sector_present",
+          "type": "bool",
+          "schema": "source_sector_preset_remove_content_input.sector_present"
+        },
+        {
+          "name": "sector_preset_is_self",
+          "type": "bool",
+          "schema": "source_sector_preset_remove_content_input.sector_preset_is_self"
+        },
+        {
+          "name": "shield_sectors",
+          "type": "Array",
+          "schema": "source_sector_preset_init_input.shield_sectors"
+        },
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_sector_preset_init_input.sector"
+        },
+        {
+          "name": "gas",
+          "type": "bool",
+          "schema": "source_liquid_init_input.gas"
+        },
+        {
+          "name": "boil_point",
+          "type": "float",
+          "schema": "source_liquid_init_input.boil_point"
+        },
+        {
+          "name": "color",
+          "type": "Color",
+          "schema": "source_liquid_init_input.color"
+        },
+        {
+          "name": "gas_color",
+          "type": "Color",
+          "schema": "source_liquid_init_input.gas_color"
+        },
+        {
+          "name": "bar_color",
+          "type": "Variant",
+          "schema": "source_liquid_init_input.bar_color"
+        },
+        {
+          "name": "initblock_present",
+          "type": "bool",
+          "schema": "source_status_effect_init_input.initblock_present"
+        }
+      ],
+      "return_keys": [
+        "planet",
+        "generator_created",
+        "generator_file_name",
+        "original_position",
+        "sector_index",
+        "assigned_sector_index",
+        "preset_called",
+        "preset_sector_index",
+        "warn_message",
+        "sector_preset_cleared",
+        "shield_targets",
+        "boil_point",
+        "color",
+        "gas_color",
+        "bar_color",
+        "gas_color_is_color",
+        "initblock_ran"
+      ],
+      "tests": [
+        "test_c08_sector_preset_initialize_registration",
+        "test_all_c08_sector_preset_initialize_input_evidence_is_exact",
+        "test_sector_preset_initialize_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize",
+        "test_c08_sector_preset_initialize_override_registration",
+        "test_all_c08_sector_preset_initialize_override_input_evidence_is_exact",
+        "test_sector_preset_initialize_override_state",
+        "test_reference_graph_and_actual_c08_sector_preset_initialize_override",
+        "test_c08_sector_preset_remove_content_registration",
+        "test_all_c08_sector_preset_remove_content_input_evidence_is_exact",
+        "test_sector_preset_remove_content_state",
+        "test_reference_graph_and_actual_c08_sector_preset_remove_content",
+        "test_c08_sector_preset_init_registration",
+        "test_all_c08_sector_preset_init_input_evidence_is_exact",
+        "test_sector_preset_init_state",
+        "test_reference_graph_and_actual_c08_sector_preset_init",
+        "test_c08_liquid_init_registration",
+        "test_all_c08_liquid_init_input_evidence_is_exact",
+        "test_liquid_init_state",
+        "test_reference_graph_and_actual_c08_liquid_init",
+        "test_c08_status_effect_init_registration",
+        "test_all_c08_status_effect_init_input_evidence_is_exact",
+        "test_status_effect_init_state",
+        "test_reference_graph_and_actual_c08_status_effect_init"
+      ],
+      "runtime_proof": "/root/C08SectorPresetInitializeProof; /root/C08SectorPresetInitializeOverrideProof; /root/C08SectorPresetRemoveContentProof; /root/C08SectorPresetInitProof; /root/C08LiquidInitProof; /root/C08StatusEffectInitProof",
+      "rule": "Source-backed bundled SectorPreset initialize/init + Liquid/StatusEffect init state (N2688).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_sector_remove_items_state; SourceContentRegistryRuntimeState.source_sector_remove_item_state; SourceContentRegistryRuntimeState.source_sector_add_items_state; SourceContentRegistryRuntimeState.source_item_seq_clear_state; SourceContentRegistryRuntimeState.source_liquid_react_state; SourceContentRegistryRuntimeState.source_cell_liquid_react_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_remove_items_state; SourceContentRegistryRuntimeState.source_sector_remove_item_state; SourceContentRegistryRuntimeState.source_sector_add_items_state; SourceContentRegistryRuntimeState.source_item_seq_clear_state; SourceContentRegistryRuntimeState.source_liquid_react_state; SourceContentRegistryRuntimeState.source_cell_liquid_react_state",
       "status": "active",
