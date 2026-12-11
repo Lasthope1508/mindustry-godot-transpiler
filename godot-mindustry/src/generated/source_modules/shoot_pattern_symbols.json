@@ -104,6 +104,95 @@
         "test_port_game_exposes_source_weapon_shoot_default_pattern_dispatch_state"
       ],
       "runtime_proof": "/root/Main.source_shoot_pattern_default_events"
+    },
+    "source_bullet_handler_abstract.shoot_declaration": {
+      "canonical_symbol": "source_symbol_registry.source_bullet_handler_abstract.shoot_declaration",
+      "status": "source-backed",
+      "java_expr": "void shoot(float x, float y, float rotation, float delay, Mover move);",
+      "godot_symbol": "source_bullet_handler_abstract.shoot_declaration",
+      "godot_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float_Mover",
+      "rule": "Actual abstract source interface: default four source float arguments dispatch on the same receiver exactly once to virtual five-argument overload with null Mover. Explicit NORMAL_VOID or identical THROW completion/Throwable, retaining callback effects. Abstract declaration and inspection loading have no allocation or extra method credit. Not ShootPattern/Weapon loop closure.",
+      "tests": [
+        "test_c08_bullet_handler_default"
+      ],
+      "runtime_proof": "/root/C08BulletHandlerDefaultProof.get_proof_state"
+    },
+    "source_bullet_handler_default.generated_receiver": {
+      "canonical_symbol": "source_symbol_registry.source_bullet_handler_default.generated_receiver",
+      "status": "source-backed",
+      "java_expr": "shoot(x, y, rotation, delay, null);",
+      "godot_symbol": "source_bullet_handler_default.generated_receiver",
+      "godot_owner": "ShootPattern.BulletHandler.java_invoke_shoot__float_float_float_float",
+      "rule": "Actual abstract source interface: default four source float arguments dispatch on the same receiver exactly once to virtual five-argument overload with null Mover. Explicit NORMAL_VOID or identical THROW completion/Throwable, retaining callback effects. Abstract declaration and inspection loading have no allocation or extra method credit. Not ShootPattern/Weapon loop closure.",
+      "tests": [
+        "test_c08_bullet_handler_default"
+      ],
+      "runtime_proof": "/root/C08BulletHandlerDefaultProof.get_proof_state"
+    },
+    "source_shoot_pattern_actual.shoot2": {
+      "canonical_symbol": "source_symbol_registry.source_shoot_pattern_actual.shoot2",
+      "status": "source-backed",
+      "java_expr": "handler.shoot(0, 0, 0, firstShotDelay + shotDelay * i);",
+      "godot_symbol": "source_shoot_pattern_actual.shoot2",
+      "godot_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state"
+    },
+    "source_shoot_pattern_actual.shoot3": {
+      "canonical_symbol": "source_symbol_registry.source_shoot_pattern_actual.shoot3",
+      "status": "source-backed",
+      "java_expr": "shoot(totalShots, handler);",
+      "godot_symbol": "source_shoot_pattern_actual.shoot3",
+      "godot_owner": "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state"
+    },
+    "source_shoot_pattern_actual_receiver.firstShotDelay": {
+      "canonical_symbol": "source_symbol_registry.source_shoot_pattern_actual_receiver.firstShotDelay",
+      "status": "source-backed",
+      "java_expr": "public float firstShotDelay = 0;",
+      "godot_symbol": "source_shoot_pattern_actual_receiver.firstShotDelay",
+      "godot_owner": "ShootPattern.firstShotDelay",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state"
+    },
+    "source_shoot_pattern_actual_receiver.shotDelay": {
+      "canonical_symbol": "source_symbol_registry.source_shoot_pattern_actual_receiver.shotDelay",
+      "status": "source-backed",
+      "java_expr": "public float shotDelay = 0;",
+      "godot_symbol": "source_shoot_pattern_actual_receiver.shotDelay",
+      "godot_owner": "ShootPattern.shotDelay",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state"
+    },
+    "source_shoot_pattern_actual_receiver.shots": {
+      "canonical_symbol": "source_symbol_registry.source_shoot_pattern_actual_receiver.shots",
+      "status": "source-backed",
+      "java_expr": "public int shots = 1;",
+      "godot_symbol": "source_shoot_pattern_actual_receiver.shots",
+      "godot_owner": "ShootPattern.shots",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings.",
+      "tests": [
+        "test_c08_shoot_pattern_actual",
+        "test_generated_pattern_binding"
+      ],
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state"
     }
   }
 }

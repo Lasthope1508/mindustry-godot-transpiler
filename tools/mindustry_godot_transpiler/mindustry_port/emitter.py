@@ -57,7 +57,7 @@ def _canonicalize_generated_preload_aliases(lines: list[str]) -> list[str]:
 def _method_body_lines(java_file: dict, type_entry: dict, method: dict, method_index: int) -> list[str]:
     if _l_var_method_return(java_file, type_entry, method):
         name = method['name']
-        count = 1 if name in ('setbool', 'setnum', 'setobj', 'setconst', 'invalid') else 0
+        count = 1 if name in ('setbool', 'setnum', 'setobj', 'setconst', 'set', 'invalid') else 0
         lines = [f'\tassert(_args.size() == {count}, "LVar.{name} requires {count} source arguments")']
         base_invalid = 'load("res://src/generated/classes/mindustry/logic/LVar.gd").java_method_invalid_15'
         bodies = {
@@ -85,6 +85,20 @@ def _method_body_lines(java_file: dict, type_entry: dict, method: dict, method_i
                        '\telse:', '\t\tnumval = value', '\t\tobjval = null', '\t\tisobj = false'],
             'setobj': ['\tif constant:', '\t\treturn', '\tobjval = _args[0]', '\tisobj = true'],
             'setconst': ['\tobjval = _args[0]', '\tisobj = true'],
+            'set': ['\tassert(_args[0] == null or _args[0] is Object, "LVar.set requires nullable LVar other")',
+                    '\tvar other: Object = _args[0]',
+                    '\tif other != null:',
+                    '\t\tvar _java_other_script: Script = other.get_script()',
+                    '\t\twhile _java_other_script != null and _java_other_script != load("res://src/generated/classes/mindustry/logic/LVar.gd"):',
+                    '\t\t\t_java_other_script = _java_other_script.get_base_script()',
+                    '\t\tassert(_java_other_script != null, "LVar.set requires actual LVar ancestry")',
+                    '\tvar _java_other_completion = load("res://src/runtime/JavaReferenceOperations.gd").require_receiver(other)',
+                    '\tif _java_other_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:',
+                    '\t\treturn _java_other_completion',
+                    '\tisobj = other.isobj',
+                    '\tif isobj:', '\t\tobjval = other.objval',
+                    '\telse:', f'\t\tnumval = 0.0 if {base_invalid}([other.numval]) else other.numval',
+                    '\treturn load("res://src/runtime/JavaCompletion.gd").normal_void()'],
             'invalid': ['\tassert(typeof(_args[0]) in [TYPE_INT, TYPE_FLOAT], "LVar.invalid requires double d")',
                         '\tvar d: float = float(_args[0])', '\treturn is_nan(d) or is_inf(d)'],
         }
@@ -13578,7 +13592,7 @@ def _l_var_method_return(java_file: dict, type_entry: dict, method: dict) -> str
         return ''
     return {'obj': 'Variant', 'bool': 'bool', 'num': 'float', 'numOrNan': 'float',
             'numf': 'float', 'numfOrNan': 'float', 'numi': 'int',
-            'setbool': 'void', 'setnum': 'void', 'setobj': 'void', 'setconst': 'void',
+            'setbool': 'void', 'setnum': 'void', 'setobj': 'void', 'setconst': 'void', 'set': 'Variant',
             'invalid': 'bool'}.get(method.get('name'), '')
 
 
@@ -14172,7 +14186,163 @@ def _script_text(java_file: dict, type_entry: dict) -> str:
     lines.extend(_extra_method_stub_lines(java_file, type_entry))
     lines.append("")
     lines = _canonicalize_generated_preload_aliases(lines)
-    return "\n".join(lines)
+    text = "\n".join(lines)
+    if java_file.get('path') == 'mindustry/entities/pattern/ShootPattern.java' and type_entry.get('name') == 'ShootPattern':
+        text = _shoot_pattern_actual_text(java_file, type_entry, text)
+    if java_file.get('path') == 'mindustry/entities/pattern/ShootSpread.java' and type_entry.get('name') == 'ShootSpread':
+        text = _shoot_spread_actual_text(java_file, type_entry)
+    if java_file.get('path') == 'mindustry/logic/LVar.java' and type_entry.get('name') == 'LVar':
+        text = _l_var_value_actual_text(java_file, type_entry, text)
+    return text
+
+
+def _l_var_value_actual_text(java_file: dict, type_entry: dict, text: str) -> str:
+    """Additive value Completion ABI; legacy typed entrypoints remain intact."""
+    from mindustry_port.java_signatures import selected_virtual_signature
+    if not _l_var_receiver_lines(java_file, type_entry):
+        raise ValueError('LVar value ABI requires the exact guarded receiver')
+    signatures = [selected_virtual_signature('mindustry.logic.LVar', type_entry['methods'][index])
+                  for index in (1, 4)]
+    anchor = 'const JAVA_PACKAGE := '
+    metadata = '\n'.join([
+        'const JAVA_QUALIFIED_NAME := "mindustry.logic.LVar"',
+        'const JAVA_ENCLOSING_TYPE := ""',
+        'const JAVA_RESOLVED_SIGNATURES := ' + gdscript_literal(signatures),
+    ]) + '\n'
+    assert text.count(anchor) == 1
+    text = text.replace(anchor, metadata + anchor, 1)
+    completion = 'load("res://src/runtime/JavaCompletion.gd")'
+    bodies = {
+        'obj': [
+            '\tassert(_args.size() == 0, "LVar.obj requires 0 source arguments")',
+            '\treturn ' + completion + '.normal_value(objval if isobj else null)',
+        ],
+        'num': [
+            '\tassert(_args.size() == 0, "LVar.num requires 0 source arguments")',
+            '\tif isobj:',
+            '\t\treturn ' + completion + '.normal_value(1.0 if objval != null else 0.0)',
+            '\treturn ' + completion + '.normal_value(0.0 if load("res://src/generated/classes/mindustry/logic/LVar.gd").java_method_invalid_15([numval]) else numval)',
+        ],
+    }
+    for index, name in [(1, 'obj'), (4, 'num')]:
+        anchor = 'func java_method_' + name + '_' + str(index) + '('
+        assert text.count(anchor) == 1
+        definition = '\n'.join(['func java_invoke_' + name + '__(_args: Array = []) -> Variant:', *bodies[name]]) + '\n\n'
+        text = text.replace(anchor, definition + anchor, 1)
+    return text
+
+
+def _shoot_spread_actual_text(java_file: dict, type_entry: dict) -> str:
+    """N3022 actual inheritance; own metadata avoids inherited constant shadowing."""
+    source = str(java_file.get('_source_text', ''))
+    digest = hashlib.sha256(json.dumps([t.value for t in tokenize(source)], separators=(',', ':')).encode()).hexdigest()
+    if digest != '0666a2c650861b2d58acce94e299bac72e21fd59f320bca469fd4e8f71b31876':
+        raise ValueError('ShootSpread actual route requires complete pinned source')
+    from mindustry_port.java_signatures import selected_virtual_signature
+    metadata = {'JAVA_PACKAGE': java_file['package'], 'JAVA_KIND': type_entry['kind'],
+        'JAVA_NAME': type_entry['name'], 'JAVA_EXTENDS': type_entry['extends'],
+        'JAVA_IMPLEMENTS': type_entry['implements'], 'JAVA_FIELDS': type_entry['fields'],
+        'JAVA_CONSTRUCTORS': type_entry['constructors'], 'JAVA_METHODS': type_entry['methods'],
+        'JAVA_ENUM_CONSTANTS': type_entry['enum_constants'],
+        'JAVA_QUALIFIED_NAME': 'mindustry.entities.pattern.ShootSpread', 'JAVA_ENCLOSING_TYPE': '',
+        'JAVA_RESOLVED_SIGNATURES': [selected_virtual_signature('mindustry.entities.pattern.ShootSpread', type_entry['methods'][1])]}
+    lines = ['# Generated from Mindustry upstream.', '# Source: ' + java_file['path'], '# Do not edit by hand.',
+        'extends "res://src/generated/classes/mindustry/entities/pattern/ShootPattern.gd"', '',
+        'const JAVA_METADATA_mindustry_entities_pattern_ShootSpread := ' + gdscript_literal(metadata), '',
+        'var spread: float = 5.0', '']
+    body = '''func _init(_args: Array = []):
+\tassert(_args.size() in [0, 2], "ShootSpread source constructors require zero or two arguments")
+\tif _args.size() == 2:
+\t\tassert(typeof(_args[0]) == TYPE_INT and _args[0] >= -2147483648 and _args[0] <= 2147483647, "ShootSpread.shots requires int32")
+\t\tassert(typeof(_args[1]) in [TYPE_INT, TYPE_FLOAT], "ShootSpread.spread requires float")
+\t\tself.shots = _args[0]
+\t\tself.spread = PackedFloat32Array([_args[1]])[0]
+
+static func java_method_circle_0(_args: Array = []) -> Variant:
+\tassert(_args.size() == 1, "ShootSpread.circle requires one source argument")
+\tassert(typeof(_args[0]) == TYPE_INT and _args[0] >= -2147483648 and _args[0] <= 2147483647, "ShootSpread.points requires int32")
+\tvar points: int = _args[0]
+\tvar _java_points_float: float = PackedFloat32Array([points])[0]
+\tvar _java_spread: float = INF if points == 0 else PackedFloat32Array([360.0 / _java_points_float])[0]
+\treturn load("res://src/generated/classes/mindustry/entities/pattern/ShootSpread.gd").new([points, _java_spread])
+
+func java_invoke_shoot__int_BulletHandler_Runnable(_args: Array = []) -> Variant:
+\tassert(_args.size() == 3, "ShootSpread.shoot requires three source arguments")
+\tassert(typeof(_args[0]) == TYPE_INT and _args[0] >= -2147483648 and _args[0] <= 2147483647, "ShootSpread.totalShots requires int32")
+\tvar handler: Object = _args[1]
+\tvar i: int = 0
+\twhile i < shots:
+\t\tvar _java_left: float = PackedFloat32Array([PackedFloat32Array([i])[0] * PackedFloat32Array([spread])[0]])[0]
+\t\tvar _java_shots_minus_one: int = (shots - 1) & 0xffffffff
+\t\tif _java_shots_minus_one >= 2147483648:
+\t\t\t_java_shots_minus_one -= 4294967296
+\t\tvar _java_right_product: float = PackedFloat32Array([PackedFloat32Array([_java_shots_minus_one])[0] * PackedFloat32Array([spread])[0]])[0]
+\t\tvar _java_right: float = PackedFloat32Array([_java_right_product / 2.0])[0]
+\t\tvar angleOffset: float = PackedFloat32Array([_java_left - _java_right])[0]
+\t\tvar _java_first_delay: float = PackedFloat32Array([firstShotDelay])[0]
+\t\tvar _java_shot_delay: float = PackedFloat32Array([shotDelay])[0]
+\t\tvar _java_product: float = PackedFloat32Array([_java_shot_delay * PackedFloat32Array([i])[0]])[0]
+\t\tvar _java_delay: float = PackedFloat32Array([_java_first_delay + _java_product])[0]
+\t\tvar _java_handler_completion = load("res://src/runtime/JavaReferenceOperations.gd").require_receiver(handler)
+\t\tif _java_handler_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\t\treturn _java_handler_completion
+\t\tvar _java_shoot_completion = handler.java_invoke_shoot__float_float_float_float([0.0, 0.0, angleOffset, _java_delay])
+\t\tif _java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\t\treturn _java_shoot_completion
+\t\tassert(_java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.NORMAL_VOID, "BulletHandler requires a participating source void override")
+\t\ti += 1
+\treturn load("res://src/runtime/JavaCompletion.gd").normal_void()
+'''
+    return '\n'.join(lines) + body
+
+
+def _shoot_pattern_actual_text(java_file: dict, type_entry: dict, legacy: str) -> str:
+    """N3021 actual source fields/virtual overloads beside frozen projections."""
+    source = str(java_file.get('_source_text', ''))
+    digest = hashlib.sha256(json.dumps([t.value for t in tokenize(source)], separators=(',', ':')).encode()).hexdigest()
+    if digest != '378f2428c4f077f61872c714ecd93c96f74fd2508e86f9a0068c922c40ef9276':
+        raise ValueError('ShootPattern actual route requires complete pinned source')
+    from mindustry_port.java_signatures import selected_virtual_signature
+    signatures = [selected_virtual_signature('mindustry.entities.pattern.ShootPattern', method)
+                  for method in type_entry['methods'][:2]]
+    metadata = ('const JAVA_QUALIFIED_NAME := "mindustry.entities.pattern.ShootPattern"\n'
+                'const JAVA_ENCLOSING_TYPE := ""\n'
+                'const JAVA_RESOLVED_SIGNATURES := ' + gdscript_literal(signatures) + '\n')
+    text = legacy.replace('const JAVA_PACKAGE :=', metadata + 'const JAVA_PACKAGE :=', 1)
+    text = text.replace('func java_method_shoot_0',
+                        'var shots: int = 1\nvar firstShotDelay: float = 0.0\nvar shotDelay: float = 0.0\n\nfunc java_method_shoot_0', 1)
+    actual = '''func java_invoke_shoot__int_BulletHandler_Runnable(_args: Array = []) -> Variant:
+\tassert(_args.size() == 3, "ShootPattern.shoot requires three source arguments")
+\tassert(typeof(_args[0]) == TYPE_INT and _args[0] >= -2147483648 and _args[0] <= 2147483647, "ShootPattern.totalShots requires int32")
+\tvar totalShots: int = _args[0]
+\tvar handler: Object = _args[1]
+\tvar _java_shoot_completion = java_invoke_shoot__int_BulletHandler([totalShots, handler])
+\tif _java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\treturn _java_shoot_completion
+\tassert(_java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.NORMAL_VOID, "ShootPattern requires a participating source void override")
+\treturn load("res://src/runtime/JavaCompletion.gd").normal_void()
+
+func java_invoke_shoot__int_BulletHandler(_args: Array = []) -> Variant:
+\tassert(_args.size() == 2, "ShootPattern.shoot requires two source arguments")
+\tassert(typeof(_args[0]) == TYPE_INT and _args[0] >= -2147483648 and _args[0] <= 2147483647, "ShootPattern.totalShots requires int32")
+\tvar handler: Object = _args[1]
+\tvar i: int = 0
+\twhile i < shots:
+\t\tvar _java_first_delay: float = PackedFloat32Array([firstShotDelay])[0]
+\t\tvar _java_shot_delay: float = PackedFloat32Array([shotDelay])[0]
+\t\tvar _java_product: float = PackedFloat32Array([_java_shot_delay * PackedFloat32Array([i])[0]])[0]
+\t\tvar _java_delay: float = PackedFloat32Array([_java_first_delay + _java_product])[0]
+\t\tvar _java_handler_completion = load("res://src/runtime/JavaReferenceOperations.gd").require_receiver(handler)
+\t\tif _java_handler_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\t\treturn _java_handler_completion
+\t\tvar _java_shoot_completion = handler.java_invoke_shoot__float_float_float_float([0.0, 0.0, 0.0, _java_delay])
+\t\tif _java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\t\treturn _java_shoot_completion
+\t\tassert(_java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.NORMAL_VOID, "BulletHandler requires a participating source void override")
+\t\ti += 1
+\treturn load("res://src/runtime/JavaCompletion.gd").normal_void()
+'''
+    return text + '\n' + actual
 
 def _logic_link_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
     """N3016: source-required allocation and lexical-base LogicLink.copy."""
@@ -14219,12 +14389,111 @@ func _init(x: int, y: int, name: Variant, valid: bool):
     return [(relative, text.rstrip() + '\n', entry)]
 
 
+def _set_i_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
+    """N3019 actual SetI allocation and source virtual caller, guarded before writes."""
+    tokens = [token.value for token in tokenize(str(java_file.get('_source_text', '')))]
+    digest = hashlib.sha256(json.dumps(tokens, separators=(',', ':')).encode()).hexdigest()
+    if digest != 'bdaffe80cec92c14739ba762e3ee4a4a4de8b81d6156615d26520ee0fe1bb53b':
+        raise ValueError('SetI route requires complete pinned enclosing source, interface, fields, constructors and body')
+    selected = [entry for entry in type_entry.get('inner_classes', []) if entry.get('name') == 'SetI']
+    if len(selected) != 1:
+        raise ValueError('SetI route requires exactly one actual static nested class')
+    inner = selected[0]
+    relative = Path('mindustry/logic/LExecutor/SetI.gd')
+    text = _script_text(java_file, inner)
+    position = text.index('const JAVA_PACKAGE :=')
+    text = text[:position] + ('const JAVA_QUALIFIED_NAME := "mindustry.logic.LExecutor.SetI"\n'
+                              'const JAVA_ENCLOSING_TYPE := "mindustry.logic.LExecutor"\n') + text[position:]
+    allocation = '''var from: Object = null
+var to: Object = null
+
+func _init(_args: Array = []):
+\tassert(_args.size() == 0 or _args.size() == 2, "SetI requires source zeroarg or two-reference constructor")
+\tif _args.size() == 2:
+\t\tassert(_args[0] == null or _args[0] is Object, "SetI.from requires nullable LVar")
+\t\tassert(_args[1] == null or _args[1] is Object, "SetI.to requires nullable LVar")
+\t\tself.from = _args[0]
+\t\tself.to = _args[1]
+
+'''
+    stub = 'func java_method_run_0(_args: Array = []) -> Variant:\n\treturn null\n'
+    if text.count(stub) != 1:
+        raise ValueError('SetI route requires exact source-indexed run wrapper')
+    body = '''func java_method_run_0(_args: Array = []) -> Variant:
+\tassert(_args.size() == 1, "SetI.run requires source exec argument, which its body does not read")
+\tvar _java_to_completion = load("res://src/runtime/JavaReferenceOperations.gd").require_receiver(to)
+\tif _java_to_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\treturn _java_to_completion
+\tif not to.constant:
+\t\tvar _java_set_completion = to.java_method_set_14([from])
+\t\tif _java_set_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:
+\t\t\treturn _java_set_completion
+\t\tassert(_java_set_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.NORMAL_VOID, "SetI requires a participating source void override")
+\treturn load("res://src/runtime/JavaCompletion.gd").normal_void()
+'''
+    text = text.replace(stub, allocation + body, 1)
+    entry = _registry_entry(java_file, inner, relative)
+    entry.update(java_name='LExecutor.SetI', java_leaf_name='SetI',
+                 java_qualified_name='mindustry.logic.LExecutor.SetI',
+                 java_enclosing_type='mindustry.logic.LExecutor', java_static_nested=True)
+    return [(relative, text.rstrip() + '\n', entry)]
+
+
+def _bullet_handler_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
+    """N3020 bounded interface emission; N734 default-body dependency, zero credit."""
+    source = str(java_file.get('_source_text', ''))
+    digest = hashlib.sha256(json.dumps([t.value for t in tokenize(source)], separators=(',', ':')).encode()).hexdigest()
+    if digest != '378f2428c4f077f61872c714ecd93c96f74fd2508e86f9a0068c922c40ef9276':
+        raise ValueError('BulletHandler route requires complete pinned outer source and exact nested interface')
+    import javalang
+    from mindustry_port.java_ast import _method_entry
+    from mindustry_port.java_signatures import selected_virtual_signature
+    tree = javalang.parse.parse(source)
+    selected = [node for _, node in tree.filter(javalang.tree.InterfaceDeclaration) if node.name == 'BulletHandler']
+    if len(selected) != 1:
+        raise ValueError('BulletHandler route requires one actual source interface')
+    interface = selected[0]
+    methods = [_method_entry(method) for method in interface.methods]
+    qualified = 'mindustry.entities.pattern.ShootPattern.BulletHandler'
+    signatures = [selected_virtual_signature(qualified, method) for method in methods]
+    if len(methods) != 2 or 'default' not in methods[0]['modifiers'] or interface.methods[1].body is not None:
+        raise ValueError('BulletHandler route requires actual default4 and abstract5 declarations')
+    relative = Path('mindustry/entities/pattern/ShootPattern/BulletHandler.gd')
+    lines = ['# Generated from Mindustry upstream.', '# Source: ' + java_file['path'],
+             '# Do not edit by hand.', '@abstract', 'extends RefCounted', '']
+    metadata = {'JAVA_PACKAGE': java_file['package'], 'JAVA_KIND': 'interface', 'JAVA_NAME': interface.name,
+                'JAVA_QUALIFIED_NAME': qualified, 'JAVA_ENCLOSING_TYPE': 'mindustry.entities.pattern.ShootPattern',
+                'JAVA_EXTENDS': '', 'JAVA_IMPLEMENTS': [], 'JAVA_FIELDS': [], 'JAVA_CONSTRUCTORS': [],
+                'JAVA_METHODS': methods, 'JAVA_ENUM_CONSTANTS': [], 'JAVA_RESOLVED_SIGNATURES': signatures}
+    lines.extend('const ' + key + ' := ' + gdscript_literal(value) for key, value in metadata.items())
+    lines.extend(['', 'func ' + signatures[0]['method'] + '(_args: Array = []) -> Variant:',
+                  '\tassert(_args.size() == 4, "BulletHandler default requires four source float arguments")'])
+    for index, name in enumerate(['x', 'y', 'rotation', 'delay']):
+        lines.extend([f'\tassert(typeof(_args[{index}]) in [TYPE_INT, TYPE_FLOAT], "BulletHandler.{name} requires float")',
+                      f'\tvar {name}: float = PackedFloat32Array([_args[{index}]])[0]'])
+    lines.extend(['\tvar _java_shoot_completion = ' + signatures[1]['method'] + '([x, y, rotation, delay, null])',
+                  '\tif _java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.THROW:',
+                  '\t\treturn _java_shoot_completion',
+                  '\tassert(_java_shoot_completion.kind == load("res://src/runtime/JavaCompletion.gd").Kind.NORMAL_VOID, "BulletHandler requires a participating source void override")',
+                  '\treturn load("res://src/runtime/JavaCompletion.gd").normal_void()', '',
+                  '@abstract', 'func ' + signatures[1]['method'] + '(_args: Array = []) -> Variant', ''])
+    entry = _registry_entry(java_file, {'name': 'BulletHandler', 'kind': 'interface'}, relative)
+    entry.update(java_name='ShootPattern.BulletHandler', java_leaf_name='BulletHandler',
+                 java_qualified_name=qualified, java_enclosing_type='mindustry.entities.pattern.ShootPattern',
+                 java_static_nested=True, java_abstract=True)
+    return [(relative, '\n'.join(lines), entry)]
+
+
 def _selected_static_nested_resources(java_file: dict, type_entry: dict) -> list[tuple[Path, str, dict]]:
     """N3015: independent Java static-nested resource, without outer allocation.
 
     This positive route does not flatten arbitrary inner classes. The complete
     selected declaration is token-guarded before any selected resource write.
     """
+    if java_file.get('path') == 'mindustry/entities/pattern/ShootPattern.java' and type_entry.get('name') == 'ShootPattern':
+        return _bullet_handler_nested_resources(java_file, type_entry)
+    if java_file.get('path') == 'mindustry/logic/LExecutor.java' and type_entry.get('name') == 'LExecutor':
+        return _set_i_nested_resources(java_file, type_entry)
     if java_file.get('path') == 'mindustry/world/blocks/logic/LogicBlock.java' and type_entry.get('name') == 'LogicBlock':
         return _logic_link_nested_resources(java_file, type_entry)
     if java_file.get('path') != 'mindustry/entities/Damage.java' or type_entry.get('name') != 'Damage':

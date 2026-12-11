@@ -1,0 +1,25 @@
+{
+  "base_sha": "f6b4e2d75d254500d6e53c0f0d357318e925d028",
+  "source_method_credit": 0,
+  "full_gate_accepted": false,
+  "native_flags": 43,
+  "native_runtime_errors": 0,
+  "retained_constructor_warnings": 3,
+  "selected_tests": 5,
+  "wiring_tests": 32,
+  "wiring_subtests": 250,
+  "six_validators_errors": 0,
+  "evidence": {
+    "selected-tests.log": "2a2b757822c49765b60b7bc638e01422fc8e2cc1f105704de1d37bd83751b4e2",
+    "native-mcp-transcript.json": "fd74c8c241c68a3b3b9644b3f2db99a4a341053c42cbe5689bd62be5454e3dc8",
+    "native-debug.json": "798f56e781c60251db2962d7dea98713f4ebcc6fcf9e837326a8d9eb4401fd20",
+    "equals-admission-six-validators.json": "ac76d2b4e93692028f00cae30358908b0657f02a8e7f0fbdd6c60c64a3f9d7f3",
+    "wiring.log": "7a2087728ef8415924e455eb188bef55635cebd25302f31772749f73a8ecf793",
+    "identifier-only-audit.json": "dba7ae51b2e7fed2a8eaca50c25013ce0a4b39efd8323e13b29f915f231cfd33",
+    "original-red/full-gate-progress.json": "9b501a204363204fd8a31299bed90901727f0a8cbad18553825ab941cfc6bb40",
+    "original-red/gate-chunk-076.json": "555bab1550b344b780807cd21e82816323dde2bcab30bdc10f0873d0935d98e3",
+    "original-red/gate-chunk-076.log": "9924ad5291eae6ee493d0bf30a3ed2c5948c311878868dca79b8d363f8e2f1f8",
+    "original-red/terminal-audit.json": "6c066460493d5ec58652ec22d1e5482c38a38d79ab42930f13b0f683ea3aa7ea"
+  },
+  "archive_sha256": "3e2fcdedd0bae9aff0279889f923a2bc0aaee28f9b50fbe63965a1ed556f8b34"
+}

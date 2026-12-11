@@ -294528,6 +294528,101 @@
       "runtime_proof": "/root/C08AdministrationFindByIPProof",
       "rule": "Source-backed Administration.findByIP(String) state from Administration.java."
     },
+    "source_l_executor_set_i_receiver": {
+      "status": "active",
+      "owner": "LExecutor.SetI.java_method_run_0",
+      "source_slice": "N3019",
+      "storage": "actual generated nested receiver properties",
+      "keys": {
+        "from": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/logic/LExecutor.java",
+          "java_expr": "public LVar from, to;",
+          "rule": "Same nullable LVar reference; Java fresh default null.",
+          "used_by": [
+            "LExecutor.SetI.java_method_run_0"
+          ]
+        },
+        "to": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/logic/LExecutor.java",
+          "java_expr": "public LVar from, to;",
+          "rule": "Same nullable LVar reference; Java fresh default null.",
+          "used_by": [
+            "LExecutor.SetI.java_method_run_0"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LExecutorSetIRunProof.get_proof_state",
+      "rule": "Actual source-qualified static nested receiver; source from/to null defaults and zeroarg/two-reference constructor. Read current to.constant first: null to THROW before invocation, constant skips even null from. Otherwise invoke virtual same to.set(current from) exactly once and propagate same THROW completion/Throwable without rollback. Normal source void returns NORMAL_VOID. exec is unused; source-valid null is accepted. No enclosing LExecutor loop/load/lifecycle or full Throwable behavior acceptance."
+    },
+    "source_shoot_pattern_actual_receiver": {
+      "status": "active",
+      "owner": "ShootPattern actual receiver",
+      "source_slice": "N3021",
+      "storage": "actual generated receiver fields",
+      "keys": {
+        "shots": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+          "java_expr": "public int shots = 1;",
+          "used_by": [
+            "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable",
+            "ShootPattern.java_invoke_shoot__int_BulletHandler"
+          ],
+          "rule": "Actual persistent source field and fresh implicit-constructor default; no extra method credit."
+        },
+        "firstShotDelay": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+          "java_expr": "public float firstShotDelay = 0;",
+          "used_by": [
+            "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable",
+            "ShootPattern.java_invoke_shoot__int_BulletHandler"
+          ],
+          "rule": "Actual persistent source field and fresh implicit-constructor default; no extra method credit."
+        },
+        "shotDelay": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/pattern/ShootPattern.java",
+          "java_expr": "public float shotDelay = 0;",
+          "used_by": [
+            "ShootPattern.java_invoke_shoot__int_BulletHandler_Runnable",
+            "ShootPattern.java_invoke_shoot__int_BulletHandler"
+          ],
+          "rule": "Actual persistent source field and fresh implicit-constructor default; no extra method credit."
+        }
+      },
+      "runtime_proof": "/root/C08ShootPatternActualProof.get_proof_state",
+      "rule": "Actual source fields and signature-stable virtual overloads. Three-argument entry ignores barrelIncrementer and virtually dispatches same receiver two-argument overload without eager handler dereference. Base loop re-reads live shots/delays, rounds each Java float operation, invokes actual BulletHandler default and propagates identical THROW/Throwable without rollback. Source-valid empty loop with null handler is normal void; nonempty null handler throws at invocation. Historical java_method_* Dictionary projections remain byte-identical and are never actual source bindings."
+    },
+    "source_shoot_spread_actual_receiver": {
+      "status": "active",
+      "owner": "ShootSpread.java_invoke_shoot__int_BulletHandler_Runnable",
+      "source_slice": "N3022",
+      "storage": "actual generated subclass field",
+      "inherited_schema": "source_shoot_pattern_actual_receiver",
+      "keys": {
+        "spread": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/entities/pattern/ShootSpread.java",
+          "java_expr": "public float spread = 5f;",
+          "used_by": [
+            "ShootSpread.java_method_circle_0",
+            "ShootSpread.java_invoke_shoot__int_BulletHandler_Runnable"
+          ],
+          "rule": "Source float32 own field/default; source constructor assignment; inherited fields retain base authority."
+        }
+      },
+      "runtime_proof": "/root/C08ShootSpreadActualProof.get_proof_state",
+      "rule": "Actual ShootSpread extends actual ShootPattern with inherited shots/delays and own spread=5f. Source zeroarg/twoarg constructors retain base initialization. Static circle allocates lexical ShootSpread with points and float32(360f/float32(points)); zero yields positive infinity. Virtual source shoot3 uses live fields and separately rounded float32 operations, then actual virtual handler4. Same THROW/Throwable propagates without rollback. Own source-qualified metadata container avoids inherited constant shadowing; no inherited metadata fallback. Inherited historical Dictionary projections are compatibility only, not source Spread bindings."
+    },
     "source_crash_handler_get_mod_cause_state_input": {
       "status": "active",
       "owner": "SourceNetState.source_crash_handler_get_mod_cause_state",

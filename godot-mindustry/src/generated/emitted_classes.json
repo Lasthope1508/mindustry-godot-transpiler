@@ -1,5 +1,5 @@
 {
-  "emitted_file_count": 803,
+  "emitted_file_count": 805,
   "failures": [],
   "files": [
     "mindustry/ai/Astar.gd",
@@ -223,6 +223,7 @@
     "mindustry/entities/pattern/ShootHelix.gd",
     "mindustry/entities/pattern/ShootMulti.gd",
     "mindustry/entities/pattern/ShootPattern.gd",
+    "mindustry/entities/pattern/ShootPattern/BulletHandler.gd",
     "mindustry/entities/pattern/ShootSine.gd",
     "mindustry/entities/pattern/ShootSpread.gd",
     "mindustry/entities/pattern/ShootSummon.gd",
@@ -342,6 +343,7 @@
     "mindustry/logic/LCanvas.gd",
     "mindustry/logic/LCategory.gd",
     "mindustry/logic/LExecutor.gd",
+    "mindustry/logic/LExecutor/SetI.gd",
     "mindustry/logic/LLocate.gd",
     "mindustry/logic/LMarkerControl.gd",
     "mindustry/logic/LogicDialog.gd",
