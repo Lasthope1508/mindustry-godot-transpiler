@@ -33,7 +33,7 @@ def _base_record():
         rule='Unknown legacy/canonical subclasses and reference arguments refuse before getter effects. Same-source-body/hash authority comes from independent reviewed adapter pin. Actual source-null is Java THROW; malformed result/unsupported host ABI is infrastructure refusal, never false or source catch input.')
 
 
-def record():
+def _float_record():
     value = _base_record()
     value['production_enrolled_resources'] += [
         'res://src/runtime/java_references/DoubleReference.gd',
@@ -46,13 +46,27 @@ def record():
     return value
 
 
+def record():
+    value = _float_record()
+    value['production_enrolled_resources'] += [
+        'res://src/runtime/java_references/IntegerReference.gd',
+        'res://src/runtime/java_references/LongReference.gd',
+        'res://src/runtime/java_references/BooleanReference.gd']
+    value['generated_adapter_state']['construction_invariant'] = 'All five compiler-selected wrapper entries require completed exact-script source construction for both operands; base Object has no payload invariant.'
+    value['generated_adapter_api']['_admitted(receiver: Object, entries: Array)'] += ' Integer/Long/Boolean follow the same exact-script construction admission.'
+    value['pending_domains'][0] = 'Production String and other boxed references/operations'
+    value['acceptance_scope'] = 'Closed default Object and selected Double/Float/Integer/Long/Boolean reference invocation; no whole Number, arbitrary Java equality or completed ConditionOp.'
+    value['rule'] += ' Scalar source constructors/getters/equals have separate independent authority; host primitive tags never choose int versus long source overloads.'
+    return value
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--verify',action='store_true');args=parser.parse_args()
     assert (PROJECT/'src/generated/value_dispatch/JavaEqualsCohort.gd').read_text(encoding='utf8')==render_equals_cohort(PROJECT)
     original=REGISTRY.read_text(encoding='utf8');data=json.loads(original);expected=record()
     if KEY in data['symbols']:
         if data['symbols'][KEY] != expected:
-            assert not args.verify and data['symbols'][KEY] == _base_record(), 'refuse to overwrite unknown owner/version'
+            assert not args.verify and data['symbols'][KEY] in [_base_record(), _float_record()], 'refuse to overwrite unknown owner/version'
             marker = '    ' + json.dumps(KEY) + ': '
             start = original.index(marker) + len(marker)
             _, length = json.JSONDecoder().raw_decode(original[start:])

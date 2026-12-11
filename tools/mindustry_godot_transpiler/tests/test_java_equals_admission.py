@@ -22,7 +22,10 @@ class JavaEqualsAdmissionTests(unittest.TestCase):
         self.assertEqual(symbols[key]['production_enrolled_resources'],[
             'res://src/runtime/JavaObjectReference.gd',
             'res://src/runtime/java_references/DoubleReference.gd',
-            'res://src/runtime/java_references/FloatReference.gd'])
+            'res://src/runtime/java_references/FloatReference.gd',
+            'res://src/runtime/java_references/IntegerReference.gd',
+            'res://src/runtime/java_references/LongReference.gd',
+            'res://src/runtime/java_references/BooleanReference.gd'])
         self.assertTrue(symbols[key]['pending_domains'])
 
     def api(self):
@@ -53,6 +56,8 @@ class JavaEqualsAdmissionTests(unittest.TestCase):
             target_project = Path(temporary) / 'godot-mindustry'
             fixture = 'tools/mindustry_godot_transpiler/fixtures/jdk17_selected_float_references'
             shutil.copytree(ROOT / fixture, Path(temporary) / fixture)
+            scalar_fixture = 'tools/mindustry_godot_transpiler/fixtures/jdk17_selected_scalar_references'
+            shutil.copytree(ROOT / scalar_fixture, Path(temporary) / scalar_fixture)
             shutil.copytree(PROJECT / 'src/runtime/java_references', target_project / 'src/runtime/java_references')
             target = target_project / 'src/runtime/JavaObjectReference.gd'
             target.parent.mkdir(parents=True, exist_ok=True)

@@ -223977,16 +223977,19 @@
       "production_enrolled_resources": [
         "res://src/runtime/JavaObjectReference.gd",
         "res://src/runtime/java_references/DoubleReference.gd",
-        "res://src/runtime/java_references/FloatReference.gd"
+        "res://src/runtime/java_references/FloatReference.gd",
+        "res://src/runtime/java_references/IntegerReference.gd",
+        "res://src/runtime/java_references/LongReference.gd",
+        "res://src/runtime/java_references/BooleanReference.gd"
       ],
       "generated_adapter_state": {
         "Cohort.ENTRIES": "Immutable compiler-derived exact Script/full-chain/source-digest entries, separate from proof witnesses.",
         "DESCRIPTOR": "Selected java.lang.Object.equals(java.lang.Object) source invocation descriptor.",
-        "construction_invariant": "Compiler-selected wrapper entries additionally require completed exact-script source construction for both operands; base Object has no payload invariant."
+        "construction_invariant": "All five compiler-selected wrapper entries require completed exact-script source construction for both operands; base Object has no payload invariant."
       },
       "generated_adapter_api": {
         "invoke(receiver: Object, obj: Variant)": "Null receiver produces source NPE. Unsupported receiver/argument refuses before effects. Then invokes canonical virtual equals on the same admitted receiver.",
-        "_admitted(receiver: Object, entries: Array)": "Internal exact loaded Script ancestry plus loaded/disk CRLF-to-LF source hash check; no marker or reflection admission. Selected Double/Float additionally require their registered construction invariant after source admission.",
+        "_admitted(receiver: Object, entries: Array)": "Internal exact loaded Script ancestry plus loaded/disk CRLF-to-LF source hash check; no marker or reflection admission. Selected Double/Float additionally require their registered construction invariant after source admission. Integer/Long/Boolean follow the same exact-script construction admission.",
         "_validate_result(result: Variant)": "Exact Completion/refusal identity; NORMAL_VALUE must contain boolean; THROW requires trusted Throwable ancestry. Propagates existing carrier unchanged."
       },
       "generated_adapter_temporaries": {
@@ -224002,13 +224005,13 @@
         "result": "Invocation-local compatibility data; no persistent Java state."
       },
       "pending_domains": [
-        "Production String, Integer/Long/Boolean and other boxed references",
+        "Production String and other boxed references/operations",
         "Source subclass equals implementations and reviewed enrollment",
         "Full Java Object domain",
         "Structs.eq, ConditionOp and real generated callers"
       ],
-      "acceptance_scope": "Closed default Object plus selected source-authoritative Double/Float reference invocation. No whole Number, arbitrary Java equality or completed ConditionOp.",
-      "rule": "Unknown legacy/canonical subclasses and reference arguments refuse before getter effects. Same-source-body/hash authority comes from independent reviewed adapter pin. Actual source-null is Java THROW; malformed result/unsupported host ABI is infrastructure refusal, never false or source catch input. Double/Float source/adapter authority is independent of metadata hashes; uninitialized exact scripts and host derivatives are not admitted."
+      "acceptance_scope": "Closed default Object and selected Double/Float/Integer/Long/Boolean reference invocation; no whole Number, arbitrary Java equality or completed ConditionOp.",
+      "rule": "Unknown legacy/canonical subclasses and reference arguments refuse before getter effects. Same-source-body/hash authority comes from independent reviewed adapter pin. Actual source-null is Java THROW; malformed result/unsupported host ABI is infrastructure refusal, never false or source catch input. Double/Float source/adapter authority is independent of metadata hashes; uninitialized exact scripts and host derivatives are not admitted. Scalar source constructors/getters/equals have separate independent authority; host primitive tags never choose int versus long source overloads."
     },
     "source_crash_handler_get_mod_cause_state_input.mods_present": {
       "status": "source-backed",
@@ -237752,6 +237755,225 @@
       ],
       "acceptance_scope": "Selected primitive construction/equality/reference transport only; no whole JDK/Number or gameplay completion claim.",
       "rule": "Source-valid calls through the reviewed ABI cannot reinitialize or mutate final payload; inspection returns copies. Raw host reflection is outside this ABI, not protected by underscores/digests. Final host subclasses and uninitialized exact scripts refuse. NaN raw sign/payload is not a portable promise; equality canonicalizes source NaNs. No VM-owned canonical class or existing method owner is replaced."
+    },
+    "java_scalar_integer_reference.generated_prerequisite": {
+      "status": "generated",
+      "godot_owner": "IntegerReference",
+      "godot_symbol": "IntegerReference.java_invoke_equals__java_lang_Object",
+      "runtime_path": "src/runtime/java_references/IntegerReference.gd",
+      "source_method_credit": 0,
+      "java_expr": "Selected OpenJDK17 Integer primitive constructor, private final value, source getter and type-specific equals(Object).",
+      "source_pin": {
+        "java_class": "java.lang.Integer",
+        "java_superclass": "java.lang.Number",
+        "final": true,
+        "constructors": [
+          "(int)"
+        ],
+        "selected_getter": "intValue()",
+        "source_sha256": "340bb9c7efed986dbc12dfaee9488052de07d48640aa5020e2bbb302a8408ee1",
+        "source_path": "java.base/java/lang/Integer.java",
+        "field": "private final int value;",
+        "physical_layout": "RefCounted selected reference adapter",
+        "claims_full_number_implementation": false,
+        "artifact": "Microsoft OpenJDK 17.0.19.10-hotspot lib/src.zip",
+        "fixture": "tools/mindustry_godot_transpiler/fixtures/jdk17_selected_scalar_references/Integer.java"
+      },
+      "tests": [
+        "test_java_scalar_references",
+        "test_java_equals_admission"
+      ],
+      "runtime_proof": "/root/JavaScalarReferencesNativeProof",
+      "generated_adapter_state": {
+        "_value": "Physical exact signed32, signed64 or strict bool storage for the source private-final value. Raw unconstructed defaults do not establish a source object.",
+        "_constructed": "Successful one-time source construction invariant; false for raw physical zeroarg allocation.",
+        "_selected_descriptor": "Exact validated source constructor descriptor; not a caller-controlled admission marker.",
+        "RESOURCE": "Exact physical selected reference script.",
+        "JAVA_QUALIFIED_NAME": "Source class metadata only, never admission authority.",
+        "JAVA_SOURCE_SUPERCLASS": "Source ancestry only; physical RefCounted does not implement Number assignability or conversions.",
+        "SOURCE_SHA256": "Independent full pinned source artifact identity.",
+        "CONSTRUCTOR": "Only the selected primitive source constructor descriptor."
+      },
+      "generated_adapter_api": {
+        "allocate_selected(descriptor, args)": "Compiler-selected fresh allocation returns NORMAL_VALUE(actual reference) or separate infrastructure refusal; no boxing cache.",
+        "construct_selected(descriptor, args)": "Strict descriptor/arity/primitive and int32 range checks precede a single final-value assignment. Reinitialization refuses unchanged.",
+        "adapter_is_constructed()": "Exact Script plus successful construction and source value-range invariant, after loaded/disk source authority checks.",
+        "adapter_selected_descriptor()": "Physical read-only overload observation.",
+        "adapter_payload_bytes_copy()": "Fresh little-endian physical signed32/signed64 byte copy or one strict bool byte; not an invented source Java array method.",
+        "java_invoke_intValue__(_args)": "Exact selected source getter returns NORMAL_VALUE(int/long/bool); invalid physical arity/construction refuses.",
+        "java_invoke_equals__java_lang_Object(_args)": "Source instance check, left-value read then selected right getter, source boolean Completion; unsupported host references refuse before effects."
+      },
+      "generated_adapter_temporaries": {
+        "descriptor": "Invocation-local physical transport; no new persistent source state.",
+        "args": "Invocation-local physical transport; no new persistent source state.",
+        "_args": "Invocation-local physical transport; no new persistent source state.",
+        "allocated_reference": "Invocation-local physical transport; no new persistent source state.",
+        "result": "Invocation-local physical transport; no new persistent source state.",
+        "value": "Invocation-local physical transport; no new persistent source state.",
+        "bytes": "Invocation-local physical transport; no new persistent source state.",
+        "obj": "Invocation-local physical transport; no new persistent source state.",
+        "dispatch": "Invocation-local physical transport; no new persistent source state.",
+        "cohort": "Invocation-local physical transport; no new persistent source state.",
+        "left_value": "Invocation-local physical transport; no new persistent source state.",
+        "other_value": "Invocation-local physical transport; no new persistent source state."
+      },
+      "generated_compiler_api": {
+        "render_allocation_call": "Real Java ClassCreator AST and exact resolved source primitive local determine the constructor; int/long never inferred from the shared host TYPE_INT."
+      },
+      "pending_domains": [
+        "Other constructors, numeric conversions, methods and boxing caches",
+        "Canonical Number hierarchy/runtime integration",
+        "String reference construction/equals",
+        "Actual Structs.eq, ConditionOp and real source callers"
+      ],
+      "acceptance_scope": "Selected Integer/Long/Boolean constructor/getter/equals and actual LVar reference transport only; zero extra source credit.",
+      "rule": "Source-valid ABI calls cannot mutate/reinitialize private-final payload. Defensive physical inspection returns copies. Raw host reflection is outside this ABI; underscores and source hashes do not claim JVM security. Unknown references, unconstructed exact scripts and host final subclasses refuse. No competing VM-owned Number implementation, implicit widening, truthiness, float conversion of long, or arbitrary Object domain is introduced."
+    },
+    "java_scalar_long_reference.generated_prerequisite": {
+      "status": "generated",
+      "godot_owner": "LongReference",
+      "godot_symbol": "LongReference.java_invoke_equals__java_lang_Object",
+      "runtime_path": "src/runtime/java_references/LongReference.gd",
+      "source_method_credit": 0,
+      "java_expr": "Selected OpenJDK17 Long primitive constructor, private final value, source getter and type-specific equals(Object).",
+      "source_pin": {
+        "java_class": "java.lang.Long",
+        "java_superclass": "java.lang.Number",
+        "final": true,
+        "constructors": [
+          "(long)"
+        ],
+        "selected_getter": "longValue()",
+        "source_sha256": "5eac0a18854cc07fa530a6a41d8bcefba46ec576310dccd915e1fec96c603e28",
+        "source_path": "java.base/java/lang/Long.java",
+        "field": "private final long value;",
+        "physical_layout": "RefCounted selected reference adapter",
+        "claims_full_number_implementation": false,
+        "artifact": "Microsoft OpenJDK 17.0.19.10-hotspot lib/src.zip",
+        "fixture": "tools/mindustry_godot_transpiler/fixtures/jdk17_selected_scalar_references/Long.java"
+      },
+      "tests": [
+        "test_java_scalar_references",
+        "test_java_equals_admission"
+      ],
+      "runtime_proof": "/root/JavaScalarReferencesNativeProof",
+      "generated_adapter_state": {
+        "_value": "Physical exact signed32, signed64 or strict bool storage for the source private-final value. Raw unconstructed defaults do not establish a source object.",
+        "_constructed": "Successful one-time source construction invariant; false for raw physical zeroarg allocation.",
+        "_selected_descriptor": "Exact validated source constructor descriptor; not a caller-controlled admission marker.",
+        "RESOURCE": "Exact physical selected reference script.",
+        "JAVA_QUALIFIED_NAME": "Source class metadata only, never admission authority.",
+        "JAVA_SOURCE_SUPERCLASS": "Source ancestry only; physical RefCounted does not implement Number assignability or conversions.",
+        "SOURCE_SHA256": "Independent full pinned source artifact identity.",
+        "CONSTRUCTOR": "Only the selected primitive source constructor descriptor."
+      },
+      "generated_adapter_api": {
+        "allocate_selected(descriptor, args)": "Compiler-selected fresh allocation returns NORMAL_VALUE(actual reference) or separate infrastructure refusal; no boxing cache.",
+        "construct_selected(descriptor, args)": "Strict descriptor/arity/primitive and int32 range checks precede a single final-value assignment. Reinitialization refuses unchanged.",
+        "adapter_is_constructed()": "Exact Script plus successful construction and source value-range invariant, after loaded/disk source authority checks.",
+        "adapter_selected_descriptor()": "Physical read-only overload observation.",
+        "adapter_payload_bytes_copy()": "Fresh little-endian physical signed32/signed64 byte copy or one strict bool byte; not an invented source Java array method.",
+        "java_invoke_longValue__(_args)": "Exact selected source getter returns NORMAL_VALUE(int/long/bool); invalid physical arity/construction refuses.",
+        "java_invoke_equals__java_lang_Object(_args)": "Source instance check, left-value read then selected right getter, source boolean Completion; unsupported host references refuse before effects."
+      },
+      "generated_adapter_temporaries": {
+        "descriptor": "Invocation-local physical transport; no new persistent source state.",
+        "args": "Invocation-local physical transport; no new persistent source state.",
+        "_args": "Invocation-local physical transport; no new persistent source state.",
+        "allocated_reference": "Invocation-local physical transport; no new persistent source state.",
+        "result": "Invocation-local physical transport; no new persistent source state.",
+        "value": "Invocation-local physical transport; no new persistent source state.",
+        "bytes": "Invocation-local physical transport; no new persistent source state.",
+        "obj": "Invocation-local physical transport; no new persistent source state.",
+        "dispatch": "Invocation-local physical transport; no new persistent source state.",
+        "cohort": "Invocation-local physical transport; no new persistent source state.",
+        "left_value": "Invocation-local physical transport; no new persistent source state.",
+        "other_value": "Invocation-local physical transport; no new persistent source state."
+      },
+      "generated_compiler_api": {
+        "render_allocation_call": "Real Java ClassCreator AST and exact resolved source primitive local determine the constructor; int/long never inferred from the shared host TYPE_INT."
+      },
+      "pending_domains": [
+        "Other constructors, numeric conversions, methods and boxing caches",
+        "Canonical Number hierarchy/runtime integration",
+        "String reference construction/equals",
+        "Actual Structs.eq, ConditionOp and real source callers"
+      ],
+      "acceptance_scope": "Selected Integer/Long/Boolean constructor/getter/equals and actual LVar reference transport only; zero extra source credit.",
+      "rule": "Source-valid ABI calls cannot mutate/reinitialize private-final payload. Defensive physical inspection returns copies. Raw host reflection is outside this ABI; underscores and source hashes do not claim JVM security. Unknown references, unconstructed exact scripts and host final subclasses refuse. No competing VM-owned Number implementation, implicit widening, truthiness, float conversion of long, or arbitrary Object domain is introduced."
+    },
+    "java_scalar_boolean_reference.generated_prerequisite": {
+      "status": "generated",
+      "godot_owner": "BooleanReference",
+      "godot_symbol": "BooleanReference.java_invoke_equals__java_lang_Object",
+      "runtime_path": "src/runtime/java_references/BooleanReference.gd",
+      "source_method_credit": 0,
+      "java_expr": "Selected OpenJDK17 Boolean primitive constructor, private final value, source getter and type-specific equals(Object).",
+      "source_pin": {
+        "java_class": "java.lang.Boolean",
+        "java_superclass": "java.lang.Object",
+        "final": true,
+        "constructors": [
+          "(boolean)"
+        ],
+        "selected_getter": "booleanValue()",
+        "source_sha256": "98ccfbdf51b8504de5fb887bf7047a19e1e404f7b20055f9d6c9e0fab8677511",
+        "source_path": "java.base/java/lang/Boolean.java",
+        "field": "private final boolean value;",
+        "physical_layout": "RefCounted selected reference adapter",
+        "claims_full_number_implementation": false,
+        "artifact": "Microsoft OpenJDK 17.0.19.10-hotspot lib/src.zip",
+        "fixture": "tools/mindustry_godot_transpiler/fixtures/jdk17_selected_scalar_references/Boolean.java"
+      },
+      "tests": [
+        "test_java_scalar_references",
+        "test_java_equals_admission"
+      ],
+      "runtime_proof": "/root/JavaScalarReferencesNativeProof",
+      "generated_adapter_state": {
+        "_value": "Physical exact signed32, signed64 or strict bool storage for the source private-final value. Raw unconstructed defaults do not establish a source object.",
+        "_constructed": "Successful one-time source construction invariant; false for raw physical zeroarg allocation.",
+        "_selected_descriptor": "Exact validated source constructor descriptor; not a caller-controlled admission marker.",
+        "RESOURCE": "Exact physical selected reference script.",
+        "JAVA_QUALIFIED_NAME": "Source class metadata only, never admission authority.",
+        "JAVA_SOURCE_SUPERCLASS": "Source ancestry only; physical RefCounted does not implement Number assignability or conversions.",
+        "SOURCE_SHA256": "Independent full pinned source artifact identity.",
+        "CONSTRUCTOR": "Only the selected primitive source constructor descriptor."
+      },
+      "generated_adapter_api": {
+        "allocate_selected(descriptor, args)": "Compiler-selected fresh allocation returns NORMAL_VALUE(actual reference) or separate infrastructure refusal; no boxing cache.",
+        "construct_selected(descriptor, args)": "Strict descriptor/arity/primitive and int32 range checks precede a single final-value assignment. Reinitialization refuses unchanged.",
+        "adapter_is_constructed()": "Exact Script plus successful construction and source value-range invariant, after loaded/disk source authority checks.",
+        "adapter_selected_descriptor()": "Physical read-only overload observation.",
+        "adapter_payload_bytes_copy()": "Fresh little-endian physical signed32/signed64 byte copy or one strict bool byte; not an invented source Java array method.",
+        "java_invoke_booleanValue__(_args)": "Exact selected source getter returns NORMAL_VALUE(int/long/bool); invalid physical arity/construction refuses.",
+        "java_invoke_equals__java_lang_Object(_args)": "Source instance check, left-value read then selected right getter, source boolean Completion; unsupported host references refuse before effects."
+      },
+      "generated_adapter_temporaries": {
+        "descriptor": "Invocation-local physical transport; no new persistent source state.",
+        "args": "Invocation-local physical transport; no new persistent source state.",
+        "_args": "Invocation-local physical transport; no new persistent source state.",
+        "allocated_reference": "Invocation-local physical transport; no new persistent source state.",
+        "result": "Invocation-local physical transport; no new persistent source state.",
+        "value": "Invocation-local physical transport; no new persistent source state.",
+        "bytes": "Invocation-local physical transport; no new persistent source state.",
+        "obj": "Invocation-local physical transport; no new persistent source state.",
+        "dispatch": "Invocation-local physical transport; no new persistent source state.",
+        "cohort": "Invocation-local physical transport; no new persistent source state.",
+        "left_value": "Invocation-local physical transport; no new persistent source state.",
+        "other_value": "Invocation-local physical transport; no new persistent source state."
+      },
+      "generated_compiler_api": {
+        "render_allocation_call": "Real Java ClassCreator AST and exact resolved source primitive local determine the constructor; int/long never inferred from the shared host TYPE_INT."
+      },
+      "pending_domains": [
+        "Other constructors, numeric conversions, methods and boxing caches",
+        "Canonical Number hierarchy/runtime integration",
+        "String reference construction/equals",
+        "Actual Structs.eq, ConditionOp and real source callers"
+      ],
+      "acceptance_scope": "Selected Integer/Long/Boolean constructor/getter/equals and actual LVar reference transport only; zero extra source credit.",
+      "rule": "Source-valid ABI calls cannot mutate/reinitialize private-final payload. Defensive physical inspection returns copies. Raw host reflection is outside this ABI; underscores and source hashes do not claim JVM security. Unknown references, unconstructed exact scripts and host final subclasses refuse. No competing VM-owned Number implementation, implicit widening, truthiness, float conversion of long, or arbitrary Object domain is introduced."
     },
     "source_net_client_add_packet_handler_input.custom_packet_handlers": {
       "status": "source-backed",

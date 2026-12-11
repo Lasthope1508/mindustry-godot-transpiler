@@ -6,6 +6,7 @@ proved separately. A new digest alone cannot authorize a changed body/class.
 import hashlib
 from pathlib import Path
 from .boxed_float_references import validate_runtime_adapters
+from .scalar_references import validate_runtime_adapters as validate_scalar_adapters
 
 RESOURCE = 'res://src/runtime/JavaObjectReference.gd'
 REVIEWED_DIGEST = 'c4deee122cd8014f8f036dd54303070deee69b460852b52c02cf52ca37df52ac'
@@ -16,6 +17,7 @@ def render_equals_cohort(project: Path) -> str:
     if hashlib.sha256(raw).hexdigest() != REVIEWED_DIGEST:
         raise ValueError('default Object identity adapter differs from reviewed source')
     selected = validate_runtime_adapters(project)
+    selected.update(validate_scalar_adapters(project))
     lines = [
         '# Generated closed production Object.equals cohort; zero method credit.',
         '# New source-backed references require explicit reviewed enrollment.',
@@ -23,7 +25,7 @@ def render_equals_cohort(project: Path) -> str:
         'const Reference = preload("' + RESOURCE + '")', '',
     ]
     aliases = []
-    for name, (relative, text) in zip(['DoubleRef', 'FloatRef'], selected.items()):
+    for name, (relative, text) in zip(['DoubleRef', 'FloatRef', 'IntegerRef', 'LongRef', 'BooleanRef'], selected.items()):
         lines.append('const ' + name + ' = preload("res://' + relative + '")')
         aliases.append((name, hashlib.sha256(text.encode('utf8')).hexdigest()))
     lines.extend([
