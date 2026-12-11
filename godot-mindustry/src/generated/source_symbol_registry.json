@@ -223980,12 +223980,13 @@
         "res://src/runtime/java_references/FloatReference.gd",
         "res://src/runtime/java_references/IntegerReference.gd",
         "res://src/runtime/java_references/LongReference.gd",
-        "res://src/runtime/java_references/BooleanReference.gd"
+        "res://src/runtime/java_references/BooleanReference.gd",
+        "res://src/runtime/java_references/StringReference.gd"
       ],
       "generated_adapter_state": {
         "Cohort.ENTRIES": "Immutable compiler-derived exact Script/full-chain/source-digest entries, separate from proof witnesses.",
         "DESCRIPTOR": "Selected java.lang.Object.equals(java.lang.Object) source invocation descriptor.",
-        "construction_invariant": "All five compiler-selected wrapper entries require completed exact-script source construction for both operands; base Object has no payload invariant."
+        "construction_invariant": "All six compiler-selected wrapper entries require completed exact-script source construction for both operands; base Object has no payload invariant."
       },
       "generated_adapter_api": {
         "invoke(receiver: Object, obj: Variant)": "Null receiver produces source NPE. Unsupported receiver/argument refuses before effects. Then invokes canonical virtual equals on the same admitted receiver.",
@@ -224005,13 +224006,13 @@
         "result": "Invocation-local compatibility data; no persistent Java state."
       },
       "pending_domains": [
-        "Production String and other boxed references/operations",
+        "Other boxed references/operations and String methods beyond char[]/equals",
         "Source subclass equals implementations and reviewed enrollment",
         "Full Java Object domain",
         "Structs.eq, ConditionOp and real generated callers"
       ],
-      "acceptance_scope": "Closed default Object and selected Double/Float/Integer/Long/Boolean reference invocation; no whole Number, arbitrary Java equality or completed ConditionOp.",
-      "rule": "Unknown legacy/canonical subclasses and reference arguments refuse before getter effects. Same-source-body/hash authority comes from independent reviewed adapter pin. Actual source-null is Java THROW; malformed result/unsupported host ABI is infrastructure refusal, never false or source catch input. Double/Float source/adapter authority is independent of metadata hashes; uninitialized exact scripts and host derivatives are not admitted. Scalar source constructors/getters/equals have separate independent authority; host primitive tags never choose int versus long source overloads."
+      "acceptance_scope": "Closed default Object and selected Double/Float/Integer/Long/Boolean/String reference invocation; no whole Number, arbitrary Java equality or completed ConditionOp.",
+      "rule": "Unknown legacy/canonical subclasses and reference arguments refuse before getter effects. Same-source-body/hash authority comes from independent reviewed adapter pin. Actual source-null is Java THROW; malformed result/unsupported host ABI is infrastructure refusal, never false or source catch input. Double/Float source/adapter authority is independent of metadata hashes; uninitialized exact scripts and host derivatives are not admitted. Scalar and String source constructors/getters/equals have separate independent authority; host primitive tags never choose an overload and native Godot String is not String storage."
     },
     "source_crash_handler_get_mod_cause_state_input.mods_present": {
       "status": "source-backed",
@@ -280838,6 +280839,52 @@
         "test_reference_graph_and_actual_c08_net_client_reset"
       ],
       "runtime_proof": "/root/C08NetClientResetProof"
+    },
+    "java_string_reference.generated_prerequisite": {
+      "status": "generated",
+      "godot_owner": "StringReference",
+      "godot_symbol": "StringReference.java_invoke_equals__java_lang_Object",
+      "runtime_path": "src/runtime/java_references/StringReference.gd",
+      "source_method_credit": 0,
+      "java_expr": "Selected OpenJDK17 String(char[]) construction, compact UTF-16/Latin1 storage profile, toCharArray copy and equals(Object).",
+      "source_pin": {
+        "java_class": "java.lang.String",
+        "java_superclass": "java.lang.Object",
+        "final": true,
+        "constructors": [
+          "([C)"
+        ],
+        "selected_getter": "toCharArray()",
+        "source_sha256": "06b3373be9643b9711acb19845164b30b00f3558f8f2775b685b634d755f25bd",
+        "source_path": "java.base/java/lang/String.java",
+        "field": "private final byte[] value; private final byte coder;",
+        "physical_layout": "RefCounted UTF-16 code-unit adapter with pinned compact-string profile",
+        "claims_full_string_implementation": false,
+        "artifact": "Microsoft OpenJDK 17.0.19.10-hotspot lib/src.zip",
+        "fixture": "tools/mindustry_godot_transpiler/fixtures/jdk17_selected_string_reference/String.java"
+      },
+      "tests": [
+        "test_java_string_reference",
+        "test_java_equals_admission"
+      ],
+      "runtime_proof": "/root/JavaStringReferenceNativeProof",
+      "generated_adapter_state": {
+        "_units": "Owned UTF-16 code-unit Array copied from char[] at construction; no Unicode normalization.",
+        "_payload": "Owned compact Latin1 or little-endian UTF-16 bytes derived from _units; inspection is copied.",
+        "_coder": "Pinned compact-string profile: 0 when every unit <= 0xff, otherwise 1.",
+        "_constructed": "Successful one-time source construction invariant.",
+        "_selected_descriptor": "Exact validated source constructor descriptor.",
+        "SOURCE_SHA256": "Independent full pinned source artifact identity."
+      },
+      "generated_adapter_api": {
+        "allocate_selected(descriptor, args)": "Fresh StringReference allocation; no interning or host String coercion.",
+        "construct_selected(descriptor, args)": "Strict char[] descriptor, arity and uint16 code-unit checks followed by defensive copy.",
+        "adapter_payload_bytes_copy()": "Fresh owned payload copy for physical inspection.",
+        "java_invoke_toCharArray__(_args)": "Returns a fresh Array of UTF-16 code units.",
+        "java_invoke_equals__java_lang_Object(_args)": "Source String type/coder/complete-payload equality; null and unsupported references are handled before comparison."
+      },
+      "acceptance_scope": "Selected String(char[]) construction, UTF-16 code-unit copy, toCharArray and equals only; zero extra source credit.",
+      "rule": "The adapter preserves exact code units including unpaired surrogates and NUL, pins one compact-string profile, never uses native Godot String as semantic storage, and never adds normalization or interning."
     }
   },
   "version": 1

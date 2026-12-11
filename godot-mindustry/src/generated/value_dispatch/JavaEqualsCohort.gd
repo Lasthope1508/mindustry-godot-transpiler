@@ -9,6 +9,7 @@ const FloatRef = preload("res://src/runtime/java_references/FloatReference.gd")
 const IntegerRef = preload("res://src/runtime/java_references/IntegerReference.gd")
 const LongRef = preload("res://src/runtime/java_references/LongReference.gd")
 const BooleanRef = preload("res://src/runtime/java_references/BooleanReference.gd")
+const StringRef = preload("res://src/runtime/java_references/StringReference.gd")
 
 const ENTRIES := [{
 	"script": Reference,
@@ -38,5 +39,10 @@ const ENTRIES := [{
 	"script": BooleanRef,
 	"chain": [BooleanRef],
 	"chain_sha256": ["aa1ccfd4abfef82f6d41bc00b9ec354626aef2c42409a349f3c223ad1bebe261"],
+	"construction_invariant": true,
+}, {
+	"script": StringRef,
+	"chain": [StringRef],
+	"chain_sha256": ["d24ceaf87bd5c941d362c12f7860341c0e35674c8aa3c1fc9993a18395f88409"],
 	"construction_invariant": true,
 }]

@@ -39,15 +39,12 @@ def _validate_sources(project):
             raise ValueError(name + ' differs from reviewed source authority')
 
 
-def render_allocation_call(expression, local_types):
-    """Lower a fully qualified, selected source new expression after type resolution.
-
-    Real Java AST, exact local primitive type, no host TYPE_FLOAT overload guess.
-    Implicit widening, imports/shadowing, expression side effects and other JDK
-    constructors remain explicit unsupported source domains at this boundary.
-    """
+def _selected_constructor_local(expression, local_types, constructors):
+    """Shared strict AST shape guard; callers supply independently pinned families."""
     node = javalang.parse.parse_expression(expression)
-    if not isinstance(node, javalang.tree.ClassCreator) or node.body or node.selectors or node.qualifier:
+    if (not isinstance(node, javalang.tree.ClassCreator) or node.body is not None
+            or node.selectors or node.qualifier or node.prefix_operators or node.postfix_operators
+            or getattr(node, 'constructor_type_arguments', None)):
         raise ValueError('unsupported selected source constructor expression')
     parts = []
     source_type = node.type
@@ -57,7 +54,7 @@ def render_allocation_call(expression, local_types):
         parts.append(source_type.name)
         source_type = source_type.sub_type
     qualified = '.'.join(parts)
-    if qualified not in ('java.lang.Double', 'java.lang.Float') or len(node.arguments) != 1:
+    if qualified not in ['java.lang.' + name for name in constructors] or len(node.arguments) != 1:
         raise ValueError('unsupported selected source constructor')
     argument = node.arguments[0]
     if (not isinstance(argument, javalang.tree.MemberReference) or argument.qualifier
@@ -67,10 +64,20 @@ def render_allocation_call(expression, local_types):
         raise ValueError('unsupported selected primitive expression')
     name = parts[-1]
     primitive = local_types.get(argument.member)
-    if '(' + str(primitive) + ')' not in _CONSTRUCTORS[name]:
+    if '(' + str(primitive) + ')' not in constructors[name]:
         raise ValueError('unsupported selected primitive type or conversion')
+    return name, primitive, argument.member
+
+
+def render_allocation_call(expression, local_types):
+    """Lower selected source new after type resolution, never host numeric guessing.
+
+    Implicit widening, imports/shadowing, expression side effects and other JDK
+    constructors remain explicit unsupported source domains at this boundary.
+    """
+    name, primitive, argument = _selected_constructor_local(expression, local_types, _CONSTRUCTORS)
     return ('load("res://src/runtime/java_references/' + name + 'Reference.gd")'
-            '.allocate_selected("' + qualified + '.<init>(' + primitive + ')", [' + argument.member + '])')
+            '.allocate_selected("java.lang.' + name + '.<init>(' + primitive + ')", [' + argument + '])')
 
 
 def render_adapters(project):

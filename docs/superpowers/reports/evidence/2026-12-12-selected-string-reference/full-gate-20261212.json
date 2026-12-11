@@ -1,0 +1,26 @@
+{
+  "tested_tree": "c4bf87329 plus String batch before commit",
+  "main_sha": "248c1c43d493fd24af197adab3333bbaf545688a",
+  "command": "python -m unittest discover -s tools/mindustry_godot_transpiler/tests -q (PATH isolated from Godot)",
+  "tests": 10520,
+  "elapsed_seconds": 3155.806,
+  "failures": 1293,
+  "skipped": 5,
+  "errors": 0,
+  "failure_classification": {
+    "godot_executable_assertions": 1290,
+    "preexisting_non_engine_godot_fixture_assertions": 3
+  },
+  "affected": {
+    "tests": 32,
+    "subtests": 138,
+    "passed": true
+  },
+  "native": {
+    "engine": "4.6.2.stable.official.71f334935",
+    "flags": 19,
+    "vectors": 23,
+    "passed": true,
+    "port_7777": "free before and released after"
+  }
+}

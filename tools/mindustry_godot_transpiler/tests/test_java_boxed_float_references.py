@@ -82,12 +82,21 @@ class JavaBoxedFloatReferenceTests(unittest.TestCase):
                 compiler.render_allocation_call('new java.lang.Float(value)', {'value': primitive})
         with self.assertRaises(ValueError):
             compiler.render_allocation_call('new java.lang.String(value)', {'value': 'double'})
+        for name in ['Double', 'Float']:
+            with self.subTest(anonymous_final_class=name):
+                with self.assertRaises(ValueError):
+                    compiler.render_allocation_call('new java.lang.' + name + '(value) {}', {'value': 'double'})
 
     def sandbox(self, directory):
         root = Path(directory)
         project = root / 'godot-mindustry'
         fixture = 'tools/mindustry_godot_transpiler/fixtures/jdk17_selected_float_references'
         shutil.copytree(ROOT / fixture, root / fixture)
+        scalar_fixture = 'tools/mindustry_godot_transpiler/fixtures/jdk17_selected_scalar_references'
+        shutil.copytree(ROOT / scalar_fixture, root / scalar_fixture)
+        string_fixture = 'tools/mindustry_godot_transpiler/fixtures/jdk17_selected_string_reference'
+        shutil.copytree(ROOT / string_fixture, root / string_fixture)
+        shutil.copytree(PROJECT / 'src/runtime/java_references', project / 'src/runtime/java_references')
         for relative, text in self.compiler().render_adapters(PROJECT).items():
             target = project / relative
             target.parent.mkdir(parents=True, exist_ok=True)
