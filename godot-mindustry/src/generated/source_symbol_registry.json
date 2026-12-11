@@ -235370,6 +235370,1014 @@
         "test_reference_graph_and_actual_c08_basic_generator_brush"
       ],
       "runtime_proof": "/root/C08BasicGeneratorBrushProof"
+    },
+    "source_world_add_map_loader_input.custom_map_loaders": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_add_map_loader_state",
+      "godot_symbol": "source_world_add_map_loader_input.custom_map_loaders",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.addMapLoader(Map, Runnable)",
+      "java_expr": "        customMapLoaders.put(map, loader);",
+      "rule": "The customMapLoaders ObjectMap (World.java:38) as a Dictionary frame; put overwrites an existing key.",
+      "tests": [
+        "test_c08_world_add_map_loader_registration",
+        "test_all_c08_world_add_map_loader_input_evidence_is_exact",
+        "test_world_add_map_loader_state",
+        "test_reference_graph_and_actual_c08_world_add_map_loader"
+      ],
+      "runtime_proof": "/root/C08WorldAddMapLoaderProof"
+    },
+    "source_world_add_map_loader_input.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_add_map_loader_state",
+      "godot_symbol": "source_world_add_map_loader_input.map",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.addMapLoader(Map, Runnable)",
+      "java_expr": "    public void addMapLoader(Map map, Runnable loader){",
+      "rule": "Map key token (World.java:56).",
+      "tests": [
+        "test_c08_world_add_map_loader_registration",
+        "test_all_c08_world_add_map_loader_input_evidence_is_exact",
+        "test_world_add_map_loader_state",
+        "test_reference_graph_and_actual_c08_world_add_map_loader"
+      ],
+      "runtime_proof": "/root/C08WorldAddMapLoaderProof"
+    },
+    "source_world_add_map_loader_input.loader": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_add_map_loader_state",
+      "godot_symbol": "source_world_add_map_loader_input.loader",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.addMapLoader(Map, Runnable)",
+      "java_expr": "    public void addMapLoader(Map map, Runnable loader){",
+      "rule": "Runnable loader descriptor (World.java:56); registered only, never invoked.",
+      "tests": [
+        "test_c08_world_add_map_loader_registration",
+        "test_all_c08_world_add_map_loader_input_evidence_is_exact",
+        "test_world_add_map_loader_state",
+        "test_reference_graph_and_actual_c08_world_add_map_loader"
+      ],
+      "runtime_proof": "/root/C08WorldAddMapLoaderProof"
+    },
+    "source_world_add_map_loader_result.custom_map_loaders": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_add_map_loader_state",
+      "godot_symbol": "source_world_add_map_loader_result.custom_map_loaders",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.addMapLoader(Map, Runnable)",
+      "java_expr": "        customMapLoaders.put(map, loader);",
+      "rule": "New Dictionary with the loader put under the map key (World.java:57); input never mutated.",
+      "tests": [
+        "test_c08_world_add_map_loader_registration",
+        "test_all_c08_world_add_map_loader_input_evidence_is_exact",
+        "test_world_add_map_loader_state",
+        "test_reference_graph_and_actual_c08_world_add_map_loader"
+      ],
+      "runtime_proof": "/root/C08WorldAddMapLoaderProof"
+    },
+    "source_world_tile_pos_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_pos_state",
+      "godot_symbol": "source_world_tile_pos_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tile(int)",
+      "java_expr": "        return tile(Point2.x(pos), Point2.y(pos));",
+      "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+      "tests": [
+        "test_c08_world_tile_pos_registration",
+        "test_all_c08_world_tile_pos_input_evidence_is_exact",
+        "test_world_tile_pos_state",
+        "test_reference_graph_and_actual_c08_world_tile_pos"
+      ],
+      "runtime_proof": "/root/C08WorldTilePosProof"
+    },
+    "source_world_tile_pos_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_pos_state",
+      "godot_symbol": "source_world_tile_pos_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tile(int)",
+      "java_expr": "        return tile(Point2.x(pos), Point2.y(pos));",
+      "rule": "Map width in tiles for the bounds check (Tiles.get semantics).",
+      "tests": [
+        "test_c08_world_tile_pos_registration",
+        "test_all_c08_world_tile_pos_input_evidence_is_exact",
+        "test_world_tile_pos_state",
+        "test_reference_graph_and_actual_c08_world_tile_pos"
+      ],
+      "runtime_proof": "/root/C08WorldTilePosProof"
+    },
+    "source_world_tile_pos_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_pos_state",
+      "godot_symbol": "source_world_tile_pos_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tile(int)",
+      "java_expr": "        return tile(Point2.x(pos), Point2.y(pos));",
+      "rule": "Map height in tiles for the bounds check (Tiles.get semantics).",
+      "tests": [
+        "test_c08_world_tile_pos_registration",
+        "test_all_c08_world_tile_pos_input_evidence_is_exact",
+        "test_world_tile_pos_state",
+        "test_reference_graph_and_actual_c08_world_tile_pos"
+      ],
+      "runtime_proof": "/root/C08WorldTilePosProof"
+    },
+    "source_world_tile_pos_input.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_pos_state",
+      "godot_symbol": "source_world_tile_pos_input.pos",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tile(int)",
+      "java_expr": "    public Tile tile(int pos){",
+      "rule": "Packed position (World.java:117); Point2.x/y unpack signed shorts.",
+      "tests": [
+        "test_c08_world_tile_pos_registration",
+        "test_all_c08_world_tile_pos_input_evidence_is_exact",
+        "test_world_tile_pos_state",
+        "test_reference_graph_and_actual_c08_world_tile_pos"
+      ],
+      "runtime_proof": "/root/C08WorldTilePosProof"
+    },
+    "source_world_tile_pos_result.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_pos_state",
+      "godot_symbol": "source_world_tile_pos_result.tile",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tile(int)",
+      "java_expr": "        return tile(Point2.x(pos), Point2.y(pos));",
+      "rule": "Tile dict at the unpacked coordinates, or null out of bounds / empty slot (World.java:118).",
+      "tests": [
+        "test_c08_world_tile_pos_registration",
+        "test_all_c08_world_tile_pos_input_evidence_is_exact",
+        "test_world_tile_pos_state",
+        "test_reference_graph_and_actual_c08_world_tile_pos"
+      ],
+      "runtime_proof": "/root/C08WorldTilePosProof"
+    },
+    "source_world_raw_tile_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_raw_tile_state",
+      "godot_symbol": "source_world_raw_tile_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.rawTile(int, int)",
+      "java_expr": "        return tiles.getn(x, y);",
+      "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+      "tests": [
+        "test_c08_world_raw_tile_registration",
+        "test_all_c08_world_raw_tile_input_evidence_is_exact",
+        "test_world_raw_tile_state",
+        "test_reference_graph_and_actual_c08_world_raw_tile"
+      ],
+      "runtime_proof": "/root/C08WorldRawTileProof"
+    },
+    "source_world_raw_tile_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_raw_tile_state",
+      "godot_symbol": "source_world_raw_tile_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.rawTile(int, int)",
+      "java_expr": "        return tiles.getn(x, y);",
+      "rule": "Map width in tiles; getn throws outside it.",
+      "tests": [
+        "test_c08_world_raw_tile_registration",
+        "test_all_c08_world_raw_tile_input_evidence_is_exact",
+        "test_world_raw_tile_state",
+        "test_reference_graph_and_actual_c08_world_raw_tile"
+      ],
+      "runtime_proof": "/root/C08WorldRawTileProof"
+    },
+    "source_world_raw_tile_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_raw_tile_state",
+      "godot_symbol": "source_world_raw_tile_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.rawTile(int, int)",
+      "java_expr": "        return tiles.getn(x, y);",
+      "rule": "Map height in tiles; getn throws outside it.",
+      "tests": [
+        "test_c08_world_raw_tile_registration",
+        "test_all_c08_world_raw_tile_input_evidence_is_exact",
+        "test_world_raw_tile_state",
+        "test_reference_graph_and_actual_c08_world_raw_tile"
+      ],
+      "runtime_proof": "/root/C08WorldRawTileProof"
+    },
+    "source_world_raw_tile_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_raw_tile_state",
+      "godot_symbol": "source_world_raw_tile_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.rawTile(int, int)",
+      "java_expr": "    public Tile rawTile(int x, int y){",
+      "rule": "Tile x (World.java:148).",
+      "tests": [
+        "test_c08_world_raw_tile_registration",
+        "test_all_c08_world_raw_tile_input_evidence_is_exact",
+        "test_world_raw_tile_state",
+        "test_reference_graph_and_actual_c08_world_raw_tile"
+      ],
+      "runtime_proof": "/root/C08WorldRawTileProof"
+    },
+    "source_world_raw_tile_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_raw_tile_state",
+      "godot_symbol": "source_world_raw_tile_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.rawTile(int, int)",
+      "java_expr": "    public Tile rawTile(int x, int y){",
+      "rule": "Tile y (World.java:148).",
+      "tests": [
+        "test_c08_world_raw_tile_registration",
+        "test_all_c08_world_raw_tile_input_evidence_is_exact",
+        "test_world_raw_tile_state",
+        "test_reference_graph_and_actual_c08_world_raw_tile"
+      ],
+      "runtime_proof": "/root/C08WorldRawTileProof"
+    },
+    "source_world_raw_tile_result.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_raw_tile_state",
+      "godot_symbol": "source_world_raw_tile_result.tile",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.rawTile(int, int)",
+      "java_expr": "        return tiles.getn(x, y);",
+      "rule": "Tile dict in bounds (null for an empty slot), null when out of bounds (World.java:149).",
+      "tests": [
+        "test_c08_world_raw_tile_registration",
+        "test_all_c08_world_raw_tile_input_evidence_is_exact",
+        "test_world_raw_tile_state",
+        "test_reference_graph_and_actual_c08_world_raw_tile"
+      ],
+      "runtime_proof": "/root/C08WorldRawTileProof"
+    },
+    "source_world_raw_tile_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_raw_tile_state",
+      "godot_symbol": "source_world_raw_tile_result.error",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.rawTile(int, int)",
+      "java_expr": "        return tiles.getn(x, y);",
+      "rule": "Null in bounds; the Tiles.getn IllegalArgumentException message out of bounds.",
+      "tests": [
+        "test_c08_world_raw_tile_registration",
+        "test_all_c08_world_raw_tile_input_evidence_is_exact",
+        "test_world_raw_tile_state",
+        "test_reference_graph_and_actual_c08_world_raw_tile"
+      ],
+      "runtime_proof": "/root/C08WorldRawTileProof"
+    },
+    "source_world_build_xy_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_xy_state",
+      "godot_symbol": "source_world_build_xy_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.build(int, int)",
+      "java_expr": "        Tile tile = tile(x, y);",
+      "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+      "tests": [
+        "test_c08_world_build_xy_registration",
+        "test_all_c08_world_build_xy_input_evidence_is_exact",
+        "test_world_build_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildXyProof"
+    },
+    "source_world_build_xy_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_xy_state",
+      "godot_symbol": "source_world_build_xy_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.build(int, int)",
+      "java_expr": "        Tile tile = tile(x, y);",
+      "rule": "Map width in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_build_xy_registration",
+        "test_all_c08_world_build_xy_input_evidence_is_exact",
+        "test_world_build_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildXyProof"
+    },
+    "source_world_build_xy_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_xy_state",
+      "godot_symbol": "source_world_build_xy_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.build(int, int)",
+      "java_expr": "        Tile tile = tile(x, y);",
+      "rule": "Map height in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_build_xy_registration",
+        "test_all_c08_world_build_xy_input_evidence_is_exact",
+        "test_world_build_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildXyProof"
+    },
+    "source_world_build_xy_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_xy_state",
+      "godot_symbol": "source_world_build_xy_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.build(int, int)",
+      "java_expr": "    public @Nullable Building build(int x, int y){",
+      "rule": "Tile x (World.java:136).",
+      "tests": [
+        "test_c08_world_build_xy_registration",
+        "test_all_c08_world_build_xy_input_evidence_is_exact",
+        "test_world_build_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildXyProof"
+    },
+    "source_world_build_xy_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_xy_state",
+      "godot_symbol": "source_world_build_xy_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.build(int, int)",
+      "java_expr": "    public @Nullable Building build(int x, int y){",
+      "rule": "Tile y (World.java:136).",
+      "tests": [
+        "test_c08_world_build_xy_registration",
+        "test_all_c08_world_build_xy_input_evidence_is_exact",
+        "test_world_build_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildXyProof"
+    },
+    "source_world_build_xy_result.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_xy_state",
+      "godot_symbol": "source_world_build_xy_result.build",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.build(int, int)",
+      "java_expr": "        return tile.build;",
+      "rule": "The tile build descriptor, or null when the tile is missing or has no build (World.java:137-139).",
+      "tests": [
+        "test_c08_world_build_xy_registration",
+        "test_all_c08_world_build_xy_input_evidence_is_exact",
+        "test_world_build_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildXyProof"
+    },
+    "source_world_build_pos_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_pos_state",
+      "godot_symbol": "source_world_build_pos_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.build(int)",
+      "java_expr": "        Tile tile = tile(pos);",
+      "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+      "tests": [
+        "test_c08_world_build_pos_registration",
+        "test_all_c08_world_build_pos_input_evidence_is_exact",
+        "test_world_build_pos_state",
+        "test_reference_graph_and_actual_c08_world_build_pos"
+      ],
+      "runtime_proof": "/root/C08WorldBuildPosProof"
+    },
+    "source_world_build_pos_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_pos_state",
+      "godot_symbol": "source_world_build_pos_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.build(int)",
+      "java_expr": "        Tile tile = tile(pos);",
+      "rule": "Map width in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_build_pos_registration",
+        "test_all_c08_world_build_pos_input_evidence_is_exact",
+        "test_world_build_pos_state",
+        "test_reference_graph_and_actual_c08_world_build_pos"
+      ],
+      "runtime_proof": "/root/C08WorldBuildPosProof"
+    },
+    "source_world_build_pos_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_pos_state",
+      "godot_symbol": "source_world_build_pos_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.build(int)",
+      "java_expr": "        Tile tile = tile(pos);",
+      "rule": "Map height in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_build_pos_registration",
+        "test_all_c08_world_build_pos_input_evidence_is_exact",
+        "test_world_build_pos_state",
+        "test_reference_graph_and_actual_c08_world_build_pos"
+      ],
+      "runtime_proof": "/root/C08WorldBuildPosProof"
+    },
+    "source_world_build_pos_input.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_pos_state",
+      "godot_symbol": "source_world_build_pos_input.pos",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.build(int)",
+      "java_expr": "    public @Nullable Building build(int pos){",
+      "rule": "Packed position (World.java:142); unpacked by the same-slice tile(pos) delegate.",
+      "tests": [
+        "test_c08_world_build_pos_registration",
+        "test_all_c08_world_build_pos_input_evidence_is_exact",
+        "test_world_build_pos_state",
+        "test_reference_graph_and_actual_c08_world_build_pos"
+      ],
+      "runtime_proof": "/root/C08WorldBuildPosProof"
+    },
+    "source_world_build_pos_result.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_pos_state",
+      "godot_symbol": "source_world_build_pos_result.build",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.build(int)",
+      "java_expr": "        return tile.build;",
+      "rule": "Build descriptor at the packed position, or null (World.java:143-145).",
+      "tests": [
+        "test_c08_world_build_pos_registration",
+        "test_all_c08_world_build_pos_input_evidence_is_exact",
+        "test_world_build_pos_state",
+        "test_reference_graph_and_actual_c08_world_build_pos"
+      ],
+      "runtime_proof": "/root/C08WorldBuildPosProof"
+    },
+    "source_world_build_world_xy_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_xy_state",
+      "godot_symbol": "source_world_build_world_xy_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(float, float)",
+      "java_expr": "        return build(Math.round(x / tilesize), Math.round(y / tilesize));",
+      "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+      "tests": [
+        "test_c08_world_build_world_xy_registration",
+        "test_all_c08_world_build_world_xy_input_evidence_is_exact",
+        "test_world_build_world_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_world_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldXyProof"
+    },
+    "source_world_build_world_xy_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_xy_state",
+      "godot_symbol": "source_world_build_world_xy_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(float, float)",
+      "java_expr": "        return build(Math.round(x / tilesize), Math.round(y / tilesize));",
+      "rule": "Map width in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_build_world_xy_registration",
+        "test_all_c08_world_build_world_xy_input_evidence_is_exact",
+        "test_world_build_world_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_world_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldXyProof"
+    },
+    "source_world_build_world_xy_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_xy_state",
+      "godot_symbol": "source_world_build_world_xy_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(float, float)",
+      "java_expr": "        return build(Math.round(x / tilesize), Math.round(y / tilesize));",
+      "rule": "Map height in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_build_world_xy_registration",
+        "test_all_c08_world_build_world_xy_input_evidence_is_exact",
+        "test_world_build_world_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_world_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldXyProof"
+    },
+    "source_world_build_world_xy_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_xy_state",
+      "godot_symbol": "source_world_build_world_xy_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(float, float)",
+      "java_expr": "    public @Nullable Building buildWorld(float x, float y){",
+      "rule": "World x coordinate (World.java:156).",
+      "tests": [
+        "test_c08_world_build_world_xy_registration",
+        "test_all_c08_world_build_world_xy_input_evidence_is_exact",
+        "test_world_build_world_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_world_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldXyProof"
+    },
+    "source_world_build_world_xy_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_xy_state",
+      "godot_symbol": "source_world_build_world_xy_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(float, float)",
+      "java_expr": "    public @Nullable Building buildWorld(float x, float y){",
+      "rule": "World y coordinate (World.java:156).",
+      "tests": [
+        "test_c08_world_build_world_xy_registration",
+        "test_all_c08_world_build_world_xy_input_evidence_is_exact",
+        "test_world_build_world_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_world_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldXyProof"
+    },
+    "source_world_build_world_xy_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_xy_state",
+      "godot_symbol": "source_world_build_world_xy_input.tilesize",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(float, float)",
+      "java_expr": "        return build(Math.round(x / tilesize), Math.round(y / tilesize));",
+      "rule": "Vars.tilesize (Vars.java:135, = 8) passed in, not hard-coded.",
+      "tests": [
+        "test_c08_world_build_world_xy_registration",
+        "test_all_c08_world_build_world_xy_input_evidence_is_exact",
+        "test_world_build_world_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_world_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldXyProof"
+    },
+    "source_world_build_world_xy_result.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_xy_state",
+      "godot_symbol": "source_world_build_world_xy_result.build",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(float, float)",
+      "java_expr": "        return build(Math.round(x / tilesize), Math.round(y / tilesize));",
+      "rule": "Build at the rounded tile coordinates, or null (World.java:157).",
+      "tests": [
+        "test_c08_world_build_world_xy_registration",
+        "test_all_c08_world_build_world_xy_input_evidence_is_exact",
+        "test_world_build_world_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_world_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldXyProof"
+    },
+    "source_world_build_world_position_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_position_state",
+      "godot_symbol": "source_world_build_world_position_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(Position)",
+      "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+      "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+      "tests": [
+        "test_c08_world_build_world_position_registration",
+        "test_all_c08_world_build_world_position_input_evidence_is_exact",
+        "test_world_build_world_position_state",
+        "test_reference_graph_and_actual_c08_world_build_world_position"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldPositionProof"
+    },
+    "source_world_build_world_position_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_position_state",
+      "godot_symbol": "source_world_build_world_position_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(Position)",
+      "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+      "rule": "Map width in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_build_world_position_registration",
+        "test_all_c08_world_build_world_position_input_evidence_is_exact",
+        "test_world_build_world_position_state",
+        "test_reference_graph_and_actual_c08_world_build_world_position"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldPositionProof"
+    },
+    "source_world_build_world_position_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_position_state",
+      "godot_symbol": "source_world_build_world_position_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(Position)",
+      "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+      "rule": "Map height in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_build_world_position_registration",
+        "test_all_c08_world_build_world_position_input_evidence_is_exact",
+        "test_world_build_world_position_state",
+        "test_reference_graph_and_actual_c08_world_build_world_position"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldPositionProof"
+    },
+    "source_world_build_world_position_input.pos_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_position_state",
+      "godot_symbol": "source_world_build_world_position_input.pos_x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(Position)",
+      "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+      "rule": "Position.getX() precomputed (World.java:161).",
+      "tests": [
+        "test_c08_world_build_world_position_registration",
+        "test_all_c08_world_build_world_position_input_evidence_is_exact",
+        "test_world_build_world_position_state",
+        "test_reference_graph_and_actual_c08_world_build_world_position"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldPositionProof"
+    },
+    "source_world_build_world_position_input.pos_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_position_state",
+      "godot_symbol": "source_world_build_world_position_input.pos_y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(Position)",
+      "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+      "rule": "Position.getY() precomputed (World.java:161).",
+      "tests": [
+        "test_c08_world_build_world_position_registration",
+        "test_all_c08_world_build_world_position_input_evidence_is_exact",
+        "test_world_build_world_position_state",
+        "test_reference_graph_and_actual_c08_world_build_world_position"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldPositionProof"
+    },
+    "source_world_build_world_position_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_position_state",
+      "godot_symbol": "source_world_build_world_position_input.tilesize",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(Position)",
+      "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+      "rule": "Vars.tilesize (Vars.java:135, = 8) passed in, not hard-coded.",
+      "tests": [
+        "test_c08_world_build_world_position_registration",
+        "test_all_c08_world_build_world_position_input_evidence_is_exact",
+        "test_world_build_world_position_state",
+        "test_reference_graph_and_actual_c08_world_build_world_position"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldPositionProof"
+    },
+    "source_world_build_world_position_result.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_build_world_position_state",
+      "godot_symbol": "source_world_build_world_position_result.build",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.buildWorld(Position)",
+      "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+      "rule": "Build at the position tile, or null (World.java:161).",
+      "tests": [
+        "test_c08_world_build_world_position_registration",
+        "test_all_c08_world_build_world_position_input_evidence_is_exact",
+        "test_world_build_world_position_state",
+        "test_reference_graph_and_actual_c08_world_build_world_position"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldPositionProof"
+    },
+    "source_world_floor_xy_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_xy_state",
+      "godot_symbol": "source_world_floor_xy_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floor(int, int)",
+      "java_expr": "        Tile tile = tile(x, y);",
+      "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+      "tests": [
+        "test_c08_world_floor_xy_registration",
+        "test_all_c08_world_floor_xy_input_evidence_is_exact",
+        "test_world_floor_xy_state",
+        "test_reference_graph_and_actual_c08_world_floor_xy"
+      ],
+      "runtime_proof": "/root/C08WorldFloorXyProof"
+    },
+    "source_world_floor_xy_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_xy_state",
+      "godot_symbol": "source_world_floor_xy_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floor(int, int)",
+      "java_expr": "        Tile tile = tile(x, y);",
+      "rule": "Map width in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_floor_xy_registration",
+        "test_all_c08_world_floor_xy_input_evidence_is_exact",
+        "test_world_floor_xy_state",
+        "test_reference_graph_and_actual_c08_world_floor_xy"
+      ],
+      "runtime_proof": "/root/C08WorldFloorXyProof"
+    },
+    "source_world_floor_xy_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_xy_state",
+      "godot_symbol": "source_world_floor_xy_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floor(int, int)",
+      "java_expr": "        Tile tile = tile(x, y);",
+      "rule": "Map height in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_floor_xy_registration",
+        "test_all_c08_world_floor_xy_input_evidence_is_exact",
+        "test_world_floor_xy_state",
+        "test_reference_graph_and_actual_c08_world_floor_xy"
+      ],
+      "runtime_proof": "/root/C08WorldFloorXyProof"
+    },
+    "source_world_floor_xy_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_xy_state",
+      "godot_symbol": "source_world_floor_xy_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floor(int, int)",
+      "java_expr": "    public Floor floor(int x, int y){",
+      "rule": "Tile x (World.java:106).",
+      "tests": [
+        "test_c08_world_floor_xy_registration",
+        "test_all_c08_world_floor_xy_input_evidence_is_exact",
+        "test_world_floor_xy_state",
+        "test_reference_graph_and_actual_c08_world_floor_xy"
+      ],
+      "runtime_proof": "/root/C08WorldFloorXyProof"
+    },
+    "source_world_floor_xy_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_xy_state",
+      "godot_symbol": "source_world_floor_xy_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floor(int, int)",
+      "java_expr": "    public Floor floor(int x, int y){",
+      "rule": "Tile y (World.java:106).",
+      "tests": [
+        "test_c08_world_floor_xy_registration",
+        "test_all_c08_world_floor_xy_input_evidence_is_exact",
+        "test_world_floor_xy_state",
+        "test_reference_graph_and_actual_c08_world_floor_xy"
+      ],
+      "runtime_proof": "/root/C08WorldFloorXyProof"
+    },
+    "source_world_floor_xy_input.air_floor": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_xy_state",
+      "godot_symbol": "source_world_floor_xy_input.air_floor",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floor(int, int)",
+      "java_expr": "        return tile == null ? Blocks.air.asFloor() : tile.floor();",
+      "rule": "Blocks.air.asFloor() descriptor returned for a missing tile (World.java:108).",
+      "tests": [
+        "test_c08_world_floor_xy_registration",
+        "test_all_c08_world_floor_xy_input_evidence_is_exact",
+        "test_world_floor_xy_state",
+        "test_reference_graph_and_actual_c08_world_floor_xy"
+      ],
+      "runtime_proof": "/root/C08WorldFloorXyProof"
+    },
+    "source_world_floor_xy_result.floor": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_xy_state",
+      "godot_symbol": "source_world_floor_xy_result.floor",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floor(int, int)",
+      "java_expr": "        return tile == null ? Blocks.air.asFloor() : tile.floor();",
+      "rule": "Tile floor descriptor, or air_floor when the tile is missing (World.java:108); never null from the guard.",
+      "tests": [
+        "test_c08_world_floor_xy_registration",
+        "test_all_c08_world_floor_xy_input_evidence_is_exact",
+        "test_world_floor_xy_state",
+        "test_reference_graph_and_actual_c08_world_floor_xy"
+      ],
+      "runtime_proof": "/root/C08WorldFloorXyProof"
+    },
+    "source_world_floor_world_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_world_state",
+      "godot_symbol": "source_world_floor_world_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floorWorld(float, float)",
+      "java_expr": "        Tile tile = tileWorld(x, y);",
+      "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+      "tests": [
+        "test_c08_world_floor_world_registration",
+        "test_all_c08_world_floor_world_input_evidence_is_exact",
+        "test_world_floor_world_state",
+        "test_reference_graph_and_actual_c08_world_floor_world"
+      ],
+      "runtime_proof": "/root/C08WorldFloorWorldProof"
+    },
+    "source_world_floor_world_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_world_state",
+      "godot_symbol": "source_world_floor_world_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floorWorld(float, float)",
+      "java_expr": "        Tile tile = tileWorld(x, y);",
+      "rule": "Map width in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_floor_world_registration",
+        "test_all_c08_world_floor_world_input_evidence_is_exact",
+        "test_world_floor_world_state",
+        "test_reference_graph_and_actual_c08_world_floor_world"
+      ],
+      "runtime_proof": "/root/C08WorldFloorWorldProof"
+    },
+    "source_world_floor_world_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_world_state",
+      "godot_symbol": "source_world_floor_world_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floorWorld(float, float)",
+      "java_expr": "        Tile tile = tileWorld(x, y);",
+      "rule": "Map height in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_floor_world_registration",
+        "test_all_c08_world_floor_world_input_evidence_is_exact",
+        "test_world_floor_world_state",
+        "test_reference_graph_and_actual_c08_world_floor_world"
+      ],
+      "runtime_proof": "/root/C08WorldFloorWorldProof"
+    },
+    "source_world_floor_world_input.tile_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_world_state",
+      "godot_symbol": "source_world_floor_world_input.tile_x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floorWorld(float, float)",
+      "java_expr": "        Tile tile = tileWorld(x, y);",
+      "rule": "Tile x precomputed by the twin tileWorld callee (Math.round(x/tilesize)); its body is NOT ported.",
+      "tests": [
+        "test_c08_world_floor_world_registration",
+        "test_all_c08_world_floor_world_input_evidence_is_exact",
+        "test_world_floor_world_state",
+        "test_reference_graph_and_actual_c08_world_floor_world"
+      ],
+      "runtime_proof": "/root/C08WorldFloorWorldProof"
+    },
+    "source_world_floor_world_input.tile_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_world_state",
+      "godot_symbol": "source_world_floor_world_input.tile_y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floorWorld(float, float)",
+      "java_expr": "        Tile tile = tileWorld(x, y);",
+      "rule": "Tile y precomputed by the twin tileWorld callee (Math.round(y/tilesize)); its body is NOT ported.",
+      "tests": [
+        "test_c08_world_floor_world_registration",
+        "test_all_c08_world_floor_world_input_evidence_is_exact",
+        "test_world_floor_world_state",
+        "test_reference_graph_and_actual_c08_world_floor_world"
+      ],
+      "runtime_proof": "/root/C08WorldFloorWorldProof"
+    },
+    "source_world_floor_world_input.air_floor": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_world_state",
+      "godot_symbol": "source_world_floor_world_input.air_floor",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floorWorld(float, float)",
+      "java_expr": "        return tile == null ? Blocks.air.asFloor() : tile.floor();",
+      "rule": "Blocks.air.asFloor() descriptor returned for a missing tile (World.java:113).",
+      "tests": [
+        "test_c08_world_floor_world_registration",
+        "test_all_c08_world_floor_world_input_evidence_is_exact",
+        "test_world_floor_world_state",
+        "test_reference_graph_and_actual_c08_world_floor_world"
+      ],
+      "runtime_proof": "/root/C08WorldFloorWorldProof"
+    },
+    "source_world_floor_world_result.floor": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_floor_world_state",
+      "godot_symbol": "source_world_floor_world_result.floor",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.floorWorld(float, float)",
+      "java_expr": "        return tile == null ? Blocks.air.asFloor() : tile.floor();",
+      "rule": "Tile floor descriptor, or air_floor when the tile is missing (World.java:113).",
+      "tests": [
+        "test_c08_world_floor_world_registration",
+        "test_all_c08_world_floor_world_input_evidence_is_exact",
+        "test_world_floor_world_state",
+        "test_reference_graph_and_actual_c08_world_floor_world"
+      ],
+      "runtime_proof": "/root/C08WorldFloorWorldProof"
+    },
+    "source_world_tile_building_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_building_state",
+      "godot_symbol": "source_world_tile_building_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileBuilding(int, int)",
+      "java_expr": "        Tile tile = tiles.get(x, y);",
+      "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+      "tests": [
+        "test_c08_world_tile_building_registration",
+        "test_all_c08_world_tile_building_input_evidence_is_exact",
+        "test_world_tile_building_state",
+        "test_reference_graph_and_actual_c08_world_tile_building"
+      ],
+      "runtime_proof": "/root/C08WorldTileBuildingProof"
+    },
+    "source_world_tile_building_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_building_state",
+      "godot_symbol": "source_world_tile_building_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileBuilding(int, int)",
+      "java_expr": "        Tile tile = tiles.get(x, y);",
+      "rule": "Map width in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_tile_building_registration",
+        "test_all_c08_world_tile_building_input_evidence_is_exact",
+        "test_world_tile_building_state",
+        "test_reference_graph_and_actual_c08_world_tile_building"
+      ],
+      "runtime_proof": "/root/C08WorldTileBuildingProof"
+    },
+    "source_world_tile_building_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_building_state",
+      "godot_symbol": "source_world_tile_building_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileBuilding(int, int)",
+      "java_expr": "        Tile tile = tiles.get(x, y);",
+      "rule": "Map height in tiles for the bounds check.",
+      "tests": [
+        "test_c08_world_tile_building_registration",
+        "test_all_c08_world_tile_building_input_evidence_is_exact",
+        "test_world_tile_building_state",
+        "test_reference_graph_and_actual_c08_world_tile_building"
+      ],
+      "runtime_proof": "/root/C08WorldTileBuildingProof"
+    },
+    "source_world_tile_building_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_building_state",
+      "godot_symbol": "source_world_tile_building_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileBuilding(int, int)",
+      "java_expr": "    public Tile tileBuilding(int x, int y){",
+      "rule": "Tile x (World.java:127).",
+      "tests": [
+        "test_c08_world_tile_building_registration",
+        "test_all_c08_world_tile_building_input_evidence_is_exact",
+        "test_world_tile_building_state",
+        "test_reference_graph_and_actual_c08_world_tile_building"
+      ],
+      "runtime_proof": "/root/C08WorldTileBuildingProof"
+    },
+    "source_world_tile_building_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_building_state",
+      "godot_symbol": "source_world_tile_building_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileBuilding(int, int)",
+      "java_expr": "    public Tile tileBuilding(int x, int y){",
+      "rule": "Tile y (World.java:127).",
+      "tests": [
+        "test_c08_world_tile_building_registration",
+        "test_all_c08_world_tile_building_input_evidence_is_exact",
+        "test_world_tile_building_state",
+        "test_reference_graph_and_actual_c08_world_tile_building"
+      ],
+      "runtime_proof": "/root/C08WorldTileBuildingProof"
+    },
+    "source_world_tile_building_result.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_building_state",
+      "godot_symbol": "source_world_tile_building_result.tile",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileBuilding(int, int)",
+      "java_expr": "            return tile.build.tile;",
+      "rule": "Build tile when a build exists, the tile itself otherwise, null when missing (World.java:128-133).",
+      "tests": [
+        "test_c08_world_tile_building_registration",
+        "test_all_c08_world_tile_building_input_evidence_is_exact",
+        "test_world_tile_building_state",
+        "test_reference_graph_and_actual_c08_world_tile_building"
+      ],
+      "runtime_proof": "/root/C08WorldTileBuildingProof"
+    },
+    "source_world_set_generating_input.gen": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_generating_state",
+      "godot_symbol": "source_world_set_generating_input.gen",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setGenerating(boolean)",
+      "java_expr": "    public void setGenerating(boolean gen){",
+      "rule": "New generating flag value (World.java:244).",
+      "tests": [
+        "test_c08_world_set_generating_registration",
+        "test_all_c08_world_set_generating_input_evidence_is_exact",
+        "test_world_set_generating_state",
+        "test_reference_graph_and_actual_c08_world_set_generating"
+      ],
+      "runtime_proof": "/root/C08WorldSetGeneratingProof"
+    },
+    "source_world_set_generating_result.generating": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_generating_state",
+      "godot_symbol": "source_world_set_generating_result.generating",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setGenerating(boolean)",
+      "java_expr": "        this.generating = gen;",
+      "rule": "The generating field after assignment (World.java:245); pair of isGenerating (N2580).",
+      "tests": [
+        "test_c08_world_set_generating_registration",
+        "test_all_c08_world_set_generating_input_evidence_is_exact",
+        "test_world_set_generating_state",
+        "test_reference_graph_and_actual_c08_world_set_generating"
+      ],
+      "runtime_proof": "/root/C08WorldSetGeneratingProof"
     }
   },
   "version": 1

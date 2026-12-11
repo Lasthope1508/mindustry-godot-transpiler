@@ -304881,6 +304881,834 @@
       },
       "runtime_proof": "/root/C08BasicGeneratorBrushProof",
       "rule": "Source-backed BasicGenerator.brush(Seq<Tile>, int) state from BasicGenerator.java."
+    },
+    "source_world_add_map_loader_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_add_map_loader_state",
+      "source_slice": "N2690",
+      "keys": {
+        "custom_map_loaders": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        customMapLoaders.put(map, loader);",
+          "rule": "The customMapLoaders ObjectMap (World.java:38) as a Dictionary frame; put overwrites an existing key.",
+          "used_by": [
+            "SourceWorldState.source_world_add_map_loader_state"
+          ]
+        },
+        "map": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void addMapLoader(Map map, Runnable loader){",
+          "rule": "Map key token (World.java:56).",
+          "used_by": [
+            "SourceWorldState.source_world_add_map_loader_state"
+          ]
+        },
+        "loader": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void addMapLoader(Map map, Runnable loader){",
+          "rule": "Runnable loader descriptor (World.java:56); registered only, never invoked.",
+          "used_by": [
+            "SourceWorldState.source_world_add_map_loader_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldAddMapLoaderProof",
+      "rule": "Source-backed World.addMapLoader(Map, Runnable) state from World.java."
+    },
+    "source_world_add_map_loader_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_add_map_loader_state",
+      "source_slice": "N2690",
+      "keys": {
+        "custom_map_loaders": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        customMapLoaders.put(map, loader);",
+          "rule": "New Dictionary with the loader put under the map key (World.java:57); input never mutated.",
+          "used_by": [
+            "SourceWorldState.source_world_add_map_loader_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldAddMapLoaderProof",
+      "rule": "Source-backed World.addMapLoader(Map, Runnable) state from World.java."
+    },
+    "source_world_tile_pos_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_tile_pos_state",
+      "source_slice": "N2690",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile(Point2.x(pos), Point2.y(pos));",
+          "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_pos_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile(Point2.x(pos), Point2.y(pos));",
+          "rule": "Map width in tiles for the bounds check (Tiles.get semantics).",
+          "used_by": [
+            "SourceWorldState.source_world_tile_pos_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile(Point2.x(pos), Point2.y(pos));",
+          "rule": "Map height in tiles for the bounds check (Tiles.get semantics).",
+          "used_by": [
+            "SourceWorldState.source_world_tile_pos_state"
+          ]
+        },
+        "pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Tile tile(int pos){",
+          "rule": "Packed position (World.java:117); Point2.x/y unpack signed shorts.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_pos_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldTilePosProof",
+      "rule": "Source-backed World.tile(int) state from World.java."
+    },
+    "source_world_tile_pos_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_tile_pos_state",
+      "source_slice": "N2690",
+      "keys": {
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile(Point2.x(pos), Point2.y(pos));",
+          "rule": "Tile dict at the unpacked coordinates, or null out of bounds / empty slot (World.java:118).",
+          "used_by": [
+            "SourceWorldState.source_world_tile_pos_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldTilePosProof",
+      "rule": "Source-backed World.tile(int) state from World.java."
+    },
+    "source_world_raw_tile_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_raw_tile_state",
+      "source_slice": "N2690",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tiles.getn(x, y);",
+          "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_raw_tile_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tiles.getn(x, y);",
+          "rule": "Map width in tiles; getn throws outside it.",
+          "used_by": [
+            "SourceWorldState.source_world_raw_tile_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tiles.getn(x, y);",
+          "rule": "Map height in tiles; getn throws outside it.",
+          "used_by": [
+            "SourceWorldState.source_world_raw_tile_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Tile rawTile(int x, int y){",
+          "rule": "Tile x (World.java:148).",
+          "used_by": [
+            "SourceWorldState.source_world_raw_tile_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Tile rawTile(int x, int y){",
+          "rule": "Tile y (World.java:148).",
+          "used_by": [
+            "SourceWorldState.source_world_raw_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldRawTileProof",
+      "rule": "Source-backed World.rawTile(int, int) state from World.java."
+    },
+    "source_world_raw_tile_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_raw_tile_state",
+      "source_slice": "N2690",
+      "keys": {
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tiles.getn(x, y);",
+          "rule": "Tile dict in bounds (null for an empty slot), null when out of bounds (World.java:149).",
+          "used_by": [
+            "SourceWorldState.source_world_raw_tile_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tiles.getn(x, y);",
+          "rule": "Null in bounds; the Tiles.getn IllegalArgumentException message out of bounds.",
+          "used_by": [
+            "SourceWorldState.source_world_raw_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldRawTileProof",
+      "rule": "Source-backed World.rawTile(int, int) state from World.java."
+    },
+    "source_world_build_xy_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_build_xy_state",
+      "source_slice": "N2690",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tile(x, y);",
+          "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_build_xy_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tile(x, y);",
+          "rule": "Map width in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_build_xy_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tile(x, y);",
+          "rule": "Map height in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_build_xy_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public @Nullable Building build(int x, int y){",
+          "rule": "Tile x (World.java:136).",
+          "used_by": [
+            "SourceWorldState.source_world_build_xy_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public @Nullable Building build(int x, int y){",
+          "rule": "Tile y (World.java:136).",
+          "used_by": [
+            "SourceWorldState.source_world_build_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldBuildXyProof",
+      "rule": "Source-backed World.build(int, int) state from World.java."
+    },
+    "source_world_build_xy_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_build_xy_state",
+      "source_slice": "N2690",
+      "keys": {
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile.build;",
+          "rule": "The tile build descriptor, or null when the tile is missing or has no build (World.java:137-139).",
+          "used_by": [
+            "SourceWorldState.source_world_build_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldBuildXyProof",
+      "rule": "Source-backed World.build(int, int) state from World.java."
+    },
+    "source_world_build_pos_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_build_pos_state",
+      "source_slice": "N2690",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tile(pos);",
+          "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_build_pos_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tile(pos);",
+          "rule": "Map width in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_build_pos_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tile(pos);",
+          "rule": "Map height in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_build_pos_state"
+          ]
+        },
+        "pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public @Nullable Building build(int pos){",
+          "rule": "Packed position (World.java:142); unpacked by the same-slice tile(pos) delegate.",
+          "used_by": [
+            "SourceWorldState.source_world_build_pos_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldBuildPosProof",
+      "rule": "Source-backed World.build(int) state from World.java."
+    },
+    "source_world_build_pos_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_build_pos_state",
+      "source_slice": "N2690",
+      "keys": {
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile.build;",
+          "rule": "Build descriptor at the packed position, or null (World.java:143-145).",
+          "used_by": [
+            "SourceWorldState.source_world_build_pos_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldBuildPosProof",
+      "rule": "Source-backed World.build(int) state from World.java."
+    },
+    "source_world_build_world_xy_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_build_world_xy_state",
+      "source_slice": "N2690",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return build(Math.round(x / tilesize), Math.round(y / tilesize));",
+          "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_xy_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return build(Math.round(x / tilesize), Math.round(y / tilesize));",
+          "rule": "Map width in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_xy_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return build(Math.round(x / tilesize), Math.round(y / tilesize));",
+          "rule": "Map height in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_xy_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public @Nullable Building buildWorld(float x, float y){",
+          "rule": "World x coordinate (World.java:156).",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_xy_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public @Nullable Building buildWorld(float x, float y){",
+          "rule": "World y coordinate (World.java:156).",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_xy_state"
+          ]
+        },
+        "tilesize": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return build(Math.round(x / tilesize), Math.round(y / tilesize));",
+          "rule": "Vars.tilesize (Vars.java:135, = 8) passed in, not hard-coded.",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldBuildWorldXyProof",
+      "rule": "Source-backed World.buildWorld(float, float) state from World.java."
+    },
+    "source_world_build_world_xy_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_build_world_xy_state",
+      "source_slice": "N2690",
+      "keys": {
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return build(Math.round(x / tilesize), Math.round(y / tilesize));",
+          "rule": "Build at the rounded tile coordinates, or null (World.java:157).",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldBuildWorldXyProof",
+      "rule": "Source-backed World.buildWorld(float, float) state from World.java."
+    },
+    "source_world_build_world_position_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_build_world_position_state",
+      "source_slice": "N2690",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+          "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_position_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+          "rule": "Map width in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_position_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+          "rule": "Map height in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_position_state"
+          ]
+        },
+        "pos_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+          "rule": "Position.getX() precomputed (World.java:161).",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_position_state"
+          ]
+        },
+        "pos_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+          "rule": "Position.getY() precomputed (World.java:161).",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_position_state"
+          ]
+        },
+        "tilesize": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+          "rule": "Vars.tilesize (Vars.java:135, = 8) passed in, not hard-coded.",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_position_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldBuildWorldPositionProof",
+      "rule": "Source-backed World.buildWorld(Position) state from World.java."
+    },
+    "source_world_build_world_position_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_build_world_position_state",
+      "source_slice": "N2690",
+      "keys": {
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return buildWorld(pos.getX(), pos.getY());",
+          "rule": "Build at the position tile, or null (World.java:161).",
+          "used_by": [
+            "SourceWorldState.source_world_build_world_position_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldBuildWorldPositionProof",
+      "rule": "Source-backed World.buildWorld(Position) state from World.java."
+    },
+    "source_world_floor_xy_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_floor_xy_state",
+      "source_slice": "N2690",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tile(x, y);",
+          "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_floor_xy_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tile(x, y);",
+          "rule": "Map width in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_floor_xy_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tile(x, y);",
+          "rule": "Map height in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_floor_xy_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Floor floor(int x, int y){",
+          "rule": "Tile x (World.java:106).",
+          "used_by": [
+            "SourceWorldState.source_world_floor_xy_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Floor floor(int x, int y){",
+          "rule": "Tile y (World.java:106).",
+          "used_by": [
+            "SourceWorldState.source_world_floor_xy_state"
+          ]
+        },
+        "air_floor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile == null ? Blocks.air.asFloor() : tile.floor();",
+          "rule": "Blocks.air.asFloor() descriptor returned for a missing tile (World.java:108).",
+          "used_by": [
+            "SourceWorldState.source_world_floor_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldFloorXyProof",
+      "rule": "Source-backed World.floor(int, int) state from World.java."
+    },
+    "source_world_floor_xy_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_floor_xy_state",
+      "source_slice": "N2690",
+      "keys": {
+        "floor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile == null ? Blocks.air.asFloor() : tile.floor();",
+          "rule": "Tile floor descriptor, or air_floor when the tile is missing (World.java:108); never null from the guard.",
+          "used_by": [
+            "SourceWorldState.source_world_floor_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldFloorXyProof",
+      "rule": "Source-backed World.floor(int, int) state from World.java."
+    },
+    "source_world_floor_world_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_floor_world_state",
+      "source_slice": "N2690",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tileWorld(x, y);",
+          "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_floor_world_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tileWorld(x, y);",
+          "rule": "Map width in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_floor_world_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tileWorld(x, y);",
+          "rule": "Map height in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_floor_world_state"
+          ]
+        },
+        "tile_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tileWorld(x, y);",
+          "rule": "Tile x precomputed by the twin tileWorld callee (Math.round(x/tilesize)); its body is NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_floor_world_state"
+          ]
+        },
+        "tile_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tileWorld(x, y);",
+          "rule": "Tile y precomputed by the twin tileWorld callee (Math.round(y/tilesize)); its body is NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_floor_world_state"
+          ]
+        },
+        "air_floor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile == null ? Blocks.air.asFloor() : tile.floor();",
+          "rule": "Blocks.air.asFloor() descriptor returned for a missing tile (World.java:113).",
+          "used_by": [
+            "SourceWorldState.source_world_floor_world_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldFloorWorldProof",
+      "rule": "Source-backed World.floorWorld(float, float) state from World.java."
+    },
+    "source_world_floor_world_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_floor_world_state",
+      "source_slice": "N2690",
+      "keys": {
+        "floor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile == null ? Blocks.air.asFloor() : tile.floor();",
+          "rule": "Tile floor descriptor, or air_floor when the tile is missing (World.java:113).",
+          "used_by": [
+            "SourceWorldState.source_world_floor_world_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldFloorWorldProof",
+      "rule": "Source-backed World.floorWorld(float, float) state from World.java."
+    },
+    "source_world_tile_building_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_tile_building_state",
+      "source_slice": "N2690",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tiles.get(x, y);",
+          "rule": "Frame tiles dict \"x,y\" -> {id,x,y,build,floor,build_tile} lookup-result model (C8-33 SLOT-A3); the twin callee tile(int,int)/tileWorld bodies (N918) are NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_building_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tiles.get(x, y);",
+          "rule": "Map width in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_building_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Tile tile = tiles.get(x, y);",
+          "rule": "Map height in tiles for the bounds check.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_building_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Tile tileBuilding(int x, int y){",
+          "rule": "Tile x (World.java:127).",
+          "used_by": [
+            "SourceWorldState.source_world_tile_building_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Tile tileBuilding(int x, int y){",
+          "rule": "Tile y (World.java:127).",
+          "used_by": [
+            "SourceWorldState.source_world_tile_building_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldTileBuildingProof",
+      "rule": "Source-backed World.tileBuilding(int, int) state from World.java."
+    },
+    "source_world_tile_building_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_tile_building_state",
+      "source_slice": "N2690",
+      "keys": {
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            return tile.build.tile;",
+          "rule": "Build tile when a build exists, the tile itself otherwise, null when missing (World.java:128-133).",
+          "used_by": [
+            "SourceWorldState.source_world_tile_building_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldTileBuildingProof",
+      "rule": "Source-backed World.tileBuilding(int, int) state from World.java."
+    },
+    "source_world_set_generating_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_set_generating_state",
+      "source_slice": "N2690",
+      "keys": {
+        "gen": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void setGenerating(boolean gen){",
+          "rule": "New generating flag value (World.java:244).",
+          "used_by": [
+            "SourceWorldState.source_world_set_generating_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldSetGeneratingProof",
+      "rule": "Source-backed World.setGenerating(boolean) state from World.java."
+    },
+    "source_world_set_generating_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_set_generating_state",
+      "source_slice": "N2690",
+      "keys": {
+        "generating": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        this.generating = gen;",
+          "rule": "The generating field after assignment (World.java:245); pair of isGenerating (N2580).",
+          "used_by": [
+            "SourceWorldState.source_world_set_generating_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldSetGeneratingProof",
+      "rule": "Source-backed World.setGenerating(boolean) state from World.java."
     }
   },
   "version": 1

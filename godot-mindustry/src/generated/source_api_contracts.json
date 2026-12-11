@@ -111889,6 +111889,482 @@
       ],
       "runtime_proof": "/root/C08BasicGeneratorBrushProof",
       "rule": "Source-backed BasicGenerator.brush(Seq<Tile>, int) state from BasicGenerator.java."
+    },
+    "SourceWorldState.source_world_add_map_loader_state": {
+      "status": "active",
+      "source_slice": "N2690",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.addMapLoader(Map, Runnable)",
+      "params": [
+        {
+          "name": "custom_map_loaders",
+          "type": "Dictionary",
+          "schema": "source_world_add_map_loader_input.custom_map_loaders"
+        },
+        {
+          "name": "map",
+          "type": "String",
+          "schema": "source_world_add_map_loader_input.map"
+        },
+        {
+          "name": "loader",
+          "type": "Variant",
+          "schema": "source_world_add_map_loader_input.loader"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "custom_map_loaders"
+      ],
+      "tests": [
+        "test_c08_world_add_map_loader_registration",
+        "test_all_c08_world_add_map_loader_input_evidence_is_exact",
+        "test_world_add_map_loader_state",
+        "test_reference_graph_and_actual_c08_world_add_map_loader"
+      ],
+      "runtime_proof": "/root/C08WorldAddMapLoaderProof",
+      "rule": "Source-backed World.addMapLoader(Map, Runnable) state from World.java."
+    },
+    "SourceWorldState.source_world_tile_pos_state": {
+      "status": "active",
+      "source_slice": "N2690",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.tile(int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_tile_pos_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_tile_pos_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_tile_pos_input.height"
+        },
+        {
+          "name": "pos",
+          "type": "int",
+          "schema": "source_world_tile_pos_input.pos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tile"
+      ],
+      "tests": [
+        "test_c08_world_tile_pos_registration",
+        "test_all_c08_world_tile_pos_input_evidence_is_exact",
+        "test_world_tile_pos_state",
+        "test_reference_graph_and_actual_c08_world_tile_pos"
+      ],
+      "runtime_proof": "/root/C08WorldTilePosProof",
+      "rule": "Source-backed World.tile(int) state from World.java."
+    },
+    "SourceWorldState.source_world_raw_tile_state": {
+      "status": "active",
+      "source_slice": "N2690",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.rawTile(int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_raw_tile_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_raw_tile_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_raw_tile_input.height"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_raw_tile_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_raw_tile_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tile",
+        "error"
+      ],
+      "tests": [
+        "test_c08_world_raw_tile_registration",
+        "test_all_c08_world_raw_tile_input_evidence_is_exact",
+        "test_world_raw_tile_state",
+        "test_reference_graph_and_actual_c08_world_raw_tile"
+      ],
+      "runtime_proof": "/root/C08WorldRawTileProof",
+      "rule": "Source-backed World.rawTile(int, int) state from World.java."
+    },
+    "SourceWorldState.source_world_build_xy_state": {
+      "status": "active",
+      "source_slice": "N2690",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.build(int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_build_xy_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_build_xy_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_build_xy_input.height"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_build_xy_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_build_xy_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "build"
+      ],
+      "tests": [
+        "test_c08_world_build_xy_registration",
+        "test_all_c08_world_build_xy_input_evidence_is_exact",
+        "test_world_build_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildXyProof",
+      "rule": "Source-backed World.build(int, int) state from World.java."
+    },
+    "SourceWorldState.source_world_build_pos_state": {
+      "status": "active",
+      "source_slice": "N2690",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.build(int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_build_pos_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_build_pos_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_build_pos_input.height"
+        },
+        {
+          "name": "pos",
+          "type": "int",
+          "schema": "source_world_build_pos_input.pos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "build"
+      ],
+      "tests": [
+        "test_c08_world_build_pos_registration",
+        "test_all_c08_world_build_pos_input_evidence_is_exact",
+        "test_world_build_pos_state",
+        "test_reference_graph_and_actual_c08_world_build_pos"
+      ],
+      "runtime_proof": "/root/C08WorldBuildPosProof",
+      "rule": "Source-backed World.build(int) state from World.java."
+    },
+    "SourceWorldState.source_world_build_world_xy_state": {
+      "status": "active",
+      "source_slice": "N2690",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.buildWorld(float, float)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_build_world_xy_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_build_world_xy_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_build_world_xy_input.height"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_world_build_world_xy_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_world_build_world_xy_input.y"
+        },
+        {
+          "name": "tilesize",
+          "type": "int",
+          "schema": "source_world_build_world_xy_input.tilesize"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "build"
+      ],
+      "tests": [
+        "test_c08_world_build_world_xy_registration",
+        "test_all_c08_world_build_world_xy_input_evidence_is_exact",
+        "test_world_build_world_xy_state",
+        "test_reference_graph_and_actual_c08_world_build_world_xy"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldXyProof",
+      "rule": "Source-backed World.buildWorld(float, float) state from World.java."
+    },
+    "SourceWorldState.source_world_build_world_position_state": {
+      "status": "active",
+      "source_slice": "N2690",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.buildWorld(Position)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_build_world_position_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_build_world_position_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_build_world_position_input.height"
+        },
+        {
+          "name": "pos_x",
+          "type": "float",
+          "schema": "source_world_build_world_position_input.pos_x"
+        },
+        {
+          "name": "pos_y",
+          "type": "float",
+          "schema": "source_world_build_world_position_input.pos_y"
+        },
+        {
+          "name": "tilesize",
+          "type": "int",
+          "schema": "source_world_build_world_position_input.tilesize"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "build"
+      ],
+      "tests": [
+        "test_c08_world_build_world_position_registration",
+        "test_all_c08_world_build_world_position_input_evidence_is_exact",
+        "test_world_build_world_position_state",
+        "test_reference_graph_and_actual_c08_world_build_world_position"
+      ],
+      "runtime_proof": "/root/C08WorldBuildWorldPositionProof",
+      "rule": "Source-backed World.buildWorld(Position) state from World.java."
+    },
+    "SourceWorldState.source_world_floor_xy_state": {
+      "status": "active",
+      "source_slice": "N2690",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.floor(int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_floor_xy_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_floor_xy_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_floor_xy_input.height"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_floor_xy_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_floor_xy_input.y"
+        },
+        {
+          "name": "air_floor",
+          "type": "Variant",
+          "schema": "source_world_floor_xy_input.air_floor"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floor"
+      ],
+      "tests": [
+        "test_c08_world_floor_xy_registration",
+        "test_all_c08_world_floor_xy_input_evidence_is_exact",
+        "test_world_floor_xy_state",
+        "test_reference_graph_and_actual_c08_world_floor_xy"
+      ],
+      "runtime_proof": "/root/C08WorldFloorXyProof",
+      "rule": "Source-backed World.floor(int, int) state from World.java."
+    },
+    "SourceWorldState.source_world_floor_world_state": {
+      "status": "active",
+      "source_slice": "N2690",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.floorWorld(float, float)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_floor_world_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_floor_world_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_floor_world_input.height"
+        },
+        {
+          "name": "tile_x",
+          "type": "int",
+          "schema": "source_world_floor_world_input.tile_x"
+        },
+        {
+          "name": "tile_y",
+          "type": "int",
+          "schema": "source_world_floor_world_input.tile_y"
+        },
+        {
+          "name": "air_floor",
+          "type": "Variant",
+          "schema": "source_world_floor_world_input.air_floor"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floor"
+      ],
+      "tests": [
+        "test_c08_world_floor_world_registration",
+        "test_all_c08_world_floor_world_input_evidence_is_exact",
+        "test_world_floor_world_state",
+        "test_reference_graph_and_actual_c08_world_floor_world"
+      ],
+      "runtime_proof": "/root/C08WorldFloorWorldProof",
+      "rule": "Source-backed World.floorWorld(float, float) state from World.java."
+    },
+    "SourceWorldState.source_world_tile_building_state": {
+      "status": "active",
+      "source_slice": "N2690",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.tileBuilding(int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_tile_building_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_tile_building_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_tile_building_input.height"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_tile_building_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_tile_building_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tile"
+      ],
+      "tests": [
+        "test_c08_world_tile_building_registration",
+        "test_all_c08_world_tile_building_input_evidence_is_exact",
+        "test_world_tile_building_state",
+        "test_reference_graph_and_actual_c08_world_tile_building"
+      ],
+      "runtime_proof": "/root/C08WorldTileBuildingProof",
+      "rule": "Source-backed World.tileBuilding(int, int) state from World.java."
+    },
+    "SourceWorldState.source_world_set_generating_state": {
+      "status": "active",
+      "source_slice": "N2690",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.setGenerating(boolean)",
+      "params": [
+        {
+          "name": "gen",
+          "type": "bool",
+          "schema": "source_world_set_generating_input.gen"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "generating"
+      ],
+      "tests": [
+        "test_c08_world_set_generating_registration",
+        "test_all_c08_world_set_generating_input_evidence_is_exact",
+        "test_world_set_generating_state",
+        "test_reference_graph_and_actual_c08_world_set_generating"
+      ],
+      "runtime_proof": "/root/C08WorldSetGeneratingProof",
+      "rule": "Source-backed World.setGenerating(boolean) state from World.java."
     }
   },
   "policy": {

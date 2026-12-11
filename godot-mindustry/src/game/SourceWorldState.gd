@@ -1,3 +1,19 @@
+# World.addMapLoader(Map, Runnable) (N2690,
+# World.java:56-58): registers a custom map
+# loader in the customMapLoaders ObjectMap
+# (World.java:38). Frame: the loaders map as a
+# Dictionary, the Map as a String token, the
+# Runnable as a descriptor -- registered only,
+# never invoked. ObjectMap.put overwrites an
+# existing key and stores a null value as a
+# present key. GD returns a NEW Dictionary;
+# the input is never mutated. First function
+# in this file by Java order (56 < 60).
+static func source_world_add_map_loader_state(custom_map_loaders: Dictionary, map: String, loader: Variant) -> Dictionary:
+	var result: Dictionary = custom_map_loaders.duplicate()
+	result[map] = loader
+	return {"custom_map_loaders": result}
+
 # World.isInvalidMap() (N2600, World.java:60-62):
 #     public boolean isInvalidMap(){
 #         return invalidMap;
@@ -154,6 +170,116 @@ static func source_world_unit_width_state(tiles_width: int, tilesize: int) -> Di
 static func source_world_unit_height_state(tiles_height: int, tilesize: int) -> Dictionary:
 	return {"unit_height": source_world_height_state(tiles_height)["height"] * tilesize}
 
+# Shared lookup-result frame helper for the
+# N2690 World delegates: the tiles Dictionary
+# maps an x,y key string to a tile Dictionary
+# {id,x,y,build,floor,build_tile}; out of
+# bounds or a missing key is a null tile,
+# matching Tiles.get. The twin callee
+# tile(int,int) body itself is NOT ported.
+static func _world_tile_lookup(tiles: Dictionary, width: int, height: int, x: int, y: int) -> Variant:
+	if x < 0 or x >= width or y < 0 or y >= height:
+		return null
+	return tiles.get(str(x) + "," + str(y), null)
+
+# World.floor(int, int) (N2690, World.java:106-109):
+# the tile floor, or the air floor descriptor
+# when the tile is missing -- the guard checks
+# the tile, not the floor, so a present tile
+# with a null floor keeps null. After
+# unitHeight (102) in Java order.
+static func source_world_floor_xy_state(tiles: Dictionary, width: int, height: int, x: int, y: int, air_floor: Variant) -> Dictionary:
+	var tile: Variant = _world_tile_lookup(tiles, width, height, x, y)
+	return {"floor": air_floor if tile == null else tile.get("floor")}
+
+# World.floorWorld(float, float) (N2690,
+# World.java:111-114): same air-floor guard,
+# but the tile coords arrive precomputed by
+# the twin tileWorld callee (N918) -- its
+# rounding body is NOT ported here.
+static func source_world_floor_world_state(tiles: Dictionary, width: int, height: int, tile_x: int, tile_y: int, air_floor: Variant) -> Dictionary:
+	var tile: Variant = _world_tile_lookup(tiles, width, height, tile_x, tile_y)
+	return {"floor": air_floor if tile == null else tile.get("floor")}
+
+# World.tile(int) (N2690, World.java:117-119):
+# unpacks the packed position into signed
+# short components (Point2.x/y) and looks the
+# tile up. Components wrap modulo 65536 and
+# 0xFFFF unpacks to -1, out of bounds.
+static func source_world_tile_pos_state(tiles: Dictionary, width: int, height: int, pos: int) -> Dictionary:
+	var packed: int = pos & 0xFFFFFFFF
+	var x: int = packed >> 16
+	if x >= 32768:
+		x -= 65536
+	var y: int = packed & 0xFFFF
+	if y >= 32768:
+		y -= 65536
+	return {"tile": _world_tile_lookup(tiles, width, height, x, y)}
+
+# World.tileBuilding(int, int) (N2690,
+# World.java:127-134): with a build, returns
+# the build center tile (tile.build.tile),
+# not the queried tile; without a build, the
+# tile itself; missing tile is null.
+static func source_world_tile_building_state(tiles: Dictionary, width: int, height: int, x: int, y: int) -> Dictionary:
+	var tile: Variant = _world_tile_lookup(tiles, width, height, x, y)
+	if tile == null:
+		return {"tile": null}
+	if tile.get("build") != null:
+		return {"tile": tile.get("build_tile")}
+	return {"tile": tile}
+
+# World.build(int, int) (N2690,
+# World.java:136-140): the tile build
+# descriptor, or null when the tile is
+# missing or has no build -- the two cases
+# are indistinguishable, as in Java.
+static func source_world_build_xy_state(tiles: Dictionary, width: int, height: int, x: int, y: int) -> Dictionary:
+	var tile: Variant = _world_tile_lookup(tiles, width, height, x, y)
+	if tile == null:
+		return {"build": null}
+	return {"build": tile.get("build")}
+
+# World.build(int) (N2690, World.java:142-146):
+# delegates to tile(pos) of this same slice,
+# mirroring the Java delegation chain.
+static func source_world_build_pos_state(tiles: Dictionary, width: int, height: int, pos: int) -> Dictionary:
+	var tile: Variant = source_world_tile_pos_state(tiles, width, height, pos).get("tile")
+	if tile == null:
+		return {"build": null}
+	return {"build": tile.get("build")}
+
+# World.rawTile(int, int) (N2690,
+# World.java:148-150): Tiles.getn THROWS out
+# of bounds, unlike tile() -- the exception
+# message is modeled in the error key; an
+# empty in-bounds slot is a null tile with a
+# null error.
+static func source_world_raw_tile_state(tiles: Dictionary, width: int, height: int, x: int, y: int) -> Dictionary:
+	if x < 0 or x >= width or y < 0 or y >= height:
+		return {"tile": null, "error": str(x) + ", " + str(y) + " out of bounds: width=" + str(width) + ", height=" + str(height)}
+	return {"tile": tiles.get(str(x) + "," + str(y), null), "error": null}
+
+# World.buildWorld(float, float) (N2690,
+# World.java:156-158): rounds world coords to
+# tile coords with Java Math.round semantics
+# (floor of v + 0.5, so -0.5 rounds to 0,
+# unlike GD round) and delegates to
+# build(x, y) of this same slice. tilesize
+# is a frame input, not hard-coded.
+static func source_world_build_world_xy_state(tiles: Dictionary, width: int, height: int, x: float, y: float, tilesize: int) -> Dictionary:
+	var tile_x: int = int(floor(x / float(tilesize) + 0.5))
+	var tile_y: int = int(floor(y / float(tilesize) + 0.5))
+	return source_world_build_xy_state(tiles, width, height, tile_x, tile_y)
+
+# World.buildWorld(Position) (N2690,
+# World.java:160-162): the Position is
+# unpacked by the frame into pos_x/pos_y and
+# delegates to buildWorld(float, float) of
+# this same slice. Before unconv (170).
+static func source_world_build_world_position_state(tiles: Dictionary, width: int, height: int, pos_x: float, pos_y: float, tilesize: int) -> Dictionary:
+	return source_world_build_world_xy_state(tiles, width, height, pos_x, pos_y, tilesize)
+
 # World.unconv(float) (N2556, World.java:170-172):
 #     /** Convert from tile to world coordinates. */
 #     public static float unconv(float coord){
@@ -223,6 +349,16 @@ static func source_world_pack_array_state(x: int, y: int, tiles_width: int) -> D
 # float; the proof pins typeof == TYPE_FLOAT on all four slots.
 static func source_world_get_quad_bounds_state(tiles_width: int, tiles_height: int, tilesize: int, final_world_bounds: float) -> Dictionary:
 	return {"quad_bounds": [-final_world_bounds, -final_world_bounds, tiles_width * tilesize + final_world_bounds * 2.0, tiles_height * tilesize + final_world_bounds * 2.0]}
+
+# World.setGenerating(boolean) (N2690,
+# World.java:244-246): setter pair of
+# isGenerating (N2580, same field line
+# World.java:37); the result envelope
+# carries the generating field as a real
+# bool, not int 1/0. After getQuadBounds
+# (240), before isGenerating (248).
+static func source_world_set_generating_state(gen: bool) -> Dictionary:
+	return {"generating": gen}
 
 # World.isGenerating() (N2580, World.java:248-250):
 #     public boolean isGenerating(){
