@@ -303197,6 +303197,544 @@
       },
       "runtime_proof": "/root/C08UnlockableContentCheckStatsProof",
       "rule": "Source-backed UnlockableContent.checkStats() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_post_init_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state",
+      "source_slice": "N2687",
+      "keys": {
+        "database_category": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(databaseCategory == null || databaseCategory.isEmpty()) databaseCategory = getContentType().name();",
+          "rule": "The databaseCategory field, null when unset: null or empty defaults to the content type name.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state"
+          ]
+        },
+        "database_tag": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(databaseTag == null || databaseTag.isEmpty()) databaseTag = \"default\";",
+          "rule": "The databaseTag field, null when unset: null or empty defaults to default.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state"
+          ]
+        },
+        "content_type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(databaseCategory == null || databaseCategory.isEmpty()) databaseCategory = getContentType().name();",
+          "rule": "Precomputed getContentType().name() for the category default.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state"
+          ]
+        },
+        "shown_planets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        databaseTabs.addAll(shownPlanets);",
+          "rule": "The shownPlanets name list unioned into databaseTabs.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state"
+          ]
+        },
+        "database_tabs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        databaseTabs.addAll(shownPlanets);",
+          "rule": "The existing databaseTabs name list; never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentPostInitProof",
+      "rule": "Source-backed UnlockableContent.postInit() state."
+    },
+    "source_unlockable_content_post_init_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state",
+      "source_slice": "N2687",
+      "keys": {
+        "database_category": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(databaseCategory == null || databaseCategory.isEmpty()) databaseCategory = getContentType().name();",
+          "rule": "The category after defaulting.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state"
+          ]
+        },
+        "database_tag": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(databaseTag == null || databaseTag.isEmpty()) databaseTag = \"default\";",
+          "rule": "The tag after defaulting.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state"
+          ]
+        },
+        "database_tabs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        databaseTabs.addAll(shownPlanets);",
+          "rule": "The unioned tab name list, existing order first, duplicates ignored.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentPostInitProof",
+      "rule": "Source-backed UnlockableContent.postInit() state."
+    },
+    "source_unlockable_content_after_patch_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_after_patch_state",
+      "source_slice": "N2687",
+      "keys": {
+        "stats_intialized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        stats = new Stats();",
+          "rule": "The stats.intialized flag before the reset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_after_patch_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentAfterPatchProof",
+      "rule": "Source-backed UnlockableContent.afterPatch() state."
+    },
+    "source_unlockable_content_after_patch_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_after_patch_state",
+      "source_slice": "N2687",
+      "keys": {
+        "stats_intialized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        stats = new Stats();",
+          "rule": "Always false: a fresh Stats is uninitialized.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_after_patch_state"
+          ]
+        },
+        "stats": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        stats = new Stats();",
+          "rule": "The fresh empty stat entry list.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_after_patch_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentAfterPatchProof",
+      "rule": "Source-backed UnlockableContent.afterPatch() state."
+    },
+    "source_unit_type_post_init_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_post_init_state",
+      "source_slice": "N2687",
+      "keys": {
+        "database_tag": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(databaseTag == null || databaseTag.isEmpty()){",
+          "rule": "The databaseTag field, null when unset.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_post_init_state"
+          ]
+        },
+        "flying": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                databaseTag = \"unit-air\";",
+          "rule": "The flying flag: checked first for the tag.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_post_init_state"
+          ]
+        },
+        "naval": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                databaseTag = \"unit-naval\";",
+          "rule": "The naval flag: checked second for the tag.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_post_init_state"
+          ]
+        },
+        "database_category": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        super.postInit();",
+          "rule": "The databaseCategory field carried into the super leg.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_post_init_state"
+          ]
+        },
+        "content_type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        super.postInit();",
+          "rule": "Precomputed getContentType().name() for the super leg.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_post_init_state"
+          ]
+        },
+        "shown_planets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        super.postInit();",
+          "rule": "The shownPlanets name list for the super leg.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_post_init_state"
+          ]
+        },
+        "database_tabs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        super.postInit();",
+          "rule": "The existing databaseTabs name list for the super leg.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_post_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypePostInitProof",
+      "rule": "Source-backed UnitType.postInit() state."
+    },
+    "source_unit_type_post_init_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_post_init_state",
+      "source_slice": "N2687",
+      "keys": {
+        "database_tag": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                databaseTag = \"unit-ground\";",
+          "rule": "The tag after unit defaulting and the super leg.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_post_init_state"
+          ]
+        },
+        "database_category": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        super.postInit();",
+          "rule": "The category after the super leg defaulting.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_post_init_state"
+          ]
+        },
+        "database_tabs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        super.postInit();",
+          "rule": "The unioned tab name list from the super leg.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_post_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypePostInitProof",
+      "rule": "Source-backed UnitType.postInit() state."
+    },
+    "source_unit_type_before_parse_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_before_parse_state",
+      "source_slice": "N2687",
+      "keys": {
+        "total_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+          "rule": "The totalRequirements memo, null when unset.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_before_parse_state"
+          ]
+        },
+        "cached_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+          "rule": "The cachedRequirements memo, null when unset.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_before_parse_state"
+          ]
+        },
+        "first_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+          "rule": "The firstRequirements memo, null when unset.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_before_parse_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeBeforeParseProof",
+      "rule": "Source-backed UnitType.beforeParse() state."
+    },
+    "source_unit_type_before_parse_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_before_parse_state",
+      "source_slice": "N2687",
+      "keys": {
+        "total_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+          "rule": "Always null after beforeParse.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_before_parse_state"
+          ]
+        },
+        "cached_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+          "rule": "Always null after beforeParse.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_before_parse_state"
+          ]
+        },
+        "first_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+          "rule": "Always null after beforeParse.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_before_parse_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeBeforeParseProof",
+      "rule": "Source-backed UnitType.beforeParse() state."
+    },
+    "source_unit_type_after_patch_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "source_slice": "N2687",
+      "keys": {
+        "stats_intialized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        super.afterPatch();",
+          "rule": "The stats.intialized flag carried into the super leg.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_after_patch_state"
+          ]
+        },
+        "naval": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            naval ? Pathfinder.costNaval :",
+          "rule": "The naval flag: first branch of both ternaries.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_after_patch_state"
+          ]
+        },
+        "allow_leg_step": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            allowLegStep ? Pathfinder.costLegs :",
+          "rule": "The allowLegStep flag: second branch of both ternaries.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_after_patch_state"
+          ]
+        },
+        "flying": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            flying ? Pathfinder.costNone :",
+          "rule": "The flying flag: flowfield branch only, no pathCost branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_after_patch_state"
+          ]
+        },
+        "hovering": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            hovering ? Pathfinder.costHover :",
+          "rule": "The hovering flag: last named branch of both ternaries.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_after_patch_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof",
+      "rule": "Source-backed UnitType.afterPatch() state."
+    },
+    "source_unit_type_after_patch_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "source_slice": "N2687",
+      "keys": {
+        "stats_intialized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        super.afterPatch();",
+          "rule": "Always false after the super stats reset.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_after_patch_state"
+          ]
+        },
+        "stats": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        super.afterPatch();",
+          "rule": "The fresh empty stat entry list from the super leg.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_after_patch_state"
+          ]
+        },
+        "total_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+          "rule": "Always null after afterPatch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_after_patch_state"
+          ]
+        },
+        "cached_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+          "rule": "Always null after afterPatch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_after_patch_state"
+          ]
+        },
+        "first_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+          "rule": "Always null after afterPatch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_after_patch_state"
+          ]
+        },
+        "flowfield_path_type": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        flowfieldPathType = -1;",
+          "rule": "The recomputed Pathfinder cost constant.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_after_patch_state"
+          ]
+        },
+        "path_cost": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        pathCost = null;",
+          "rule": "The recomputed ControlPathfinder cost name.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_after_patch_state"
+          ]
+        },
+        "path_cost_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        pathCostId = -1;",
+          "rule": "The index of pathCost in ControlPathfinder.costTypes.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_after_patch_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof",
+      "rule": "Source-backed UnitType.afterPatch() state."
+    },
+    "source_unit_type_set_engines_mirror_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_set_engines_mirror_state",
+      "source_slice": "N2687",
+      "keys": {
+        "engines": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            engines.add(base);",
+          "rule": "The existing engines list of field dicts; never mutated.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_set_engines_mirror_state"
+          ]
+        },
+        "array": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        for(var base : array){",
+          "rule": "The varargs engine field dicts to mirror-append.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_set_engines_mirror_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSetEnginesMirrorProof",
+      "rule": "Source-backed UnitType.setEnginesMirror(UnitEngine...) state."
+    },
+    "source_unit_type_set_engines_mirror_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_set_engines_mirror_state",
+      "source_slice": "N2687",
+      "keys": {
+        "engines": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            engines.add(engine);",
+          "rule": "The engines list with each base and its mirror appended in order.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_set_engines_mirror_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSetEnginesMirrorProof",
+      "rule": "Source-backed UnitType.setEnginesMirror(UnitEngine...) state."
     }
   },
   "version": 1

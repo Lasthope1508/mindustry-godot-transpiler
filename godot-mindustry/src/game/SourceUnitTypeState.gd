@@ -4,6 +4,7 @@ class_name SourceUnitTypeState
 const source_generated_class_runtime := preload("res://src/game/SourceGeneratedClassRuntime.gd")
 const source_runtime_owner_registry := preload("res://src/game/SourceRuntimeOwnerRegistry.gd")
 const source_text := preload("res://src/game/SourceUnitTypeSourceTextState.gd")
+const source_content_registry_runtime_state := preload("res://src/game/SourceContentRegistryRuntimeState.gd")
 
 static func _generated_call(generated_method: String, generated_args: Array) -> Variant:
 	return source_generated_class_runtime.call_java_method("res://src/generated/classes/mindustry/type/UnitType.gd", generated_method, generated_args, null)
@@ -261,6 +262,57 @@ static func source_unit_type_weapons_dps_sum_state(weapons_dps: Array) -> Dictio
 	for value in weapons_dps:
 		total += float(value)
 	return {"weapons_dps_sum": total}
+
+# UnitType.postInit() (N2687, UnitType.java:536-548):
+# an unset database tag becomes the air, naval or
+# ground unit tag, then super.postInit() runs. The
+# frame carries the tag (null when unset), the
+# flying/naval flags and the super frame; GD calls
+# the ported UnlockableContent.postInit of this same
+# slice for the super leg. Third of the six N2687
+# bundled methods, before afterPatch (1301).
+# TRAP (flag order): flying is checked before naval.
+# Draft correction: the draft listed last stmt 539;
+# the pinned body ends at 548 with the super call.
+static func source_unit_type_post_init_state(database_tag: Variant, flying: bool, naval: bool, database_category: Variant, content_type_name: String, shown_planets: Array, database_tabs: Array) -> Dictionary:
+	var tag: Variant = database_tag
+	if tag == null or tag == "":
+		if flying:
+			tag = "unit-air"
+		elif naval:
+			tag = "unit-naval"
+		else:
+			tag = "unit-ground"
+	return source_content_registry_runtime_state.source_unlockable_content_post_init_state(database_category, tag, content_type_name, shown_planets, database_tabs)
+
+# UnitType.afterPatch() (N2687, UnitType.java:
+# 1301-1310) with the private initPathType helper
+# (889-909): super resets stats, the requirement
+# memos null, and the path type recomputes from the
+# naval/allowLegStep/flying/hovering flags. GD calls
+# the ported UnlockableContent.afterPatch of this
+# same slice for the super leg. Fifth of the six
+# N2687 bundled methods, before beforeParse (1312).
+# TRAP (no flying cost): the pathCost ternary has
+# no flying branch -- a flying unit gets the ground
+# path cost with the none flowfield. Naval beats
+# allowLegStep in both ternaries.
+static func source_unit_type_after_patch_state(stats_intialized: bool, naval: bool, allow_leg_step: bool, flying: bool, hovering: bool) -> Dictionary:
+	var super_state: Dictionary = source_content_registry_runtime_state.source_unlockable_content_after_patch_state(stats_intialized)
+	var flowfield_path_type: int = 2 if naval else 1 if allow_leg_step else 4 if flying else 5 if hovering else 0
+	var path_cost: String = "ControlPathfinder.costNaval" if naval else "ControlPathfinder.costLegs" if allow_leg_step else "ControlPathfinder.costHover" if hovering else "ControlPathfinder.costGround"
+	var path_cost_id: int = 3 if naval else 2 if allow_leg_step else 1 if hovering else 0
+	return {"stats_intialized": super_state.get("stats_intialized"), "stats": super_state.get("stats"), "total_requirements": null, "cached_requirements": null, "first_requirements": null, "flowfield_path_type": flowfield_path_type, "path_cost": path_cost, "path_cost_id": path_cost_id}
+
+# UnitType.beforeParse() (N2687, UnitType.java:
+# 1312-1314): nulls the three requirement memos
+# before parsing. Fourth of the six N2687 bundled
+# methods, after afterPatch (1301) in Java order,
+# before getBuildTime (1317).
+# TRAP (chained): all three null even when some
+# are already null.
+static func source_unit_type_before_parse_state(total_requirements: Variant, cached_requirements: Variant, first_requirements: Variant) -> Dictionary:
+	return {"total_requirements": null, "cached_requirements": null, "first_requirements": null}
 
 # UnitType.getBuildTime() (N2661, UnitType.java:1317-1320):
 #     public float getBuildTime(){
@@ -609,6 +661,30 @@ static func source_unit_type_sense_state(sensor: String, health: float, armor: f
 			return {"sense": float(logic_id)}
 		_:
 			return {"sense": NAN}
+
+# UnitType.setEnginesMirror(UnitEngine...) (N2687,
+# UnitType.java:1459-1469): appends each base engine
+# as-is, then its copy with x negated and rotation
+# mirrored, wrapped by a full turn when negative.
+# The frame carries the existing engines and the
+# varargs array as field dicts; the copy reuses the
+# ported UnitEngine.copy below. Sixth of the six
+# N2687 bundled methods, after sense (1433).
+# TRAP (aliasing): the base dict is aliased into
+# the result; only the mirror is a distinct copy.
+# TRAP (zero sign): negating a zero x flips its
+# sign; rotation 180 mirrors to positive zero.
+static func source_unit_type_set_engines_mirror_state(engines: Array, array: Array) -> Dictionary:
+	var result: Array = engines.duplicate()
+	for base in array:
+		result.append(base)
+		var engine: Dictionary = source_unit_engine_copy_state(base.get("x"), base.get("y"), base.get("radius"), base.get("rotation"))
+		engine["x"] = -float(engine.get("x"))
+		engine["rotation"] = 180.0 - float(engine.get("rotation"))
+		if float(engine.get("rotation")) < 0.0:
+			engine["rotation"] = float(engine.get("rotation")) + 360.0
+		result.append(engine)
+	return {"engines": result}
 
 # UnitType.UnitEngine.copy() (N2668, UnitType.java:2057-2059):
 #     public UnitEngine copy(){

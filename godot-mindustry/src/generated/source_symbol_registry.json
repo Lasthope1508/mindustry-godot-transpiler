@@ -233194,6 +233194,694 @@
         "test_reference_graph_and_actual_c08_unlockable_content_check_stats"
       ],
       "runtime_proof": "/root/C08UnlockableContentCheckStatsProof"
+    },
+    "source_unlockable_content_post_init_input.database_category": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state",
+      "godot_symbol": "source_unlockable_content_post_init_input.database_category",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.postInit()",
+      "java_expr": "        if(databaseCategory == null || databaseCategory.isEmpty()) databaseCategory = getContentType().name();",
+      "rule": "The databaseCategory field, null when unset: null or empty defaults to the content type name.",
+      "tests": [
+        "test_c08_unlockable_content_post_init_registration",
+        "test_all_c08_unlockable_content_post_init_input_evidence_is_exact",
+        "test_unlockable_content_post_init_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_post_init"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentPostInitProof"
+    },
+    "source_unlockable_content_post_init_input.database_tag": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state",
+      "godot_symbol": "source_unlockable_content_post_init_input.database_tag",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.postInit()",
+      "java_expr": "        if(databaseTag == null || databaseTag.isEmpty()) databaseTag = \"default\";",
+      "rule": "The databaseTag field, null when unset: null or empty defaults to default.",
+      "tests": [
+        "test_c08_unlockable_content_post_init_registration",
+        "test_all_c08_unlockable_content_post_init_input_evidence_is_exact",
+        "test_unlockable_content_post_init_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_post_init"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentPostInitProof"
+    },
+    "source_unlockable_content_post_init_input.content_type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state",
+      "godot_symbol": "source_unlockable_content_post_init_input.content_type_name",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.postInit()",
+      "java_expr": "        if(databaseCategory == null || databaseCategory.isEmpty()) databaseCategory = getContentType().name();",
+      "rule": "Precomputed getContentType().name() for the category default.",
+      "tests": [
+        "test_c08_unlockable_content_post_init_registration",
+        "test_all_c08_unlockable_content_post_init_input_evidence_is_exact",
+        "test_unlockable_content_post_init_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_post_init"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentPostInitProof"
+    },
+    "source_unlockable_content_post_init_input.shown_planets": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state",
+      "godot_symbol": "source_unlockable_content_post_init_input.shown_planets",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.postInit()",
+      "java_expr": "        databaseTabs.addAll(shownPlanets);",
+      "rule": "The shownPlanets name list unioned into databaseTabs.",
+      "tests": [
+        "test_c08_unlockable_content_post_init_registration",
+        "test_all_c08_unlockable_content_post_init_input_evidence_is_exact",
+        "test_unlockable_content_post_init_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_post_init"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentPostInitProof"
+    },
+    "source_unlockable_content_post_init_input.database_tabs": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state",
+      "godot_symbol": "source_unlockable_content_post_init_input.database_tabs",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.postInit()",
+      "java_expr": "        databaseTabs.addAll(shownPlanets);",
+      "rule": "The existing databaseTabs name list; never mutated.",
+      "tests": [
+        "test_c08_unlockable_content_post_init_registration",
+        "test_all_c08_unlockable_content_post_init_input_evidence_is_exact",
+        "test_unlockable_content_post_init_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_post_init"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentPostInitProof"
+    },
+    "source_unlockable_content_post_init_result.database_category": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state",
+      "godot_symbol": "source_unlockable_content_post_init_result.database_category",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.postInit()",
+      "java_expr": "        if(databaseCategory == null || databaseCategory.isEmpty()) databaseCategory = getContentType().name();",
+      "rule": "The category after defaulting.",
+      "tests": [
+        "test_c08_unlockable_content_post_init_registration",
+        "test_all_c08_unlockable_content_post_init_input_evidence_is_exact",
+        "test_unlockable_content_post_init_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_post_init"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentPostInitProof"
+    },
+    "source_unlockable_content_post_init_result.database_tag": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state",
+      "godot_symbol": "source_unlockable_content_post_init_result.database_tag",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.postInit()",
+      "java_expr": "        if(databaseTag == null || databaseTag.isEmpty()) databaseTag = \"default\";",
+      "rule": "The tag after defaulting.",
+      "tests": [
+        "test_c08_unlockable_content_post_init_registration",
+        "test_all_c08_unlockable_content_post_init_input_evidence_is_exact",
+        "test_unlockable_content_post_init_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_post_init"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentPostInitProof"
+    },
+    "source_unlockable_content_post_init_result.database_tabs": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state",
+      "godot_symbol": "source_unlockable_content_post_init_result.database_tabs",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.postInit()",
+      "java_expr": "        databaseTabs.addAll(shownPlanets);",
+      "rule": "The unioned tab name list, existing order first, duplicates ignored.",
+      "tests": [
+        "test_c08_unlockable_content_post_init_registration",
+        "test_all_c08_unlockable_content_post_init_input_evidence_is_exact",
+        "test_unlockable_content_post_init_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_post_init"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentPostInitProof"
+    },
+    "source_unlockable_content_after_patch_input.stats_intialized": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_after_patch_state",
+      "godot_symbol": "source_unlockable_content_after_patch_input.stats_intialized",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.afterPatch()",
+      "java_expr": "        stats = new Stats();",
+      "rule": "The stats.intialized flag before the reset.",
+      "tests": [
+        "test_c08_unlockable_content_after_patch_registration",
+        "test_all_c08_unlockable_content_after_patch_input_evidence_is_exact",
+        "test_unlockable_content_after_patch_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentAfterPatchProof"
+    },
+    "source_unlockable_content_after_patch_result.stats_intialized": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_after_patch_state",
+      "godot_symbol": "source_unlockable_content_after_patch_result.stats_intialized",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.afterPatch()",
+      "java_expr": "        stats = new Stats();",
+      "rule": "Always false: a fresh Stats is uninitialized.",
+      "tests": [
+        "test_c08_unlockable_content_after_patch_registration",
+        "test_all_c08_unlockable_content_after_patch_input_evidence_is_exact",
+        "test_unlockable_content_after_patch_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentAfterPatchProof"
+    },
+    "source_unlockable_content_after_patch_result.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_after_patch_state",
+      "godot_symbol": "source_unlockable_content_after_patch_result.stats",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.afterPatch()",
+      "java_expr": "        stats = new Stats();",
+      "rule": "The fresh empty stat entry list.",
+      "tests": [
+        "test_c08_unlockable_content_after_patch_registration",
+        "test_all_c08_unlockable_content_after_patch_input_evidence_is_exact",
+        "test_unlockable_content_after_patch_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentAfterPatchProof"
+    },
+    "source_unit_type_post_init_input.database_tag": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_post_init_state",
+      "godot_symbol": "source_unit_type_post_init_input.database_tag",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.postInit()",
+      "java_expr": "        if(databaseTag == null || databaseTag.isEmpty()){",
+      "rule": "The databaseTag field, null when unset.",
+      "tests": [
+        "test_c08_unit_type_post_init_registration",
+        "test_all_c08_unit_type_post_init_input_evidence_is_exact",
+        "test_unit_type_post_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_post_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypePostInitProof"
+    },
+    "source_unit_type_post_init_input.flying": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_post_init_state",
+      "godot_symbol": "source_unit_type_post_init_input.flying",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.postInit()",
+      "java_expr": "                databaseTag = \"unit-air\";",
+      "rule": "The flying flag: checked first for the tag.",
+      "tests": [
+        "test_c08_unit_type_post_init_registration",
+        "test_all_c08_unit_type_post_init_input_evidence_is_exact",
+        "test_unit_type_post_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_post_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypePostInitProof"
+    },
+    "source_unit_type_post_init_input.naval": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_post_init_state",
+      "godot_symbol": "source_unit_type_post_init_input.naval",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.postInit()",
+      "java_expr": "                databaseTag = \"unit-naval\";",
+      "rule": "The naval flag: checked second for the tag.",
+      "tests": [
+        "test_c08_unit_type_post_init_registration",
+        "test_all_c08_unit_type_post_init_input_evidence_is_exact",
+        "test_unit_type_post_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_post_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypePostInitProof"
+    },
+    "source_unit_type_post_init_input.database_category": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_post_init_state",
+      "godot_symbol": "source_unit_type_post_init_input.database_category",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.postInit()",
+      "java_expr": "        super.postInit();",
+      "rule": "The databaseCategory field carried into the super leg.",
+      "tests": [
+        "test_c08_unit_type_post_init_registration",
+        "test_all_c08_unit_type_post_init_input_evidence_is_exact",
+        "test_unit_type_post_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_post_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypePostInitProof"
+    },
+    "source_unit_type_post_init_input.content_type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_post_init_state",
+      "godot_symbol": "source_unit_type_post_init_input.content_type_name",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.postInit()",
+      "java_expr": "        super.postInit();",
+      "rule": "Precomputed getContentType().name() for the super leg.",
+      "tests": [
+        "test_c08_unit_type_post_init_registration",
+        "test_all_c08_unit_type_post_init_input_evidence_is_exact",
+        "test_unit_type_post_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_post_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypePostInitProof"
+    },
+    "source_unit_type_post_init_input.shown_planets": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_post_init_state",
+      "godot_symbol": "source_unit_type_post_init_input.shown_planets",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.postInit()",
+      "java_expr": "        super.postInit();",
+      "rule": "The shownPlanets name list for the super leg.",
+      "tests": [
+        "test_c08_unit_type_post_init_registration",
+        "test_all_c08_unit_type_post_init_input_evidence_is_exact",
+        "test_unit_type_post_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_post_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypePostInitProof"
+    },
+    "source_unit_type_post_init_input.database_tabs": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_post_init_state",
+      "godot_symbol": "source_unit_type_post_init_input.database_tabs",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.postInit()",
+      "java_expr": "        super.postInit();",
+      "rule": "The existing databaseTabs name list for the super leg.",
+      "tests": [
+        "test_c08_unit_type_post_init_registration",
+        "test_all_c08_unit_type_post_init_input_evidence_is_exact",
+        "test_unit_type_post_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_post_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypePostInitProof"
+    },
+    "source_unit_type_post_init_result.database_tag": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_post_init_state",
+      "godot_symbol": "source_unit_type_post_init_result.database_tag",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.postInit()",
+      "java_expr": "                databaseTag = \"unit-ground\";",
+      "rule": "The tag after unit defaulting and the super leg.",
+      "tests": [
+        "test_c08_unit_type_post_init_registration",
+        "test_all_c08_unit_type_post_init_input_evidence_is_exact",
+        "test_unit_type_post_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_post_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypePostInitProof"
+    },
+    "source_unit_type_post_init_result.database_category": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_post_init_state",
+      "godot_symbol": "source_unit_type_post_init_result.database_category",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.postInit()",
+      "java_expr": "        super.postInit();",
+      "rule": "The category after the super leg defaulting.",
+      "tests": [
+        "test_c08_unit_type_post_init_registration",
+        "test_all_c08_unit_type_post_init_input_evidence_is_exact",
+        "test_unit_type_post_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_post_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypePostInitProof"
+    },
+    "source_unit_type_post_init_result.database_tabs": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_post_init_state",
+      "godot_symbol": "source_unit_type_post_init_result.database_tabs",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.postInit()",
+      "java_expr": "        super.postInit();",
+      "rule": "The unioned tab name list from the super leg.",
+      "tests": [
+        "test_c08_unit_type_post_init_registration",
+        "test_all_c08_unit_type_post_init_input_evidence_is_exact",
+        "test_unit_type_post_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_post_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypePostInitProof"
+    },
+    "source_unit_type_before_parse_input.total_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_before_parse_state",
+      "godot_symbol": "source_unit_type_before_parse_input.total_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.beforeParse()",
+      "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+      "rule": "The totalRequirements memo, null when unset.",
+      "tests": [
+        "test_c08_unit_type_before_parse_registration",
+        "test_all_c08_unit_type_before_parse_input_evidence_is_exact",
+        "test_unit_type_before_parse_state",
+        "test_reference_graph_and_actual_c08_unit_type_before_parse"
+      ],
+      "runtime_proof": "/root/C08UnitTypeBeforeParseProof"
+    },
+    "source_unit_type_before_parse_input.cached_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_before_parse_state",
+      "godot_symbol": "source_unit_type_before_parse_input.cached_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.beforeParse()",
+      "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+      "rule": "The cachedRequirements memo, null when unset.",
+      "tests": [
+        "test_c08_unit_type_before_parse_registration",
+        "test_all_c08_unit_type_before_parse_input_evidence_is_exact",
+        "test_unit_type_before_parse_state",
+        "test_reference_graph_and_actual_c08_unit_type_before_parse"
+      ],
+      "runtime_proof": "/root/C08UnitTypeBeforeParseProof"
+    },
+    "source_unit_type_before_parse_input.first_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_before_parse_state",
+      "godot_symbol": "source_unit_type_before_parse_input.first_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.beforeParse()",
+      "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+      "rule": "The firstRequirements memo, null when unset.",
+      "tests": [
+        "test_c08_unit_type_before_parse_registration",
+        "test_all_c08_unit_type_before_parse_input_evidence_is_exact",
+        "test_unit_type_before_parse_state",
+        "test_reference_graph_and_actual_c08_unit_type_before_parse"
+      ],
+      "runtime_proof": "/root/C08UnitTypeBeforeParseProof"
+    },
+    "source_unit_type_before_parse_result.total_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_before_parse_state",
+      "godot_symbol": "source_unit_type_before_parse_result.total_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.beforeParse()",
+      "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+      "rule": "Always null after beforeParse.",
+      "tests": [
+        "test_c08_unit_type_before_parse_registration",
+        "test_all_c08_unit_type_before_parse_input_evidence_is_exact",
+        "test_unit_type_before_parse_state",
+        "test_reference_graph_and_actual_c08_unit_type_before_parse"
+      ],
+      "runtime_proof": "/root/C08UnitTypeBeforeParseProof"
+    },
+    "source_unit_type_before_parse_result.cached_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_before_parse_state",
+      "godot_symbol": "source_unit_type_before_parse_result.cached_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.beforeParse()",
+      "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+      "rule": "Always null after beforeParse.",
+      "tests": [
+        "test_c08_unit_type_before_parse_registration",
+        "test_all_c08_unit_type_before_parse_input_evidence_is_exact",
+        "test_unit_type_before_parse_state",
+        "test_reference_graph_and_actual_c08_unit_type_before_parse"
+      ],
+      "runtime_proof": "/root/C08UnitTypeBeforeParseProof"
+    },
+    "source_unit_type_before_parse_result.first_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_before_parse_state",
+      "godot_symbol": "source_unit_type_before_parse_result.first_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.beforeParse()",
+      "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+      "rule": "Always null after beforeParse.",
+      "tests": [
+        "test_c08_unit_type_before_parse_registration",
+        "test_all_c08_unit_type_before_parse_input_evidence_is_exact",
+        "test_unit_type_before_parse_state",
+        "test_reference_graph_and_actual_c08_unit_type_before_parse"
+      ],
+      "runtime_proof": "/root/C08UnitTypeBeforeParseProof"
+    },
+    "source_unit_type_after_patch_input.stats_intialized": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "godot_symbol": "source_unit_type_after_patch_input.stats_intialized",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.afterPatch()",
+      "java_expr": "        super.afterPatch();",
+      "rule": "The stats.intialized flag carried into the super leg.",
+      "tests": [
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof"
+    },
+    "source_unit_type_after_patch_input.naval": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "godot_symbol": "source_unit_type_after_patch_input.naval",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.afterPatch()",
+      "java_expr": "            naval ? Pathfinder.costNaval :",
+      "rule": "The naval flag: first branch of both ternaries.",
+      "tests": [
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof"
+    },
+    "source_unit_type_after_patch_input.allow_leg_step": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "godot_symbol": "source_unit_type_after_patch_input.allow_leg_step",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.afterPatch()",
+      "java_expr": "            allowLegStep ? Pathfinder.costLegs :",
+      "rule": "The allowLegStep flag: second branch of both ternaries.",
+      "tests": [
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof"
+    },
+    "source_unit_type_after_patch_input.flying": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "godot_symbol": "source_unit_type_after_patch_input.flying",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.afterPatch()",
+      "java_expr": "            flying ? Pathfinder.costNone :",
+      "rule": "The flying flag: flowfield branch only, no pathCost branch.",
+      "tests": [
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof"
+    },
+    "source_unit_type_after_patch_input.hovering": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "godot_symbol": "source_unit_type_after_patch_input.hovering",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.afterPatch()",
+      "java_expr": "            hovering ? Pathfinder.costHover :",
+      "rule": "The hovering flag: last named branch of both ternaries.",
+      "tests": [
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof"
+    },
+    "source_unit_type_after_patch_result.stats_intialized": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "godot_symbol": "source_unit_type_after_patch_result.stats_intialized",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.afterPatch()",
+      "java_expr": "        super.afterPatch();",
+      "rule": "Always false after the super stats reset.",
+      "tests": [
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof"
+    },
+    "source_unit_type_after_patch_result.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "godot_symbol": "source_unit_type_after_patch_result.stats",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.afterPatch()",
+      "java_expr": "        super.afterPatch();",
+      "rule": "The fresh empty stat entry list from the super leg.",
+      "tests": [
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof"
+    },
+    "source_unit_type_after_patch_result.total_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "godot_symbol": "source_unit_type_after_patch_result.total_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.afterPatch()",
+      "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+      "rule": "Always null after afterPatch.",
+      "tests": [
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof"
+    },
+    "source_unit_type_after_patch_result.cached_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "godot_symbol": "source_unit_type_after_patch_result.cached_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.afterPatch()",
+      "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+      "rule": "Always null after afterPatch.",
+      "tests": [
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof"
+    },
+    "source_unit_type_after_patch_result.first_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "godot_symbol": "source_unit_type_after_patch_result.first_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.afterPatch()",
+      "java_expr": "        totalRequirements = cachedRequirements = firstRequirements = null;",
+      "rule": "Always null after afterPatch.",
+      "tests": [
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof"
+    },
+    "source_unit_type_after_patch_result.flowfield_path_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "godot_symbol": "source_unit_type_after_patch_result.flowfield_path_type",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.afterPatch()",
+      "java_expr": "        flowfieldPathType = -1;",
+      "rule": "The recomputed Pathfinder cost constant.",
+      "tests": [
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof"
+    },
+    "source_unit_type_after_patch_result.path_cost": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "godot_symbol": "source_unit_type_after_patch_result.path_cost",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.afterPatch()",
+      "java_expr": "        pathCost = null;",
+      "rule": "The recomputed ControlPathfinder cost name.",
+      "tests": [
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof"
+    },
+    "source_unit_type_after_patch_result.path_cost_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_after_patch_state",
+      "godot_symbol": "source_unit_type_after_patch_result.path_cost_id",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.afterPatch()",
+      "java_expr": "        pathCostId = -1;",
+      "rule": "The index of pathCost in ControlPathfinder.costTypes.",
+      "tests": [
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch"
+      ],
+      "runtime_proof": "/root/C08UnitTypeAfterPatchProof"
+    },
+    "source_unit_type_set_engines_mirror_input.engines": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_set_engines_mirror_state",
+      "godot_symbol": "source_unit_type_set_engines_mirror_input.engines",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.setEnginesMirror(UnitEngine...)",
+      "java_expr": "            engines.add(base);",
+      "rule": "The existing engines list of field dicts; never mutated.",
+      "tests": [
+        "test_c08_unit_type_set_engines_mirror_registration",
+        "test_all_c08_unit_type_set_engines_mirror_input_evidence_is_exact",
+        "test_unit_type_set_engines_mirror_state",
+        "test_reference_graph_and_actual_c08_unit_type_set_engines_mirror"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSetEnginesMirrorProof"
+    },
+    "source_unit_type_set_engines_mirror_input.array": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_set_engines_mirror_state",
+      "godot_symbol": "source_unit_type_set_engines_mirror_input.array",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.setEnginesMirror(UnitEngine...)",
+      "java_expr": "        for(var base : array){",
+      "rule": "The varargs engine field dicts to mirror-append.",
+      "tests": [
+        "test_c08_unit_type_set_engines_mirror_registration",
+        "test_all_c08_unit_type_set_engines_mirror_input_evidence_is_exact",
+        "test_unit_type_set_engines_mirror_state",
+        "test_reference_graph_and_actual_c08_unit_type_set_engines_mirror"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSetEnginesMirrorProof"
+    },
+    "source_unit_type_set_engines_mirror_result.engines": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_set_engines_mirror_state",
+      "godot_symbol": "source_unit_type_set_engines_mirror_result.engines",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.setEnginesMirror(UnitEngine...)",
+      "java_expr": "            engines.add(engine);",
+      "rule": "The engines list with each base and its mirror appended in order.",
+      "tests": [
+        "test_c08_unit_type_set_engines_mirror_registration",
+        "test_all_c08_unit_type_set_engines_mirror_input_evidence_is_exact",
+        "test_unit_type_set_engines_mirror_state",
+        "test_reference_graph_and_actual_c08_unit_type_set_engines_mirror"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSetEnginesMirrorProof"
     }
   },
   "version": 1

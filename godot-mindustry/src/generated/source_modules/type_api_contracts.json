@@ -6104,6 +6104,173 @@
       "rule": "Source-backed TeamEntry.getContentType() state from TeamEntry.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state; SourceContentRegistryRuntimeState.source_unlockable_content_after_patch_state; SourceUnitTypeState.source_unit_type_post_init_state; SourceUnitTypeState.source_unit_type_before_parse_state; SourceUnitTypeState.source_unit_type_after_patch_state; SourceUnitTypeState.source_unit_type_set_engines_mirror_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_unlockable_content_post_init_state; SourceContentRegistryRuntimeState.source_unlockable_content_after_patch_state; SourceUnitTypeState.source_unit_type_post_init_state; SourceUnitTypeState.source_unit_type_before_parse_state; SourceUnitTypeState.source_unit_type_after_patch_state; SourceUnitTypeState.source_unit_type_set_engines_mirror_state",
+      "status": "active",
+      "source_slice": "N2687",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "UnlockableContent.postInit(); UnlockableContent.afterPatch(); UnitType.postInit(); UnitType.beforeParse(); UnitType.afterPatch(); UnitType.setEnginesMirror(UnitEngine...)",
+      "params": [
+        {
+          "name": "database_category",
+          "type": "Variant",
+          "schema": "source_unlockable_content_post_init_input.database_category"
+        },
+        {
+          "name": "database_tag",
+          "type": "Variant",
+          "schema": "source_unlockable_content_post_init_input.database_tag"
+        },
+        {
+          "name": "content_type_name",
+          "type": "String",
+          "schema": "source_unlockable_content_post_init_input.content_type_name"
+        },
+        {
+          "name": "shown_planets",
+          "type": "Array",
+          "schema": "source_unlockable_content_post_init_input.shown_planets"
+        },
+        {
+          "name": "database_tabs",
+          "type": "Array",
+          "schema": "source_unlockable_content_post_init_input.database_tabs"
+        },
+        {
+          "name": "stats_intialized",
+          "type": "bool",
+          "schema": "source_unlockable_content_after_patch_input.stats_intialized"
+        },
+        {
+          "name": "database_tag",
+          "type": "Variant",
+          "schema": "source_unit_type_post_init_input.database_tag"
+        },
+        {
+          "name": "flying",
+          "type": "bool",
+          "schema": "source_unit_type_post_init_input.flying"
+        },
+        {
+          "name": "naval",
+          "type": "bool",
+          "schema": "source_unit_type_post_init_input.naval"
+        },
+        {
+          "name": "database_category",
+          "type": "Variant",
+          "schema": "source_unit_type_post_init_input.database_category"
+        },
+        {
+          "name": "content_type_name",
+          "type": "String",
+          "schema": "source_unit_type_post_init_input.content_type_name"
+        },
+        {
+          "name": "shown_planets",
+          "type": "Array",
+          "schema": "source_unit_type_post_init_input.shown_planets"
+        },
+        {
+          "name": "database_tabs",
+          "type": "Array",
+          "schema": "source_unit_type_post_init_input.database_tabs"
+        },
+        {
+          "name": "total_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_before_parse_input.total_requirements"
+        },
+        {
+          "name": "cached_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_before_parse_input.cached_requirements"
+        },
+        {
+          "name": "first_requirements",
+          "type": "Variant",
+          "schema": "source_unit_type_before_parse_input.first_requirements"
+        },
+        {
+          "name": "stats_intialized",
+          "type": "bool",
+          "schema": "source_unit_type_after_patch_input.stats_intialized"
+        },
+        {
+          "name": "naval",
+          "type": "bool",
+          "schema": "source_unit_type_after_patch_input.naval"
+        },
+        {
+          "name": "allow_leg_step",
+          "type": "bool",
+          "schema": "source_unit_type_after_patch_input.allow_leg_step"
+        },
+        {
+          "name": "flying",
+          "type": "bool",
+          "schema": "source_unit_type_after_patch_input.flying"
+        },
+        {
+          "name": "hovering",
+          "type": "bool",
+          "schema": "source_unit_type_after_patch_input.hovering"
+        },
+        {
+          "name": "engines",
+          "type": "Array",
+          "schema": "source_unit_type_set_engines_mirror_input.engines"
+        },
+        {
+          "name": "array",
+          "type": "Array",
+          "schema": "source_unit_type_set_engines_mirror_input.array"
+        }
+      ],
+      "return_keys": [
+        "database_category",
+        "database_tag",
+        "database_tabs",
+        "stats_intialized",
+        "stats",
+        "total_requirements",
+        "cached_requirements",
+        "first_requirements",
+        "flowfield_path_type",
+        "path_cost",
+        "path_cost_id",
+        "engines"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_post_init_registration",
+        "test_all_c08_unlockable_content_post_init_input_evidence_is_exact",
+        "test_unlockable_content_post_init_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_post_init",
+        "test_c08_unlockable_content_after_patch_registration",
+        "test_all_c08_unlockable_content_after_patch_input_evidence_is_exact",
+        "test_unlockable_content_after_patch_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_after_patch",
+        "test_c08_unit_type_post_init_registration",
+        "test_all_c08_unit_type_post_init_input_evidence_is_exact",
+        "test_unit_type_post_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_post_init",
+        "test_c08_unit_type_before_parse_registration",
+        "test_all_c08_unit_type_before_parse_input_evidence_is_exact",
+        "test_unit_type_before_parse_state",
+        "test_reference_graph_and_actual_c08_unit_type_before_parse",
+        "test_c08_unit_type_after_patch_registration",
+        "test_all_c08_unit_type_after_patch_input_evidence_is_exact",
+        "test_unit_type_after_patch_state",
+        "test_reference_graph_and_actual_c08_unit_type_after_patch",
+        "test_c08_unit_type_set_engines_mirror_registration",
+        "test_all_c08_unit_type_set_engines_mirror_input_evidence_is_exact",
+        "test_unit_type_set_engines_mirror_state",
+        "test_reference_graph_and_actual_c08_unit_type_set_engines_mirror"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentPostInitProof; /root/C08UnlockableContentAfterPatchProof; /root/C08UnitTypePostInitProof; /root/C08UnitTypeBeforeParseProof; /root/C08UnitTypeAfterPatchProof; /root/C08UnitTypeSetEnginesMirrorProof",
+      "rule": "Source-backed bundled lifecycle postInit/afterPatch/engines state (N2687).",
+      "return_type": "Dictionary"
+    },
     "SourceGenerateFilterState.source_generate_filter_simple_name_state; SourceGenerateFilterState.source_generate_filter_name_state; SourceWorldState.source_world_filter_context_state; SourceWorldState.source_world_make_sector_context_state; SourceTechTreeState.source_tech_tree_context_state; SourceContentRegistryRuntimeState.source_unlockable_content_get_logic_id_state; SourceContentRegistryRuntimeState.source_planet_get_sector_state; SourceUIState.source_ui_get_icon_state; SourceUIState.source_ui_get_icon_string_state; SourceGenerateFilterState.source_mirror_filter_left_state; SourceMapState.source_map_get_hight_score_state": {
       "canonical_contract": "source_api_contracts.SourceGenerateFilterState.source_generate_filter_simple_name_state; SourceGenerateFilterState.source_generate_filter_name_state; SourceWorldState.source_world_filter_context_state; SourceWorldState.source_world_make_sector_context_state; SourceTechTreeState.source_tech_tree_context_state; SourceContentRegistryRuntimeState.source_unlockable_content_get_logic_id_state; SourceContentRegistryRuntimeState.source_planet_get_sector_state; SourceUIState.source_ui_get_icon_state; SourceUIState.source_ui_get_icon_string_state; SourceGenerateFilterState.source_mirror_filter_left_state; SourceMapState.source_map_get_hight_score_state",
       "status": "active",

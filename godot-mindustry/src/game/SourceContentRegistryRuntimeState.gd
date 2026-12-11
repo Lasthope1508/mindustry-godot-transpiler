@@ -3134,6 +3134,42 @@ static func source_status_effect_set_stats_state(damage_multiplier: float, healt
 static func source_unlockable_content_check_stats_state(stats_intialized: bool) -> Dictionary:
 	return {"set_stats_called": not stats_intialized, "stats_intialized": true}
 
+# UnlockableContent.postInit() (N2687,
+# UnlockableContent.java:98-105): defaults an unset
+# database category to the content type name and an
+# unset tag to the default tag, then unions the shown
+# planets into the database tabs. The frame carries
+# the fields (null when unset), the precomputed
+# content type name and the two name lists; the super
+# leg is the empty Content.postInit, not ported.
+# First of the six N2687 bundled methods.
+# TRAP (empty defaults): an empty string defaults
+# exactly like null. TRAP (set union): tabs already
+# present are not duplicated; inputs never mutate.
+static func source_unlockable_content_post_init_state(database_category: Variant, database_tag: Variant, content_type_name: String, shown_planets: Array, database_tabs: Array) -> Dictionary:
+	var category: Variant = database_category
+	if category == null or category == "":
+		category = content_type_name
+	var tag: Variant = database_tag
+	if tag == null or tag == "":
+		tag = "default"
+	var tabs: Array = database_tabs.duplicate()
+	for planet in shown_planets:
+		if planet not in tabs:
+			tabs.append(planet)
+	return {"database_category": category, "database_tag": tag, "database_tabs": tabs}
+
+# UnlockableContent.afterPatch() (N2687,
+# UnlockableContent.java:121-126): resets stats to a
+# fresh empty Stats. The frame carries the
+# intialized flag (Java spelling); the super leg is
+# the empty Content.afterPatch, not ported. Second
+# of the six N2687 bundled methods.
+# TRAP (unconditional): the reset runs whatever the
+# flag was, and each call returns a fresh list.
+static func source_unlockable_content_after_patch_state(stats_intialized: bool) -> Dictionary:
+	return {"stats_intialized": false, "stats": []}
+
 # MapLocales.copy() (N2656, MapLocales.java:35-44):
 #     public MapLocales copy(){
 #         MapLocales out = new MapLocales();
