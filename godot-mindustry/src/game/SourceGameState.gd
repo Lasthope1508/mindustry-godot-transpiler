@@ -320,3 +320,69 @@ static func source_fog_control_reset_fog_state(fog: Dictionary, fog_present: boo
 # Frame: rules_fog/rules_static_fog bools, fog_present models fog != null.
 static func source_fog_control_should_write_state(rules_fog: bool, rules_static_fog: bool, fog_present: bool) -> Dictionary:
 	return {"should_write": rules_fog and rules_static_fog and fog_present}
+
+
+# EventType.BuildDamageEvent.set (EventType.java:382, N2699):
+# Frame: event Dictionary mutated in place and returned
+# as itself (Java return this); fields are descriptor
+# tokens stored by identity. No event is fired.
+static func source_event_type_build_damage_event_set_state(build: Variant, source: Variant, event: Dictionary) -> Dictionary:
+	event["build"] = build
+	event["source"] = source
+	return {"event": event, "build": event["build"], "source": event["source"]}
+
+# EventType.TilePreChangeEvent.set (EventType.java:397, N2699):
+# Frame: event Dictionary mutated in place and returned
+# as itself (Java return this); fields are descriptor
+# tokens stored by identity. No event is fired.
+static func source_event_type_tile_pre_change_event_set_state(tile: Variant, event: Dictionary) -> Dictionary:
+	event["tile"] = tile
+	return {"event": event, "tile": event["tile"]}
+
+# EventType.TileChangeEvent.set (EventType.java:411, N2699):
+# Frame: event Dictionary mutated in place and returned
+# as itself (Java return this); fields are descriptor
+# tokens stored by identity. No event is fired.
+static func source_event_type_tile_change_event_set_state(tile: Variant, event: Dictionary) -> Dictionary:
+	event["tile"] = tile
+	return {"event": event, "tile": event["tile"]}
+
+# EventType.TileFloorChangeEvent.set (EventType.java:425, N2699):
+# Frame: event Dictionary mutated in place and returned
+# as itself (Java return this); fields are descriptor
+# tokens stored by identity. No event is fired.
+static func source_event_type_tile_floor_change_event_set_state(tile: Variant, previous: Variant, floor: Variant, event: Dictionary) -> Dictionary:
+	event["tile"] = tile
+	event["previous"] = previous
+	event["floor"] = floor
+	return {"event": event, "tile": event["tile"], "previous": event["previous"], "floor": event["floor"]}
+
+# EventType.TileOverlayChangeEvent.set (EventType.java:441, N2699):
+# Frame: event Dictionary mutated in place and returned
+# as itself (Java return this); fields are descriptor
+# tokens stored by identity. No event is fired.
+static func source_event_type_tile_overlay_change_event_set_state(tile: Variant, previous: Variant, overlay: Variant, event: Dictionary) -> Dictionary:
+	event["tile"] = tile
+	event["previous"] = previous
+	event["overlay"] = overlay
+	return {"event": event, "tile": event["tile"], "previous": event["previous"], "overlay": event["overlay"]}
+
+# EventType.BuildTeamChangeEvent.set (EventType.java:457, N2699):
+# Frame: event Dictionary mutated in place and returned
+# as itself (Java return this); fields are descriptor
+# tokens stored by identity. No event is fired.
+# Assignment order is faithful: build is assigned
+# before previous, as in the Java body.
+static func source_event_type_build_team_change_event_set_state(previous: Variant, build: Variant, event: Dictionary) -> Dictionary:
+	event["build"] = build
+	event["previous"] = previous
+	return {"event": event, "build": event["build"], "previous": event["previous"]}
+
+# EventType.UnitDamageEvent.set (EventType.java:625, N2699):
+# Frame: event Dictionary mutated in place and returned
+# as itself (Java return this); fields are descriptor
+# tokens stored by identity. No event is fired.
+static func source_event_type_unit_damage_event_set_state(unit: Variant, bullet: Variant, event: Dictionary) -> Dictionary:
+	event["unit"] = unit
+	event["bullet"] = bullet
+	return {"event": event, "unit": event["unit"], "bullet": event["bullet"]}

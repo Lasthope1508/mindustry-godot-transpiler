@@ -309595,6 +309595,890 @@
       },
       "runtime_proof": "/root/C08AdministrationGetCreateInfoProof",
       "rule": "Source-backed Administration.getCreateInfo(String) state from Administration.java."
+    },
+    "source_maps_set_shuffle_mode_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_set_shuffle_mode_state",
+      "source_slice": "N2699",
+      "keys": {
+        "mode": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void setShuffleMode(ShuffleMode mode){",
+          "rule": "ShuffleMode enum name argument.",
+          "used_by": [
+            "SourceMapsState.source_maps_set_shuffle_mode_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    private ShuffleMode shuffleMode = ShuffleMode.all;",
+          "rule": "Maps state descriptor holding the shuffle_mode field.",
+          "used_by": [
+            "SourceMapsState.source_maps_set_shuffle_mode_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsSetShuffleModeProof",
+      "rule": "Source-backed Maps.setShuffleMode(ShuffleMode) state from Maps.java."
+    },
+    "source_maps_set_shuffle_mode_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_set_shuffle_mode_state",
+      "source_slice": "N2699",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        this.shuffleMode = mode;",
+          "rule": "Same state descriptor, mutated in place.",
+          "used_by": [
+            "SourceMapsState.source_maps_set_shuffle_mode_state"
+          ]
+        },
+        "shuffle_mode": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        this.shuffleMode = mode;",
+          "rule": "ShuffleMode name now stored in the field.",
+          "used_by": [
+            "SourceMapsState.source_maps_set_shuffle_mode_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsSetShuffleModeProof",
+      "rule": "Source-backed Maps.setShuffleMode(ShuffleMode) state from Maps.java."
+    },
+    "source_maps_set_map_provider_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_set_map_provider_state",
+      "source_slice": "N2699",
+      "keys": {
+        "provider": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void setMapProvider(MapProvider provider){",
+          "rule": "MapProvider descriptor token; may be null, never invoked.",
+          "used_by": [
+            "SourceMapsState.source_maps_set_map_provider_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    private @Nullable MapProvider shuffler;",
+          "rule": "Maps state descriptor holding the shuffler field.",
+          "used_by": [
+            "SourceMapsState.source_maps_set_map_provider_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsSetMapProviderProof",
+      "rule": "Source-backed Maps.setMapProvider(MapProvider) state from Maps.java."
+    },
+    "source_maps_set_map_provider_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_set_map_provider_state",
+      "source_slice": "N2699",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        this.shuffler = provider;",
+          "rule": "Same state descriptor, mutated in place.",
+          "used_by": [
+            "SourceMapsState.source_maps_set_map_provider_state"
+          ]
+        },
+        "shuffler": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        this.shuffler = provider;",
+          "rule": "Provider token now stored in the shuffler field, by identity.",
+          "used_by": [
+            "SourceMapsState.source_maps_set_map_provider_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsSetMapProviderProof",
+      "rule": "Source-backed Maps.setMapProvider(MapProvider) state from Maps.java."
+    },
+    "source_maps_set_next_map_override_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_set_next_map_override_state",
+      "source_slice": "N2699",
+      "keys": {
+        "next_map_override": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void setNextMapOverride(Map nextMapOverride){",
+          "rule": "Map descriptor token; may be null.",
+          "used_by": [
+            "SourceMapsState.source_maps_set_next_map_override_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    private @Nullable Map nextMapOverride;",
+          "rule": "Maps state descriptor holding the next_map_override field.",
+          "used_by": [
+            "SourceMapsState.source_maps_set_next_map_override_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsSetNextMapOverrideProof",
+      "rule": "Source-backed Maps.setNextMapOverride(Map) state from Maps.java."
+    },
+    "source_maps_set_next_map_override_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_set_next_map_override_state",
+      "source_slice": "N2699",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        this.nextMapOverride = nextMapOverride;",
+          "rule": "Same state descriptor, mutated in place.",
+          "used_by": [
+            "SourceMapsState.source_maps_set_next_map_override_state"
+          ]
+        },
+        "next_map_override": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        this.nextMapOverride = nextMapOverride;",
+          "rule": "Map token now stored in the field, by identity.",
+          "used_by": [
+            "SourceMapsState.source_maps_set_next_map_override_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsSetNextMapOverrideProof",
+      "rule": "Source-backed Maps.setNextMapOverride(Map) state from Maps.java."
+    },
+    "source_saves_reset_save_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_reset_save_state",
+      "source_slice": "N2699",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "    @Nullable SaveSlot current;",
+          "rule": "Saves state descriptor holding the current field.",
+          "used_by": [
+            "SourceSavesState.source_saves_reset_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesResetSaveProof",
+      "rule": "Source-backed Saves.resetSave() state from Saves.java."
+    },
+    "source_saves_reset_save_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_reset_save_state",
+      "source_slice": "N2699",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        current = null;",
+          "rule": "Same state descriptor, mutated in place.",
+          "used_by": [
+            "SourceSavesState.source_saves_reset_save_state"
+          ]
+        },
+        "current": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        current = null;",
+          "rule": "Current save slot after the reset, always null.",
+          "used_by": [
+            "SourceSavesState.source_saves_reset_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesResetSaveProof",
+      "rule": "Source-backed Saves.resetSave() state from Saves.java."
+    },
+    "source_content_loader_set_current_mod_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_set_current_mod_state",
+      "source_slice": "N2699",
+      "keys": {
+        "mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public void setCurrentMod(@Nullable LoadedMod mod){",
+          "rule": "LoadedMod descriptor token; may be null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_set_current_mod_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    private @Nullable LoadedMod currentMod;",
+          "rule": "ContentLoader state descriptor holding the current_mod field.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_set_current_mod_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderSetCurrentModProof",
+      "rule": "Source-backed ContentLoader.setCurrentMod(LoadedMod) state from ContentLoader.java."
+    },
+    "source_content_loader_set_current_mod_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_set_current_mod_state",
+      "source_slice": "N2699",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        this.currentMod = mod;",
+          "rule": "Same state descriptor, mutated in place.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_set_current_mod_state"
+          ]
+        },
+        "current_mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        this.currentMod = mod;",
+          "rule": "LoadedMod token now stored in the field, by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_set_current_mod_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderSetCurrentModProof",
+      "rule": "Source-backed ContentLoader.setCurrentMod(LoadedMod) state from ContentLoader.java."
+    },
+    "source_content_loader_set_temporary_mapper_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_set_temporary_mapper_state",
+      "source_slice": "N2699",
+      "keys": {
+        "temporary_mapper": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public void setTemporaryMapper(MappableContent[][] temporaryMapper){",
+          "rule": "MappableContent[][] descriptor: Array of per-type Arrays, or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_set_temporary_mapper_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    private MappableContent[][] temporaryMapper;",
+          "rule": "ContentLoader state descriptor holding the temporary_mapper field.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_set_temporary_mapper_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderSetTemporaryMapperProof",
+      "rule": "Source-backed ContentLoader.setTemporaryMapper(MappableContent[][]) state from ContentLoader.java."
+    },
+    "source_content_loader_set_temporary_mapper_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_set_temporary_mapper_state",
+      "source_slice": "N2699",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        this.temporaryMapper = temporaryMapper;",
+          "rule": "Same state descriptor, mutated in place.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_set_temporary_mapper_state"
+          ]
+        },
+        "temporary_mapper": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        this.temporaryMapper = temporaryMapper;",
+          "rule": "Mapper descriptor now stored in the field, by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_set_temporary_mapper_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderSetTemporaryMapperProof",
+      "rule": "Source-backed ContentLoader.setTemporaryMapper(MappableContent[][]) state from ContentLoader.java."
+    },
+    "source_event_type_build_damage_event_set_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_build_damage_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public BuildDamageEvent set(Building build, Bullet source){",
+          "rule": "Building descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_build_damage_event_set_state"
+          ]
+        },
+        "source": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public BuildDamageEvent set(Building build, Bullet source){",
+          "rule": "Bullet descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_build_damage_event_set_state"
+          ]
+        },
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "    public static class BuildDamageEvent{",
+          "rule": "Event descriptor mutated in place; set returns this same descriptor.",
+          "used_by": [
+            "SourceGameState.source_event_type_build_damage_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeBuildDamageEventSetProof",
+      "rule": "Source-backed EventType.BuildDamageEvent.set(Building, Bullet) state from EventType.java."
+    },
+    "source_event_type_build_damage_event_set_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_build_damage_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            return this;",
+          "rule": "The same event descriptor (Java return this), by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_build_damage_event_set_state"
+          ]
+        },
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.build = build;",
+          "rule": "Field build after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_build_damage_event_set_state"
+          ]
+        },
+        "source": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.source = source;",
+          "rule": "Field source after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_build_damage_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeBuildDamageEventSetProof",
+      "rule": "Source-backed EventType.BuildDamageEvent.set(Building, Bullet) state from EventType.java."
+    },
+    "source_event_type_tile_pre_change_event_set_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_tile_pre_change_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public TilePreChangeEvent set(Tile tile){",
+          "rule": "Tile descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_pre_change_event_set_state"
+          ]
+        },
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "    public static class TilePreChangeEvent{",
+          "rule": "Event descriptor mutated in place; set returns this same descriptor.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_pre_change_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeTilePreChangeEventSetProof",
+      "rule": "Source-backed EventType.TilePreChangeEvent.set(Tile) state from EventType.java."
+    },
+    "source_event_type_tile_pre_change_event_set_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_tile_pre_change_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            return this;",
+          "rule": "The same event descriptor (Java return this), by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_pre_change_event_set_state"
+          ]
+        },
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.tile = tile;",
+          "rule": "Field tile after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_pre_change_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeTilePreChangeEventSetProof",
+      "rule": "Source-backed EventType.TilePreChangeEvent.set(Tile) state from EventType.java."
+    },
+    "source_event_type_tile_change_event_set_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_tile_change_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public TileChangeEvent set(Tile tile){",
+          "rule": "Tile descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_change_event_set_state"
+          ]
+        },
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "    public static class TileChangeEvent{",
+          "rule": "Event descriptor mutated in place; set returns this same descriptor.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_change_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeTileChangeEventSetProof",
+      "rule": "Source-backed EventType.TileChangeEvent.set(Tile) state from EventType.java."
+    },
+    "source_event_type_tile_change_event_set_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_tile_change_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            return this;",
+          "rule": "The same event descriptor (Java return this), by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_change_event_set_state"
+          ]
+        },
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.tile = tile;",
+          "rule": "Field tile after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_change_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeTileChangeEventSetProof",
+      "rule": "Source-backed EventType.TileChangeEvent.set(Tile) state from EventType.java."
+    },
+    "source_event_type_tile_floor_change_event_set_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_tile_floor_change_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public TileFloorChangeEvent set(Tile tile, Floor previous, Floor floor){",
+          "rule": "Tile descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_floor_change_event_set_state"
+          ]
+        },
+        "previous": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public TileFloorChangeEvent set(Tile tile, Floor previous, Floor floor){",
+          "rule": "Floor descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_floor_change_event_set_state"
+          ]
+        },
+        "floor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public TileFloorChangeEvent set(Tile tile, Floor previous, Floor floor){",
+          "rule": "Floor descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_floor_change_event_set_state"
+          ]
+        },
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "    public static class TileFloorChangeEvent{",
+          "rule": "Event descriptor mutated in place; set returns this same descriptor.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_floor_change_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeTileFloorChangeEventSetProof",
+      "rule": "Source-backed EventType.TileFloorChangeEvent.set(Tile, Floor, Floor) state from EventType.java."
+    },
+    "source_event_type_tile_floor_change_event_set_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_tile_floor_change_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            return this;",
+          "rule": "The same event descriptor (Java return this), by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_floor_change_event_set_state"
+          ]
+        },
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.tile = tile;",
+          "rule": "Field tile after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_floor_change_event_set_state"
+          ]
+        },
+        "previous": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.previous = previous;",
+          "rule": "Field previous after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_floor_change_event_set_state"
+          ]
+        },
+        "floor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.floor = floor;",
+          "rule": "Field floor after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_floor_change_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeTileFloorChangeEventSetProof",
+      "rule": "Source-backed EventType.TileFloorChangeEvent.set(Tile, Floor, Floor) state from EventType.java."
+    },
+    "source_event_type_tile_overlay_change_event_set_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_tile_overlay_change_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public TileOverlayChangeEvent set(Tile tile, Floor previous, Floor overlay){",
+          "rule": "Tile descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_overlay_change_event_set_state"
+          ]
+        },
+        "previous": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public TileOverlayChangeEvent set(Tile tile, Floor previous, Floor overlay){",
+          "rule": "Floor descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_overlay_change_event_set_state"
+          ]
+        },
+        "overlay": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public TileOverlayChangeEvent set(Tile tile, Floor previous, Floor overlay){",
+          "rule": "Floor descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_overlay_change_event_set_state"
+          ]
+        },
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "    public static class TileOverlayChangeEvent{",
+          "rule": "Event descriptor mutated in place; set returns this same descriptor.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_overlay_change_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeTileOverlayChangeEventSetProof",
+      "rule": "Source-backed EventType.TileOverlayChangeEvent.set(Tile, Floor, Floor) state from EventType.java."
+    },
+    "source_event_type_tile_overlay_change_event_set_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_tile_overlay_change_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            return this;",
+          "rule": "The same event descriptor (Java return this), by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_overlay_change_event_set_state"
+          ]
+        },
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.tile = tile;",
+          "rule": "Field tile after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_overlay_change_event_set_state"
+          ]
+        },
+        "previous": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.previous = previous;",
+          "rule": "Field previous after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_overlay_change_event_set_state"
+          ]
+        },
+        "overlay": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.overlay = overlay;",
+          "rule": "Field overlay after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_tile_overlay_change_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeTileOverlayChangeEventSetProof",
+      "rule": "Source-backed EventType.TileOverlayChangeEvent.set(Tile, Floor, Floor) state from EventType.java."
+    },
+    "source_event_type_build_team_change_event_set_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_build_team_change_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "previous": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public BuildTeamChangeEvent set(Team previous, Building build){",
+          "rule": "Team descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_build_team_change_event_set_state"
+          ]
+        },
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public BuildTeamChangeEvent set(Team previous, Building build){",
+          "rule": "Building descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_build_team_change_event_set_state"
+          ]
+        },
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "    public static class BuildTeamChangeEvent{",
+          "rule": "Event descriptor mutated in place; set returns this same descriptor.",
+          "used_by": [
+            "SourceGameState.source_event_type_build_team_change_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeBuildTeamChangeEventSetProof",
+      "rule": "Source-backed EventType.BuildTeamChangeEvent.set(Team, Building) state from EventType.java."
+    },
+    "source_event_type_build_team_change_event_set_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_build_team_change_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            return this;",
+          "rule": "The same event descriptor (Java return this), by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_build_team_change_event_set_state"
+          ]
+        },
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.build = build;",
+          "rule": "Field build after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_build_team_change_event_set_state"
+          ]
+        },
+        "previous": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.previous = previous;",
+          "rule": "Field previous after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_build_team_change_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeBuildTeamChangeEventSetProof",
+      "rule": "Source-backed EventType.BuildTeamChangeEvent.set(Team, Building) state from EventType.java."
+    },
+    "source_event_type_unit_damage_event_set_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_unit_damage_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public UnitDamageEvent set(Unit unit, Bullet bullet){",
+          "rule": "Unit descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_unit_damage_event_set_state"
+          ]
+        },
+        "bullet": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "        public UnitDamageEvent set(Unit unit, Bullet bullet){",
+          "rule": "Bullet descriptor token; may be null.",
+          "used_by": [
+            "SourceGameState.source_event_type_unit_damage_event_set_state"
+          ]
+        },
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "    public static class UnitDamageEvent{",
+          "rule": "Event descriptor mutated in place; set returns this same descriptor.",
+          "used_by": [
+            "SourceGameState.source_event_type_unit_damage_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeUnitDamageEventSetProof",
+      "rule": "Source-backed EventType.UnitDamageEvent.set(Unit, Bullet) state from EventType.java."
+    },
+    "source_event_type_unit_damage_event_set_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_event_type_unit_damage_event_set_state",
+      "source_slice": "N2699",
+      "keys": {
+        "event": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            return this;",
+          "rule": "The same event descriptor (Java return this), by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_unit_damage_event_set_state"
+          ]
+        },
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.unit = unit;",
+          "rule": "Field unit after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_unit_damage_event_set_state"
+          ]
+        },
+        "bullet": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/EventType.java",
+          "java_expr": "            this.bullet = bullet;",
+          "rule": "Field bullet after assignment, by identity.",
+          "used_by": [
+            "SourceGameState.source_event_type_unit_damage_event_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EventTypeUnitDamageEventSetProof",
+      "rule": "Source-backed EventType.UnitDamageEvent.set(Unit, Bullet) state from EventType.java."
     }
   },
   "version": 1

@@ -40,6 +40,13 @@ static func source_saves_get_total_playtime_state(total_playtime: int) -> Dictio
 	return {"total_playtime": total_playtime}
 
 
+# Saves.resetSave() (Saves.java:241-243, N2699):
+# Frame: state Dictionary mutated in place; the Java body
+# only assigns current = null, nothing else is touched.
+static func source_saves_reset_save_state(state: Dictionary) -> Dictionary:
+	state["current"] = null
+	return {"state": state, "current": state["current"]}
+
 # Saves.isSaving() (Saves.java.java:245-247):
 #     public boolean isSaving(){
 #         return saving;

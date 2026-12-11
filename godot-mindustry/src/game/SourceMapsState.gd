@@ -27,6 +27,27 @@ class_name SourceMapsState
 static func source_maps_get_shuffle_mode_state(shuffle_mode: String) -> Dictionary:
 	return {"shuffle_mode": "ShuffleMode." + shuffle_mode}
 
+# Maps.setShuffleMode(ShuffleMode) (Maps.java:59-61, N2699):
+# Frame: state Dictionary mutated in place; mode is the
+# ShuffleMode enum name. No provider lambda is invoked.
+static func source_maps_set_shuffle_mode_state(mode: String, state: Dictionary) -> Dictionary:
+	state["shuffle_mode"] = mode
+	return {"state": state, "shuffle_mode": state["shuffle_mode"]}
+
+# Maps.setMapProvider(MapProvider) (Maps.java:64-66, N2699):
+# Frame: provider descriptor token stored in shuffler by
+# identity, never invoked; null clears the provider.
+static func source_maps_set_map_provider_state(provider: Variant, state: Dictionary) -> Dictionary:
+	state["shuffler"] = provider
+	return {"state": state, "shuffler": state["shuffler"]}
+
+# Maps.setNextMapOverride(Map) (Maps.java:69-71, N2699):
+# Frame: map descriptor token stored by identity; null
+# clears the override.
+static func source_maps_set_next_map_override_state(next_map_override: Variant, state: Dictionary) -> Dictionary:
+	state["next_map_override"] = next_map_override
+	return {"state": state, "next_map_override": state["next_map_override"]}
+
 # Maps.getNextMap(Gamemode, Map) (N2679, Maps.java:74-83):
 #     public @Nullable Map getNextMap(Gamemode mode, @Nullable Map previous){
 #         if(nextMapOverride != null){

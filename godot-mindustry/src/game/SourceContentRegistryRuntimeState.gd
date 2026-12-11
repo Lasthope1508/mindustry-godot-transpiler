@@ -3438,6 +3438,14 @@ static func source_map_locales_current_locale_state(locale_setting: String, defa
 static func source_content_loader_get_last_added_state(last_added) -> Dictionary:
 	return {"last_added": last_added}
 
+# ContentLoader.setCurrentMod(LoadedMod)
+# (ContentLoader.java:180-182, N2699):
+# Frame: LoadedMod descriptor token stored by identity;
+# null clears the current mod.
+static func source_content_loader_set_current_mod_state(mod: Variant, state: Dictionary) -> Dictionary:
+	state["current_mod"] = mod
+	return {"state": state, "current_mod": state["current_mod"]}
+
 # ContentLoader.transformName(String) (N2553, ContentLoader.java:184-186):
 #     public String transformName(String name){
 #         return currentMod == null ? name : currentMod.name + "-" + name;
@@ -3465,6 +3473,14 @@ static func source_content_loader_transform_name_state(name: String, current_mod
 	if current_mod_name == null:
 		return {"transformed_name": name}
 	return {"transformed_name": current_mod_name + "-" + name}
+
+# ContentLoader.setTemporaryMapper(MappableContent[][])
+# (ContentLoader.java:209-211, N2699):
+# Frame: mapper descriptor (Array of per-type Arrays, or
+# null) stored by identity, never copied.
+static func source_content_loader_set_temporary_mapper_state(temporary_mapper: Variant, state: Dictionary) -> Dictionary:
+	state["temporary_mapper"] = temporary_mapper
+	return {"state": state, "temporary_mapper": state["temporary_mapper"]}
 
 # ContentLoader.byName(String) (N2555, ContentLoader.java:214-216):
 #     /** @return the last registered content with the specified name. Note that the content loader makes no attempt to resolve name conflicts. This method can be unreliable. */
