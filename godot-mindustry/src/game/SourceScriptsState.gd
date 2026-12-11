@@ -38,6 +38,31 @@ static func source_scripts_get_error_state(class_name_value: String, message: Va
 	return {"error": class_name_value + ("" if message == null else ": " + str(message))}
 
 
+# Scripts.log(String, String) (N2698,
+# Scripts.java:72-74):
+#     public void log(String source, String message){
+#         log(LogLevel.info, source, message);
+#     }
+# Frame: pure descriptor; GD mirrors the
+# overload chain into the log_level function
+# with the fixed info level. Nothing is
+# logged. Between getError (67) and newFloats
+# (80) in Java order.
+static func source_scripts_log_state(source: String, message: String) -> Dictionary:
+	return source_scripts_log_level_state("info", source, message)
+
+# Scripts.log(LogLevel, String, String) (N2698,
+# Scripts.java:76-78):
+#     public void log(LogLevel level, String source, String message){
+#         Log.log(level, "[@]: @", source, message);
+#     }
+# Frame: level is the LogLevel name token; GD
+# returns the Log.log argument descriptor
+# verbatim. Nothing is logged.
+static func source_scripts_log_level_state(level: String, source: String, message: String) -> Dictionary:
+	return {"level": level, "format": "[@]: @", "source": source, "message": message}
+
+
 # Scripts.newFloats() (Scripts.java:80-81):
 #     public float[] newFloats(int capacity){
 #         return new float[capacity];

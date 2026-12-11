@@ -308884,6 +308884,717 @@
       },
       "runtime_proof": "/root/C08GamemodeApplyProof",
       "rule": "Source-backed Gamemode.apply(Rules) state from Gamemode.java."
+    },
+    "source_map_io_is_image_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_is_image_state",
+      "source_slice": "N2698",
+      "keys": {
+        "first_bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        try(InputStream stream = file.read(32)){",
+          "rule": "Precomputed first stream bytes as ints; a missing byte models stream.read() returning -1 at EOF.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_is_image_state"
+          ]
+        },
+        "io_exception": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        }catch(IOException e){",
+          "rule": "Precomputed flag: opening/reading the file threw IOException.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_is_image_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIoIsImageProof",
+      "rule": "Source-backed MapIO.isImage(Fi) state from MapIO.java."
+    },
+    "source_map_io_is_image_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_is_image_state",
+      "source_slice": "N2698",
+      "keys": {
+        "is_image": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "                if(stream.read() != i1){",
+          "rule": "True only when the first eight bytes equal the PNG header and no IOException occurred.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_is_image_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIoIsImageProof",
+      "rule": "Source-backed MapIO.isImage(Fi) state from MapIO.java."
+    },
+    "source_save_io_read_header_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_read_header_state",
+      "source_slice": "N2698",
+      "keys": {
+        "bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        input.readFully(bytes);",
+          "rule": "Precomputed header bytes read from the input, Java signed byte values as ints.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_read_header_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIoReadHeaderProof",
+      "rule": "Source-backed SaveIO.readHeader(DataInput) state from SaveIO.java."
+    },
+    "source_save_io_read_header_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_read_header_state",
+      "source_slice": "N2698",
+      "keys": {
+        "ok": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        if(!Arrays.equals(bytes, header)){",
+          "rule": "True when the bytes equal the MSAV header.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_read_header_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            throw new IOException(\"Incorrect header! Expecting: \" + Arrays.toString(header) + \"; Actual: \" + Arrays.toString(bytes));",
+          "rule": "Empty when ok; otherwise the exact IOException message with Arrays.toString formatting.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_read_header_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIoReadHeaderProof",
+      "rule": "Source-backed SaveIO.readHeader(DataInput) state from SaveIO.java."
+    },
+    "source_scripts_log_input": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_log_state",
+      "source_slice": "N2698",
+      "keys": {
+        "source": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "    public void log(String source, String message){",
+          "rule": "Log source tag argument.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_log_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "    public void log(String source, String message){",
+          "rule": "Log message argument.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_log_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsLogProof",
+      "rule": "Source-backed Scripts.log(String, String) state from Scripts.java."
+    },
+    "source_scripts_log_result": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_log_state",
+      "source_slice": "N2698",
+      "keys": {
+        "level": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        log(LogLevel.info, source, message);",
+          "rule": "LogLevel name of the delegate call, always info for this overload.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_log_state"
+          ]
+        },
+        "format": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        log(LogLevel.info, source, message);",
+          "rule": "Format string of the Log.log descriptor.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_log_state"
+          ]
+        },
+        "source": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        log(LogLevel.info, source, message);",
+          "rule": "Source argument passed through.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_log_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        log(LogLevel.info, source, message);",
+          "rule": "Message argument passed through.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_log_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsLogProof",
+      "rule": "Source-backed Scripts.log(String, String) state from Scripts.java."
+    },
+    "source_scripts_log_level_input": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_log_level_state",
+      "source_slice": "N2698",
+      "keys": {
+        "level": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "    public void log(LogLevel level, String source, String message){",
+          "rule": "LogLevel enum name token.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_log_level_state"
+          ]
+        },
+        "source": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "    public void log(LogLevel level, String source, String message){",
+          "rule": "Log source tag argument.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_log_level_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "    public void log(LogLevel level, String source, String message){",
+          "rule": "Log message argument.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_log_level_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsLogLevelProof",
+      "rule": "Source-backed Scripts.log(LogLevel, String, String) state from Scripts.java."
+    },
+    "source_scripts_log_level_result": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_log_level_state",
+      "source_slice": "N2698",
+      "keys": {
+        "level": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        Log.log(level, \"[@]: @\", source, message);",
+          "rule": "Level argument of the Log.log descriptor.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_log_level_state"
+          ]
+        },
+        "format": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        Log.log(level, \"[@]: @\", source, message);",
+          "rule": "Fixed format string of the Log.log descriptor.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_log_level_state"
+          ]
+        },
+        "source": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        Log.log(level, \"[@]: @\", source, message);",
+          "rule": "First format argument of the Log.log descriptor.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_log_level_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        Log.log(level, \"[@]: @\", source, message);",
+          "rule": "Second format argument of the Log.log descriptor.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_log_level_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsLogLevelProof",
+      "rule": "Source-backed Scripts.log(LogLevel, String, String) state from Scripts.java."
+    },
+    "source_content_parser_warn_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_warn_state",
+      "source_slice": "N2698",
+      "keys": {
+        "current_content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        warnContext(currentContent, currentFile, string, format);",
+          "rule": "Precomputed currentContent field token, null when unset.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_state"
+          ]
+        },
+        "current_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        warnContext(currentContent, currentFile, string, format);",
+          "rule": "Precomputed currentFile field token, null when unset.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_state"
+          ]
+        },
+        "string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    void warn(String string, Object... format){",
+          "rule": "Warning format string argument.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_state"
+          ]
+        },
+        "format": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    void warn(String string, Object... format){",
+          "rule": "Varargs format arguments as an Array.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserWarnProof",
+      "rule": "Source-backed ContentParser.warn(String, Object...) state from ContentParser.java."
+    },
+    "source_content_parser_warn_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_warn_state",
+      "source_slice": "N2698",
+      "keys": {
+        "dispatch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        warnContext(currentContent, currentFile, string, format);",
+          "rule": "Dispatch name of the Log.warn descriptor.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_state"
+          ]
+        },
+        "string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        warnContext(currentContent, currentFile, string, format);",
+          "rule": "Format string passed to Log.warn.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_state"
+          ]
+        },
+        "format": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        warnContext(currentContent, currentFile, string, format);",
+          "rule": "Format arguments passed to Log.warn.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserWarnProof",
+      "rule": "Source-backed ContentParser.warn(String, Object...) state from ContentParser.java."
+    },
+    "source_content_parser_warn_context_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_warn_context_state",
+      "source_slice": "N2698",
+      "keys": {
+        "current_content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    void warnContext(@Nullable Content currentContent, @Nullable Fi currentFile, String string, Object... format){",
+          "rule": "Content context token; unused by the Java body.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_context_state"
+          ]
+        },
+        "current_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    void warnContext(@Nullable Content currentContent, @Nullable Fi currentFile, String string, Object... format){",
+          "rule": "File context token; unused by the Java body.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_context_state"
+          ]
+        },
+        "string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        Log.warn(string, format);",
+          "rule": "Warning format string argument.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_context_state"
+          ]
+        },
+        "format": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        Log.warn(string, format);",
+          "rule": "Varargs format arguments as an Array.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_context_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserWarnContextProof",
+      "rule": "Source-backed ContentParser.warnContext(Content, Fi, String, Object...) state from ContentParser.java."
+    },
+    "source_content_parser_warn_context_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_warn_context_state",
+      "source_slice": "N2698",
+      "keys": {
+        "dispatch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        Log.warn(string, format);",
+          "rule": "Dispatch name of the Log.warn descriptor.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_context_state"
+          ]
+        },
+        "string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        Log.warn(string, format);",
+          "rule": "Format string passed to Log.warn.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_context_state"
+          ]
+        },
+        "format": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        Log.warn(string, format);",
+          "rule": "Format arguments passed to Log.warn.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_warn_context_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserWarnContextProof",
+      "rule": "Source-backed ContentParser.warnContext(Content, Fi, String, Object...) state from ContentParser.java."
+    },
+    "source_net_register_packet_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_register_packet_state",
+      "source_slice": "N2698",
+      "keys": {
+        "packet_provs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        packetProvs.add(cons);",
+          "rule": "Static packetProvs registry as an Array of provider tokens; mutated in place.",
+          "used_by": [
+            "SourceNetState.source_net_register_packet_state"
+          ]
+        },
+        "packet_classes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        packetClasses.add(t.getClass());",
+          "rule": "Static packetClasses registry as an Array of class name tokens; mutated in place.",
+          "used_by": [
+            "SourceNetState.source_net_register_packet_state"
+          ]
+        },
+        "packet_to_id": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        packetToId.put(t.getClass(), id);",
+          "rule": "Static packetToId map class name to id; mutated in place, duplicate class overwritten.",
+          "used_by": [
+            "SourceNetState.source_net_register_packet_state"
+          ]
+        },
+        "cons_token": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public static <T extends Packet> int registerPacket(Prov<T> cons){",
+          "rule": "Provider token; registered, never invoked.",
+          "used_by": [
+            "SourceNetState.source_net_register_packet_state"
+          ]
+        },
+        "packet_class": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        var t = cons.get();",
+          "rule": "Precomputed class name of cons.get().getClass().",
+          "used_by": [
+            "SourceNetState.source_net_register_packet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetRegisterPacketProof",
+      "rule": "Source-backed Net.registerPacket(Prov<T>) state from Net.java."
+    },
+    "source_net_register_packet_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_register_packet_state",
+      "source_slice": "N2698",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        int id = packetProvs.size;",
+          "rule": "Assigned packet id, the registry size before adding.",
+          "used_by": [
+            "SourceNetState.source_net_register_packet_state"
+          ]
+        },
+        "packet_provs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        packetProvs.add(cons);",
+          "rule": "Same packet_provs Array with the provider appended.",
+          "used_by": [
+            "SourceNetState.source_net_register_packet_state"
+          ]
+        },
+        "packet_classes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        packetClasses.add(t.getClass());",
+          "rule": "Same packet_classes Array with the class appended.",
+          "used_by": [
+            "SourceNetState.source_net_register_packet_state"
+          ]
+        },
+        "packet_to_id": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        packetToId.put(t.getClass(), id);",
+          "rule": "Same packet_to_id Dictionary with the class mapped to the new id.",
+          "used_by": [
+            "SourceNetState.source_net_register_packet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetRegisterPacketProof",
+      "rule": "Source-backed Net.registerPacket(Prov<T>) state from Net.java."
+    },
+    "source_arc_net_provider_is_local_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_is_local_state",
+      "source_slice": "N2698",
+      "keys": {
+        "any_local": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        if(addr.isAnyLocalAddress() || addr.isLoopbackAddress()) return true;",
+          "rule": "Precomputed addr.isAnyLocalAddress().",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_is_local_state"
+          ]
+        },
+        "loopback": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        if(addr.isAnyLocalAddress() || addr.isLoopbackAddress()) return true;",
+          "rule": "Precomputed addr.isLoopbackAddress().",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_is_local_state"
+          ]
+        },
+        "interface_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            return NetworkInterface.getByInetAddress(addr) != null;",
+          "rule": "Precomputed NetworkInterface.getByInetAddress(addr) != null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_is_local_state"
+          ]
+        },
+        "exception": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        }catch(Exception e){",
+          "rule": "Precomputed flag: getByInetAddress threw.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_is_local_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderIsLocalProof",
+      "rule": "Source-backed ArcNetProvider.isLocal(InetAddress) state from ArcNetProvider.java."
+    },
+    "source_arc_net_provider_is_local_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_is_local_state",
+      "source_slice": "N2698",
+      "keys": {
+        "is_local": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            return NetworkInterface.getByInetAddress(addr) != null;",
+          "rule": "True for any-local/loopback, else the interface check, false on exception.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_is_local_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderIsLocalProof",
+      "rule": "Source-backed ArcNetProvider.isLocal(InetAddress) state from ArcNetProvider.java."
+    },
+    "source_net_connection_kick_disconnect_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_kick_disconnect_state",
+      "source_slice": "N2698",
+      "keys": {
+        "close": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        close();",
+          "rule": "True: the close() dispatch of kickDisconnect.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_disconnect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionKickDisconnectProof",
+      "rule": "Source-backed NetConnection.kickDisconnect() state from NetConnection.java."
+    },
+    "source_administration_get_create_info_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_create_info_state",
+      "source_slice": "N2698",
+      "keys": {
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    private PlayerInfo getCreateInfo(String id){",
+          "rule": "Player UUID key into the player_info frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_create_info_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        if(playerInfo.containsKey(id)){",
+          "rule": "Administration state snapshot {player_info, modified, ...}; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_create_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetCreateInfoProof",
+      "rule": "Source-backed Administration.getCreateInfo(String) state from Administration.java."
+    },
+    "source_administration_get_create_info_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_create_info_state",
+      "source_slice": "N2698",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            playerInfo.put(id, info);",
+          "rule": "Same state Dictionary, with a fresh info put when the id was absent.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_create_info_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            save();",
+          "rule": "Modified flag; true when a fresh info was created and saved.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_create_info_state"
+          ]
+        },
+        "info": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return info;",
+          "rule": "The PlayerInfo dict for the id, the same entry on a hit.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_create_info_state"
+          ]
+        },
+        "created": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            PlayerInfo info = new PlayerInfo(id);",
+          "rule": "True when this call created the info, false on a hit.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_create_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetCreateInfoProof",
+      "rule": "Source-backed Administration.getCreateInfo(String) state from Administration.java."
     }
   },
   "version": 1

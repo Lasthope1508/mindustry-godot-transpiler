@@ -114032,6 +114032,357 @@
       ],
       "runtime_proof": "/root/C08GamemodeApplyProof",
       "rule": "Source-backed Gamemode.apply(Rules) state from Gamemode.java."
+    },
+    "SourceTypeIOState.source_map_io_is_image_state": {
+      "status": "active",
+      "source_slice": "N2698",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "source_method": "MapIO.isImage(Fi)",
+      "params": [
+        {
+          "name": "first_bytes",
+          "type": "Array",
+          "schema": "source_map_io_is_image_input.first_bytes"
+        },
+        {
+          "name": "io_exception",
+          "type": "bool",
+          "schema": "source_map_io_is_image_input.io_exception"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_image"
+      ],
+      "tests": [
+        "test_c08_map_io_is_image_registration",
+        "test_all_c08_map_io_is_image_input_evidence_is_exact",
+        "test_map_io_is_image_state",
+        "test_reference_graph_and_actual_c08_map_io_is_image"
+      ],
+      "runtime_proof": "/root/C08MapIoIsImageProof",
+      "rule": "Source-backed MapIO.isImage(Fi) state from MapIO.java."
+    },
+    "SourceSaveIOState.source_save_io_read_header_state": {
+      "status": "active",
+      "source_slice": "N2698",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.readHeader(DataInput)",
+      "params": [
+        {
+          "name": "bytes",
+          "type": "Array",
+          "schema": "source_save_io_read_header_input.bytes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ok",
+        "error"
+      ],
+      "tests": [
+        "test_c08_save_io_read_header_registration",
+        "test_all_c08_save_io_read_header_input_evidence_is_exact",
+        "test_save_io_read_header_state",
+        "test_reference_graph_and_actual_c08_save_io_read_header"
+      ],
+      "runtime_proof": "/root/C08SaveIoReadHeaderProof",
+      "rule": "Source-backed SaveIO.readHeader(DataInput) state from SaveIO.java."
+    },
+    "SourceScriptsState.source_scripts_log_state": {
+      "status": "active",
+      "source_slice": "N2698",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "source_method": "Scripts.log(String, String)",
+      "params": [
+        {
+          "name": "source",
+          "type": "String",
+          "schema": "source_scripts_log_input.source"
+        },
+        {
+          "name": "message",
+          "type": "String",
+          "schema": "source_scripts_log_input.message"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "level",
+        "format",
+        "source",
+        "message"
+      ],
+      "tests": [
+        "test_c08_scripts_log_registration",
+        "test_all_c08_scripts_log_input_evidence_is_exact",
+        "test_scripts_log_state",
+        "test_reference_graph_and_actual_c08_scripts_log"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogProof",
+      "rule": "Source-backed Scripts.log(String, String) state from Scripts.java."
+    },
+    "SourceScriptsState.source_scripts_log_level_state": {
+      "status": "active",
+      "source_slice": "N2698",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "source_method": "Scripts.log(LogLevel, String, String)",
+      "params": [
+        {
+          "name": "level",
+          "type": "String",
+          "schema": "source_scripts_log_level_input.level"
+        },
+        {
+          "name": "source",
+          "type": "String",
+          "schema": "source_scripts_log_level_input.source"
+        },
+        {
+          "name": "message",
+          "type": "String",
+          "schema": "source_scripts_log_level_input.message"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "level",
+        "format",
+        "source",
+        "message"
+      ],
+      "tests": [
+        "test_c08_scripts_log_level_registration",
+        "test_all_c08_scripts_log_level_input_evidence_is_exact",
+        "test_scripts_log_level_state",
+        "test_reference_graph_and_actual_c08_scripts_log_level"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogLevelProof",
+      "rule": "Source-backed Scripts.log(LogLevel, String, String) state from Scripts.java."
+    },
+    "SourceContentParserState.source_content_parser_warn_state": {
+      "status": "active",
+      "source_slice": "N2698",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.warn(String, Object...)",
+      "params": [
+        {
+          "name": "current_content",
+          "type": "Variant",
+          "schema": "source_content_parser_warn_input.current_content"
+        },
+        {
+          "name": "current_file",
+          "type": "Variant",
+          "schema": "source_content_parser_warn_input.current_file"
+        },
+        {
+          "name": "string",
+          "type": "String",
+          "schema": "source_content_parser_warn_input.string"
+        },
+        {
+          "name": "format",
+          "type": "Array",
+          "schema": "source_content_parser_warn_input.format"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "dispatch",
+        "string",
+        "format"
+      ],
+      "tests": [
+        "test_c08_content_parser_warn_registration",
+        "test_all_c08_content_parser_warn_input_evidence_is_exact",
+        "test_content_parser_warn_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnProof",
+      "rule": "Source-backed ContentParser.warn(String, Object...) state from ContentParser.java."
+    },
+    "SourceContentParserState.source_content_parser_warn_context_state": {
+      "status": "active",
+      "source_slice": "N2698",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.warnContext(Content, Fi, String, Object...)",
+      "params": [
+        {
+          "name": "current_content",
+          "type": "Variant",
+          "schema": "source_content_parser_warn_context_input.current_content"
+        },
+        {
+          "name": "current_file",
+          "type": "Variant",
+          "schema": "source_content_parser_warn_context_input.current_file"
+        },
+        {
+          "name": "string",
+          "type": "String",
+          "schema": "source_content_parser_warn_context_input.string"
+        },
+        {
+          "name": "format",
+          "type": "Array",
+          "schema": "source_content_parser_warn_context_input.format"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "dispatch",
+        "string",
+        "format"
+      ],
+      "tests": [
+        "test_c08_content_parser_warn_context_registration",
+        "test_all_c08_content_parser_warn_context_input_evidence_is_exact",
+        "test_content_parser_warn_context_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn_context"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnContextProof",
+      "rule": "Source-backed ContentParser.warnContext(Content, Fi, String, Object...) state from ContentParser.java."
+    },
+    "SourceNetState.source_net_register_packet_state": {
+      "status": "active",
+      "source_slice": "N2698",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.registerPacket(Prov<T>)",
+      "params": [
+        {
+          "name": "packet_provs",
+          "type": "Array",
+          "schema": "source_net_register_packet_input.packet_provs"
+        },
+        {
+          "name": "packet_classes",
+          "type": "Array",
+          "schema": "source_net_register_packet_input.packet_classes"
+        },
+        {
+          "name": "packet_to_id",
+          "type": "Dictionary",
+          "schema": "source_net_register_packet_input.packet_to_id"
+        },
+        {
+          "name": "cons_token",
+          "type": "Variant",
+          "schema": "source_net_register_packet_input.cons_token"
+        },
+        {
+          "name": "packet_class",
+          "type": "String",
+          "schema": "source_net_register_packet_input.packet_class"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "id",
+        "packet_provs",
+        "packet_classes",
+        "packet_to_id"
+      ],
+      "tests": [
+        "test_c08_net_register_packet_registration",
+        "test_all_c08_net_register_packet_input_evidence_is_exact",
+        "test_net_register_packet_state",
+        "test_reference_graph_and_actual_c08_net_register_packet"
+      ],
+      "runtime_proof": "/root/C08NetRegisterPacketProof",
+      "rule": "Source-backed Net.registerPacket(Prov<T>) state from Net.java."
+    },
+    "SourceNetState.source_arc_net_provider_is_local_state": {
+      "status": "active",
+      "source_slice": "N2698",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.isLocal(InetAddress)",
+      "params": [
+        {
+          "name": "any_local",
+          "type": "bool",
+          "schema": "source_arc_net_provider_is_local_input.any_local"
+        },
+        {
+          "name": "loopback",
+          "type": "bool",
+          "schema": "source_arc_net_provider_is_local_input.loopback"
+        },
+        {
+          "name": "interface_present",
+          "type": "bool",
+          "schema": "source_arc_net_provider_is_local_input.interface_present"
+        },
+        {
+          "name": "exception",
+          "type": "bool",
+          "schema": "source_arc_net_provider_is_local_input.exception"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_local"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_is_local_registration",
+        "test_all_c08_arc_net_provider_is_local_input_evidence_is_exact",
+        "test_arc_net_provider_is_local_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_is_local"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderIsLocalProof",
+      "rule": "Source-backed ArcNetProvider.isLocal(InetAddress) state from ArcNetProvider.java."
+    },
+    "SourceNetState.source_net_connection_kick_disconnect_state": {
+      "status": "active",
+      "source_slice": "N2698",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "source_method": "NetConnection.kickDisconnect()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "close"
+      ],
+      "tests": [
+        "test_c08_net_connection_kick_disconnect_registration",
+        "test_all_c08_net_connection_kick_disconnect_input_evidence_is_exact",
+        "test_net_connection_kick_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickDisconnectProof",
+      "rule": "Source-backed NetConnection.kickDisconnect() state from NetConnection.java."
+    },
+    "SourceAdministrationState.source_administration_get_create_info_state": {
+      "status": "active",
+      "source_slice": "N2698",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.getCreateInfo(String)",
+      "params": [
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_administration_get_create_info_input.id"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_get_create_info_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "info",
+        "created"
+      ],
+      "tests": [
+        "test_c08_administration_get_create_info_registration",
+        "test_all_c08_administration_get_create_info_input_evidence_is_exact",
+        "test_administration_get_create_info_state",
+        "test_reference_graph_and_actual_c08_administration_get_create_info"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetCreateInfoProof",
+      "rule": "Source-backed Administration.getCreateInfo(String) state from Administration.java."
     }
   },
   "policy": {

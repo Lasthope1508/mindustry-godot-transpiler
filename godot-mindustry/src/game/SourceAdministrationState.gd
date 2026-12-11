@@ -744,3 +744,31 @@ static func source_administration_unwhitelist_state(id: String, state: Dictionar
 static func source_administration_get_info_state(id: String, state: Dictionary) -> Dictionary:
 	var info := _administration_get_create_info(state, id)
 	return {"state": state, "modified": state.get("modified", false), "info": info}
+
+# Administration.getCreateInfo(String) (N2698,
+# Administration.java:459-468):
+#     private PlayerInfo getCreateInfo(String id){
+#         if(playerInfo.containsKey(id)){
+#             return playerInfo.get(id);
+#         }else{
+#             PlayerInfo info = new PlayerInfo(id);
+#             playerInfo.put(id, info);
+#             save();
+#             return info;
+#         }
+#     }
+# Frame: the N2695/N2696 state Dictionary,
+# mutated in place. This ports the private
+# callee those slices modelled as the
+# _administration_get_create_info helper;
+# behaviour is unchanged -- a hit returns the
+# same info entry untouched, a miss creates
+# {id, admin: false, admin_usid: null}, puts
+# it and saves. The ban/unban IP/ID family
+# and forceSave are Windows-line Tier-C and
+# are not ported here.
+static func source_administration_get_create_info_state(id: String, state: Dictionary) -> Dictionary:
+	var player_info: Dictionary = state.get("player_info", {})
+	var created: bool = not player_info.has(id)
+	var info := _administration_get_create_info(state, id)
+	return {"state": state, "modified": state.get("modified", false), "info": info, "created": created}

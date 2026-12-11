@@ -36,3 +36,30 @@ class_name SourceContentParserState
 # name (e.g. "Item"); GD never calls it.
 static func source_content_parser_parser_state(type_name: String, constructor_name: String) -> Dictionary:
 	return {"parser": {"content_type": type_name, "constructor": constructor_name}}
+
+# ContentParser.warn(String, Object...) (N2698,
+# ContentParser.java:1462-1464):
+#     void warn(String string, Object... format){
+#         warnContext(currentContent, currentFile, string, format);
+#     }
+# Frame: current_content/current_file are the
+# precomputed field tokens (null when unset);
+# GD mirrors the delegation into the
+# warn_context function. Nothing is logged.
+# After parser (923) in Java order.
+static func source_content_parser_warn_state(current_content: Variant, current_file: Variant, string: String, format: Array) -> Dictionary:
+	return source_content_parser_warn_context_state(current_content, current_file, string, format)
+
+# ContentParser.warnContext(Content, Fi,
+# String, Object...) (N2698,
+# ContentParser.java:1466-1468):
+#     void warnContext(@Nullable Content currentContent, @Nullable Fi currentFile, String string, Object... format){
+#         Log.warn(string, format);
+#     }
+# Frame: the Java body ignores the context
+# parameters and only calls Log.warn; GD
+# returns that argument descriptor verbatim,
+# context tokens accepted but unused, exactly
+# like Java. Nothing is logged.
+static func source_content_parser_warn_context_state(current_content: Variant, current_file: Variant, string: String, format: Array) -> Dictionary:
+	return {"dispatch": "warn", "string": string, "format": format}

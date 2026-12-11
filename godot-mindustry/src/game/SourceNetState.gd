@@ -457,6 +457,32 @@ static func source_server_group_key_state(name: String, first_address: String, a
 # fields -- the frame supplies the map
 # contents and the field values already read.
 
+# Net.registerPacket(Prov<T>) (N2698,
+# Net.java:59-66):
+#     public static <T extends Packet> int registerPacket(Prov<T> cons){
+#         int id = packetProvs.size;
+#         packetProvs.add(cons);
+#         var t = cons.get();
+#         packetClasses.add(t.getClass());
+#         packetToId.put(t.getClass(), id);
+#         return id;
+#     }
+# Frame: the three registry collections are
+# mutated in place like the Java statics;
+# cons_token is registered, never invoked,
+# and packet_class is the precomputed
+# cons.get().getClass() name. A duplicate
+# class still appends and overwrites
+# packet_to_id, exactly like Java. Before
+# getPacketClassId (68) in Java order.
+static func source_net_register_packet_state(packet_provs: Array, packet_classes: Array, packet_to_id: Dictionary, cons_token: Variant, packet_class: String) -> Dictionary:
+	var id: int = packet_provs.size()
+	packet_provs.append(cons_token)
+	packet_classes.append(packet_class)
+	packet_to_id[packet_class] = id
+	return {"id": id, "packet_provs": packet_provs, "packet_classes": packet_classes, "packet_to_id": packet_to_id}
+
+
 # Net.getPacketClassId(Class) (Net.java:68-69):
 #     public static byte getPacketClassId(Class<?> c){
 #         return (byte)packetToId.get(c, -1);
@@ -910,6 +936,19 @@ static func source_net_connection_kick_message_state(reason: String) -> Dictiona
 static func source_net_connection_kick_message_duration_state(reason: Variant, duration: int) -> Dictionary:
 	return {"reason": reason, "kick_type": null, "duration": duration}
 
+# NetConnection.kickDisconnect() (N2698,
+# NetConnection.java:91-93):
+#     protected void kickDisconnect(){
+#         close();
+#     }
+# Frame: pure descriptor; GD returns the
+# close dispatch. No connection is touched.
+# After the kick overloads and before
+# sendStreamAsync in Java order.
+static func source_net_connection_kick_disconnect_state() -> Dictionary:
+	return {"close": true}
+
+
 # NetConnection.sendStreamAsync(Streamable, ByteArrayOutputStream) (NetConnection.java):
 # public void sendStreamAsync(Streamable stream, ByteArrayOutputStream data){
 # //default implementation assumes async stream sending is allowed
@@ -982,6 +1021,31 @@ static func source_arc_net_provider_set_connect_filter_state(connect_filter: Var
 # decl+return pair is clean.
 static func source_arc_net_provider_get_connect_filter_state(connect_filter: Variant) -> Dictionary:
 	return {"connect_filter": connect_filter}
+
+# ArcNetProvider.isLocal(InetAddress) (N2698,
+# ArcNetProvider.java:200-208):
+#     private static boolean isLocal(InetAddress addr){
+#         if(addr.isAnyLocalAddress() || addr.isLoopbackAddress()) return true;
+#         try{
+#             return NetworkInterface.getByInetAddress(addr) != null;
+#         }catch(Exception e){
+#             return false;
+#         }
+#     }
+# Frame: any_local/loopback/interface_present/
+# exception are precomputed; Java
+# short-circuits any-local or loopback to true
+# before the try block, and an exception
+# returns false. Between getConnectFilter
+# (196) and getConnections (328) in Java
+# order.
+static func source_arc_net_provider_is_local_state(any_local: bool, loopback: bool, interface_present: bool, exception: bool) -> Dictionary:
+	if any_local or loopback:
+		return {"is_local": true}
+	if exception:
+		return {"is_local": false}
+	return {"is_local": interface_present}
+
 
 # ArcNetProvider.getConnections() (ArcNetProvider.java):
 # public Iterable<ArcConnection> getConnections(){

@@ -240090,6 +240090,870 @@
         "test_reference_graph_and_actual_c08_gamemode_apply"
       ],
       "runtime_proof": "/root/C08GamemodeApplyProof"
+    },
+    "source_map_io_is_image_input.first_bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_is_image_state",
+      "godot_symbol": "source_map_io_is_image_input.first_bytes",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.isImage(Fi)",
+      "java_expr": "        try(InputStream stream = file.read(32)){",
+      "rule": "Precomputed first stream bytes as ints; a missing byte models stream.read() returning -1 at EOF.",
+      "tests": [
+        "test_c08_map_io_is_image_registration",
+        "test_all_c08_map_io_is_image_input_evidence_is_exact",
+        "test_map_io_is_image_state",
+        "test_reference_graph_and_actual_c08_map_io_is_image"
+      ],
+      "runtime_proof": "/root/C08MapIoIsImageProof"
+    },
+    "source_map_io_is_image_input.io_exception": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_is_image_state",
+      "godot_symbol": "source_map_io_is_image_input.io_exception",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.isImage(Fi)",
+      "java_expr": "        }catch(IOException e){",
+      "rule": "Precomputed flag: opening/reading the file threw IOException.",
+      "tests": [
+        "test_c08_map_io_is_image_registration",
+        "test_all_c08_map_io_is_image_input_evidence_is_exact",
+        "test_map_io_is_image_state",
+        "test_reference_graph_and_actual_c08_map_io_is_image"
+      ],
+      "runtime_proof": "/root/C08MapIoIsImageProof"
+    },
+    "source_map_io_is_image_result.is_image": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_is_image_state",
+      "godot_symbol": "source_map_io_is_image_result.is_image",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.isImage(Fi)",
+      "java_expr": "                if(stream.read() != i1){",
+      "rule": "True only when the first eight bytes equal the PNG header and no IOException occurred.",
+      "tests": [
+        "test_c08_map_io_is_image_registration",
+        "test_all_c08_map_io_is_image_input_evidence_is_exact",
+        "test_map_io_is_image_state",
+        "test_reference_graph_and_actual_c08_map_io_is_image"
+      ],
+      "runtime_proof": "/root/C08MapIoIsImageProof"
+    },
+    "source_save_io_read_header_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_read_header_state",
+      "godot_symbol": "source_save_io_read_header_input.bytes",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.readHeader(DataInput)",
+      "java_expr": "        input.readFully(bytes);",
+      "rule": "Precomputed header bytes read from the input, Java signed byte values as ints.",
+      "tests": [
+        "test_c08_save_io_read_header_registration",
+        "test_all_c08_save_io_read_header_input_evidence_is_exact",
+        "test_save_io_read_header_state",
+        "test_reference_graph_and_actual_c08_save_io_read_header"
+      ],
+      "runtime_proof": "/root/C08SaveIoReadHeaderProof"
+    },
+    "source_save_io_read_header_result.ok": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_read_header_state",
+      "godot_symbol": "source_save_io_read_header_result.ok",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.readHeader(DataInput)",
+      "java_expr": "        if(!Arrays.equals(bytes, header)){",
+      "rule": "True when the bytes equal the MSAV header.",
+      "tests": [
+        "test_c08_save_io_read_header_registration",
+        "test_all_c08_save_io_read_header_input_evidence_is_exact",
+        "test_save_io_read_header_state",
+        "test_reference_graph_and_actual_c08_save_io_read_header"
+      ],
+      "runtime_proof": "/root/C08SaveIoReadHeaderProof"
+    },
+    "source_save_io_read_header_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_read_header_state",
+      "godot_symbol": "source_save_io_read_header_result.error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.readHeader(DataInput)",
+      "java_expr": "            throw new IOException(\"Incorrect header! Expecting: \" + Arrays.toString(header) + \"; Actual: \" + Arrays.toString(bytes));",
+      "rule": "Empty when ok; otherwise the exact IOException message with Arrays.toString formatting.",
+      "tests": [
+        "test_c08_save_io_read_header_registration",
+        "test_all_c08_save_io_read_header_input_evidence_is_exact",
+        "test_save_io_read_header_state",
+        "test_reference_graph_and_actual_c08_save_io_read_header"
+      ],
+      "runtime_proof": "/root/C08SaveIoReadHeaderProof"
+    },
+    "source_scripts_log_input.source": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_log_state",
+      "godot_symbol": "source_scripts_log_input.source",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.log(String, String)",
+      "java_expr": "    public void log(String source, String message){",
+      "rule": "Log source tag argument.",
+      "tests": [
+        "test_c08_scripts_log_registration",
+        "test_all_c08_scripts_log_input_evidence_is_exact",
+        "test_scripts_log_state",
+        "test_reference_graph_and_actual_c08_scripts_log"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogProof"
+    },
+    "source_scripts_log_input.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_log_state",
+      "godot_symbol": "source_scripts_log_input.message",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.log(String, String)",
+      "java_expr": "    public void log(String source, String message){",
+      "rule": "Log message argument.",
+      "tests": [
+        "test_c08_scripts_log_registration",
+        "test_all_c08_scripts_log_input_evidence_is_exact",
+        "test_scripts_log_state",
+        "test_reference_graph_and_actual_c08_scripts_log"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogProof"
+    },
+    "source_scripts_log_result.level": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_log_state",
+      "godot_symbol": "source_scripts_log_result.level",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.log(String, String)",
+      "java_expr": "        log(LogLevel.info, source, message);",
+      "rule": "LogLevel name of the delegate call, always info for this overload.",
+      "tests": [
+        "test_c08_scripts_log_registration",
+        "test_all_c08_scripts_log_input_evidence_is_exact",
+        "test_scripts_log_state",
+        "test_reference_graph_and_actual_c08_scripts_log"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogProof"
+    },
+    "source_scripts_log_result.format": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_log_state",
+      "godot_symbol": "source_scripts_log_result.format",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.log(String, String)",
+      "java_expr": "        log(LogLevel.info, source, message);",
+      "rule": "Format string of the Log.log descriptor.",
+      "tests": [
+        "test_c08_scripts_log_registration",
+        "test_all_c08_scripts_log_input_evidence_is_exact",
+        "test_scripts_log_state",
+        "test_reference_graph_and_actual_c08_scripts_log"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogProof"
+    },
+    "source_scripts_log_result.source": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_log_state",
+      "godot_symbol": "source_scripts_log_result.source",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.log(String, String)",
+      "java_expr": "        log(LogLevel.info, source, message);",
+      "rule": "Source argument passed through.",
+      "tests": [
+        "test_c08_scripts_log_registration",
+        "test_all_c08_scripts_log_input_evidence_is_exact",
+        "test_scripts_log_state",
+        "test_reference_graph_and_actual_c08_scripts_log"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogProof"
+    },
+    "source_scripts_log_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_log_state",
+      "godot_symbol": "source_scripts_log_result.message",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.log(String, String)",
+      "java_expr": "        log(LogLevel.info, source, message);",
+      "rule": "Message argument passed through.",
+      "tests": [
+        "test_c08_scripts_log_registration",
+        "test_all_c08_scripts_log_input_evidence_is_exact",
+        "test_scripts_log_state",
+        "test_reference_graph_and_actual_c08_scripts_log"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogProof"
+    },
+    "source_scripts_log_level_input.level": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_log_level_state",
+      "godot_symbol": "source_scripts_log_level_input.level",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.log(LogLevel, String, String)",
+      "java_expr": "    public void log(LogLevel level, String source, String message){",
+      "rule": "LogLevel enum name token.",
+      "tests": [
+        "test_c08_scripts_log_level_registration",
+        "test_all_c08_scripts_log_level_input_evidence_is_exact",
+        "test_scripts_log_level_state",
+        "test_reference_graph_and_actual_c08_scripts_log_level"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogLevelProof"
+    },
+    "source_scripts_log_level_input.source": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_log_level_state",
+      "godot_symbol": "source_scripts_log_level_input.source",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.log(LogLevel, String, String)",
+      "java_expr": "    public void log(LogLevel level, String source, String message){",
+      "rule": "Log source tag argument.",
+      "tests": [
+        "test_c08_scripts_log_level_registration",
+        "test_all_c08_scripts_log_level_input_evidence_is_exact",
+        "test_scripts_log_level_state",
+        "test_reference_graph_and_actual_c08_scripts_log_level"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogLevelProof"
+    },
+    "source_scripts_log_level_input.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_log_level_state",
+      "godot_symbol": "source_scripts_log_level_input.message",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.log(LogLevel, String, String)",
+      "java_expr": "    public void log(LogLevel level, String source, String message){",
+      "rule": "Log message argument.",
+      "tests": [
+        "test_c08_scripts_log_level_registration",
+        "test_all_c08_scripts_log_level_input_evidence_is_exact",
+        "test_scripts_log_level_state",
+        "test_reference_graph_and_actual_c08_scripts_log_level"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogLevelProof"
+    },
+    "source_scripts_log_level_result.level": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_log_level_state",
+      "godot_symbol": "source_scripts_log_level_result.level",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.log(LogLevel, String, String)",
+      "java_expr": "        Log.log(level, \"[@]: @\", source, message);",
+      "rule": "Level argument of the Log.log descriptor.",
+      "tests": [
+        "test_c08_scripts_log_level_registration",
+        "test_all_c08_scripts_log_level_input_evidence_is_exact",
+        "test_scripts_log_level_state",
+        "test_reference_graph_and_actual_c08_scripts_log_level"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogLevelProof"
+    },
+    "source_scripts_log_level_result.format": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_log_level_state",
+      "godot_symbol": "source_scripts_log_level_result.format",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.log(LogLevel, String, String)",
+      "java_expr": "        Log.log(level, \"[@]: @\", source, message);",
+      "rule": "Fixed format string of the Log.log descriptor.",
+      "tests": [
+        "test_c08_scripts_log_level_registration",
+        "test_all_c08_scripts_log_level_input_evidence_is_exact",
+        "test_scripts_log_level_state",
+        "test_reference_graph_and_actual_c08_scripts_log_level"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogLevelProof"
+    },
+    "source_scripts_log_level_result.source": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_log_level_state",
+      "godot_symbol": "source_scripts_log_level_result.source",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.log(LogLevel, String, String)",
+      "java_expr": "        Log.log(level, \"[@]: @\", source, message);",
+      "rule": "First format argument of the Log.log descriptor.",
+      "tests": [
+        "test_c08_scripts_log_level_registration",
+        "test_all_c08_scripts_log_level_input_evidence_is_exact",
+        "test_scripts_log_level_state",
+        "test_reference_graph_and_actual_c08_scripts_log_level"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogLevelProof"
+    },
+    "source_scripts_log_level_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_log_level_state",
+      "godot_symbol": "source_scripts_log_level_result.message",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.log(LogLevel, String, String)",
+      "java_expr": "        Log.log(level, \"[@]: @\", source, message);",
+      "rule": "Second format argument of the Log.log descriptor.",
+      "tests": [
+        "test_c08_scripts_log_level_registration",
+        "test_all_c08_scripts_log_level_input_evidence_is_exact",
+        "test_scripts_log_level_state",
+        "test_reference_graph_and_actual_c08_scripts_log_level"
+      ],
+      "runtime_proof": "/root/C08ScriptsLogLevelProof"
+    },
+    "source_content_parser_warn_input.current_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_state",
+      "godot_symbol": "source_content_parser_warn_input.current_content",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warn(String, Object...)",
+      "java_expr": "        warnContext(currentContent, currentFile, string, format);",
+      "rule": "Precomputed currentContent field token, null when unset.",
+      "tests": [
+        "test_c08_content_parser_warn_registration",
+        "test_all_c08_content_parser_warn_input_evidence_is_exact",
+        "test_content_parser_warn_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnProof"
+    },
+    "source_content_parser_warn_input.current_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_state",
+      "godot_symbol": "source_content_parser_warn_input.current_file",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warn(String, Object...)",
+      "java_expr": "        warnContext(currentContent, currentFile, string, format);",
+      "rule": "Precomputed currentFile field token, null when unset.",
+      "tests": [
+        "test_c08_content_parser_warn_registration",
+        "test_all_c08_content_parser_warn_input_evidence_is_exact",
+        "test_content_parser_warn_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnProof"
+    },
+    "source_content_parser_warn_input.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_state",
+      "godot_symbol": "source_content_parser_warn_input.string",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warn(String, Object...)",
+      "java_expr": "    void warn(String string, Object... format){",
+      "rule": "Warning format string argument.",
+      "tests": [
+        "test_c08_content_parser_warn_registration",
+        "test_all_c08_content_parser_warn_input_evidence_is_exact",
+        "test_content_parser_warn_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnProof"
+    },
+    "source_content_parser_warn_input.format": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_state",
+      "godot_symbol": "source_content_parser_warn_input.format",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warn(String, Object...)",
+      "java_expr": "    void warn(String string, Object... format){",
+      "rule": "Varargs format arguments as an Array.",
+      "tests": [
+        "test_c08_content_parser_warn_registration",
+        "test_all_c08_content_parser_warn_input_evidence_is_exact",
+        "test_content_parser_warn_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnProof"
+    },
+    "source_content_parser_warn_result.dispatch": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_state",
+      "godot_symbol": "source_content_parser_warn_result.dispatch",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warn(String, Object...)",
+      "java_expr": "        warnContext(currentContent, currentFile, string, format);",
+      "rule": "Dispatch name of the Log.warn descriptor.",
+      "tests": [
+        "test_c08_content_parser_warn_registration",
+        "test_all_c08_content_parser_warn_input_evidence_is_exact",
+        "test_content_parser_warn_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnProof"
+    },
+    "source_content_parser_warn_result.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_state",
+      "godot_symbol": "source_content_parser_warn_result.string",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warn(String, Object...)",
+      "java_expr": "        warnContext(currentContent, currentFile, string, format);",
+      "rule": "Format string passed to Log.warn.",
+      "tests": [
+        "test_c08_content_parser_warn_registration",
+        "test_all_c08_content_parser_warn_input_evidence_is_exact",
+        "test_content_parser_warn_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnProof"
+    },
+    "source_content_parser_warn_result.format": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_state",
+      "godot_symbol": "source_content_parser_warn_result.format",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warn(String, Object...)",
+      "java_expr": "        warnContext(currentContent, currentFile, string, format);",
+      "rule": "Format arguments passed to Log.warn.",
+      "tests": [
+        "test_c08_content_parser_warn_registration",
+        "test_all_c08_content_parser_warn_input_evidence_is_exact",
+        "test_content_parser_warn_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnProof"
+    },
+    "source_content_parser_warn_context_input.current_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_context_state",
+      "godot_symbol": "source_content_parser_warn_context_input.current_content",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "    void warnContext(@Nullable Content currentContent, @Nullable Fi currentFile, String string, Object... format){",
+      "rule": "Content context token; unused by the Java body.",
+      "tests": [
+        "test_c08_content_parser_warn_context_registration",
+        "test_all_c08_content_parser_warn_context_input_evidence_is_exact",
+        "test_content_parser_warn_context_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn_context"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnContextProof"
+    },
+    "source_content_parser_warn_context_input.current_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_context_state",
+      "godot_symbol": "source_content_parser_warn_context_input.current_file",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "    void warnContext(@Nullable Content currentContent, @Nullable Fi currentFile, String string, Object... format){",
+      "rule": "File context token; unused by the Java body.",
+      "tests": [
+        "test_c08_content_parser_warn_context_registration",
+        "test_all_c08_content_parser_warn_context_input_evidence_is_exact",
+        "test_content_parser_warn_context_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn_context"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnContextProof"
+    },
+    "source_content_parser_warn_context_input.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_context_state",
+      "godot_symbol": "source_content_parser_warn_context_input.string",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "        Log.warn(string, format);",
+      "rule": "Warning format string argument.",
+      "tests": [
+        "test_c08_content_parser_warn_context_registration",
+        "test_all_c08_content_parser_warn_context_input_evidence_is_exact",
+        "test_content_parser_warn_context_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn_context"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnContextProof"
+    },
+    "source_content_parser_warn_context_input.format": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_context_state",
+      "godot_symbol": "source_content_parser_warn_context_input.format",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "        Log.warn(string, format);",
+      "rule": "Varargs format arguments as an Array.",
+      "tests": [
+        "test_c08_content_parser_warn_context_registration",
+        "test_all_c08_content_parser_warn_context_input_evidence_is_exact",
+        "test_content_parser_warn_context_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn_context"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnContextProof"
+    },
+    "source_content_parser_warn_context_result.dispatch": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_context_state",
+      "godot_symbol": "source_content_parser_warn_context_result.dispatch",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "        Log.warn(string, format);",
+      "rule": "Dispatch name of the Log.warn descriptor.",
+      "tests": [
+        "test_c08_content_parser_warn_context_registration",
+        "test_all_c08_content_parser_warn_context_input_evidence_is_exact",
+        "test_content_parser_warn_context_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn_context"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnContextProof"
+    },
+    "source_content_parser_warn_context_result.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_context_state",
+      "godot_symbol": "source_content_parser_warn_context_result.string",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "        Log.warn(string, format);",
+      "rule": "Format string passed to Log.warn.",
+      "tests": [
+        "test_c08_content_parser_warn_context_registration",
+        "test_all_c08_content_parser_warn_context_input_evidence_is_exact",
+        "test_content_parser_warn_context_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn_context"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnContextProof"
+    },
+    "source_content_parser_warn_context_result.format": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_warn_context_state",
+      "godot_symbol": "source_content_parser_warn_context_result.format",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "        Log.warn(string, format);",
+      "rule": "Format arguments passed to Log.warn.",
+      "tests": [
+        "test_c08_content_parser_warn_context_registration",
+        "test_all_c08_content_parser_warn_context_input_evidence_is_exact",
+        "test_content_parser_warn_context_state",
+        "test_reference_graph_and_actual_c08_content_parser_warn_context"
+      ],
+      "runtime_proof": "/root/C08ContentParserWarnContextProof"
+    },
+    "source_net_register_packet_input.packet_provs": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_register_packet_state",
+      "godot_symbol": "source_net_register_packet_input.packet_provs",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.registerPacket(Prov<T>)",
+      "java_expr": "        packetProvs.add(cons);",
+      "rule": "Static packetProvs registry as an Array of provider tokens; mutated in place.",
+      "tests": [
+        "test_c08_net_register_packet_registration",
+        "test_all_c08_net_register_packet_input_evidence_is_exact",
+        "test_net_register_packet_state",
+        "test_reference_graph_and_actual_c08_net_register_packet"
+      ],
+      "runtime_proof": "/root/C08NetRegisterPacketProof"
+    },
+    "source_net_register_packet_input.packet_classes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_register_packet_state",
+      "godot_symbol": "source_net_register_packet_input.packet_classes",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.registerPacket(Prov<T>)",
+      "java_expr": "        packetClasses.add(t.getClass());",
+      "rule": "Static packetClasses registry as an Array of class name tokens; mutated in place.",
+      "tests": [
+        "test_c08_net_register_packet_registration",
+        "test_all_c08_net_register_packet_input_evidence_is_exact",
+        "test_net_register_packet_state",
+        "test_reference_graph_and_actual_c08_net_register_packet"
+      ],
+      "runtime_proof": "/root/C08NetRegisterPacketProof"
+    },
+    "source_net_register_packet_input.packet_to_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_register_packet_state",
+      "godot_symbol": "source_net_register_packet_input.packet_to_id",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.registerPacket(Prov<T>)",
+      "java_expr": "        packetToId.put(t.getClass(), id);",
+      "rule": "Static packetToId map class name to id; mutated in place, duplicate class overwritten.",
+      "tests": [
+        "test_c08_net_register_packet_registration",
+        "test_all_c08_net_register_packet_input_evidence_is_exact",
+        "test_net_register_packet_state",
+        "test_reference_graph_and_actual_c08_net_register_packet"
+      ],
+      "runtime_proof": "/root/C08NetRegisterPacketProof"
+    },
+    "source_net_register_packet_input.cons_token": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_register_packet_state",
+      "godot_symbol": "source_net_register_packet_input.cons_token",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.registerPacket(Prov<T>)",
+      "java_expr": "    public static <T extends Packet> int registerPacket(Prov<T> cons){",
+      "rule": "Provider token; registered, never invoked.",
+      "tests": [
+        "test_c08_net_register_packet_registration",
+        "test_all_c08_net_register_packet_input_evidence_is_exact",
+        "test_net_register_packet_state",
+        "test_reference_graph_and_actual_c08_net_register_packet"
+      ],
+      "runtime_proof": "/root/C08NetRegisterPacketProof"
+    },
+    "source_net_register_packet_input.packet_class": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_register_packet_state",
+      "godot_symbol": "source_net_register_packet_input.packet_class",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.registerPacket(Prov<T>)",
+      "java_expr": "        var t = cons.get();",
+      "rule": "Precomputed class name of cons.get().getClass().",
+      "tests": [
+        "test_c08_net_register_packet_registration",
+        "test_all_c08_net_register_packet_input_evidence_is_exact",
+        "test_net_register_packet_state",
+        "test_reference_graph_and_actual_c08_net_register_packet"
+      ],
+      "runtime_proof": "/root/C08NetRegisterPacketProof"
+    },
+    "source_net_register_packet_result.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_register_packet_state",
+      "godot_symbol": "source_net_register_packet_result.id",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.registerPacket(Prov<T>)",
+      "java_expr": "        int id = packetProvs.size;",
+      "rule": "Assigned packet id, the registry size before adding.",
+      "tests": [
+        "test_c08_net_register_packet_registration",
+        "test_all_c08_net_register_packet_input_evidence_is_exact",
+        "test_net_register_packet_state",
+        "test_reference_graph_and_actual_c08_net_register_packet"
+      ],
+      "runtime_proof": "/root/C08NetRegisterPacketProof"
+    },
+    "source_net_register_packet_result.packet_provs": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_register_packet_state",
+      "godot_symbol": "source_net_register_packet_result.packet_provs",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.registerPacket(Prov<T>)",
+      "java_expr": "        packetProvs.add(cons);",
+      "rule": "Same packet_provs Array with the provider appended.",
+      "tests": [
+        "test_c08_net_register_packet_registration",
+        "test_all_c08_net_register_packet_input_evidence_is_exact",
+        "test_net_register_packet_state",
+        "test_reference_graph_and_actual_c08_net_register_packet"
+      ],
+      "runtime_proof": "/root/C08NetRegisterPacketProof"
+    },
+    "source_net_register_packet_result.packet_classes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_register_packet_state",
+      "godot_symbol": "source_net_register_packet_result.packet_classes",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.registerPacket(Prov<T>)",
+      "java_expr": "        packetClasses.add(t.getClass());",
+      "rule": "Same packet_classes Array with the class appended.",
+      "tests": [
+        "test_c08_net_register_packet_registration",
+        "test_all_c08_net_register_packet_input_evidence_is_exact",
+        "test_net_register_packet_state",
+        "test_reference_graph_and_actual_c08_net_register_packet"
+      ],
+      "runtime_proof": "/root/C08NetRegisterPacketProof"
+    },
+    "source_net_register_packet_result.packet_to_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_register_packet_state",
+      "godot_symbol": "source_net_register_packet_result.packet_to_id",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.registerPacket(Prov<T>)",
+      "java_expr": "        packetToId.put(t.getClass(), id);",
+      "rule": "Same packet_to_id Dictionary with the class mapped to the new id.",
+      "tests": [
+        "test_c08_net_register_packet_registration",
+        "test_all_c08_net_register_packet_input_evidence_is_exact",
+        "test_net_register_packet_state",
+        "test_reference_graph_and_actual_c08_net_register_packet"
+      ],
+      "runtime_proof": "/root/C08NetRegisterPacketProof"
+    },
+    "source_arc_net_provider_is_local_input.any_local": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_is_local_state",
+      "godot_symbol": "source_arc_net_provider_is_local_input.any_local",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.isLocal(InetAddress)",
+      "java_expr": "        if(addr.isAnyLocalAddress() || addr.isLoopbackAddress()) return true;",
+      "rule": "Precomputed addr.isAnyLocalAddress().",
+      "tests": [
+        "test_c08_arc_net_provider_is_local_registration",
+        "test_all_c08_arc_net_provider_is_local_input_evidence_is_exact",
+        "test_arc_net_provider_is_local_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_is_local"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderIsLocalProof"
+    },
+    "source_arc_net_provider_is_local_input.loopback": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_is_local_state",
+      "godot_symbol": "source_arc_net_provider_is_local_input.loopback",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.isLocal(InetAddress)",
+      "java_expr": "        if(addr.isAnyLocalAddress() || addr.isLoopbackAddress()) return true;",
+      "rule": "Precomputed addr.isLoopbackAddress().",
+      "tests": [
+        "test_c08_arc_net_provider_is_local_registration",
+        "test_all_c08_arc_net_provider_is_local_input_evidence_is_exact",
+        "test_arc_net_provider_is_local_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_is_local"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderIsLocalProof"
+    },
+    "source_arc_net_provider_is_local_input.interface_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_is_local_state",
+      "godot_symbol": "source_arc_net_provider_is_local_input.interface_present",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.isLocal(InetAddress)",
+      "java_expr": "            return NetworkInterface.getByInetAddress(addr) != null;",
+      "rule": "Precomputed NetworkInterface.getByInetAddress(addr) != null.",
+      "tests": [
+        "test_c08_arc_net_provider_is_local_registration",
+        "test_all_c08_arc_net_provider_is_local_input_evidence_is_exact",
+        "test_arc_net_provider_is_local_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_is_local"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderIsLocalProof"
+    },
+    "source_arc_net_provider_is_local_input.exception": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_is_local_state",
+      "godot_symbol": "source_arc_net_provider_is_local_input.exception",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.isLocal(InetAddress)",
+      "java_expr": "        }catch(Exception e){",
+      "rule": "Precomputed flag: getByInetAddress threw.",
+      "tests": [
+        "test_c08_arc_net_provider_is_local_registration",
+        "test_all_c08_arc_net_provider_is_local_input_evidence_is_exact",
+        "test_arc_net_provider_is_local_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_is_local"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderIsLocalProof"
+    },
+    "source_arc_net_provider_is_local_result.is_local": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_is_local_state",
+      "godot_symbol": "source_arc_net_provider_is_local_result.is_local",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.isLocal(InetAddress)",
+      "java_expr": "            return NetworkInterface.getByInetAddress(addr) != null;",
+      "rule": "True for any-local/loopback, else the interface check, false on exception.",
+      "tests": [
+        "test_c08_arc_net_provider_is_local_registration",
+        "test_all_c08_arc_net_provider_is_local_input_evidence_is_exact",
+        "test_arc_net_provider_is_local_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_is_local"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderIsLocalProof"
+    },
+    "source_net_connection_kick_disconnect_result.close": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_disconnect_state",
+      "godot_symbol": "source_net_connection_kick_disconnect_result.close",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kickDisconnect()",
+      "java_expr": "        close();",
+      "rule": "True: the close() dispatch of kickDisconnect.",
+      "tests": [
+        "test_c08_net_connection_kick_disconnect_registration",
+        "test_all_c08_net_connection_kick_disconnect_input_evidence_is_exact",
+        "test_net_connection_kick_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickDisconnectProof"
+    },
+    "source_administration_get_create_info_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_get_create_info_state",
+      "godot_symbol": "source_administration_get_create_info_input.id",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.getCreateInfo(String)",
+      "java_expr": "    private PlayerInfo getCreateInfo(String id){",
+      "rule": "Player UUID key into the player_info frame.",
+      "tests": [
+        "test_c08_administration_get_create_info_registration",
+        "test_all_c08_administration_get_create_info_input_evidence_is_exact",
+        "test_administration_get_create_info_state",
+        "test_reference_graph_and_actual_c08_administration_get_create_info"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetCreateInfoProof"
+    },
+    "source_administration_get_create_info_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_get_create_info_state",
+      "godot_symbol": "source_administration_get_create_info_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.getCreateInfo(String)",
+      "java_expr": "        if(playerInfo.containsKey(id)){",
+      "rule": "Administration state snapshot {player_info, modified, ...}; mutated in place.",
+      "tests": [
+        "test_c08_administration_get_create_info_registration",
+        "test_all_c08_administration_get_create_info_input_evidence_is_exact",
+        "test_administration_get_create_info_state",
+        "test_reference_graph_and_actual_c08_administration_get_create_info"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetCreateInfoProof"
+    },
+    "source_administration_get_create_info_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_get_create_info_state",
+      "godot_symbol": "source_administration_get_create_info_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.getCreateInfo(String)",
+      "java_expr": "            playerInfo.put(id, info);",
+      "rule": "Same state Dictionary, with a fresh info put when the id was absent.",
+      "tests": [
+        "test_c08_administration_get_create_info_registration",
+        "test_all_c08_administration_get_create_info_input_evidence_is_exact",
+        "test_administration_get_create_info_state",
+        "test_reference_graph_and_actual_c08_administration_get_create_info"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetCreateInfoProof"
+    },
+    "source_administration_get_create_info_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_get_create_info_state",
+      "godot_symbol": "source_administration_get_create_info_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.getCreateInfo(String)",
+      "java_expr": "            save();",
+      "rule": "Modified flag; true when a fresh info was created and saved.",
+      "tests": [
+        "test_c08_administration_get_create_info_registration",
+        "test_all_c08_administration_get_create_info_input_evidence_is_exact",
+        "test_administration_get_create_info_state",
+        "test_reference_graph_and_actual_c08_administration_get_create_info"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetCreateInfoProof"
+    },
+    "source_administration_get_create_info_result.info": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_get_create_info_state",
+      "godot_symbol": "source_administration_get_create_info_result.info",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.getCreateInfo(String)",
+      "java_expr": "            return info;",
+      "rule": "The PlayerInfo dict for the id, the same entry on a hit.",
+      "tests": [
+        "test_c08_administration_get_create_info_registration",
+        "test_all_c08_administration_get_create_info_input_evidence_is_exact",
+        "test_administration_get_create_info_state",
+        "test_reference_graph_and_actual_c08_administration_get_create_info"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetCreateInfoProof"
+    },
+    "source_administration_get_create_info_result.created": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_get_create_info_state",
+      "godot_symbol": "source_administration_get_create_info_result.created",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.getCreateInfo(String)",
+      "java_expr": "            PlayerInfo info = new PlayerInfo(id);",
+      "rule": "True when this call created the info, false on a hit.",
+      "tests": [
+        "test_c08_administration_get_create_info_registration",
+        "test_all_c08_administration_get_create_info_input_evidence_is_exact",
+        "test_administration_get_create_info_state",
+        "test_reference_graph_and_actual_c08_administration_get_create_info"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetCreateInfoProof"
     }
   },
   "version": 1

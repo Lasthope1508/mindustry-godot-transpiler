@@ -76,6 +76,34 @@ static func source_save_io_backup_file_for_state(parent_path: String, file_name:
 static func source_save_io_get_version_state(save_version: int) -> Dictionary:
 	return {"version": save_version}
 
+# SaveIO.readHeader(DataInput) (N2698,
+# SaveIO.java:186-192):
+#     public static void readHeader(DataInput input) throws IOException{
+#         byte[] bytes = new byte[header.length];
+#         input.readFully(bytes);
+#         if(!Arrays.equals(bytes, header)){
+#             throw new IOException("Incorrect header! Expecting: " + Arrays.toString(header) + "; Actual: " + Arrays.toString(bytes));
+#         }
+#     }
+# Frame: bytes is the precomputed array
+# readFully would fill (Java signed bytes as
+# ints); header is {'M', 'S', 'A', 'V'}. GD
+# returns the IOException message descriptor
+# in exact Arrays.toString format instead of
+# throwing. After getVersion (182) in Java
+# order.
+static func source_save_io_read_header_state(bytes: Array) -> Dictionary:
+	var header: Array = [77, 83, 65, 86]
+	if bytes == header:
+		return {"ok": true, "error": ""}
+	var actual := "["
+	for i in range(bytes.size()):
+		if i > 0:
+			actual += ", "
+		actual += str(int(bytes[i]))
+	actual += "]"
+	return {"ok": false, "error": "Incorrect header! Expecting: [77, 83, 65, 86]; Actual: " + actual}
+
 # SaveFileReader.CustomChunk.shouldWrite() (N2628, SaveFileReader.java:214-215):
 #     public interface CustomChunk{
 #         default boolean shouldWrite(){

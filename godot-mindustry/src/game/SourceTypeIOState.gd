@@ -834,6 +834,37 @@ static func source_building_box_to_string_state(pos: int) -> Dictionary:
 static func source_unit_box_to_string_state(id: int) -> Dictionary:
 	return {"to_string": "UnitBox{id=" + str(id) + "}"}
 
+# MapIO.isImage(Fi) (N2698, MapIO.java:24-35):
+#     public static boolean isImage(Fi file){
+#         try(InputStream stream = file.read(32)){
+#             for(int i1 : pngHeader){
+#                 if(stream.read() != i1){
+#                     return false;
+#                 }
+#             }
+#             return true;
+#         }catch(IOException e){
+#             return false;
+#         }
+#     }
+# Frame: first_bytes is the precomputed first
+# stream bytes (stream.read() values; a missing
+# byte models the -1 at EOF, which mismatches
+# every header byte) and io_exception the
+# precomputed IOException flag. GD compares
+# against pngHeader in Java order; extra bytes
+# past the header are never read. Before
+# colorFor (208) in Java order.
+static func source_map_io_is_image_state(first_bytes: Array, io_exception: bool) -> Dictionary:
+	if io_exception:
+		return {"is_image": false}
+	var png_header: Array = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]
+	for i in range(png_header.size()):
+		var byte: int = int(first_bytes[i]) if i < first_bytes.size() else -1
+		if byte != int(png_header[i]):
+			return {"is_image": false}
+	return {"is_image": true}
+
 # MapIO.colorFor(Block, Block, Block, Team) (N2655, MapIO.java:208-213):
 #     public static int colorFor(Block wall, Block floor, Block overlay, Team team){
 #         if(wall.synthetic()){
