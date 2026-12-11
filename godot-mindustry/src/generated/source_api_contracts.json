@@ -117917,6 +117917,468 @@
       ],
       "runtime_proof": "/root/C08SerpuloPlanetGeneratorFindLaunchCandidateProof",
       "rule": "Source-backed SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector) state."
+    },
+    "SourceTypeIOState.source_type_io_write_command_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeCommand(Writes, UnitCommand)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_command_state_input.is_null"
+        },
+        {
+          "name": "command_id",
+          "type": "int",
+          "schema": "source_type_io_write_command_state_input.command_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_command_registration",
+        "test_all_c08_type_io_write_command_input_evidence_is_exact",
+        "test_type_io_write_command_state",
+        "test_reference_graph_and_actual_c08_type_io_write_command"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteCommandProof",
+      "rule": "Source-backed TypeIO.writeCommand(Writes, UnitCommand) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_stance_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeStance(Writes, UnitStance)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_stance_state_input.is_null"
+        },
+        {
+          "name": "stance_id",
+          "type": "int",
+          "schema": "source_type_io_write_stance_state_input.stance_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_stance_registration",
+        "test_all_c08_type_io_write_stance_input_evidence_is_exact",
+        "test_type_io_write_stance_state",
+        "test_reference_graph_and_actual_c08_type_io_write_stance"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStanceProof",
+      "rule": "Source-backed TypeIO.writeStance(Writes, UnitStance) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_pos_entity_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writePosEntity(Writes, Posc)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_pos_entity_state_input.is_null"
+        },
+        {
+          "name": "entity_id",
+          "type": "int",
+          "schema": "source_type_io_write_pos_entity_state_input.entity_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_pos_entity_registration",
+        "test_all_c08_type_io_write_pos_entity_input_evidence_is_exact",
+        "test_type_io_write_pos_entity_state",
+        "test_reference_graph_and_actual_c08_type_io_write_pos_entity"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePosEntityProof",
+      "rule": "Source-backed TypeIO.writePosEntity(Writes, Posc) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_entity_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeEntity(Writes, Entityc)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_entity_state_input.is_null"
+        },
+        {
+          "name": "entity_id",
+          "type": "int",
+          "schema": "source_type_io_write_entity_state_input.entity_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_entity_registration",
+        "test_all_c08_type_io_write_entity_input_evidence_is_exact",
+        "test_type_io_write_entity_state",
+        "test_reference_graph_and_actual_c08_type_io_write_entity"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteEntityProof",
+      "rule": "Source-backed TypeIO.writeEntity(Writes, Entityc) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_building_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeBuilding(Writes, Building)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_building_state_input.is_null"
+        },
+        {
+          "name": "pos",
+          "type": "int",
+          "schema": "source_type_io_write_building_state_input.pos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_building_registration",
+        "test_all_c08_type_io_write_building_input_evidence_is_exact",
+        "test_type_io_write_building_state",
+        "test_reference_graph_and_actual_c08_type_io_write_building"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteBuildingProof",
+      "rule": "Source-backed TypeIO.writeBuilding(Writes, Building) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_tile_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeTile(Writes, Tile)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_tile_state_input.is_null"
+        },
+        {
+          "name": "pos",
+          "type": "int",
+          "schema": "source_type_io_write_tile_state_input.pos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_tile_registration",
+        "test_all_c08_type_io_write_tile_input_evidence_is_exact",
+        "test_type_io_write_tile_state",
+        "test_reference_graph_and_actual_c08_type_io_write_tile"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteTileProof",
+      "rule": "Source-backed TypeIO.writeTile(Writes, Tile) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_block_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeBlock(Writes, Block)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_block_state_input.is_null"
+        },
+        {
+          "name": "block_id",
+          "type": "int",
+          "schema": "source_type_io_write_block_state_input.block_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_block_registration",
+        "test_all_c08_type_io_write_block_input_evidence_is_exact",
+        "test_type_io_write_block_state",
+        "test_reference_graph_and_actual_c08_type_io_write_block"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteBlockProof",
+      "rule": "Source-backed TypeIO.writeBlock(Writes, Block) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_kick_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeKick(Writes, KickReason)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_kick_state_input.is_null"
+        },
+        {
+          "name": "ordinal",
+          "type": "int",
+          "schema": "source_type_io_write_kick_state_input.ordinal"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_kick_registration",
+        "test_all_c08_type_io_write_kick_input_evidence_is_exact",
+        "test_type_io_write_kick_state",
+        "test_reference_graph_and_actual_c08_type_io_write_kick"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteKickProof",
+      "rule": "Source-backed TypeIO.writeKick(Writes, KickReason) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_marker_control_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeMarkerControl(Writes, LMarkerControl)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_marker_control_state_input.is_null"
+        },
+        {
+          "name": "ordinal",
+          "type": "int",
+          "schema": "source_type_io_write_marker_control_state_input.ordinal"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_marker_control_registration",
+        "test_all_c08_type_io_write_marker_control_input_evidence_is_exact",
+        "test_type_io_write_marker_control_state",
+        "test_reference_graph_and_actual_c08_type_io_write_marker_control"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteMarkerControlProof",
+      "rule": "Source-backed TypeIO.writeMarkerControl(Writes, LMarkerControl) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_team_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeTeam(Writes, Team)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_team_state_input.is_null"
+        },
+        {
+          "name": "team_id",
+          "type": "int",
+          "schema": "source_type_io_write_team_state_input.team_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_team_registration",
+        "test_all_c08_type_io_write_team_input_evidence_is_exact",
+        "test_type_io_write_team_state",
+        "test_reference_graph_and_actual_c08_type_io_write_team"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteTeamProof",
+      "rule": "Source-backed TypeIO.writeTeam(Writes, Team) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_action_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeAction(Writes, AdminAction)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_action_state_input.is_null"
+        },
+        {
+          "name": "ordinal",
+          "type": "int",
+          "schema": "source_type_io_write_action_state_input.ordinal"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_action_registration",
+        "test_all_c08_type_io_write_action_input_evidence_is_exact",
+        "test_type_io_write_action_state",
+        "test_reference_graph_and_actual_c08_type_io_write_action"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteActionProof",
+      "rule": "Source-backed TypeIO.writeAction(Writes, AdminAction) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_unit_type_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeUnitType(Writes, UnitType)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_unit_type_state_input.is_null"
+        },
+        {
+          "name": "unit_type_id",
+          "type": "int",
+          "schema": "source_type_io_write_unit_type_state_input.unit_type_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_unit_type_registration",
+        "test_all_c08_type_io_write_unit_type_input_evidence_is_exact",
+        "test_type_io_write_unit_type_state",
+        "test_reference_graph_and_actual_c08_type_io_write_unit_type"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteUnitTypeProof",
+      "rule": "Source-backed TypeIO.writeUnitType(Writes, UnitType) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_effect_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeEffect(Writes, Effect)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_effect_state_input.is_null"
+        },
+        {
+          "name": "effect_id",
+          "type": "int",
+          "schema": "source_type_io_write_effect_state_input.effect_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_effect_registration",
+        "test_all_c08_type_io_write_effect_input_evidence_is_exact",
+        "test_type_io_write_effect_state",
+        "test_reference_graph_and_actual_c08_type_io_write_effect"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteEffectProof",
+      "rule": "Source-backed TypeIO.writeEffect(Writes, Effect) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_color_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeColor(Writes, Color)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_color_state_input.is_null"
+        },
+        {
+          "name": "rgba",
+          "type": "int",
+          "schema": "source_type_io_write_color_state_input.rgba"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_color_registration",
+        "test_all_c08_type_io_write_color_input_evidence_is_exact",
+        "test_type_io_write_color_state",
+        "test_reference_graph_and_actual_c08_type_io_write_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteColorProof",
+      "rule": "Source-backed TypeIO.writeColor(Writes, Color) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_content_state": {
+      "status": "active",
+      "source_slice": "N2711",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeContent(Writes, Content)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_content_state_input.is_null"
+        },
+        {
+          "name": "type_ordinal",
+          "type": "int",
+          "schema": "source_type_io_write_content_state_input.type_ordinal"
+        },
+        {
+          "name": "content_id",
+          "type": "int",
+          "schema": "source_type_io_write_content_state_input.content_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_content_registration",
+        "test_all_c08_type_io_write_content_input_evidence_is_exact",
+        "test_type_io_write_content_state",
+        "test_reference_graph_and_actual_c08_type_io_write_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteContentProof",
+      "rule": "Source-backed TypeIO.writeContent(Writes, Content) state from TypeIO.java."
     }
   },
   "policy": {

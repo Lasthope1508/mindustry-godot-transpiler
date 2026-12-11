@@ -941,6 +941,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2708 `C08ContentParserMarkErrorProof` + `C08ContentParserMarkErrorContentProof` + `C08ModsHandleContentErrorProof` + `C08ContentParserMakeErrorProof` + `C08ContentParserGetStringProof` + `C08ContentParserGetTypeProof` — Linux GREEN 2026-12-12 (8 key each). First commit: e48d21e5.
 - [ ] N2709 `C08DataPatcherCreateParserProof` + `C08DataPatcherVisitProof` + `C08DataPatcherResetProof` + `C08DataPatcherWarnProof` + `C08DataPatcherWarnContextProof` + `C08DataPatcherAfterProof` — Linux GREEN 2026-12-12 (8 key each). First commit: 4ab994b0.
 - [ ] N2710 `C08PlanetGeneratorFindLaunchCandidateProof` + `C08SerpuloPlanetGeneratorFindLaunchCandidateProof` — Linux GREEN 2026-12-12 (8 key each). First commit: cd42697d.
+- [ ] N2711 `C08TypeIOWriteCommandProof` + `C08TypeIOWriteStanceProof` + `C08TypeIOWritePosEntityProof` + `C08TypeIOWriteEntityProof` + `C08TypeIOWriteBuildingProof` + `C08TypeIOWriteTileProof` + `C08TypeIOWriteBlockProof` + `C08TypeIOWriteKickProof` + `C08TypeIOWriteMarkerControlProof` + `C08TypeIOWriteTeamProof` + `C08TypeIOWriteActionProof` + `C08TypeIOWriteUnitTypeProof` + `C08TypeIOWriteEffectProof` + `C08TypeIOWriteColorProof` + `C08TypeIOWriteContentProof` — Linux GREEN 2026-12-12 (8 key each). First commit: 4506d885.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

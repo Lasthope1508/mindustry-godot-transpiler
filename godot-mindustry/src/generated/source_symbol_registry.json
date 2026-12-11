@@ -248490,6 +248490,854 @@
         "test_reference_graph_and_actual_c08_serpulo_planet_generator_find_launch_candidate"
       ],
       "runtime_proof": "/root/C08SerpuloPlanetGeneratorFindLaunchCandidateProof"
+    },
+    "source_type_io_write_command_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_command_state",
+      "godot_symbol": "source_type_io_write_command_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeCommand(Writes, UnitCommand)",
+      "java_expr": "        write.b(command == null ? 255 : command.id);",
+      "rule": "Frame input for TypeIO.writeCommand(Writes, UnitCommand): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_command_registration",
+        "test_all_c08_type_io_write_command_input_evidence_is_exact",
+        "test_type_io_write_command_state",
+        "test_reference_graph_and_actual_c08_type_io_write_command"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteCommandProof"
+    },
+    "source_type_io_write_command_state_input.command_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_command_state",
+      "godot_symbol": "source_type_io_write_command_state_input.command_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeCommand(Writes, UnitCommand)",
+      "java_expr": "        write.b(command == null ? 255 : command.id);",
+      "rule": "Frame input for TypeIO.writeCommand(Writes, UnitCommand): precomputed command_id scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_command_registration",
+        "test_all_c08_type_io_write_command_input_evidence_is_exact",
+        "test_type_io_write_command_state",
+        "test_reference_graph_and_actual_c08_type_io_write_command"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteCommandProof"
+    },
+    "source_type_io_write_command_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_command_state",
+      "godot_symbol": "source_type_io_write_command_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeCommand(Writes, UnitCommand)",
+      "java_expr": "        write.b(command == null ? 255 : command.id);",
+      "rule": "Result of TypeIO.writeCommand(Writes, UnitCommand): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_command_registration",
+        "test_all_c08_type_io_write_command_input_evidence_is_exact",
+        "test_type_io_write_command_state",
+        "test_reference_graph_and_actual_c08_type_io_write_command"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteCommandProof"
+    },
+    "source_type_io_write_stance_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_stance_state",
+      "godot_symbol": "source_type_io_write_stance_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStance(Writes, UnitStance)",
+      "java_expr": "        write.b(stance == null ? 255 : stance.id);",
+      "rule": "Frame input for TypeIO.writeStance(Writes, UnitStance): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_stance_registration",
+        "test_all_c08_type_io_write_stance_input_evidence_is_exact",
+        "test_type_io_write_stance_state",
+        "test_reference_graph_and_actual_c08_type_io_write_stance"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStanceProof"
+    },
+    "source_type_io_write_stance_state_input.stance_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_stance_state",
+      "godot_symbol": "source_type_io_write_stance_state_input.stance_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStance(Writes, UnitStance)",
+      "java_expr": "        write.b(stance == null ? 255 : stance.id);",
+      "rule": "Frame input for TypeIO.writeStance(Writes, UnitStance): precomputed stance_id scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_stance_registration",
+        "test_all_c08_type_io_write_stance_input_evidence_is_exact",
+        "test_type_io_write_stance_state",
+        "test_reference_graph_and_actual_c08_type_io_write_stance"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStanceProof"
+    },
+    "source_type_io_write_stance_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_stance_state",
+      "godot_symbol": "source_type_io_write_stance_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStance(Writes, UnitStance)",
+      "java_expr": "        write.b(stance == null ? 255 : stance.id);",
+      "rule": "Result of TypeIO.writeStance(Writes, UnitStance): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_stance_registration",
+        "test_all_c08_type_io_write_stance_input_evidence_is_exact",
+        "test_type_io_write_stance_state",
+        "test_reference_graph_and_actual_c08_type_io_write_stance"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStanceProof"
+    },
+    "source_type_io_write_pos_entity_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_pos_entity_state",
+      "godot_symbol": "source_type_io_write_pos_entity_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePosEntity(Writes, Posc)",
+      "java_expr": "        write.i(entity == null ? -1 : entity.id());",
+      "rule": "Frame input for TypeIO.writePosEntity(Writes, Posc): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_pos_entity_registration",
+        "test_all_c08_type_io_write_pos_entity_input_evidence_is_exact",
+        "test_type_io_write_pos_entity_state",
+        "test_reference_graph_and_actual_c08_type_io_write_pos_entity"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePosEntityProof"
+    },
+    "source_type_io_write_pos_entity_state_input.entity_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_pos_entity_state",
+      "godot_symbol": "source_type_io_write_pos_entity_state_input.entity_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePosEntity(Writes, Posc)",
+      "java_expr": "        write.i(entity == null ? -1 : entity.id());",
+      "rule": "Frame input for TypeIO.writePosEntity(Writes, Posc): precomputed entity_id scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_pos_entity_registration",
+        "test_all_c08_type_io_write_pos_entity_input_evidence_is_exact",
+        "test_type_io_write_pos_entity_state",
+        "test_reference_graph_and_actual_c08_type_io_write_pos_entity"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePosEntityProof"
+    },
+    "source_type_io_write_pos_entity_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_pos_entity_state",
+      "godot_symbol": "source_type_io_write_pos_entity_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePosEntity(Writes, Posc)",
+      "java_expr": "        write.i(entity == null ? -1 : entity.id());",
+      "rule": "Result of TypeIO.writePosEntity(Writes, Posc): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_pos_entity_registration",
+        "test_all_c08_type_io_write_pos_entity_input_evidence_is_exact",
+        "test_type_io_write_pos_entity_state",
+        "test_reference_graph_and_actual_c08_type_io_write_pos_entity"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePosEntityProof"
+    },
+    "source_type_io_write_entity_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_entity_state",
+      "godot_symbol": "source_type_io_write_entity_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeEntity(Writes, Entityc)",
+      "java_expr": "        write.i(entity == null ? -1 : entity.id());",
+      "rule": "Frame input for TypeIO.writeEntity(Writes, Entityc): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_entity_registration",
+        "test_all_c08_type_io_write_entity_input_evidence_is_exact",
+        "test_type_io_write_entity_state",
+        "test_reference_graph_and_actual_c08_type_io_write_entity"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteEntityProof"
+    },
+    "source_type_io_write_entity_state_input.entity_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_entity_state",
+      "godot_symbol": "source_type_io_write_entity_state_input.entity_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeEntity(Writes, Entityc)",
+      "java_expr": "        write.i(entity == null ? -1 : entity.id());",
+      "rule": "Frame input for TypeIO.writeEntity(Writes, Entityc): precomputed entity_id scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_entity_registration",
+        "test_all_c08_type_io_write_entity_input_evidence_is_exact",
+        "test_type_io_write_entity_state",
+        "test_reference_graph_and_actual_c08_type_io_write_entity"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteEntityProof"
+    },
+    "source_type_io_write_entity_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_entity_state",
+      "godot_symbol": "source_type_io_write_entity_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeEntity(Writes, Entityc)",
+      "java_expr": "        write.i(entity == null ? -1 : entity.id());",
+      "rule": "Result of TypeIO.writeEntity(Writes, Entityc): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_entity_registration",
+        "test_all_c08_type_io_write_entity_input_evidence_is_exact",
+        "test_type_io_write_entity_state",
+        "test_reference_graph_and_actual_c08_type_io_write_entity"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteEntityProof"
+    },
+    "source_type_io_write_building_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_building_state",
+      "godot_symbol": "source_type_io_write_building_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeBuilding(Writes, Building)",
+      "java_expr": "        write.i(tile == null ? -1 : tile.pos());",
+      "rule": "Frame input for TypeIO.writeBuilding(Writes, Building): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_building_registration",
+        "test_all_c08_type_io_write_building_input_evidence_is_exact",
+        "test_type_io_write_building_state",
+        "test_reference_graph_and_actual_c08_type_io_write_building"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteBuildingProof"
+    },
+    "source_type_io_write_building_state_input.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_building_state",
+      "godot_symbol": "source_type_io_write_building_state_input.pos",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeBuilding(Writes, Building)",
+      "java_expr": "        write.i(tile == null ? -1 : tile.pos());",
+      "rule": "Frame input for TypeIO.writeBuilding(Writes, Building): precomputed pos scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_building_registration",
+        "test_all_c08_type_io_write_building_input_evidence_is_exact",
+        "test_type_io_write_building_state",
+        "test_reference_graph_and_actual_c08_type_io_write_building"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteBuildingProof"
+    },
+    "source_type_io_write_building_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_building_state",
+      "godot_symbol": "source_type_io_write_building_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeBuilding(Writes, Building)",
+      "java_expr": "        write.i(tile == null ? -1 : tile.pos());",
+      "rule": "Result of TypeIO.writeBuilding(Writes, Building): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_building_registration",
+        "test_all_c08_type_io_write_building_input_evidence_is_exact",
+        "test_type_io_write_building_state",
+        "test_reference_graph_and_actual_c08_type_io_write_building"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteBuildingProof"
+    },
+    "source_type_io_write_tile_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_tile_state",
+      "godot_symbol": "source_type_io_write_tile_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeTile(Writes, Tile)",
+      "java_expr": "        write.i(tile == null ? Point2.pack(-1, -1) : tile.pos());",
+      "rule": "Frame input for TypeIO.writeTile(Writes, Tile): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_tile_registration",
+        "test_all_c08_type_io_write_tile_input_evidence_is_exact",
+        "test_type_io_write_tile_state",
+        "test_reference_graph_and_actual_c08_type_io_write_tile"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteTileProof"
+    },
+    "source_type_io_write_tile_state_input.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_tile_state",
+      "godot_symbol": "source_type_io_write_tile_state_input.pos",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeTile(Writes, Tile)",
+      "java_expr": "        write.i(tile == null ? Point2.pack(-1, -1) : tile.pos());",
+      "rule": "Frame input for TypeIO.writeTile(Writes, Tile): precomputed pos scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_tile_registration",
+        "test_all_c08_type_io_write_tile_input_evidence_is_exact",
+        "test_type_io_write_tile_state",
+        "test_reference_graph_and_actual_c08_type_io_write_tile"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteTileProof"
+    },
+    "source_type_io_write_tile_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_tile_state",
+      "godot_symbol": "source_type_io_write_tile_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeTile(Writes, Tile)",
+      "java_expr": "        write.i(tile == null ? Point2.pack(-1, -1) : tile.pos());",
+      "rule": "Result of TypeIO.writeTile(Writes, Tile): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_tile_registration",
+        "test_all_c08_type_io_write_tile_input_evidence_is_exact",
+        "test_type_io_write_tile_state",
+        "test_reference_graph_and_actual_c08_type_io_write_tile"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteTileProof"
+    },
+    "source_type_io_write_block_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_block_state",
+      "godot_symbol": "source_type_io_write_block_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeBlock(Writes, Block)",
+      "java_expr": "        write.s(block == null ? -1 : block.id);",
+      "rule": "Frame input for TypeIO.writeBlock(Writes, Block): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_block_registration",
+        "test_all_c08_type_io_write_block_input_evidence_is_exact",
+        "test_type_io_write_block_state",
+        "test_reference_graph_and_actual_c08_type_io_write_block"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteBlockProof"
+    },
+    "source_type_io_write_block_state_input.block_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_block_state",
+      "godot_symbol": "source_type_io_write_block_state_input.block_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeBlock(Writes, Block)",
+      "java_expr": "        write.s(block == null ? -1 : block.id);",
+      "rule": "Frame input for TypeIO.writeBlock(Writes, Block): precomputed block_id scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_block_registration",
+        "test_all_c08_type_io_write_block_input_evidence_is_exact",
+        "test_type_io_write_block_state",
+        "test_reference_graph_and_actual_c08_type_io_write_block"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteBlockProof"
+    },
+    "source_type_io_write_block_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_block_state",
+      "godot_symbol": "source_type_io_write_block_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeBlock(Writes, Block)",
+      "java_expr": "        write.s(block == null ? -1 : block.id);",
+      "rule": "Result of TypeIO.writeBlock(Writes, Block): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_block_registration",
+        "test_all_c08_type_io_write_block_input_evidence_is_exact",
+        "test_type_io_write_block_state",
+        "test_reference_graph_and_actual_c08_type_io_write_block"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteBlockProof"
+    },
+    "source_type_io_write_kick_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_kick_state",
+      "godot_symbol": "source_type_io_write_kick_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeKick(Writes, KickReason)",
+      "java_expr": "        write.b((byte)reason.ordinal());",
+      "rule": "Frame input for TypeIO.writeKick(Writes, KickReason): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_kick_registration",
+        "test_all_c08_type_io_write_kick_input_evidence_is_exact",
+        "test_type_io_write_kick_state",
+        "test_reference_graph_and_actual_c08_type_io_write_kick"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteKickProof"
+    },
+    "source_type_io_write_kick_state_input.ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_kick_state",
+      "godot_symbol": "source_type_io_write_kick_state_input.ordinal",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeKick(Writes, KickReason)",
+      "java_expr": "        write.b((byte)reason.ordinal());",
+      "rule": "Frame input for TypeIO.writeKick(Writes, KickReason): precomputed ordinal scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_kick_registration",
+        "test_all_c08_type_io_write_kick_input_evidence_is_exact",
+        "test_type_io_write_kick_state",
+        "test_reference_graph_and_actual_c08_type_io_write_kick"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteKickProof"
+    },
+    "source_type_io_write_kick_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_kick_state",
+      "godot_symbol": "source_type_io_write_kick_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeKick(Writes, KickReason)",
+      "java_expr": "        write.b((byte)reason.ordinal());",
+      "rule": "Result of TypeIO.writeKick(Writes, KickReason): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_kick_registration",
+        "test_all_c08_type_io_write_kick_input_evidence_is_exact",
+        "test_type_io_write_kick_state",
+        "test_reference_graph_and_actual_c08_type_io_write_kick"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteKickProof"
+    },
+    "source_type_io_write_kick_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_kick_state",
+      "godot_symbol": "source_type_io_write_kick_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeKick(Writes, KickReason)",
+      "java_expr": "        write.b((byte)reason.ordinal());",
+      "rule": "Result of TypeIO.writeKick(Writes, KickReason): true when the Java body throws NullPointerException on a null argument before any op.",
+      "tests": [
+        "test_c08_type_io_write_kick_registration",
+        "test_all_c08_type_io_write_kick_input_evidence_is_exact",
+        "test_type_io_write_kick_state",
+        "test_reference_graph_and_actual_c08_type_io_write_kick"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteKickProof"
+    },
+    "source_type_io_write_marker_control_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_marker_control_state",
+      "godot_symbol": "source_type_io_write_marker_control_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeMarkerControl(Writes, LMarkerControl)",
+      "java_expr": "        write.b((byte)reason.ordinal());",
+      "rule": "Frame input for TypeIO.writeMarkerControl(Writes, LMarkerControl): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_marker_control_registration",
+        "test_all_c08_type_io_write_marker_control_input_evidence_is_exact",
+        "test_type_io_write_marker_control_state",
+        "test_reference_graph_and_actual_c08_type_io_write_marker_control"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteMarkerControlProof"
+    },
+    "source_type_io_write_marker_control_state_input.ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_marker_control_state",
+      "godot_symbol": "source_type_io_write_marker_control_state_input.ordinal",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeMarkerControl(Writes, LMarkerControl)",
+      "java_expr": "        write.b((byte)reason.ordinal());",
+      "rule": "Frame input for TypeIO.writeMarkerControl(Writes, LMarkerControl): precomputed ordinal scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_marker_control_registration",
+        "test_all_c08_type_io_write_marker_control_input_evidence_is_exact",
+        "test_type_io_write_marker_control_state",
+        "test_reference_graph_and_actual_c08_type_io_write_marker_control"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteMarkerControlProof"
+    },
+    "source_type_io_write_marker_control_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_marker_control_state",
+      "godot_symbol": "source_type_io_write_marker_control_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeMarkerControl(Writes, LMarkerControl)",
+      "java_expr": "        write.b((byte)reason.ordinal());",
+      "rule": "Result of TypeIO.writeMarkerControl(Writes, LMarkerControl): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_marker_control_registration",
+        "test_all_c08_type_io_write_marker_control_input_evidence_is_exact",
+        "test_type_io_write_marker_control_state",
+        "test_reference_graph_and_actual_c08_type_io_write_marker_control"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteMarkerControlProof"
+    },
+    "source_type_io_write_marker_control_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_marker_control_state",
+      "godot_symbol": "source_type_io_write_marker_control_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeMarkerControl(Writes, LMarkerControl)",
+      "java_expr": "        write.b((byte)reason.ordinal());",
+      "rule": "Result of TypeIO.writeMarkerControl(Writes, LMarkerControl): true when the Java body throws NullPointerException on a null argument before any op.",
+      "tests": [
+        "test_c08_type_io_write_marker_control_registration",
+        "test_all_c08_type_io_write_marker_control_input_evidence_is_exact",
+        "test_type_io_write_marker_control_state",
+        "test_reference_graph_and_actual_c08_type_io_write_marker_control"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteMarkerControlProof"
+    },
+    "source_type_io_write_team_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_team_state",
+      "godot_symbol": "source_type_io_write_team_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeTeam(Writes, Team)",
+      "java_expr": "        write.b(team == null ? 0 : team.id);",
+      "rule": "Frame input for TypeIO.writeTeam(Writes, Team): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_team_registration",
+        "test_all_c08_type_io_write_team_input_evidence_is_exact",
+        "test_type_io_write_team_state",
+        "test_reference_graph_and_actual_c08_type_io_write_team"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteTeamProof"
+    },
+    "source_type_io_write_team_state_input.team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_team_state",
+      "godot_symbol": "source_type_io_write_team_state_input.team_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeTeam(Writes, Team)",
+      "java_expr": "        write.b(team == null ? 0 : team.id);",
+      "rule": "Frame input for TypeIO.writeTeam(Writes, Team): precomputed team_id scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_team_registration",
+        "test_all_c08_type_io_write_team_input_evidence_is_exact",
+        "test_type_io_write_team_state",
+        "test_reference_graph_and_actual_c08_type_io_write_team"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteTeamProof"
+    },
+    "source_type_io_write_team_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_team_state",
+      "godot_symbol": "source_type_io_write_team_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeTeam(Writes, Team)",
+      "java_expr": "        write.b(team == null ? 0 : team.id);",
+      "rule": "Result of TypeIO.writeTeam(Writes, Team): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_team_registration",
+        "test_all_c08_type_io_write_team_input_evidence_is_exact",
+        "test_type_io_write_team_state",
+        "test_reference_graph_and_actual_c08_type_io_write_team"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteTeamProof"
+    },
+    "source_type_io_write_action_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_action_state",
+      "godot_symbol": "source_type_io_write_action_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeAction(Writes, AdminAction)",
+      "java_expr": "        write.b((byte)reason.ordinal());",
+      "rule": "Frame input for TypeIO.writeAction(Writes, AdminAction): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_action_registration",
+        "test_all_c08_type_io_write_action_input_evidence_is_exact",
+        "test_type_io_write_action_state",
+        "test_reference_graph_and_actual_c08_type_io_write_action"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteActionProof"
+    },
+    "source_type_io_write_action_state_input.ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_action_state",
+      "godot_symbol": "source_type_io_write_action_state_input.ordinal",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeAction(Writes, AdminAction)",
+      "java_expr": "        write.b((byte)reason.ordinal());",
+      "rule": "Frame input for TypeIO.writeAction(Writes, AdminAction): precomputed ordinal scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_action_registration",
+        "test_all_c08_type_io_write_action_input_evidence_is_exact",
+        "test_type_io_write_action_state",
+        "test_reference_graph_and_actual_c08_type_io_write_action"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteActionProof"
+    },
+    "source_type_io_write_action_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_action_state",
+      "godot_symbol": "source_type_io_write_action_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeAction(Writes, AdminAction)",
+      "java_expr": "        write.b((byte)reason.ordinal());",
+      "rule": "Result of TypeIO.writeAction(Writes, AdminAction): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_action_registration",
+        "test_all_c08_type_io_write_action_input_evidence_is_exact",
+        "test_type_io_write_action_state",
+        "test_reference_graph_and_actual_c08_type_io_write_action"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteActionProof"
+    },
+    "source_type_io_write_action_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_action_state",
+      "godot_symbol": "source_type_io_write_action_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeAction(Writes, AdminAction)",
+      "java_expr": "        write.b((byte)reason.ordinal());",
+      "rule": "Result of TypeIO.writeAction(Writes, AdminAction): true when the Java body throws NullPointerException on a null argument before any op.",
+      "tests": [
+        "test_c08_type_io_write_action_registration",
+        "test_all_c08_type_io_write_action_input_evidence_is_exact",
+        "test_type_io_write_action_state",
+        "test_reference_graph_and_actual_c08_type_io_write_action"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteActionProof"
+    },
+    "source_type_io_write_unit_type_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_unit_type_state",
+      "godot_symbol": "source_type_io_write_unit_type_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeUnitType(Writes, UnitType)",
+      "java_expr": "        write.s(effect.id);",
+      "rule": "Frame input for TypeIO.writeUnitType(Writes, UnitType): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_unit_type_registration",
+        "test_all_c08_type_io_write_unit_type_input_evidence_is_exact",
+        "test_type_io_write_unit_type_state",
+        "test_reference_graph_and_actual_c08_type_io_write_unit_type"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteUnitTypeProof"
+    },
+    "source_type_io_write_unit_type_state_input.unit_type_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_unit_type_state",
+      "godot_symbol": "source_type_io_write_unit_type_state_input.unit_type_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeUnitType(Writes, UnitType)",
+      "java_expr": "        write.s(effect.id);",
+      "rule": "Frame input for TypeIO.writeUnitType(Writes, UnitType): precomputed unit_type_id scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_unit_type_registration",
+        "test_all_c08_type_io_write_unit_type_input_evidence_is_exact",
+        "test_type_io_write_unit_type_state",
+        "test_reference_graph_and_actual_c08_type_io_write_unit_type"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteUnitTypeProof"
+    },
+    "source_type_io_write_unit_type_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_unit_type_state",
+      "godot_symbol": "source_type_io_write_unit_type_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeUnitType(Writes, UnitType)",
+      "java_expr": "        write.s(effect.id);",
+      "rule": "Result of TypeIO.writeUnitType(Writes, UnitType): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_unit_type_registration",
+        "test_all_c08_type_io_write_unit_type_input_evidence_is_exact",
+        "test_type_io_write_unit_type_state",
+        "test_reference_graph_and_actual_c08_type_io_write_unit_type"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteUnitTypeProof"
+    },
+    "source_type_io_write_unit_type_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_unit_type_state",
+      "godot_symbol": "source_type_io_write_unit_type_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeUnitType(Writes, UnitType)",
+      "java_expr": "        write.s(effect.id);",
+      "rule": "Result of TypeIO.writeUnitType(Writes, UnitType): true when the Java body throws NullPointerException on a null argument before any op.",
+      "tests": [
+        "test_c08_type_io_write_unit_type_registration",
+        "test_all_c08_type_io_write_unit_type_input_evidence_is_exact",
+        "test_type_io_write_unit_type_state",
+        "test_reference_graph_and_actual_c08_type_io_write_unit_type"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteUnitTypeProof"
+    },
+    "source_type_io_write_effect_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_effect_state",
+      "godot_symbol": "source_type_io_write_effect_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeEffect(Writes, Effect)",
+      "java_expr": "        write.s(effect.id);",
+      "rule": "Frame input for TypeIO.writeEffect(Writes, Effect): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_effect_registration",
+        "test_all_c08_type_io_write_effect_input_evidence_is_exact",
+        "test_type_io_write_effect_state",
+        "test_reference_graph_and_actual_c08_type_io_write_effect"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteEffectProof"
+    },
+    "source_type_io_write_effect_state_input.effect_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_effect_state",
+      "godot_symbol": "source_type_io_write_effect_state_input.effect_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeEffect(Writes, Effect)",
+      "java_expr": "        write.s(effect.id);",
+      "rule": "Frame input for TypeIO.writeEffect(Writes, Effect): precomputed effect_id scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_effect_registration",
+        "test_all_c08_type_io_write_effect_input_evidence_is_exact",
+        "test_type_io_write_effect_state",
+        "test_reference_graph_and_actual_c08_type_io_write_effect"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteEffectProof"
+    },
+    "source_type_io_write_effect_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_effect_state",
+      "godot_symbol": "source_type_io_write_effect_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeEffect(Writes, Effect)",
+      "java_expr": "        write.s(effect.id);",
+      "rule": "Result of TypeIO.writeEffect(Writes, Effect): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_effect_registration",
+        "test_all_c08_type_io_write_effect_input_evidence_is_exact",
+        "test_type_io_write_effect_state",
+        "test_reference_graph_and_actual_c08_type_io_write_effect"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteEffectProof"
+    },
+    "source_type_io_write_effect_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_effect_state",
+      "godot_symbol": "source_type_io_write_effect_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeEffect(Writes, Effect)",
+      "java_expr": "        write.s(effect.id);",
+      "rule": "Result of TypeIO.writeEffect(Writes, Effect): true when the Java body throws NullPointerException on a null argument before any op.",
+      "tests": [
+        "test_c08_type_io_write_effect_registration",
+        "test_all_c08_type_io_write_effect_input_evidence_is_exact",
+        "test_type_io_write_effect_state",
+        "test_reference_graph_and_actual_c08_type_io_write_effect"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteEffectProof"
+    },
+    "source_type_io_write_color_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_color_state",
+      "godot_symbol": "source_type_io_write_color_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeColor(Writes, Color)",
+      "java_expr": "        write.i(color.rgba());",
+      "rule": "Frame input for TypeIO.writeColor(Writes, Color): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_color_registration",
+        "test_all_c08_type_io_write_color_input_evidence_is_exact",
+        "test_type_io_write_color_state",
+        "test_reference_graph_and_actual_c08_type_io_write_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteColorProof"
+    },
+    "source_type_io_write_color_state_input.rgba": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_color_state",
+      "godot_symbol": "source_type_io_write_color_state_input.rgba",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeColor(Writes, Color)",
+      "java_expr": "        write.i(color.rgba());",
+      "rule": "Frame input for TypeIO.writeColor(Writes, Color): precomputed rgba scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_color_registration",
+        "test_all_c08_type_io_write_color_input_evidence_is_exact",
+        "test_type_io_write_color_state",
+        "test_reference_graph_and_actual_c08_type_io_write_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteColorProof"
+    },
+    "source_type_io_write_color_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_color_state",
+      "godot_symbol": "source_type_io_write_color_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeColor(Writes, Color)",
+      "java_expr": "        write.i(color.rgba());",
+      "rule": "Result of TypeIO.writeColor(Writes, Color): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_color_registration",
+        "test_all_c08_type_io_write_color_input_evidence_is_exact",
+        "test_type_io_write_color_state",
+        "test_reference_graph_and_actual_c08_type_io_write_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteColorProof"
+    },
+    "source_type_io_write_color_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_color_state",
+      "godot_symbol": "source_type_io_write_color_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeColor(Writes, Color)",
+      "java_expr": "        write.i(color.rgba());",
+      "rule": "Result of TypeIO.writeColor(Writes, Color): true when the Java body throws NullPointerException on a null argument before any op.",
+      "tests": [
+        "test_c08_type_io_write_color_registration",
+        "test_all_c08_type_io_write_color_input_evidence_is_exact",
+        "test_type_io_write_color_state",
+        "test_reference_graph_and_actual_c08_type_io_write_color"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteColorProof"
+    },
+    "source_type_io_write_content_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_content_state",
+      "godot_symbol": "source_type_io_write_content_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeContent(Writes, Content)",
+      "java_expr": "        write.b(cont.getContentType().ordinal());",
+      "rule": "Frame input for TypeIO.writeContent(Writes, Content): true models a null argument.",
+      "tests": [
+        "test_c08_type_io_write_content_registration",
+        "test_all_c08_type_io_write_content_input_evidence_is_exact",
+        "test_type_io_write_content_state",
+        "test_reference_graph_and_actual_c08_type_io_write_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteContentProof"
+    },
+    "source_type_io_write_content_state_input.type_ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_content_state",
+      "godot_symbol": "source_type_io_write_content_state_input.type_ordinal",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeContent(Writes, Content)",
+      "java_expr": "        write.b(cont.getContentType().ordinal());",
+      "rule": "Frame input for TypeIO.writeContent(Writes, Content): precomputed type_ordinal scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_content_registration",
+        "test_all_c08_type_io_write_content_input_evidence_is_exact",
+        "test_type_io_write_content_state",
+        "test_reference_graph_and_actual_c08_type_io_write_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteContentProof"
+    },
+    "source_type_io_write_content_state_input.content_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_content_state",
+      "godot_symbol": "source_type_io_write_content_state_input.content_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeContent(Writes, Content)",
+      "java_expr": "        write.b(cont.getContentType().ordinal());",
+      "rule": "Frame input for TypeIO.writeContent(Writes, Content): precomputed content_id scalar the Java body reads.",
+      "tests": [
+        "test_c08_type_io_write_content_registration",
+        "test_all_c08_type_io_write_content_input_evidence_is_exact",
+        "test_type_io_write_content_state",
+        "test_reference_graph_and_actual_c08_type_io_write_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteContentProof"
+    },
+    "source_type_io_write_content_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_content_state",
+      "godot_symbol": "source_type_io_write_content_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeContent(Writes, Content)",
+      "java_expr": "        write.b(cont.getContentType().ordinal());",
+      "rule": "Result of TypeIO.writeContent(Writes, Content): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_content_registration",
+        "test_all_c08_type_io_write_content_input_evidence_is_exact",
+        "test_type_io_write_content_state",
+        "test_reference_graph_and_actual_c08_type_io_write_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteContentProof"
+    },
+    "source_type_io_write_content_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_content_state",
+      "godot_symbol": "source_type_io_write_content_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeContent(Writes, Content)",
+      "java_expr": "        write.b(cont.getContentType().ordinal());",
+      "rule": "Result of TypeIO.writeContent(Writes, Content): true when the Java body throws NullPointerException on a null argument before any op.",
+      "tests": [
+        "test_c08_type_io_write_content_registration",
+        "test_all_c08_type_io_write_content_input_evidence_is_exact",
+        "test_type_io_write_content_state",
+        "test_reference_graph_and_actual_c08_type_io_write_content"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteContentProof"
     }
   },
   "version": 1

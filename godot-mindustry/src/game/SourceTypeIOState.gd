@@ -130,6 +130,21 @@ static func source_type_io_read_abilities_array_state(length: int, abilities: Ar
 static func source_type_io_read_abilities_state(length: int) -> Dictionary:
 	return {"abilities": []}
 
+# TypeIO.writeCommand (N2711, TypeIO.java:413-415):
+# public static void writeCommand(Writes write, @Nullable UnitCommand command){
+# write.b(command == null ? 255 : command.id);
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. null writes 255 (narrowed to byte -1); a non-null id of 255 collides with null on the wire, faithfully.
+static func source_type_io_write_command_state(is_null: bool, command_id: int) -> Dictionary:
+	return {"ops": [["b", wrapi(255 if is_null else command_id, -128, 128)]]}
+
 # TypeIO.readCommand(Reads) (TypeIO.java:417-420):
 #     public static @Nullable UnitCommand readCommand(Reads read){
 #         int val = read.ub();
@@ -142,6 +157,21 @@ static func source_type_io_read_abilities_state(length: int) -> Dictionary:
 # means "no command" and the result is null.
 static func source_type_io_read_command_state(value: int, command_name: Variant) -> Dictionary:
 	return {"command": null if value == 255 else command_name}
+
+# TypeIO.writeStance (N2711, TypeIO.java:422-424):
+# public static void writeStance(Writes write, @Nullable UnitStance stance){
+# write.b(stance == null ? 255 : stance.id);
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. null writes 255 (narrowed to byte -1); a non-null id of 255 collides with null on the wire, faithfully.
+static func source_type_io_write_stance_state(is_null: bool, stance_id: int) -> Dictionary:
+	return {"ops": [["b", wrapi(255 if is_null else stance_id, -128, 128)]]}
 
 # TypeIO.readStance(Reads) (TypeIO.java:426-430):
 #     public static UnitStance readStance(Reads read){
@@ -157,6 +187,82 @@ static func source_type_io_read_command_state(value: int, command_name: Variant)
 # UnitStance.stop, whose name is "stop".
 static func source_type_io_read_stance_state(value: int, stance_names: Array) -> Dictionary:
 	return {"stance": "stop" if value == 255 or value >= stance_names.size() else stance_names[value]}
+
+# TypeIO.writePosEntity (N2711, TypeIO.java:432-434):
+# public static void writePosEntity(Writes write, Posc entity){
+# write.i(entity == null ? -1 : entity.id());
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. null writes -1; a non-null id of -1 collides with null on the wire, faithfully.
+static func source_type_io_write_pos_entity_state(is_null: bool, entity_id: int) -> Dictionary:
+	return {"ops": [["i", wrapi(-1 if is_null else entity_id, -2147483648, 2147483648)]]}
+
+# TypeIO.writeEntity (N2711, TypeIO.java:440-442):
+# public static void writeEntity(Writes write, Entityc entity){
+# write.i(entity == null ? -1 : entity.id());
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. null writes -1; a non-null id of -1 collides with null on the wire, faithfully.
+static func source_type_io_write_entity_state(is_null: bool, entity_id: int) -> Dictionary:
+	return {"ops": [["i", wrapi(-1 if is_null else entity_id, -2147483648, 2147483648)]]}
+
+# TypeIO.writeBuilding (N2711, TypeIO.java:448-450):
+# public static void writeBuilding(Writes write, Building tile){
+# write.i(tile == null ? -1 : tile.pos());
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. null writes -1 (not Point2.pack, unlike writeTile); pos is the precomputed tile.pos().
+static func source_type_io_write_building_state(is_null: bool, pos: int) -> Dictionary:
+	return {"ops": [["i", wrapi(-1 if is_null else pos, -2147483648, 2147483648)]]}
+
+# TypeIO.writeTile (N2711, TypeIO.java:456-458):
+# public static void writeTile(Writes write, Tile tile){
+# write.i(tile == null ? Point2.pack(-1, -1) : tile.pos());
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. null writes Point2.pack(-1, -1), replicated in GD from the arc formula ((short)x << 16) | ((short)y & 0xFFFF), which evaluates to -1.
+static func source_type_io_write_tile_state(is_null: bool, pos: int) -> Dictionary:
+	var null_pos: int = ((-1 & 0xFFFF) << 16) | ((-1) & 0xFFFF)
+	return {"ops": [["i", wrapi(null_pos if is_null else pos, -2147483648, 2147483648)]]}
+
+# TypeIO.writeBlock (N2711, TypeIO.java:464-466):
+# public static void writeBlock(Writes write, Block block){
+# write.s(block == null ? -1 : block.id);
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. null writes short -1; block ids narrow to signed short.
+static func source_type_io_write_block_state(is_null: bool, block_id: int) -> Dictionary:
+	return {"ops": [["s", wrapi(-1 if is_null else block_id, -32768, 32768)]]}
 
 # TypeIO.readBlock(Reads) (TypeIO.java:468-471):
 #     public static Block readBlock(Reads read){
@@ -309,6 +415,23 @@ static func source_type_io_read_client_plan_config_state(type: int, value: Varia
 static func source_type_io_valid_client_plan_config_state(is_null: bool, is_number: bool, is_boolean: bool, is_content: bool) -> Dictionary:
 	return {"valid": is_null or is_number or is_boolean or is_content}
 
+# TypeIO.writeKick (N2711, TypeIO.java:825-827):
+# public static void writeKick(Writes write, KickReason reason){
+# write.b((byte)reason.ordinal());
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. no null check in Java: a null reason throws NullPointerException before any op; the (byte) cast narrows the ordinal.
+static func source_type_io_write_kick_state(is_null: bool, ordinal: int) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	return {"ops": [["b", wrapi(ordinal, -128, 128)]], "throws": false}
+
 # TypeIO.readKick(Reads) (TypeIO.java:829-831):
 #     public static KickReason readKick(Reads read){
 #         return KickReason.all[read.b()];
@@ -327,6 +450,23 @@ static func source_type_io_valid_client_plan_config_state(is_null: bool, is_numb
 static func source_type_io_read_kick_state(value: int) -> Dictionary:
 	var names: Array[String] = ["kick", "clientOutdated", "serverOutdated", "banned", "gameover", "recentKick", "nameInUse", "idInUse", "nameEmpty", "customClient", "serverClose", "vote", "typeMismatch", "whitelist", "playerLimit", "serverRestarting"]
 	return {"kick_reason": "KickReason." + names[value]}
+
+# TypeIO.writeMarkerControl (N2711, TypeIO.java:833-835):
+# public static void writeMarkerControl(Writes write, LMarkerControl reason){
+# write.b((byte)reason.ordinal());
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. no null check in Java: a null reason throws NullPointerException before any op; the (byte) cast narrows the ordinal.
+static func source_type_io_write_marker_control_state(is_null: bool, ordinal: int) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	return {"ops": [["b", wrapi(ordinal, -128, 128)]], "throws": false}
 
 # TypeIO.readMarkerControl(Reads) (TypeIO.java:837-839):
 #     public static LMarkerControl readMarkerControl(Reads read){
@@ -475,6 +615,21 @@ static func source_type_io_read_item_stacks_state(count: int, stacks: Array) -> 
 static func source_type_io_read_liquid_stacks_state(count: int, stacks: Array) -> Dictionary:
 	return {"stacks": stacks}
 
+# TypeIO.writeTeam (N2711, TypeIO.java:1012-1014):
+# public static void writeTeam(Writes write, Team team){
+# write.b(team == null ? 0 : team.id);
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. null writes byte 0, colliding with a non-null team id 0 on the wire, faithfully.
+static func source_type_io_write_team_state(is_null: bool, team_id: int) -> Dictionary:
+	return {"ops": [["b", wrapi(0 if is_null else team_id, -128, 128)]]}
+
 # TypeIO.readTeam(Reads) (TypeIO.java:1016-1017):
 #     public static Team readTeam(Reads read){
 #         return Team.get(read.b());
@@ -483,6 +638,23 @@ static func source_type_io_read_liquid_stacks_state(count: int, stacks: Array) -
 # frame carries a team by its id.
 static func source_type_io_read_team_state(team_id: int) -> Dictionary:
 	return {"team": team_id}
+
+# TypeIO.writeAction (N2711, TypeIO.java:1020-1022):
+# public static void writeAction(Writes write, AdminAction reason){
+# write.b((byte)reason.ordinal());
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. no null check in Java: a null reason throws NullPointerException before any op; the (byte) cast narrows the ordinal.
+static func source_type_io_write_action_state(is_null: bool, ordinal: int) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	return {"ops": [["b", wrapi(ordinal, -128, 128)]], "throws": false}
 
 # TypeIO.readAction(Reads) (TypeIO.java:1024-1025):
 #     public static AdminAction readAction(Reads read){
@@ -494,6 +666,23 @@ static func source_type_io_read_team_state(team_id: int) -> Dictionary:
 static func source_type_io_read_action_state(action_index: int) -> Dictionary:
 	return {"action": action_index}
 
+# TypeIO.writeUnitType (N2711, TypeIO.java:1028-1030):
+# public static void writeUnitType(Writes write, UnitType effect){
+# write.s(effect.id);
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. no null check in Java (the parameter is even named effect, a copy-paste artifact kept in the exact_expr): a null type throws before any op; ids narrow to signed short.
+static func source_type_io_write_unit_type_state(is_null: bool, unit_type_id: int) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	return {"ops": [["s", wrapi(unit_type_id, -32768, 32768)]], "throws": false}
+
 # TypeIO.readUnitType(Reads) (TypeIO.java:1032-1033):
 #     public static UnitType readUnitType(Reads read){
 #         return content.getByID(ContentType.unit, read.s());
@@ -504,6 +693,23 @@ static func source_type_io_read_action_state(action_index: int) -> Dictionary:
 static func source_type_io_read_unit_type_state(unit_id: int) -> Dictionary:
 	return {"unit_type": unit_id}
 
+# TypeIO.writeEffect (N2711, TypeIO.java:1036-1038):
+# public static void writeEffect(Writes write, Effect effect){
+# write.s(effect.id);
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. no null check in Java: a null effect throws before any op; ids narrow to signed short.
+static func source_type_io_write_effect_state(is_null: bool, effect_id: int) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	return {"ops": [["s", wrapi(effect_id, -32768, 32768)]], "throws": false}
+
 # TypeIO.readEffect(Reads) (TypeIO.java:1040-1041):
 #     public static Effect readEffect(Reads read){
 #         return Effect.get(read.us());
@@ -512,6 +718,23 @@ static func source_type_io_read_unit_type_state(unit_id: int) -> Dictionary:
 # this frame carries an effect by its id.
 static func source_type_io_read_effect_state(effect_id: int) -> Dictionary:
 	return {"effect": effect_id}
+
+# TypeIO.writeColor (N2711, TypeIO.java:1044-1046):
+# public static void writeColor(Writes write, Color color){
+# write.i(color.rgba());
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. no null check in Java: a null color throws before any op; rgba is the precomputed color.rgba() int.
+static func source_type_io_write_color_state(is_null: bool, rgba: int) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	return {"ops": [["i", wrapi(rgba, -2147483648, 2147483648)]], "throws": false}
 
 # TypeIO.readColor(Reads) (TypeIO.java:1048-1049):
 #     public static Color readColor(Reads read){
@@ -555,6 +778,24 @@ static func source_type_io_read_color_color_state(rgba: int, cr: float, cg: floa
 # result carries both size and items.
 static func source_type_io_read_int_seq_state(size: int, items: Array) -> Dictionary:
 	return {"size": size, "items": items}
+
+# TypeIO.writeContent (N2711, TypeIO.java:1073-1076):
+# public static void writeContent(Writes write, Content cont){
+# write.b(cont.getContentType().ordinal());
+# write.s(cont.id);
+# }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [["b"|"s"|"i", narrowed_value], ...] -- there
+# is no stream in GD. Inputs are the precomputed
+# id/ordinal/pos/rgba scalars plus is_null;
+# Java narrowing ((byte) cast, write.b/s/i) is
+# replicated in GD with wrapi. two ops in Java order: byte content-type ordinal then short id; no null check, a null content throws on getContentType() before any op.
+static func source_type_io_write_content_state(is_null: bool, type_ordinal: int, content_id: int) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	return {"ops": [["b", wrapi(type_ordinal, -128, 128)], ["s", wrapi(content_id, -32768, 32768)]], "throws": false}
 
 # TypeIO.readContent(Reads) (TypeIO.java:1078-1081):
 #     public static Content readContent(Reads read){
