@@ -213,6 +213,22 @@ static func source_mods_has_content_errors_state(any_mod_has_errors: bool, scrip
 	return {"has_content_errors": any_mod_has_errors or (scripts_present and scripts_errored)}
 
 
+# Mods.handleContentError(Content, Throwable)
+# (N2708, Mods.java:980-982):
+#     public void handleContentError(Content content, Throwable error){
+#         parser.markError(content, error);
+#     }
+# Frame: pure delegate -- GD preloads
+# SourceContentParserState and calls its
+# mark_error_content function; the parser field
+# itself is not modeled. After hasContentErrors
+# (845), before addParseListener (985), Java order.
+const _content_parser_state := preload("res://src/game/SourceContentParserState.gd")
+
+static func source_mods_handle_content_error_state(content: Dictionary, error: Dictionary) -> Dictionary:
+	return _content_parser_state.source_content_parser_mark_error_content_state(content, error)
+
+
 # Mods.addParseListener(ParseListener) (N2684, Mods.java):
 #     public void addParseListener(ParseListener hook){
 #         parser.listeners.add(hook);

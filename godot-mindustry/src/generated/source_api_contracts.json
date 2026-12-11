@@ -117439,6 +117439,205 @@
       ],
       "runtime_proof": "/root/C08MapObjectivesTextMarkerControlProof",
       "rule": "Source-backed MapObjectives.TextMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "SourceContentParserState.source_content_parser_mark_error_state": {
+      "status": "active",
+      "source_slice": "N2708",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.markError(Content, LoadedMod, Fi, Throwable)",
+      "params": [
+        {
+          "name": "content",
+          "type": "Dictionary",
+          "schema": "source_content_parser_mark_error_input.content"
+        },
+        {
+          "name": "mod",
+          "type": "Variant",
+          "schema": "source_content_parser_mark_error_input.mod"
+        },
+        {
+          "name": "file",
+          "type": "Dictionary",
+          "schema": "source_content_parser_mark_error_input.file"
+        },
+        {
+          "name": "error",
+          "type": "Dictionary",
+          "schema": "source_content_parser_mark_error_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marked",
+        "dispatch",
+        "log_message",
+        "minfo",
+        "errored_content"
+      ],
+      "tests": [
+        "test_c08_content_parser_mark_error_registration",
+        "test_all_c08_content_parser_mark_error_input_evidence_is_exact",
+        "test_content_parser_mark_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorProof",
+      "rule": "Source-backed ContentParser.markError(Content, LoadedMod, Fi, Throwable) state."
+    },
+    "SourceContentParserState.source_content_parser_mark_error_content_state": {
+      "status": "active",
+      "source_slice": "N2708",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.markError(Content, Throwable)",
+      "params": [
+        {
+          "name": "content",
+          "type": "Dictionary",
+          "schema": "source_content_parser_mark_error_content_input.content"
+        },
+        {
+          "name": "error",
+          "type": "Dictionary",
+          "schema": "source_content_parser_mark_error_content_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marked",
+        "dispatch",
+        "log_message",
+        "minfo",
+        "errored_content"
+      ],
+      "tests": [
+        "test_c08_content_parser_mark_error_content_registration",
+        "test_all_c08_content_parser_mark_error_content_input_evidence_is_exact",
+        "test_content_parser_mark_error_content_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error_content"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorContentProof",
+      "rule": "Source-backed ContentParser.markError(Content, Throwable) state."
+    },
+    "SourceModsState.source_mods_handle_content_error_state": {
+      "status": "active",
+      "source_slice": "N2708",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.handleContentError(Content, Throwable)",
+      "params": [
+        {
+          "name": "content",
+          "type": "Dictionary",
+          "schema": "source_mods_handle_content_error_input.content"
+        },
+        {
+          "name": "error",
+          "type": "Dictionary",
+          "schema": "source_mods_handle_content_error_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marked",
+        "dispatch",
+        "log_message",
+        "minfo",
+        "errored_content"
+      ],
+      "tests": [
+        "test_c08_mods_handle_content_error_registration",
+        "test_all_c08_mods_handle_content_error_input_evidence_is_exact",
+        "test_mods_handle_content_error_state",
+        "test_reference_graph_and_actual_c08_mods_handle_content_error"
+      ],
+      "runtime_proof": "/root/C08ModsHandleContentErrorProof",
+      "rule": "Source-backed Mods.handleContentError(Content, Throwable) state."
+    },
+    "SourceContentParserState.source_content_parser_make_error_state": {
+      "status": "active",
+      "source_slice": "N2708",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.makeError(Throwable, Fi)",
+      "params": [
+        {
+          "name": "error",
+          "type": "Dictionary",
+          "schema": "source_content_parser_make_error_input.error"
+        },
+        {
+          "name": "file_name",
+          "type": "String",
+          "schema": "source_content_parser_make_error_input.file_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "error_text"
+      ],
+      "tests": [
+        "test_c08_content_parser_make_error_registration",
+        "test_all_c08_content_parser_make_error_input_evidence_is_exact",
+        "test_content_parser_make_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_make_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMakeErrorProof",
+      "rule": "Source-backed ContentParser.makeError(Throwable, Fi) state."
+    },
+    "SourceContentParserState.source_content_parser_get_string_state": {
+      "status": "active",
+      "source_slice": "N2708",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.getString(JsonValue, String)",
+      "params": [
+        {
+          "name": "value",
+          "type": "Dictionary",
+          "schema": "source_content_parser_get_string_input.value"
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "schema": "source_content_parser_get_string_input.key"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value",
+        "error"
+      ],
+      "tests": [
+        "test_c08_content_parser_get_string_registration",
+        "test_all_c08_content_parser_get_string_input_evidence_is_exact",
+        "test_content_parser_get_string_state",
+        "test_reference_graph_and_actual_c08_content_parser_get_string"
+      ],
+      "runtime_proof": "/root/C08ContentParserGetStringProof",
+      "rule": "Source-backed ContentParser.getString(JsonValue, String) state."
+    },
+    "SourceContentParserState.source_content_parser_get_type_state": {
+      "status": "active",
+      "source_slice": "N2708",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.getType(JsonValue)",
+      "params": [
+        {
+          "name": "value",
+          "type": "Dictionary",
+          "schema": "source_content_parser_get_type_input.value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value",
+        "error"
+      ],
+      "tests": [
+        "test_c08_content_parser_get_type_registration",
+        "test_all_c08_content_parser_get_type_input_evidence_is_exact",
+        "test_content_parser_get_type_state",
+        "test_reference_graph_and_actual_c08_content_parser_get_type"
+      ],
+      "runtime_proof": "/root/C08ContentParserGetTypeProof",
+      "rule": "Source-backed ContentParser.getType(JsonValue) state."
     }
   },
   "policy": {

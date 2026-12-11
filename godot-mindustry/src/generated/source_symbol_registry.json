@@ -247322,6 +247322,534 @@
         "test_reference_graph_and_actual_c08_map_objectives_text_marker_control"
       ],
       "runtime_proof": "/root/C08MapObjectivesTextMarkerControlProof"
+    },
+    "source_content_parser_mark_error_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_state",
+      "godot_symbol": "source_content_parser_mark_error_input.content",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, LoadedMod, Fi, Throwable)",
+      "java_expr": "    public void markError(Content content, LoadedMod mod, Fi file, Throwable error){",
+      "rule": "Content descriptor {token, minfo}; token is appended to errored_content.",
+      "tests": [
+        "test_c08_content_parser_mark_error_registration",
+        "test_all_c08_content_parser_mark_error_input_evidence_is_exact",
+        "test_content_parser_mark_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorProof"
+    },
+    "source_content_parser_mark_error_input.mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_state",
+      "godot_symbol": "source_content_parser_mark_error_input.mod",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, LoadedMod, Fi, Throwable)",
+      "java_expr": "        if(mod != null){",
+      "rule": "LoadedMod descriptor {name, errored_content} or null.",
+      "tests": [
+        "test_c08_content_parser_mark_error_registration",
+        "test_all_c08_content_parser_mark_error_input_evidence_is_exact",
+        "test_content_parser_mark_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorProof"
+    },
+    "source_content_parser_mark_error_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_state",
+      "godot_symbol": "source_content_parser_mark_error_input.file",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, LoadedMod, Fi, Throwable)",
+      "java_expr": "        content.minfo.sourceFile = file;",
+      "rule": "Fi descriptor {name, path}; path is the Fi toString for Log.err, name feeds makeError.",
+      "tests": [
+        "test_c08_content_parser_mark_error_registration",
+        "test_all_c08_content_parser_mark_error_input_evidence_is_exact",
+        "test_content_parser_mark_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorProof"
+    },
+    "source_content_parser_mark_error_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_state",
+      "godot_symbol": "source_content_parser_mark_error_input.error",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, LoadedMod, Fi, Throwable)",
+      "java_expr": "        content.minfo.baseError = error;",
+      "rule": "Throwable descriptor {simple_name, message, is_json_parse, is_npe, causes [[simple_name, message]...], neat_error}; causes/neat_error precomputed frame-side (Strings.getCauses/neatError not ported).",
+      "tests": [
+        "test_c08_content_parser_mark_error_registration",
+        "test_all_c08_content_parser_mark_error_input_evidence_is_exact",
+        "test_content_parser_mark_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorProof"
+    },
+    "source_content_parser_mark_error_result.marked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_state",
+      "godot_symbol": "source_content_parser_mark_error_result.marked",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, LoadedMod, Fi, Throwable)",
+      "java_expr": "        content.minfo.error = makeError(error, file);",
+      "rule": "True: the 4-arg body always marks.",
+      "tests": [
+        "test_c08_content_parser_mark_error_registration",
+        "test_all_c08_content_parser_mark_error_input_evidence_is_exact",
+        "test_content_parser_mark_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorProof"
+    },
+    "source_content_parser_mark_error_result.dispatch": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_state",
+      "godot_symbol": "source_content_parser_mark_error_result.dispatch",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, LoadedMod, Fi, Throwable)",
+      "java_expr": "        Log.err(\"Error loading content: \" + file, error);",
+      "rule": "Log descriptor dispatch name; nothing is logged.",
+      "tests": [
+        "test_c08_content_parser_mark_error_registration",
+        "test_all_c08_content_parser_mark_error_input_evidence_is_exact",
+        "test_content_parser_mark_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorProof"
+    },
+    "source_content_parser_mark_error_result.log_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_state",
+      "godot_symbol": "source_content_parser_mark_error_result.log_message",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, LoadedMod, Fi, Throwable)",
+      "java_expr": "        Log.err(\"Error loading content: \" + file, error);",
+      "rule": "Log.err message with the Fi path appended.",
+      "tests": [
+        "test_c08_content_parser_mark_error_registration",
+        "test_all_c08_content_parser_mark_error_input_evidence_is_exact",
+        "test_content_parser_mark_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorProof"
+    },
+    "source_content_parser_mark_error_result.minfo": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_state",
+      "godot_symbol": "source_content_parser_mark_error_result.minfo",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, LoadedMod, Fi, Throwable)",
+      "java_expr": "        content.minfo.mod = mod;",
+      "rule": "Mutated ModContentInfo copy {mod, source_file, error, base_error}.",
+      "tests": [
+        "test_c08_content_parser_mark_error_registration",
+        "test_all_c08_content_parser_mark_error_input_evidence_is_exact",
+        "test_content_parser_mark_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorProof"
+    },
+    "source_content_parser_mark_error_result.errored_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_state",
+      "godot_symbol": "source_content_parser_mark_error_result.errored_content",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, LoadedMod, Fi, Throwable)",
+      "java_expr": "            mod.erroredContent.add(content);",
+      "rule": "Updated erroredContent token list, or null when mod is null.",
+      "tests": [
+        "test_c08_content_parser_mark_error_registration",
+        "test_all_c08_content_parser_mark_error_input_evidence_is_exact",
+        "test_content_parser_mark_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorProof"
+    },
+    "source_content_parser_mark_error_content_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_content_state",
+      "godot_symbol": "source_content_parser_mark_error_content_input.content",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, Throwable)",
+      "java_expr": "    public void markError(Content content, Throwable error){",
+      "rule": "Content descriptor {token, minfo}; minfo may be null and carries mod/source_file/error.",
+      "tests": [
+        "test_c08_content_parser_mark_error_content_registration",
+        "test_all_c08_content_parser_mark_error_content_input_evidence_is_exact",
+        "test_content_parser_mark_error_content_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error_content"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorContentProof"
+    },
+    "source_content_parser_mark_error_content_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_content_state",
+      "godot_symbol": "source_content_parser_mark_error_content_input.error",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, Throwable)",
+      "java_expr": "            markError(content, content.minfo.mod, content.minfo.sourceFile, error);",
+      "rule": "Throwable descriptor {simple_name, message, is_json_parse, is_npe, causes [[simple_name, message]...], neat_error}; causes/neat_error precomputed frame-side (Strings.getCauses/neatError not ported).",
+      "tests": [
+        "test_c08_content_parser_mark_error_content_registration",
+        "test_all_c08_content_parser_mark_error_content_input_evidence_is_exact",
+        "test_content_parser_mark_error_content_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error_content"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorContentProof"
+    },
+    "source_content_parser_mark_error_content_result.marked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_content_state",
+      "godot_symbol": "source_content_parser_mark_error_content_result.marked",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, Throwable)",
+      "java_expr": "        if(content.minfo != null && !content.hasErrored()){",
+      "rule": "True only when minfo is non-null and minfo.error is null (hasErrored).",
+      "tests": [
+        "test_c08_content_parser_mark_error_content_registration",
+        "test_all_c08_content_parser_mark_error_content_input_evidence_is_exact",
+        "test_content_parser_mark_error_content_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error_content"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorContentProof"
+    },
+    "source_content_parser_mark_error_content_result.dispatch": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_content_state",
+      "godot_symbol": "source_content_parser_mark_error_content_result.dispatch",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, Throwable)",
+      "java_expr": "            markError(content, content.minfo.mod, content.minfo.sourceFile, error);",
+      "rule": "Log dispatch from the delegated 4-arg markError, or null on no-op.",
+      "tests": [
+        "test_c08_content_parser_mark_error_content_registration",
+        "test_all_c08_content_parser_mark_error_content_input_evidence_is_exact",
+        "test_content_parser_mark_error_content_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error_content"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorContentProof"
+    },
+    "source_content_parser_mark_error_content_result.log_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_content_state",
+      "godot_symbol": "source_content_parser_mark_error_content_result.log_message",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, Throwable)",
+      "java_expr": "            markError(content, content.minfo.mod, content.minfo.sourceFile, error);",
+      "rule": "Delegated Log.err message, or null on no-op.",
+      "tests": [
+        "test_c08_content_parser_mark_error_content_registration",
+        "test_all_c08_content_parser_mark_error_content_input_evidence_is_exact",
+        "test_content_parser_mark_error_content_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error_content"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorContentProof"
+    },
+    "source_content_parser_mark_error_content_result.minfo": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_content_state",
+      "godot_symbol": "source_content_parser_mark_error_content_result.minfo",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, Throwable)",
+      "java_expr": "        if(content.minfo != null && !content.hasErrored()){",
+      "rule": "Mutated minfo copy when marked, else the untouched minfo (may be null).",
+      "tests": [
+        "test_c08_content_parser_mark_error_content_registration",
+        "test_all_c08_content_parser_mark_error_content_input_evidence_is_exact",
+        "test_content_parser_mark_error_content_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error_content"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorContentProof"
+    },
+    "source_content_parser_mark_error_content_result.errored_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_mark_error_content_state",
+      "godot_symbol": "source_content_parser_mark_error_content_result.errored_content",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.markError(Content, Throwable)",
+      "java_expr": "            markError(content, content.minfo.mod, content.minfo.sourceFile, error);",
+      "rule": "Updated erroredContent list when marked with a mod, else null.",
+      "tests": [
+        "test_c08_content_parser_mark_error_content_registration",
+        "test_all_c08_content_parser_mark_error_content_input_evidence_is_exact",
+        "test_content_parser_mark_error_content_state",
+        "test_reference_graph_and_actual_c08_content_parser_mark_error_content"
+      ],
+      "runtime_proof": "/root/C08ContentParserMarkErrorContentProof"
+    },
+    "source_mods_handle_content_error_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_handle_content_error_state",
+      "godot_symbol": "source_mods_handle_content_error_input.content",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.handleContentError(Content, Throwable)",
+      "java_expr": "    public void handleContentError(Content content, Throwable error){",
+      "rule": "Content descriptor {token, minfo} passed through to parser.markError.",
+      "tests": [
+        "test_c08_mods_handle_content_error_registration",
+        "test_all_c08_mods_handle_content_error_input_evidence_is_exact",
+        "test_mods_handle_content_error_state",
+        "test_reference_graph_and_actual_c08_mods_handle_content_error"
+      ],
+      "runtime_proof": "/root/C08ModsHandleContentErrorProof"
+    },
+    "source_mods_handle_content_error_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_handle_content_error_state",
+      "godot_symbol": "source_mods_handle_content_error_input.error",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.handleContentError(Content, Throwable)",
+      "java_expr": "        parser.markError(content, error);",
+      "rule": "Throwable descriptor {simple_name, message, is_json_parse, is_npe, causes [[simple_name, message]...], neat_error}; causes/neat_error precomputed frame-side (Strings.getCauses/neatError not ported).",
+      "tests": [
+        "test_c08_mods_handle_content_error_registration",
+        "test_all_c08_mods_handle_content_error_input_evidence_is_exact",
+        "test_mods_handle_content_error_state",
+        "test_reference_graph_and_actual_c08_mods_handle_content_error"
+      ],
+      "runtime_proof": "/root/C08ModsHandleContentErrorProof"
+    },
+    "source_mods_handle_content_error_result.marked": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_handle_content_error_state",
+      "godot_symbol": "source_mods_handle_content_error_result.marked",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.handleContentError(Content, Throwable)",
+      "java_expr": "        parser.markError(content, error);",
+      "rule": "Marked flag from the delegated ContentParser.markError(Content, Throwable).",
+      "tests": [
+        "test_c08_mods_handle_content_error_registration",
+        "test_all_c08_mods_handle_content_error_input_evidence_is_exact",
+        "test_mods_handle_content_error_state",
+        "test_reference_graph_and_actual_c08_mods_handle_content_error"
+      ],
+      "runtime_proof": "/root/C08ModsHandleContentErrorProof"
+    },
+    "source_mods_handle_content_error_result.dispatch": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_handle_content_error_state",
+      "godot_symbol": "source_mods_handle_content_error_result.dispatch",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.handleContentError(Content, Throwable)",
+      "java_expr": "        parser.markError(content, error);",
+      "rule": "Delegated Log dispatch, or null on no-op.",
+      "tests": [
+        "test_c08_mods_handle_content_error_registration",
+        "test_all_c08_mods_handle_content_error_input_evidence_is_exact",
+        "test_mods_handle_content_error_state",
+        "test_reference_graph_and_actual_c08_mods_handle_content_error"
+      ],
+      "runtime_proof": "/root/C08ModsHandleContentErrorProof"
+    },
+    "source_mods_handle_content_error_result.log_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_handle_content_error_state",
+      "godot_symbol": "source_mods_handle_content_error_result.log_message",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.handleContentError(Content, Throwable)",
+      "java_expr": "        parser.markError(content, error);",
+      "rule": "Delegated Log.err message, or null on no-op.",
+      "tests": [
+        "test_c08_mods_handle_content_error_registration",
+        "test_all_c08_mods_handle_content_error_input_evidence_is_exact",
+        "test_mods_handle_content_error_state",
+        "test_reference_graph_and_actual_c08_mods_handle_content_error"
+      ],
+      "runtime_proof": "/root/C08ModsHandleContentErrorProof"
+    },
+    "source_mods_handle_content_error_result.minfo": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_handle_content_error_state",
+      "godot_symbol": "source_mods_handle_content_error_result.minfo",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.handleContentError(Content, Throwable)",
+      "java_expr": "        parser.markError(content, error);",
+      "rule": "Mutated minfo copy when marked, else untouched minfo.",
+      "tests": [
+        "test_c08_mods_handle_content_error_registration",
+        "test_all_c08_mods_handle_content_error_input_evidence_is_exact",
+        "test_mods_handle_content_error_state",
+        "test_reference_graph_and_actual_c08_mods_handle_content_error"
+      ],
+      "runtime_proof": "/root/C08ModsHandleContentErrorProof"
+    },
+    "source_mods_handle_content_error_result.errored_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_handle_content_error_state",
+      "godot_symbol": "source_mods_handle_content_error_result.errored_content",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.handleContentError(Content, Throwable)",
+      "java_expr": "        parser.markError(content, error);",
+      "rule": "Updated erroredContent list when marked with a mod, else null.",
+      "tests": [
+        "test_c08_mods_handle_content_error_registration",
+        "test_all_c08_mods_handle_content_error_input_evidence_is_exact",
+        "test_mods_handle_content_error_state",
+        "test_reference_graph_and_actual_c08_mods_handle_content_error"
+      ],
+      "runtime_proof": "/root/C08ModsHandleContentErrorProof"
+    },
+    "source_content_parser_make_error_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_make_error_state",
+      "godot_symbol": "source_content_parser_make_error_input.error",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.makeError(Throwable, Fi)",
+      "java_expr": "    private String makeError(Throwable t, Fi file){",
+      "rule": "Throwable descriptor {simple_name, message, is_json_parse, is_npe, causes [[simple_name, message]...], neat_error}; causes/neat_error precomputed frame-side (Strings.getCauses/neatError not ported).",
+      "tests": [
+        "test_c08_content_parser_make_error_registration",
+        "test_all_c08_content_parser_make_error_input_evidence_is_exact",
+        "test_content_parser_make_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_make_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMakeErrorProof"
+    },
+    "source_content_parser_make_error_input.file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_make_error_state",
+      "godot_symbol": "source_content_parser_make_error_input.file_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.makeError(Throwable, Fi)",
+      "java_expr": "        builder.append(\"[lightgray]\").append(\"File: \").append(file.name()).append(\"[]\\n\\n\");",
+      "rule": "Precomputed Fi.name() of the source file.",
+      "tests": [
+        "test_c08_content_parser_make_error_registration",
+        "test_all_c08_content_parser_make_error_input_evidence_is_exact",
+        "test_content_parser_make_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_make_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMakeErrorProof"
+    },
+    "source_content_parser_make_error_result.error_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_make_error_state",
+      "godot_symbol": "source_content_parser_make_error_result.error_text",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.makeError(Throwable, Fi)",
+      "java_expr": "        return builder.toString();",
+      "rule": "Formatted error text: header plus JsonParse/neatError/causes branch.",
+      "tests": [
+        "test_c08_content_parser_make_error_registration",
+        "test_all_c08_content_parser_make_error_input_evidence_is_exact",
+        "test_content_parser_make_error_state",
+        "test_reference_graph_and_actual_c08_content_parser_make_error"
+      ],
+      "runtime_proof": "/root/C08ContentParserMakeErrorProof"
+    },
+    "source_content_parser_get_string_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_get_string_state",
+      "godot_symbol": "source_content_parser_get_string_input.value",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.getString(JsonValue, String)",
+      "java_expr": "    private String getString(JsonValue value, String key){",
+      "rule": "Arc JsonValue dict frame: child key -> string value (may be null); not the F2 JsonIO-string frame.",
+      "tests": [
+        "test_c08_content_parser_get_string_registration",
+        "test_all_c08_content_parser_get_string_input_evidence_is_exact",
+        "test_content_parser_get_string_state",
+        "test_reference_graph_and_actual_c08_content_parser_get_string"
+      ],
+      "runtime_proof": "/root/C08ContentParserGetStringProof"
+    },
+    "source_content_parser_get_string_input.key": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_get_string_state",
+      "godot_symbol": "source_content_parser_get_string_input.key",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.getString(JsonValue, String)",
+      "java_expr": "        if(value.has(key)){",
+      "rule": "Child key to look up.",
+      "tests": [
+        "test_c08_content_parser_get_string_registration",
+        "test_all_c08_content_parser_get_string_input_evidence_is_exact",
+        "test_content_parser_get_string_state",
+        "test_reference_graph_and_actual_c08_content_parser_get_string"
+      ],
+      "runtime_proof": "/root/C08ContentParserGetStringProof"
+    },
+    "source_content_parser_get_string_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_get_string_state",
+      "godot_symbol": "source_content_parser_get_string_result.value",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.getString(JsonValue, String)",
+      "java_expr": "            return value.getString(key);",
+      "rule": "Child string value (null when the child itself is null), or null on throw.",
+      "tests": [
+        "test_c08_content_parser_get_string_registration",
+        "test_all_c08_content_parser_get_string_input_evidence_is_exact",
+        "test_content_parser_get_string_state",
+        "test_reference_graph_and_actual_c08_content_parser_get_string"
+      ],
+      "runtime_proof": "/root/C08ContentParserGetStringProof"
+    },
+    "source_content_parser_get_string_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_get_string_state",
+      "godot_symbol": "source_content_parser_get_string_result.error",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.getString(JsonValue, String)",
+      "java_expr": "            throw new IllegalArgumentException(\"You are missing a \\\"\" + key + \"\\\". It must be added before the file can be parsed.\");",
+      "rule": "IllegalArgumentException message descriptor when the key is missing, else null.",
+      "tests": [
+        "test_c08_content_parser_get_string_registration",
+        "test_all_c08_content_parser_get_string_input_evidence_is_exact",
+        "test_content_parser_get_string_state",
+        "test_reference_graph_and_actual_c08_content_parser_get_string"
+      ],
+      "runtime_proof": "/root/C08ContentParserGetStringProof"
+    },
+    "source_content_parser_get_type_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_get_type_state",
+      "godot_symbol": "source_content_parser_get_type_input.value",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.getType(JsonValue)",
+      "java_expr": "    private String getType(JsonValue value){",
+      "rule": "Arc JsonValue dict frame: child key -> string value (may be null).",
+      "tests": [
+        "test_c08_content_parser_get_type_registration",
+        "test_all_c08_content_parser_get_type_input_evidence_is_exact",
+        "test_content_parser_get_type_state",
+        "test_reference_graph_and_actual_c08_content_parser_get_type"
+      ],
+      "runtime_proof": "/root/C08ContentParserGetTypeProof"
+    },
+    "source_content_parser_get_type_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_get_type_state",
+      "godot_symbol": "source_content_parser_get_type_result.value",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.getType(JsonValue)",
+      "java_expr": "        return getString(value, \"type\");",
+      "rule": "The type child string, or null on throw / null child.",
+      "tests": [
+        "test_c08_content_parser_get_type_registration",
+        "test_all_c08_content_parser_get_type_input_evidence_is_exact",
+        "test_content_parser_get_type_state",
+        "test_reference_graph_and_actual_c08_content_parser_get_type"
+      ],
+      "runtime_proof": "/root/C08ContentParserGetTypeProof"
+    },
+    "source_content_parser_get_type_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_get_type_state",
+      "godot_symbol": "source_content_parser_get_type_result.error",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.getType(JsonValue)",
+      "java_expr": "        return getString(value, \"type\");",
+      "rule": "Missing-type IllegalArgumentException message descriptor, else null.",
+      "tests": [
+        "test_c08_content_parser_get_type_registration",
+        "test_all_c08_content_parser_get_type_input_evidence_is_exact",
+        "test_content_parser_get_type_state",
+        "test_reference_graph_and_actual_c08_content_parser_get_type"
+      ],
+      "runtime_proof": "/root/C08ContentParserGetTypeProof"
     }
   },
   "version": 1

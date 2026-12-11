@@ -314871,6 +314871,444 @@
       },
       "runtime_proof": "/root/C08MapObjectivesTextMarkerControlProof",
       "rule": "Source-backed MapObjectives.TextMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "source_content_parser_mark_error_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_mark_error_state",
+      "source_slice": "N2708",
+      "keys": {
+        "content": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    public void markError(Content content, LoadedMod mod, Fi file, Throwable error){",
+          "rule": "Content descriptor {token, minfo}; token is appended to errored_content.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_state"
+          ]
+        },
+        "mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(mod != null){",
+          "rule": "LoadedMod descriptor {name, errored_content} or null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_state"
+          ]
+        },
+        "file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        content.minfo.sourceFile = file;",
+          "rule": "Fi descriptor {name, path}; path is the Fi toString for Log.err, name feeds makeError.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_state"
+          ]
+        },
+        "error": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        content.minfo.baseError = error;",
+          "rule": "Throwable descriptor {simple_name, message, is_json_parse, is_npe, causes [[simple_name, message]...], neat_error}; causes/neat_error precomputed frame-side (Strings.getCauses/neatError not ported).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserMarkErrorProof",
+      "rule": "Source-backed ContentParser.markError(Content, LoadedMod, Fi, Throwable) state."
+    },
+    "source_content_parser_mark_error_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_mark_error_state",
+      "source_slice": "N2708",
+      "keys": {
+        "marked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        content.minfo.error = makeError(error, file);",
+          "rule": "True: the 4-arg body always marks.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_state"
+          ]
+        },
+        "dispatch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        Log.err(\"Error loading content: \" + file, error);",
+          "rule": "Log descriptor dispatch name; nothing is logged.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_state"
+          ]
+        },
+        "log_message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        Log.err(\"Error loading content: \" + file, error);",
+          "rule": "Log.err message with the Fi path appended.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_state"
+          ]
+        },
+        "minfo": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        content.minfo.mod = mod;",
+          "rule": "Mutated ModContentInfo copy {mod, source_file, error, base_error}.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_state"
+          ]
+        },
+        "errored_content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            mod.erroredContent.add(content);",
+          "rule": "Updated erroredContent token list, or null when mod is null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserMarkErrorProof",
+      "rule": "Source-backed ContentParser.markError(Content, LoadedMod, Fi, Throwable) state."
+    },
+    "source_content_parser_mark_error_content_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_mark_error_content_state",
+      "source_slice": "N2708",
+      "keys": {
+        "content": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    public void markError(Content content, Throwable error){",
+          "rule": "Content descriptor {token, minfo}; minfo may be null and carries mod/source_file/error.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_content_state"
+          ]
+        },
+        "error": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            markError(content, content.minfo.mod, content.minfo.sourceFile, error);",
+          "rule": "Throwable descriptor {simple_name, message, is_json_parse, is_npe, causes [[simple_name, message]...], neat_error}; causes/neat_error precomputed frame-side (Strings.getCauses/neatError not ported).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserMarkErrorContentProof",
+      "rule": "Source-backed ContentParser.markError(Content, Throwable) state."
+    },
+    "source_content_parser_mark_error_content_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_mark_error_content_state",
+      "source_slice": "N2708",
+      "keys": {
+        "marked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(content.minfo != null && !content.hasErrored()){",
+          "rule": "True only when minfo is non-null and minfo.error is null (hasErrored).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_content_state"
+          ]
+        },
+        "dispatch": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            markError(content, content.minfo.mod, content.minfo.sourceFile, error);",
+          "rule": "Log dispatch from the delegated 4-arg markError, or null on no-op.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_content_state"
+          ]
+        },
+        "log_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            markError(content, content.minfo.mod, content.minfo.sourceFile, error);",
+          "rule": "Delegated Log.err message, or null on no-op.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_content_state"
+          ]
+        },
+        "minfo": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(content.minfo != null && !content.hasErrored()){",
+          "rule": "Mutated minfo copy when marked, else the untouched minfo (may be null).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_content_state"
+          ]
+        },
+        "errored_content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            markError(content, content.minfo.mod, content.minfo.sourceFile, error);",
+          "rule": "Updated erroredContent list when marked with a mod, else null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_mark_error_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserMarkErrorContentProof",
+      "rule": "Source-backed ContentParser.markError(Content, Throwable) state."
+    },
+    "source_mods_handle_content_error_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_handle_content_error_state",
+      "source_slice": "N2708",
+      "keys": {
+        "content": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public void handleContentError(Content content, Throwable error){",
+          "rule": "Content descriptor {token, minfo} passed through to parser.markError.",
+          "used_by": [
+            "SourceModsState.source_mods_handle_content_error_state"
+          ]
+        },
+        "error": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        parser.markError(content, error);",
+          "rule": "Throwable descriptor {simple_name, message, is_json_parse, is_npe, causes [[simple_name, message]...], neat_error}; causes/neat_error precomputed frame-side (Strings.getCauses/neatError not ported).",
+          "used_by": [
+            "SourceModsState.source_mods_handle_content_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsHandleContentErrorProof",
+      "rule": "Source-backed Mods.handleContentError(Content, Throwable) state."
+    },
+    "source_mods_handle_content_error_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_handle_content_error_state",
+      "source_slice": "N2708",
+      "keys": {
+        "marked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        parser.markError(content, error);",
+          "rule": "Marked flag from the delegated ContentParser.markError(Content, Throwable).",
+          "used_by": [
+            "SourceModsState.source_mods_handle_content_error_state"
+          ]
+        },
+        "dispatch": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        parser.markError(content, error);",
+          "rule": "Delegated Log dispatch, or null on no-op.",
+          "used_by": [
+            "SourceModsState.source_mods_handle_content_error_state"
+          ]
+        },
+        "log_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        parser.markError(content, error);",
+          "rule": "Delegated Log.err message, or null on no-op.",
+          "used_by": [
+            "SourceModsState.source_mods_handle_content_error_state"
+          ]
+        },
+        "minfo": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        parser.markError(content, error);",
+          "rule": "Mutated minfo copy when marked, else untouched minfo.",
+          "used_by": [
+            "SourceModsState.source_mods_handle_content_error_state"
+          ]
+        },
+        "errored_content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        parser.markError(content, error);",
+          "rule": "Updated erroredContent list when marked with a mod, else null.",
+          "used_by": [
+            "SourceModsState.source_mods_handle_content_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsHandleContentErrorProof",
+      "rule": "Source-backed Mods.handleContentError(Content, Throwable) state."
+    },
+    "source_content_parser_make_error_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_make_error_state",
+      "source_slice": "N2708",
+      "keys": {
+        "error": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private String makeError(Throwable t, Fi file){",
+          "rule": "Throwable descriptor {simple_name, message, is_json_parse, is_npe, causes [[simple_name, message]...], neat_error}; causes/neat_error precomputed frame-side (Strings.getCauses/neatError not ported).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_error_state"
+          ]
+        },
+        "file_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        builder.append(\"[lightgray]\").append(\"File: \").append(file.name()).append(\"[]\\n\\n\");",
+          "rule": "Precomputed Fi.name() of the source file.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserMakeErrorProof",
+      "rule": "Source-backed ContentParser.makeError(Throwable, Fi) state."
+    },
+    "source_content_parser_make_error_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_make_error_state",
+      "source_slice": "N2708",
+      "keys": {
+        "error_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return builder.toString();",
+          "rule": "Formatted error text: header plus JsonParse/neatError/causes branch.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserMakeErrorProof",
+      "rule": "Source-backed ContentParser.makeError(Throwable, Fi) state."
+    },
+    "source_content_parser_get_string_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_get_string_state",
+      "source_slice": "N2708",
+      "keys": {
+        "value": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private String getString(JsonValue value, String key){",
+          "rule": "Arc JsonValue dict frame: child key -> string value (may be null); not the F2 JsonIO-string frame.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_get_string_state"
+          ]
+        },
+        "key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(value.has(key)){",
+          "rule": "Child key to look up.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_get_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserGetStringProof",
+      "rule": "Source-backed ContentParser.getString(JsonValue, String) state."
+    },
+    "source_content_parser_get_string_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_get_string_state",
+      "source_slice": "N2708",
+      "keys": {
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return value.getString(key);",
+          "rule": "Child string value (null when the child itself is null), or null on throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_get_string_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            throw new IllegalArgumentException(\"You are missing a \\\"\" + key + \"\\\". It must be added before the file can be parsed.\");",
+          "rule": "IllegalArgumentException message descriptor when the key is missing, else null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_get_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserGetStringProof",
+      "rule": "Source-backed ContentParser.getString(JsonValue, String) state."
+    },
+    "source_content_parser_get_type_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_get_type_state",
+      "source_slice": "N2708",
+      "keys": {
+        "value": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private String getType(JsonValue value){",
+          "rule": "Arc JsonValue dict frame: child key -> string value (may be null).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_get_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserGetTypeProof",
+      "rule": "Source-backed ContentParser.getType(JsonValue) state."
+    },
+    "source_content_parser_get_type_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_get_type_state",
+      "source_slice": "N2708",
+      "keys": {
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return getString(value, \"type\");",
+          "rule": "The type child string, or null on throw / null child.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_get_type_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return getString(value, \"type\");",
+          "rule": "Missing-type IllegalArgumentException message descriptor, else null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_get_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserGetTypeProof",
+      "rule": "Source-backed ContentParser.getType(JsonValue) state."
     }
   },
   "version": 1
