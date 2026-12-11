@@ -247850,6 +247850,454 @@
         "test_reference_graph_and_actual_c08_content_parser_get_type"
       ],
       "runtime_proof": "/root/C08ContentParserGetTypeProof"
+    },
+    "source_data_patcher_create_parser_result.parser": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_create_parser_state",
+      "godot_symbol": "source_data_patcher_create_parser_result.parser",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.createParser()",
+      "java_expr": "        return cont;",
+      "rule": "Parser descriptor {allow_class_resolution: false, allow_asset_loading: false, allow_patching: false, warn_context_forwarding: current_data_patcher}; fresh dictionary per call.",
+      "tests": [
+        "test_c08_data_patcher_create_parser_registration",
+        "test_all_c08_data_patcher_create_parser_input_evidence_is_exact",
+        "test_data_patcher_create_parser_state",
+        "test_reference_graph_and_actual_c08_data_patcher_create_parser"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCreateParserProof"
+    },
+    "source_data_patcher_visit_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_visit_state",
+      "godot_symbol": "source_data_patcher_visit_input.state",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.visit(Object)",
+      "java_expr": "    void visit(Object object){",
+      "rule": "Registration state {visit_stack, usedpatches, resetters, after_callbacks} of identity tokens.",
+      "tests": [
+        "test_c08_data_patcher_visit_registration",
+        "test_all_c08_data_patcher_visit_input_evidence_is_exact",
+        "test_data_patcher_visit_state",
+        "test_reference_graph_and_actual_c08_data_patcher_visit"
+      ],
+      "runtime_proof": "/root/C08DataPatcherVisitProof"
+    },
+    "source_data_patcher_visit_input.object": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_visit_state",
+      "godot_symbol": "source_data_patcher_visit_input.object",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.visit(Object)",
+      "java_expr": "        if(object instanceof Content c && usedpatches.add(c)){",
+      "rule": "Visited object descriptor {token, is_content}; instanceof Content precomputed frame-side.",
+      "tests": [
+        "test_c08_data_patcher_visit_registration",
+        "test_all_c08_data_patcher_visit_input_evidence_is_exact",
+        "test_data_patcher_visit_state",
+        "test_reference_graph_and_actual_c08_data_patcher_visit"
+      ],
+      "runtime_proof": "/root/C08DataPatcherVisitProof"
+    },
+    "source_data_patcher_visit_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_visit_state",
+      "godot_symbol": "source_data_patcher_visit_result.state",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.visit(Object)",
+      "java_expr": "        visitStack.add(object);",
+      "rule": "Updated registration state copy; visit_stack always appended, usedpatches/after_callbacks only on first Content visit.",
+      "tests": [
+        "test_c08_data_patcher_visit_registration",
+        "test_all_c08_data_patcher_visit_input_evidence_is_exact",
+        "test_data_patcher_visit_state",
+        "test_reference_graph_and_actual_c08_data_patcher_visit"
+      ],
+      "runtime_proof": "/root/C08DataPatcherVisitProof"
+    },
+    "source_data_patcher_visit_result.registered_after_patch": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_visit_state",
+      "godot_symbol": "source_data_patcher_visit_result.registered_after_patch",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.visit(Object)",
+      "java_expr": "            after(c::afterPatch);",
+      "rule": "True exactly when the usedpatches add succeeded and afterPatch was registered.",
+      "tests": [
+        "test_c08_data_patcher_visit_registration",
+        "test_all_c08_data_patcher_visit_input_evidence_is_exact",
+        "test_data_patcher_visit_state",
+        "test_reference_graph_and_actual_c08_data_patcher_visit"
+      ],
+      "runtime_proof": "/root/C08DataPatcherVisitProof"
+    },
+    "source_data_patcher_reset_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_reset_state",
+      "godot_symbol": "source_data_patcher_reset_input.state",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.reset(Runnable)",
+      "java_expr": "    void reset(Runnable run){",
+      "rule": "Registration state {visit_stack, usedpatches, resetters, after_callbacks}.",
+      "tests": [
+        "test_c08_data_patcher_reset_registration",
+        "test_all_c08_data_patcher_reset_input_evidence_is_exact",
+        "test_data_patcher_reset_state",
+        "test_reference_graph_and_actual_c08_data_patcher_reset"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResetProof"
+    },
+    "source_data_patcher_reset_input.callback": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_reset_state",
+      "godot_symbol": "source_data_patcher_reset_input.callback",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.reset(Runnable)",
+      "java_expr": "        resetters.add(run);",
+      "rule": "Runnable token/descriptor; registered, never invoked.",
+      "tests": [
+        "test_c08_data_patcher_reset_registration",
+        "test_all_c08_data_patcher_reset_input_evidence_is_exact",
+        "test_data_patcher_reset_state",
+        "test_reference_graph_and_actual_c08_data_patcher_reset"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResetProof"
+    },
+    "source_data_patcher_reset_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_reset_state",
+      "godot_symbol": "source_data_patcher_reset_result.state",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.reset(Runnable)",
+      "java_expr": "        resetters.add(run);",
+      "rule": "Updated state copy with callback appended to resetters.",
+      "tests": [
+        "test_c08_data_patcher_reset_registration",
+        "test_all_c08_data_patcher_reset_input_evidence_is_exact",
+        "test_data_patcher_reset_state",
+        "test_reference_graph_and_actual_c08_data_patcher_reset"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResetProof"
+    },
+    "source_data_patcher_warn_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_state",
+      "godot_symbol": "source_data_patcher_warn_input.state",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warn(String, Object...)",
+      "java_expr": "    void warn(String error, Object... fmt){",
+      "rule": "Warn state {currently_applying_patch, currently_applying_content} of warning-list descriptors or null.",
+      "tests": [
+        "test_c08_data_patcher_warn_registration",
+        "test_all_c08_data_patcher_warn_input_evidence_is_exact",
+        "test_data_patcher_warn_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnProof"
+    },
+    "source_data_patcher_warn_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_state",
+      "godot_symbol": "source_data_patcher_warn_input.error",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warn(String, Object...)",
+      "java_expr": "    void warn(String error, Object... fmt){",
+      "rule": "Format text with at-sign placeholders.",
+      "tests": [
+        "test_c08_data_patcher_warn_registration",
+        "test_all_c08_data_patcher_warn_input_evidence_is_exact",
+        "test_data_patcher_warn_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnProof"
+    },
+    "source_data_patcher_warn_input.fmt": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_state",
+      "godot_symbol": "source_data_patcher_warn_input.fmt",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warn(String, Object...)",
+      "java_expr": "        warnContext(null, null, error, fmt);",
+      "rule": "Pre-stringified format args (arc Strings.stringify / String.valueOf, null as text null).",
+      "tests": [
+        "test_c08_data_patcher_warn_registration",
+        "test_all_c08_data_patcher_warn_input_evidence_is_exact",
+        "test_data_patcher_warn_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnProof"
+    },
+    "source_data_patcher_warn_result.formatted": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_state",
+      "godot_symbol": "source_data_patcher_warn_result.formatted",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warn(String, Object...)",
+      "java_expr": "        warnContext(null, null, error, fmt);",
+      "rule": "Strings.format result from the sibling warnContext model.",
+      "tests": [
+        "test_c08_data_patcher_warn_registration",
+        "test_all_c08_data_patcher_warn_input_evidence_is_exact",
+        "test_data_patcher_warn_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnProof"
+    },
+    "source_data_patcher_warn_result.log_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_state",
+      "godot_symbol": "source_data_patcher_warn_result.log_message",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warn(String, Object...)",
+      "java_expr": "        warnContext(null, null, error, fmt);",
+      "rule": "Log.warn descriptor text with [ContentPatcher] prefix; never invoked.",
+      "tests": [
+        "test_c08_data_patcher_warn_registration",
+        "test_all_c08_data_patcher_warn_input_evidence_is_exact",
+        "test_data_patcher_warn_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnProof"
+    },
+    "source_data_patcher_warn_result.routed_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_state",
+      "godot_symbol": "source_data_patcher_warn_result.routed_to",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warn(String, Object...)",
+      "java_expr": "        warnContext(null, null, error, fmt);",
+      "rule": "Warning route: patch, content_asset, current_content_asset or none (null context here).",
+      "tests": [
+        "test_c08_data_patcher_warn_registration",
+        "test_all_c08_data_patcher_warn_input_evidence_is_exact",
+        "test_data_patcher_warn_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnProof"
+    },
+    "source_data_patcher_warn_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_state",
+      "godot_symbol": "source_data_patcher_warn_result.state",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warn(String, Object...)",
+      "java_expr": "        warnContext(null, null, error, fmt);",
+      "rule": "Updated warn state copy with the warning appended on its route.",
+      "tests": [
+        "test_c08_data_patcher_warn_registration",
+        "test_all_c08_data_patcher_warn_input_evidence_is_exact",
+        "test_data_patcher_warn_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnProof"
+    },
+    "source_data_patcher_warn_context_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_context_state",
+      "godot_symbol": "source_data_patcher_warn_context_input.state",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "    void warnContext(@Nullable Content currentContent, @Nullable Fi currentFile, String error, Object... fmt){",
+      "rule": "Warn state {currently_applying_patch, currently_applying_content} of warning-list descriptors or null.",
+      "tests": [
+        "test_c08_data_patcher_warn_context_registration",
+        "test_all_c08_data_patcher_warn_context_input_evidence_is_exact",
+        "test_data_patcher_warn_context_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn_context"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnContextProof"
+    },
+    "source_data_patcher_warn_context_input.current_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_context_state",
+      "godot_symbol": "source_data_patcher_warn_context_input.current_content",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "        }else if(currentContent != null && currentContent.minfo.asset != null){",
+      "rule": "Null or {minfo_asset: null or {warnings}} descriptor for the current content.",
+      "tests": [
+        "test_c08_data_patcher_warn_context_registration",
+        "test_all_c08_data_patcher_warn_context_input_evidence_is_exact",
+        "test_data_patcher_warn_context_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn_context"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnContextProof"
+    },
+    "source_data_patcher_warn_context_input.current_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_context_state",
+      "godot_symbol": "source_data_patcher_warn_context_input.current_file",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "    void warnContext(@Nullable Content currentContent, @Nullable Fi currentFile, String error, Object... fmt){",
+      "rule": "Accepted and unused, exactly as in the Java body.",
+      "tests": [
+        "test_c08_data_patcher_warn_context_registration",
+        "test_all_c08_data_patcher_warn_context_input_evidence_is_exact",
+        "test_data_patcher_warn_context_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn_context"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnContextProof"
+    },
+    "source_data_patcher_warn_context_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_context_state",
+      "godot_symbol": "source_data_patcher_warn_context_input.error",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "        String formatted = Strings.format(error, fmt);",
+      "rule": "Format text with at-sign placeholders.",
+      "tests": [
+        "test_c08_data_patcher_warn_context_registration",
+        "test_all_c08_data_patcher_warn_context_input_evidence_is_exact",
+        "test_data_patcher_warn_context_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn_context"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnContextProof"
+    },
+    "source_data_patcher_warn_context_input.fmt": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_context_state",
+      "godot_symbol": "source_data_patcher_warn_context_input.fmt",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "        String formatted = Strings.format(error, fmt);",
+      "rule": "Pre-stringified format args (arc Strings.stringify / String.valueOf, null as text null).",
+      "tests": [
+        "test_c08_data_patcher_warn_context_registration",
+        "test_all_c08_data_patcher_warn_context_input_evidence_is_exact",
+        "test_data_patcher_warn_context_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn_context"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnContextProof"
+    },
+    "source_data_patcher_warn_context_result.formatted": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_context_state",
+      "godot_symbol": "source_data_patcher_warn_context_result.formatted",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "        String formatted = Strings.format(error, fmt);",
+      "rule": "Strings.format result: sequential at-sign substitution, extra at-sign literal, extra args ignored.",
+      "tests": [
+        "test_c08_data_patcher_warn_context_registration",
+        "test_all_c08_data_patcher_warn_context_input_evidence_is_exact",
+        "test_data_patcher_warn_context_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn_context"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnContextProof"
+    },
+    "source_data_patcher_warn_context_result.log_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_context_state",
+      "godot_symbol": "source_data_patcher_warn_context_result.log_message",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "        Log.warn(\"[ContentPatcher] \" + formatted);",
+      "rule": "Log.warn descriptor text; never invoked, fires on every route.",
+      "tests": [
+        "test_c08_data_patcher_warn_context_registration",
+        "test_all_c08_data_patcher_warn_context_input_evidence_is_exact",
+        "test_data_patcher_warn_context_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn_context"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnContextProof"
+    },
+    "source_data_patcher_warn_context_result.routed_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_context_state",
+      "godot_symbol": "source_data_patcher_warn_context_result.routed_to",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "        if(currentlyApplyingPatch != null){",
+      "rule": "Warning route: patch, content_asset, current_content_asset or none, in Java branch order.",
+      "tests": [
+        "test_c08_data_patcher_warn_context_registration",
+        "test_all_c08_data_patcher_warn_context_input_evidence_is_exact",
+        "test_data_patcher_warn_context_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn_context"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnContextProof"
+    },
+    "source_data_patcher_warn_context_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_context_state",
+      "godot_symbol": "source_data_patcher_warn_context_result.state",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "            currentlyApplyingPatch.warnings.add(formatted);",
+      "rule": "Updated warn state copy with the warning appended on its route.",
+      "tests": [
+        "test_c08_data_patcher_warn_context_registration",
+        "test_all_c08_data_patcher_warn_context_input_evidence_is_exact",
+        "test_data_patcher_warn_context_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn_context"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnContextProof"
+    },
+    "source_data_patcher_warn_context_result.current_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_warn_context_state",
+      "godot_symbol": "source_data_patcher_warn_context_result.current_content",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.warnContext(Content, Fi, String, Object...)",
+      "java_expr": "            currentContent.minfo.asset.warnings.add(formatted);",
+      "rule": "Current content descriptor copy, warning appended to minfo_asset on that route.",
+      "tests": [
+        "test_c08_data_patcher_warn_context_registration",
+        "test_all_c08_data_patcher_warn_context_input_evidence_is_exact",
+        "test_data_patcher_warn_context_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn_context"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnContextProof"
+    },
+    "source_data_patcher_after_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_after_state",
+      "godot_symbol": "source_data_patcher_after_input.state",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.after(Runnable)",
+      "java_expr": "    void after(Runnable run){",
+      "rule": "Registration state {visit_stack, usedpatches, resetters, after_callbacks}.",
+      "tests": [
+        "test_c08_data_patcher_after_registration",
+        "test_all_c08_data_patcher_after_input_evidence_is_exact",
+        "test_data_patcher_after_state",
+        "test_reference_graph_and_actual_c08_data_patcher_after"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAfterProof"
+    },
+    "source_data_patcher_after_input.callback": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_after_state",
+      "godot_symbol": "source_data_patcher_after_input.callback",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.after(Runnable)",
+      "java_expr": "        afterCallbacks.add(run);",
+      "rule": "Runnable token/descriptor; registered, never invoked.",
+      "tests": [
+        "test_c08_data_patcher_after_registration",
+        "test_all_c08_data_patcher_after_input_evidence_is_exact",
+        "test_data_patcher_after_state",
+        "test_reference_graph_and_actual_c08_data_patcher_after"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAfterProof"
+    },
+    "source_data_patcher_after_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_after_state",
+      "godot_symbol": "source_data_patcher_after_result.state",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.after(Runnable)",
+      "java_expr": "        afterCallbacks.add(run);",
+      "rule": "Updated state copy with callback appended to after_callbacks.",
+      "tests": [
+        "test_c08_data_patcher_after_registration",
+        "test_all_c08_data_patcher_after_input_evidence_is_exact",
+        "test_data_patcher_after_state",
+        "test_reference_graph_and_actual_c08_data_patcher_after"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAfterProof"
     }
   },
   "version": 1

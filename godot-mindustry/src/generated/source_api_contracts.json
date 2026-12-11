@@ -117638,6 +117638,203 @@
       ],
       "runtime_proof": "/root/C08ContentParserGetTypeProof",
       "rule": "Source-backed ContentParser.getType(JsonValue) state."
+    },
+    "SourceDataPatcherState.source_data_patcher_create_parser_state": {
+      "status": "active",
+      "source_slice": "N2709",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.createParser()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "parser"
+      ],
+      "tests": [
+        "test_c08_data_patcher_create_parser_registration",
+        "test_all_c08_data_patcher_create_parser_input_evidence_is_exact",
+        "test_data_patcher_create_parser_state",
+        "test_reference_graph_and_actual_c08_data_patcher_create_parser"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCreateParserProof",
+      "rule": "Source-backed DataPatcher.createParser() state."
+    },
+    "SourceDataPatcherState.source_data_patcher_visit_state": {
+      "status": "active",
+      "source_slice": "N2709",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.visit(Object)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_visit_input.state"
+        },
+        {
+          "name": "object",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_visit_input.object"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "registered_after_patch"
+      ],
+      "tests": [
+        "test_c08_data_patcher_visit_registration",
+        "test_all_c08_data_patcher_visit_input_evidence_is_exact",
+        "test_data_patcher_visit_state",
+        "test_reference_graph_and_actual_c08_data_patcher_visit"
+      ],
+      "runtime_proof": "/root/C08DataPatcherVisitProof",
+      "rule": "Source-backed DataPatcher.visit(Object) state."
+    },
+    "SourceDataPatcherState.source_data_patcher_reset_state": {
+      "status": "active",
+      "source_slice": "N2709",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.reset(Runnable)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_reset_input.state"
+        },
+        {
+          "name": "callback",
+          "type": "Variant",
+          "schema": "source_data_patcher_reset_input.callback"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state"
+      ],
+      "tests": [
+        "test_c08_data_patcher_reset_registration",
+        "test_all_c08_data_patcher_reset_input_evidence_is_exact",
+        "test_data_patcher_reset_state",
+        "test_reference_graph_and_actual_c08_data_patcher_reset"
+      ],
+      "runtime_proof": "/root/C08DataPatcherResetProof",
+      "rule": "Source-backed DataPatcher.reset(Runnable) state."
+    },
+    "SourceDataPatcherState.source_data_patcher_warn_state": {
+      "status": "active",
+      "source_slice": "N2709",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.warn(String, Object...)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_warn_input.state"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_data_patcher_warn_input.error"
+        },
+        {
+          "name": "fmt",
+          "type": "Array",
+          "schema": "source_data_patcher_warn_input.fmt"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "formatted",
+        "log_message",
+        "routed_to",
+        "state"
+      ],
+      "tests": [
+        "test_c08_data_patcher_warn_registration",
+        "test_all_c08_data_patcher_warn_input_evidence_is_exact",
+        "test_data_patcher_warn_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnProof",
+      "rule": "Source-backed DataPatcher.warn(String, Object...) state."
+    },
+    "SourceDataPatcherState.source_data_patcher_warn_context_state": {
+      "status": "active",
+      "source_slice": "N2709",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.warnContext(Content, Fi, String, Object...)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_warn_context_input.state"
+        },
+        {
+          "name": "current_content",
+          "type": "Variant",
+          "schema": "source_data_patcher_warn_context_input.current_content"
+        },
+        {
+          "name": "current_file",
+          "type": "Variant",
+          "schema": "source_data_patcher_warn_context_input.current_file"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_data_patcher_warn_context_input.error"
+        },
+        {
+          "name": "fmt",
+          "type": "Array",
+          "schema": "source_data_patcher_warn_context_input.fmt"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "formatted",
+        "log_message",
+        "routed_to",
+        "state",
+        "current_content"
+      ],
+      "tests": [
+        "test_c08_data_patcher_warn_context_registration",
+        "test_all_c08_data_patcher_warn_context_input_evidence_is_exact",
+        "test_data_patcher_warn_context_state",
+        "test_reference_graph_and_actual_c08_data_patcher_warn_context"
+      ],
+      "runtime_proof": "/root/C08DataPatcherWarnContextProof",
+      "rule": "Source-backed DataPatcher.warnContext(Content, Fi, String, Object...) state."
+    },
+    "SourceDataPatcherState.source_data_patcher_after_state": {
+      "status": "active",
+      "source_slice": "N2709",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.after(Runnable)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_after_input.state"
+        },
+        {
+          "name": "callback",
+          "type": "Variant",
+          "schema": "source_data_patcher_after_input.callback"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state"
+      ],
+      "tests": [
+        "test_c08_data_patcher_after_registration",
+        "test_all_c08_data_patcher_after_input_evidence_is_exact",
+        "test_data_patcher_after_state",
+        "test_reference_graph_and_actual_c08_data_patcher_after"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAfterProof",
+      "rule": "Source-backed DataPatcher.after(Runnable) state."
     }
   },
   "policy": {

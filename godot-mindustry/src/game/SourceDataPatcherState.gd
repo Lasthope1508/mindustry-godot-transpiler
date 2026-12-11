@@ -26,6 +26,32 @@ static func source_data_asset_cache_has_state(present: bool) -> Dictionary:
 	return {"has": present}
 
 
+# DataPatcher.createParser() (N2709, DataPatcher.java:62-76):
+#     static ContentParser createParser(){
+#         ContentParser cont = new ContentParser(){
+#             @Override
+#             void warnContext(@Nullable Content currentContent, @Nullable Fi currentFile, String string, Object... format){
+#                 if(currentDataPatcher!= null){
+#                     currentDataPatcher.warnContext(currentContent, currentFile, string, format);
+#                 }
+#             }
+#         };
+#         cont.allowClassResolution = false;
+#         cont.allowAssetLoading = false;
+#         cont.allowPatching = false;
+#         return cont;
+#     }
+# Frame: factory descriptor (the ContentParser.parser
+# N2649 precedent) -- GD does not instantiate the
+# anonymous subclass; it returns the three allow-flags
+# forced false plus the warnContext-forwarding token
+# naming the static currentDataPatcher the override
+# forwards to. createParser (62) sits before isPatched
+# (79) in Java order.
+static func source_data_patcher_create_parser_state() -> Dictionary:
+	return {"parser": {"allow_class_resolution": false, "allow_asset_loading": false, "allow_patching": false, "warn_context_forwarding": "current_data_patcher"}}
+
+
 # DataPatcher.isPatched() (DataPatcher.java:79-80):
 #     public boolean isPatched(Object object){
 #         return usedpatches.contains(object);
@@ -45,6 +71,34 @@ static func source_data_patcher_is_patched_state(patched: bool) -> Dictionary:
 # an Array and GD returns the same Array.
 static func source_data_patcher_get_added_content_state(added_content: Array) -> Dictionary:
 	return {"added_content": added_content}
+
+# DataPatcher.visit(Object) (N2709, DataPatcher.java:340-345):
+#     void visit(Object object){
+#         visitStack.add(object);
+#         if(object instanceof Content c && usedpatches.add(c)){
+#             after(c::afterPatch);
+#         }
+#     }
+# Frame: state {visit_stack, usedpatches, resetters,
+# after_callbacks} of identity tokens; the object
+# arrives as {token, is_content} (instanceof Content
+# precomputed). visitStack.add is unconditional; the
+# usedpatches identity-set add gates the afterPatch
+# registration, which goes through the sibling after
+# model below as an {after_patch: token} descriptor --
+# the method reference is never invoked. Input state
+# is not mutated. visit (340) sits after
+# getAddedContent (298) and before resolve (684).
+static func source_data_patcher_visit_state(state: Dictionary, object: Dictionary) -> Dictionary:
+	var next: Dictionary = _data_patcher_copy_state(state)
+	next["visit_stack"].append(object.get("token"))
+	var registered: bool = false
+	if object.get("is_content", false) and not next["usedpatches"].has(object.get("token")):
+		next["usedpatches"].append(object.get("token"))
+		next = source_data_patcher_after_state(next, {"after_patch": object.get("token")}).get("state")
+		registered = true
+	return {"state": next, "registered_after_patch": registered}
+
 
 # DataPatcher.resolve(Object, String, FieldData) (N2666, DataPatcher.java:684-743):
 #     Object[] resolve(Object object, String field, @Nullable FieldData metadata) throws Exception{
@@ -173,6 +227,134 @@ static func source_data_patcher_resolve_state(field: String, object_kind: String
 # (DataPatcher.java:298) in Java order.
 static func source_data_patcher_check_field_state(field_has_no_patch: bool, declaring_class_has_no_patch: bool) -> Dictionary:
 	return {"cannot_edit": field_has_no_patch or declaring_class_has_no_patch}
+
+# DataPatcher.reset(Runnable) (N2709, DataPatcher.java:785-787):
+#     void reset(Runnable run){
+#         resetters.add(run);
+#     }
+# Frame: pure registration -- the Runnable arrives as
+# a token/descriptor and is appended to resetters,
+# never invoked; duplicates are kept (Seq.add).
+# reset (785) sits after checkField (745) and before
+# warn (793) in Java order.
+static func source_data_patcher_reset_state(state: Dictionary, callback: Variant) -> Dictionary:
+	var next: Dictionary = _data_patcher_copy_state(state)
+	next["resetters"].append(callback)
+	return {"state": next}
+
+# DataPatcher.warn(String, Object...) (N2709, DataPatcher.java:793-795):
+#     void warn(String error, Object... fmt){
+#         warnContext(null, null, error, fmt);
+#     }
+# Frame: pure delegate into the sibling warnContext
+# model with null currentContent/currentFile; the
+# instance fields arrive folded into `state`.
+static func source_data_patcher_warn_state(state: Dictionary, error: String, fmt: Array) -> Dictionary:
+	return source_data_patcher_warn_context_state(state, null, null, error, fmt)
+
+# DataPatcher.warnContext(Content, Fi, String, Object...)
+# (N2709, DataPatcher.java:797-810):
+#     void warnContext(@Nullable Content currentContent, @Nullable Fi currentFile, String error, Object... fmt){
+#         String formatted = Strings.format(error, fmt);
+#         if(currentlyApplyingPatch != null){
+#             currentlyApplyingPatch.warnings.add(formatted);
+#         }else if(currentlyApplyingContent != null && (currentlyApplyingContent.content == null || currentlyApplyingContent.content.minfo.asset == null)){
+#             currentlyApplyingContent.warnings.add(formatted);
+#         }else if(currentContent != null && currentContent.minfo.asset != null){
+#             currentContent.minfo.asset.warnings.add(formatted);
+#         }
+#         Log.warn("[ContentPatcher] " + formatted);
+#     }
+# Frame: state {currently_applying_patch,
+# currently_applying_content} of warning-list
+# descriptors (null when the field is null);
+# current_content is null or {minfo_asset}; fmt args
+# arrive pre-stringified (arc Strings.stringify /
+# String.valueOf, null as the text "null") and GD
+# runs the Strings.format '@' substitution itself.
+# current_file is accepted and unused, exactly as in
+# Java. Log.warn is a descriptor (log_message),
+# never invoked, and fires on every route. Input
+# state is not mutated.
+static func source_data_patcher_warn_context_state(state: Dictionary, current_content: Variant, current_file: Variant, error: String, fmt: Array) -> Dictionary:
+	var formatted: String = _data_patcher_format(error, fmt)
+	var next: Dictionary = {
+		"currently_applying_patch": _data_patcher_copy_warnings(state.get("currently_applying_patch")),
+		"currently_applying_content": _data_patcher_copy_content_asset(state.get("currently_applying_content")),
+	}
+	var routed_to: String = "none"
+	var next_content: Variant = current_content
+	var patch = next.get("currently_applying_patch")
+	var applying = next.get("currently_applying_content")
+	if patch != null:
+		patch["warnings"].append(formatted)
+		routed_to = "patch"
+	elif applying != null and (applying.get("content") == null or applying.get("content").get("minfo_asset") == null):
+		applying["warnings"].append(formatted)
+		routed_to = "content_asset"
+	elif current_content != null and current_content.get("minfo_asset") != null:
+		next_content = current_content.duplicate()
+		next_content["minfo_asset"] = _data_patcher_copy_warnings(current_content.get("minfo_asset"))
+		next_content["minfo_asset"]["warnings"].append(formatted)
+		routed_to = "current_content_asset"
+	return {"formatted": formatted, "log_message": "[ContentPatcher] " + formatted, "routed_to": routed_to, "state": next, "current_content": next_content}
+
+# DataPatcher.after(Runnable) (N2709, DataPatcher.java:811-813):
+#     void after(Runnable run){
+#         afterCallbacks.add(run);
+#     }
+# Frame: pure registration like reset -- the Runnable
+# token/descriptor is appended to after_callbacks,
+# never invoked. after (811) sits after warnContext
+# (797) and before copyArray (815) in Java order.
+static func source_data_patcher_after_state(state: Dictionary, callback: Variant) -> Dictionary:
+	var next: Dictionary = _data_patcher_copy_state(state)
+	next["after_callbacks"].append(callback)
+	return {"state": next}
+
+# Frame helpers for the N2709 registration/warn
+# bundle: copy the four registration lists so inputs
+# are never mutated, copy warning-list descriptors,
+# and run arc Strings.format '@' substitution
+# (Strings.java:304-320: sequential, extra '@' stays
+# literal, extra args ignored, no args = text as-is).
+static func _data_patcher_copy_state(state: Dictionary) -> Dictionary:
+	return {
+		"visit_stack": state.get("visit_stack", []).duplicate(),
+		"usedpatches": state.get("usedpatches", []).duplicate(),
+		"resetters": state.get("resetters", []).duplicate(),
+		"after_callbacks": state.get("after_callbacks", []).duplicate(),
+	}
+
+static func _data_patcher_copy_warnings(holder: Variant) -> Variant:
+	if holder == null:
+		return null
+	var copied: Dictionary = holder.duplicate()
+	copied["warnings"] = holder.get("warnings", []).duplicate()
+	return copied
+
+static func _data_patcher_copy_content_asset(holder: Variant) -> Variant:
+	if holder == null:
+		return null
+	var copied: Dictionary = _data_patcher_copy_warnings(holder)
+	if holder.get("content") != null:
+		copied["content"] = holder.get("content").duplicate()
+	return copied
+
+static func _data_patcher_format(text: String, fmt: Array) -> String:
+	if fmt.is_empty():
+		return text
+	var out: String = ""
+	var argi: int = 0
+	for i in text.length():
+		var c: String = text[i]
+		if c == "@" and argi < fmt.size():
+			out += str(fmt[argi])
+			argi += 1
+		else:
+			out += c
+	return out
+
 
 # DataPatcher.copyArray(Object) (DataPatcher.java:815-825):
 #     static Object copyArray(Object object){

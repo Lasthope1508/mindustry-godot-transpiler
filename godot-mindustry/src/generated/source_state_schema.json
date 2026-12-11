@@ -315309,6 +315309,385 @@
       },
       "runtime_proof": "/root/C08ContentParserGetTypeProof",
       "rule": "Source-backed ContentParser.getType(JsonValue) state."
+    },
+    "source_data_patcher_create_parser_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_create_parser_state",
+      "source_slice": "N2709",
+      "keys": {
+        "parser": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        return cont;",
+          "rule": "Parser descriptor {allow_class_resolution: false, allow_asset_loading: false, allow_patching: false, warn_context_forwarding: current_data_patcher}; fresh dictionary per call.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_create_parser_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherCreateParserProof",
+      "rule": "Source-backed DataPatcher.createParser() state."
+    },
+    "source_data_patcher_visit_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_visit_state",
+      "source_slice": "N2709",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void visit(Object object){",
+          "rule": "Registration state {visit_stack, usedpatches, resetters, after_callbacks} of identity tokens.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_visit_state"
+          ]
+        },
+        "object": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(object instanceof Content c && usedpatches.add(c)){",
+          "rule": "Visited object descriptor {token, is_content}; instanceof Content precomputed frame-side.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_visit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherVisitProof",
+      "rule": "Source-backed DataPatcher.visit(Object) state."
+    },
+    "source_data_patcher_visit_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_visit_state",
+      "source_slice": "N2709",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        visitStack.add(object);",
+          "rule": "Updated registration state copy; visit_stack always appended, usedpatches/after_callbacks only on first Content visit.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_visit_state"
+          ]
+        },
+        "registered_after_patch": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            after(c::afterPatch);",
+          "rule": "True exactly when the usedpatches add succeeded and afterPatch was registered.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_visit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherVisitProof",
+      "rule": "Source-backed DataPatcher.visit(Object) state."
+    },
+    "source_data_patcher_reset_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_reset_state",
+      "source_slice": "N2709",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void reset(Runnable run){",
+          "rule": "Registration state {visit_stack, usedpatches, resetters, after_callbacks}.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_reset_state"
+          ]
+        },
+        "callback": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        resetters.add(run);",
+          "rule": "Runnable token/descriptor; registered, never invoked.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherResetProof",
+      "rule": "Source-backed DataPatcher.reset(Runnable) state."
+    },
+    "source_data_patcher_reset_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_reset_state",
+      "source_slice": "N2709",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        resetters.add(run);",
+          "rule": "Updated state copy with callback appended to resetters.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherResetProof",
+      "rule": "Source-backed DataPatcher.reset(Runnable) state."
+    },
+    "source_data_patcher_warn_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_warn_state",
+      "source_slice": "N2709",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void warn(String error, Object... fmt){",
+          "rule": "Warn state {currently_applying_patch, currently_applying_content} of warning-list descriptors or null.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void warn(String error, Object... fmt){",
+          "rule": "Format text with at-sign placeholders.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_state"
+          ]
+        },
+        "fmt": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        warnContext(null, null, error, fmt);",
+          "rule": "Pre-stringified format args (arc Strings.stringify / String.valueOf, null as text null).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherWarnProof",
+      "rule": "Source-backed DataPatcher.warn(String, Object...) state."
+    },
+    "source_data_patcher_warn_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_warn_state",
+      "source_slice": "N2709",
+      "keys": {
+        "formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        warnContext(null, null, error, fmt);",
+          "rule": "Strings.format result from the sibling warnContext model.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_state"
+          ]
+        },
+        "log_message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        warnContext(null, null, error, fmt);",
+          "rule": "Log.warn descriptor text with [ContentPatcher] prefix; never invoked.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_state"
+          ]
+        },
+        "routed_to": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        warnContext(null, null, error, fmt);",
+          "rule": "Warning route: patch, content_asset, current_content_asset or none (null context here).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        warnContext(null, null, error, fmt);",
+          "rule": "Updated warn state copy with the warning appended on its route.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherWarnProof",
+      "rule": "Source-backed DataPatcher.warn(String, Object...) state."
+    },
+    "source_data_patcher_warn_context_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_warn_context_state",
+      "source_slice": "N2709",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void warnContext(@Nullable Content currentContent, @Nullable Fi currentFile, String error, Object... fmt){",
+          "rule": "Warn state {currently_applying_patch, currently_applying_content} of warning-list descriptors or null.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_context_state"
+          ]
+        },
+        "current_content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        }else if(currentContent != null && currentContent.minfo.asset != null){",
+          "rule": "Null or {minfo_asset: null or {warnings}} descriptor for the current content.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_context_state"
+          ]
+        },
+        "current_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void warnContext(@Nullable Content currentContent, @Nullable Fi currentFile, String error, Object... fmt){",
+          "rule": "Accepted and unused, exactly as in the Java body.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_context_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        String formatted = Strings.format(error, fmt);",
+          "rule": "Format text with at-sign placeholders.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_context_state"
+          ]
+        },
+        "fmt": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        String formatted = Strings.format(error, fmt);",
+          "rule": "Pre-stringified format args (arc Strings.stringify / String.valueOf, null as text null).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_context_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherWarnContextProof",
+      "rule": "Source-backed DataPatcher.warnContext(Content, Fi, String, Object...) state."
+    },
+    "source_data_patcher_warn_context_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_warn_context_state",
+      "source_slice": "N2709",
+      "keys": {
+        "formatted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        String formatted = Strings.format(error, fmt);",
+          "rule": "Strings.format result: sequential at-sign substitution, extra at-sign literal, extra args ignored.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_context_state"
+          ]
+        },
+        "log_message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        Log.warn(\"[ContentPatcher] \" + formatted);",
+          "rule": "Log.warn descriptor text; never invoked, fires on every route.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_context_state"
+          ]
+        },
+        "routed_to": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(currentlyApplyingPatch != null){",
+          "rule": "Warning route: patch, content_asset, current_content_asset or none, in Java branch order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_context_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            currentlyApplyingPatch.warnings.add(formatted);",
+          "rule": "Updated warn state copy with the warning appended on its route.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_context_state"
+          ]
+        },
+        "current_content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            currentContent.minfo.asset.warnings.add(formatted);",
+          "rule": "Current content descriptor copy, warning appended to minfo_asset on that route.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_warn_context_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherWarnContextProof",
+      "rule": "Source-backed DataPatcher.warnContext(Content, Fi, String, Object...) state."
+    },
+    "source_data_patcher_after_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_after_state",
+      "source_slice": "N2709",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void after(Runnable run){",
+          "rule": "Registration state {visit_stack, usedpatches, resetters, after_callbacks}.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_after_state"
+          ]
+        },
+        "callback": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        afterCallbacks.add(run);",
+          "rule": "Runnable token/descriptor; registered, never invoked.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_after_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherAfterProof",
+      "rule": "Source-backed DataPatcher.after(Runnable) state."
+    },
+    "source_data_patcher_after_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_after_state",
+      "source_slice": "N2709",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        afterCallbacks.add(run);",
+          "rule": "Updated state copy with callback appended to after_callbacks.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_after_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherAfterProof",
+      "rule": "Source-backed DataPatcher.after(Runnable) state."
     }
   },
   "version": 1
