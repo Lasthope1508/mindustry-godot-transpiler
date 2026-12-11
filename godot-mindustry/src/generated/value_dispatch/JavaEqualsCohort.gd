@@ -6,6 +6,9 @@ const Reference = preload("res://src/runtime/JavaObjectReference.gd")
 
 const DoubleRef = preload("res://src/runtime/java_references/DoubleReference.gd")
 const FloatRef = preload("res://src/runtime/java_references/FloatReference.gd")
+const IntegerRef = preload("res://src/runtime/java_references/IntegerReference.gd")
+const LongRef = preload("res://src/runtime/java_references/LongReference.gd")
+const BooleanRef = preload("res://src/runtime/java_references/BooleanReference.gd")
 
 const ENTRIES := [{
 	"script": Reference,
@@ -20,5 +23,20 @@ const ENTRIES := [{
 	"script": FloatRef,
 	"chain": [FloatRef],
 	"chain_sha256": ["3a776e7e464971f8dcd30a04af59bb1f4be1bbbc4592b2b3fd3aa8ec095a7bf7"],
+	"construction_invariant": true,
+}, {
+	"script": IntegerRef,
+	"chain": [IntegerRef],
+	"chain_sha256": ["d16b9d5e29db2683fc084ea3bf475039f7b3f3ba2d93021bbbb5278277e37a06"],
+	"construction_invariant": true,
+}, {
+	"script": LongRef,
+	"chain": [LongRef],
+	"chain_sha256": ["e6e9745ba58485720e993d9bfa921998962456db85322bc2359b70cbce2e28a0"],
+	"construction_invariant": true,
+}, {
+	"script": BooleanRef,
+	"chain": [BooleanRef],
+	"chain_sha256": ["aa1ccfd4abfef82f6d41bc00b9ec354626aef2c42409a349f3c223ad1bebe261"],
 	"construction_invariant": true,
 }]
