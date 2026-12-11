@@ -39,7 +39,11 @@ static func _admitted(receiver: Object, entries: Array) -> bool:
 			if loaded != entry.chain_sha256[index] or disk != entry.chain_sha256[index]:
 				return false
 			current = current.get_base_script()
-		return current == null
+		if current != null:
+			return false
+		if entry.get("construction_invariant", false):
+			return receiver.adapter_is_constructed()
+		return true
 	return false
 
 

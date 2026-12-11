@@ -19,7 +19,10 @@ class JavaEqualsAdmissionTests(unittest.TestCase):
         key='java_equals_dispatch.generated_admission'
         self.assertTrue(key in symbols,'equals admission registration missing')
         self.assertEqual(symbols[key]['source_method_credit'],0)
-        self.assertEqual(symbols[key]['production_enrolled_resources'],['res://src/runtime/JavaObjectReference.gd'])
+        self.assertEqual(symbols[key]['production_enrolled_resources'],[
+            'res://src/runtime/JavaObjectReference.gd',
+            'res://src/runtime/java_references/DoubleReference.gd',
+            'res://src/runtime/java_references/FloatReference.gd'])
         self.assertTrue(symbols[key]['pending_domains'])
 
     def api(self):
@@ -47,12 +50,16 @@ class JavaEqualsAdmissionTests(unittest.TestCase):
         api = self.api()
         expected = api.render_equals_cohort(PROJECT)
         with tempfile.TemporaryDirectory() as temporary:
-            target = Path(temporary) / 'src/runtime/JavaObjectReference.gd'
-            target.parent.mkdir(parents=True)
+            target_project = Path(temporary) / 'godot-mindustry'
+            fixture = 'tools/mindustry_godot_transpiler/fixtures/jdk17_selected_float_references'
+            shutil.copytree(ROOT / fixture, Path(temporary) / fixture)
+            shutil.copytree(PROJECT / 'src/runtime/java_references', target_project / 'src/runtime/java_references')
+            target = target_project / 'src/runtime/JavaObjectReference.gd'
+            target.parent.mkdir(parents=True, exist_ok=True)
             raw = (PROJECT / 'src/runtime/JavaObjectReference.gd').read_bytes().replace(b'\r\n', b'\n')
             for source in [raw, raw.replace(b'\n', b'\r\n')]:
                 target.write_bytes(source)
-                self.assertEqual(api.render_equals_cohort(Path(temporary)), expected)
+                self.assertEqual(api.render_equals_cohort(target_project), expected)
 
     def test_native_admission_checks_before_virtual_effects(self):
         proof = 'tools/runtime_proofs/JavaEqualsAdmissionProof.gd'
