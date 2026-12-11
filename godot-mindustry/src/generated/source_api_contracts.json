@@ -111589,6 +111589,306 @@
       ],
       "runtime_proof": "/root/C08SectorPresetInitializeProof; /root/C08SectorPresetInitializeOverrideProof; /root/C08SectorPresetRemoveContentProof; /root/C08SectorPresetInitProof; /root/C08LiquidInitProof; /root/C08StatusEffectInitProof",
       "rule": "Source-backed bundled SectorPreset initialize/init + Liquid/StatusEffect init state (N2688)."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_near_wall_state": {
+      "status": "active",
+      "source_slice": "N2689",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.nearWall(int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_basic_generator_near_wall_input.tiles"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_basic_generator_near_wall_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_basic_generator_near_wall_input.y"
+        },
+        {
+          "name": "air_block",
+          "type": "String",
+          "schema": "source_basic_generator_near_wall_input.air_block"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "near_wall"
+      ],
+      "tests": [
+        "test_c08_basic_generator_near_wall_registration",
+        "test_all_c08_basic_generator_near_wall_input_evidence_is_exact",
+        "test_basic_generator_near_wall_state",
+        "test_reference_graph_and_actual_c08_basic_generator_near_wall"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNearWallProof",
+      "rule": "Source-backed BasicGenerator.nearWall(int, int) state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_near_air_state": {
+      "status": "active",
+      "source_slice": "N2689",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.nearAir(int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_basic_generator_near_air_input.tiles"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_basic_generator_near_air_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_basic_generator_near_air_input.y"
+        },
+        {
+          "name": "air_block",
+          "type": "String",
+          "schema": "source_basic_generator_near_air_input.air_block"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "near_air"
+      ],
+      "tests": [
+        "test_c08_basic_generator_near_air_registration",
+        "test_all_c08_basic_generator_near_air_input_evidence_is_exact",
+        "test_basic_generator_near_air_state",
+        "test_reference_graph_and_actual_c08_basic_generator_near_air"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNearAirProof",
+      "rule": "Source-backed BasicGenerator.nearAir(int, int) state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_near_block_state": {
+      "status": "active",
+      "source_slice": "N2689",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.near(int, int, int, Block)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_basic_generator_near_block_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_near_block_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_near_block_input.height"
+        },
+        {
+          "name": "cx",
+          "type": "int",
+          "schema": "source_basic_generator_near_block_input.cx"
+        },
+        {
+          "name": "cy",
+          "type": "int",
+          "schema": "source_basic_generator_near_block_input.cy"
+        },
+        {
+          "name": "rad",
+          "type": "int",
+          "schema": "source_basic_generator_near_block_input.rad"
+        },
+        {
+          "name": "block",
+          "type": "String",
+          "schema": "source_basic_generator_near_block_input.block"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "near_block"
+      ],
+      "tests": [
+        "test_c08_basic_generator_near_block_registration",
+        "test_all_c08_basic_generator_near_block_input_evidence_is_exact",
+        "test_basic_generator_near_block_state",
+        "test_reference_graph_and_actual_c08_basic_generator_near_block"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNearBlockProof",
+      "rule": "Source-backed BasicGenerator.near(int, int, int, Block) state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_remove_wall_state": {
+      "status": "active",
+      "source_slice": "N2689",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.removeWall(int, int, int, Boolf<Block>)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_basic_generator_remove_wall_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_remove_wall_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_remove_wall_input.height"
+        },
+        {
+          "name": "cx",
+          "type": "int",
+          "schema": "source_basic_generator_remove_wall_input.cx"
+        },
+        {
+          "name": "cy",
+          "type": "int",
+          "schema": "source_basic_generator_remove_wall_input.cy"
+        },
+        {
+          "name": "rad",
+          "type": "int",
+          "schema": "source_basic_generator_remove_wall_input.rad"
+        },
+        {
+          "name": "pred_blocks",
+          "type": "Array",
+          "schema": "source_basic_generator_remove_wall_input.pred_blocks"
+        },
+        {
+          "name": "air_block",
+          "type": "String",
+          "schema": "source_basic_generator_remove_wall_input.air_block"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tiles"
+      ],
+      "tests": [
+        "test_c08_basic_generator_remove_wall_registration",
+        "test_all_c08_basic_generator_remove_wall_input_evidence_is_exact",
+        "test_basic_generator_remove_wall_state",
+        "test_reference_graph_and_actual_c08_basic_generator_remove_wall"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorRemoveWallProof",
+      "rule": "Source-backed BasicGenerator.removeWall(int, int, int, Boolf<Block>) state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_erase_state": {
+      "status": "active",
+      "source_slice": "N2689",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.erase(int, int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_basic_generator_erase_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_erase_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_erase_input.height"
+        },
+        {
+          "name": "cx",
+          "type": "int",
+          "schema": "source_basic_generator_erase_input.cx"
+        },
+        {
+          "name": "cy",
+          "type": "int",
+          "schema": "source_basic_generator_erase_input.cy"
+        },
+        {
+          "name": "rad",
+          "type": "int",
+          "schema": "source_basic_generator_erase_input.rad"
+        },
+        {
+          "name": "air_block",
+          "type": "String",
+          "schema": "source_basic_generator_erase_input.air_block"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tiles"
+      ],
+      "tests": [
+        "test_c08_basic_generator_erase_registration",
+        "test_all_c08_basic_generator_erase_input_evidence_is_exact",
+        "test_basic_generator_erase_state",
+        "test_reference_graph_and_actual_c08_basic_generator_erase"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorEraseProof",
+      "rule": "Source-backed BasicGenerator.erase(int, int, int) state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_brush_state": {
+      "status": "active",
+      "source_slice": "N2689",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.brush(Seq<Tile>, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_basic_generator_brush_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_brush_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_brush_input.height"
+        },
+        {
+          "name": "path",
+          "type": "Array",
+          "schema": "source_basic_generator_brush_input.path"
+        },
+        {
+          "name": "rad",
+          "type": "int",
+          "schema": "source_basic_generator_brush_input.rad"
+        },
+        {
+          "name": "air_block",
+          "type": "String",
+          "schema": "source_basic_generator_brush_input.air_block"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tiles"
+      ],
+      "tests": [
+        "test_c08_basic_generator_brush_registration",
+        "test_all_c08_basic_generator_brush_input_evidence_is_exact",
+        "test_basic_generator_brush_state",
+        "test_reference_graph_and_actual_c08_basic_generator_brush"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorBrushProof",
+      "rule": "Source-backed BasicGenerator.brush(Seq<Tile>, int) state from BasicGenerator.java."
     }
   },
   "policy": {

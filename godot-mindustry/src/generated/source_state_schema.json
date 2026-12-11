@@ -304353,6 +304353,534 @@
       },
       "runtime_proof": "/root/C08StatusEffectInitProof",
       "rule": "Source-backed StatusEffect.init() state."
+    },
+    "source_basic_generator_near_wall_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_near_wall_state",
+      "source_slice": "N2689",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            Tile other = tiles.get(x + p.x, y + p.y);",
+          "rule": "Frame tiles dict \"x,y\" -> block token; a missing key models tiles.get returning null out of bounds (BasicGenerator.java:345).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_wall_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public boolean nearWall(int x, int y){",
+          "rule": "Center tile x (BasicGenerator.java:343).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_wall_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public boolean nearWall(int x, int y){",
+          "rule": "Center tile y (BasicGenerator.java:343).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_wall_state"
+          ]
+        },
+        "air_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(other != null && other.block() != Blocks.air){",
+          "rule": "Token standing for Blocks.air (BasicGenerator.java:346); any other token is a wall.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_wall_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorNearWallProof",
+      "rule": "Source-backed BasicGenerator.nearWall(int, int) state from BasicGenerator.java."
+    },
+    "source_basic_generator_near_wall_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_near_wall_state",
+      "source_slice": "N2689",
+      "keys": {
+        "near_wall": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                return true;",
+          "rule": "True iff any of the 8 d8 neighbours exists and its block is not air (BasicGenerator.java:344-350); the center tile itself is never checked.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_wall_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorNearWallProof",
+      "rule": "Source-backed BasicGenerator.nearWall(int, int) state from BasicGenerator.java."
+    },
+    "source_basic_generator_near_air_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_near_air_state",
+      "source_slice": "N2689",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            Tile other = tiles.get(x + p.x, y + p.y);",
+          "rule": "Frame tiles dict \"x,y\" -> block token; a missing key models tiles.get returning null out of bounds (BasicGenerator.java:355).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_air_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public boolean nearAir(int x, int y){",
+          "rule": "Center tile x (BasicGenerator.java:353).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_air_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public boolean nearAir(int x, int y){",
+          "rule": "Center tile y (BasicGenerator.java:353).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_air_state"
+          ]
+        },
+        "air_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(other != null && other.block() == Blocks.air){",
+          "rule": "Token standing for Blocks.air (BasicGenerator.java:356).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_air_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorNearAirProof",
+      "rule": "Source-backed BasicGenerator.nearAir(int, int) state from BasicGenerator.java."
+    },
+    "source_basic_generator_near_air_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_near_air_state",
+      "source_slice": "N2689",
+      "keys": {
+        "near_air": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                return true;",
+          "rule": "True iff any of the 4 d4 cardinal neighbours exists and its block is air (BasicGenerator.java:354-360); diagonals and the center never count.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_air_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorNearAirProof",
+      "rule": "Source-backed BasicGenerator.nearAir(int, int) state from BasicGenerator.java."
+    },
+    "source_basic_generator_near_block_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_near_block_state",
+      "source_slice": "N2689",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    Tile other = tiles.getn(wx, wy);",
+          "rule": "Frame tiles dict \"x,y\" -> block token for the in-bounds grid (BasicGenerator.java tiles field).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_block_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(Structs.inBounds(wx, wy, width, height) && Mathf.within(x, y, rad)){",
+          "rule": "Grid width for Structs.inBounds (BasicGenerator.java width field).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_block_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(Structs.inBounds(wx, wy, width, height) && Mathf.within(x, y, rad)){",
+          "rule": "Grid height for Structs.inBounds (BasicGenerator.java height field).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_block_state"
+          ]
+        },
+        "cx": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public boolean near(int cx, int cy, int rad, Block block){",
+          "rule": "Center x (BasicGenerator.java:377).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_block_state"
+          ]
+        },
+        "cy": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public boolean near(int cx, int cy, int rad, Block block){",
+          "rule": "Center y (BasicGenerator.java:377).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_block_state"
+          ]
+        },
+        "rad": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public boolean near(int cx, int cy, int rad, Block block){",
+          "rule": "Radius; Mathf.within is STRICT dist2 < rad*rad (arc Mathf.within), so rad 0 matches nothing and rad 1 only the center.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_block_state"
+          ]
+        },
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    if(other.block() == block){",
+          "rule": "Block token compared by identity in Java (BasicGenerator.java:382); frame compares token equality.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorNearBlockProof",
+      "rule": "Source-backed BasicGenerator.near(int, int, int, Block) state from BasicGenerator.java."
+    },
+    "source_basic_generator_near_block_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_near_block_state",
+      "source_slice": "N2689",
+      "keys": {
+        "near_block": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                        return true;",
+          "rule": "True iff an in-bounds tile with x*x+y*y < rad*rad holds the block token (BasicGenerator.java:378-389).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_near_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorNearBlockProof",
+      "rule": "Source-backed BasicGenerator.near(int, int, int, Block) state from BasicGenerator.java."
+    },
+    "source_basic_generator_remove_wall_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_remove_wall_state",
+      "source_slice": "N2689",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    Tile other = tiles.getn(wx, wy);",
+          "rule": "Frame tiles dict \"x,y\" -> block token for the in-bounds grid (BasicGenerator.java tiles field).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_remove_wall_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(Structs.inBounds(wx, wy, width, height) && Mathf.within(x, y, rad)){",
+          "rule": "Grid width for Structs.inBounds (BasicGenerator.java width field).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_remove_wall_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(Structs.inBounds(wx, wy, width, height) && Mathf.within(x, y, rad)){",
+          "rule": "Grid height for Structs.inBounds (BasicGenerator.java height field).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_remove_wall_state"
+          ]
+        },
+        "cx": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void removeWall(int cx, int cy, int rad, Boolf<Block> pred){",
+          "rule": "Center x (BasicGenerator.java:363).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_remove_wall_state"
+          ]
+        },
+        "cy": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void removeWall(int cx, int cy, int rad, Boolf<Block> pred){",
+          "rule": "Center y (BasicGenerator.java:363).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_remove_wall_state"
+          ]
+        },
+        "rad": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void removeWall(int cx, int cy, int rad, Boolf<Block> pred){",
+          "rule": "Radius; Mathf.within is STRICT dist2 < rad*rad, so rad 0 removes nothing.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_remove_wall_state"
+          ]
+        },
+        "pred_blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    if(pred.get(other.block())){",
+          "rule": "Block-token set standing for the Boolf<Block> predicate (BasicGenerator.java:367): a tile is cleared iff its token is in this set.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_remove_wall_state"
+          ]
+        },
+        "air_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                        other.setBlock(Blocks.air);",
+          "rule": "Token standing for Blocks.air written by setBlock (BasicGenerator.java:368).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_remove_wall_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorRemoveWallProof",
+      "rule": "Source-backed BasicGenerator.removeWall(int, int, int, Boolf<Block>) state from BasicGenerator.java."
+    },
+    "source_basic_generator_remove_wall_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_remove_wall_state",
+      "source_slice": "N2689",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                        other.setBlock(Blocks.air);",
+          "rule": "New tiles dict with predicate-matching in-bounds tiles inside strict radius set to the air token (BasicGenerator.java:364-370); input dict is not mutated.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_remove_wall_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorRemoveWallProof",
+      "rule": "Source-backed BasicGenerator.removeWall(int, int, int, Boolf<Block>) state from BasicGenerator.java."
+    },
+    "source_basic_generator_erase_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_erase_state",
+      "source_slice": "N2689",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    Tile other = tiles.getn(wx, wy);",
+          "rule": "Frame tiles dict \"x,y\" -> block token for the in-bounds grid (BasicGenerator.java tiles field).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_erase_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(Structs.inBounds(wx, wy, width, height) && Mathf.within(x, y, rad)){",
+          "rule": "Grid width for Structs.inBounds (BasicGenerator.java width field).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_erase_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(Structs.inBounds(wx, wy, width, height) && Mathf.within(x, y, rad)){",
+          "rule": "Grid height for Structs.inBounds (BasicGenerator.java height field).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_erase_state"
+          ]
+        },
+        "cx": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void erase(int cx, int cy, int rad){",
+          "rule": "Center x (BasicGenerator.java:435).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_erase_state"
+          ]
+        },
+        "cy": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void erase(int cx, int cy, int rad){",
+          "rule": "Center y (BasicGenerator.java:435).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_erase_state"
+          ]
+        },
+        "rad": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void erase(int cx, int cy, int rad){",
+          "rule": "Radius; Mathf.within is STRICT dist2 < rad*rad, so rad 0 erases nothing and rad 1 only the center.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_erase_state"
+          ]
+        },
+        "air_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    other.setBlock(Blocks.air);",
+          "rule": "Token standing for Blocks.air written by setBlock (BasicGenerator.java:440).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_erase_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorEraseProof",
+      "rule": "Source-backed BasicGenerator.erase(int, int, int) state from BasicGenerator.java."
+    },
+    "source_basic_generator_erase_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_erase_state",
+      "source_slice": "N2689",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    other.setBlock(Blocks.air);",
+          "rule": "New tiles dict with every in-bounds tile inside strict radius set to the air token (BasicGenerator.java:436-441); input dict is not mutated.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_erase_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorEraseProof",
+      "rule": "Source-backed BasicGenerator.erase(int, int, int) state from BasicGenerator.java."
+    },
+    "source_basic_generator_brush_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_brush_state",
+      "source_slice": "N2689",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    Tile other = tiles.getn(wx, wy);",
+          "rule": "Frame tiles dict \"x,y\" -> block token for the in-bounds grid (BasicGenerator.java tiles field).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_brush_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(Structs.inBounds(wx, wy, width, height) && Mathf.within(x, y, rad)){",
+          "rule": "Grid width for Structs.inBounds (BasicGenerator.java width field).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_brush_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(Structs.inBounds(wx, wy, width, height) && Mathf.within(x, y, rad)){",
+          "rule": "Grid height for Structs.inBounds (BasicGenerator.java height field).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_brush_state"
+          ]
+        },
+        "path": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        path.each(tile -> erase(tile.x, tile.y, rad));",
+          "rule": "Path tiles as [x, y] int pairs in Seq order (BasicGenerator.java:432); erase runs once per entry, duplicates included.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_brush_state"
+          ]
+        },
+        "rad": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void brush(Seq<Tile> path, int rad){",
+          "rule": "Radius passed to erase for every path tile (BasicGenerator.java:431); strict dist2 < rad*rad.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_brush_state"
+          ]
+        },
+        "air_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        path.each(tile -> erase(tile.x, tile.y, rad));",
+          "rule": "Token standing for Blocks.air that erase writes (BasicGenerator.java:440 via erase).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_brush_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorBrushProof",
+      "rule": "Source-backed BasicGenerator.brush(Seq<Tile>, int) state from BasicGenerator.java."
+    },
+    "source_basic_generator_brush_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_brush_state",
+      "source_slice": "N2689",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        path.each(tile -> erase(tile.x, tile.y, rad));",
+          "rule": "New tiles dict after threading the same-slice erase over every path entry in order (BasicGenerator.java:432); input dict is not mutated.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_brush_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorBrushProof",
+      "rule": "Source-backed BasicGenerator.brush(Seq<Tile>, int) state from BasicGenerator.java."
     }
   },
   "version": 1

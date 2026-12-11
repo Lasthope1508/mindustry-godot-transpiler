@@ -243,3 +243,81 @@ static func source_tantros_planet_generator_get_height_state() -> Dictionary:
 # Tantros getHeight in Java order.
 static func source_tantros_planet_generator_get_size_scl_state() -> Dictionary:
 	return {"size_scl": 2000.0}
+
+# BasicGenerator.nearWall(int, int) (N2689, BasicGenerator.java:343-351):
+# d8 neighbours only, center never checked; a missing
+# frame key models tiles.get returning null and is
+# skipped. Frame tiles dict keyed "x,y" to block token.
+static func source_basic_generator_near_wall_state(tiles: Dictionary, x: int, y: int, air_block: String) -> Dictionary:
+	for p in [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]]:
+		var key := str(x + p[0]) + "," + str(y + p[1])
+		if tiles.has(key) and tiles[key] != air_block:
+			return {"near_wall": true}
+	return {"near_wall": false}
+
+# BasicGenerator.nearAir(int, int) (N2689, BasicGenerator.java:353-361):
+# d4 cardinal neighbours only; diagonals, the center,
+# and missing (null) neighbours never count as air.
+static func source_basic_generator_near_air_state(tiles: Dictionary, x: int, y: int, air_block: String) -> Dictionary:
+	for p in [[1, 0], [0, 1], [-1, 0], [0, -1]]:
+		var key := str(x + p[0]) + "," + str(y + p[1])
+		if tiles.has(key) and tiles[key] == air_block:
+			return {"near_air": true}
+	return {"near_air": false}
+
+# BasicGenerator.removeWall(int, int, int, Boolf) (N2689,
+# BasicGenerator.java:363-371): predicate as block-token
+# set. Mathf.within is STRICT dist2 < rad*rad, so the
+# axis tile at distance exactly rad survives and rad 0
+# removes nothing. Returns a new dict; input unmutated.
+static func source_basic_generator_remove_wall_state(tiles: Dictionary, width: int, height: int, cx: int, cy: int, rad: int, pred_blocks: Array, air_block: String) -> Dictionary:
+	var out: Dictionary = tiles.duplicate()
+	for x in range(-rad, rad + 1) if rad >= 0 else []:
+		for y in range(-rad, rad + 1):
+			var wx: int = cx + x
+			var wy: int = cy + y
+			if wx >= 0 and wy >= 0 and wx < width and wy < height and x * x + y * y < rad * rad:
+				var key := str(wx) + "," + str(wy)
+				if out.has(key) and pred_blocks.has(out[key]):
+					out[key] = air_block
+	return {"tiles": out}
+
+# BasicGenerator.near(int, int, int, Block) (N2689,
+# BasicGenerator.java:377-390): strict radius as in
+# removeWall -- rad 1 matches only the center, rad 0
+# and negative rad match nothing.
+static func source_basic_generator_near_block_state(tiles: Dictionary, width: int, height: int, cx: int, cy: int, rad: int, block: String) -> Dictionary:
+	for x in range(-rad, rad + 1) if rad >= 0 else []:
+		for y in range(-rad, rad + 1):
+			var wx: int = cx + x
+			var wy: int = cy + y
+			if wx >= 0 and wy >= 0 and wx < width and wy < height and x * x + y * y < rad * rad:
+				var key := str(wx) + "," + str(wy)
+				if tiles.has(key) and tiles[key] == block:
+					return {"near_block": true}
+	return {"near_block": false}
+
+# BasicGenerator.brush(Seq, int) (N2689, BasicGenerator.java:431-433):
+# threads the same-slice erase over every path entry in
+# order, duplicates included; empty path is a no-op.
+static func source_basic_generator_brush_state(tiles: Dictionary, width: int, height: int, path: Array, rad: int, air_block: String) -> Dictionary:
+	var out: Dictionary = tiles.duplicate()
+	for entry in path:
+		out = source_basic_generator_erase_state(out, width, height, entry[0], entry[1], rad, air_block)["tiles"]
+	return {"tiles": out}
+
+# BasicGenerator.erase(int, int, int) (N2689,
+# BasicGenerator.java:435-442): every in-bounds tile
+# inside the strict radius becomes air. Returns a new
+# dict; input unmutated, no keys added out of bounds.
+static func source_basic_generator_erase_state(tiles: Dictionary, width: int, height: int, cx: int, cy: int, rad: int, air_block: String) -> Dictionary:
+	var out: Dictionary = tiles.duplicate()
+	for x in range(-rad, rad + 1) if rad >= 0 else []:
+		for y in range(-rad, rad + 1):
+			var wx: int = cx + x
+			var wy: int = cy + y
+			if wx >= 0 and wy >= 0 and wx < width and wy < height and x * x + y * y < rad * rad:
+				var key := str(wx) + "," + str(wy)
+				if out.has(key):
+					out[key] = air_block
+	return {"tiles": out}
