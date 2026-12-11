@@ -251,6 +251,19 @@ static func source_clear_filter_options_state(target_name: String, replacement_n
 		{"kind": "block", "name": "ignore", "value": ignore_name, "filter": "anyOptional"},
 	]}
 
+# CoreSpawnFilter.options() (N2671, CoreSpawnFilter.java:15-19):
+#     public FilterOption[] options(){
+#         //disabled until necessary
+#         return new FilterOption[]{};
+#     }
+# The amount SliderOption is commented out in Java, so this
+# is a pure empty-array constant -- no UI callback frame.
+# GD returns a fresh empty Array each call (Java allocates
+# a new array per call). Options family in alphabetical
+# filter order, between ClearFilter and DistortFilter.
+static func source_core_spawn_filter_options_state() -> Dictionary:
+	return {"options": []}
+
 # DistortFilter.options() (N2642, DistortFilter.java:11-16):
 #     public FilterOption[] options(){
 #         return new SliderOption[]{

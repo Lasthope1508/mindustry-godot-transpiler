@@ -80,6 +80,17 @@ static func source_mods_get_config_state(config_folder_path: String) -> Dictiona
 static func source_mods_get_mod_string_state(found_name: Variant) -> Dictionary:
 	return {"mod": found_name}
 
+# Mods.getMod(Class) (N2684, Mods.java):
+#     public @Nullable LoadedMod getMod(Class<? extends Mod> type){
+#         return mods.find(m -> m.main != null && m.main.getClass() == type);
+# Frame: mods is the loaded-mod list as descriptor Dictionaries (name plus main_class, null when main is null); mod_type is the queried subclass descriptor. GD applies the Seq.find predicate itself: main non-null and class identity equal, first match wins.
+static func source_mods_get_mod_by_class_state(mods: Array, mod_type: Variant) -> Dictionary:
+	for entry in mods:
+		var main_class: Variant = entry.get("main_class")
+		if main_class != null and main_class == mod_type:
+			return {"mod": entry.get("name")}
+	return {"mod": null}
+
 # Mods.getPage(Fi) (N2651, Mods.java:434-441):
 #     private PageType getPage(Fi file){
 #         String path = file.path();
@@ -138,6 +149,44 @@ static func source_mods_skip_mod_loading_state(failed_to_launch: bool, modcrashd
 	return {"skip_mod_loading": failed_to_launch and modcrashdisable}
 
 
+# Mods.orderedMods() (N2679, Mods.java:598-608):
+#     public Seq<LoadedMod> orderedMods(){
+#         if(lastOrderedMods == null){
+#             Seq<LoadedMod> enabled = mods.select(LoadedMod::enabled);
+#             var mapping = enabled.asMap(m -> m.meta.internalName);
+#             lastOrderedMods = resolveDependencies(enabled.map(m -> m.meta)).orderedKeys().map(mapping::get);
+#         }
+#         return lastOrderedMods;
+#     }
+# Frame: the lastOrderedMods cache (Array of mod
+# names, or null when dirty), the mod list entries
+# {name, internal_name, enabled, dependencies,
+# soft_dependencies}, plus the keys/settings frame
+# passed through to the already-ported N2665
+# resolveDependencies function, called directly.
+# The cache test is null, not emptiness: a cached
+# empty Array is a hit. orderedKeys includes invalid
+# entries, so a mod with a missing dependency still
+# appears; a key absent from the mapping maps to
+# null, like Java mapping::get. Between
+# skipModLoading (497) and locateMod (610) in Java
+# order.
+static func source_mods_ordered_mods_state(last_ordered_mods: Variant, mods: Array, keys: Array, settings_enabled: Dictionary) -> Dictionary:
+	if last_ordered_mods != null:
+		return {"ordered_mods": last_ordered_mods, "last_ordered_mods": last_ordered_mods}
+	var enabled: Array = []
+	var mapping: Dictionary = {}
+	for entry in mods:
+		if entry.get("enabled", false):
+			enabled.append(entry)
+			mapping[entry.get("internal_name", "")] = entry.get("name")
+	var resolved: Dictionary = source_mods_resolve_dependencies_state(enabled, keys, settings_enabled).get("result", {})
+	var ordered: Array = []
+	for key in resolved:
+		ordered.append(mapping.get(key))
+	return {"ordered_mods": ordered, "last_ordered_mods": ordered}
+
+
 # Mods.locateMod(String) — Mods.java:610-612:
 #     public LoadedMod locateMod(String name){
 #         return mods.find(mod -> mod.enabled() && mod.name.equals(name));
@@ -163,6 +212,24 @@ static func source_mods_locate_mod_state(found_name: Variant) -> Dictionary:
 static func source_mods_has_content_errors_state(any_mod_has_errors: bool, scripts_present: bool, scripts_errored: bool) -> Dictionary:
 	return {"has_content_errors": any_mod_has_errors or (scripts_present and scripts_errored)}
 
+
+# Mods.addParseListener(ParseListener) (N2684, Mods.java):
+#     public void addParseListener(ParseListener hook){
+#         parser.listeners.add(hook);
+# Frame: listeners is the ContentParser listener sequence as descriptors; hook is the listener descriptor. GD duplicates and appends; the listener is only registered, never invoked.
+static func source_mods_add_parse_listener_state(listeners: Array, hook: Variant) -> Dictionary:
+	var updated: Array = listeners.duplicate()
+	updated.append(hook)
+	return {"listeners": updated}
+
+# ModClassLoader.addChild(ClassLoader) (N2684, ModClassLoader.java):
+#     public void addChild(ClassLoader child){
+#         children.add(child);
+# Frame: children is the child loader sequence as descriptors; child is the loader descriptor. GD duplicates and appends; no class loading is modeled.
+static func source_mod_class_loader_add_child_state(children: Array, child: Variant) -> Dictionary:
+	var updated: Array = children.duplicate()
+	updated.append(child)
+	return {"children": updated}
 
 # Mods.getModStrings() — Mods.java:990-991:
 #     public Seq<String> getModStrings(){
@@ -896,3 +963,28 @@ static func source_loaded_mod_to_string_state(file_path: String, root_path: Stri
 # Second of the two Mods toStrings, after LoadedMod in Java order.
 static func source_mod_meta_to_string_state(name, min_game_version, display_name, author, description, subtitle, version, main, repo, dependencies_text: String, soft_dependencies_text: String, hidden: bool, java: bool, texturescale_text: String, pregenerated: bool) -> Dictionary:
 	return {"to_string": "ModMeta{name='" + ("null" if name == null else str(name)) + "', minGameVersion='" + ("null" if min_game_version == null else str(min_game_version)) + "', displayName='" + ("null" if display_name == null else str(display_name)) + "', author='" + ("null" if author == null else str(author)) + "', description='" + ("null" if description == null else str(description)) + "', subtitle='" + ("null" if subtitle == null else str(subtitle)) + "', version='" + ("null" if version == null else str(version)) + "', main='" + ("null" if main == null else str(main)) + "', repo='" + ("null" if repo == null else str(repo)) + "', dependencies=" + dependencies_text + ", softDependencies=" + soft_dependencies_text + ", hidden=" + str(hidden).to_lower() + ", java=" + str(java).to_lower() + ", texturescale=" + texturescale_text + ", pregenerated=" + str(pregenerated).to_lower() + "}"}
+
+# Mods.LoadRun.compareTo(LoadRun) (N2671, Mods.java:908-912):
+#     public int compareTo(LoadRun l){
+#         int mod = this.mod.name.compareTo(l.mod.name);
+#         if(mod != 0) return mod;
+#         return this.file.name().compareTo(l.file.name());
+#     }
+# Inner class LoadRun (Mods.java:896). Frame: the four name
+# strings precomputed. GD implements Java String.compareTo
+# exactly via the helper below -- GD String comparison
+# operators do not return the Java int. Appended at the end
+# of the Mods family in this file.
+static func _java_string_compare_to(a: String, b: String) -> int:
+	var limit: int = mini(a.length(), b.length())
+	for i in limit:
+		var diff: int = a.unicode_at(i) - b.unicode_at(i)
+		if diff != 0:
+			return diff
+	return a.length() - b.length()
+
+static func source_mods_load_run_compare_to_state(mod_name: String, file_name: String, other_mod_name: String, other_file_name: String) -> Dictionary:
+	var mod: int = _java_string_compare_to(mod_name, other_mod_name)
+	if mod != 0:
+		return {"compare_to": mod}
+	return {"compare_to": _java_string_compare_to(file_name, other_file_name)}

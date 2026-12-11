@@ -200,6 +200,33 @@ static func source_net_server_assign_team_iterable_state(assigned_team: int) -> 
 static func source_net_server_invalid_state(f: float) -> Dictionary:
 	return {"invalid": is_inf(f) or is_nan(f)}
 
+# NetServer.isWaitingForPlayers() (N2679,
+# NetServer.java:983-994):
+#     public boolean isWaitingForPlayers(){
+#         if(state.rules.pvp && !state.gameOver){
+#             int used = 0;
+#             for(TeamData t : state.teams.getActive()){
+#                 if(Groups.player.count(p -> p.team() == t.team) > 0){
+#                     used++;
+#                 }
+#             }
+#             return used < 2;
+#         }
+#         return false;
+#     }
+# Frame: the pvp and gameOver bools plus the player
+# count per active team precomputed; GD counts the
+# teams with at least one player itself. Between
+# invalid (667) and fixName (1145) in Java order.
+static func source_net_server_is_waiting_for_players_state(pvp: bool, game_over: bool, active_team_player_counts: Array) -> Dictionary:
+	if pvp and not game_over:
+		var used := 0
+		for count in active_team_player_counts:
+			if count > 0:
+				used += 1
+		return {"is_waiting_for_players": used < 2}
+	return {"is_waiting_for_players": false}
+
 # arc Color.valueOf(String) alpha, modelled for checkColor
 # (Color.java:114-132): a leading '#' shifts the offset by 1;
 # fewer than 6 hex digits after the offset throws
@@ -477,6 +504,51 @@ static func source_net_get_packet_id_state(packet_class_name: String, packet_to_
 # the packet-dict frame for that type.
 static func source_net_new_packet_state(packet_id: int, packet_types: Array) -> Dictionary:
 	return {"packet": {"type": packet_types[packet_id & 0xff]}}
+
+# Net.setClientConnected() (N2684, Net.java):
+#     public void setClientConnected(){
+#         active = true;
+#         server = false;
+# Frame: Zero-param field setter: both fields are overwritten unconditionally, so the frame carries nothing and GD returns the fixed post-call state.
+static func source_net_set_client_connected_state() -> Dictionary:
+	return {"active": true, "server": false}
+
+# Net.getConnections() (N2671, Net.java:239-241):
+#     public Iterable<NetConnection> getConnections(){
+#         return (Iterable<NetConnection>)provider.getConnections();
+#     }
+# One-line provider delegate. Frame: the provider connection
+# list precomputed as an Array of connection ids; GD returns
+# it as-is. The unchecked cast has no GD counterpart.
+# Between newPacket and getConnectFilter (375) here, before
+# active (390) in Java order.
+static func source_net_get_connections_state(connections: Array) -> Dictionary:
+	return {"connections": connections}
+
+# Net.getCurrentStream() (N2684, Net.java):
+#     public @Nullable StreamBuilder getCurrentStream(){
+#         return currentStream;
+# Frame: current_stream is the precomputed field descriptor; GD returns it as-is, preserving identity for Dictionary descriptors.
+static func source_net_get_current_stream_state(current_stream: Variant) -> Dictionary:
+	return {"current_stream": current_stream}
+
+# Net.setConnectFilter(ServerConnectFilter) (N2684, Net.java):
+#     public void setConnectFilter(@Nullable ServerConnectFilter filter){
+#         provider.setConnectFilter(filter);
+# Frame: One-line provider delegate: connect_filter is the filter descriptor; GD models the provider state as the returned descriptor. The filter is only registered, never invoked.
+static func source_net_set_connect_filter_state(connect_filter: Variant) -> Dictionary:
+	return {"connect_filter": connect_filter}
+
+# Net.getConnectFilter() (N2671, Net.java:375-377):
+#     public @Nullable ServerConnectFilter getConnectFilter(){
+#         return provider.getConnectFilter();
+#     }
+# One-line provider delegate. Frame: the provider filter
+# descriptor precomputed, null when unset; GD returns it
+# as-is. Between getConnections (239) and active (390) in
+# Java order.
+static func source_net_get_connect_filter_state(connect_filter: Variant) -> Dictionary:
+	return {"connect_filter": connect_filter}
 
 # Net.active() (Net.java:390-391):
 #     public boolean active(){

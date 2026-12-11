@@ -157,6 +157,46 @@ static func source_data_asset_type_create_state(asset_kind: String) -> Dictionar
 static func source_data_asset_type_localized_state(type_name: String, localized: String) -> Dictionary:
 	return {"localized": localized}
 
+# DataAsset.setHash(byte[]) (N2679,
+# DataAsset.java:31-35):
+#     public void setHash(byte[] value){
+#         if(value.length != 32) throw new IllegalArgumentException(...);
+#         byteHash = value;
+#         stringHash = DataAssetCache.encodeHash(value);
+#     }
+# Frame: the byte array as an Array of ints. GD
+# validates the length itself -- before assigning,
+# so a wrong length leaves both fields null in the
+# error envelope (the N2654 precedent) with the
+# exact Java message -- and calls the already-ported
+# N2664 encodeHash function directly. byteHash is
+# assigned by reference, so the input Array is
+# returned as-is. Before setPath (37) in Java order.
+static func source_data_asset_set_hash_state(value: Array) -> Dictionary:
+	if value.size() != 32:
+		return {"byte_hash": null, "string_hash": null, "error": "hash must be 32 bytes long: " + str(value.size())}
+	return {"byte_hash": value, "string_hash": source_data_asset_cache_encode_hash_state(value).get("hash")}
+
+# DataAsset.setPath(String) (N2679,
+# DataAsset.java:37-40): path is normalized to
+# forward slashes, but name comes from arc
+# Strings.getFileNameWithoutExtension applied to
+# the ORIGINAL argument (Strings.java:64-73:
+# getFileName splits only on the last forward
+# slash, then the last-dot extension is stripped)
+# -- so a backslash path keeps its backslashes in
+# name. GD implements that arc logic itself.
+# Between setHash (31) and getFullPath (44) in
+# Java order.
+static func source_data_asset_set_path_state(path: String) -> Dictionary:
+	var file_name := path
+	var slash_index := path.rfind("/")
+	if slash_index >= 0:
+		file_name = path.substr(slash_index + 1)
+	var dot_index := file_name.rfind(".")
+	var asset_name := file_name if dot_index == -1 else file_name.substr(0, dot_index)
+	return {"path": path.replace("\\", "/"), "name": asset_name}
+
 # DataAsset.getFullPath() (DataAsset.java:44-46):
 #     public String getFullPath(){
 #         return getType().folder + "/" + path;
@@ -193,6 +233,38 @@ static func source_data_asset_is_always_embedded_state(type_embedded: bool) -> D
 # (DataAsset.java:118) in Java order.
 static func source_data_asset_is_cached_state(override_cache_file_present: bool, string_hash_present: bool, asset_cache_has_hash: bool) -> Dictionary:
 	return {"is_cached": override_cache_file_present or (string_hash_present and asset_cache_has_hash)}
+
+# DataAsset.getCacheFileNoNull() (N2671, DataAsset.java:61-65):
+#     public Fi getCacheFileNoNull(){
+#         Fi file = getCacheFile();
+#         if(file == null) throw new RuntimeException(...);
+#         return file;
+#     }
+# Frame: override descriptor + string hash + the precomputed
+# hashToFile map + path. GD calls this slice own getCacheFile
+# below; the Java throw is the error envelope (the N2654
+# precedent) -- success carries only cache_file, failure
+# carries cache_file null plus the exact Java message.
+# Between isCached (57) and getCacheFile (67) in Java order.
+static func source_data_asset_get_cache_file_no_null_state(override_cache_file: Variant, string_hash: Variant, file_by_hash: Dictionary, path: String) -> Dictionary:
+	var file: Variant = source_data_asset_get_cache_file_state(override_cache_file, string_hash, file_by_hash).get("cache_file")
+	if file == null:
+		return {"cache_file": null, "error": "Cache file for asset " + path + " not found!"}
+	return {"cache_file": file}
+
+# DataAsset.getCacheFile() (N2671, DataAsset.java:67-69):
+#     public @Nullable Fi getCacheFile(){
+#         return overrideCacheFile != null ? overrideCacheFile : Vars.assetCache.get(stringHash);
+#     }
+# Frame: override descriptor + string hash + the precomputed
+# hashToFile map. The cache lookup calls the already-ported
+# N2651 get(String) function (call-share), which carries the
+# DataAssetCache.get(String) null-hash guard. Between
+# getCacheFileNoNull (61) and toString (118) in Java order.
+static func source_data_asset_get_cache_file_state(override_cache_file: Variant, string_hash: Variant, file_by_hash: Dictionary) -> Dictionary:
+	if override_cache_file != null:
+		return {"cache_file": override_cache_file}
+	return {"cache_file": source_data_asset_cache_get_state(string_hash, file_by_hash).get("file")}
 
 # DataAsset.toString() (DataAsset.java:118-120):
 #     @Override
@@ -299,6 +371,15 @@ static func source_content_asset_get_full_path_state(type_folder: String, folder
 # different method and is NOT this slice.
 static func source_patch_asset_to_string_state(is_object: bool, patch: String, pretty: String) -> Dictionary:
 	return {"to_string": pretty if is_object else patch}
+
+# DataAssetCache.addOverride(String, Fi) (N2684, DataAssetCache.java):
+#     public synchronized void addOverride(String hash, Fi source){
+#         hashToFile.put(hash, source);
+# Frame: hash_to_file is the precomputed ObjectMap as a Dictionary; hash and source are the arguments. GD duplicates and puts; the synchronized qualifier has no GD equivalent and is not modeled.
+static func source_data_asset_cache_add_override_state(hash_to_file: Dictionary, hash: String, source: Variant) -> Dictionary:
+	var updated: Dictionary = hash_to_file.duplicate()
+	updated[hash] = source
+	return {"hash_to_file": updated}
 
 # DataAssetCache.get(String) (N2651, DataAssetCache.java:42-45):
 #     public synchronized @Nullable Fi get(String shaHash){

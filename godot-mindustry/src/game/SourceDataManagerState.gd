@@ -1,6 +1,20 @@
 extends RefCounted
 class_name SourceDataManagerState
 
+const source_data_asset_state := preload("res://src/game/SourceDataAssetState.gd")
+
+# DataManager.getMissingAssets() (N2684, DataManager.java):
+#     public Seq<DataAsset> getMissingAssets(){
+#         return orderedExternalAssets.select(d -> !d.isCached());
+# Frame: ordered_external_assets carries each asset name plus the three isCached predicate inputs; GD calls the already-ported N2651 DataAsset.isCached function per asset and selects the uncached names in order.
+static func source_data_manager_get_missing_assets_state(ordered_external_assets: Array) -> Dictionary:
+	var missing: Array = []
+	for asset in ordered_external_assets:
+		var cached: Dictionary = source_data_asset_state.source_data_asset_is_cached_state(asset.get("override_cache_file_present", false), asset.get("string_hash_present", false), asset.get("asset_cache_has_hash", false))
+		if not cached.get("is_cached", false):
+			missing.append(asset.get("name"))
+	return {"missing_assets": missing}
+
 # DataManager asset queries (N2614, batch
 # C8-27 SLOT-A4 -- Tier A; N2619, batch
 # C8-28 SLOT-A4 -- Tier A). The file holds the
@@ -88,6 +102,19 @@ static func source_data_manager_is_patched_state(patched: bool) -> Dictionary:
 # getContent below.
 static func source_data_manager_get_assets_state(type_assets: Array) -> Dictionary:
 	return {"assets": type_assets}
+
+# DataManager.clearGeneratedImages() (N2684, DataManager.java):
+#     public void clearGeneratedImages(){
+#         getImages().removeAll(ImageAsset::isGenerated);
+# Frame: type_assets is the image asset list as name/path descriptors; GD delegates to the already-ported getImages and calls the already-ported N2631 ImageAsset.isGenerated per image, keeping the non-generated names.
+static func source_data_manager_clear_generated_images_state(type_assets: Array) -> Dictionary:
+	var images: Array = source_data_manager_get_images_state(type_assets).get("assets", [])
+	var kept: Array = []
+	for image in images:
+		var generated: Dictionary = source_data_asset_state.source_image_asset_is_generated_state(image.get("path", ""))
+		if not generated.get("is_generated", false):
+			kept.append(image.get("name"))
+	return {"images": kept}
 
 # DataManager.getImages() (DataManager.java:285-287):
 #     public Seq<ImageAsset> getImages(){

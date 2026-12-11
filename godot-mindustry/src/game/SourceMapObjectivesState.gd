@@ -93,6 +93,75 @@ static func source_map_objectives_map_objective_qualified_state(completed: bool,
 	return {"qualified": not completed and dependency_finished}
 
 
+# MapObjective builders (N2680, batch C8-40, C8-32
+# SLOT-B10 -- Tier B). Six builder methods of
+# mindustry.game.MapObjectives.MapObjective
+# (MapObjectives.java:238-272), inserted in Java
+# order between qualified() and text(). Each
+# returns this in Java for chaining; GD returns
+# the receiver descriptor as objective.
+
+# MapObjectives.MapObjective.child(MapObjective) (MapObjectives.java:238-242):
+#     public MapObjective child(MapObjective child){
+#         child.parents.add(this);
+#         children.add(child);
+#         return this;
+# Frame: Descriptor Arrays are duplicated before appending; inputs never mutate.
+static func source_map_objectives_map_objective_child_state(child_parents: Array, children: Array, self_descriptor: Variant, child_descriptor: Variant) -> Dictionary:
+	var new_child_parents: Array = child_parents.duplicate()
+	new_child_parents.append(self_descriptor)
+	var new_children: Array = children.duplicate()
+	new_children.append(child_descriptor)
+	return {"child_parents": new_child_parents, "children": new_children, "objective": self_descriptor}
+
+
+# MapObjectives.MapObjective.parent(MapObjective) (MapObjectives.java:245-248):
+#     public MapObjective parent(MapObjective parent){
+#         parents.add(parent);
+#         return this;
+# Frame: One-direction link only; the parents Array is duplicated before appending.
+static func source_map_objectives_map_objective_parent_state(parents: Array, parent_descriptor: Variant, self_descriptor: Variant) -> Dictionary:
+	var new_parents: Array = parents.duplicate()
+	new_parents.append(parent_descriptor)
+	return {"parents": new_parents, "objective": self_descriptor}
+
+
+# MapObjectives.MapObjective.details(String) (MapObjectives.java:251-254):
+#     public MapObjective details(String details){
+#         this.details = details;
+#         return this;
+# Frame: The builder (arity 1); the details field is nullable, null is assignable.
+static func source_map_objectives_map_objective_details_builder_state(details_text: Variant, self_descriptor: Variant) -> Dictionary:
+	return {"details": details_text, "objective": self_descriptor}
+
+
+# MapObjectives.MapObjective.flagsAdded(String...) (MapObjectives.java:257-260):
+#     public MapObjective flagsAdded(String... flagsAdded){
+#         this.flagsAdded = flagsAdded;
+#         return this;
+# Frame: The varargs array is assigned by reference, not copied.
+static func source_map_objectives_map_objective_flags_added_state(flags_added: Array, self_descriptor: Variant) -> Dictionary:
+	return {"flags_added": flags_added, "objective": self_descriptor}
+
+
+# MapObjectives.MapObjective.flagsRemoved(String...) (MapObjectives.java:263-266):
+#     public MapObjective flagsRemoved(String... flagsRemoved){
+#         this.flagsRemoved = flagsRemoved;
+#         return this;
+# Frame: The varargs array is assigned by reference, not copied.
+static func source_map_objectives_map_objective_flags_removed_state(flags_removed: Array, self_descriptor: Variant) -> Dictionary:
+	return {"flags_removed": flags_removed, "objective": self_descriptor}
+
+
+# MapObjectives.MapObjective.markers(ObjectiveMarker...) (MapObjectives.java:269-272):
+#     public MapObjective markers(ObjectiveMarker... markers){
+#         this.markers = markers;
+#         return this;
+# Frame: Marker descriptors; the varargs array is assigned by reference.
+static func source_map_objectives_map_objective_markers_state(markers: Array, self_descriptor: Variant) -> Dictionary:
+	return {"markers": markers, "objective": self_descriptor}
+
+
 # MapObjectives.MapObjective.text() (MapObjectives.java:275-277):
 #     public @Nullable String text(){
 #         return null;
@@ -499,6 +568,87 @@ static func source_map_objectives_flag_objective_text_state(formatted_text: Vari
 # Frame: Core.bundle.get is live bundle lookup; the frame hands the resolved string.
 static func source_map_objectives_destroy_core_objective_text_state(formatted_text: String) -> Dictionary:
 	return {"text": formatted_text}
+
+
+# Objective validate null-guards (N2681, batch C8-41,
+# C8-32 SLOT-B11 -- Tier B). Four validate() overrides
+# of MapObjectives subclasses (MapObjectives.java:317-415)
+# defaulting a null field to Items.copper after reading.
+# Java mutates the field in place and returns void; GD
+# returns the validated field in a single-key envelope.
+# The empty base MapObjective.validate() is not ported.
+
+# MapObjectives.ResearchObjective.validate() (MapObjectives.java:317-319):
+#     public void validate(){
+#         if(content == null) content = Items.copper;
+# Frame: content is the nullable descriptor; copper is the frame default.
+static func source_map_objectives_research_objective_validate_state(content: Variant, copper: Variant) -> Dictionary:
+	return {"content": copper if content == null else content}
+
+
+# MapObjectives.ProduceObjective.validate() (MapObjectives.java:348-350):
+#     public void validate(){
+#         if(content == null) content = Items.copper;
+# Frame: content is the nullable descriptor; copper is the frame default.
+static func source_map_objectives_produce_objective_validate_state(content: Variant, copper: Variant) -> Dictionary:
+	return {"content": copper if content == null else content}
+
+
+# MapObjectives.ItemObjective.validate() (MapObjectives.java:381-383):
+#     public void validate(){
+#         if(item == null) item = Items.copper;
+# Frame: item is the nullable descriptor; copper is the frame default.
+static func source_map_objectives_item_objective_validate_state(item: Variant, copper: Variant) -> Dictionary:
+	return {"item": copper if item == null else item}
+
+
+# MapObjectives.CoreItemObjective.validate() (MapObjectives.java:414-416):
+#     public void validate(){
+#         if(item == null) item = Items.copper;
+# Frame: item is the nullable descriptor; copper is the frame default.
+static func source_map_objectives_core_item_objective_validate_state(item: Variant, copper: Variant) -> Dictionary:
+	return {"item": copper if item == null else item}
+
+
+# MapObjectives.BuildCountObjective.validate() (MapObjectives.java:447-449):
+#     public void validate(){
+#         if(block == null) block = Blocks.conveyor;
+# Frame: block is the nullable descriptor; conveyor is the frame default.
+static func source_map_objectives_build_count_objective_validate_state(block: Variant, conveyor: Variant) -> Dictionary:
+	return {"block": conveyor if block == null else block}
+
+
+# MapObjectives.UnitCountObjective.validate() (MapObjectives.java:480-482):
+#     public void validate(){
+#         if(unit == null) unit = UnitTypes.dagger;
+# Frame: unit is the nullable descriptor; dagger is the frame default.
+static func source_map_objectives_unit_count_objective_validate_state(unit: Variant, dagger: Variant) -> Dictionary:
+	return {"unit": dagger if unit == null else unit}
+
+
+# MapObjectives.TimerObjective.reset() (MapObjectives.java:536-538):
+#     public void reset(){
+#         countup = 0f;
+# Frame: countup is the precomputed elapsed-seconds value; reset always
+# returns positive zero regardless of the input.
+static func source_map_objectives_timer_objective_reset_state(countup: float) -> Dictionary:
+	return {"countup": 0.0}
+
+
+# MapObjectives.DestroyBlockObjective.validate() (MapObjectives.java:613-615):
+#     public void validate(){
+#         if(block == null) block = Blocks.router;
+# Frame: block is the nullable descriptor; router is the frame default.
+static func source_map_objectives_destroy_block_objective_validate_state(block: Variant, router: Variant) -> Dictionary:
+	return {"block": router if block == null else block}
+
+
+# MapObjectives.DestroyBlocksObjective.validate() (MapObjectives.java:658-660):
+#     public void validate(){
+#         if(block == null) block = Blocks.router;
+# Frame: block is the nullable descriptor; router is the frame default.
+static func source_map_objectives_destroy_blocks_objective_validate_state(block: Variant, router: Variant) -> Dictionary:
+	return {"block": router if block == null else block}
 
 
 # MapObjectives.ObjectiveMarker.typeName() (MapObjectives.java:773-776):

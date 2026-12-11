@@ -615,6 +615,76 @@ static func source_unlockable_content_is_hidden_state() -> Dictionary:
 static func source_unlockable_content_logic_visible_state() -> Dictionary:
 	return {"logic_visible": not source_unlockable_content_is_hidden_state()["is_hidden"]}
 
+# UnlockableContent.unlockedHost() (N2678,
+# UnlockableContent.java:266-270):
+#     public boolean unlockedHost(){
+#         return net != null && net.client() ?
+#             alwaysUnlocked || state.rules.researched.contains(this) :
+#             unlocked || alwaysUnlocked;
+#     }
+# Frame (C8-32 SLOT-B13): net_is_client is the
+# precomputed net != null && net.client() bool
+# (net null reads false; the Net.client() callee
+# body is NOT quoted or ported here -- it stays
+# twin-pending via N804); researched_contains is
+# the precomputed state.rules.researched
+# .contains(this) bool; unlocked and
+# always_unlocked are the two content fields.
+# The client branch deliberately does NOT read
+# the unlocked field -- on a client the host
+# unlock state is alwaysUnlocked or the host
+# researched set only. First of the three N2678
+# bundled methods (Java 266), after logicVisible
+# (N2605, Java 238). unlockedNowHost() (Java
+# 261) is NOT ported here -- its decl+return
+# pair is owned by N2124 (twin-pending). This
+# function ports ONLY unlockedHost.
+static func source_unlockable_content_unlocked_host_state(net_is_client: bool, researched_contains: bool, unlocked: bool, always_unlocked: bool) -> Dictionary:
+	if net_is_client:
+		return {"unlocked_host": always_unlocked or researched_contains}
+	return {"unlocked_host": unlocked or always_unlocked}
+
+# UnlockableContent.unlockedNow() (N2678,
+# UnlockableContent.java:273-275):
+#     public boolean unlockedNow(){
+#         return unlocked() || !state.isCampaign();
+#     }
+# Frame (C8-32 SLOT-B13): the four unlocked()
+# frame bools plus is_campaign, the precomputed
+# state.isCampaign() bool (call-line only; the
+# callee body is not quoted here). The GD
+# function delegates into the GD unlocked()
+# function of this same slice (right below) --
+# the branch logic is NOT duplicated here -- and
+# ORs in not is_campaign, Java order (unlocked()
+# first). Second of the three N2678 bundled
+# methods (Java 273). This function ports ONLY
+# unlockedNow.
+static func source_unlockable_content_unlocked_now_state(net_is_client: bool, researched_contains: bool, unlocked: bool, always_unlocked: bool, is_campaign: bool) -> Dictionary:
+	return {"unlocked_now": source_unlockable_content_unlocked_state(net_is_client, researched_contains, unlocked, always_unlocked)["unlocked"] or not is_campaign}
+
+# UnlockableContent.unlocked() (N2678,
+# UnlockableContent.java:277-281):
+#     public boolean unlocked(){
+#         return net != null && net.client() ?
+#             alwaysUnlocked || unlocked || state.rules.researched.contains(this) :
+#             unlocked || alwaysUnlocked;
+#     }
+# Frame (C8-32 SLOT-B13): same four precomputed
+# bools as unlockedHost above. Unlike
+# unlockedHost, the client branch DOES read the
+# unlocked field. Third and last of the three
+# N2678 bundled methods (Java 277), before the
+# N2607 Content.toString family. locked() (Java
+# 291) stays F4 frame-blocked and
+# researchRequirements() stays twin-pending;
+# neither is ported here. This function ports
+# ONLY unlocked.
+static func source_unlockable_content_unlocked_state(net_is_client: bool, researched_contains: bool, unlocked: bool, always_unlocked: bool) -> Dictionary:
+	if net_is_client:
+		return {"unlocked": always_unlocked or unlocked or researched_contains}
+	return {"unlocked": unlocked or always_unlocked}
+
 # Content.toString() (N2607, Content.java:74-76):
 #     public String toString(){
 #         return getContentType().name() + "#" + id;
@@ -661,6 +731,21 @@ static func source_content_to_string_state(content_type_name: String, id: int) -
 static func source_item_to_string_state(localized_name: String) -> Dictionary:
 	return {"to_string": localized_name}
 
+# Item.sense(LAccess) (N2674, Item.java:149-153): the color sensor
+# returns the item color packed as double bits, the id sensor the
+# logic id, every other sensor NaN. Frame: the sensor name plus the
+# precomputed color double bits and logic id; the live Item, its
+# Color and the logic registry are never carried into the frame.
+# First of the three N2674 bundled sense() overrides, after
+# toString (Java 114) in the Item family, before getAllOres
+# (Java 162). senseObject() is NOT ported here (twin via N1365).
+static func source_item_sense_state(sensor: String, color_double_bits: float, logic_id: int) -> Dictionary:
+	if sensor == "color":
+		return {"sense": color_double_bits}
+	if sensor == "id":
+		return {"sense": float(logic_id)}
+	return {"sense": NAN}
+
 # Item.getAllOres() (N2645, Item.java:162-163):
 #     public static Seq<Item> getAllOres(){
 #         return content.blocks().select(b -> b instanceof OreBlock).map(b -> b.itemDrop);
@@ -676,6 +761,21 @@ static func source_item_get_all_ores_state(blocks: Array) -> Dictionary:
 		if b["is_ore"]:
 			ores.append(b["item_drop"])
 	return {"ores": ores}
+
+# Liquid.sense(LAccess) (N2674, Liquid.java:171-175): the color
+# sensor returns the liquid color packed as double bits, the id
+# sensor the logic id, every other sensor NaN. Frame: the sensor
+# name plus the precomputed color double bits and logic id; the
+# live Liquid, its Color and the logic registry are never carried
+# into the frame. Second of the three N2674 bundled sense()
+# overrides, before the Liquid toString (Java 184) that follows
+# it. senseObject() is NOT ported here (twin via N1365).
+static func source_liquid_sense_state(sensor: String, color_double_bits: float, logic_id: int) -> Dictionary:
+	if sensor == "color":
+		return {"sense": color_double_bits}
+	if sensor == "id":
+		return {"sense": float(logic_id)}
+	return {"sense": NAN}
 
 # Liquid.toString() (N2584, Liquid.java:184-186):
 #     public String toString(){
@@ -1449,6 +1549,30 @@ static func source_payload_seq_contains_block_state(payloads: Dictionary, block_
 static func source_payload_seq_contains_stack_state(payloads: Dictionary, stack: Dictionary) -> Dictionary:
 	return {"contains": source_payload_seq_get_state(payloads, str(stack.get("item", "")))["amount"] >= int(stack.get("amount", 0))}
 
+# ItemSeq.checkNegative() (N2677, ItemSeq.java:24-28):
+#     public void checkNegative(){
+#         for(int i = 0; i < values.length; i++){
+#             if(values[i] < 0) values[i] = 0;
+# VOID in Java (mutates values in place); GD returns
+# the new state in the Dictionary envelope. The frame
+# carries the values Array and the total; GD
+# duplicates the values and clamps every negative
+# slot to 0. First of the six N2677 bundled
+# remove/misc methods, in Java order checkNegative
+# (24) -> copy (30).
+# TRAP (total not adjusted): clamping a negative
+# slot to 0 does NOT change total, so after clamping
+# total can differ from the sum of values -- exactly
+# as Java.
+# TRAP (duplicate, not alias): mutating the
+# returned values never touches the input Array.
+static func source_item_seq_check_negative_state(values: Array, total: int) -> Dictionary:
+	var new_values: Array = values.duplicate()
+	for i in range(new_values.size()):
+		if int(new_values[i]) < 0:
+			new_values[i] = 0
+	return {"values": new_values, "total": total}
+
 # ItemSeq.copy() (N2623, ItemSeq.java:30-35):
 #     public ItemSeq copy(){
 #         ItemSeq out = new ItemSeq();
@@ -1466,6 +1590,25 @@ static func source_payload_seq_contains_stack_state(payloads: Dictionary, stack:
 # pins mutation independence.
 static func source_item_seq_copy_state(values: Array, total: int) -> Dictionary:
 	return {"copy": {"values": values.duplicate(), "total": total}}
+
+# ItemSeq.clear() (N2685, ItemSeq.java:45-48):
+#     public void clear(){
+#         total = 0;
+#         Arrays.fill(values, 0);
+#     }
+# VOID in Java (mutates values/total in place); GD
+# returns the new state in the Dictionary envelope.
+# The frame carries the values Array and the total;
+# GD duplicates the values, fills every slot with 0
+# and zeroes the total, keeping the Array length.
+# Fourth of the six N2685 bundled methods, in Java
+# order copy (30) -> clear (45) -> toSeq (50).
+# TRAP (duplicate, not alias): mutating the
+# returned values never touches the input Array.
+static func source_item_seq_clear_state(values: Array, total: int) -> Dictionary:
+	var new_values: Array = values.duplicate()
+	new_values.fill(0)
+	return {"values": new_values, "total": 0}
 
 # ItemSeq.toSeq() (N2623, ItemSeq.java:50-56):
 #     public Seq<ItemStack> toSeq(){
@@ -1517,6 +1660,31 @@ static func source_item_seq_to_array_state(values: Array, item_names: Array) -> 
 		if values[i] != 0:
 			array.append({"item": item_names[i], "amount": values[i]})
 	return {"array": array}
+
+# ItemSeq.min(int) (N2677, ItemSeq.java:73-77):
+#     public void min(int number){
+#         for(Item item : Vars.content.items()){
+#             set(item, Math.min(get(item), number));
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total, the item ids list (the
+# Vars.content.items() iteration precomputed) and
+# the cap number; each listed slot is threaded
+# through the set callee below with
+# mini(current, number), mirroring the Java loop.
+# Second of the six N2677 bundled remove/misc
+# methods, in Java order min (73) -> has (79).
+# TRAP (negative cap sets negative): Math.min with
+# a negative number sets slots negative -- nothing
+# clamps at zero.
+# TRAP (unlisted untouched): slots whose id is not
+# in the frame list keep their amount.
+static func source_item_seq_min_state(values: Array, total: int, item_ids: Array, number: int) -> Dictionary:
+	var result: Dictionary = {"values": values.duplicate(), "total": total}
+	for item_id in item_ids:
+		var id: int = int(item_id)
+		result = source_item_seq_set_state(result["values"], int(result["total"]), id, mini(int(result["values"][id]), number))
+	return result
 
 # ItemSeq.has(Item) (N2609, ItemSeq.java:79-81):
 #     public boolean has(Item item){
@@ -1575,6 +1743,172 @@ static func source_item_seq_has_amount_state(values: Array, item_id: int, amount
 # with nothing held reads 0 -- never null, never an error.
 static func source_item_seq_get_state(values: Array, item_id: int) -> Dictionary:
 	return {"amount": values[item_id]}
+
+# ItemSeq.set(Item, int) (N2677, ItemSeq.java:100-102):
+#     public void set(Item item, int amount){
+#         add(item, amount - values[item.id]);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total, the item id and the amount; GD
+# delegates to the N2676 add(Item, int) callee below
+# with the delta amount - values[item_id],
+# mirroring the Java delegation. Third of the six
+# N2677 bundled remove/misc methods, in Java order
+# set (100) -> add(ItemStack[]) (108).
+# TRAP (exact assignment via delta): lowering a
+# slot decreases the total by the same delta;
+# setting the same amount is a no-op.
+static func source_item_seq_set_state(values: Array, total: int, item_id: int, amount: int) -> Dictionary:
+	return source_item_seq_add_item_amount_state(values, total, item_id, amount - int(values[item_id]))
+
+# ItemSeq.add(ItemStack[]) (N2676, ItemSeq.java:108-112):
+#     public void add(ItemStack[] stacks){
+#         for(var s : stacks){
+#             add(s);
+# VOID in Java (mutates values/total in place); GD
+# returns the new state in the Dictionary envelope.
+# The frame carries the values Array, the total and
+# the stacks as an Array of stack Dictionaries
+# (item_id + amount); each stack is threaded through
+# the add(ItemStack) callee below, in array order,
+# exactly as the Java for-each delegates. First of
+# the five N2676 bundled add overloads, in Java
+# order add(ItemStack[]) (108) -> add(ItemSeq) (114).
+# TRAP (input never mutated): the callee duplicates
+# the values, so the frame Array is left untouched
+# even for an empty stacks Array.
+static func source_item_seq_add_item_stack_array_state(values: Array, total: int, stacks: Array) -> Dictionary:
+	var result: Dictionary = {"values": values.duplicate(), "total": total}
+	for stack in stacks:
+		result = source_item_seq_add_item_stack_state(result["values"], int(result["total"]), stack)
+	return result
+
+# ItemSeq.add(ItemSeq) (N2676, ItemSeq.java:114-116):
+#     public void add(ItemSeq seq){
+#         seq.each(this::add);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total and the source stacks list --
+# the nonzero entries seq.each would visit, as
+# stack Dictionaries (item_id + amount); each entry
+# is threaded through the add(Item, int) callee
+# below. The live ItemSeq is never in the frame;
+# the callback is internal iteration. Second of
+# the five N2676 bundled add overloads, in Java
+# order add(ItemSeq) (114) -> add(ItemStack) (118).
+# TRAP (zero entries absent): each skips zero
+# amounts, so the frame list holds nonzero entries
+# only -- a zero entry passed anyway adds nothing.
+static func source_item_seq_add_item_seq_state(values: Array, total: int, seq_stacks: Array) -> Dictionary:
+	var result: Dictionary = {"values": values.duplicate(), "total": total}
+	for stack in seq_stacks:
+		result = source_item_seq_add_item_amount_state(result["values"], int(result["total"]), int(stack.get("item_id", 0)), int(stack.get("amount", 0)))
+	return result
+
+# ItemSeq.add(ItemStack) (N2676, ItemSeq.java:118-120):
+#     public void add(ItemStack stack){
+#         add(stack.item, stack.amount);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total and the stack Dictionary
+# (item_id + amount); GD unpacks the stack and
+# delegates to the add(Item, int) callee below,
+# mirroring the Java delegation. Third of the five
+# N2676 bundled add overloads, in Java order
+# add(ItemStack) (118) -> add(Item) (122).
+# TRAP (missing keys read 0): a stack Dictionary
+# without item_id or amount reads that field as 0.
+static func source_item_seq_add_item_stack_state(values: Array, total: int, stack: Dictionary) -> Dictionary:
+	return source_item_seq_add_item_amount_state(values, total, int(stack.get("item_id", 0)), int(stack.get("amount", 0)))
+
+# ItemSeq.add(Item) (N2676, ItemSeq.java:122-124):
+#     public void add(Item item){
+#         add(item, 1);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total and the item id; GD delegates
+# to the add(Item, int) callee below with the
+# amount fixed at 1, mirroring the Java delegation.
+# Fourth of the five N2676 bundled add overloads,
+# in Java order add(Item) (122) ->
+# add(Item, int) (126).
+# TRAP (exactly one): the amount is always 1,
+# never a frame input.
+static func source_item_seq_add_item_state(values: Array, total: int, item_id: int) -> Dictionary:
+	return source_item_seq_add_item_amount_state(values, total, item_id, 1)
+
+# ItemSeq.add(Item, int) (N2676, ItemSeq.java:126-129):
+#     public void add(Item item, int amount){
+#         values[item.id] += amount;
+#         total += amount;
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The leaf overload every
+# other add delegates to: the values Array is
+# duplicated, the amount added to the item slot
+# and to the total. Fifth of the five N2676
+# bundled add overloads, in Java order
+# add(Item, int) (126) -> the Planet family.
+# TRAP (negative amounts subtract): the remove
+# overloads delegate here with negated amounts,
+# so a negative amount lowers both the slot and
+# the total -- nothing is clamped at zero.
+# TRAP (duplicate, not alias): mutating the
+# returned values never touches the input Array.
+static func source_item_seq_add_item_amount_state(values: Array, total: int, item_id: int, amount: int) -> Dictionary:
+	var new_values: Array = values.duplicate()
+	new_values[item_id] = int(new_values[item_id]) + amount
+	return {"values": new_values, "total": total + amount}
+
+# ItemSeq.remove(ItemStack) (N2677, ItemSeq.java:131-133):
+#     public void remove(ItemStack stack){
+#         add(stack.item, -stack.amount);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total and the stack Dictionary
+# (item_id + amount); GD unpacks the stack and
+# delegates to the N2676 add(Item, int) callee above
+# with the negated amount, mirroring the Java
+# delegation. Fourth of the six N2677 bundled
+# remove/misc methods, in Java order
+# remove(ItemStack) (131) -> remove(Item) (135).
+# TRAP (missing keys read 0): a stack Dictionary
+# without item_id or amount reads that field as 0.
+# TRAP (goes negative): removing more than held
+# lowers the slot below zero -- nothing clamps.
+static func source_item_seq_remove_item_stack_state(values: Array, total: int, stack: Dictionary) -> Dictionary:
+	return source_item_seq_add_item_amount_state(values, total, int(stack.get("item_id", 0)), -int(stack.get("amount", 0)))
+
+# ItemSeq.remove(Item) (N2677, ItemSeq.java:135-137):
+#     public void remove(Item item){
+#         add(item, -1);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total and the item id; GD delegates to
+# the N2676 add(Item, int) callee above with the
+# amount fixed at -1, mirroring the Java
+# delegation. Fifth of the six N2677 bundled
+# remove/misc methods, in Java order remove(Item)
+# (135) -> remove(Item, int) (139).
+# TRAP (exactly one, goes negative): a zero slot
+# goes to -1 -- nothing clamps at zero.
+static func source_item_seq_remove_item_state(values: Array, total: int, item_id: int) -> Dictionary:
+	return source_item_seq_add_item_amount_state(values, total, item_id, -1)
+
+# ItemSeq.remove(Item, int) (N2677, ItemSeq.java:139-141):
+#     public void remove(Item item, int amount){
+#         add(item, -amount);
+# VOID in Java; GD returns the new state in the
+# Dictionary envelope. The frame carries the values
+# Array, the total, the item id and the amount; GD
+# delegates to the N2676 add(Item, int) callee above
+# with the negated amount, mirroring the Java
+# delegation. Sixth of the six N2677 bundled
+# remove/misc methods, in Java order
+# remove(Item, int) (139) -> the Planet family.
+# TRAP (negative amount adds): negating a negative
+# amount raises both the slot and the total.
+static func source_item_seq_remove_item_amount_state(values: Array, total: int, item_id: int, amount: int) -> Dictionary:
+	return source_item_seq_add_item_amount_state(values, total, item_id, -amount)
 
 # Planet.getStartSector() (N2608, Planet.java:287-289):
 #     public @Nullable Sector getStartSector(){
@@ -1654,6 +1988,36 @@ static func source_planet_has_grid_state(grid_present: bool, generator_present: 
 static func source_planet_is_landable_state(sectors_size: int) -> Dictionary:
 	return {"is_landable": sectors_size > 0}
 
+# Planet.updateTotalRadius() (N2675, Planet.java:337-343):
+#     public void updateTotalRadius(){
+#         totalRadius = radius;
+#         for(Planet planet : children){
+#             //max with highest outer bound planet
+#             totalRadius = Math.max(totalRadius, planet.orbitRadius + planet.totalRadius);
+#         }
+#     }
+# VOID in Java (mutates the totalRadius field,
+# Planet.java:73); GD returns the recomputed
+# value in the Dictionary envelope. The frame
+# carries the radius (Planet.java:57) and the
+# children (Planet.java:157) as an Array of
+# step dicts (orbit_radius, total_radius) --
+# never the live Planet objects. The total
+# starts at the own radius and takes the max
+# with each child outer bound (orbitRadius +
+# totalRadius). After isLandable (Java 333)
+# and before getLightNormal (Java 345).
+# TRAP (own radius floor): with no children
+# the total is exactly the own radius, never
+# zero.
+static func source_planet_update_total_radius_state(radius: float, children: Array) -> Dictionary:
+	var total_radius: float = radius
+	for child in children:
+		var orbit_radius: float = child.get("orbit_radius", 0.0)
+		var child_total_radius: float = child.get("total_radius", 0.0)
+		total_radius = maxf(total_radius, orbit_radius + child_total_radius)
+	return {"total_radius": total_radius}
+
 # Planet.getLightNormal() (N2608, Planet.java:345-347):
 #     public Vec3 getLightNormal(){
 #         return Tmp.v31.set(solarSystem.position).sub(position).nor();
@@ -1673,6 +2037,29 @@ static func source_planet_is_landable_state(sectors_size: int) -> Dictionary:
 # coincident positions give Vector3.ZERO.
 static func source_planet_get_light_normal_state(solar_system_position: Vector3, position: Vector3) -> Dictionary:
 	return {"light_normal": (solar_system_position - position).normalized()}
+
+# Planet.getOrbitAngle() (N2675, Planet.java:350-352):
+#     public float getOrbitAngle(){
+#         return (orbitOffset + universe.secondsf() / (orbitTime / 360f)) % 360f;
+#     }
+# The orbital angle in degrees from universe
+# time: the random orbit offset (Planet.java:79)
+# plus elapsed seconds over seconds-per-degree
+# (orbitTime Planet.java:75), wrapped by the
+# Java float remainder. The frame carries the
+# offset, the precomputed universe.secondsf()
+# value and the orbit time -- never the live
+# Universe. GD fmod matches the Java float %
+# (truncated, sign of the dividend), so a
+# negative total stays negative instead of
+# wrapping to 360. After getLightNormal
+# (Java 345) and before addParentOffset
+# (Java 366).
+# TRAP (remainder, not modulo): Java % keeps
+# the dividend sign -- GD must use fmod, not
+# fposmod.
+static func source_planet_get_orbit_angle_state(orbit_offset: float, seconds: float, orbit_time: float) -> Dictionary:
+	return {"orbit_angle": fmod(orbit_offset + seconds / (orbit_time / 360.0), 360.0)}
 
 # Planet.addParentOffset(Vec3) (N2657, Planet.java:366-373):
 #     public Vec3 addParentOffset(Vec3 in){
@@ -1725,6 +2112,34 @@ static func source_planet_get_world_position_state(chain: Array) -> Dictionary:
 			var orbit_angle: float = step.get("orbit_angle", 0.0)
 			result = Vector3(result.x + orbit_radius * cos(deg_to_rad(orbit_angle)), result.y, result.z + orbit_radius * sin(deg_to_rad(orbit_angle)))
 	return {"world_position": result}
+
+# Planet.getTransform(Mat3D) (N2675, Planet.java:406-408):
+#     public Mat3D getTransform(Mat3D mat){
+#         return mat.setToTranslation(position).rotate(Vec3.Y, getRotation());
+#     }
+# The planet transform: a translation to the
+# position (Planet.java:47) postmultiplied by
+# the Y-axis self-rotation. getRotation() is
+# NOT ported here (randomSeed frame) -- the
+# frame passes the rotation in degrees
+# precomputed. GD returns the arc Mat3D val
+# array: 16 floats, column-major (Mat3D.java
+# M00=0, M20=2, M02=8, M22=10, translation in
+# the 4th column M03/M13/M23=12/13/14). The Y
+# rotation has cos on M00/M22, sin on M02 and
+# -sin on M20 (arc quaternion convention);
+# the translation column is untouched by the
+# postmultiplied rotation. After
+# getWorldPosition (Java 377) and before
+# getSector (Java 494).
+# TRAP (column-major): val index order is
+# column by column -- M02 (sin) sits at index
+# 8, M20 (-sin) at index 2.
+static func source_planet_get_transform_state(position: Vector3, rotation: float) -> Dictionary:
+	var angle: float = deg_to_rad(rotation)
+	var c: float = cos(angle)
+	var s: float = sin(angle)
+	return {"transform": [c, 0.0, -s, 0.0, 0.0, 1.0, 0.0, 0.0, s, 0.0, c, 0.0, position.x, position.y, position.z, 1.0]}
 
 # Planet.getSector(Ptile) (N2613, Planet.java:494-495):
 #     public Sector getSector(Ptile tile){
@@ -1790,6 +2205,32 @@ static func source_planet_intersect_state(ray_origin: Vector3, ray_direction: Ve
 # beyond the precomputed input.
 static func source_planet_visible_state(visible: bool) -> Dictionary:
 	return {"visible": visible}
+
+# Planet.lookAt(Sector, Vec3) (N2675, Planet.java:692-694):
+#     public Vec3 lookAt(Sector sector, Vec3 out){
+#         return out.set(sector.tile.v).rotate(Vec3.Y, -getRotation());
+#     }
+# The sector tile direction un-rotated by the
+# planet self-rotation: the tile vector
+# (Sector.tile, Sector.java:29) rotated around
+# Y by the NEGATED rotation. getRotation() is
+# NOT ported here (randomSeed frame) -- the
+# frame carries the tile vector and the
+# rotation in degrees precomputed, never the
+# live Sector. GD applies the arc Vec3.rotate
+# Y formula directly (Mat3D M02=sin, M20=-sin
+# at angle -rotation): x' = cos*x + sin*z,
+# z' = -sin*x + cos*z, y untouched. After
+# visible (Java 529), last Planet method in
+# this home.
+# TRAP (negated angle): lookAt rotates by
+# -getRotation(), opposite sign to
+# getTransform.
+static func source_planet_look_at_state(tile_v: Vector3, rotation: float) -> Dictionary:
+	var angle: float = deg_to_rad(-rotation)
+	var c: float = cos(angle)
+	var s: float = sin(angle)
+	return {"look_at": Vector3(c * tile_v.x + s * tile_v.z, tile_v.y, -s * tile_v.x + c * tile_v.z)}
 
 # Planets.makeAsteroid() (N2648, Planets.java:172-210):
 #     private static Planet makeAsteroid(String name, Planet parent, Block base, Block tint, int seed, float tintThresh, int pieces, float scale, Cons<AsteroidGenerator> cgen){
@@ -1888,6 +2329,21 @@ static func source_planets_make_asteroid_state(name: String, parent_name: String
 static func source_sector_display_threat_state(lerped_color: Color, threat_text: String) -> Dictionary:
 	return {"display_threat": "[#" + lerped_color.to_html(true) + "]" + threat_text}
 
+# Sector.unlocked() (N2673, Sector.java:89-91):
+#     public boolean unlocked(){
+#         return hasBase() || (preset != null && preset.alwaysUnlocked);
+#     }
+# A base (the N2672 hasBase, fed its five frame
+# bools) or an always-unlocked preset (field
+# `preset`, @Nullable, Sector.java:33;
+# SectorPreset.alwaysUnlocked) unlocks the sector.
+# The frame carries precomputed bools only --
+# never the live Sector or SectorPreset. First of
+# the five N2673 bundled Sector methods, after
+# displayThreat (Java 79) in Java order.
+static func source_sector_unlocked_state(save_present: bool, info_has_core: bool, is_game: bool, rules_sector_is_this: bool, game_over: bool, preset_present: bool, preset_always_unlocked: bool) -> Dictionary:
+	return {"unlocked": source_sector_has_base_state(save_present, info_has_core, is_game, rules_sector_is_this, game_over)["has_base"] or (preset_present and preset_always_unlocked)}
+
 # Sector.allowLaunchSchematics() (N2604, Sector.java:93-95):
 #     public boolean allowLaunchSchematics(){
 #         return (preset != null && preset.overrideLaunchDefaults) ? preset.allowLaunchSchematics : planet.allowLaunchSchematics;
@@ -1934,6 +2390,109 @@ static func source_sector_allow_launch_schematics_state(preset_present: bool, pr
 # y`), never the C-style form.
 static func source_sector_allow_launch_loadout_state(preset_present: bool, preset_override_launch_defaults: bool, preset_allow_launch_loadout: bool, planet_allow_launch_loadout: bool) -> Dictionary:
 	return {"allow_launch_loadout": preset_allow_launch_loadout if preset_present and preset_override_launch_defaults else planet_allow_launch_loadout}
+
+# Sector.isShielded() (N2673, Sector.java:125-127):
+#     public boolean isShielded(){
+#         return preset != null && preset.shieldSectors.size > 0 && preset.shieldSectors.contains(s -> !s.isCaptured());
+#     }
+# Shielded exactly when a preset exists, its
+# shield sector list is non-empty, and at least
+# one shield sector is not captured. The frame
+# carries the preset presence, the precomputed
+# shieldSectors size and the per-shield-sector
+# captured bools (each s.isCaptured() precomputed
+# frame-side, the N2672 function on that sector)
+# -- never the live Sector or SectorPreset.
+# Second of the five N2673 bundled Sector
+# methods, after allowLaunchLoadout (Java 97).
+static func source_sector_is_shielded_state(preset_present: bool, shield_sectors_size: int, shield_sector_captured: Array) -> Dictionary:
+	if not preset_present or shield_sectors_size <= 0:
+		return {"is_shielded": false}
+	for captured in shield_sector_captured:
+		if not captured:
+			return {"is_shielded": true}
+	return {"is_shielded": false}
+
+# Sector.isAttacked() (N2672, Sector.java:129-132):
+#     public boolean isAttacked(){
+#         if(isBeingPlayed()) return state.rules.waves || state.rules.attackMode;
+#         return save != null && (info.waves || info.attack) && info.hasCore;
+#     }
+# Two branches in Java order: while this sector is
+# being played (this same slice isBeingPlayed, fed
+# the four played-frame bools) the running rules
+# waves/attackMode decide and save/info are ignored;
+# otherwise a save with info waves or attack and a
+# core is attacked. The frame carries precomputed
+# bools only -- never the live Sector, SectorInfo,
+# GameState or Rules. First of the five N2672
+# bundled Sector state flags, after
+# allowLaunchLoadout (Java 97) in Java order.
+static func source_sector_is_attacked_state(is_game: bool, rules_sector_is_this: bool, game_over: bool, net_is_client: bool, rules_waves: bool, rules_attack_mode: bool, save_present: bool, info_waves: bool, info_attack: bool, info_has_core: bool) -> Dictionary:
+	if source_sector_is_being_played_state(is_game, rules_sector_is_this, game_over, net_is_client)["is_being_played"]:
+		return {"is_attacked": rules_waves or rules_attack_mode}
+	return {"is_attacked": save_present and (info_waves or info_attack) and info_has_core}
+
+# Sector.hasBase() (N2672, Sector.java:135-137):
+#     public boolean hasBase(){
+#         return save != null && info.hasCore && !(Vars.state.isGame() && Vars.state.rules.sector == this && state.gameOver);
+#     }
+# A save with a core is a base, negated only when
+# a game is running on this sector AND it is game
+# over. TRAP (grouping): gameOver enters positively
+# inside the negation and there is no net client
+# term here, unlike isBeingPlayed -- the GD port
+# mirrors the exact Java grouping on precomputed
+# bools. Second of the five N2672 bundled Sector
+# state flags, after isAttacked (Java 129).
+static func source_sector_has_base_state(save_present: bool, info_has_core: bool, is_game: bool, rules_sector_is_this: bool, game_over: bool) -> Dictionary:
+	return {"has_base": save_present and info_has_core and not (is_game and rules_sector_is_this and game_over)}
+
+# Sector.isFrozen() (N2672, Sector.java:139-141):
+#     public boolean isFrozen(){
+#         return isAttacked() && !isBeingPlayed();
+#     }
+# Pure delegation to this same slice isAttacked
+# and isBeingPlayed, fed the same precomputed
+# flags; Java && short-circuits and GD `and`
+# short-circuits the same way. Third of the five
+# N2672 bundled Sector state flags, after hasBase
+# (Java 135).
+static func source_sector_is_frozen_state(is_game: bool, rules_sector_is_this: bool, game_over: bool, net_is_client: bool, rules_waves: bool, rules_attack_mode: bool, save_present: bool, info_waves: bool, info_attack: bool, info_has_core: bool) -> Dictionary:
+	return {"is_frozen": source_sector_is_attacked_state(is_game, rules_sector_is_this, game_over, net_is_client, rules_waves, rules_attack_mode, save_present, info_waves, info_attack, info_has_core)["is_attacked"] and not source_sector_is_being_played_state(is_game, rules_sector_is_this, game_over, net_is_client)["is_being_played"]}
+
+# Sector.hasEnemyBase() (N2673, Sector.java:144-146):
+#     public boolean hasEnemyBase(){
+#         return ((generateEnemyBase && preset == null) || (preset != null && preset.captureWave == 0)) && (save == null || info.attack || !hasBase());
+#     }
+# An enemy base is generated (field
+# generateEnemyBase, Sector.java:39) with no
+# preset, or the preset captureWave is 0; and
+# either there is no save, the info records an
+# attack, or the player has no base here (the
+# N2672 hasBase, fed its five frame bools).
+# TRAP (grouping): the preset test flips sign
+# between the two generation legs. Third of the
+# five N2673 bundled Sector methods, after
+# isFrozen (Java 139).
+static func source_sector_has_enemy_base_state(generate_enemy_base: bool, preset_present: bool, preset_capture_wave: int, save_present: bool, info_attack: bool, info_has_core: bool, is_game: bool, rules_sector_is_this: bool, game_over: bool) -> Dictionary:
+	return {"has_enemy_base": ((generate_enemy_base and not preset_present) or (preset_present and preset_capture_wave == 0)) and (not save_present or info_attack or not source_sector_has_base_state(save_present, info_has_core, is_game, rules_sector_is_this, game_over)["has_base"])}
+
+# Sector.isBeingPlayed() (N2672, Sector.java:148-151):
+#     public boolean isBeingPlayed(){
+#         //after the launch dialog, a sector is no longer considered being played
+#         return Vars.state.isGame() && Vars.state.rules.sector == this && !Vars.state.gameOver && !net.client();
+#     }
+# Four precomputed bools: a game is running, the
+# rules sector is this sector (identity), the game
+# is not over, and this peer is not a net client.
+# The net client call is a call-line only -- the
+# frame passes the bool and the callee body is not
+# ported here. Fourth of the five N2672 bundled
+# Sector state flags, after isFrozen (Java 139)
+# and before name (Java 153).
+static func source_sector_is_being_played_state(is_game: bool, rules_sector_is_this: bool, game_over: bool, net_is_client: bool) -> Dictionary:
+	return {"is_being_played": is_game and rules_sector_is_this and not game_over and not net_is_client}
 
 # Sector.name() (N2627, Sector.java:153-162):
 #     public String name(){
@@ -1985,6 +2544,24 @@ static func source_sector_icon_char_state(content_emoji, icon_present: bool, ico
 		return {"icon_char": icon_char}
 	return {"icon_char": null}
 
+# Sector.isCaptured() (N2672, Sector.java:181-184):
+#     public boolean isCaptured(){
+#         if(isBeingPlayed()) return !state.rules.waves && !state.rules.attackMode;
+#         return save != null && !info.waves && !info.attack;
+#     }
+# Two branches in Java order, the negated twin of
+# isAttacked: while this sector is being played
+# (this same slice isBeingPlayed) quiet rules mean
+# captured and save/info are ignored; otherwise a
+# save with neither info waves nor info attack is
+# captured. Fifth of the five N2672 bundled Sector
+# state flags, after iconChar (Java 175) and before
+# hasSave (Java 186).
+static func source_sector_is_captured_state(is_game: bool, rules_sector_is_this: bool, game_over: bool, net_is_client: bool, rules_waves: bool, rules_attack_mode: bool, save_present: bool, info_waves: bool, info_attack: bool) -> Dictionary:
+	if source_sector_is_being_played_state(is_game, rules_sector_is_this, game_over, net_is_client)["is_being_played"]:
+		return {"is_captured": not rules_waves and not rules_attack_mode}
+	return {"is_captured": save_present and not info_waves and not info_attack}
+
 # Sector.hasSave() (N2604, Sector.java:186-188):
 #     public boolean hasSave(){
 #         return save != null;
@@ -1999,6 +2576,17 @@ static func source_sector_icon_char_state(content_emoji, icon_present: bool, ico
 # allowLaunchLoadout (Java order).
 static func source_sector_has_save_state(save_present: bool) -> Dictionary:
 	return {"has_save": save_present}
+
+# Sector.locked() (N2673, Sector.java:190-192):
+#     public boolean locked(){
+#         return !unlocked();
+#     }
+# Pure negation of this same slice unlocked,
+# fed the same seven frame bools. Fourth of
+# the five N2673 bundled Sector methods, after
+# hasSave (Java 186).
+static func source_sector_locked_state(save_present: bool, info_has_core: bool, is_game: bool, rules_sector_is_this: bool, game_over: bool, preset_present: bool, preset_always_unlocked: bool) -> Dictionary:
+	return {"locked": not source_sector_unlocked_state(save_present, info_has_core, is_game, rules_sector_is_this, game_over, preset_present, preset_always_unlocked)["unlocked"]}
 
 # Sector.getLight() (N2608, Sector.java:195-199):
 #     public float getLight(){
@@ -2052,6 +2640,163 @@ static func source_sector_get_light_state(tile_v: Vector3, planet_rotation: floa
 # fallback is the int 1.
 static func source_sector_get_size_state(generator_present: bool, sector_size: int) -> Dictionary:
 	return {"size": sector_size if generator_present else 1}
+
+# Sector.removeItems(ItemSeq) (N2685, Sector.java:207-211):
+#     public void removeItems(ItemSeq items){
+#         ItemSeq copy = items.copy();
+#         copy.each((i, a) -> copy.set(i, -a));
+#         addItems(copy);
+#     }
+# VOID in Java; GD returns the addItems envelope
+# plus the negated copy. The frame carries the
+# precomputed isBeingPlayed/hasBase flags (the
+# N2672/N2673 callees), the core storage, the info
+# items and the items seq -- never the live Sector.
+# The copy/set callees are the ported N2623/N2677
+# functions, threaded exactly as Java delegates;
+# each visits only nonzero slots. First of the six
+# N2685 bundled methods, in Java order removeItems
+# (207) -> removeItem (213) -> addItems (219).
+# TRAP (copy total via set deltas): negating each
+# nonzero slot through set moves the copy total by
+# -2a per slot, so an inconsistent frame total does
+# not simply negate -- exactly as Java.
+static func source_sector_remove_items_state(is_being_played: bool, has_base: bool, core_present: bool, core_values: Array, core_total: int, storage_capacity: int, info_values: Array, info_total: int, info_storage_capacity: int, items_values: Array, items_total: int) -> Dictionary:
+	var copy: Dictionary = source_item_seq_copy_state(items_values, items_total)["copy"]
+	var copy_values: Array = copy["values"]
+	var copy_total: int = int(copy["total"])
+	for i in range(items_values.size()):
+		var amount: int = int(items_values[i])
+		if amount != 0:
+			var set_result: Dictionary = source_item_seq_set_state(copy_values, copy_total, i, -amount)
+			copy_values = set_result["values"]
+			copy_total = int(set_result["total"])
+	var result: Dictionary = source_sector_add_items_state(is_being_played, has_base, core_present, core_values, core_total, storage_capacity, info_values, info_total, info_storage_capacity, copy_values)
+	result["copy"] = {"values": copy_values, "total": copy_total}
+	return result
+
+# Sector.removeItem(Item, int) (N2685, Sector.java:213-217):
+#     public void removeItem(Item item, int amount){
+#         ItemSeq seq = new ItemSeq();
+#         seq.add(item, -amount);
+#         addItems(seq);
+#     }
+# VOID in Java; GD returns the addItems envelope
+# plus the built seq. The frame carries the sector
+# frame of addItems below plus the item id, the
+# amount and the item count sizing the fresh seq;
+# the add callee is the ported N2676 function.
+# Second of the six N2685 bundled methods, in Java
+# order removeItem (213) -> addItems (219).
+# TRAP (zero amount still saves): a zero amount
+# builds an all-zero seq, each skips every slot,
+# but the info branch still runs saveInfo.
+static func source_sector_remove_item_state(is_being_played: bool, has_base: bool, core_present: bool, core_values: Array, core_total: int, storage_capacity: int, info_values: Array, info_total: int, info_storage_capacity: int, item_id: int, amount: int, item_count: int) -> Dictionary:
+	var seq_values: Array = []
+	seq_values.resize(item_count)
+	seq_values.fill(0)
+	var seq: Dictionary = source_item_seq_add_item_amount_state(seq_values, 0, item_id, -amount)
+	var result: Dictionary = source_sector_add_items_state(is_being_played, has_base, core_present, core_values, core_total, storage_capacity, info_values, info_total, info_storage_capacity, seq["values"])
+	result["seq"] = seq
+	return result
+
+# Sector.addItems(ItemSeq) (N2685, Sector.java:219-232):
+#     public void addItems(ItemSeq items){
+#         if(isBeingPlayed()){
+#             if(state.rules.defaultTeam.core() != null){
+#                 ItemModule storage = state.rules.defaultTeam.items();
+#                 int cap = state.rules.defaultTeam.core().storageCapacity;
+#                 items.each((item, amount) -> storage.add(item, Math.min(cap - storage.get(item), amount)));
+#             }
+#         }else if(hasBase()){
+#             items.each((item, amount) -> info.items.add(item, Math.min(info.storageCapacity - info.items.get(item), amount)));
+#             info.items.checkNegative();
+#             saveInfo();
+#         }
+#     }
+# VOID in Java; GD returns the core/info state plus
+# the save_info flag. The frame carries the
+# precomputed isBeingPlayed/hasBase flags (the
+# N2672/N2673 callees), the core presence, core
+# storage values/total and storage capacity, the
+# info items values/total and storage capacity, and
+# the items values -- never the live Sector, team
+# or SectorInfo. each visits only nonzero slots.
+# The info branch threads the ported N2676 add and
+# N2677 checkNegative callees. Third of the six
+# N2685 bundled methods, in Java order addItems
+# (219) -> items (235).
+# TRAP (negative delta, no clamp): Math.min(cap -
+# stored, amount) is negative when stored exceeds
+# the cap, so adding can remove items -- replicated
+# exactly, never clamped at zero. TRAP (else-if):
+# while being played without a core, the hasBase
+# branch is not consulted. TRAP (played branch has
+# no checkNegative): core slots can go negative.
+static func source_sector_add_items_state(is_being_played: bool, has_base: bool, core_present: bool, core_values: Array, core_total: int, storage_capacity: int, info_values: Array, info_total: int, info_storage_capacity: int, items_values: Array) -> Dictionary:
+	var new_core_values: Array = core_values.duplicate()
+	var new_core_total: int = core_total
+	var new_info_values: Array = info_values.duplicate()
+	var new_info_total: int = info_total
+	var save_info: bool = false
+	if is_being_played:
+		if core_present:
+			for i in range(items_values.size()):
+				var amount: int = int(items_values[i])
+				if amount != 0:
+					var delta: int = mini(storage_capacity - int(new_core_values[i]), amount)
+					new_core_values[i] = int(new_core_values[i]) + delta
+					new_core_total += delta
+	elif has_base:
+		for i in range(items_values.size()):
+			var amount: int = int(items_values[i])
+			if amount != 0:
+				var delta: int = mini(info_storage_capacity - int(new_info_values[i]), amount)
+				var add_result: Dictionary = source_item_seq_add_item_amount_state(new_info_values, new_info_total, i, delta)
+				new_info_values = add_result["values"]
+				new_info_total = int(add_result["total"])
+		var checked: Dictionary = source_item_seq_check_negative_state(new_info_values, new_info_total)
+		new_info_values = checked["values"]
+		new_info_total = int(checked["total"])
+		save_info = true
+	return {"core_values": new_core_values, "core_total": new_core_total, "info_values": new_info_values, "info_total": new_info_total, "save_info": save_info}
+
+# Sector.items() (N2673, Sector.java:235-247):
+#     public ItemSeq items(){
+#         ItemSeq count = new ItemSeq();
+#         if(isBeingPlayed()){
+#             if(state.rules.defaultTeam.core() != null) count.add(state.rules.defaultTeam.items());
+#         }else{
+#             count.add(info.items);
+#         }
+#         return count;
+#     }
+# A fresh ItemSeq (the {values, total} model of
+# the N2623 copy): while this sector is being
+# played (the N2672 isBeingPlayed) the default
+# team core items are added when a core exists,
+# otherwise the sector info items. ItemSeq.add
+# adds only nonzero entries, so the result
+# values equal the source values and the total
+# is their sum; the frame carries the precomputed
+# core presence plus both values Arrays and the
+# item count for the empty played-no-core seq --
+# never the live Sector, team or SectorInfo.
+# Fifth of the five N2673 bundled Sector
+# methods, after getSize (Java 203).
+static func source_sector_items_state(is_game: bool, rules_sector_is_this: bool, game_over: bool, net_is_client: bool, core_present: bool, core_values: Array, info_values: Array, item_count: int) -> Dictionary:
+	var values: Array
+	if source_sector_is_being_played_state(is_game, rules_sector_is_this, game_over, net_is_client)["is_being_played"]:
+		values = core_values.duplicate() if core_present else []
+		if not core_present:
+			values.resize(item_count)
+			values.fill(0)
+	else:
+		values = info_values.duplicate()
+	var total := 0
+	for value in values:
+		total += int(value)
+	return {"items": {"values": values, "total": total}}
 
 # Sector.toString() (N2608, Sector.java:249-251):
 #     public String toString(){
@@ -2254,6 +2999,42 @@ static func source_liquid_can_extinguish_state(flammability: float, temperature:
 # the frame signals it with bar_color_present.
 static func source_liquid_bar_color_state(bar_color_present: bool, bar_color: Color, color: Color) -> Dictionary:
 	return {"bar_color": bar_color if bar_color_present else color}
+
+# Liquid.react(Liquid, float, Tile, float, float)
+# (N2685, Liquid.java:157-159):
+#     public float react(Liquid other, float amount, Tile tile, float x, float y){
+#         return 0f;
+#     }
+# The base liquid never reacts: the result is the
+# float 0f whatever the frame carries. The frame
+# carries the other liquid name descriptor, the
+# amount, the tile presence and the position --
+# never the live Liquid or Tile. Fifth of the six
+# N2685 bundled methods, in Java order barColor
+# (119) -> react (157) -> sense (171).
+# TRAP (positive zero): the literal 0f is positive
+# zero even for a negative-zero amount input.
+static func source_liquid_react_state(other_name: String, amount: float, tile_present: bool, x: float, y: float) -> Dictionary:
+	return {"react": 0.0}
+
+# CellLiquid.react(Liquid, float, Tile, float, float)
+# (N2685, CellLiquid.java:95-100):
+#     public float react(Liquid other, float amount, Tile tile, float x, float y){
+#         if(other == spreadTarget){
+#             return amount;
+#         }
+#         return 0f;
+#     }
+# Identity against the spreadTarget field, compared
+# by name descriptor in the frame (null when the
+# field is unset, which no other name matches).
+# Sixth of the six N2685 bundled methods, after the
+# Liquid.react base above.
+# TRAP (amount as-is): a matching amount returns
+# unchanged, including negative and negative-zero
+# amounts; a mismatch returns positive 0f.
+static func source_cell_liquid_react_state(other_name: String, spread_target_name: Variant, amount: float, tile_present: bool, x: float, y: float) -> Dictionary:
+	return {"react": amount if other_name == spread_target_name else 0.0}
 
 # MapLocales.copy() (N2656, MapLocales.java:35-44):
 #     public MapLocales copy(){
