@@ -313985,6 +313985,424 @@
       },
       "runtime_proof": "/root/C08TechNodeRemoveProof",
       "rule": "Source-backed TechTree.TechNode.remove() state."
+    },
+    "source_map_objectives_register_objective_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_register_objective_state",
+      "source_slice": "N2706",
+      "keys": {
+        "providers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "    public static void registerObjective(Prov<? extends MapObjective>... providers){",
+          "rule": "Provider class simple-name descriptors, in varargs order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_objective_state"
+          ]
+        },
+        "all_objective_types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            allObjectiveTypes.add(prov);",
+          "rule": "Current allObjectiveTypes simple-name list.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_objective_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesRegisterObjectiveProof",
+      "rule": "Source-backed MapObjectives.registerObjective(Prov<? extends MapObjective>...) state."
+    },
+    "source_map_objectives_register_objective_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_register_objective_state",
+      "source_slice": "N2706",
+      "keys": {
+        "all_objective_types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            allObjectiveTypes.add(prov);",
+          "rule": "allObjectiveTypes after appending every provider.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_objective_state"
+          ]
+        },
+        "class_tags": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            JsonIO.classTag(Strings.camelize(name), type);",
+          "rule": "Ordered [tag, simple_name] JsonIO.classTag pairs: camelize(name) then name, per provider.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_objective_state"
+          ]
+        },
+        "derived_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            String name = type.getSimpleName().replace(\"Objective\", \"\");",
+          "rule": "Derived name per provider (every Objective substring removed).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_objective_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesRegisterObjectiveProof",
+      "rule": "Source-backed MapObjectives.registerObjective(Prov<? extends MapObjective>...) state."
+    },
+    "source_map_objectives_register_marker_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_register_marker_state",
+      "source_slice": "N2706",
+      "keys": {
+        "providers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "    public static void registerMarker(Prov<? extends ObjectiveMarker>... providers){",
+          "rule": "Provider class simple-name descriptors, in varargs order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_marker_state"
+          ]
+        },
+        "all_marker_types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            allMarkerTypes.add(prov);",
+          "rule": "Current allMarkerTypes simple-name list.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_marker_state"
+          ]
+        },
+        "all_marker_type_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            allMarkerTypeNames.add(Strings.camelize(name));",
+          "rule": "Current allMarkerTypeNames list.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_marker_state"
+          ]
+        },
+        "marker_name_to_type": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            markerNameToType.put(name, prov);",
+          "rule": "Current markerNameToType map (name to provider simple name).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_marker_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesRegisterMarkerProof",
+      "rule": "Source-backed MapObjectives.registerMarker(Prov<? extends ObjectiveMarker>...) state."
+    },
+    "source_map_objectives_register_marker_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_register_marker_state",
+      "source_slice": "N2706",
+      "keys": {
+        "all_marker_types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            allMarkerTypes.add(prov);",
+          "rule": "allMarkerTypes after appending every provider.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_marker_state"
+          ]
+        },
+        "all_marker_type_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            allMarkerTypeNames.add(Strings.camelize(name));",
+          "rule": "allMarkerTypeNames after appending camelize(name) per provider.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_marker_state"
+          ]
+        },
+        "marker_name_to_type": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            markerNameToType.put(Strings.camelize(name), prov);",
+          "rule": "markerNameToType after putting name and camelize(name) per provider.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_marker_state"
+          ]
+        },
+        "class_tags": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            JsonIO.classTag(Strings.camelize(name), type);",
+          "rule": "Ordered [tag, simple_name] JsonIO.classTag pairs: camelize(name) then name, per provider.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_marker_state"
+          ]
+        },
+        "derived_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            String name = type.getSimpleName().replace(\"Marker\", \"\");",
+          "rule": "Derived name per provider (every Marker substring removed).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_marker_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesRegisterMarkerProof",
+      "rule": "Source-backed MapObjectives.registerMarker(Prov<? extends ObjectiveMarker>...) state."
+    },
+    "source_map_objectives_register_legacy_marker_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_register_legacy_marker_state",
+      "source_slice": "N2706",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "    public static void registerLegacyMarker(String name, Prov<? extends ObjectiveMarker> prov){",
+          "rule": "The legacy marker name.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_legacy_marker_state"
+          ]
+        },
+        "provider": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        Class<?> type = prov.get().getClass();",
+          "rule": "Provider class simple-name descriptor.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_legacy_marker_state"
+          ]
+        },
+        "marker_name_to_type": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        markerNameToType.put(name, prov);",
+          "rule": "Current markerNameToType map (name to provider simple name).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_legacy_marker_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesRegisterLegacyMarkerProof",
+      "rule": "Source-backed MapObjectives.registerLegacyMarker(String, Prov<? extends ObjectiveMarker>) state."
+    },
+    "source_map_objectives_register_legacy_marker_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_register_legacy_marker_state",
+      "source_slice": "N2706",
+      "keys": {
+        "marker_name_to_type": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        markerNameToType.put(Strings.camelize(name), prov);",
+          "rule": "markerNameToType after putting name and camelize(name).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_legacy_marker_state"
+          ]
+        },
+        "class_tags": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        JsonIO.classTag(Strings.camelize(name), type);",
+          "rule": "Ordered [tag, simple_name] JsonIO.classTag pairs: camelize(name) then name.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_register_legacy_marker_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesRegisterLegacyMarkerProof",
+      "rule": "Source-backed MapObjectives.registerLegacyMarker(String, Prov<? extends ObjectiveMarker>) state."
+    },
+    "source_map_objectives_add_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_add_state",
+      "source_slice": "N2706",
+      "keys": {
+        "objectives": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "    public void add(MapObjective... objectives){",
+          "rule": "Objective node descriptors {name, children}, in varargs order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_add_state"
+          ]
+        },
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        for(var objective : objectives) flatten(objective);",
+          "rule": "Current all list of flattened objective descriptors.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_add_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesAddProof",
+      "rule": "Source-backed MapObjectives.add(MapObjective...) state."
+    },
+    "source_map_objectives_add_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_add_state",
+      "source_slice": "N2706",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        for(var objective : objectives) flatten(objective);",
+          "rule": "all after flattening every given objective in order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_add_state"
+          ]
+        },
+        "added": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        for(var objective : objectives) flatten(objective);",
+          "rule": "Nodes added by this call, in flatten post-order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_add_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesAddProof",
+      "rule": "Source-backed MapObjectives.add(MapObjective...) state."
+    },
+    "source_map_objectives_flatten_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flatten_state",
+      "source_slice": "N2706",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        all.add(objective);",
+          "rule": "Current all list of flattened objective descriptors.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flatten_state"
+          ]
+        },
+        "objective": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "    private void flatten(MapObjective objective){",
+          "rule": "Objective node descriptor {name, children}.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flatten_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesFlattenProof",
+      "rule": "Source-backed MapObjectives.flatten(MapObjective) state."
+    },
+    "source_map_objectives_flatten_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_flatten_state",
+      "source_slice": "N2706",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        all.add(objective);",
+          "rule": "all after appending children post-order then the objective.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flatten_state"
+          ]
+        },
+        "objective": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        objective.children.clear();",
+          "rule": "The flattened objective descriptor with children cleared.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flatten_state"
+          ]
+        },
+        "added": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        for(var child : objective.children) flatten(child);",
+          "rule": "Nodes added by this call, in flatten post-order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_flatten_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesFlattenProof",
+      "rule": "Source-backed MapObjectives.flatten(MapObjective) state."
+    },
+    "source_map_objectives_each_running_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_each_running_state",
+      "source_slice": "N2706",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        all.each(MapObjective::qualified, cons);",
+          "rule": "all list of objective descriptors {name, qualified}.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_each_running_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesEachRunningProof",
+      "rule": "Source-backed MapObjectives.eachRunning(Cons<MapObjective>) state."
+    },
+    "source_map_objectives_each_running_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_each_running_state",
+      "source_slice": "N2706",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        all.each(MapObjective::qualified, cons);",
+          "rule": "Names of qualified objectives, in all order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_each_running_state"
+          ]
+        },
+        "visited_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        all.each(MapObjective::qualified, cons);",
+          "rule": "How many qualified objectives were visited.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_each_running_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesEachRunningProof",
+      "rule": "Source-backed MapObjectives.eachRunning(Cons<MapObjective>) state."
     }
   },
   "version": 1

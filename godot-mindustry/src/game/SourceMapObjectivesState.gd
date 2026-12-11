@@ -87,6 +87,108 @@ static func source_map_markers_size_state(count: int) -> Dictionary:
 	return {"size": count}
 
 
+# MapObjectives registry + flatten (N2706, batch C8-46
+# SLOT-B8 -- Tier B). Six methods of
+# mindustry.game.MapObjectives (MapObjectives.java):
+# registerObjective (81), registerMarker (93),
+# registerLegacyMarker (107), add (124), flatten (129),
+# eachRunning (160, inserted after any() below).
+# Frame: a provider is its class simple-name descriptor;
+# JsonIO.classTag calls become the ordered class_tags
+# list of [tag, simple_name] pairs (JsonIO itself is not
+# ported); objective nodes are {name, children} dicts.
+# GD never mutates frame inputs; results are copies.
+
+
+# arc Strings.camelize (Strings.java:481): first char
+# lowercased, spaces dropped, rest untouched.
+static func _map_objectives_camelize(text: String) -> String:
+	var result := ""
+	for i in text.length():
+		var c := text[i]
+		if i == 0:
+			result += c.to_lower()
+		elif c != " ":
+			result += c
+	return result
+
+
+# MapObjectives.registerObjective (MapObjectives.java:81-90).
+# name = simple name with every Objective substring removed;
+# tags are camelize(name) first, then name itself.
+static func source_map_objectives_register_objective_state(providers: Array, all_objective_types: Array) -> Dictionary:
+	var types := all_objective_types.duplicate()
+	var class_tags: Array = []
+	var derived_names: Array = []
+	for provider in providers:
+		types.append(provider)
+		var name: String = provider.replace("Objective", "")
+		derived_names.append(name)
+		class_tags.append([_map_objectives_camelize(name), provider])
+		class_tags.append([name, provider])
+	return {"all_objective_types": types, "class_tags": class_tags, "derived_names": derived_names}
+
+
+# MapObjectives.registerMarker (MapObjectives.java:93-105).
+# Duplicate registration appends to both lists again and
+# overwrites the name map entries, as in Java.
+static func source_map_objectives_register_marker_state(providers: Array, all_marker_types: Array, all_marker_type_names: Array, marker_name_to_type: Dictionary) -> Dictionary:
+	var types := all_marker_types.duplicate()
+	var names := all_marker_type_names.duplicate()
+	var name_map := marker_name_to_type.duplicate()
+	var class_tags: Array = []
+	var derived_names: Array = []
+	for provider in providers:
+		types.append(provider)
+		var name: String = provider.replace("Marker", "")
+		derived_names.append(name)
+		names.append(_map_objectives_camelize(name))
+		name_map[name] = provider
+		name_map[_map_objectives_camelize(name)] = provider
+		class_tags.append([_map_objectives_camelize(name), provider])
+		class_tags.append([name, provider])
+	return {"all_marker_types": types, "all_marker_type_names": names, "marker_name_to_type": name_map, "class_tags": class_tags, "derived_names": derived_names}
+
+
+# MapObjectives.registerLegacyMarker (MapObjectives.java:107-114).
+# Only the name map and class tags are touched; the type
+# and name lists are NOT appended to.
+static func source_map_objectives_register_legacy_marker_state(name: String, provider: String, marker_name_to_type: Dictionary) -> Dictionary:
+	var name_map := marker_name_to_type.duplicate()
+	name_map[name] = provider
+	name_map[_map_objectives_camelize(name)] = provider
+	var class_tags: Array = [[_map_objectives_camelize(name), provider], [name, provider]]
+	return {"marker_name_to_type": name_map, "class_tags": class_tags}
+
+
+# MapObjectives.add (MapObjectives.java:124-126):
+# flattens each given objective in order.
+static func source_map_objectives_add_state(objectives: Array, all: Array) -> Dictionary:
+	var result := all.duplicate()
+	var added: Array = []
+	for objective in objectives:
+		var step := source_map_objectives_flatten_state(result, objective)
+		result = step["all"]
+		added.append_array(step["added"])
+	return {"all": result, "added": added}
+
+
+# MapObjectives.flatten (MapObjectives.java:129-134):
+# children first (post-order), own children cleared,
+# then the objective itself is appended to all.
+static func source_map_objectives_flatten_state(all: Array, objective: Dictionary) -> Dictionary:
+	var result := all.duplicate()
+	var added: Array = []
+	for child in objective.get("children", []):
+		var step := source_map_objectives_flatten_state(result, child)
+		result = step["all"]
+		added.append_array(step["added"])
+	var flattened := objective.duplicate()
+	flattened["children"] = []
+	result.append(flattened)
+	added.append(flattened)
+	return {"all": result, "objective": flattened, "added": added}
+
 # MapObjectives.get(int) (MapObjectives.java:146-148):
 #     public @Nullable MapObjective get(int index){
 #         return index < 0 || index >= all.size ? null : all.get(index);
@@ -101,6 +203,17 @@ static func source_map_objectives_get_state(index: int, size: int, objective: Va
 # Frame: qualified() per objective is precomputed; the frame hands the qualified count.
 static func source_map_objectives_any_state(qualified_count: int) -> Dictionary:
 	return {"any": qualified_count > 0}
+
+
+# MapObjectives.eachRunning (MapObjectives.java:160-162):
+# qualified objectives only, in all order; the consumer
+# is not invoked, the visited names are returned.
+static func source_map_objectives_each_running_state(all: Array) -> Dictionary:
+	var visited: Array = []
+	for objective in all:
+		if objective.get("qualified", false):
+			visited.append(objective.get("name"))
+	return {"visited": visited, "visited_count": visited.size()}
 
 
 # MapObjectives.MapObjective.dependencyFinished() (MapObjectives.java:217-225):

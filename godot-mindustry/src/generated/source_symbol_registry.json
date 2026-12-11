@@ -246250,6 +246250,502 @@
         "test_reference_graph_and_actual_c08_tech_node_remove"
       ],
       "runtime_proof": "/root/C08TechNodeRemoveProof"
+    },
+    "source_map_objectives_register_objective_input.providers": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_objective_state",
+      "godot_symbol": "source_map_objectives_register_objective_input.providers",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerObjective(Prov<? extends MapObjective>...)",
+      "java_expr": "    public static void registerObjective(Prov<? extends MapObjective>... providers){",
+      "rule": "Provider class simple-name descriptors, in varargs order.",
+      "tests": [
+        "test_c08_map_objectives_register_objective_registration",
+        "test_all_c08_map_objectives_register_objective_input_evidence_is_exact",
+        "test_map_objectives_register_objective_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_objective"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterObjectiveProof"
+    },
+    "source_map_objectives_register_objective_input.all_objective_types": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_objective_state",
+      "godot_symbol": "source_map_objectives_register_objective_input.all_objective_types",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerObjective(Prov<? extends MapObjective>...)",
+      "java_expr": "            allObjectiveTypes.add(prov);",
+      "rule": "Current allObjectiveTypes simple-name list.",
+      "tests": [
+        "test_c08_map_objectives_register_objective_registration",
+        "test_all_c08_map_objectives_register_objective_input_evidence_is_exact",
+        "test_map_objectives_register_objective_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_objective"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterObjectiveProof"
+    },
+    "source_map_objectives_register_objective_result.all_objective_types": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_objective_state",
+      "godot_symbol": "source_map_objectives_register_objective_result.all_objective_types",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerObjective(Prov<? extends MapObjective>...)",
+      "java_expr": "            allObjectiveTypes.add(prov);",
+      "rule": "allObjectiveTypes after appending every provider.",
+      "tests": [
+        "test_c08_map_objectives_register_objective_registration",
+        "test_all_c08_map_objectives_register_objective_input_evidence_is_exact",
+        "test_map_objectives_register_objective_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_objective"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterObjectiveProof"
+    },
+    "source_map_objectives_register_objective_result.class_tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_objective_state",
+      "godot_symbol": "source_map_objectives_register_objective_result.class_tags",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerObjective(Prov<? extends MapObjective>...)",
+      "java_expr": "            JsonIO.classTag(Strings.camelize(name), type);",
+      "rule": "Ordered [tag, simple_name] JsonIO.classTag pairs: camelize(name) then name, per provider.",
+      "tests": [
+        "test_c08_map_objectives_register_objective_registration",
+        "test_all_c08_map_objectives_register_objective_input_evidence_is_exact",
+        "test_map_objectives_register_objective_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_objective"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterObjectiveProof"
+    },
+    "source_map_objectives_register_objective_result.derived_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_objective_state",
+      "godot_symbol": "source_map_objectives_register_objective_result.derived_names",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerObjective(Prov<? extends MapObjective>...)",
+      "java_expr": "            String name = type.getSimpleName().replace(\"Objective\", \"\");",
+      "rule": "Derived name per provider (every Objective substring removed).",
+      "tests": [
+        "test_c08_map_objectives_register_objective_registration",
+        "test_all_c08_map_objectives_register_objective_input_evidence_is_exact",
+        "test_map_objectives_register_objective_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_objective"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterObjectiveProof"
+    },
+    "source_map_objectives_register_marker_input.providers": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_marker_state",
+      "godot_symbol": "source_map_objectives_register_marker_input.providers",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerMarker(Prov<? extends ObjectiveMarker>...)",
+      "java_expr": "    public static void registerMarker(Prov<? extends ObjectiveMarker>... providers){",
+      "rule": "Provider class simple-name descriptors, in varargs order.",
+      "tests": [
+        "test_c08_map_objectives_register_marker_registration",
+        "test_all_c08_map_objectives_register_marker_input_evidence_is_exact",
+        "test_map_objectives_register_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterMarkerProof"
+    },
+    "source_map_objectives_register_marker_input.all_marker_types": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_marker_state",
+      "godot_symbol": "source_map_objectives_register_marker_input.all_marker_types",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerMarker(Prov<? extends ObjectiveMarker>...)",
+      "java_expr": "            allMarkerTypes.add(prov);",
+      "rule": "Current allMarkerTypes simple-name list.",
+      "tests": [
+        "test_c08_map_objectives_register_marker_registration",
+        "test_all_c08_map_objectives_register_marker_input_evidence_is_exact",
+        "test_map_objectives_register_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterMarkerProof"
+    },
+    "source_map_objectives_register_marker_input.all_marker_type_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_marker_state",
+      "godot_symbol": "source_map_objectives_register_marker_input.all_marker_type_names",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerMarker(Prov<? extends ObjectiveMarker>...)",
+      "java_expr": "            allMarkerTypeNames.add(Strings.camelize(name));",
+      "rule": "Current allMarkerTypeNames list.",
+      "tests": [
+        "test_c08_map_objectives_register_marker_registration",
+        "test_all_c08_map_objectives_register_marker_input_evidence_is_exact",
+        "test_map_objectives_register_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterMarkerProof"
+    },
+    "source_map_objectives_register_marker_input.marker_name_to_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_marker_state",
+      "godot_symbol": "source_map_objectives_register_marker_input.marker_name_to_type",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerMarker(Prov<? extends ObjectiveMarker>...)",
+      "java_expr": "            markerNameToType.put(name, prov);",
+      "rule": "Current markerNameToType map (name to provider simple name).",
+      "tests": [
+        "test_c08_map_objectives_register_marker_registration",
+        "test_all_c08_map_objectives_register_marker_input_evidence_is_exact",
+        "test_map_objectives_register_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterMarkerProof"
+    },
+    "source_map_objectives_register_marker_result.all_marker_types": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_marker_state",
+      "godot_symbol": "source_map_objectives_register_marker_result.all_marker_types",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerMarker(Prov<? extends ObjectiveMarker>...)",
+      "java_expr": "            allMarkerTypes.add(prov);",
+      "rule": "allMarkerTypes after appending every provider.",
+      "tests": [
+        "test_c08_map_objectives_register_marker_registration",
+        "test_all_c08_map_objectives_register_marker_input_evidence_is_exact",
+        "test_map_objectives_register_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterMarkerProof"
+    },
+    "source_map_objectives_register_marker_result.all_marker_type_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_marker_state",
+      "godot_symbol": "source_map_objectives_register_marker_result.all_marker_type_names",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerMarker(Prov<? extends ObjectiveMarker>...)",
+      "java_expr": "            allMarkerTypeNames.add(Strings.camelize(name));",
+      "rule": "allMarkerTypeNames after appending camelize(name) per provider.",
+      "tests": [
+        "test_c08_map_objectives_register_marker_registration",
+        "test_all_c08_map_objectives_register_marker_input_evidence_is_exact",
+        "test_map_objectives_register_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterMarkerProof"
+    },
+    "source_map_objectives_register_marker_result.marker_name_to_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_marker_state",
+      "godot_symbol": "source_map_objectives_register_marker_result.marker_name_to_type",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerMarker(Prov<? extends ObjectiveMarker>...)",
+      "java_expr": "            markerNameToType.put(Strings.camelize(name), prov);",
+      "rule": "markerNameToType after putting name and camelize(name) per provider.",
+      "tests": [
+        "test_c08_map_objectives_register_marker_registration",
+        "test_all_c08_map_objectives_register_marker_input_evidence_is_exact",
+        "test_map_objectives_register_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterMarkerProof"
+    },
+    "source_map_objectives_register_marker_result.class_tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_marker_state",
+      "godot_symbol": "source_map_objectives_register_marker_result.class_tags",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerMarker(Prov<? extends ObjectiveMarker>...)",
+      "java_expr": "            JsonIO.classTag(Strings.camelize(name), type);",
+      "rule": "Ordered [tag, simple_name] JsonIO.classTag pairs: camelize(name) then name, per provider.",
+      "tests": [
+        "test_c08_map_objectives_register_marker_registration",
+        "test_all_c08_map_objectives_register_marker_input_evidence_is_exact",
+        "test_map_objectives_register_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterMarkerProof"
+    },
+    "source_map_objectives_register_marker_result.derived_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_marker_state",
+      "godot_symbol": "source_map_objectives_register_marker_result.derived_names",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerMarker(Prov<? extends ObjectiveMarker>...)",
+      "java_expr": "            String name = type.getSimpleName().replace(\"Marker\", \"\");",
+      "rule": "Derived name per provider (every Marker substring removed).",
+      "tests": [
+        "test_c08_map_objectives_register_marker_registration",
+        "test_all_c08_map_objectives_register_marker_input_evidence_is_exact",
+        "test_map_objectives_register_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterMarkerProof"
+    },
+    "source_map_objectives_register_legacy_marker_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_legacy_marker_state",
+      "godot_symbol": "source_map_objectives_register_legacy_marker_input.name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerLegacyMarker(String, Prov<? extends ObjectiveMarker>)",
+      "java_expr": "    public static void registerLegacyMarker(String name, Prov<? extends ObjectiveMarker> prov){",
+      "rule": "The legacy marker name.",
+      "tests": [
+        "test_c08_map_objectives_register_legacy_marker_registration",
+        "test_all_c08_map_objectives_register_legacy_marker_input_evidence_is_exact",
+        "test_map_objectives_register_legacy_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_legacy_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterLegacyMarkerProof"
+    },
+    "source_map_objectives_register_legacy_marker_input.provider": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_legacy_marker_state",
+      "godot_symbol": "source_map_objectives_register_legacy_marker_input.provider",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerLegacyMarker(String, Prov<? extends ObjectiveMarker>)",
+      "java_expr": "        Class<?> type = prov.get().getClass();",
+      "rule": "Provider class simple-name descriptor.",
+      "tests": [
+        "test_c08_map_objectives_register_legacy_marker_registration",
+        "test_all_c08_map_objectives_register_legacy_marker_input_evidence_is_exact",
+        "test_map_objectives_register_legacy_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_legacy_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterLegacyMarkerProof"
+    },
+    "source_map_objectives_register_legacy_marker_input.marker_name_to_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_legacy_marker_state",
+      "godot_symbol": "source_map_objectives_register_legacy_marker_input.marker_name_to_type",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerLegacyMarker(String, Prov<? extends ObjectiveMarker>)",
+      "java_expr": "        markerNameToType.put(name, prov);",
+      "rule": "Current markerNameToType map (name to provider simple name).",
+      "tests": [
+        "test_c08_map_objectives_register_legacy_marker_registration",
+        "test_all_c08_map_objectives_register_legacy_marker_input_evidence_is_exact",
+        "test_map_objectives_register_legacy_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_legacy_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterLegacyMarkerProof"
+    },
+    "source_map_objectives_register_legacy_marker_result.marker_name_to_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_legacy_marker_state",
+      "godot_symbol": "source_map_objectives_register_legacy_marker_result.marker_name_to_type",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerLegacyMarker(String, Prov<? extends ObjectiveMarker>)",
+      "java_expr": "        markerNameToType.put(Strings.camelize(name), prov);",
+      "rule": "markerNameToType after putting name and camelize(name).",
+      "tests": [
+        "test_c08_map_objectives_register_legacy_marker_registration",
+        "test_all_c08_map_objectives_register_legacy_marker_input_evidence_is_exact",
+        "test_map_objectives_register_legacy_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_legacy_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterLegacyMarkerProof"
+    },
+    "source_map_objectives_register_legacy_marker_result.class_tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_register_legacy_marker_state",
+      "godot_symbol": "source_map_objectives_register_legacy_marker_result.class_tags",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.registerLegacyMarker(String, Prov<? extends ObjectiveMarker>)",
+      "java_expr": "        JsonIO.classTag(Strings.camelize(name), type);",
+      "rule": "Ordered [tag, simple_name] JsonIO.classTag pairs: camelize(name) then name.",
+      "tests": [
+        "test_c08_map_objectives_register_legacy_marker_registration",
+        "test_all_c08_map_objectives_register_legacy_marker_input_evidence_is_exact",
+        "test_map_objectives_register_legacy_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_legacy_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterLegacyMarkerProof"
+    },
+    "source_map_objectives_add_input.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_add_state",
+      "godot_symbol": "source_map_objectives_add_input.objectives",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.add(MapObjective...)",
+      "java_expr": "    public void add(MapObjective... objectives){",
+      "rule": "Objective node descriptors {name, children}, in varargs order.",
+      "tests": [
+        "test_c08_map_objectives_add_registration",
+        "test_all_c08_map_objectives_add_input_evidence_is_exact",
+        "test_map_objectives_add_state",
+        "test_reference_graph_and_actual_c08_map_objectives_add"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesAddProof"
+    },
+    "source_map_objectives_add_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_add_state",
+      "godot_symbol": "source_map_objectives_add_input.all",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.add(MapObjective...)",
+      "java_expr": "        for(var objective : objectives) flatten(objective);",
+      "rule": "Current all list of flattened objective descriptors.",
+      "tests": [
+        "test_c08_map_objectives_add_registration",
+        "test_all_c08_map_objectives_add_input_evidence_is_exact",
+        "test_map_objectives_add_state",
+        "test_reference_graph_and_actual_c08_map_objectives_add"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesAddProof"
+    },
+    "source_map_objectives_add_result.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_add_state",
+      "godot_symbol": "source_map_objectives_add_result.all",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.add(MapObjective...)",
+      "java_expr": "        for(var objective : objectives) flatten(objective);",
+      "rule": "all after flattening every given objective in order.",
+      "tests": [
+        "test_c08_map_objectives_add_registration",
+        "test_all_c08_map_objectives_add_input_evidence_is_exact",
+        "test_map_objectives_add_state",
+        "test_reference_graph_and_actual_c08_map_objectives_add"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesAddProof"
+    },
+    "source_map_objectives_add_result.added": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_add_state",
+      "godot_symbol": "source_map_objectives_add_result.added",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.add(MapObjective...)",
+      "java_expr": "        for(var objective : objectives) flatten(objective);",
+      "rule": "Nodes added by this call, in flatten post-order.",
+      "tests": [
+        "test_c08_map_objectives_add_registration",
+        "test_all_c08_map_objectives_add_input_evidence_is_exact",
+        "test_map_objectives_add_state",
+        "test_reference_graph_and_actual_c08_map_objectives_add"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesAddProof"
+    },
+    "source_map_objectives_flatten_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_flatten_state",
+      "godot_symbol": "source_map_objectives_flatten_input.all",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.flatten(MapObjective)",
+      "java_expr": "        all.add(objective);",
+      "rule": "Current all list of flattened objective descriptors.",
+      "tests": [
+        "test_c08_map_objectives_flatten_registration",
+        "test_all_c08_map_objectives_flatten_input_evidence_is_exact",
+        "test_map_objectives_flatten_state",
+        "test_reference_graph_and_actual_c08_map_objectives_flatten"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesFlattenProof"
+    },
+    "source_map_objectives_flatten_input.objective": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_flatten_state",
+      "godot_symbol": "source_map_objectives_flatten_input.objective",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.flatten(MapObjective)",
+      "java_expr": "    private void flatten(MapObjective objective){",
+      "rule": "Objective node descriptor {name, children}.",
+      "tests": [
+        "test_c08_map_objectives_flatten_registration",
+        "test_all_c08_map_objectives_flatten_input_evidence_is_exact",
+        "test_map_objectives_flatten_state",
+        "test_reference_graph_and_actual_c08_map_objectives_flatten"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesFlattenProof"
+    },
+    "source_map_objectives_flatten_result.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_flatten_state",
+      "godot_symbol": "source_map_objectives_flatten_result.all",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.flatten(MapObjective)",
+      "java_expr": "        all.add(objective);",
+      "rule": "all after appending children post-order then the objective.",
+      "tests": [
+        "test_c08_map_objectives_flatten_registration",
+        "test_all_c08_map_objectives_flatten_input_evidence_is_exact",
+        "test_map_objectives_flatten_state",
+        "test_reference_graph_and_actual_c08_map_objectives_flatten"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesFlattenProof"
+    },
+    "source_map_objectives_flatten_result.objective": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_flatten_state",
+      "godot_symbol": "source_map_objectives_flatten_result.objective",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.flatten(MapObjective)",
+      "java_expr": "        objective.children.clear();",
+      "rule": "The flattened objective descriptor with children cleared.",
+      "tests": [
+        "test_c08_map_objectives_flatten_registration",
+        "test_all_c08_map_objectives_flatten_input_evidence_is_exact",
+        "test_map_objectives_flatten_state",
+        "test_reference_graph_and_actual_c08_map_objectives_flatten"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesFlattenProof"
+    },
+    "source_map_objectives_flatten_result.added": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_flatten_state",
+      "godot_symbol": "source_map_objectives_flatten_result.added",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.flatten(MapObjective)",
+      "java_expr": "        for(var child : objective.children) flatten(child);",
+      "rule": "Nodes added by this call, in flatten post-order.",
+      "tests": [
+        "test_c08_map_objectives_flatten_registration",
+        "test_all_c08_map_objectives_flatten_input_evidence_is_exact",
+        "test_map_objectives_flatten_state",
+        "test_reference_graph_and_actual_c08_map_objectives_flatten"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesFlattenProof"
+    },
+    "source_map_objectives_each_running_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_each_running_state",
+      "godot_symbol": "source_map_objectives_each_running_input.all",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.eachRunning(Cons<MapObjective>)",
+      "java_expr": "        all.each(MapObjective::qualified, cons);",
+      "rule": "all list of objective descriptors {name, qualified}.",
+      "tests": [
+        "test_c08_map_objectives_each_running_registration",
+        "test_all_c08_map_objectives_each_running_input_evidence_is_exact",
+        "test_map_objectives_each_running_state",
+        "test_reference_graph_and_actual_c08_map_objectives_each_running"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesEachRunningProof"
+    },
+    "source_map_objectives_each_running_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_each_running_state",
+      "godot_symbol": "source_map_objectives_each_running_result.visited",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.eachRunning(Cons<MapObjective>)",
+      "java_expr": "        all.each(MapObjective::qualified, cons);",
+      "rule": "Names of qualified objectives, in all order.",
+      "tests": [
+        "test_c08_map_objectives_each_running_registration",
+        "test_all_c08_map_objectives_each_running_input_evidence_is_exact",
+        "test_map_objectives_each_running_state",
+        "test_reference_graph_and_actual_c08_map_objectives_each_running"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesEachRunningProof"
+    },
+    "source_map_objectives_each_running_result.visited_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_each_running_state",
+      "godot_symbol": "source_map_objectives_each_running_result.visited_count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.eachRunning(Cons<MapObjective>)",
+      "java_expr": "        all.each(MapObjective::qualified, cons);",
+      "rule": "How many qualified objectives were visited.",
+      "tests": [
+        "test_c08_map_objectives_each_running_registration",
+        "test_all_c08_map_objectives_each_running_input_evidence_is_exact",
+        "test_map_objectives_each_running_state",
+        "test_reference_graph_and_actual_c08_map_objectives_each_running"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesEachRunningProof"
     }
   },
   "version": 1

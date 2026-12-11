@@ -116968,6 +116968,207 @@
       ],
       "runtime_proof": "/root/C08TechNodeRemoveProof",
       "rule": "Source-backed TechTree.TechNode.remove() state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_register_objective_state": {
+      "status": "active",
+      "source_slice": "N2706",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.registerObjective(Prov<? extends MapObjective>...)",
+      "params": [
+        {
+          "name": "providers",
+          "type": "Array",
+          "schema": "source_map_objectives_register_objective_input.providers"
+        },
+        {
+          "name": "all_objective_types",
+          "type": "Array",
+          "schema": "source_map_objectives_register_objective_input.all_objective_types"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "all_objective_types",
+        "class_tags",
+        "derived_names"
+      ],
+      "tests": [
+        "test_c08_map_objectives_register_objective_registration",
+        "test_all_c08_map_objectives_register_objective_input_evidence_is_exact",
+        "test_map_objectives_register_objective_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_objective"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterObjectiveProof",
+      "rule": "Source-backed MapObjectives.registerObjective(Prov<? extends MapObjective>...) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_register_marker_state": {
+      "status": "active",
+      "source_slice": "N2706",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.registerMarker(Prov<? extends ObjectiveMarker>...)",
+      "params": [
+        {
+          "name": "providers",
+          "type": "Array",
+          "schema": "source_map_objectives_register_marker_input.providers"
+        },
+        {
+          "name": "all_marker_types",
+          "type": "Array",
+          "schema": "source_map_objectives_register_marker_input.all_marker_types"
+        },
+        {
+          "name": "all_marker_type_names",
+          "type": "Array",
+          "schema": "source_map_objectives_register_marker_input.all_marker_type_names"
+        },
+        {
+          "name": "marker_name_to_type",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_register_marker_input.marker_name_to_type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "all_marker_types",
+        "all_marker_type_names",
+        "marker_name_to_type",
+        "class_tags",
+        "derived_names"
+      ],
+      "tests": [
+        "test_c08_map_objectives_register_marker_registration",
+        "test_all_c08_map_objectives_register_marker_input_evidence_is_exact",
+        "test_map_objectives_register_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterMarkerProof",
+      "rule": "Source-backed MapObjectives.registerMarker(Prov<? extends ObjectiveMarker>...) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_register_legacy_marker_state": {
+      "status": "active",
+      "source_slice": "N2706",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.registerLegacyMarker(String, Prov<? extends ObjectiveMarker>)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_map_objectives_register_legacy_marker_input.name"
+        },
+        {
+          "name": "provider",
+          "type": "String",
+          "schema": "source_map_objectives_register_legacy_marker_input.provider"
+        },
+        {
+          "name": "marker_name_to_type",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_register_legacy_marker_input.marker_name_to_type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker_name_to_type",
+        "class_tags"
+      ],
+      "tests": [
+        "test_c08_map_objectives_register_legacy_marker_registration",
+        "test_all_c08_map_objectives_register_legacy_marker_input_evidence_is_exact",
+        "test_map_objectives_register_legacy_marker_state",
+        "test_reference_graph_and_actual_c08_map_objectives_register_legacy_marker"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesRegisterLegacyMarkerProof",
+      "rule": "Source-backed MapObjectives.registerLegacyMarker(String, Prov<? extends ObjectiveMarker>) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_add_state": {
+      "status": "active",
+      "source_slice": "N2706",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.add(MapObjective...)",
+      "params": [
+        {
+          "name": "objectives",
+          "type": "Array",
+          "schema": "source_map_objectives_add_input.objectives"
+        },
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_map_objectives_add_input.all"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "all",
+        "added"
+      ],
+      "tests": [
+        "test_c08_map_objectives_add_registration",
+        "test_all_c08_map_objectives_add_input_evidence_is_exact",
+        "test_map_objectives_add_state",
+        "test_reference_graph_and_actual_c08_map_objectives_add"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesAddProof",
+      "rule": "Source-backed MapObjectives.add(MapObjective...) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_flatten_state": {
+      "status": "active",
+      "source_slice": "N2706",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.flatten(MapObjective)",
+      "params": [
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_map_objectives_flatten_input.all"
+        },
+        {
+          "name": "objective",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_flatten_input.objective"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "all",
+        "objective",
+        "added"
+      ],
+      "tests": [
+        "test_c08_map_objectives_flatten_registration",
+        "test_all_c08_map_objectives_flatten_input_evidence_is_exact",
+        "test_map_objectives_flatten_state",
+        "test_reference_graph_and_actual_c08_map_objectives_flatten"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesFlattenProof",
+      "rule": "Source-backed MapObjectives.flatten(MapObjective) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_each_running_state": {
+      "status": "active",
+      "source_slice": "N2706",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.eachRunning(Cons<MapObjective>)",
+      "params": [
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_map_objectives_each_running_input.all"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "visited_count"
+      ],
+      "tests": [
+        "test_c08_map_objectives_each_running_registration",
+        "test_all_c08_map_objectives_each_running_input_evidence_is_exact",
+        "test_map_objectives_each_running_state",
+        "test_reference_graph_and_actual_c08_map_objectives_each_running"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesEachRunningProof",
+      "rule": "Source-backed MapObjectives.eachRunning(Cons<MapObjective>) state."
     }
   },
   "policy": {
