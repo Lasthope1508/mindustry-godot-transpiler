@@ -307185,6 +307185,741 @@
       },
       "runtime_proof": "/root/C08AttackIndicatorsUpdateProof",
       "rule": "Source-backed AttackIndicators.update() state from AttackIndicators.java."
+    },
+    "source_net_connection_kick_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_kick_state",
+      "source_slice": "N2694",
+      "keys": {
+        "reason": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(KickReason.kick);",
+          "rule": "Arbitrary kick message argument to the private kick callee; null for KickReason overloads.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_state"
+          ]
+        },
+        "kick_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(KickReason.kick);",
+          "rule": "KickReason enum name argument to the private kick callee; null for String overloads.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_state"
+          ]
+        },
+        "duration": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(KickReason.kick);",
+          "rule": "Kick duration in milliseconds argument to the private kick callee (Java long).",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionKickProof",
+      "rule": "Source-backed NetConnection.kick() state from NetConnection.java."
+    },
+    "source_net_connection_kick_reason_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_kick_reason_state",
+      "source_slice": "N2694",
+      "keys": {
+        "reason": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "    public void kick(KickReason reason){",
+          "rule": "KickReason enum name token (kick, banned, vote, gameover, ...).",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_reason_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionKickReasonProof",
+      "rule": "Source-backed NetConnection.kick(KickReason) state from NetConnection.java."
+    },
+    "source_net_connection_kick_reason_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_kick_reason_state",
+      "source_slice": "N2694",
+      "keys": {
+        "reason": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(reason, (reason == KickReason.kick || reason == KickReason.banned || reason == KickReason.vote) ? 30 * 1000 : 0);",
+          "rule": "Arbitrary kick message argument to the private kick callee; null for KickReason overloads.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_reason_state"
+          ]
+        },
+        "kick_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(reason, (reason == KickReason.kick || reason == KickReason.banned || reason == KickReason.vote) ? 30 * 1000 : 0);",
+          "rule": "KickReason enum name argument to the private kick callee; null for String overloads.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_reason_state"
+          ]
+        },
+        "duration": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(reason, (reason == KickReason.kick || reason == KickReason.banned || reason == KickReason.vote) ? 30 * 1000 : 0);",
+          "rule": "Kick duration in milliseconds argument to the private kick callee (Java long).",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_reason_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionKickReasonProof",
+      "rule": "Source-backed NetConnection.kick(KickReason) state from NetConnection.java."
+    },
+    "source_net_connection_kick_reason_duration_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_kick_reason_duration_state",
+      "source_slice": "N2694",
+      "keys": {
+        "reason": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "    public void kick(KickReason reason, long kickDuration){",
+          "rule": "KickReason enum name token.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_reason_duration_state"
+          ]
+        },
+        "kick_duration": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "    public void kick(KickReason reason, long kickDuration){",
+          "rule": "Kick duration in milliseconds (Java long).",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_reason_duration_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionKickReasonDurationProof",
+      "rule": "Source-backed NetConnection.kick(KickReason, long) state from NetConnection.java."
+    },
+    "source_net_connection_kick_reason_duration_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_kick_reason_duration_state",
+      "source_slice": "N2694",
+      "keys": {
+        "reason": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(null, reason, kickDuration);",
+          "rule": "Arbitrary kick message argument to the private kick callee; null for KickReason overloads.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_reason_duration_state"
+          ]
+        },
+        "kick_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(null, reason, kickDuration);",
+          "rule": "KickReason enum name argument to the private kick callee; null for String overloads.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_reason_duration_state"
+          ]
+        },
+        "duration": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(null, reason, kickDuration);",
+          "rule": "Kick duration in milliseconds argument to the private kick callee (Java long).",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_reason_duration_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionKickReasonDurationProof",
+      "rule": "Source-backed NetConnection.kick(KickReason, long) state from NetConnection.java."
+    },
+    "source_net_connection_kick_message_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_kick_message_state",
+      "source_slice": "N2694",
+      "keys": {
+        "reason": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "    public void kick(String reason){",
+          "rule": "Arbitrary kick message.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_message_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionKickMessageProof",
+      "rule": "Source-backed NetConnection.kick(String) state from NetConnection.java."
+    },
+    "source_net_connection_kick_message_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_kick_message_state",
+      "source_slice": "N2694",
+      "keys": {
+        "reason": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(reason, null, 30 * 1000);",
+          "rule": "Arbitrary kick message argument to the private kick callee; null for KickReason overloads.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_message_state"
+          ]
+        },
+        "kick_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(reason, null, 30 * 1000);",
+          "rule": "KickReason enum name argument to the private kick callee; null for String overloads.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_message_state"
+          ]
+        },
+        "duration": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(reason, null, 30 * 1000);",
+          "rule": "Kick duration in milliseconds argument to the private kick callee (Java long).",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_message_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionKickMessageProof",
+      "rule": "Source-backed NetConnection.kick(String) state from NetConnection.java."
+    },
+    "source_net_connection_kick_message_duration_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_kick_message_duration_state",
+      "source_slice": "N2694",
+      "keys": {
+        "reason": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "    public void kick(String reason, long duration){",
+          "rule": "Arbitrary kick message; may be null in Java.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_message_duration_state"
+          ]
+        },
+        "duration": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "    public void kick(String reason, long duration){",
+          "rule": "Kick duration in milliseconds (Java long).",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_message_duration_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionKickMessageDurationProof",
+      "rule": "Source-backed NetConnection.kick(String, long) state from NetConnection.java."
+    },
+    "source_net_connection_kick_message_duration_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_kick_message_duration_state",
+      "source_slice": "N2694",
+      "keys": {
+        "reason": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(reason, null, duration);",
+          "rule": "Arbitrary kick message argument to the private kick callee; null for KickReason overloads.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_message_duration_state"
+          ]
+        },
+        "kick_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(reason, null, duration);",
+          "rule": "KickReason enum name argument to the private kick callee; null for String overloads.",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_message_duration_state"
+          ]
+        },
+        "duration": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        kick(reason, null, duration);",
+          "rule": "Kick duration in milliseconds argument to the private kick callee (Java long).",
+          "used_by": [
+            "SourceNetState.source_net_connection_kick_message_duration_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionKickMessageDurationProof",
+      "rule": "Source-backed NetConnection.kick(String, long) state from NetConnection.java."
+    },
+    "source_net_connection_send_stream_async_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_send_stream_async_state",
+      "source_slice": "N2694",
+      "keys": {
+        "stream": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "    public void sendStreamAsync(Streamable stream, ByteArrayOutputStream data){",
+          "rule": "Streamable descriptor token.",
+          "used_by": [
+            "SourceNetState.source_net_connection_send_stream_async_state"
+          ]
+        },
+        "data": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "    public void sendStreamAsync(Streamable stream, ByteArrayOutputStream data){",
+          "rule": "ByteArrayOutputStream contents as bytes.",
+          "used_by": [
+            "SourceNetState.source_net_connection_send_stream_async_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionSendStreamAsyncProof",
+      "rule": "Source-backed NetConnection.sendStreamAsync(Streamable, ByteArrayOutputStream) state from NetConnection.java."
+    },
+    "source_net_connection_send_stream_async_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_send_stream_async_state",
+      "source_slice": "N2694",
+      "keys": {
+        "stream": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        //default implementation assumes async stream sending is allowed",
+          "rule": "Streamable descriptor token, passed through by identity.",
+          "used_by": [
+            "SourceNetState.source_net_connection_send_stream_async_state"
+          ]
+        },
+        "data": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        //default implementation assumes async stream sending is allowed",
+          "rule": "ByteArrayOutputStream contents as bytes (data.toByteArray() copy).",
+          "used_by": [
+            "SourceNetState.source_net_connection_send_stream_async_state"
+          ]
+        },
+        "dispatch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        //default implementation assumes async stream sending is allowed",
+          "rule": "Callee the Java body dispatches to: send_stream (the Streamable overload, not ported).",
+          "used_by": [
+            "SourceNetState.source_net_connection_send_stream_async_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionSendStreamAsyncProof",
+      "rule": "Source-backed NetConnection.sendStreamAsync(Streamable, ByteArrayOutputStream) state from NetConnection.java."
+    },
+    "source_net_connection_send_stream_data_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_send_stream_data_state",
+      "source_slice": "N2694",
+      "keys": {
+        "stream": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "    public void sendStream(Streamable stream, ByteArrayOutputStream data){",
+          "rule": "Streamable descriptor token.",
+          "used_by": [
+            "SourceNetState.source_net_connection_send_stream_data_state"
+          ]
+        },
+        "data": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "    public void sendStream(Streamable stream, ByteArrayOutputStream data){",
+          "rule": "ByteArrayOutputStream contents as bytes.",
+          "used_by": [
+            "SourceNetState.source_net_connection_send_stream_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionSendStreamDataProof",
+      "rule": "Source-backed NetConnection.sendStream(Streamable, ByteArrayOutputStream) state from NetConnection.java."
+    },
+    "source_net_connection_send_stream_data_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_connection_send_stream_data_state",
+      "source_slice": "N2694",
+      "keys": {
+        "stream": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        stream.stream = new ByteArrayInputStream(data.toByteArray());",
+          "rule": "Streamable descriptor token, passed through by identity.",
+          "used_by": [
+            "SourceNetState.source_net_connection_send_stream_data_state"
+          ]
+        },
+        "data": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        stream.stream = new ByteArrayInputStream(data.toByteArray());",
+          "rule": "ByteArrayOutputStream contents as bytes (data.toByteArray() copy).",
+          "used_by": [
+            "SourceNetState.source_net_connection_send_stream_data_state"
+          ]
+        },
+        "dispatch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetConnection.java",
+          "java_expr": "        stream.stream = new ByteArrayInputStream(data.toByteArray());",
+          "rule": "Callee the Java body dispatches to: send_stream (the Streamable overload, not ported).",
+          "used_by": [
+            "SourceNetState.source_net_connection_send_stream_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetConnectionSendStreamDataProof",
+      "rule": "Source-backed NetConnection.sendStream(Streamable, ByteArrayOutputStream) state from NetConnection.java."
+    },
+    "source_packet_read_length_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_packet_read_length_state",
+      "source_slice": "N2694",
+      "keys": {
+        "read": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packet.java",
+          "java_expr": "    public void read(Reads read, int length){",
+          "rule": "Reads descriptor token.",
+          "used_by": [
+            "SourceNetState.source_packet_read_length_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packet.java",
+          "java_expr": "    public void read(Reads read, int length){",
+          "rule": "Length argument; ignored by the Java body.",
+          "used_by": [
+            "SourceNetState.source_packet_read_length_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PacketReadLengthProof",
+      "rule": "Source-backed Packet.read(Reads, int) state from Packet.java."
+    },
+    "source_packet_read_length_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_packet_read_length_state",
+      "source_slice": "N2694",
+      "keys": {
+        "read": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packet.java",
+          "java_expr": "        read(read);",
+          "rule": "Reads descriptor token, passed through by identity.",
+          "used_by": [
+            "SourceNetState.source_packet_read_length_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packet.java",
+          "java_expr": "        read(read);",
+          "rule": "Length argument verbatim; the callee ignores it.",
+          "used_by": [
+            "SourceNetState.source_packet_read_length_state"
+          ]
+        },
+        "dispatch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packet.java",
+          "java_expr": "        read(read);",
+          "rule": "Callee the Java body dispatches to: read.",
+          "used_by": [
+            "SourceNetState.source_packet_read_length_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PacketReadLengthProof",
+      "rule": "Source-backed Packet.read(Reads, int) state from Packet.java."
+    },
+    "source_net_handle_client_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_handle_client_state",
+      "source_slice": "N2694",
+      "keys": {
+        "client_listeners": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public <T> void handleClient(Class<T> type, Cons<T> listener){",
+          "rule": "clientListeners ObjectMap as a Dictionary frame type token -> listener token.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public <T> void handleClient(Class<T> type, Cons<T> listener){",
+          "rule": "Packet class token key.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_state"
+          ]
+        },
+        "listener": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public <T> void handleClient(Class<T> type, Cons<T> listener){",
+          "rule": "Listener descriptor token; registered only, never invoked.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetHandleClientProof",
+      "rule": "Source-backed Net.handleClient(Class, Cons) state from Net.java."
+    },
+    "source_net_handle_client_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_handle_client_state",
+      "source_slice": "N2694",
+      "keys": {
+        "client_listeners": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        clientListeners.put(type, listener);",
+          "rule": "New Dictionary with the listener put under the type key; input never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetHandleClientProof",
+      "rule": "Source-backed Net.handleClient(Class, Cons) state from Net.java."
+    },
+    "source_net_handle_server_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_handle_server_state",
+      "source_slice": "N2694",
+      "keys": {
+        "server_listeners": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public <T> void handleServer(Class<T> type, Cons2<NetConnection, T> listener){",
+          "rule": "serverListeners ObjectMap as a Dictionary frame type token -> listener token.",
+          "used_by": [
+            "SourceNetState.source_net_handle_server_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public <T> void handleServer(Class<T> type, Cons2<NetConnection, T> listener){",
+          "rule": "Packet class token key.",
+          "used_by": [
+            "SourceNetState.source_net_handle_server_state"
+          ]
+        },
+        "listener": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public <T> void handleServer(Class<T> type, Cons2<NetConnection, T> listener){",
+          "rule": "Listener descriptor token; registered only, never invoked.",
+          "used_by": [
+            "SourceNetState.source_net_handle_server_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetHandleServerProof",
+      "rule": "Source-backed Net.handleServer(Class, Cons2) state from Net.java."
+    },
+    "source_net_handle_server_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_handle_server_state",
+      "source_slice": "N2694",
+      "keys": {
+        "server_listeners": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        serverListeners.put(type, (Cons2<NetConnection, Object>)listener);",
+          "rule": "New Dictionary with the listener put under the type key; input never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_handle_server_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetHandleServerProof",
+      "rule": "Source-backed Net.handleServer(Class, Cons2) state from Net.java."
+    },
+    "source_arc_net_provider_set_connect_filter_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_set_connect_filter_state",
+      "source_slice": "N2694",
+      "keys": {
+        "connect_filter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "    public void setConnectFilter(Server.ServerConnectFilter connectFilter){",
+          "rule": "ServerConnectFilter descriptor token; may be null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_set_connect_filter_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderSetConnectFilterProof",
+      "rule": "Source-backed ArcNetProvider.setConnectFilter(ServerConnectFilter) state from ArcNetProvider.java."
+    },
+    "source_arc_net_provider_set_connect_filter_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_set_connect_filter_state",
+      "source_slice": "N2694",
+      "keys": {
+        "connect_filter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        server.setConnectFilter(connectFilter);",
+          "rule": "Filter descriptor token, passed through by identity.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_set_connect_filter_state"
+          ]
+        },
+        "dispatch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        server.setConnectFilter(connectFilter);",
+          "rule": "Callee the Java body dispatches to: server_set_connect_filter.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_set_connect_filter_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderSetConnectFilterProof",
+      "rule": "Source-backed ArcNetProvider.setConnectFilter(ServerConnectFilter) state from ArcNetProvider.java."
+    },
+    "source_arc_net_provider_get_connect_filter_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_get_connect_filter_state",
+      "source_slice": "N2694",
+      "keys": {
+        "connect_filter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "    public @Nullable ServerConnectFilter getConnectFilter(){",
+          "rule": "Server current ServerConnectFilter descriptor token; null when unset.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_get_connect_filter_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderGetConnectFilterProof",
+      "rule": "Source-backed ArcNetProvider.getConnectFilter() state from ArcNetProvider.java."
+    },
+    "source_arc_net_provider_get_connect_filter_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_get_connect_filter_state",
+      "source_slice": "N2694",
+      "keys": {
+        "connect_filter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        return server.getConnectFilter();",
+          "rule": "Filter descriptor token returned as-is, identity preserved.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_get_connect_filter_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderGetConnectFilterProof",
+      "rule": "Source-backed ArcNetProvider.getConnectFilter() state from ArcNetProvider.java."
+    },
+    "source_arc_net_provider_get_connections_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_get_connections_state",
+      "source_slice": "N2694",
+      "keys": {
+        "connections": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "    public Iterable<ArcConnection> getConnections(){",
+          "rule": "connections field as an Array of connection tokens.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_get_connections_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderGetConnectionsProof",
+      "rule": "Source-backed ArcNetProvider.getConnections() state from ArcNetProvider.java."
+    },
+    "source_arc_net_provider_get_connections_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_get_connections_state",
+      "source_slice": "N2694",
+      "keys": {
+        "connections": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        return connections;",
+          "rule": "The same Array returned by identity, no copy.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_get_connections_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderGetConnectionsProof",
+      "rule": "Source-backed ArcNetProvider.getConnections() state from ArcNetProvider.java."
     }
   },
   "version": 1

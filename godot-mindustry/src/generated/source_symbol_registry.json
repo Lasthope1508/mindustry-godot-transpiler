@@ -238106,6 +238106,822 @@
         "test_reference_graph_and_actual_c08_attack_indicators_update"
       ],
       "runtime_proof": "/root/C08AttackIndicatorsUpdateProof"
+    },
+    "source_net_connection_kick_result.reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_state",
+      "godot_symbol": "source_net_connection_kick_result.reason",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick()",
+      "java_expr": "        kick(KickReason.kick);",
+      "rule": "Arbitrary kick message argument to the private kick callee; null for KickReason overloads.",
+      "tests": [
+        "test_c08_net_connection_kick_registration",
+        "test_all_c08_net_connection_kick_input_evidence_is_exact",
+        "test_net_connection_kick_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickProof"
+    },
+    "source_net_connection_kick_result.kick_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_state",
+      "godot_symbol": "source_net_connection_kick_result.kick_type",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick()",
+      "java_expr": "        kick(KickReason.kick);",
+      "rule": "KickReason enum name argument to the private kick callee; null for String overloads.",
+      "tests": [
+        "test_c08_net_connection_kick_registration",
+        "test_all_c08_net_connection_kick_input_evidence_is_exact",
+        "test_net_connection_kick_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickProof"
+    },
+    "source_net_connection_kick_result.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_state",
+      "godot_symbol": "source_net_connection_kick_result.duration",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick()",
+      "java_expr": "        kick(KickReason.kick);",
+      "rule": "Kick duration in milliseconds argument to the private kick callee (Java long).",
+      "tests": [
+        "test_c08_net_connection_kick_registration",
+        "test_all_c08_net_connection_kick_input_evidence_is_exact",
+        "test_net_connection_kick_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickProof"
+    },
+    "source_net_connection_kick_reason_input.reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_reason_state",
+      "godot_symbol": "source_net_connection_kick_reason_input.reason",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(KickReason)",
+      "java_expr": "    public void kick(KickReason reason){",
+      "rule": "KickReason enum name token (kick, banned, vote, gameover, ...).",
+      "tests": [
+        "test_c08_net_connection_kick_reason_registration",
+        "test_all_c08_net_connection_kick_reason_input_evidence_is_exact",
+        "test_net_connection_kick_reason_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_reason"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickReasonProof"
+    },
+    "source_net_connection_kick_reason_result.reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_reason_state",
+      "godot_symbol": "source_net_connection_kick_reason_result.reason",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(KickReason)",
+      "java_expr": "        kick(reason, (reason == KickReason.kick || reason == KickReason.banned || reason == KickReason.vote) ? 30 * 1000 : 0);",
+      "rule": "Arbitrary kick message argument to the private kick callee; null for KickReason overloads.",
+      "tests": [
+        "test_c08_net_connection_kick_reason_registration",
+        "test_all_c08_net_connection_kick_reason_input_evidence_is_exact",
+        "test_net_connection_kick_reason_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_reason"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickReasonProof"
+    },
+    "source_net_connection_kick_reason_result.kick_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_reason_state",
+      "godot_symbol": "source_net_connection_kick_reason_result.kick_type",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(KickReason)",
+      "java_expr": "        kick(reason, (reason == KickReason.kick || reason == KickReason.banned || reason == KickReason.vote) ? 30 * 1000 : 0);",
+      "rule": "KickReason enum name argument to the private kick callee; null for String overloads.",
+      "tests": [
+        "test_c08_net_connection_kick_reason_registration",
+        "test_all_c08_net_connection_kick_reason_input_evidence_is_exact",
+        "test_net_connection_kick_reason_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_reason"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickReasonProof"
+    },
+    "source_net_connection_kick_reason_result.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_reason_state",
+      "godot_symbol": "source_net_connection_kick_reason_result.duration",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(KickReason)",
+      "java_expr": "        kick(reason, (reason == KickReason.kick || reason == KickReason.banned || reason == KickReason.vote) ? 30 * 1000 : 0);",
+      "rule": "Kick duration in milliseconds argument to the private kick callee (Java long).",
+      "tests": [
+        "test_c08_net_connection_kick_reason_registration",
+        "test_all_c08_net_connection_kick_reason_input_evidence_is_exact",
+        "test_net_connection_kick_reason_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_reason"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickReasonProof"
+    },
+    "source_net_connection_kick_reason_duration_input.reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_reason_duration_state",
+      "godot_symbol": "source_net_connection_kick_reason_duration_input.reason",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(KickReason, long)",
+      "java_expr": "    public void kick(KickReason reason, long kickDuration){",
+      "rule": "KickReason enum name token.",
+      "tests": [
+        "test_c08_net_connection_kick_reason_duration_registration",
+        "test_all_c08_net_connection_kick_reason_duration_input_evidence_is_exact",
+        "test_net_connection_kick_reason_duration_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_reason_duration"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickReasonDurationProof"
+    },
+    "source_net_connection_kick_reason_duration_input.kick_duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_reason_duration_state",
+      "godot_symbol": "source_net_connection_kick_reason_duration_input.kick_duration",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(KickReason, long)",
+      "java_expr": "    public void kick(KickReason reason, long kickDuration){",
+      "rule": "Kick duration in milliseconds (Java long).",
+      "tests": [
+        "test_c08_net_connection_kick_reason_duration_registration",
+        "test_all_c08_net_connection_kick_reason_duration_input_evidence_is_exact",
+        "test_net_connection_kick_reason_duration_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_reason_duration"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickReasonDurationProof"
+    },
+    "source_net_connection_kick_reason_duration_result.reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_reason_duration_state",
+      "godot_symbol": "source_net_connection_kick_reason_duration_result.reason",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(KickReason, long)",
+      "java_expr": "        kick(null, reason, kickDuration);",
+      "rule": "Arbitrary kick message argument to the private kick callee; null for KickReason overloads.",
+      "tests": [
+        "test_c08_net_connection_kick_reason_duration_registration",
+        "test_all_c08_net_connection_kick_reason_duration_input_evidence_is_exact",
+        "test_net_connection_kick_reason_duration_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_reason_duration"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickReasonDurationProof"
+    },
+    "source_net_connection_kick_reason_duration_result.kick_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_reason_duration_state",
+      "godot_symbol": "source_net_connection_kick_reason_duration_result.kick_type",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(KickReason, long)",
+      "java_expr": "        kick(null, reason, kickDuration);",
+      "rule": "KickReason enum name argument to the private kick callee; null for String overloads.",
+      "tests": [
+        "test_c08_net_connection_kick_reason_duration_registration",
+        "test_all_c08_net_connection_kick_reason_duration_input_evidence_is_exact",
+        "test_net_connection_kick_reason_duration_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_reason_duration"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickReasonDurationProof"
+    },
+    "source_net_connection_kick_reason_duration_result.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_reason_duration_state",
+      "godot_symbol": "source_net_connection_kick_reason_duration_result.duration",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(KickReason, long)",
+      "java_expr": "        kick(null, reason, kickDuration);",
+      "rule": "Kick duration in milliseconds argument to the private kick callee (Java long).",
+      "tests": [
+        "test_c08_net_connection_kick_reason_duration_registration",
+        "test_all_c08_net_connection_kick_reason_duration_input_evidence_is_exact",
+        "test_net_connection_kick_reason_duration_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_reason_duration"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickReasonDurationProof"
+    },
+    "source_net_connection_kick_message_input.reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_message_state",
+      "godot_symbol": "source_net_connection_kick_message_input.reason",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String)",
+      "java_expr": "    public void kick(String reason){",
+      "rule": "Arbitrary kick message.",
+      "tests": [
+        "test_c08_net_connection_kick_message_registration",
+        "test_all_c08_net_connection_kick_message_input_evidence_is_exact",
+        "test_net_connection_kick_message_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_message"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickMessageProof"
+    },
+    "source_net_connection_kick_message_result.reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_message_state",
+      "godot_symbol": "source_net_connection_kick_message_result.reason",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String)",
+      "java_expr": "        kick(reason, null, 30 * 1000);",
+      "rule": "Arbitrary kick message argument to the private kick callee; null for KickReason overloads.",
+      "tests": [
+        "test_c08_net_connection_kick_message_registration",
+        "test_all_c08_net_connection_kick_message_input_evidence_is_exact",
+        "test_net_connection_kick_message_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_message"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickMessageProof"
+    },
+    "source_net_connection_kick_message_result.kick_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_message_state",
+      "godot_symbol": "source_net_connection_kick_message_result.kick_type",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String)",
+      "java_expr": "        kick(reason, null, 30 * 1000);",
+      "rule": "KickReason enum name argument to the private kick callee; null for String overloads.",
+      "tests": [
+        "test_c08_net_connection_kick_message_registration",
+        "test_all_c08_net_connection_kick_message_input_evidence_is_exact",
+        "test_net_connection_kick_message_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_message"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickMessageProof"
+    },
+    "source_net_connection_kick_message_result.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_message_state",
+      "godot_symbol": "source_net_connection_kick_message_result.duration",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String)",
+      "java_expr": "        kick(reason, null, 30 * 1000);",
+      "rule": "Kick duration in milliseconds argument to the private kick callee (Java long).",
+      "tests": [
+        "test_c08_net_connection_kick_message_registration",
+        "test_all_c08_net_connection_kick_message_input_evidence_is_exact",
+        "test_net_connection_kick_message_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_message"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickMessageProof"
+    },
+    "source_net_connection_kick_message_duration_input.reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_message_duration_state",
+      "godot_symbol": "source_net_connection_kick_message_duration_input.reason",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, long)",
+      "java_expr": "    public void kick(String reason, long duration){",
+      "rule": "Arbitrary kick message; may be null in Java.",
+      "tests": [
+        "test_c08_net_connection_kick_message_duration_registration",
+        "test_all_c08_net_connection_kick_message_duration_input_evidence_is_exact",
+        "test_net_connection_kick_message_duration_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_message_duration"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickMessageDurationProof"
+    },
+    "source_net_connection_kick_message_duration_input.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_message_duration_state",
+      "godot_symbol": "source_net_connection_kick_message_duration_input.duration",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, long)",
+      "java_expr": "    public void kick(String reason, long duration){",
+      "rule": "Kick duration in milliseconds (Java long).",
+      "tests": [
+        "test_c08_net_connection_kick_message_duration_registration",
+        "test_all_c08_net_connection_kick_message_duration_input_evidence_is_exact",
+        "test_net_connection_kick_message_duration_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_message_duration"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickMessageDurationProof"
+    },
+    "source_net_connection_kick_message_duration_result.reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_message_duration_state",
+      "godot_symbol": "source_net_connection_kick_message_duration_result.reason",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, long)",
+      "java_expr": "        kick(reason, null, duration);",
+      "rule": "Arbitrary kick message argument to the private kick callee; null for KickReason overloads.",
+      "tests": [
+        "test_c08_net_connection_kick_message_duration_registration",
+        "test_all_c08_net_connection_kick_message_duration_input_evidence_is_exact",
+        "test_net_connection_kick_message_duration_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_message_duration"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickMessageDurationProof"
+    },
+    "source_net_connection_kick_message_duration_result.kick_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_message_duration_state",
+      "godot_symbol": "source_net_connection_kick_message_duration_result.kick_type",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, long)",
+      "java_expr": "        kick(reason, null, duration);",
+      "rule": "KickReason enum name argument to the private kick callee; null for String overloads.",
+      "tests": [
+        "test_c08_net_connection_kick_message_duration_registration",
+        "test_all_c08_net_connection_kick_message_duration_input_evidence_is_exact",
+        "test_net_connection_kick_message_duration_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_message_duration"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickMessageDurationProof"
+    },
+    "source_net_connection_kick_message_duration_result.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_message_duration_state",
+      "godot_symbol": "source_net_connection_kick_message_duration_result.duration",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, long)",
+      "java_expr": "        kick(reason, null, duration);",
+      "rule": "Kick duration in milliseconds argument to the private kick callee (Java long).",
+      "tests": [
+        "test_c08_net_connection_kick_message_duration_registration",
+        "test_all_c08_net_connection_kick_message_duration_input_evidence_is_exact",
+        "test_net_connection_kick_message_duration_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_message_duration"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickMessageDurationProof"
+    },
+    "source_net_connection_send_stream_async_input.stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_async_state",
+      "godot_symbol": "source_net_connection_send_stream_async_input.stream",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStreamAsync(Streamable, ByteArrayOutputStream)",
+      "java_expr": "    public void sendStreamAsync(Streamable stream, ByteArrayOutputStream data){",
+      "rule": "Streamable descriptor token.",
+      "tests": [
+        "test_c08_net_connection_send_stream_async_registration",
+        "test_all_c08_net_connection_send_stream_async_input_evidence_is_exact",
+        "test_net_connection_send_stream_async_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream_async"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamAsyncProof"
+    },
+    "source_net_connection_send_stream_async_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_async_state",
+      "godot_symbol": "source_net_connection_send_stream_async_input.data",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStreamAsync(Streamable, ByteArrayOutputStream)",
+      "java_expr": "    public void sendStreamAsync(Streamable stream, ByteArrayOutputStream data){",
+      "rule": "ByteArrayOutputStream contents as bytes.",
+      "tests": [
+        "test_c08_net_connection_send_stream_async_registration",
+        "test_all_c08_net_connection_send_stream_async_input_evidence_is_exact",
+        "test_net_connection_send_stream_async_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream_async"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamAsyncProof"
+    },
+    "source_net_connection_send_stream_async_result.stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_async_state",
+      "godot_symbol": "source_net_connection_send_stream_async_result.stream",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStreamAsync(Streamable, ByteArrayOutputStream)",
+      "java_expr": "        //default implementation assumes async stream sending is allowed",
+      "rule": "Streamable descriptor token, passed through by identity.",
+      "tests": [
+        "test_c08_net_connection_send_stream_async_registration",
+        "test_all_c08_net_connection_send_stream_async_input_evidence_is_exact",
+        "test_net_connection_send_stream_async_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream_async"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamAsyncProof"
+    },
+    "source_net_connection_send_stream_async_result.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_async_state",
+      "godot_symbol": "source_net_connection_send_stream_async_result.data",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStreamAsync(Streamable, ByteArrayOutputStream)",
+      "java_expr": "        //default implementation assumes async stream sending is allowed",
+      "rule": "ByteArrayOutputStream contents as bytes (data.toByteArray() copy).",
+      "tests": [
+        "test_c08_net_connection_send_stream_async_registration",
+        "test_all_c08_net_connection_send_stream_async_input_evidence_is_exact",
+        "test_net_connection_send_stream_async_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream_async"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamAsyncProof"
+    },
+    "source_net_connection_send_stream_async_result.dispatch": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_async_state",
+      "godot_symbol": "source_net_connection_send_stream_async_result.dispatch",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStreamAsync(Streamable, ByteArrayOutputStream)",
+      "java_expr": "        //default implementation assumes async stream sending is allowed",
+      "rule": "Callee the Java body dispatches to: send_stream (the Streamable overload, not ported).",
+      "tests": [
+        "test_c08_net_connection_send_stream_async_registration",
+        "test_all_c08_net_connection_send_stream_async_input_evidence_is_exact",
+        "test_net_connection_send_stream_async_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream_async"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamAsyncProof"
+    },
+    "source_net_connection_send_stream_data_input.stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_data_state",
+      "godot_symbol": "source_net_connection_send_stream_data_input.stream",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable, ByteArrayOutputStream)",
+      "java_expr": "    public void sendStream(Streamable stream, ByteArrayOutputStream data){",
+      "rule": "Streamable descriptor token.",
+      "tests": [
+        "test_c08_net_connection_send_stream_data_registration",
+        "test_all_c08_net_connection_send_stream_data_input_evidence_is_exact",
+        "test_net_connection_send_stream_data_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream_data"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamDataProof"
+    },
+    "source_net_connection_send_stream_data_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_data_state",
+      "godot_symbol": "source_net_connection_send_stream_data_input.data",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable, ByteArrayOutputStream)",
+      "java_expr": "    public void sendStream(Streamable stream, ByteArrayOutputStream data){",
+      "rule": "ByteArrayOutputStream contents as bytes.",
+      "tests": [
+        "test_c08_net_connection_send_stream_data_registration",
+        "test_all_c08_net_connection_send_stream_data_input_evidence_is_exact",
+        "test_net_connection_send_stream_data_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream_data"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamDataProof"
+    },
+    "source_net_connection_send_stream_data_result.stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_data_state",
+      "godot_symbol": "source_net_connection_send_stream_data_result.stream",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable, ByteArrayOutputStream)",
+      "java_expr": "        stream.stream = new ByteArrayInputStream(data.toByteArray());",
+      "rule": "Streamable descriptor token, passed through by identity.",
+      "tests": [
+        "test_c08_net_connection_send_stream_data_registration",
+        "test_all_c08_net_connection_send_stream_data_input_evidence_is_exact",
+        "test_net_connection_send_stream_data_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream_data"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamDataProof"
+    },
+    "source_net_connection_send_stream_data_result.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_data_state",
+      "godot_symbol": "source_net_connection_send_stream_data_result.data",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable, ByteArrayOutputStream)",
+      "java_expr": "        stream.stream = new ByteArrayInputStream(data.toByteArray());",
+      "rule": "ByteArrayOutputStream contents as bytes (data.toByteArray() copy).",
+      "tests": [
+        "test_c08_net_connection_send_stream_data_registration",
+        "test_all_c08_net_connection_send_stream_data_input_evidence_is_exact",
+        "test_net_connection_send_stream_data_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream_data"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamDataProof"
+    },
+    "source_net_connection_send_stream_data_result.dispatch": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_data_state",
+      "godot_symbol": "source_net_connection_send_stream_data_result.dispatch",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable, ByteArrayOutputStream)",
+      "java_expr": "        stream.stream = new ByteArrayInputStream(data.toByteArray());",
+      "rule": "Callee the Java body dispatches to: send_stream (the Streamable overload, not ported).",
+      "tests": [
+        "test_c08_net_connection_send_stream_data_registration",
+        "test_all_c08_net_connection_send_stream_data_input_evidence_is_exact",
+        "test_net_connection_send_stream_data_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream_data"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamDataProof"
+    },
+    "source_packet_read_length_input.read": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packet_read_length_state",
+      "godot_symbol": "source_packet_read_length_input.read",
+      "java_source": "core/src/mindustry/net/Packet.java",
+      "java_method": "Packet.read(Reads, int)",
+      "java_expr": "    public void read(Reads read, int length){",
+      "rule": "Reads descriptor token.",
+      "tests": [
+        "test_c08_packet_read_length_registration",
+        "test_all_c08_packet_read_length_input_evidence_is_exact",
+        "test_packet_read_length_state",
+        "test_reference_graph_and_actual_c08_packet_read_length"
+      ],
+      "runtime_proof": "/root/C08PacketReadLengthProof"
+    },
+    "source_packet_read_length_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packet_read_length_state",
+      "godot_symbol": "source_packet_read_length_input.length",
+      "java_source": "core/src/mindustry/net/Packet.java",
+      "java_method": "Packet.read(Reads, int)",
+      "java_expr": "    public void read(Reads read, int length){",
+      "rule": "Length argument; ignored by the Java body.",
+      "tests": [
+        "test_c08_packet_read_length_registration",
+        "test_all_c08_packet_read_length_input_evidence_is_exact",
+        "test_packet_read_length_state",
+        "test_reference_graph_and_actual_c08_packet_read_length"
+      ],
+      "runtime_proof": "/root/C08PacketReadLengthProof"
+    },
+    "source_packet_read_length_result.read": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packet_read_length_state",
+      "godot_symbol": "source_packet_read_length_result.read",
+      "java_source": "core/src/mindustry/net/Packet.java",
+      "java_method": "Packet.read(Reads, int)",
+      "java_expr": "        read(read);",
+      "rule": "Reads descriptor token, passed through by identity.",
+      "tests": [
+        "test_c08_packet_read_length_registration",
+        "test_all_c08_packet_read_length_input_evidence_is_exact",
+        "test_packet_read_length_state",
+        "test_reference_graph_and_actual_c08_packet_read_length"
+      ],
+      "runtime_proof": "/root/C08PacketReadLengthProof"
+    },
+    "source_packet_read_length_result.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packet_read_length_state",
+      "godot_symbol": "source_packet_read_length_result.length",
+      "java_source": "core/src/mindustry/net/Packet.java",
+      "java_method": "Packet.read(Reads, int)",
+      "java_expr": "        read(read);",
+      "rule": "Length argument verbatim; the callee ignores it.",
+      "tests": [
+        "test_c08_packet_read_length_registration",
+        "test_all_c08_packet_read_length_input_evidence_is_exact",
+        "test_packet_read_length_state",
+        "test_reference_graph_and_actual_c08_packet_read_length"
+      ],
+      "runtime_proof": "/root/C08PacketReadLengthProof"
+    },
+    "source_packet_read_length_result.dispatch": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packet_read_length_state",
+      "godot_symbol": "source_packet_read_length_result.dispatch",
+      "java_source": "core/src/mindustry/net/Packet.java",
+      "java_method": "Packet.read(Reads, int)",
+      "java_expr": "        read(read);",
+      "rule": "Callee the Java body dispatches to: read.",
+      "tests": [
+        "test_c08_packet_read_length_registration",
+        "test_all_c08_packet_read_length_input_evidence_is_exact",
+        "test_packet_read_length_state",
+        "test_reference_graph_and_actual_c08_packet_read_length"
+      ],
+      "runtime_proof": "/root/C08PacketReadLengthProof"
+    },
+    "source_net_handle_client_input.client_listeners": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_state",
+      "godot_symbol": "source_net_handle_client_input.client_listeners",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClient(Class, Cons)",
+      "java_expr": "    public <T> void handleClient(Class<T> type, Cons<T> listener){",
+      "rule": "clientListeners ObjectMap as a Dictionary frame type token -> listener token.",
+      "tests": [
+        "test_c08_net_handle_client_registration",
+        "test_all_c08_net_handle_client_input_evidence_is_exact",
+        "test_net_handle_client_state",
+        "test_reference_graph_and_actual_c08_net_handle_client"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientProof"
+    },
+    "source_net_handle_client_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_state",
+      "godot_symbol": "source_net_handle_client_input.type",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClient(Class, Cons)",
+      "java_expr": "    public <T> void handleClient(Class<T> type, Cons<T> listener){",
+      "rule": "Packet class token key.",
+      "tests": [
+        "test_c08_net_handle_client_registration",
+        "test_all_c08_net_handle_client_input_evidence_is_exact",
+        "test_net_handle_client_state",
+        "test_reference_graph_and_actual_c08_net_handle_client"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientProof"
+    },
+    "source_net_handle_client_input.listener": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_state",
+      "godot_symbol": "source_net_handle_client_input.listener",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClient(Class, Cons)",
+      "java_expr": "    public <T> void handleClient(Class<T> type, Cons<T> listener){",
+      "rule": "Listener descriptor token; registered only, never invoked.",
+      "tests": [
+        "test_c08_net_handle_client_registration",
+        "test_all_c08_net_handle_client_input_evidence_is_exact",
+        "test_net_handle_client_state",
+        "test_reference_graph_and_actual_c08_net_handle_client"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientProof"
+    },
+    "source_net_handle_client_result.client_listeners": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_state",
+      "godot_symbol": "source_net_handle_client_result.client_listeners",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClient(Class, Cons)",
+      "java_expr": "        clientListeners.put(type, listener);",
+      "rule": "New Dictionary with the listener put under the type key; input never mutated.",
+      "tests": [
+        "test_c08_net_handle_client_registration",
+        "test_all_c08_net_handle_client_input_evidence_is_exact",
+        "test_net_handle_client_state",
+        "test_reference_graph_and_actual_c08_net_handle_client"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientProof"
+    },
+    "source_net_handle_server_input.server_listeners": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_server_state",
+      "godot_symbol": "source_net_handle_server_input.server_listeners",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleServer(Class, Cons2)",
+      "java_expr": "    public <T> void handleServer(Class<T> type, Cons2<NetConnection, T> listener){",
+      "rule": "serverListeners ObjectMap as a Dictionary frame type token -> listener token.",
+      "tests": [
+        "test_c08_net_handle_server_registration",
+        "test_all_c08_net_handle_server_input_evidence_is_exact",
+        "test_net_handle_server_state",
+        "test_reference_graph_and_actual_c08_net_handle_server"
+      ],
+      "runtime_proof": "/root/C08NetHandleServerProof"
+    },
+    "source_net_handle_server_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_server_state",
+      "godot_symbol": "source_net_handle_server_input.type",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleServer(Class, Cons2)",
+      "java_expr": "    public <T> void handleServer(Class<T> type, Cons2<NetConnection, T> listener){",
+      "rule": "Packet class token key.",
+      "tests": [
+        "test_c08_net_handle_server_registration",
+        "test_all_c08_net_handle_server_input_evidence_is_exact",
+        "test_net_handle_server_state",
+        "test_reference_graph_and_actual_c08_net_handle_server"
+      ],
+      "runtime_proof": "/root/C08NetHandleServerProof"
+    },
+    "source_net_handle_server_input.listener": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_server_state",
+      "godot_symbol": "source_net_handle_server_input.listener",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleServer(Class, Cons2)",
+      "java_expr": "    public <T> void handleServer(Class<T> type, Cons2<NetConnection, T> listener){",
+      "rule": "Listener descriptor token; registered only, never invoked.",
+      "tests": [
+        "test_c08_net_handle_server_registration",
+        "test_all_c08_net_handle_server_input_evidence_is_exact",
+        "test_net_handle_server_state",
+        "test_reference_graph_and_actual_c08_net_handle_server"
+      ],
+      "runtime_proof": "/root/C08NetHandleServerProof"
+    },
+    "source_net_handle_server_result.server_listeners": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_server_state",
+      "godot_symbol": "source_net_handle_server_result.server_listeners",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleServer(Class, Cons2)",
+      "java_expr": "        serverListeners.put(type, (Cons2<NetConnection, Object>)listener);",
+      "rule": "New Dictionary with the listener put under the type key; input never mutated.",
+      "tests": [
+        "test_c08_net_handle_server_registration",
+        "test_all_c08_net_handle_server_input_evidence_is_exact",
+        "test_net_handle_server_state",
+        "test_reference_graph_and_actual_c08_net_handle_server"
+      ],
+      "runtime_proof": "/root/C08NetHandleServerProof"
+    },
+    "source_arc_net_provider_set_connect_filter_input.connect_filter": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_set_connect_filter_state",
+      "godot_symbol": "source_arc_net_provider_set_connect_filter_input.connect_filter",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.setConnectFilter(ServerConnectFilter)",
+      "java_expr": "    public void setConnectFilter(Server.ServerConnectFilter connectFilter){",
+      "rule": "ServerConnectFilter descriptor token; may be null.",
+      "tests": [
+        "test_c08_arc_net_provider_set_connect_filter_registration",
+        "test_all_c08_arc_net_provider_set_connect_filter_input_evidence_is_exact",
+        "test_arc_net_provider_set_connect_filter_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_set_connect_filter"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderSetConnectFilterProof"
+    },
+    "source_arc_net_provider_set_connect_filter_result.connect_filter": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_set_connect_filter_state",
+      "godot_symbol": "source_arc_net_provider_set_connect_filter_result.connect_filter",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.setConnectFilter(ServerConnectFilter)",
+      "java_expr": "        server.setConnectFilter(connectFilter);",
+      "rule": "Filter descriptor token, passed through by identity.",
+      "tests": [
+        "test_c08_arc_net_provider_set_connect_filter_registration",
+        "test_all_c08_arc_net_provider_set_connect_filter_input_evidence_is_exact",
+        "test_arc_net_provider_set_connect_filter_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_set_connect_filter"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderSetConnectFilterProof"
+    },
+    "source_arc_net_provider_set_connect_filter_result.dispatch": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_set_connect_filter_state",
+      "godot_symbol": "source_arc_net_provider_set_connect_filter_result.dispatch",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.setConnectFilter(ServerConnectFilter)",
+      "java_expr": "        server.setConnectFilter(connectFilter);",
+      "rule": "Callee the Java body dispatches to: server_set_connect_filter.",
+      "tests": [
+        "test_c08_arc_net_provider_set_connect_filter_registration",
+        "test_all_c08_arc_net_provider_set_connect_filter_input_evidence_is_exact",
+        "test_arc_net_provider_set_connect_filter_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_set_connect_filter"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderSetConnectFilterProof"
+    },
+    "source_arc_net_provider_get_connect_filter_input.connect_filter": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_get_connect_filter_state",
+      "godot_symbol": "source_arc_net_provider_get_connect_filter_input.connect_filter",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.getConnectFilter()",
+      "java_expr": "    public @Nullable ServerConnectFilter getConnectFilter(){",
+      "rule": "Server current ServerConnectFilter descriptor token; null when unset.",
+      "tests": [
+        "test_c08_arc_net_provider_get_connect_filter_registration",
+        "test_all_c08_arc_net_provider_get_connect_filter_input_evidence_is_exact",
+        "test_arc_net_provider_get_connect_filter_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_get_connect_filter"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderGetConnectFilterProof"
+    },
+    "source_arc_net_provider_get_connect_filter_result.connect_filter": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_get_connect_filter_state",
+      "godot_symbol": "source_arc_net_provider_get_connect_filter_result.connect_filter",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.getConnectFilter()",
+      "java_expr": "        return server.getConnectFilter();",
+      "rule": "Filter descriptor token returned as-is, identity preserved.",
+      "tests": [
+        "test_c08_arc_net_provider_get_connect_filter_registration",
+        "test_all_c08_arc_net_provider_get_connect_filter_input_evidence_is_exact",
+        "test_arc_net_provider_get_connect_filter_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_get_connect_filter"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderGetConnectFilterProof"
+    },
+    "source_arc_net_provider_get_connections_input.connections": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_get_connections_state",
+      "godot_symbol": "source_arc_net_provider_get_connections_input.connections",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.getConnections()",
+      "java_expr": "    public Iterable<ArcConnection> getConnections(){",
+      "rule": "connections field as an Array of connection tokens.",
+      "tests": [
+        "test_c08_arc_net_provider_get_connections_registration",
+        "test_all_c08_arc_net_provider_get_connections_input_evidence_is_exact",
+        "test_arc_net_provider_get_connections_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_get_connections"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderGetConnectionsProof"
+    },
+    "source_arc_net_provider_get_connections_result.connections": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_get_connections_state",
+      "godot_symbol": "source_arc_net_provider_get_connections_result.connections",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.getConnections()",
+      "java_expr": "        return connections;",
+      "rule": "The same Array returned by identity, no copy.",
+      "tests": [
+        "test_c08_arc_net_provider_get_connections_registration",
+        "test_all_c08_arc_net_provider_get_connections_input_evidence_is_exact",
+        "test_arc_net_provider_get_connections_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_get_connections"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderGetConnectionsProof"
     }
   },
   "version": 1

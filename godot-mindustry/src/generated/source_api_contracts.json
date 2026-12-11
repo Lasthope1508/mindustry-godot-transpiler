@@ -113183,6 +113183,387 @@
       ],
       "runtime_proof": "/root/C08AttackIndicatorsUpdateProof",
       "rule": "Source-backed AttackIndicators.update() state from AttackIndicators.java."
+    },
+    "SourceNetState.source_net_connection_kick_state": {
+      "status": "active",
+      "source_slice": "N2694",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "source_method": "NetConnection.kick()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "reason",
+        "kick_type",
+        "duration"
+      ],
+      "tests": [
+        "test_c08_net_connection_kick_registration",
+        "test_all_c08_net_connection_kick_input_evidence_is_exact",
+        "test_net_connection_kick_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickProof",
+      "rule": "Source-backed NetConnection.kick() state from NetConnection.java."
+    },
+    "SourceNetState.source_net_connection_kick_reason_state": {
+      "status": "active",
+      "source_slice": "N2694",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "source_method": "NetConnection.kick(KickReason)",
+      "params": [
+        {
+          "name": "reason",
+          "type": "String",
+          "schema": "source_net_connection_kick_reason_input.reason"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "reason",
+        "kick_type",
+        "duration"
+      ],
+      "tests": [
+        "test_c08_net_connection_kick_reason_registration",
+        "test_all_c08_net_connection_kick_reason_input_evidence_is_exact",
+        "test_net_connection_kick_reason_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_reason"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickReasonProof",
+      "rule": "Source-backed NetConnection.kick(KickReason) state from NetConnection.java."
+    },
+    "SourceNetState.source_net_connection_kick_reason_duration_state": {
+      "status": "active",
+      "source_slice": "N2694",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "source_method": "NetConnection.kick(KickReason, long)",
+      "params": [
+        {
+          "name": "reason",
+          "type": "String",
+          "schema": "source_net_connection_kick_reason_duration_input.reason"
+        },
+        {
+          "name": "kick_duration",
+          "type": "int",
+          "schema": "source_net_connection_kick_reason_duration_input.kick_duration"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "reason",
+        "kick_type",
+        "duration"
+      ],
+      "tests": [
+        "test_c08_net_connection_kick_reason_duration_registration",
+        "test_all_c08_net_connection_kick_reason_duration_input_evidence_is_exact",
+        "test_net_connection_kick_reason_duration_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_reason_duration"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickReasonDurationProof",
+      "rule": "Source-backed NetConnection.kick(KickReason, long) state from NetConnection.java."
+    },
+    "SourceNetState.source_net_connection_kick_message_state": {
+      "status": "active",
+      "source_slice": "N2694",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "source_method": "NetConnection.kick(String)",
+      "params": [
+        {
+          "name": "reason",
+          "type": "String",
+          "schema": "source_net_connection_kick_message_input.reason"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "reason",
+        "kick_type",
+        "duration"
+      ],
+      "tests": [
+        "test_c08_net_connection_kick_message_registration",
+        "test_all_c08_net_connection_kick_message_input_evidence_is_exact",
+        "test_net_connection_kick_message_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_message"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickMessageProof",
+      "rule": "Source-backed NetConnection.kick(String) state from NetConnection.java."
+    },
+    "SourceNetState.source_net_connection_kick_message_duration_state": {
+      "status": "active",
+      "source_slice": "N2694",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "source_method": "NetConnection.kick(String, long)",
+      "params": [
+        {
+          "name": "reason",
+          "type": "Variant",
+          "schema": "source_net_connection_kick_message_duration_input.reason"
+        },
+        {
+          "name": "duration",
+          "type": "int",
+          "schema": "source_net_connection_kick_message_duration_input.duration"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "reason",
+        "kick_type",
+        "duration"
+      ],
+      "tests": [
+        "test_c08_net_connection_kick_message_duration_registration",
+        "test_all_c08_net_connection_kick_message_duration_input_evidence_is_exact",
+        "test_net_connection_kick_message_duration_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_message_duration"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickMessageDurationProof",
+      "rule": "Source-backed NetConnection.kick(String, long) state from NetConnection.java."
+    },
+    "SourceNetState.source_net_connection_send_stream_async_state": {
+      "status": "active",
+      "source_slice": "N2694",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "source_method": "NetConnection.sendStreamAsync(Streamable, ByteArrayOutputStream)",
+      "params": [
+        {
+          "name": "stream",
+          "type": "Variant",
+          "schema": "source_net_connection_send_stream_async_input.stream"
+        },
+        {
+          "name": "data",
+          "type": "PackedByteArray",
+          "schema": "source_net_connection_send_stream_async_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stream",
+        "data",
+        "dispatch"
+      ],
+      "tests": [
+        "test_c08_net_connection_send_stream_async_registration",
+        "test_all_c08_net_connection_send_stream_async_input_evidence_is_exact",
+        "test_net_connection_send_stream_async_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream_async"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamAsyncProof",
+      "rule": "Source-backed NetConnection.sendStreamAsync(Streamable, ByteArrayOutputStream) state from NetConnection.java."
+    },
+    "SourceNetState.source_net_connection_send_stream_data_state": {
+      "status": "active",
+      "source_slice": "N2694",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "source_method": "NetConnection.sendStream(Streamable, ByteArrayOutputStream)",
+      "params": [
+        {
+          "name": "stream",
+          "type": "Variant",
+          "schema": "source_net_connection_send_stream_data_input.stream"
+        },
+        {
+          "name": "data",
+          "type": "PackedByteArray",
+          "schema": "source_net_connection_send_stream_data_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stream",
+        "data",
+        "dispatch"
+      ],
+      "tests": [
+        "test_c08_net_connection_send_stream_data_registration",
+        "test_all_c08_net_connection_send_stream_data_input_evidence_is_exact",
+        "test_net_connection_send_stream_data_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream_data"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamDataProof",
+      "rule": "Source-backed NetConnection.sendStream(Streamable, ByteArrayOutputStream) state from NetConnection.java."
+    },
+    "SourceNetState.source_packet_read_length_state": {
+      "status": "active",
+      "source_slice": "N2694",
+      "java_source": "core/src/mindustry/net/Packet.java",
+      "source_method": "Packet.read(Reads, int)",
+      "params": [
+        {
+          "name": "read",
+          "type": "Variant",
+          "schema": "source_packet_read_length_input.read"
+        },
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_packet_read_length_input.length"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "read",
+        "length",
+        "dispatch"
+      ],
+      "tests": [
+        "test_c08_packet_read_length_registration",
+        "test_all_c08_packet_read_length_input_evidence_is_exact",
+        "test_packet_read_length_state",
+        "test_reference_graph_and_actual_c08_packet_read_length"
+      ],
+      "runtime_proof": "/root/C08PacketReadLengthProof",
+      "rule": "Source-backed Packet.read(Reads, int) state from Packet.java."
+    },
+    "SourceNetState.source_net_handle_client_state": {
+      "status": "active",
+      "source_slice": "N2694",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.handleClient(Class, Cons)",
+      "params": [
+        {
+          "name": "client_listeners",
+          "type": "Dictionary",
+          "schema": "source_net_handle_client_input.client_listeners"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_handle_client_input.type"
+        },
+        {
+          "name": "listener",
+          "type": "Variant",
+          "schema": "source_net_handle_client_input.listener"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "client_listeners"
+      ],
+      "tests": [
+        "test_c08_net_handle_client_registration",
+        "test_all_c08_net_handle_client_input_evidence_is_exact",
+        "test_net_handle_client_state",
+        "test_reference_graph_and_actual_c08_net_handle_client"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientProof",
+      "rule": "Source-backed Net.handleClient(Class, Cons) state from Net.java."
+    },
+    "SourceNetState.source_net_handle_server_state": {
+      "status": "active",
+      "source_slice": "N2694",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.handleServer(Class, Cons2)",
+      "params": [
+        {
+          "name": "server_listeners",
+          "type": "Dictionary",
+          "schema": "source_net_handle_server_input.server_listeners"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_handle_server_input.type"
+        },
+        {
+          "name": "listener",
+          "type": "Variant",
+          "schema": "source_net_handle_server_input.listener"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "server_listeners"
+      ],
+      "tests": [
+        "test_c08_net_handle_server_registration",
+        "test_all_c08_net_handle_server_input_evidence_is_exact",
+        "test_net_handle_server_state",
+        "test_reference_graph_and_actual_c08_net_handle_server"
+      ],
+      "runtime_proof": "/root/C08NetHandleServerProof",
+      "rule": "Source-backed Net.handleServer(Class, Cons2) state from Net.java."
+    },
+    "SourceNetState.source_arc_net_provider_set_connect_filter_state": {
+      "status": "active",
+      "source_slice": "N2694",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.setConnectFilter(ServerConnectFilter)",
+      "params": [
+        {
+          "name": "connect_filter",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_set_connect_filter_input.connect_filter"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "connect_filter",
+        "dispatch"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_set_connect_filter_registration",
+        "test_all_c08_arc_net_provider_set_connect_filter_input_evidence_is_exact",
+        "test_arc_net_provider_set_connect_filter_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_set_connect_filter"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderSetConnectFilterProof",
+      "rule": "Source-backed ArcNetProvider.setConnectFilter(ServerConnectFilter) state from ArcNetProvider.java."
+    },
+    "SourceNetState.source_arc_net_provider_get_connect_filter_state": {
+      "status": "active",
+      "source_slice": "N2694",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.getConnectFilter()",
+      "params": [
+        {
+          "name": "connect_filter",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_get_connect_filter_input.connect_filter"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "connect_filter"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_get_connect_filter_registration",
+        "test_all_c08_arc_net_provider_get_connect_filter_input_evidence_is_exact",
+        "test_arc_net_provider_get_connect_filter_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_get_connect_filter"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderGetConnectFilterProof",
+      "rule": "Source-backed ArcNetProvider.getConnectFilter() state from ArcNetProvider.java."
+    },
+    "SourceNetState.source_arc_net_provider_get_connections_state": {
+      "status": "active",
+      "source_slice": "N2694",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.getConnections()",
+      "params": [
+        {
+          "name": "connections",
+          "type": "Array",
+          "schema": "source_arc_net_provider_get_connections_input.connections"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "connections"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_get_connections_registration",
+        "test_all_c08_arc_net_provider_get_connections_input_evidence_is_exact",
+        "test_arc_net_provider_get_connections_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_get_connections"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderGetConnectionsProof",
+      "rule": "Source-backed ArcNetProvider.getConnections() state from ArcNetProvider.java."
     }
   },
   "policy": {

@@ -861,3 +861,133 @@ static func source_net_server_add_logic_data_handler_state(logic_client_data_han
 	handlers.append(handler)
 	result[type] = handlers
 	return {"logic_client_data_handlers": result}
+
+# NetConnection.kick() (NetConnection.java):
+# public void kick(){
+# kick(KickReason.kick);
+# Frame: Pure descriptor frame: kick() delegates to kick(KickReason.kick); GD
+# mirrors the overload chain and returns the private-callee argument
+# descriptor {reason, kick_type, duration}. The private kick body (log, admin
+# record, Call.kick, disconnect, save) is not ported.
+static func source_net_connection_kick_state() -> Dictionary:
+	return source_net_connection_kick_reason_state("kick")
+
+# NetConnection.kick(KickReason) (NetConnection.java):
+# public void kick(KickReason reason){
+# kick(reason, (reason == KickReason.kick || reason == KickReason.banned || reason == KickReason.vote) ? 30 * 1000 : 0);
+# Frame: Pure descriptor frame: reason is the KickReason enum name token;
+# duration is 30000 for kick/banned/vote and 0 otherwise, exactly the Java
+# ternary; GD delegates to the kick_reason_duration function like the Java
+# overload.
+static func source_net_connection_kick_reason_state(reason: String) -> Dictionary:
+	var duration: int = 30000 if reason == "kick" or reason == "banned" or reason == "vote" else 0
+	return source_net_connection_kick_reason_duration_state(reason, duration)
+
+# NetConnection.kick(KickReason, long) (NetConnection.java):
+# public void kick(KickReason reason, long kickDuration){
+# kick(null, reason, kickDuration);
+# Frame: Pure descriptor frame: delegates to the private kick(null, reason,
+# kickDuration); GD returns that argument descriptor verbatim, duration is a
+# Java long carried as GD int.
+static func source_net_connection_kick_reason_duration_state(reason: String, kick_duration: int) -> Dictionary:
+	return {"reason": null, "kick_type": reason, "duration": kick_duration}
+
+# NetConnection.kick(String) (NetConnection.java):
+# public void kick(String reason){
+# kick(reason, null, 30 * 1000);
+# Frame: Pure descriptor frame: delegates to the private kick(reason, null, 30
+# * 1000); GD mirrors via the kick_message_duration function with the fixed
+# 30000 duration.
+static func source_net_connection_kick_message_state(reason: String) -> Dictionary:
+	return source_net_connection_kick_message_duration_state(reason, 30000)
+
+# NetConnection.kick(String, long) (NetConnection.java):
+# public void kick(String reason, long duration){
+# kick(reason, null, duration);
+# Frame: Pure descriptor frame: delegates to the private kick(reason, null,
+# duration); GD returns that argument descriptor verbatim, duration is a Java
+# long carried as GD int.
+static func source_net_connection_kick_message_duration_state(reason: Variant, duration: int) -> Dictionary:
+	return {"reason": reason, "kick_type": null, "duration": duration}
+
+# NetConnection.sendStreamAsync(Streamable, ByteArrayOutputStream) (NetConnection.java):
+# public void sendStreamAsync(Streamable stream, ByteArrayOutputStream data){
+# //default implementation assumes async stream sending is allowed
+# sendStream(stream, data);
+# Frame: Pure descriptor frame: the default implementation delegates straight
+# to sendStream(stream, data); GD mirrors by delegating to the
+# send_stream_data function, so the descriptor is identical. No IO happens.
+static func source_net_connection_send_stream_async_state(stream: Variant, data: PackedByteArray) -> Dictionary:
+	return source_net_connection_send_stream_data_state(stream, data)
+
+# NetConnection.sendStream(Streamable, ByteArrayOutputStream) (NetConnection.java):
+# public void sendStream(Streamable stream, ByteArrayOutputStream data){
+# stream.stream = new ByteArrayInputStream(data.toByteArray());
+# sendStream(stream);
+# Frame: Pure descriptor frame: Java sets stream.stream from a copy of the
+# data bytes and calls sendStream(stream) (not ported); GD returns the stream
+# token, a copy of the bytes, and the dispatch name. No IO happens.
+static func source_net_connection_send_stream_data_state(stream: Variant, data: PackedByteArray) -> Dictionary:
+	return {"stream": stream, "data": data.duplicate(), "dispatch": "send_stream"}
+
+# Packet.read(Reads, int) (Packet.java):
+# public void read(Reads read, int length){
+# read(read);
+# Frame: Pure descriptor frame: read(read, length) delegates to read(read) and
+# ignores length; GD returns the read token, the length argument verbatim, and
+# the dispatch name. No other Packet method is ported.
+static func source_packet_read_length_state(read: Variant, length: int) -> Dictionary:
+	return {"read": read, "length": length, "dispatch": "read"}
+
+# Net.handleClient(Class, Cons) (Net.java):
+# public <T> void handleClient(Class<T> type, Cons<T> listener){
+# clientListeners.put(type, listener);
+# Frame: Registration frame: client_listeners Dictionary frame type token ->
+# listener token (ObjectMap put, overwrite on re-register); listener
+# registered only, never invoked; input Dictionary never mutated.
+static func source_net_handle_client_state(client_listeners: Dictionary, type: String, listener: Variant) -> Dictionary:
+	var result: Dictionary = client_listeners.duplicate()
+	result[type] = listener
+	return {"client_listeners": result}
+
+# Net.handleServer(Class, Cons2) (Net.java):
+# public <T> void handleServer(Class<T> type, Cons2<NetConnection, T> listener){
+# serverListeners.put(type, (Cons2<NetConnection, Object>)listener);
+# Frame: Registration frame: server_listeners Dictionary frame type token ->
+# listener token (ObjectMap put with the unchecked cast, overwrite on
+# re-register); listener registered only, never invoked; input Dictionary
+# never mutated.
+static func source_net_handle_server_state(server_listeners: Dictionary, type: String, listener: Variant) -> Dictionary:
+	var result: Dictionary = server_listeners.duplicate()
+	result[type] = listener
+	return {"server_listeners": result}
+
+# ArcNetProvider.setConnectFilter(ServerConnectFilter) (ArcNetProvider.java):
+# public void setConnectFilter(Server.ServerConnectFilter connectFilter){
+# server.setConnectFilter(connectFilter);
+# Frame: Pure descriptor frame: one-line delegate to
+# server.setConnectFilter(connectFilter); GD returns the filter token by
+# identity plus the dispatch name. The filter is only registered, never
+# invoked.
+static func source_arc_net_provider_set_connect_filter_state(connect_filter: Variant) -> Dictionary:
+	return {"connect_filter": connect_filter, "dispatch": "server_set_connect_filter"}
+
+# ArcNetProvider.getConnectFilter() (ArcNetProvider.java):
+# public @Nullable ServerConnectFilter getConnectFilter(){
+# return server.getConnectFilter();
+# Frame: Pure descriptor frame: returns server.getConnectFilter(); the server
+# current filter is precomputed as the connect_filter input and GD returns it
+# as-is, preserving identity. Decl literal is shared with Net.getConnectFilter
+# (N2671) but the return literal differs (server. vs provider.), so the
+# decl+return pair is clean.
+static func source_arc_net_provider_get_connect_filter_state(connect_filter: Variant) -> Dictionary:
+	return {"connect_filter": connect_filter}
+
+# ArcNetProvider.getConnections() (ArcNetProvider.java):
+# public Iterable<ArcConnection> getConnections(){
+# return connections;
+# Frame: Pure descriptor frame: returns the connections field itself; the
+# frame supplies it as an Array of connection tokens and GD returns the same
+# Array by identity, no copy.
+static func source_arc_net_provider_get_connections_state(connections: Array) -> Dictionary:
+	return {"connections": connections}
