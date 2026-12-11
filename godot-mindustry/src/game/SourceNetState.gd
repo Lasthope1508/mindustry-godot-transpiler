@@ -727,3 +727,137 @@ static func source_crash_handler_get_matches_state(name1: String, name2: String)
 
 static func _crash_handler_is_system_class(element_class_name: String) -> bool:
 	return element_class_name.begins_with("mindustry.") or element_class_name.begins_with("arc.") or element_class_name.begins_with("java.") or element_class_name.begins_with("javax.") or element_class_name.begins_with("sun.") or element_class_name.begins_with("jdk.")
+
+# Net handler registries + NetClient state delegates
+# (N2691, batch C8-43 slice 1/5, C8-33 SLOT-A4, Tier A,
+# CANONICAL-ONLY). NetClient family first in Java order
+# (handler registries 199-213, then the static state
+# delegates 429/447/452), then NetServer handler
+# registries (544-562). Handlers are registered only,
+# never invoked. The registry getters keep the Java
+# get-or-create side effect: a missing type is inserted
+# with an empty list and the stored list itself is
+# returned. NetServer has no logic-data getter in this
+# slice. clearObjectives clears the objectives contents
+# in place, mirroring MapObjectives.clear().
+
+# NetClient.addPacketHandler(String, Cons<String>) (NetClient.java):
+# public void addPacketHandler(String type, Cons<String> handler){
+# customPacketHandlers.get(type, Seq::new).add(handler);
+# Frame: custom_packet_handlers Dictionary frame type -> Array[handler_token]; get-or-create then append; handler registered only, never invoked; input Dictionary and its lists never mutated.
+static func source_net_client_add_packet_handler_state(custom_packet_handlers: Dictionary, type: String, handler: Variant) -> Dictionary:
+	var result: Dictionary = custom_packet_handlers.duplicate()
+	var handlers: Array = result.get(type, []).duplicate()
+	handlers.append(handler)
+	result[type] = handlers
+	return {"custom_packet_handlers": result}
+
+# NetClient.getPacketHandlers(String) (NetClient.java):
+# public Seq<Cons<String>> getPacketHandlers(String type){
+# return customPacketHandlers.get(type, Seq::new);
+# Frame: custom_packet_handlers Dictionary frame type -> Array[handler_token]; getter get-or-create side effect inserts an empty list for a missing type and returns the stored list itself (identity pinned); input Dictionary never mutated.
+static func source_net_client_get_packet_handlers_state(custom_packet_handlers: Dictionary, type: String) -> Dictionary:
+	var result: Dictionary = custom_packet_handlers.duplicate()
+	if not result.has(type):
+		result[type] = []
+	return {"custom_packet_handlers": result, "handlers": result[type]}
+
+# NetClient.addBinaryPacketHandler(String, Cons<byte[]>) (NetClient.java):
+# public void addBinaryPacketHandler(String type, Cons<byte[]> handler){
+# customBinaryPacketHandlers.get(type, Seq::new).add(handler);
+# Frame: custom_binary_packet_handlers Dictionary frame type -> Array[handler_token]; get-or-create then append; handler registered only, never invoked; input Dictionary and its lists never mutated.
+static func source_net_client_add_binary_packet_handler_state(custom_binary_packet_handlers: Dictionary, type: String, handler: Variant) -> Dictionary:
+	var result: Dictionary = custom_binary_packet_handlers.duplicate()
+	var handlers: Array = result.get(type, []).duplicate()
+	handlers.append(handler)
+	result[type] = handlers
+	return {"custom_binary_packet_handlers": result}
+
+# NetClient.getBinaryPacketHandlers(String) (NetClient.java):
+# public Seq<Cons<byte[]>> getBinaryPacketHandlers(String type){
+# return customBinaryPacketHandlers.get(type, Seq::new);
+# Frame: custom_binary_packet_handlers Dictionary frame type -> Array[handler_token]; getter get-or-create side effect inserts an empty list for a missing type and returns the stored list itself (identity pinned); input Dictionary never mutated.
+static func source_net_client_get_binary_packet_handlers_state(custom_binary_packet_handlers: Dictionary, type: String) -> Dictionary:
+	var result: Dictionary = custom_binary_packet_handlers.duplicate()
+	if not result.has(type):
+		result[type] = []
+	return {"custom_binary_packet_handlers": result, "handlers": result[type]}
+
+# NetClient.setRules(Rules) (NetClient.java):
+# public static void setRules(Rules rules){
+# state.rules = rules;
+# Frame: state Dictionary frame; state.rules assigned the given Rules token by identity, nothing else touched; input never mutated.
+static func source_net_client_set_rules_state(state: Dictionary, rules: Variant) -> Dictionary:
+	var result: Dictionary = state.duplicate()
+	result["rules"] = rules
+	return {"state": result}
+
+# NetClient.setObjectives(MapObjectives) (NetClient.java):
+# public static void setObjectives(MapObjectives executor){
+# state.rules.objectives = executor;
+# Frame: rules Dictionary frame (state.rules); objectives assigned the given MapObjectives token by identity, nothing else touched; input never mutated.
+static func source_net_client_set_objectives_state(rules: Dictionary, executor: Variant) -> Dictionary:
+	var result: Dictionary = rules.duplicate()
+	result["objectives"] = executor
+	return {"rules": result}
+
+# NetClient.clearObjectives() (NetClient.java):
+# public static void clearObjectives(){
+# state.rules.objectives.clear();
+# Frame: objectives contents Array frame (state.rules.objectives.all); cleared IN PLACE like Java MapObjectives.clear(), same Array identity returned and aliases observe the clear.
+static func source_net_client_clear_objectives_state(objectives: Array) -> Dictionary:
+	objectives.clear()
+	return {"objectives": objectives}
+
+# NetServer.addPacketHandler(String, Cons2<Player, String>) (NetServer.java):
+# public void addPacketHandler(String type, Cons2<Player, String> handler){
+# customPacketHandlers.get(type, Seq::new).add(handler);
+# Frame: custom_packet_handlers Dictionary frame type -> Array[handler_token]; get-or-create then append; handler registered only, never invoked; input Dictionary and its lists never mutated.
+static func source_net_server_add_packet_handler_state(custom_packet_handlers: Dictionary, type: String, handler: Variant) -> Dictionary:
+	var result: Dictionary = custom_packet_handlers.duplicate()
+	var handlers: Array = result.get(type, []).duplicate()
+	handlers.append(handler)
+	result[type] = handlers
+	return {"custom_packet_handlers": result}
+
+# NetServer.getPacketHandlers(String) (NetServer.java):
+# public Seq<Cons2<Player, String>> getPacketHandlers(String type){
+# return customPacketHandlers.get(type, Seq::new);
+# Frame: custom_packet_handlers Dictionary frame type -> Array[handler_token]; getter get-or-create side effect inserts an empty list for a missing type and returns the stored list itself (identity pinned); input Dictionary never mutated.
+static func source_net_server_get_packet_handlers_state(custom_packet_handlers: Dictionary, type: String) -> Dictionary:
+	var result: Dictionary = custom_packet_handlers.duplicate()
+	if not result.has(type):
+		result[type] = []
+	return {"custom_packet_handlers": result, "handlers": result[type]}
+
+# NetServer.addBinaryPacketHandler(String, Cons2<Player, byte[]>) (NetServer.java):
+# public void addBinaryPacketHandler(String type, Cons2<Player, byte[]> handler){
+# customBinaryPacketHandlers.get(type, Seq::new).add(handler);
+# Frame: custom_binary_packet_handlers Dictionary frame type -> Array[handler_token]; get-or-create then append; handler registered only, never invoked; input Dictionary and its lists never mutated.
+static func source_net_server_add_binary_packet_handler_state(custom_binary_packet_handlers: Dictionary, type: String, handler: Variant) -> Dictionary:
+	var result: Dictionary = custom_binary_packet_handlers.duplicate()
+	var handlers: Array = result.get(type, []).duplicate()
+	handlers.append(handler)
+	result[type] = handlers
+	return {"custom_binary_packet_handlers": result}
+
+# NetServer.getBinaryPacketHandlers(String) (NetServer.java):
+# public Seq<Cons2<Player, byte[]>> getBinaryPacketHandlers(String type){
+# return customBinaryPacketHandlers.get(type, Seq::new);
+# Frame: custom_binary_packet_handlers Dictionary frame type -> Array[handler_token]; getter get-or-create side effect inserts an empty list for a missing type and returns the stored list itself (identity pinned); input Dictionary never mutated.
+static func source_net_server_get_binary_packet_handlers_state(custom_binary_packet_handlers: Dictionary, type: String) -> Dictionary:
+	var result: Dictionary = custom_binary_packet_handlers.duplicate()
+	if not result.has(type):
+		result[type] = []
+	return {"custom_binary_packet_handlers": result, "handlers": result[type]}
+
+# NetServer.addLogicDataHandler(String, Cons2<Player, Object>) (NetServer.java):
+# public void addLogicDataHandler(String type, Cons2<Player, Object> handler){
+# logicClientDataHandlers.get(type, Seq::new).add(handler);
+# Frame: logic_client_data_handlers Dictionary frame type -> Array[handler_token]; get-or-create then append; handler registered only, never invoked; input Dictionary and its lists never mutated.
+static func source_net_server_add_logic_data_handler_state(logic_client_data_handlers: Dictionary, type: String, handler: Variant) -> Dictionary:
+	var result: Dictionary = logic_client_data_handlers.duplicate()
+	var handlers: Array = result.get(type, []).duplicate()
+	handlers.append(handler)
+	result[type] = handlers
+	return {"logic_client_data_handlers": result}

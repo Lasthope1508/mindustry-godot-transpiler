@@ -305709,6 +305709,662 @@
       },
       "runtime_proof": "/root/C08WorldSetGeneratingProof",
       "rule": "Source-backed World.setGenerating(boolean) state from World.java."
+    },
+    "source_net_client_add_packet_handler_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_add_packet_handler_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        customPacketHandlers.get(type, Seq::new).add(handler);",
+          "rule": "The custom_packet_handlers ObjectMap (NetClient.java:71) as a Dictionary frame type -> Array of handler tokens.",
+          "used_by": [
+            "SourceNetState.source_net_client_add_packet_handler_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public void addPacketHandler(String type, Cons<String> handler){",
+          "rule": "Custom packet type key.",
+          "used_by": [
+            "SourceNetState.source_net_client_add_packet_handler_state"
+          ]
+        },
+        "handler": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public void addPacketHandler(String type, Cons<String> handler){",
+          "rule": "Handler descriptor token; registered only, never invoked.",
+          "used_by": [
+            "SourceNetState.source_net_client_add_packet_handler_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientAddPacketHandlerProof",
+      "rule": "Source-backed NetClient.addPacketHandler(String, Cons<String>) state from NetClient.java."
+    },
+    "source_net_client_add_packet_handler_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_add_packet_handler_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        customPacketHandlers.get(type, Seq::new).add(handler);",
+          "rule": "New Dictionary with the handler appended to the type list (get-or-create); input never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_client_add_packet_handler_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientAddPacketHandlerProof",
+      "rule": "Source-backed NetClient.addPacketHandler(String, Cons<String>) state from NetClient.java."
+    },
+    "source_net_client_get_packet_handlers_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_get_packet_handlers_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        return customPacketHandlers.get(type, Seq::new);",
+          "rule": "The custom_packet_handlers ObjectMap (NetClient.java:71) as a Dictionary frame type -> Array of handler tokens.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_packet_handlers_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public Seq<Cons<String>> getPacketHandlers(String type){",
+          "rule": "Custom packet type key.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_packet_handlers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientGetPacketHandlersProof",
+      "rule": "Source-backed NetClient.getPacketHandlers(String) state from NetClient.java."
+    },
+    "source_net_client_get_packet_handlers_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_get_packet_handlers_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        return customPacketHandlers.get(type, Seq::new);",
+          "rule": "New Dictionary after get-or-create: a missing type is inserted with an empty Array (the Java side effect); input never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_packet_handlers_state"
+          ]
+        },
+        "handlers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        return customPacketHandlers.get(type, Seq::new);",
+          "rule": "The stored handler list itself: identical object to the entry in the returned Dictionary, and to the input list when the type already existed.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_packet_handlers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientGetPacketHandlersProof",
+      "rule": "Source-backed NetClient.getPacketHandlers(String) state from NetClient.java."
+    },
+    "source_net_client_add_binary_packet_handler_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_add_binary_packet_handler_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_binary_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        customBinaryPacketHandlers.get(type, Seq::new).add(handler);",
+          "rule": "The custom_binary_packet_handlers ObjectMap (NetClient.java:73) as a Dictionary frame type -> Array of handler tokens.",
+          "used_by": [
+            "SourceNetState.source_net_client_add_binary_packet_handler_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public void addBinaryPacketHandler(String type, Cons<byte[]> handler){",
+          "rule": "Custom packet type key.",
+          "used_by": [
+            "SourceNetState.source_net_client_add_binary_packet_handler_state"
+          ]
+        },
+        "handler": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public void addBinaryPacketHandler(String type, Cons<byte[]> handler){",
+          "rule": "Handler descriptor token; registered only, never invoked.",
+          "used_by": [
+            "SourceNetState.source_net_client_add_binary_packet_handler_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientAddBinaryPacketHandlerProof",
+      "rule": "Source-backed NetClient.addBinaryPacketHandler(String, Cons<byte[]>) state from NetClient.java."
+    },
+    "source_net_client_add_binary_packet_handler_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_add_binary_packet_handler_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_binary_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        customBinaryPacketHandlers.get(type, Seq::new).add(handler);",
+          "rule": "New Dictionary with the handler appended to the type list (get-or-create); input never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_client_add_binary_packet_handler_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientAddBinaryPacketHandlerProof",
+      "rule": "Source-backed NetClient.addBinaryPacketHandler(String, Cons<byte[]>) state from NetClient.java."
+    },
+    "source_net_client_get_binary_packet_handlers_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_get_binary_packet_handlers_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_binary_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        return customBinaryPacketHandlers.get(type, Seq::new);",
+          "rule": "The custom_binary_packet_handlers ObjectMap (NetClient.java:73) as a Dictionary frame type -> Array of handler tokens.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_binary_packet_handlers_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public Seq<Cons<byte[]>> getBinaryPacketHandlers(String type){",
+          "rule": "Custom packet type key.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_binary_packet_handlers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientGetBinaryPacketHandlersProof",
+      "rule": "Source-backed NetClient.getBinaryPacketHandlers(String) state from NetClient.java."
+    },
+    "source_net_client_get_binary_packet_handlers_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_get_binary_packet_handlers_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_binary_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        return customBinaryPacketHandlers.get(type, Seq::new);",
+          "rule": "New Dictionary after get-or-create: a missing type is inserted with an empty Array (the Java side effect); input never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_binary_packet_handlers_state"
+          ]
+        },
+        "handlers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        return customBinaryPacketHandlers.get(type, Seq::new);",
+          "rule": "The stored handler list itself: identical object to the entry in the returned Dictionary, and to the input list when the type already existed.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_binary_packet_handlers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientGetBinaryPacketHandlersProof",
+      "rule": "Source-backed NetClient.getBinaryPacketHandlers(String) state from NetClient.java."
+    },
+    "source_net_client_set_rules_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_set_rules_state",
+      "source_slice": "N2691",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        state.rules = rules;",
+          "rule": "GameState frame Dictionary; only its rules entry is assigned.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_rules_state"
+          ]
+        },
+        "rules": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void setRules(Rules rules){",
+          "rule": "Rules descriptor token; stored by identity, never read.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSetRulesProof",
+      "rule": "Source-backed NetClient.setRules(Rules) state from NetClient.java."
+    },
+    "source_net_client_set_rules_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_set_rules_state",
+      "source_slice": "N2691",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        state.rules = rules;",
+          "rule": "New state Dictionary with rules replaced by the given token; other entries kept, input never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSetRulesProof",
+      "rule": "Source-backed NetClient.setRules(Rules) state from NetClient.java."
+    },
+    "source_net_client_set_objectives_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_set_objectives_state",
+      "source_slice": "N2691",
+      "keys": {
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        state.rules.objectives = executor;",
+          "rule": "Rules frame Dictionary (state.rules); only its objectives entry is assigned.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_objectives_state"
+          ]
+        },
+        "executor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void setObjectives(MapObjectives executor){",
+          "rule": "MapObjectives descriptor token; stored by identity, never read.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_objectives_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSetObjectivesProof",
+      "rule": "Source-backed NetClient.setObjectives(MapObjectives) state from NetClient.java."
+    },
+    "source_net_client_set_objectives_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_set_objectives_state",
+      "source_slice": "N2691",
+      "keys": {
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        state.rules.objectives = executor;",
+          "rule": "New rules Dictionary with objectives replaced by the given token; other entries kept, input never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_objectives_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSetObjectivesProof",
+      "rule": "Source-backed NetClient.setObjectives(MapObjectives) state from NetClient.java."
+    },
+    "source_net_client_clear_objectives_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_clear_objectives_state",
+      "source_slice": "N2691",
+      "keys": {
+        "objectives": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        state.rules.objectives.clear();",
+          "rule": "MapObjectives contents frame Array (state.rules.objectives.all); cleared in place, mirroring MapObjectives.clear() -> all.clear().",
+          "used_by": [
+            "SourceNetState.source_net_client_clear_objectives_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientClearObjectivesProof",
+      "rule": "Source-backed NetClient.clearObjectives() state from NetClient.java."
+    },
+    "source_net_client_clear_objectives_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_clear_objectives_state",
+      "source_slice": "N2691",
+      "keys": {
+        "objectives": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        state.rules.objectives.clear();",
+          "rule": "The same Array object, now empty: Java clears the stored objectives in place, identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_client_clear_objectives_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientClearObjectivesProof",
+      "rule": "Source-backed NetClient.clearObjectives() state from NetClient.java."
+    },
+    "source_net_server_add_packet_handler_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_add_packet_handler_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        customPacketHandlers.get(type, Seq::new).add(handler);",
+          "rule": "The custom_packet_handlers ObjectMap (NetServer.java:127) as a Dictionary frame type -> Array of handler tokens.",
+          "used_by": [
+            "SourceNetState.source_net_server_add_packet_handler_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void addPacketHandler(String type, Cons2<Player, String> handler){",
+          "rule": "Custom packet type key.",
+          "used_by": [
+            "SourceNetState.source_net_server_add_packet_handler_state"
+          ]
+        },
+        "handler": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void addPacketHandler(String type, Cons2<Player, String> handler){",
+          "rule": "Handler descriptor token; registered only, never invoked.",
+          "used_by": [
+            "SourceNetState.source_net_server_add_packet_handler_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerAddPacketHandlerProof",
+      "rule": "Source-backed NetServer.addPacketHandler(String, Cons2<Player, String>) state from NetServer.java."
+    },
+    "source_net_server_add_packet_handler_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_add_packet_handler_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        customPacketHandlers.get(type, Seq::new).add(handler);",
+          "rule": "New Dictionary with the handler appended to the type list (get-or-create); input never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_server_add_packet_handler_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerAddPacketHandlerProof",
+      "rule": "Source-backed NetServer.addPacketHandler(String, Cons2<Player, String>) state from NetServer.java."
+    },
+    "source_net_server_get_packet_handlers_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_get_packet_handlers_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return customPacketHandlers.get(type, Seq::new);",
+          "rule": "The custom_packet_handlers ObjectMap (NetServer.java:127) as a Dictionary frame type -> Array of handler tokens.",
+          "used_by": [
+            "SourceNetState.source_net_server_get_packet_handlers_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public Seq<Cons2<Player, String>> getPacketHandlers(String type){",
+          "rule": "Custom packet type key.",
+          "used_by": [
+            "SourceNetState.source_net_server_get_packet_handlers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerGetPacketHandlersProof",
+      "rule": "Source-backed NetServer.getPacketHandlers(String) state from NetServer.java."
+    },
+    "source_net_server_get_packet_handlers_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_get_packet_handlers_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return customPacketHandlers.get(type, Seq::new);",
+          "rule": "New Dictionary after get-or-create: a missing type is inserted with an empty Array (the Java side effect); input never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_server_get_packet_handlers_state"
+          ]
+        },
+        "handlers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return customPacketHandlers.get(type, Seq::new);",
+          "rule": "The stored handler list itself: identical object to the entry in the returned Dictionary, and to the input list when the type already existed.",
+          "used_by": [
+            "SourceNetState.source_net_server_get_packet_handlers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerGetPacketHandlersProof",
+      "rule": "Source-backed NetServer.getPacketHandlers(String) state from NetServer.java."
+    },
+    "source_net_server_add_binary_packet_handler_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_add_binary_packet_handler_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_binary_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        customBinaryPacketHandlers.get(type, Seq::new).add(handler);",
+          "rule": "The custom_binary_packet_handlers ObjectMap (NetServer.java:129) as a Dictionary frame type -> Array of handler tokens.",
+          "used_by": [
+            "SourceNetState.source_net_server_add_binary_packet_handler_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void addBinaryPacketHandler(String type, Cons2<Player, byte[]> handler){",
+          "rule": "Custom packet type key.",
+          "used_by": [
+            "SourceNetState.source_net_server_add_binary_packet_handler_state"
+          ]
+        },
+        "handler": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void addBinaryPacketHandler(String type, Cons2<Player, byte[]> handler){",
+          "rule": "Handler descriptor token; registered only, never invoked.",
+          "used_by": [
+            "SourceNetState.source_net_server_add_binary_packet_handler_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerAddBinaryPacketHandlerProof",
+      "rule": "Source-backed NetServer.addBinaryPacketHandler(String, Cons2<Player, byte[]>) state from NetServer.java."
+    },
+    "source_net_server_add_binary_packet_handler_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_add_binary_packet_handler_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_binary_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        customBinaryPacketHandlers.get(type, Seq::new).add(handler);",
+          "rule": "New Dictionary with the handler appended to the type list (get-or-create); input never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_server_add_binary_packet_handler_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerAddBinaryPacketHandlerProof",
+      "rule": "Source-backed NetServer.addBinaryPacketHandler(String, Cons2<Player, byte[]>) state from NetServer.java."
+    },
+    "source_net_server_get_binary_packet_handlers_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_get_binary_packet_handlers_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_binary_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return customBinaryPacketHandlers.get(type, Seq::new);",
+          "rule": "The custom_binary_packet_handlers ObjectMap (NetServer.java:129) as a Dictionary frame type -> Array of handler tokens.",
+          "used_by": [
+            "SourceNetState.source_net_server_get_binary_packet_handlers_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public Seq<Cons2<Player, byte[]>> getBinaryPacketHandlers(String type){",
+          "rule": "Custom packet type key.",
+          "used_by": [
+            "SourceNetState.source_net_server_get_binary_packet_handlers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerGetBinaryPacketHandlersProof",
+      "rule": "Source-backed NetServer.getBinaryPacketHandlers(String) state from NetServer.java."
+    },
+    "source_net_server_get_binary_packet_handlers_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_get_binary_packet_handlers_state",
+      "source_slice": "N2691",
+      "keys": {
+        "custom_binary_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return customBinaryPacketHandlers.get(type, Seq::new);",
+          "rule": "New Dictionary after get-or-create: a missing type is inserted with an empty Array (the Java side effect); input never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_server_get_binary_packet_handlers_state"
+          ]
+        },
+        "handlers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        return customBinaryPacketHandlers.get(type, Seq::new);",
+          "rule": "The stored handler list itself: identical object to the entry in the returned Dictionary, and to the input list when the type already existed.",
+          "used_by": [
+            "SourceNetState.source_net_server_get_binary_packet_handlers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerGetBinaryPacketHandlersProof",
+      "rule": "Source-backed NetServer.getBinaryPacketHandlers(String) state from NetServer.java."
+    },
+    "source_net_server_add_logic_data_handler_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_add_logic_data_handler_state",
+      "source_slice": "N2691",
+      "keys": {
+        "logic_client_data_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        logicClientDataHandlers.get(type, Seq::new).add(handler);",
+          "rule": "The logic_client_data_handlers ObjectMap (NetServer.java:131) as a Dictionary frame type -> Array of handler tokens.",
+          "used_by": [
+            "SourceNetState.source_net_server_add_logic_data_handler_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void addLogicDataHandler(String type, Cons2<Player, Object> handler){",
+          "rule": "Custom packet type key.",
+          "used_by": [
+            "SourceNetState.source_net_server_add_logic_data_handler_state"
+          ]
+        },
+        "handler": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void addLogicDataHandler(String type, Cons2<Player, Object> handler){",
+          "rule": "Handler descriptor token; registered only, never invoked.",
+          "used_by": [
+            "SourceNetState.source_net_server_add_logic_data_handler_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerAddLogicDataHandlerProof",
+      "rule": "Source-backed NetServer.addLogicDataHandler(String, Cons2<Player, Object>) state from NetServer.java."
+    },
+    "source_net_server_add_logic_data_handler_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_add_logic_data_handler_state",
+      "source_slice": "N2691",
+      "keys": {
+        "logic_client_data_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        logicClientDataHandlers.get(type, Seq::new).add(handler);",
+          "rule": "New Dictionary with the handler appended to the type list (get-or-create); input never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_server_add_logic_data_handler_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerAddLogicDataHandlerProof",
+      "rule": "Source-backed NetServer.addLogicDataHandler(String, Cons2<Player, Object>) state from NetServer.java."
     }
   },
   "version": 1

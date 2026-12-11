@@ -236378,6 +236378,710 @@
         "test_reference_graph_and_actual_c08_world_set_generating"
       ],
       "runtime_proof": "/root/C08WorldSetGeneratingProof"
+    },
+    "source_net_client_add_packet_handler_input.custom_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_add_packet_handler_state",
+      "godot_symbol": "source_net_client_add_packet_handler_input.custom_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.addPacketHandler(String, Cons<String>)",
+      "java_expr": "        customPacketHandlers.get(type, Seq::new).add(handler);",
+      "rule": "The custom_packet_handlers ObjectMap (NetClient.java:71) as a Dictionary frame type -> Array of handler tokens.",
+      "tests": [
+        "test_c08_net_client_add_packet_handler_registration",
+        "test_all_c08_net_client_add_packet_handler_input_evidence_is_exact",
+        "test_net_client_add_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_client_add_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetClientAddPacketHandlerProof"
+    },
+    "source_net_client_add_packet_handler_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_add_packet_handler_state",
+      "godot_symbol": "source_net_client_add_packet_handler_input.type",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.addPacketHandler(String, Cons<String>)",
+      "java_expr": "    public void addPacketHandler(String type, Cons<String> handler){",
+      "rule": "Custom packet type key.",
+      "tests": [
+        "test_c08_net_client_add_packet_handler_registration",
+        "test_all_c08_net_client_add_packet_handler_input_evidence_is_exact",
+        "test_net_client_add_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_client_add_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetClientAddPacketHandlerProof"
+    },
+    "source_net_client_add_packet_handler_input.handler": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_add_packet_handler_state",
+      "godot_symbol": "source_net_client_add_packet_handler_input.handler",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.addPacketHandler(String, Cons<String>)",
+      "java_expr": "    public void addPacketHandler(String type, Cons<String> handler){",
+      "rule": "Handler descriptor token; registered only, never invoked.",
+      "tests": [
+        "test_c08_net_client_add_packet_handler_registration",
+        "test_all_c08_net_client_add_packet_handler_input_evidence_is_exact",
+        "test_net_client_add_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_client_add_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetClientAddPacketHandlerProof"
+    },
+    "source_net_client_add_packet_handler_result.custom_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_add_packet_handler_state",
+      "godot_symbol": "source_net_client_add_packet_handler_result.custom_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.addPacketHandler(String, Cons<String>)",
+      "java_expr": "        customPacketHandlers.get(type, Seq::new).add(handler);",
+      "rule": "New Dictionary with the handler appended to the type list (get-or-create); input never mutated.",
+      "tests": [
+        "test_c08_net_client_add_packet_handler_registration",
+        "test_all_c08_net_client_add_packet_handler_input_evidence_is_exact",
+        "test_net_client_add_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_client_add_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetClientAddPacketHandlerProof"
+    },
+    "source_net_client_get_packet_handlers_input.custom_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_packet_handlers_state",
+      "godot_symbol": "source_net_client_get_packet_handlers_input.custom_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getPacketHandlers(String)",
+      "java_expr": "        return customPacketHandlers.get(type, Seq::new);",
+      "rule": "The custom_packet_handlers ObjectMap (NetClient.java:71) as a Dictionary frame type -> Array of handler tokens.",
+      "tests": [
+        "test_c08_net_client_get_packet_handlers_registration",
+        "test_all_c08_net_client_get_packet_handlers_input_evidence_is_exact",
+        "test_net_client_get_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_client_get_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetClientGetPacketHandlersProof"
+    },
+    "source_net_client_get_packet_handlers_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_packet_handlers_state",
+      "godot_symbol": "source_net_client_get_packet_handlers_input.type",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getPacketHandlers(String)",
+      "java_expr": "    public Seq<Cons<String>> getPacketHandlers(String type){",
+      "rule": "Custom packet type key.",
+      "tests": [
+        "test_c08_net_client_get_packet_handlers_registration",
+        "test_all_c08_net_client_get_packet_handlers_input_evidence_is_exact",
+        "test_net_client_get_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_client_get_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetClientGetPacketHandlersProof"
+    },
+    "source_net_client_get_packet_handlers_result.custom_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_packet_handlers_state",
+      "godot_symbol": "source_net_client_get_packet_handlers_result.custom_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getPacketHandlers(String)",
+      "java_expr": "        return customPacketHandlers.get(type, Seq::new);",
+      "rule": "New Dictionary after get-or-create: a missing type is inserted with an empty Array (the Java side effect); input never mutated.",
+      "tests": [
+        "test_c08_net_client_get_packet_handlers_registration",
+        "test_all_c08_net_client_get_packet_handlers_input_evidence_is_exact",
+        "test_net_client_get_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_client_get_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetClientGetPacketHandlersProof"
+    },
+    "source_net_client_get_packet_handlers_result.handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_packet_handlers_state",
+      "godot_symbol": "source_net_client_get_packet_handlers_result.handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getPacketHandlers(String)",
+      "java_expr": "        return customPacketHandlers.get(type, Seq::new);",
+      "rule": "The stored handler list itself: identical object to the entry in the returned Dictionary, and to the input list when the type already existed.",
+      "tests": [
+        "test_c08_net_client_get_packet_handlers_registration",
+        "test_all_c08_net_client_get_packet_handlers_input_evidence_is_exact",
+        "test_net_client_get_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_client_get_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetClientGetPacketHandlersProof"
+    },
+    "source_net_client_add_binary_packet_handler_input.custom_binary_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_add_binary_packet_handler_state",
+      "godot_symbol": "source_net_client_add_binary_packet_handler_input.custom_binary_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.addBinaryPacketHandler(String, Cons<byte[]>)",
+      "java_expr": "        customBinaryPacketHandlers.get(type, Seq::new).add(handler);",
+      "rule": "The custom_binary_packet_handlers ObjectMap (NetClient.java:73) as a Dictionary frame type -> Array of handler tokens.",
+      "tests": [
+        "test_c08_net_client_add_binary_packet_handler_registration",
+        "test_all_c08_net_client_add_binary_packet_handler_input_evidence_is_exact",
+        "test_net_client_add_binary_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_client_add_binary_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetClientAddBinaryPacketHandlerProof"
+    },
+    "source_net_client_add_binary_packet_handler_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_add_binary_packet_handler_state",
+      "godot_symbol": "source_net_client_add_binary_packet_handler_input.type",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.addBinaryPacketHandler(String, Cons<byte[]>)",
+      "java_expr": "    public void addBinaryPacketHandler(String type, Cons<byte[]> handler){",
+      "rule": "Custom packet type key.",
+      "tests": [
+        "test_c08_net_client_add_binary_packet_handler_registration",
+        "test_all_c08_net_client_add_binary_packet_handler_input_evidence_is_exact",
+        "test_net_client_add_binary_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_client_add_binary_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetClientAddBinaryPacketHandlerProof"
+    },
+    "source_net_client_add_binary_packet_handler_input.handler": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_add_binary_packet_handler_state",
+      "godot_symbol": "source_net_client_add_binary_packet_handler_input.handler",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.addBinaryPacketHandler(String, Cons<byte[]>)",
+      "java_expr": "    public void addBinaryPacketHandler(String type, Cons<byte[]> handler){",
+      "rule": "Handler descriptor token; registered only, never invoked.",
+      "tests": [
+        "test_c08_net_client_add_binary_packet_handler_registration",
+        "test_all_c08_net_client_add_binary_packet_handler_input_evidence_is_exact",
+        "test_net_client_add_binary_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_client_add_binary_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetClientAddBinaryPacketHandlerProof"
+    },
+    "source_net_client_add_binary_packet_handler_result.custom_binary_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_add_binary_packet_handler_state",
+      "godot_symbol": "source_net_client_add_binary_packet_handler_result.custom_binary_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.addBinaryPacketHandler(String, Cons<byte[]>)",
+      "java_expr": "        customBinaryPacketHandlers.get(type, Seq::new).add(handler);",
+      "rule": "New Dictionary with the handler appended to the type list (get-or-create); input never mutated.",
+      "tests": [
+        "test_c08_net_client_add_binary_packet_handler_registration",
+        "test_all_c08_net_client_add_binary_packet_handler_input_evidence_is_exact",
+        "test_net_client_add_binary_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_client_add_binary_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetClientAddBinaryPacketHandlerProof"
+    },
+    "source_net_client_get_binary_packet_handlers_input.custom_binary_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_binary_packet_handlers_state",
+      "godot_symbol": "source_net_client_get_binary_packet_handlers_input.custom_binary_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getBinaryPacketHandlers(String)",
+      "java_expr": "        return customBinaryPacketHandlers.get(type, Seq::new);",
+      "rule": "The custom_binary_packet_handlers ObjectMap (NetClient.java:73) as a Dictionary frame type -> Array of handler tokens.",
+      "tests": [
+        "test_c08_net_client_get_binary_packet_handlers_registration",
+        "test_all_c08_net_client_get_binary_packet_handlers_input_evidence_is_exact",
+        "test_net_client_get_binary_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_client_get_binary_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetClientGetBinaryPacketHandlersProof"
+    },
+    "source_net_client_get_binary_packet_handlers_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_binary_packet_handlers_state",
+      "godot_symbol": "source_net_client_get_binary_packet_handlers_input.type",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getBinaryPacketHandlers(String)",
+      "java_expr": "    public Seq<Cons<byte[]>> getBinaryPacketHandlers(String type){",
+      "rule": "Custom packet type key.",
+      "tests": [
+        "test_c08_net_client_get_binary_packet_handlers_registration",
+        "test_all_c08_net_client_get_binary_packet_handlers_input_evidence_is_exact",
+        "test_net_client_get_binary_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_client_get_binary_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetClientGetBinaryPacketHandlersProof"
+    },
+    "source_net_client_get_binary_packet_handlers_result.custom_binary_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_binary_packet_handlers_state",
+      "godot_symbol": "source_net_client_get_binary_packet_handlers_result.custom_binary_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getBinaryPacketHandlers(String)",
+      "java_expr": "        return customBinaryPacketHandlers.get(type, Seq::new);",
+      "rule": "New Dictionary after get-or-create: a missing type is inserted with an empty Array (the Java side effect); input never mutated.",
+      "tests": [
+        "test_c08_net_client_get_binary_packet_handlers_registration",
+        "test_all_c08_net_client_get_binary_packet_handlers_input_evidence_is_exact",
+        "test_net_client_get_binary_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_client_get_binary_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetClientGetBinaryPacketHandlersProof"
+    },
+    "source_net_client_get_binary_packet_handlers_result.handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_binary_packet_handlers_state",
+      "godot_symbol": "source_net_client_get_binary_packet_handlers_result.handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getBinaryPacketHandlers(String)",
+      "java_expr": "        return customBinaryPacketHandlers.get(type, Seq::new);",
+      "rule": "The stored handler list itself: identical object to the entry in the returned Dictionary, and to the input list when the type already existed.",
+      "tests": [
+        "test_c08_net_client_get_binary_packet_handlers_registration",
+        "test_all_c08_net_client_get_binary_packet_handlers_input_evidence_is_exact",
+        "test_net_client_get_binary_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_client_get_binary_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetClientGetBinaryPacketHandlersProof"
+    },
+    "source_net_client_set_rules_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_rules_state",
+      "godot_symbol": "source_net_client_set_rules_input.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setRules(Rules)",
+      "java_expr": "        state.rules = rules;",
+      "rule": "GameState frame Dictionary; only its rules entry is assigned.",
+      "tests": [
+        "test_c08_net_client_set_rules_registration",
+        "test_all_c08_net_client_set_rules_input_evidence_is_exact",
+        "test_net_client_set_rules_state",
+        "test_reference_graph_and_actual_c08_net_client_set_rules"
+      ],
+      "runtime_proof": "/root/C08NetClientSetRulesProof"
+    },
+    "source_net_client_set_rules_input.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_rules_state",
+      "godot_symbol": "source_net_client_set_rules_input.rules",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setRules(Rules)",
+      "java_expr": "    public static void setRules(Rules rules){",
+      "rule": "Rules descriptor token; stored by identity, never read.",
+      "tests": [
+        "test_c08_net_client_set_rules_registration",
+        "test_all_c08_net_client_set_rules_input_evidence_is_exact",
+        "test_net_client_set_rules_state",
+        "test_reference_graph_and_actual_c08_net_client_set_rules"
+      ],
+      "runtime_proof": "/root/C08NetClientSetRulesProof"
+    },
+    "source_net_client_set_rules_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_rules_state",
+      "godot_symbol": "source_net_client_set_rules_result.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setRules(Rules)",
+      "java_expr": "        state.rules = rules;",
+      "rule": "New state Dictionary with rules replaced by the given token; other entries kept, input never mutated.",
+      "tests": [
+        "test_c08_net_client_set_rules_registration",
+        "test_all_c08_net_client_set_rules_input_evidence_is_exact",
+        "test_net_client_set_rules_state",
+        "test_reference_graph_and_actual_c08_net_client_set_rules"
+      ],
+      "runtime_proof": "/root/C08NetClientSetRulesProof"
+    },
+    "source_net_client_set_objectives_input.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_objectives_state",
+      "godot_symbol": "source_net_client_set_objectives_input.rules",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setObjectives(MapObjectives)",
+      "java_expr": "        state.rules.objectives = executor;",
+      "rule": "Rules frame Dictionary (state.rules); only its objectives entry is assigned.",
+      "tests": [
+        "test_c08_net_client_set_objectives_registration",
+        "test_all_c08_net_client_set_objectives_input_evidence_is_exact",
+        "test_net_client_set_objectives_state",
+        "test_reference_graph_and_actual_c08_net_client_set_objectives"
+      ],
+      "runtime_proof": "/root/C08NetClientSetObjectivesProof"
+    },
+    "source_net_client_set_objectives_input.executor": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_objectives_state",
+      "godot_symbol": "source_net_client_set_objectives_input.executor",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setObjectives(MapObjectives)",
+      "java_expr": "    public static void setObjectives(MapObjectives executor){",
+      "rule": "MapObjectives descriptor token; stored by identity, never read.",
+      "tests": [
+        "test_c08_net_client_set_objectives_registration",
+        "test_all_c08_net_client_set_objectives_input_evidence_is_exact",
+        "test_net_client_set_objectives_state",
+        "test_reference_graph_and_actual_c08_net_client_set_objectives"
+      ],
+      "runtime_proof": "/root/C08NetClientSetObjectivesProof"
+    },
+    "source_net_client_set_objectives_result.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_objectives_state",
+      "godot_symbol": "source_net_client_set_objectives_result.rules",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setObjectives(MapObjectives)",
+      "java_expr": "        state.rules.objectives = executor;",
+      "rule": "New rules Dictionary with objectives replaced by the given token; other entries kept, input never mutated.",
+      "tests": [
+        "test_c08_net_client_set_objectives_registration",
+        "test_all_c08_net_client_set_objectives_input_evidence_is_exact",
+        "test_net_client_set_objectives_state",
+        "test_reference_graph_and_actual_c08_net_client_set_objectives"
+      ],
+      "runtime_proof": "/root/C08NetClientSetObjectivesProof"
+    },
+    "source_net_client_clear_objectives_input.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_clear_objectives_state",
+      "godot_symbol": "source_net_client_clear_objectives_input.objectives",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clearObjectives()",
+      "java_expr": "        state.rules.objectives.clear();",
+      "rule": "MapObjectives contents frame Array (state.rules.objectives.all); cleared in place, mirroring MapObjectives.clear() -> all.clear().",
+      "tests": [
+        "test_c08_net_client_clear_objectives_registration",
+        "test_all_c08_net_client_clear_objectives_input_evidence_is_exact",
+        "test_net_client_clear_objectives_state",
+        "test_reference_graph_and_actual_c08_net_client_clear_objectives"
+      ],
+      "runtime_proof": "/root/C08NetClientClearObjectivesProof"
+    },
+    "source_net_client_clear_objectives_result.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_clear_objectives_state",
+      "godot_symbol": "source_net_client_clear_objectives_result.objectives",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clearObjectives()",
+      "java_expr": "        state.rules.objectives.clear();",
+      "rule": "The same Array object, now empty: Java clears the stored objectives in place, identity preserved.",
+      "tests": [
+        "test_c08_net_client_clear_objectives_registration",
+        "test_all_c08_net_client_clear_objectives_input_evidence_is_exact",
+        "test_net_client_clear_objectives_state",
+        "test_reference_graph_and_actual_c08_net_client_clear_objectives"
+      ],
+      "runtime_proof": "/root/C08NetClientClearObjectivesProof"
+    },
+    "source_net_server_add_packet_handler_input.custom_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_add_packet_handler_state",
+      "godot_symbol": "source_net_server_add_packet_handler_input.custom_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.addPacketHandler(String, Cons2<Player, String>)",
+      "java_expr": "        customPacketHandlers.get(type, Seq::new).add(handler);",
+      "rule": "The custom_packet_handlers ObjectMap (NetServer.java:127) as a Dictionary frame type -> Array of handler tokens.",
+      "tests": [
+        "test_c08_net_server_add_packet_handler_registration",
+        "test_all_c08_net_server_add_packet_handler_input_evidence_is_exact",
+        "test_net_server_add_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddPacketHandlerProof"
+    },
+    "source_net_server_add_packet_handler_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_add_packet_handler_state",
+      "godot_symbol": "source_net_server_add_packet_handler_input.type",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.addPacketHandler(String, Cons2<Player, String>)",
+      "java_expr": "    public void addPacketHandler(String type, Cons2<Player, String> handler){",
+      "rule": "Custom packet type key.",
+      "tests": [
+        "test_c08_net_server_add_packet_handler_registration",
+        "test_all_c08_net_server_add_packet_handler_input_evidence_is_exact",
+        "test_net_server_add_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddPacketHandlerProof"
+    },
+    "source_net_server_add_packet_handler_input.handler": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_add_packet_handler_state",
+      "godot_symbol": "source_net_server_add_packet_handler_input.handler",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.addPacketHandler(String, Cons2<Player, String>)",
+      "java_expr": "    public void addPacketHandler(String type, Cons2<Player, String> handler){",
+      "rule": "Handler descriptor token; registered only, never invoked.",
+      "tests": [
+        "test_c08_net_server_add_packet_handler_registration",
+        "test_all_c08_net_server_add_packet_handler_input_evidence_is_exact",
+        "test_net_server_add_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddPacketHandlerProof"
+    },
+    "source_net_server_add_packet_handler_result.custom_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_add_packet_handler_state",
+      "godot_symbol": "source_net_server_add_packet_handler_result.custom_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.addPacketHandler(String, Cons2<Player, String>)",
+      "java_expr": "        customPacketHandlers.get(type, Seq::new).add(handler);",
+      "rule": "New Dictionary with the handler appended to the type list (get-or-create); input never mutated.",
+      "tests": [
+        "test_c08_net_server_add_packet_handler_registration",
+        "test_all_c08_net_server_add_packet_handler_input_evidence_is_exact",
+        "test_net_server_add_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddPacketHandlerProof"
+    },
+    "source_net_server_get_packet_handlers_input.custom_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_get_packet_handlers_state",
+      "godot_symbol": "source_net_server_get_packet_handlers_input.custom_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.getPacketHandlers(String)",
+      "java_expr": "        return customPacketHandlers.get(type, Seq::new);",
+      "rule": "The custom_packet_handlers ObjectMap (NetServer.java:127) as a Dictionary frame type -> Array of handler tokens.",
+      "tests": [
+        "test_c08_net_server_get_packet_handlers_registration",
+        "test_all_c08_net_server_get_packet_handlers_input_evidence_is_exact",
+        "test_net_server_get_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_server_get_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetServerGetPacketHandlersProof"
+    },
+    "source_net_server_get_packet_handlers_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_get_packet_handlers_state",
+      "godot_symbol": "source_net_server_get_packet_handlers_input.type",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.getPacketHandlers(String)",
+      "java_expr": "    public Seq<Cons2<Player, String>> getPacketHandlers(String type){",
+      "rule": "Custom packet type key.",
+      "tests": [
+        "test_c08_net_server_get_packet_handlers_registration",
+        "test_all_c08_net_server_get_packet_handlers_input_evidence_is_exact",
+        "test_net_server_get_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_server_get_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetServerGetPacketHandlersProof"
+    },
+    "source_net_server_get_packet_handlers_result.custom_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_get_packet_handlers_state",
+      "godot_symbol": "source_net_server_get_packet_handlers_result.custom_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.getPacketHandlers(String)",
+      "java_expr": "        return customPacketHandlers.get(type, Seq::new);",
+      "rule": "New Dictionary after get-or-create: a missing type is inserted with an empty Array (the Java side effect); input never mutated.",
+      "tests": [
+        "test_c08_net_server_get_packet_handlers_registration",
+        "test_all_c08_net_server_get_packet_handlers_input_evidence_is_exact",
+        "test_net_server_get_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_server_get_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetServerGetPacketHandlersProof"
+    },
+    "source_net_server_get_packet_handlers_result.handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_get_packet_handlers_state",
+      "godot_symbol": "source_net_server_get_packet_handlers_result.handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.getPacketHandlers(String)",
+      "java_expr": "        return customPacketHandlers.get(type, Seq::new);",
+      "rule": "The stored handler list itself: identical object to the entry in the returned Dictionary, and to the input list when the type already existed.",
+      "tests": [
+        "test_c08_net_server_get_packet_handlers_registration",
+        "test_all_c08_net_server_get_packet_handlers_input_evidence_is_exact",
+        "test_net_server_get_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_server_get_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetServerGetPacketHandlersProof"
+    },
+    "source_net_server_add_binary_packet_handler_input.custom_binary_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_add_binary_packet_handler_state",
+      "godot_symbol": "source_net_server_add_binary_packet_handler_input.custom_binary_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.addBinaryPacketHandler(String, Cons2<Player, byte[]>)",
+      "java_expr": "        customBinaryPacketHandlers.get(type, Seq::new).add(handler);",
+      "rule": "The custom_binary_packet_handlers ObjectMap (NetServer.java:129) as a Dictionary frame type -> Array of handler tokens.",
+      "tests": [
+        "test_c08_net_server_add_binary_packet_handler_registration",
+        "test_all_c08_net_server_add_binary_packet_handler_input_evidence_is_exact",
+        "test_net_server_add_binary_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_binary_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddBinaryPacketHandlerProof"
+    },
+    "source_net_server_add_binary_packet_handler_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_add_binary_packet_handler_state",
+      "godot_symbol": "source_net_server_add_binary_packet_handler_input.type",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.addBinaryPacketHandler(String, Cons2<Player, byte[]>)",
+      "java_expr": "    public void addBinaryPacketHandler(String type, Cons2<Player, byte[]> handler){",
+      "rule": "Custom packet type key.",
+      "tests": [
+        "test_c08_net_server_add_binary_packet_handler_registration",
+        "test_all_c08_net_server_add_binary_packet_handler_input_evidence_is_exact",
+        "test_net_server_add_binary_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_binary_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddBinaryPacketHandlerProof"
+    },
+    "source_net_server_add_binary_packet_handler_input.handler": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_add_binary_packet_handler_state",
+      "godot_symbol": "source_net_server_add_binary_packet_handler_input.handler",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.addBinaryPacketHandler(String, Cons2<Player, byte[]>)",
+      "java_expr": "    public void addBinaryPacketHandler(String type, Cons2<Player, byte[]> handler){",
+      "rule": "Handler descriptor token; registered only, never invoked.",
+      "tests": [
+        "test_c08_net_server_add_binary_packet_handler_registration",
+        "test_all_c08_net_server_add_binary_packet_handler_input_evidence_is_exact",
+        "test_net_server_add_binary_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_binary_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddBinaryPacketHandlerProof"
+    },
+    "source_net_server_add_binary_packet_handler_result.custom_binary_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_add_binary_packet_handler_state",
+      "godot_symbol": "source_net_server_add_binary_packet_handler_result.custom_binary_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.addBinaryPacketHandler(String, Cons2<Player, byte[]>)",
+      "java_expr": "        customBinaryPacketHandlers.get(type, Seq::new).add(handler);",
+      "rule": "New Dictionary with the handler appended to the type list (get-or-create); input never mutated.",
+      "tests": [
+        "test_c08_net_server_add_binary_packet_handler_registration",
+        "test_all_c08_net_server_add_binary_packet_handler_input_evidence_is_exact",
+        "test_net_server_add_binary_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_binary_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddBinaryPacketHandlerProof"
+    },
+    "source_net_server_get_binary_packet_handlers_input.custom_binary_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_get_binary_packet_handlers_state",
+      "godot_symbol": "source_net_server_get_binary_packet_handlers_input.custom_binary_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.getBinaryPacketHandlers(String)",
+      "java_expr": "        return customBinaryPacketHandlers.get(type, Seq::new);",
+      "rule": "The custom_binary_packet_handlers ObjectMap (NetServer.java:129) as a Dictionary frame type -> Array of handler tokens.",
+      "tests": [
+        "test_c08_net_server_get_binary_packet_handlers_registration",
+        "test_all_c08_net_server_get_binary_packet_handlers_input_evidence_is_exact",
+        "test_net_server_get_binary_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_server_get_binary_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetServerGetBinaryPacketHandlersProof"
+    },
+    "source_net_server_get_binary_packet_handlers_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_get_binary_packet_handlers_state",
+      "godot_symbol": "source_net_server_get_binary_packet_handlers_input.type",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.getBinaryPacketHandlers(String)",
+      "java_expr": "    public Seq<Cons2<Player, byte[]>> getBinaryPacketHandlers(String type){",
+      "rule": "Custom packet type key.",
+      "tests": [
+        "test_c08_net_server_get_binary_packet_handlers_registration",
+        "test_all_c08_net_server_get_binary_packet_handlers_input_evidence_is_exact",
+        "test_net_server_get_binary_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_server_get_binary_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetServerGetBinaryPacketHandlersProof"
+    },
+    "source_net_server_get_binary_packet_handlers_result.custom_binary_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_get_binary_packet_handlers_state",
+      "godot_symbol": "source_net_server_get_binary_packet_handlers_result.custom_binary_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.getBinaryPacketHandlers(String)",
+      "java_expr": "        return customBinaryPacketHandlers.get(type, Seq::new);",
+      "rule": "New Dictionary after get-or-create: a missing type is inserted with an empty Array (the Java side effect); input never mutated.",
+      "tests": [
+        "test_c08_net_server_get_binary_packet_handlers_registration",
+        "test_all_c08_net_server_get_binary_packet_handlers_input_evidence_is_exact",
+        "test_net_server_get_binary_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_server_get_binary_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetServerGetBinaryPacketHandlersProof"
+    },
+    "source_net_server_get_binary_packet_handlers_result.handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_get_binary_packet_handlers_state",
+      "godot_symbol": "source_net_server_get_binary_packet_handlers_result.handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.getBinaryPacketHandlers(String)",
+      "java_expr": "        return customBinaryPacketHandlers.get(type, Seq::new);",
+      "rule": "The stored handler list itself: identical object to the entry in the returned Dictionary, and to the input list when the type already existed.",
+      "tests": [
+        "test_c08_net_server_get_binary_packet_handlers_registration",
+        "test_all_c08_net_server_get_binary_packet_handlers_input_evidence_is_exact",
+        "test_net_server_get_binary_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_server_get_binary_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetServerGetBinaryPacketHandlersProof"
+    },
+    "source_net_server_add_logic_data_handler_input.logic_client_data_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_add_logic_data_handler_state",
+      "godot_symbol": "source_net_server_add_logic_data_handler_input.logic_client_data_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.addLogicDataHandler(String, Cons2<Player, Object>)",
+      "java_expr": "        logicClientDataHandlers.get(type, Seq::new).add(handler);",
+      "rule": "The logic_client_data_handlers ObjectMap (NetServer.java:131) as a Dictionary frame type -> Array of handler tokens.",
+      "tests": [
+        "test_c08_net_server_add_logic_data_handler_registration",
+        "test_all_c08_net_server_add_logic_data_handler_input_evidence_is_exact",
+        "test_net_server_add_logic_data_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_logic_data_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddLogicDataHandlerProof"
+    },
+    "source_net_server_add_logic_data_handler_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_add_logic_data_handler_state",
+      "godot_symbol": "source_net_server_add_logic_data_handler_input.type",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.addLogicDataHandler(String, Cons2<Player, Object>)",
+      "java_expr": "    public void addLogicDataHandler(String type, Cons2<Player, Object> handler){",
+      "rule": "Custom packet type key.",
+      "tests": [
+        "test_c08_net_server_add_logic_data_handler_registration",
+        "test_all_c08_net_server_add_logic_data_handler_input_evidence_is_exact",
+        "test_net_server_add_logic_data_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_logic_data_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddLogicDataHandlerProof"
+    },
+    "source_net_server_add_logic_data_handler_input.handler": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_add_logic_data_handler_state",
+      "godot_symbol": "source_net_server_add_logic_data_handler_input.handler",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.addLogicDataHandler(String, Cons2<Player, Object>)",
+      "java_expr": "    public void addLogicDataHandler(String type, Cons2<Player, Object> handler){",
+      "rule": "Handler descriptor token; registered only, never invoked.",
+      "tests": [
+        "test_c08_net_server_add_logic_data_handler_registration",
+        "test_all_c08_net_server_add_logic_data_handler_input_evidence_is_exact",
+        "test_net_server_add_logic_data_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_logic_data_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddLogicDataHandlerProof"
+    },
+    "source_net_server_add_logic_data_handler_result.logic_client_data_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_add_logic_data_handler_state",
+      "godot_symbol": "source_net_server_add_logic_data_handler_result.logic_client_data_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.addLogicDataHandler(String, Cons2<Player, Object>)",
+      "java_expr": "        logicClientDataHandlers.get(type, Seq::new).add(handler);",
+      "rule": "New Dictionary with the handler appended to the type list (get-or-create); input never mutated.",
+      "tests": [
+        "test_c08_net_server_add_logic_data_handler_registration",
+        "test_all_c08_net_server_add_logic_data_handler_input_evidence_is_exact",
+        "test_net_server_add_logic_data_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_logic_data_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddLogicDataHandlerProof"
     }
   },
   "version": 1

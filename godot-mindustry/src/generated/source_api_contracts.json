@@ -112365,6 +112365,390 @@
       ],
       "runtime_proof": "/root/C08WorldSetGeneratingProof",
       "rule": "Source-backed World.setGenerating(boolean) state from World.java."
+    },
+    "SourceNetState.source_net_client_add_packet_handler_state": {
+      "status": "active",
+      "source_slice": "N2691",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.addPacketHandler(String, Cons<String>)",
+      "params": [
+        {
+          "name": "custom_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_client_add_packet_handler_input.custom_packet_handlers"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_client_add_packet_handler_input.type"
+        },
+        {
+          "name": "handler",
+          "type": "Variant",
+          "schema": "source_net_client_add_packet_handler_input.handler"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "custom_packet_handlers"
+      ],
+      "tests": [
+        "test_c08_net_client_add_packet_handler_registration",
+        "test_all_c08_net_client_add_packet_handler_input_evidence_is_exact",
+        "test_net_client_add_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_client_add_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetClientAddPacketHandlerProof",
+      "rule": "Source-backed NetClient.addPacketHandler(String, Cons<String>) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_get_packet_handlers_state": {
+      "status": "active",
+      "source_slice": "N2691",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.getPacketHandlers(String)",
+      "params": [
+        {
+          "name": "custom_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_client_get_packet_handlers_input.custom_packet_handlers"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_client_get_packet_handlers_input.type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "custom_packet_handlers",
+        "handlers"
+      ],
+      "tests": [
+        "test_c08_net_client_get_packet_handlers_registration",
+        "test_all_c08_net_client_get_packet_handlers_input_evidence_is_exact",
+        "test_net_client_get_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_client_get_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetClientGetPacketHandlersProof",
+      "rule": "Source-backed NetClient.getPacketHandlers(String) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_add_binary_packet_handler_state": {
+      "status": "active",
+      "source_slice": "N2691",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.addBinaryPacketHandler(String, Cons<byte[]>)",
+      "params": [
+        {
+          "name": "custom_binary_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_client_add_binary_packet_handler_input.custom_binary_packet_handlers"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_client_add_binary_packet_handler_input.type"
+        },
+        {
+          "name": "handler",
+          "type": "Variant",
+          "schema": "source_net_client_add_binary_packet_handler_input.handler"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "custom_binary_packet_handlers"
+      ],
+      "tests": [
+        "test_c08_net_client_add_binary_packet_handler_registration",
+        "test_all_c08_net_client_add_binary_packet_handler_input_evidence_is_exact",
+        "test_net_client_add_binary_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_client_add_binary_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetClientAddBinaryPacketHandlerProof",
+      "rule": "Source-backed NetClient.addBinaryPacketHandler(String, Cons<byte[]>) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_get_binary_packet_handlers_state": {
+      "status": "active",
+      "source_slice": "N2691",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.getBinaryPacketHandlers(String)",
+      "params": [
+        {
+          "name": "custom_binary_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_client_get_binary_packet_handlers_input.custom_binary_packet_handlers"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_client_get_binary_packet_handlers_input.type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "custom_binary_packet_handlers",
+        "handlers"
+      ],
+      "tests": [
+        "test_c08_net_client_get_binary_packet_handlers_registration",
+        "test_all_c08_net_client_get_binary_packet_handlers_input_evidence_is_exact",
+        "test_net_client_get_binary_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_client_get_binary_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetClientGetBinaryPacketHandlersProof",
+      "rule": "Source-backed NetClient.getBinaryPacketHandlers(String) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_set_rules_state": {
+      "status": "active",
+      "source_slice": "N2691",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.setRules(Rules)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_set_rules_input.state"
+        },
+        {
+          "name": "rules",
+          "type": "Variant",
+          "schema": "source_net_client_set_rules_input.rules"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state"
+      ],
+      "tests": [
+        "test_c08_net_client_set_rules_registration",
+        "test_all_c08_net_client_set_rules_input_evidence_is_exact",
+        "test_net_client_set_rules_state",
+        "test_reference_graph_and_actual_c08_net_client_set_rules"
+      ],
+      "runtime_proof": "/root/C08NetClientSetRulesProof",
+      "rule": "Source-backed NetClient.setRules(Rules) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_set_objectives_state": {
+      "status": "active",
+      "source_slice": "N2691",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.setObjectives(MapObjectives)",
+      "params": [
+        {
+          "name": "rules",
+          "type": "Dictionary",
+          "schema": "source_net_client_set_objectives_input.rules"
+        },
+        {
+          "name": "executor",
+          "type": "Variant",
+          "schema": "source_net_client_set_objectives_input.executor"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "rules"
+      ],
+      "tests": [
+        "test_c08_net_client_set_objectives_registration",
+        "test_all_c08_net_client_set_objectives_input_evidence_is_exact",
+        "test_net_client_set_objectives_state",
+        "test_reference_graph_and_actual_c08_net_client_set_objectives"
+      ],
+      "runtime_proof": "/root/C08NetClientSetObjectivesProof",
+      "rule": "Source-backed NetClient.setObjectives(MapObjectives) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_clear_objectives_state": {
+      "status": "active",
+      "source_slice": "N2691",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.clearObjectives()",
+      "params": [
+        {
+          "name": "objectives",
+          "type": "Array",
+          "schema": "source_net_client_clear_objectives_input.objectives"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "objectives"
+      ],
+      "tests": [
+        "test_c08_net_client_clear_objectives_registration",
+        "test_all_c08_net_client_clear_objectives_input_evidence_is_exact",
+        "test_net_client_clear_objectives_state",
+        "test_reference_graph_and_actual_c08_net_client_clear_objectives"
+      ],
+      "runtime_proof": "/root/C08NetClientClearObjectivesProof",
+      "rule": "Source-backed NetClient.clearObjectives() state from NetClient.java."
+    },
+    "SourceNetState.source_net_server_add_packet_handler_state": {
+      "status": "active",
+      "source_slice": "N2691",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.addPacketHandler(String, Cons2<Player, String>)",
+      "params": [
+        {
+          "name": "custom_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_server_add_packet_handler_input.custom_packet_handlers"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_server_add_packet_handler_input.type"
+        },
+        {
+          "name": "handler",
+          "type": "Variant",
+          "schema": "source_net_server_add_packet_handler_input.handler"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "custom_packet_handlers"
+      ],
+      "tests": [
+        "test_c08_net_server_add_packet_handler_registration",
+        "test_all_c08_net_server_add_packet_handler_input_evidence_is_exact",
+        "test_net_server_add_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddPacketHandlerProof",
+      "rule": "Source-backed NetServer.addPacketHandler(String, Cons2<Player, String>) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_get_packet_handlers_state": {
+      "status": "active",
+      "source_slice": "N2691",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.getPacketHandlers(String)",
+      "params": [
+        {
+          "name": "custom_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_server_get_packet_handlers_input.custom_packet_handlers"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_server_get_packet_handlers_input.type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "custom_packet_handlers",
+        "handlers"
+      ],
+      "tests": [
+        "test_c08_net_server_get_packet_handlers_registration",
+        "test_all_c08_net_server_get_packet_handlers_input_evidence_is_exact",
+        "test_net_server_get_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_server_get_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetServerGetPacketHandlersProof",
+      "rule": "Source-backed NetServer.getPacketHandlers(String) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_add_binary_packet_handler_state": {
+      "status": "active",
+      "source_slice": "N2691",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.addBinaryPacketHandler(String, Cons2<Player, byte[]>)",
+      "params": [
+        {
+          "name": "custom_binary_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_server_add_binary_packet_handler_input.custom_binary_packet_handlers"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_server_add_binary_packet_handler_input.type"
+        },
+        {
+          "name": "handler",
+          "type": "Variant",
+          "schema": "source_net_server_add_binary_packet_handler_input.handler"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "custom_binary_packet_handlers"
+      ],
+      "tests": [
+        "test_c08_net_server_add_binary_packet_handler_registration",
+        "test_all_c08_net_server_add_binary_packet_handler_input_evidence_is_exact",
+        "test_net_server_add_binary_packet_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_binary_packet_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddBinaryPacketHandlerProof",
+      "rule": "Source-backed NetServer.addBinaryPacketHandler(String, Cons2<Player, byte[]>) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_get_binary_packet_handlers_state": {
+      "status": "active",
+      "source_slice": "N2691",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.getBinaryPacketHandlers(String)",
+      "params": [
+        {
+          "name": "custom_binary_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_server_get_binary_packet_handlers_input.custom_binary_packet_handlers"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_server_get_binary_packet_handlers_input.type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "custom_binary_packet_handlers",
+        "handlers"
+      ],
+      "tests": [
+        "test_c08_net_server_get_binary_packet_handlers_registration",
+        "test_all_c08_net_server_get_binary_packet_handlers_input_evidence_is_exact",
+        "test_net_server_get_binary_packet_handlers_state",
+        "test_reference_graph_and_actual_c08_net_server_get_binary_packet_handlers"
+      ],
+      "runtime_proof": "/root/C08NetServerGetBinaryPacketHandlersProof",
+      "rule": "Source-backed NetServer.getBinaryPacketHandlers(String) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_add_logic_data_handler_state": {
+      "status": "active",
+      "source_slice": "N2691",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.addLogicDataHandler(String, Cons2<Player, Object>)",
+      "params": [
+        {
+          "name": "logic_client_data_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_server_add_logic_data_handler_input.logic_client_data_handlers"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_server_add_logic_data_handler_input.type"
+        },
+        {
+          "name": "handler",
+          "type": "Variant",
+          "schema": "source_net_server_add_logic_data_handler_input.handler"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "logic_client_data_handlers"
+      ],
+      "tests": [
+        "test_c08_net_server_add_logic_data_handler_registration",
+        "test_all_c08_net_server_add_logic_data_handler_input_evidence_is_exact",
+        "test_net_server_add_logic_data_handler_state",
+        "test_reference_graph_and_actual_c08_net_server_add_logic_data_handler"
+      ],
+      "runtime_proof": "/root/C08NetServerAddLogicDataHandlerProof",
+      "rule": "Source-backed NetServer.addLogicDataHandler(String, Cons2<Player, Object>) state from NetServer.java."
     }
   },
   "policy": {
