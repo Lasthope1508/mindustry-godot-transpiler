@@ -117169,6 +117169,276 @@
       ],
       "runtime_proof": "/root/C08MapObjectivesEachRunningProof",
       "rule": "Source-backed MapObjectives.eachRunning(Cons<MapObjective>) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_objective_marker_control_state": {
+      "status": "active",
+      "source_slice": "N2707",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ObjectiveMarker.control(LMarkerControl, double, double, double)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_objective_marker_control_input.marker"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_map_objectives_objective_marker_control_input.type"
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "schema": "source_map_objectives_objective_marker_control_input.p1"
+        },
+        {
+          "name": "p2",
+          "type": "float",
+          "schema": "source_map_objectives_objective_marker_control_input.p2"
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "schema": "source_map_objectives_objective_marker_control_input.p3"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_objective_marker_control_registration",
+        "test_all_c08_map_objectives_objective_marker_control_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerControlProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_pos_marker_control_state": {
+      "status": "active",
+      "source_slice": "N2707",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.PosMarker.control(LMarkerControl, double, double, double)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_pos_marker_control_input.marker"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_map_objectives_pos_marker_control_input.type"
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "schema": "source_map_objectives_pos_marker_control_input.p1"
+        },
+        {
+          "name": "p2",
+          "type": "float",
+          "schema": "source_map_objectives_pos_marker_control_input.p2"
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "schema": "source_map_objectives_pos_marker_control_input.p3"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_pos_marker_control_registration",
+        "test_all_c08_map_objectives_pos_marker_control_input_evidence_is_exact",
+        "test_map_objectives_pos_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_pos_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesPosMarkerControlProof",
+      "rule": "Source-backed MapObjectives.PosMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_shape_text_marker_control_state": {
+      "status": "active",
+      "source_slice": "N2707",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ShapeTextMarker.control(LMarkerControl, double, double, double)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_shape_text_marker_control_input.marker"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_map_objectives_shape_text_marker_control_input.type"
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "schema": "source_map_objectives_shape_text_marker_control_input.p1"
+        },
+        {
+          "name": "p2",
+          "type": "float",
+          "schema": "source_map_objectives_shape_text_marker_control_input.p2"
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "schema": "source_map_objectives_shape_text_marker_control_input.p3"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_shape_text_marker_control_registration",
+        "test_all_c08_map_objectives_shape_text_marker_control_input_evidence_is_exact",
+        "test_map_objectives_shape_text_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_shape_text_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesShapeTextMarkerControlProof",
+      "rule": "Source-backed MapObjectives.ShapeTextMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_point_marker_control_state": {
+      "status": "active",
+      "source_slice": "N2707",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.PointMarker.control(LMarkerControl, double, double, double)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_point_marker_control_input.marker"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_map_objectives_point_marker_control_input.type"
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "schema": "source_map_objectives_point_marker_control_input.p1"
+        },
+        {
+          "name": "p2",
+          "type": "float",
+          "schema": "source_map_objectives_point_marker_control_input.p2"
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "schema": "source_map_objectives_point_marker_control_input.p3"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_point_marker_control_registration",
+        "test_all_c08_map_objectives_point_marker_control_input_evidence_is_exact",
+        "test_map_objectives_point_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_point_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesPointMarkerControlProof",
+      "rule": "Source-backed MapObjectives.PointMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_shape_marker_control_state": {
+      "status": "active",
+      "source_slice": "N2707",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ShapeMarker.control(LMarkerControl, double, double, double)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_shape_marker_control_input.marker"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_map_objectives_shape_marker_control_input.type"
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "schema": "source_map_objectives_shape_marker_control_input.p1"
+        },
+        {
+          "name": "p2",
+          "type": "float",
+          "schema": "source_map_objectives_shape_marker_control_input.p2"
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "schema": "source_map_objectives_shape_marker_control_input.p3"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_shape_marker_control_registration",
+        "test_all_c08_map_objectives_shape_marker_control_input_evidence_is_exact",
+        "test_map_objectives_shape_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_shape_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesShapeMarkerControlProof",
+      "rule": "Source-backed MapObjectives.ShapeMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_text_marker_control_state": {
+      "status": "active",
+      "source_slice": "N2707",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.TextMarker.control(LMarkerControl, double, double, double)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_text_marker_control_input.marker"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_map_objectives_text_marker_control_input.type"
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "schema": "source_map_objectives_text_marker_control_input.p1"
+        },
+        {
+          "name": "p2",
+          "type": "float",
+          "schema": "source_map_objectives_text_marker_control_input.p2"
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "schema": "source_map_objectives_text_marker_control_input.p3"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_text_marker_control_registration",
+        "test_all_c08_map_objectives_text_marker_control_input_evidence_is_exact",
+        "test_map_objectives_text_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_text_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextMarkerControlProof",
+      "rule": "Source-backed MapObjectives.TextMarker.control(LMarkerControl, double, double, double) state."
     }
   },
   "policy": {

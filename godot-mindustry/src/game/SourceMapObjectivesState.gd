@@ -808,6 +808,77 @@ static func source_map_objectives_destroy_blocks_objective_validate_state(block:
 	return {"block": router if block == null else block}
 
 
+# Marker control family (N2707, batch C8-46 SLOT-B9):
+# ObjectiveMarker.control (757-765) and the PosMarker /
+# ShapeTextMarker / PointMarker / ShapeMarker /
+# TextMarker overrides (822-833, 914-935, 986-994,
+# 1045-1070, 1113-1129). Frame: marker descriptor
+# Dictionary with the class fields, LMarkerControl name,
+# p1/p2/p3 doubles (NaN = absent, Double.isNaN checks).
+# Super chain runs first in every override; the base
+# early-return on NaN p1 does not stop subclass p2/p3
+# handling. GD returns a mutated copy, input untouched.
+static func _marker_f32(value: float) -> float:
+	return PackedFloat32Array([value])[0]
+
+
+static func _marker_equal_zero(value: float) -> bool:
+	# arc Mathf.equal((float)p, 0f): abs <= 0.000001f.
+	return absf(_marker_f32(value)) <= _marker_f32(0.000001)
+
+
+static func _marker_bitmask(flags: int, mask: int, enabled: bool) -> int:
+	# arc Pack.bitmask + Java (byte) cast wrap.
+	var result := (flags | mask) if enabled else (flags & ~mask)
+	return int(posmod(result + 128, 256)) - 128
+
+
+static func _marker_color_from_double(value: float) -> Dictionary:
+	# arc Color.fromDouble: rgba8888 of the low 32 bits
+	# of the double bits, RRGGBBAA, each / 255f.
+	var bytes := PackedByteArray()
+	bytes.resize(8)
+	bytes.encode_double(0, value)
+	var bits := bytes.decode_u32(0)
+	return {
+		"r": _marker_f32(float((bits >> 24) & 0xFF) / 255.0),
+		"g": _marker_f32(float((bits >> 16) & 0xFF) / 255.0),
+		"b": _marker_f32(float((bits >> 8) & 0xFF) / 255.0),
+		"a": _marker_f32(float(bits & 0xFF) / 255.0),
+	}
+
+
+static func _objective_marker_control(marker: Dictionary, type: String, p1: float) -> void:
+	if is_nan(p1):
+		return
+	match type:
+		"world":
+			marker["world"] = not _marker_equal_zero(p1)
+		"minimap":
+			marker["minimap"] = not _marker_equal_zero(p1)
+		"autoscale":
+			marker["autoscale"] = not _marker_equal_zero(p1)
+		"drawLayer":
+			marker["draw_layer"] = _marker_f32(p1)
+
+
+static func _pos_marker_control(marker: Dictionary, type: String, p1: float, p2: float) -> void:
+	_objective_marker_control(marker, type, p1)
+	if not is_nan(p1) and type == "pos":
+		marker["pos_x"] = _marker_f32(_marker_f32(p1) * 8.0)
+	if not is_nan(p2) and type == "pos":
+		marker["pos_y"] = _marker_f32(_marker_f32(p2) * 8.0)
+
+
+# MapObjectives.ObjectiveMarker.control (MapObjectives.java:757-765):
+# NaN p1 returns at once; world/minimap/autoscale toggle
+# by Mathf.equal epsilon, drawLayer takes the float cast.
+static func source_map_objectives_objective_marker_control_state(marker: Dictionary, type: String, p1: float, p2: float, p3: float) -> Dictionary:
+	var result := marker.duplicate(true)
+	_objective_marker_control(result, type, p1)
+	return {"marker": result}
+
+
 # MapObjectives.ObjectiveMarker.typeName() (MapObjectives.java:773-776):
 #     public String typeName(){
 #         String className = getClass().getSimpleName().replace("Marker", "");
@@ -853,3 +924,118 @@ static func source_map_objectives_objective_marker_fetch_text_state(text: Varian
 	else:
 		out = base_variant if base_variant != null else bundle_base
 	return {"text": SourceUIState.source_ui_format_icons_state(out, icon_codes, unicode_strs).get("formatted")}
+
+
+# MapObjectives.PosMarker.control (MapObjectives.java:822-833):
+# super first, then pos.x/pos.y from p1/p2 times tilesize
+# (8), each NaN-skipped on its own.
+static func source_map_objectives_pos_marker_control_state(marker: Dictionary, type: String, p1: float, p2: float, p3: float) -> Dictionary:
+	var result := marker.duplicate(true)
+	_pos_marker_control(result, type, p1, p2)
+	return {"marker": result}
+
+
+# MapObjectives.ShapeTextMarker.control (MapObjectives.java:914-935):
+# super chain, p1 switch over font/text/align/flags/
+# radius/rotation/color/shape, p2 labelFlags outline.
+# flagBackground = 1, flagOutline = 2 (WorldLabelComp).
+static func source_map_objectives_shape_text_marker_control_state(marker: Dictionary, type: String, p1: float, p2: float, p3: float) -> Dictionary:
+	var result := marker.duplicate(true)
+	_pos_marker_control(result, type, p1, p2)
+	if not is_nan(p1):
+		match type:
+			"fontSize":
+				result["font_size"] = _marker_f32(p1)
+			"textHeight":
+				result["text_height"] = _marker_f32(p1)
+			"textAlign":
+				result["text_align"] = int(p1)
+			"lineAlign":
+				result["line_align"] = int(p1)
+			"outline":
+				result["flags"] = _marker_bitmask(int(result.get("flags", 0)), 2, not _marker_equal_zero(p1))
+			"labelFlags":
+				result["flags"] = _marker_bitmask(int(result.get("flags", 0)), 1, not _marker_equal_zero(p1))
+			"radius":
+				result["radius"] = _marker_f32(p1)
+			"rotation":
+				result["rotation"] = _marker_f32(p1)
+			"color":
+				result["color"] = _marker_color_from_double(p1)
+			"shape":
+				result["sides"] = int(p1)
+	if not is_nan(p2) and type == "labelFlags":
+		result["flags"] = _marker_bitmask(int(result.get("flags", 0)), 2, not _marker_equal_zero(p2))
+	return {"marker": result}
+
+
+# MapObjectives.PointMarker.control (MapObjectives.java:986-994):
+# super chain, p1 radius/stroke/color only.
+static func source_map_objectives_point_marker_control_state(marker: Dictionary, type: String, p1: float, p2: float, p3: float) -> Dictionary:
+	var result := marker.duplicate(true)
+	_pos_marker_control(result, type, p1, p2)
+	if not is_nan(p1):
+		match type:
+			"radius":
+				result["radius"] = _marker_f32(p1)
+			"stroke":
+				result["stroke"] = _marker_f32(p1)
+			"color":
+				result["color"] = _marker_color_from_double(p1)
+	return {"marker": result}
+
+
+# MapObjectives.ShapeMarker.control (MapObjectives.java:1045-1070):
+# super chain, p1 switch, p2 shape fill / arc endAngle,
+# p3 shape outline; p1/p2/p3 NaN-skipped independently.
+static func source_map_objectives_shape_marker_control_state(marker: Dictionary, type: String, p1: float, p2: float, p3: float) -> Dictionary:
+	var result := marker.duplicate(true)
+	_pos_marker_control(result, type, p1, p2)
+	if not is_nan(p1):
+		match type:
+			"radius":
+				result["radius"] = _marker_f32(p1)
+			"stroke":
+				result["stroke"] = _marker_f32(p1)
+			"outline":
+				result["outline"] = not _marker_equal_zero(p1)
+			"rotation":
+				result["rotation"] = _marker_f32(p1)
+			"color":
+				result["color"] = _marker_color_from_double(p1)
+			"shape":
+				result["sides"] = int(p1)
+			"arc":
+				result["start_angle"] = _marker_f32(p1)
+	if not is_nan(p2):
+		match type:
+			"shape":
+				result["fill"] = not _marker_equal_zero(p2)
+			"arc":
+				result["end_angle"] = _marker_f32(p2)
+	if not is_nan(p3) and type == "shape":
+		result["outline"] = not _marker_equal_zero(p3)
+	return {"marker": result}
+
+
+# MapObjectives.TextMarker.control (MapObjectives.java:1113-1129):
+# super chain, p1 font/align/flags switch, p2 labelFlags
+# outline; a NaN p1 still lets p2 apply.
+static func source_map_objectives_text_marker_control_state(marker: Dictionary, type: String, p1: float, p2: float, p3: float) -> Dictionary:
+	var result := marker.duplicate(true)
+	_pos_marker_control(result, type, p1, p2)
+	if not is_nan(p1):
+		match type:
+			"fontSize":
+				result["font_size"] = _marker_f32(p1)
+			"textAlign":
+				result["text_align"] = int(p1)
+			"lineAlign":
+				result["line_align"] = int(p1)
+			"outline":
+				result["flags"] = _marker_bitmask(int(result.get("flags", 0)), 2, not _marker_equal_zero(p1))
+			"labelFlags":
+				result["flags"] = _marker_bitmask(int(result.get("flags", 0)), 1, not _marker_equal_zero(p1))
+	if not is_nan(p2) and type == "labelFlags":
+		result["flags"] = _marker_bitmask(int(result.get("flags", 0)), 2, not _marker_equal_zero(p2))
+	return {"marker": result}

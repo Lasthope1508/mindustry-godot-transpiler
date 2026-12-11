@@ -314403,6 +314403,474 @@
       },
       "runtime_proof": "/root/C08MapObjectivesEachRunningProof",
       "rule": "Source-backed MapObjectives.eachRunning(Cons<MapObjective>) state."
+    },
+    "source_map_objectives_objective_marker_control_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_control_state",
+      "source_slice": "N2707",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Marker descriptor with the class fields this control body can mutate.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_control_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "LMarkerControl enum name.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_control_state"
+          ]
+        },
+        "p1": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(Double.isNaN(p1)) return;",
+          "rule": "First control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_control_state"
+          ]
+        },
+        "p2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Second control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_control_state"
+          ]
+        },
+        "p3": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Third control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerControlProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "source_map_objectives_objective_marker_control_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_control_state",
+      "source_slice": "N2707",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                case drawLayer -> drawLayer = (float)p1;",
+          "rule": "Mutated marker descriptor copy after control.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerControlProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "source_map_objectives_pos_marker_control_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_pos_marker_control_state",
+      "source_slice": "N2707",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Marker descriptor with the class fields this control body can mutate.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_pos_marker_control_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "LMarkerControl enum name.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_pos_marker_control_state"
+          ]
+        },
+        "p1": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            super.control(type, p1, p2, p3);",
+          "rule": "First control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_pos_marker_control_state"
+          ]
+        },
+        "p2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Second control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_pos_marker_control_state"
+          ]
+        },
+        "p3": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Third control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_pos_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesPosMarkerControlProof",
+      "rule": "Source-backed MapObjectives.PosMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "source_map_objectives_pos_marker_control_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_pos_marker_control_state",
+      "source_slice": "N2707",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    pos.y = (float)p2 * tilesize;",
+          "rule": "Mutated marker descriptor copy after control.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_pos_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesPosMarkerControlProof",
+      "rule": "Source-backed MapObjectives.PosMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "source_map_objectives_shape_text_marker_control_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_shape_text_marker_control_state",
+      "source_slice": "N2707",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Marker descriptor with the class fields this control body can mutate.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_shape_text_marker_control_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "LMarkerControl enum name.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_shape_text_marker_control_state"
+          ]
+        },
+        "p1": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            super.control(type, p1, p2, p3);",
+          "rule": "First control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_shape_text_marker_control_state"
+          ]
+        },
+        "p2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Second control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_shape_text_marker_control_state"
+          ]
+        },
+        "p3": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Third control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_shape_text_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesShapeTextMarkerControlProof",
+      "rule": "Source-backed MapObjectives.ShapeTextMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "source_map_objectives_shape_text_marker_control_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_shape_text_marker_control_state",
+      "source_slice": "N2707",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    case labelFlags -> flags = (byte)Pack.bitmask(flags, WorldLabel.flagOutline, !Mathf.equal((float)p2, 0f));",
+          "rule": "Mutated marker descriptor copy after control.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_shape_text_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesShapeTextMarkerControlProof",
+      "rule": "Source-backed MapObjectives.ShapeTextMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "source_map_objectives_point_marker_control_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_point_marker_control_state",
+      "source_slice": "N2707",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Marker descriptor with the class fields this control body can mutate.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_point_marker_control_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "LMarkerControl enum name.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_point_marker_control_state"
+          ]
+        },
+        "p1": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            super.control(type, p1, p2, p3);",
+          "rule": "First control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_point_marker_control_state"
+          ]
+        },
+        "p2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Second control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_point_marker_control_state"
+          ]
+        },
+        "p3": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Third control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_point_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesPointMarkerControlProof",
+      "rule": "Source-backed MapObjectives.PointMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "source_map_objectives_point_marker_control_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_point_marker_control_state",
+      "source_slice": "N2707",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    case color -> color.fromDouble(p1);",
+          "rule": "Mutated marker descriptor copy after control.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_point_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesPointMarkerControlProof",
+      "rule": "Source-backed MapObjectives.PointMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "source_map_objectives_shape_marker_control_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_shape_marker_control_state",
+      "source_slice": "N2707",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Marker descriptor with the class fields this control body can mutate.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_shape_marker_control_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "LMarkerControl enum name.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_shape_marker_control_state"
+          ]
+        },
+        "p1": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            super.control(type, p1, p2, p3);",
+          "rule": "First control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_shape_marker_control_state"
+          ]
+        },
+        "p2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Second control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_shape_marker_control_state"
+          ]
+        },
+        "p3": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Third control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_shape_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesShapeMarkerControlProof",
+      "rule": "Source-backed MapObjectives.ShapeMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "source_map_objectives_shape_marker_control_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_shape_marker_control_state",
+      "source_slice": "N2707",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    outline = !Mathf.equal((float)p3, 0f);",
+          "rule": "Mutated marker descriptor copy after control.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_shape_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesShapeMarkerControlProof",
+      "rule": "Source-backed MapObjectives.ShapeMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "source_map_objectives_text_marker_control_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_text_marker_control_state",
+      "source_slice": "N2707",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Marker descriptor with the class fields this control body can mutate.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_text_marker_control_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "LMarkerControl enum name.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_text_marker_control_state"
+          ]
+        },
+        "p1": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            super.control(type, p1, p2, p3);",
+          "rule": "First control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_text_marker_control_state"
+          ]
+        },
+        "p2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Second control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_text_marker_control_state"
+          ]
+        },
+        "p3": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+          "rule": "Third control parameter (double; NaN means absent).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_text_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesTextMarkerControlProof",
+      "rule": "Source-backed MapObjectives.TextMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "source_map_objectives_text_marker_control_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_text_marker_control_state",
+      "source_slice": "N2707",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    case labelFlags -> flags = (byte)Pack.bitmask(flags, WorldLabel.flagOutline, !Mathf.equal((float)p2, 0f));",
+          "rule": "Mutated marker descriptor copy after control.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_text_marker_control_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesTextMarkerControlProof",
+      "rule": "Source-backed MapObjectives.TextMarker.control(LMarkerControl, double, double, double) state."
     }
   },
   "version": 1
