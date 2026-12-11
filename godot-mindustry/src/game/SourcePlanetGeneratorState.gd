@@ -36,6 +36,93 @@ static func source_planet_generator_get_locked_text_state(lock_icon: String, loc
 static func source_planet_generator_allow_landing_state(allow_launch_to_numbered: bool, has_base: bool, any_near_has_base: bool) -> Dictionary:
 	return {"allow_landing": allow_launch_to_numbered and (has_base or any_near_has_base)}
 
+# Shared frame helpers for the N2710 findLaunchCandidate pair.
+# A sector descriptor is {id, has_base, is_attacked, items,
+# dst, dst2, best_core_type_size, is_being_played,
+# any_default_team_core_size_ge_4}; items maps item name to
+# amount held. dst / dst2 are the precomputed
+# tile.v.dst(destination.tile.v) / dst2 values. The
+# allowNumberedLaunch check reuses the N2645 sibling model
+# instead of re-deriving its body.
+static func _find_launch_sector_by_id(sectors: Array, sector_id: int) -> Dictionary:
+	for sector in sectors:
+		if int(sector.get("id", -1)) == sector_id:
+			return sector
+	return {}
+
+static func _find_launch_items_has(items: Dictionary, required: Dictionary) -> bool:
+	for item in required:
+		if int(items.get(item, 0)) < int(required[item]):
+			return false
+	return true
+
+static func _find_launch_allow_numbered(sector: Dictionary) -> bool:
+	return bool(source_serpulo_planet_generator_allow_numbered_launch_state(bool(sector.get("has_base", false)), bool(sector.get("is_attacked", false)), int(sector.get("best_core_type_size", 0)), bool(sector.get("is_being_played", false)), bool(sector.get("any_default_team_core_size_ge_4", false))).get("allow_numbered_launch", false))
+
+# PlanetGenerator.findLaunchCandidate(Sector, Sector) (N2710, PlanetGenerator.java:59-94):
+# Frame: destination {id, planet, preset_present,
+# require_unlock, allow_launch_loadout, near_ids} with
+# allowLaunchLoadout() (Sector.java:97-98) precomputed;
+# selected {present, id, planet, has_base, is_attacked,
+# items, ...} where present=false models the null Sector;
+# sectors is destination.planet.sectors in Java order;
+# loadout is the precomputed rules.loadout stack list
+# {item, amount, on_planet} with Item.isOnPlanet
+# precomputed per stack (the JsonIO rules() callee result,
+# never ported here). tmpItems is rebuilt per call:
+# off-planet stacks are dropped and duplicate stacks
+# accumulate (ItemSeq.add). Seq.min(filter, Floatf) uses
+# val <= min, so the LAST sector wins a distance tie; the
+# loadout branch ranks by dst, the preset fallback by
+# dst2. near().contains(null) is always false (identity
+# scan), so a null launchSector never short-circuits.
+# Nullable result rides the Dictionary envelope as
+# has_launch_sector + launch_sector_id (-1 when null).
+# After allowLanding (Java 55), before
+# allowAcceleratorLanding (Java 98) in Java order.
+static func source_planet_generator_find_launch_candidate_state(destination: Dictionary, selected: Dictionary, sectors: Array, loadout: Array) -> Dictionary:
+	var near_ids: Array = destination.get("near_ids", [])
+	if not bool(destination.get("allow_launch_loadout", false)) and bool(destination.get("preset_present", false)):
+		var required: Dictionary = {}
+		for stack in loadout:
+			if bool(stack.get("on_planet", false)):
+				var item: String = str(stack.get("item", ""))
+				required[item] = int(required.get(item, 0)) + int(stack.get("amount", 0))
+		if bool(selected.get("present", false)) and str(selected.get("planet", "")) == str(destination.get("planet", "")) and bool(selected.get("has_base", false)) and _find_launch_items_has(selected.get("items", {}), required) and not bool(selected.get("is_attacked", false)):
+			return {"has_launch_sector": true, "launch_sector_id": int(selected.get("id", -1))}
+		var best_id: int = -1
+		var best_dst: float = 3.4028234663852886e38
+		for sector in sectors:
+			if bool(sector.get("has_base", false)) and not bool(sector.get("is_attacked", false)) and _find_launch_items_has(sector.get("items", {}), required):
+				var dst: float = float(sector.get("dst", 0.0))
+				if dst <= best_dst:
+					best_id = int(sector.get("id", -1))
+					best_dst = dst
+		return {"has_launch_sector": best_id != -1, "launch_sector_id": best_id}
+	var has_launch_sector: bool = bool(selected.get("present", false)) and str(selected.get("planet", "")) == str(destination.get("planet", "")) and bool(selected.get("has_base", false)) and not bool(selected.get("is_attacked", false))
+	var launch_sector_id: int = int(selected.get("id", -1)) if has_launch_sector else -1
+	if has_launch_sector and near_ids.has(launch_sector_id):
+		return {"has_launch_sector": true, "launch_sector_id": launch_sector_id}
+	var launch_from_id: int = launch_sector_id
+	if not has_launch_sector or not bool(destination.get("preset_present", false)):
+		launch_from_id = -1
+		for near_id in near_ids:
+			var near_sector: Dictionary = _find_launch_sector_by_id(sectors, int(near_id))
+			if not near_sector.is_empty() and bool(near_sector.get("has_base", false)) and not bool(near_sector.get("is_attacked", false)):
+				launch_from_id = int(near_id)
+				break
+		if launch_from_id == -1 and bool(destination.get("preset_present", false)):
+			if has_launch_sector:
+				return {"has_launch_sector": true, "launch_sector_id": launch_sector_id}
+			var best_dst2: float = 3.4028234663852886e38
+			for sector in sectors:
+				if bool(sector.get("has_base", false)) and not bool(sector.get("is_attacked", false)):
+					var dst2: float = float(sector.get("dst2", 0.0))
+					if dst2 <= best_dst2:
+						launch_from_id = int(sector.get("id", -1))
+						best_dst2 = dst2
+	return {"has_launch_sector": launch_from_id != -1, "launch_sector_id": launch_from_id}
+
 # PlanetGenerator.allowAcceleratorLanding(Sector) (N2593, PlanetGenerator.java:98-100):
 #     public boolean allowAcceleratorLanding(Sector sector){
 #         return sector.planet.allowLaunchToNumbered;
@@ -176,6 +263,30 @@ static func source_serpulo_planet_generator_allow_numbered_launch_state(has_base
 # base.
 static func source_serpulo_planet_generator_allow_landing_state(allow_launch_to_numbered: bool, has_base: bool, any_near_allow_numbered_launch: bool) -> Dictionary:
 	return {"allow_landing": allow_launch_to_numbered and (has_base or any_near_allow_numbered_launch)}
+
+# SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector) (N2710, SerpuloPlanetGenerator.java:101-110):
+# Same frame as the PlanetGenerator sibling above.
+# Numbered destinations (no preset, or preset without
+# requireUnlock) launch only from a sector that
+# allowNumberedLaunch (N2645 sibling model): the selected
+# sector when it is near the destination (near_ids
+# membership models Sector.isNear adjacency), else the
+# FIRST near sector passing the check (Seq.find order).
+# A requireUnlock preset delegates to the super model in
+# this same slice, loadout frame included. After
+# allowLanding (Java 96), before getLockedText
+# (Java 114) in Java order.
+static func source_serpulo_planet_generator_find_launch_candidate_state(destination: Dictionary, selected: Dictionary, sectors: Array, loadout: Array) -> Dictionary:
+	if not bool(destination.get("preset_present", false)) or not bool(destination.get("require_unlock", false)):
+		var near_ids: Array = destination.get("near_ids", [])
+		if bool(selected.get("present", false)) and near_ids.has(int(selected.get("id", -1))) and _find_launch_allow_numbered(selected):
+			return {"has_launch_sector": true, "launch_sector_id": int(selected.get("id", -1))}
+		for near_id in near_ids:
+			var near_sector: Dictionary = _find_launch_sector_by_id(sectors, int(near_id))
+			if not near_sector.is_empty() and _find_launch_allow_numbered(near_sector):
+				return {"has_launch_sector": true, "launch_sector_id": int(near_id)}
+		return {"has_launch_sector": false, "launch_sector_id": -1}
+	return source_planet_generator_find_launch_candidate_state(destination, selected, sectors, loadout)
 
 # SerpuloPlanetGenerator.getLockedText(Sector, StringBuilder) (N2657, SerpuloPlanetGenerator.java:114-122):
 #     public void getLockedText(Sector hovered, StringBuilder out){

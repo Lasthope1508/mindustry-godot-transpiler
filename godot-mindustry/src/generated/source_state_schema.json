@@ -315688,6 +315688,162 @@
       },
       "runtime_proof": "/root/C08DataPatcherAfterProof",
       "rule": "Source-backed DataPatcher.after(Runnable) state."
+    },
+    "source_planet_generator_find_launch_candidate_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state",
+      "source_slice": "N2710",
+      "keys": {
+        "destination": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "    public @Nullable Sector findLaunchCandidate(Sector destination, @Nullable Sector selected){",
+          "rule": "Destination descriptor {id, planet, preset_present, require_unlock, allow_launch_loadout, near_ids}; allowLaunchLoadout() precomputed frame-side.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state"
+          ]
+        },
+        "selected": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "            Sector launchSector = selected != null && selected.planet == destination.planet && selected.hasBase() && !selected.isAttacked() ? selected : null;",
+          "rule": "Selected sector descriptor {present, id, planet, has_base, is_attacked, items, best_core_type_size, is_being_played, any_default_team_core_size_ge_4}; present=false models null.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state"
+          ]
+        },
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "                return destination.planet.sectors.min(s -> s.hasBase() && !s.isAttacked() && s.items().has(tmpItems), s -> s.tile.v.dst(destination.tile.v));",
+          "rule": "destination.planet.sectors descriptors in Java order with precomputed dst/dst2 to the destination tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state"
+          ]
+        },
+        "loadout": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "            for(var stack : rules.loadout){",
+          "rule": "Precomputed rules.loadout stacks {item, amount, on_planet}; JsonIO rules() callee result, never ported.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorFindLaunchCandidateProof",
+      "rule": "Source-backed PlanetGenerator.findLaunchCandidate(Sector, Sector) state."
+    },
+    "source_planet_generator_find_launch_candidate_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state",
+      "source_slice": "N2710",
+      "keys": {
+        "has_launch_sector": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "            if(destination.near().contains(launchSector)) return launchSector;",
+          "rule": "True when a launch sector was found; false models the Java null return.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state"
+          ]
+        },
+        "launch_sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "                launchFrom = destination.near().find(s -> s.hasBase() && !s.isAttacked());",
+          "rule": "Id of the chosen launch sector, -1 when null.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorFindLaunchCandidateProof",
+      "rule": "Source-backed PlanetGenerator.findLaunchCandidate(Sector, Sector) state."
+    },
+    "source_serpulo_planet_generator_find_launch_candidate_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state",
+      "source_slice": "N2710",
+      "keys": {
+        "destination": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(destination.preset == null || !destination.preset.requireUnlock){",
+          "rule": "Destination descriptor {id, planet, preset_present, require_unlock, allow_launch_loadout, near_ids}.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state"
+          ]
+        },
+        "selected": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            if(selected != null && selected.isNear(destination) && allowNumberedLaunch(selected)){",
+          "rule": "Selected sector descriptor with present flag and allowNumberedLaunch inputs; present=false models null.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state"
+          ]
+        },
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                return destination.near().find(this::allowNumberedLaunch);",
+          "rule": "destination.planet.sectors descriptors in Java order; near sectors resolved by near_ids.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state"
+          ]
+        },
+        "loadout": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            return super.findLaunchCandidate(destination, selected);",
+          "rule": "Precomputed rules.loadout stacks forwarded to the super model on the requireUnlock branch.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorFindLaunchCandidateProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector) state."
+    },
+    "source_serpulo_planet_generator_find_launch_candidate_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state",
+      "source_slice": "N2710",
+      "keys": {
+        "has_launch_sector": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                return destination.near().find(this::allowNumberedLaunch);",
+          "rule": "True when a launch sector was found; false models the Java null return.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state"
+          ]
+        },
+        "launch_sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            return super.findLaunchCandidate(destination, selected);",
+          "rule": "Id of the chosen launch sector, -1 when null.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorFindLaunchCandidateProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector) state."
     }
   },
   "version": 1

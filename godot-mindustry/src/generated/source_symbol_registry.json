@@ -248298,6 +248298,198 @@
         "test_reference_graph_and_actual_c08_data_patcher_after"
       ],
       "runtime_proof": "/root/C08DataPatcherAfterProof"
+    },
+    "source_planet_generator_find_launch_candidate_input.destination": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state",
+      "godot_symbol": "source_planet_generator_find_launch_candidate_input.destination",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "java_expr": "    public @Nullable Sector findLaunchCandidate(Sector destination, @Nullable Sector selected){",
+      "rule": "Destination descriptor {id, planet, preset_present, require_unlock, allow_launch_loadout, near_ids}; allowLaunchLoadout() precomputed frame-side.",
+      "tests": [
+        "test_c08_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorFindLaunchCandidateProof"
+    },
+    "source_planet_generator_find_launch_candidate_input.selected": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state",
+      "godot_symbol": "source_planet_generator_find_launch_candidate_input.selected",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "java_expr": "            Sector launchSector = selected != null && selected.planet == destination.planet && selected.hasBase() && !selected.isAttacked() ? selected : null;",
+      "rule": "Selected sector descriptor {present, id, planet, has_base, is_attacked, items, best_core_type_size, is_being_played, any_default_team_core_size_ge_4}; present=false models null.",
+      "tests": [
+        "test_c08_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorFindLaunchCandidateProof"
+    },
+    "source_planet_generator_find_launch_candidate_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state",
+      "godot_symbol": "source_planet_generator_find_launch_candidate_input.sectors",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "java_expr": "                return destination.planet.sectors.min(s -> s.hasBase() && !s.isAttacked() && s.items().has(tmpItems), s -> s.tile.v.dst(destination.tile.v));",
+      "rule": "destination.planet.sectors descriptors in Java order with precomputed dst/dst2 to the destination tile.",
+      "tests": [
+        "test_c08_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorFindLaunchCandidateProof"
+    },
+    "source_planet_generator_find_launch_candidate_input.loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state",
+      "godot_symbol": "source_planet_generator_find_launch_candidate_input.loadout",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "java_expr": "            for(var stack : rules.loadout){",
+      "rule": "Precomputed rules.loadout stacks {item, amount, on_planet}; JsonIO rules() callee result, never ported.",
+      "tests": [
+        "test_c08_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorFindLaunchCandidateProof"
+    },
+    "source_planet_generator_find_launch_candidate_result.has_launch_sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state",
+      "godot_symbol": "source_planet_generator_find_launch_candidate_result.has_launch_sector",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "java_expr": "            if(destination.near().contains(launchSector)) return launchSector;",
+      "rule": "True when a launch sector was found; false models the Java null return.",
+      "tests": [
+        "test_c08_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorFindLaunchCandidateProof"
+    },
+    "source_planet_generator_find_launch_candidate_result.launch_sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state",
+      "godot_symbol": "source_planet_generator_find_launch_candidate_result.launch_sector_id",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "java_expr": "                launchFrom = destination.near().find(s -> s.hasBase() && !s.isAttacked());",
+      "rule": "Id of the chosen launch sector, -1 when null.",
+      "tests": [
+        "test_c08_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorFindLaunchCandidateProof"
+    },
+    "source_serpulo_planet_generator_find_launch_candidate_input.destination": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state",
+      "godot_symbol": "source_serpulo_planet_generator_find_launch_candidate_input.destination",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "java_expr": "        if(destination.preset == null || !destination.preset.requireUnlock){",
+      "rule": "Destination descriptor {id, planet, preset_present, require_unlock, allow_launch_loadout, near_ids}.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_serpulo_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_serpulo_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorFindLaunchCandidateProof"
+    },
+    "source_serpulo_planet_generator_find_launch_candidate_input.selected": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state",
+      "godot_symbol": "source_serpulo_planet_generator_find_launch_candidate_input.selected",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "java_expr": "            if(selected != null && selected.isNear(destination) && allowNumberedLaunch(selected)){",
+      "rule": "Selected sector descriptor with present flag and allowNumberedLaunch inputs; present=false models null.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_serpulo_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_serpulo_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorFindLaunchCandidateProof"
+    },
+    "source_serpulo_planet_generator_find_launch_candidate_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state",
+      "godot_symbol": "source_serpulo_planet_generator_find_launch_candidate_input.sectors",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "java_expr": "                return destination.near().find(this::allowNumberedLaunch);",
+      "rule": "destination.planet.sectors descriptors in Java order; near sectors resolved by near_ids.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_serpulo_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_serpulo_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorFindLaunchCandidateProof"
+    },
+    "source_serpulo_planet_generator_find_launch_candidate_input.loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state",
+      "godot_symbol": "source_serpulo_planet_generator_find_launch_candidate_input.loadout",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "java_expr": "            return super.findLaunchCandidate(destination, selected);",
+      "rule": "Precomputed rules.loadout stacks forwarded to the super model on the requireUnlock branch.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_serpulo_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_serpulo_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorFindLaunchCandidateProof"
+    },
+    "source_serpulo_planet_generator_find_launch_candidate_result.has_launch_sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state",
+      "godot_symbol": "source_serpulo_planet_generator_find_launch_candidate_result.has_launch_sector",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "java_expr": "                return destination.near().find(this::allowNumberedLaunch);",
+      "rule": "True when a launch sector was found; false models the Java null return.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_serpulo_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_serpulo_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorFindLaunchCandidateProof"
+    },
+    "source_serpulo_planet_generator_find_launch_candidate_result.launch_sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state",
+      "godot_symbol": "source_serpulo_planet_generator_find_launch_candidate_result.launch_sector_id",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "java_expr": "            return super.findLaunchCandidate(destination, selected);",
+      "rule": "Id of the chosen launch sector, -1 when null.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_serpulo_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_serpulo_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorFindLaunchCandidateProof"
     }
   },
   "version": 1

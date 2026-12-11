@@ -117835,6 +117835,88 @@
       ],
       "runtime_proof": "/root/C08DataPatcherAfterProof",
       "rule": "Source-backed DataPatcher.after(Runnable) state."
+    },
+    "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state": {
+      "status": "active",
+      "source_slice": "N2710",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "source_method": "PlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "params": [
+        {
+          "name": "destination",
+          "type": "Dictionary",
+          "schema": "source_planet_generator_find_launch_candidate_input.destination"
+        },
+        {
+          "name": "selected",
+          "type": "Dictionary",
+          "schema": "source_planet_generator_find_launch_candidate_input.selected"
+        },
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_planet_generator_find_launch_candidate_input.sectors"
+        },
+        {
+          "name": "loadout",
+          "type": "Array",
+          "schema": "source_planet_generator_find_launch_candidate_input.loadout"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_launch_sector",
+        "launch_sector_id"
+      ],
+      "tests": [
+        "test_c08_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorFindLaunchCandidateProof",
+      "rule": "Source-backed PlanetGenerator.findLaunchCandidate(Sector, Sector) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state": {
+      "status": "active",
+      "source_slice": "N2710",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "params": [
+        {
+          "name": "destination",
+          "type": "Dictionary",
+          "schema": "source_serpulo_planet_generator_find_launch_candidate_input.destination"
+        },
+        {
+          "name": "selected",
+          "type": "Dictionary",
+          "schema": "source_serpulo_planet_generator_find_launch_candidate_input.selected"
+        },
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_serpulo_planet_generator_find_launch_candidate_input.sectors"
+        },
+        {
+          "name": "loadout",
+          "type": "Array",
+          "schema": "source_serpulo_planet_generator_find_launch_candidate_input.loadout"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_launch_sector",
+        "launch_sector_id"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_serpulo_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_serpulo_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorFindLaunchCandidateProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector) state."
     }
   },
   "policy": {

@@ -141086,6 +141086,65 @@
         "Frame (C8-34 SLOT-B3): Pure registration: Runnable token/descriptor appended to after_callbacks, never invoked; duplicates kept (Seq.add); input state not mutated. GD returns descriptors in the Dictionary envelope and never mutates frame inputs; Runnable/Log/ContentParser callees are descriptor/precomputed frame values, never invoked.",
         "The other five methods of the N2709 bundle (DataPatcher.createParser(), DataPatcher.visit(Object), DataPatcher.reset(Runnable), DataPatcher.warn(String, Object...), DataPatcher.warnContext(Content, Fi, String, Object...)) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY DataPatcher.after(Runnable)."
       ]
+    },
+    "N2710": {
+      "status": "done",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java; core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_class": "mindustry.maps.generators.PlanetGenerator; mindustry.maps.planet.SerpuloPlanetGenerator",
+      "java_method": "PlanetGenerator.findLaunchCandidate(Sector, Sector); SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector)",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_find_launch_candidate_state; SourcePlanetGeneratorState.source_serpulo_planet_generator_find_launch_candidate_state",
+      "exact_exprs": [
+        "    public @Nullable Sector findLaunchCandidate(Sector destination, @Nullable Sector selected){",
+        "        if(!destination.allowLaunchLoadout() && destination.preset != null){",
+        "            for(var stack : rules.loadout){",
+        "                if(stack.item.isOnPlanet(destination.planet)){",
+        "            if(selected != null && selected.planet == destination.planet && selected.hasBase() && selected.items().has(tmpItems) && !selected.isAttacked()){",
+        "                return destination.planet.sectors.min(s -> s.hasBase() && !s.isAttacked() && s.items().has(tmpItems), s -> s.tile.v.dst(destination.tile.v));",
+        "            Sector launchSector = selected != null && selected.planet == destination.planet && selected.hasBase() && !selected.isAttacked() ? selected : null;",
+        "            if(destination.near().contains(launchSector)) return launchSector;",
+        "                launchFrom = destination.near().find(s -> s.hasBase() && !s.isAttacked());",
+        "                    launchFrom = destination.planet.sectors.min(s -> s.hasBase() && !s.isAttacked(), s -> s.tile.v.dst2(destination.tile.v));",
+        "        if(destination.preset == null || !destination.preset.requireUnlock){",
+        "            if(selected != null && selected.isNear(destination) && allowNumberedLaunch(selected)){",
+        "                return destination.near().find(this::allowNumberedLaunch);",
+        "            return super.findLaunchCandidate(destination, selected);"
+      ],
+      "source_symbols": [
+        "source_planet_generator_find_launch_candidate_input.destination",
+        "source_planet_generator_find_launch_candidate_input.selected",
+        "source_planet_generator_find_launch_candidate_input.sectors",
+        "source_planet_generator_find_launch_candidate_input.loadout",
+        "source_planet_generator_find_launch_candidate_result.has_launch_sector",
+        "source_planet_generator_find_launch_candidate_result.launch_sector_id",
+        "source_serpulo_planet_generator_find_launch_candidate_input.destination",
+        "source_serpulo_planet_generator_find_launch_candidate_input.selected",
+        "source_serpulo_planet_generator_find_launch_candidate_input.sectors",
+        "source_serpulo_planet_generator_find_launch_candidate_input.loadout",
+        "source_serpulo_planet_generator_find_launch_candidate_result.has_launch_sector",
+        "source_serpulo_planet_generator_find_launch_candidate_result.launch_sector_id"
+      ],
+      "tests": [
+        "test_c08_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_planet_generator_find_launch_candidate",
+        "test_c08_serpulo_planet_generator_find_launch_candidate_registration",
+        "test_all_c08_serpulo_planet_generator_find_launch_candidate_input_evidence_is_exact",
+        "test_serpulo_planet_generator_find_launch_candidate_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_find_launch_candidate"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorFindLaunchCandidateProof; /root/C08SerpuloPlanetGeneratorFindLaunchCandidateProof",
+      "deferred_exprs": [
+        "PlanetGenerator.findLaunchCandidate(Sector, Sector) Windows Godot proof -- debt in GOAL.md section 5: the N2710 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "PlanetGenerator.findLaunchCandidate(Sector, Sector) is CLEAN, verified at HEAD 7629c8d8: java_method is 0-hit in the ledger (whitespace-normalized), the distinctive body lines are 0-hit in ledger exact_exprs, and the registry has 0 `source_planet_generator_find_launch_candidate` symbols before this slice. No twin-register needed.",
+        "Frame (C8-34 SLOT-C2): descriptor sectors/loadout as documented; Seq.min last-wins ties (val <= min), dst vs dst2 branches, near().contains(null) always false; GD returns the nullable result in the Dictionary envelope and never mutates frame inputs; rules()/JsonIO callee is a precomputed frame value, never invoked.",
+        "The other method of the N2710 bundle (SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector)) is a separate GD function in the same slice with its own register script -- this script ports ONLY PlanetGenerator.findLaunchCandidate(Sector, Sector).",
+        "Canonical-only bundle: java_source maps/generators + maps/planet (no /type/), so no type mirror contract is created for N2710.",
+        "SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector) Windows Godot proof -- debt in GOAL.md section 5: the N2710 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector) is CLEAN, verified at HEAD 7629c8d8: java_method is 0-hit in the ledger (whitespace-normalized), the distinctive body lines are 0-hit in ledger exact_exprs, and the registry has 0 `source_serpulo_planet_generator_find_launch_candidate` symbols before this slice. No twin-register needed; the shared decl line with the PlanetGenerator sibling is decl-share inside this bundle.",
+        "Frame (C8-34 SLOT-C2): allowNumberedLaunch via the N2645 sibling GD model (called, body not quoted); Seq.find first-match order; requireUnlock delegates to the super model in this slice; GD returns the nullable result in the Dictionary envelope and never mutates frame inputs.",
+        "The other method of the N2710 bundle (PlanetGenerator.findLaunchCandidate(Sector, Sector)) is a separate GD function in the same slice with its own register script -- this script ports ONLY SerpuloPlanetGenerator.findLaunchCandidate(Sector, Sector)."
+      ]
     }
   },
   "version": 1
