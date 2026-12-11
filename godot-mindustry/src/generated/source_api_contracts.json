@@ -110361,6 +110361,373 @@
       ],
       "runtime_proof": "/root/C08SectorRemoveItemsProof; /root/C08SectorRemoveItemProof; /root/C08SectorAddItemsProof; /root/C08ItemSeqClearProof; /root/C08LiquidReactProof; /root/C08CellLiquidReactProof",
       "rule": "Source-backed Sector items + react + clear (Sector.removeItems(ItemSeq), Sector.removeItem(Item, int), Sector.addItems(ItemSeq), ItemSeq.clear(), Liquid.react(Liquid, float, Tile, float, float), CellLiquid.react(Liquid, float, Tile, float, float)) state from type (N2685 bundled)."
+    },
+    "SourceContentRegistryRuntimeState.source_item_set_stats_state": {
+      "status": "active",
+      "source_slice": "N2686",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "source_method": "Item.setStats()",
+      "params": [
+        {
+          "name": "explosiveness",
+          "type": "float",
+          "schema": "source_item_set_stats_input.explosiveness"
+        },
+        {
+          "name": "flammability",
+          "type": "float",
+          "schema": "source_item_set_stats_input.flammability"
+        },
+        {
+          "name": "radioactivity",
+          "type": "float",
+          "schema": "source_item_set_stats_input.radioactivity"
+        },
+        {
+          "name": "charge",
+          "type": "float",
+          "schema": "source_item_set_stats_input.charge"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stats"
+      ],
+      "tests": [
+        "test_c08_item_set_stats_registration",
+        "test_all_c08_item_set_stats_input_evidence_is_exact",
+        "test_item_set_stats_state",
+        "test_reference_graph_and_actual_c08_item_set_stats"
+      ],
+      "runtime_proof": "/root/C08ItemSetStatsProof",
+      "rule": "Source-backed Item.setStats() state from Item.java."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_set_stats_state": {
+      "status": "active",
+      "source_slice": "N2686",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "source_method": "Liquid.setStats()",
+      "params": [
+        {
+          "name": "explosiveness",
+          "type": "float",
+          "schema": "source_liquid_set_stats_input.explosiveness"
+        },
+        {
+          "name": "flammability",
+          "type": "float",
+          "schema": "source_liquid_set_stats_input.flammability"
+        },
+        {
+          "name": "temperature",
+          "type": "float",
+          "schema": "source_liquid_set_stats_input.temperature"
+        },
+        {
+          "name": "heat_capacity",
+          "type": "float",
+          "schema": "source_liquid_set_stats_input.heat_capacity"
+        },
+        {
+          "name": "viscosity",
+          "type": "float",
+          "schema": "source_liquid_set_stats_input.viscosity"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stats"
+      ],
+      "tests": [
+        "test_c08_liquid_set_stats_registration",
+        "test_all_c08_liquid_set_stats_input_evidence_is_exact",
+        "test_liquid_set_stats_state",
+        "test_reference_graph_and_actual_c08_liquid_set_stats"
+      ],
+      "runtime_proof": "/root/C08LiquidSetStatsProof",
+      "rule": "Source-backed Liquid.setStats() state from Liquid.java."
+    },
+    "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state": {
+      "status": "active",
+      "source_slice": "N2686",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "source_method": "StatusEffect.setStats()",
+      "params": [
+        {
+          "name": "damage_multiplier",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.damage_multiplier"
+        },
+        {
+          "name": "health_multiplier",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.health_multiplier"
+        },
+        {
+          "name": "speed_multiplier",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.speed_multiplier"
+        },
+        {
+          "name": "reload_multiplier",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.reload_multiplier"
+        },
+        {
+          "name": "build_speed_multiplier",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.build_speed_multiplier"
+        },
+        {
+          "name": "damage",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.damage"
+        },
+        {
+          "name": "interval_damage_time",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.interval_damage_time"
+        },
+        {
+          "name": "interval_damage",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.interval_damage"
+        },
+        {
+          "name": "opposites",
+          "type": "Array",
+          "schema": "source_status_effect_set_stats_input.opposites"
+        },
+        {
+          "name": "reactive",
+          "type": "bool",
+          "schema": "source_status_effect_set_stats_input.reactive"
+        },
+        {
+          "name": "reactive_other",
+          "type": "Variant",
+          "schema": "source_status_effect_set_stats_input.reactive_other"
+        },
+        {
+          "name": "reactive_transition_damage",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.reactive_transition_damage"
+        },
+        {
+          "name": "affinities",
+          "type": "Array",
+          "schema": "source_status_effect_set_stats_input.affinities"
+        },
+        {
+          "name": "transition_damage",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.transition_damage"
+        },
+        {
+          "name": "damage_localized",
+          "type": "String",
+          "schema": "source_status_effect_set_stats_input.damage_localized"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stats"
+      ],
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof",
+      "rule": "Source-backed StatusEffect.setStats() state from StatusEffect.java."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_check_stats_state": {
+      "status": "active",
+      "source_slice": "N2686",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.checkStats()",
+      "params": [
+        {
+          "name": "stats_intialized",
+          "type": "bool",
+          "schema": "source_unlockable_content_check_stats_input.stats_intialized"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "set_stats_called",
+        "stats_intialized"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_check_stats_registration",
+        "test_all_c08_unlockable_content_check_stats_input_evidence_is_exact",
+        "test_unlockable_content_check_stats_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_check_stats"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentCheckStatsProof",
+      "rule": "Source-backed UnlockableContent.checkStats() state from UnlockableContent.java."
+    },
+    "SourceContentRegistryRuntimeState.source_item_set_stats_state; SourceContentRegistryRuntimeState.source_liquid_set_stats_state; SourceContentRegistryRuntimeState.source_status_effect_set_stats_state; SourceContentRegistryRuntimeState.source_unlockable_content_check_stats_state": {
+      "status": "active",
+      "source_slice": "N2686",
+      "java_source": "core/src/mindustry/type/Item.java; core/src/mindustry/type/Liquid.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "Item.setStats(); Liquid.setStats(); StatusEffect.setStats(); UnlockableContent.checkStats()",
+      "params": [
+        {
+          "name": "explosiveness",
+          "type": "float",
+          "schema": "source_item_set_stats_input.explosiveness"
+        },
+        {
+          "name": "flammability",
+          "type": "float",
+          "schema": "source_item_set_stats_input.flammability"
+        },
+        {
+          "name": "radioactivity",
+          "type": "float",
+          "schema": "source_item_set_stats_input.radioactivity"
+        },
+        {
+          "name": "charge",
+          "type": "float",
+          "schema": "source_item_set_stats_input.charge"
+        },
+        {
+          "name": "explosiveness",
+          "type": "float",
+          "schema": "source_liquid_set_stats_input.explosiveness"
+        },
+        {
+          "name": "flammability",
+          "type": "float",
+          "schema": "source_liquid_set_stats_input.flammability"
+        },
+        {
+          "name": "temperature",
+          "type": "float",
+          "schema": "source_liquid_set_stats_input.temperature"
+        },
+        {
+          "name": "heat_capacity",
+          "type": "float",
+          "schema": "source_liquid_set_stats_input.heat_capacity"
+        },
+        {
+          "name": "viscosity",
+          "type": "float",
+          "schema": "source_liquid_set_stats_input.viscosity"
+        },
+        {
+          "name": "damage_multiplier",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.damage_multiplier"
+        },
+        {
+          "name": "health_multiplier",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.health_multiplier"
+        },
+        {
+          "name": "speed_multiplier",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.speed_multiplier"
+        },
+        {
+          "name": "reload_multiplier",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.reload_multiplier"
+        },
+        {
+          "name": "build_speed_multiplier",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.build_speed_multiplier"
+        },
+        {
+          "name": "damage",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.damage"
+        },
+        {
+          "name": "interval_damage_time",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.interval_damage_time"
+        },
+        {
+          "name": "interval_damage",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.interval_damage"
+        },
+        {
+          "name": "opposites",
+          "type": "Array",
+          "schema": "source_status_effect_set_stats_input.opposites"
+        },
+        {
+          "name": "reactive",
+          "type": "bool",
+          "schema": "source_status_effect_set_stats_input.reactive"
+        },
+        {
+          "name": "reactive_other",
+          "type": "Variant",
+          "schema": "source_status_effect_set_stats_input.reactive_other"
+        },
+        {
+          "name": "reactive_transition_damage",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.reactive_transition_damage"
+        },
+        {
+          "name": "affinities",
+          "type": "Array",
+          "schema": "source_status_effect_set_stats_input.affinities"
+        },
+        {
+          "name": "transition_damage",
+          "type": "float",
+          "schema": "source_status_effect_set_stats_input.transition_damage"
+        },
+        {
+          "name": "damage_localized",
+          "type": "String",
+          "schema": "source_status_effect_set_stats_input.damage_localized"
+        },
+        {
+          "name": "stats_intialized",
+          "type": "bool",
+          "schema": "source_unlockable_content_check_stats_input.stats_intialized"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stats",
+        "stats",
+        "stats",
+        "set_stats_called",
+        "stats_intialized"
+      ],
+      "tests": [
+        "test_c08_item_set_stats_registration",
+        "test_all_c08_item_set_stats_input_evidence_is_exact",
+        "test_item_set_stats_state",
+        "test_reference_graph_and_actual_c08_item_set_stats",
+        "test_c08_liquid_set_stats_registration",
+        "test_all_c08_liquid_set_stats_input_evidence_is_exact",
+        "test_liquid_set_stats_state",
+        "test_reference_graph_and_actual_c08_liquid_set_stats",
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats",
+        "test_c08_unlockable_content_check_stats_registration",
+        "test_all_c08_unlockable_content_check_stats_input_evidence_is_exact",
+        "test_unlockable_content_check_stats_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_check_stats"
+      ],
+      "runtime_proof": "/root/C08ItemSetStatsProof; /root/C08LiquidSetStatsProof; /root/C08StatusEffectSetStatsProof; /root/C08UnlockableContentCheckStatsProof",
+      "rule": "Source-backed setStats family + checkStats (Item.setStats(), Liquid.setStats(), StatusEffect.setStats(), UnlockableContent.checkStats()) state from type (N2686 bundled)."
     }
   },
   "policy": {

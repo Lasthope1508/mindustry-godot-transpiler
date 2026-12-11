@@ -3036,6 +3036,104 @@ static func source_liquid_react_state(other_name: String, amount: float, tile_pr
 static func source_cell_liquid_react_state(other_name: String, spread_target_name: Variant, amount: float, tile_present: bool, x: float, y: float) -> Dictionary:
 	return {"react": amount if other_name == spread_target_name else 0.0}
 
+# Item.setStats() (N2686, Item.java:106-111):
+#     public void setStats(){
+#         stats.addPercent(Stat.explosiveness, explosiveness);
+#         stats.addPercent(Stat.flammability, flammability);
+#         stats.addPercent(Stat.radioactivity, radioactivity);
+#         stats.addPercent(Stat.charge, charge);
+#     }
+# Four unconditional addPercent rows in Java order;
+# the frame carries the four item fields and the
+# result is the ordered entry list [kind, stat,
+# value]. First of the four N2686 bundled methods.
+# TRAP (raw percent): Stats.addPercent renders the
+# int percent at display time (Stats.java:37-39);
+# the row stores the RAW field value, unconverted
+# and unclamped -- zero, negative and above-one
+# values are all listed as-is.
+static func source_item_set_stats_state(explosiveness: float, flammability: float, radioactivity: float, charge: float) -> Dictionary:
+	return {"stats": [["percent", "Stat.explosiveness", explosiveness], ["percent", "Stat.flammability", flammability], ["percent", "Stat.radioactivity", radioactivity], ["percent", "Stat.charge", charge]]}
+
+# Liquid.setStats() (N2686, Liquid.java:162-168):
+#     public void setStats(){
+#         stats.addPercent(Stat.explosiveness, explosiveness);
+#         stats.addPercent(Stat.flammability, flammability);
+#         stats.addPercent(Stat.temperature, temperature);
+#         stats.addPercent(Stat.heatCapacity, heatCapacity);
+#         stats.addPercent(Stat.viscosity, viscosity);
+#     }
+# Five unconditional addPercent rows in Java order.
+# Second of the four N2686 bundled methods. TRAP
+# (raw percent): same display-time conversion as
+# Item.setStats above -- raw values, never clamped.
+static func source_liquid_set_stats_state(explosiveness: float, flammability: float, temperature: float, heat_capacity: float, viscosity: float) -> Dictionary:
+	return {"stats": [["percent", "Stat.explosiveness", explosiveness], ["percent", "Stat.flammability", flammability], ["percent", "Stat.temperature", temperature], ["percent", "Stat.heatCapacity", heat_capacity], ["percent", "Stat.viscosity", viscosity]]}
+
+# StatusEffect.setStats() (N2686, StatusEffect.java:98-135):
+# multiplier rows only when the multiplier is not 1,
+# damage/healing per-second rows by damage sign, the
+# interval damage + frequency pair, sorted opposites,
+# then either the reactive row or the affinities.
+# The frame carries the fields plus pre-sorted
+# emoji-prefixed opposite/affinity strings, the
+# reactive other string (null when none) with its
+# transition damage, and the localized damage text.
+# Third of the four N2686 bundled methods.
+# TRAP (reactive suppresses affinities): when the
+# reactive row is added, affinities and the affinity
+# transition row are NOT listed. TRAP (int cast):
+# transition damage text truncates toward zero.
+static func source_status_effect_set_stats_state(damage_multiplier: float, health_multiplier: float, speed_multiplier: float, reload_multiplier: float, build_speed_multiplier: float, damage: float, interval_damage_time: float, interval_damage: float, opposites: Array, reactive: bool, reactive_other: Variant, reactive_transition_damage: float, affinities: Array, transition_damage: float, damage_localized: String) -> Dictionary:
+	var stats: Array = []
+	if damage_multiplier != 1.0:
+		stats.append(["mult_modifier", "Stat.damageMultiplier", damage_multiplier])
+	if health_multiplier != 1.0:
+		stats.append(["mult_modifier", "Stat.healthMultiplier", health_multiplier])
+	if speed_multiplier != 1.0:
+		stats.append(["mult_modifier", "Stat.speedMultiplier", speed_multiplier])
+	if reload_multiplier != 1.0:
+		stats.append(["mult_modifier", "Stat.reloadMultiplier", reload_multiplier])
+	if build_speed_multiplier != 1.0:
+		stats.append(["mult_modifier", "Stat.buildSpeedMultiplier", build_speed_multiplier])
+	if damage > 0.0:
+		stats.append(["add", "Stat.damage", damage * 60.0, "StatUnit.perSecond"])
+	if damage < 0.0:
+		stats.append(["add", "Stat.healing", -damage * 60.0, "StatUnit.perSecond"])
+	if interval_damage_time > 0.0 and interval_damage > 0.0:
+		stats.append(["add", "Stat.damage", interval_damage])
+		stats.append(["add", "Stat.frequency", 60.0 / interval_damage_time, "StatUnit.perSecond"])
+	var reacts := false
+	for entry in opposites:
+		stats.append(["add", "Stat.opposites", entry])
+	if reactive:
+		if reactive_other != null and reactive_transition_damage > 0.0:
+			stats.append(["add", "Stat.reactive", str(reactive_other) + " / [accent]" + str(int(reactive_transition_damage)) + "[lightgray] " + damage_localized])
+			reacts = true
+	if not reacts:
+		for entry in affinities:
+			stats.append(["add", "Stat.affinities", entry])
+		if affinities.size() > 0 and transition_damage != 0.0:
+			stats.append(["add", "Stat.affinities", "/ [accent]" + str(int(transition_damage)) + " " + damage_localized])
+	return {"stats": stats}
+
+# UnlockableContent.checkStats() (N2686,
+# UnlockableContent.java:145-150):
+#     public void checkStats(){
+#         if(!stats.intialized){
+#             setStats();
+#             stats.intialized = true;
+#         }
+#     }
+# Lazy one-time initialization: setStats runs only
+# when the flag is unset, and the flag ends set
+# either way. The frame keeps the Java field
+# spelling intialized. Fourth of the four N2686
+# bundled methods. The empty base setStats itself
+# is not ported.
+static func source_unlockable_content_check_stats_state(stats_intialized: bool) -> Dictionary:
+	return {"set_stats_called": not stats_intialized, "stats_intialized": true}
+
 # MapLocales.copy() (N2656, MapLocales.java:35-44):
 #     public MapLocales copy(){
 #         MapLocales out = new MapLocales();

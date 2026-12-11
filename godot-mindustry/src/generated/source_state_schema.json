@@ -302825,6 +302825,378 @@
       },
       "runtime_proof": "/root/C08CellLiquidReactProof",
       "rule": "Source-backed CellLiquid.react(Liquid, float, Tile, float, float) state from CellLiquid.java."
+    },
+    "source_item_set_stats_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_set_stats_state",
+      "source_slice": "N2686",
+      "keys": {
+        "explosiveness": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        stats.addPercent(Stat.explosiveness, explosiveness);",
+          "rule": "The explosiveness field: listed raw as an addPercent row.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_set_stats_state"
+          ]
+        },
+        "flammability": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        stats.addPercent(Stat.flammability, flammability);",
+          "rule": "The flammability field: listed raw as an addPercent row.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_set_stats_state"
+          ]
+        },
+        "radioactivity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        stats.addPercent(Stat.radioactivity, radioactivity);",
+          "rule": "The radioactivity field: listed raw as an addPercent row.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_set_stats_state"
+          ]
+        },
+        "charge": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        stats.addPercent(Stat.charge, charge);",
+          "rule": "The charge field: listed raw as an addPercent row.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_set_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSetStatsProof",
+      "rule": "Source-backed Item.setStats() state from Item.java."
+    },
+    "source_item_set_stats_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_set_stats_state",
+      "source_slice": "N2686",
+      "keys": {
+        "stats": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        stats.addPercent(Stat.explosiveness, explosiveness);",
+          "rule": "The ordered stat entry list [kind, stat, value, unit?] in Java add order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_set_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSetStatsProof",
+      "rule": "Source-backed Item.setStats() state from Item.java."
+    },
+    "source_liquid_set_stats_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_set_stats_state",
+      "source_slice": "N2686",
+      "keys": {
+        "explosiveness": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        stats.addPercent(Stat.explosiveness, explosiveness);",
+          "rule": "The explosiveness field: listed raw as an addPercent row.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_set_stats_state"
+          ]
+        },
+        "flammability": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        stats.addPercent(Stat.flammability, flammability);",
+          "rule": "The flammability field: listed raw as an addPercent row.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_set_stats_state"
+          ]
+        },
+        "temperature": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        stats.addPercent(Stat.temperature, temperature);",
+          "rule": "The temperature field: listed raw as an addPercent row.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_set_stats_state"
+          ]
+        },
+        "heat_capacity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        stats.addPercent(Stat.heatCapacity, heatCapacity);",
+          "rule": "The heatCapacity field: listed raw as an addPercent row.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_set_stats_state"
+          ]
+        },
+        "viscosity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        stats.addPercent(Stat.viscosity, viscosity);",
+          "rule": "The viscosity field: listed raw as an addPercent row.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_set_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidSetStatsProof",
+      "rule": "Source-backed Liquid.setStats() state from Liquid.java."
+    },
+    "source_liquid_set_stats_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_set_stats_state",
+      "source_slice": "N2686",
+      "keys": {
+        "stats": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        stats.addPercent(Stat.explosiveness, explosiveness);",
+          "rule": "The ordered stat entry list [kind, stat, value, unit?] in Java add order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_set_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidSetStatsProof",
+      "rule": "Source-backed Liquid.setStats() state from Liquid.java."
+    },
+    "source_status_effect_set_stats_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "source_slice": "N2686",
+      "keys": {
+        "damage_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(damageMultiplier != 1) stats.addMultModifier(Stat.damageMultiplier, damageMultiplier);",
+          "rule": "The damageMultiplier field: row only when not 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "health_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(healthMultiplier != 1) stats.addMultModifier(Stat.healthMultiplier, healthMultiplier);",
+          "rule": "The healthMultiplier field: row only when not 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "speed_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(speedMultiplier != 1) stats.addMultModifier(Stat.speedMultiplier, speedMultiplier);",
+          "rule": "The speedMultiplier field: row only when not 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "reload_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(reloadMultiplier != 1) stats.addMultModifier(Stat.reloadMultiplier, reloadMultiplier);",
+          "rule": "The reloadMultiplier field: row only when not 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "build_speed_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(buildSpeedMultiplier != 1) stats.addMultModifier(Stat.buildSpeedMultiplier, buildSpeedMultiplier);",
+          "rule": "The buildSpeedMultiplier field: row only when not 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "damage": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(damage > 0) stats.add(Stat.damage, damage * 60f, StatUnit.perSecond);",
+          "rule": "The damage field: positive lists damage per second, negative lists healing per second, zero lists neither.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "interval_damage_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(intervalDamageTime > 0f && intervalDamage > 0){",
+          "rule": "The intervalDamageTime field: interval rows only when positive with positive interval damage.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "interval_damage": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            stats.add(Stat.damage, intervalDamage);",
+          "rule": "The intervalDamage field: listed raw plus the frequency row.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "opposites": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        for(var e : opposites.toSeq().sort()){",
+          "rule": "The pre-sorted emoji-prefixed opposite strings: one row each, in frame order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "reactive": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(reactive){",
+          "rule": "The reactive flag: gates the reactive row lookup.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "reactive_other": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            var other = Vars.content.statusEffects().find(f -> f.affinities.contains(this));",
+          "rule": "The precomputed reactive other emoji string, null when no status effect has this as affinity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "reactive_transition_damage": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            if(other != null && other.transitionDamage > 0){",
+          "rule": "The reactive other transition damage: row only when positive, text truncates toward zero.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "affinities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            for(var e : affinities.toSeq().sort()){",
+          "rule": "The pre-sorted emoji-prefixed affinity strings: listed only when no reactive row was added.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "transition_damage": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            if(affinities.size > 0 && transitionDamage != 0){",
+          "rule": "The transitionDamage field: affinity transition row only when affinities exist and it is nonzero.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        },
+        "damage_localized": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "                stats.add(Stat.affinities, \"/ [accent]\" + (int)transitionDamage + \" \" + Stat.damage.localized());",
+          "rule": "The precomputed localized damage stat text used in reactive/affinity rows.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof",
+      "rule": "Source-backed StatusEffect.setStats() state from StatusEffect.java."
+    },
+    "source_status_effect_set_stats_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "source_slice": "N2686",
+      "keys": {
+        "stats": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(damageMultiplier != 1) stats.addMultModifier(Stat.damageMultiplier, damageMultiplier);",
+          "rule": "The ordered stat entry list [kind, stat, value, unit?] in Java add order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof",
+      "rule": "Source-backed StatusEffect.setStats() state from StatusEffect.java."
+    },
+    "source_unlockable_content_check_stats_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_check_stats_state",
+      "source_slice": "N2686",
+      "keys": {
+        "stats_intialized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(!stats.intialized){",
+          "rule": "The stats intialized flag (Java spelling): setStats runs only when unset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_check_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentCheckStatsProof",
+      "rule": "Source-backed UnlockableContent.checkStats() state from UnlockableContent.java."
+    },
+    "source_unlockable_content_check_stats_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_check_stats_state",
+      "source_slice": "N2686",
+      "keys": {
+        "set_stats_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            setStats();",
+          "rule": "Whether setStats was invoked: true only when the flag was unset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_check_stats_state"
+          ]
+        },
+        "stats_intialized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            stats.intialized = true;",
+          "rule": "The intialized flag after the call: always true.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_check_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentCheckStatsProof",
+      "rule": "Source-backed UnlockableContent.checkStats() state from UnlockableContent.java."
     }
   },
   "version": 1

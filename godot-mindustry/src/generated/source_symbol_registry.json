@@ -232714,6 +232714,486 @@
         "test_reference_graph_and_actual_c08_cell_liquid_react"
       ],
       "runtime_proof": "/root/C08CellLiquidReactProof"
+    },
+    "source_item_set_stats_input.explosiveness": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_set_stats_state",
+      "godot_symbol": "source_item_set_stats_input.explosiveness",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.setStats()",
+      "java_expr": "        stats.addPercent(Stat.explosiveness, explosiveness);",
+      "rule": "The explosiveness field: listed raw as an addPercent row.",
+      "tests": [
+        "test_c08_item_set_stats_registration",
+        "test_all_c08_item_set_stats_input_evidence_is_exact",
+        "test_item_set_stats_state",
+        "test_reference_graph_and_actual_c08_item_set_stats"
+      ],
+      "runtime_proof": "/root/C08ItemSetStatsProof"
+    },
+    "source_item_set_stats_input.flammability": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_set_stats_state",
+      "godot_symbol": "source_item_set_stats_input.flammability",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.setStats()",
+      "java_expr": "        stats.addPercent(Stat.flammability, flammability);",
+      "rule": "The flammability field: listed raw as an addPercent row.",
+      "tests": [
+        "test_c08_item_set_stats_registration",
+        "test_all_c08_item_set_stats_input_evidence_is_exact",
+        "test_item_set_stats_state",
+        "test_reference_graph_and_actual_c08_item_set_stats"
+      ],
+      "runtime_proof": "/root/C08ItemSetStatsProof"
+    },
+    "source_item_set_stats_input.radioactivity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_set_stats_state",
+      "godot_symbol": "source_item_set_stats_input.radioactivity",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.setStats()",
+      "java_expr": "        stats.addPercent(Stat.radioactivity, radioactivity);",
+      "rule": "The radioactivity field: listed raw as an addPercent row.",
+      "tests": [
+        "test_c08_item_set_stats_registration",
+        "test_all_c08_item_set_stats_input_evidence_is_exact",
+        "test_item_set_stats_state",
+        "test_reference_graph_and_actual_c08_item_set_stats"
+      ],
+      "runtime_proof": "/root/C08ItemSetStatsProof"
+    },
+    "source_item_set_stats_input.charge": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_set_stats_state",
+      "godot_symbol": "source_item_set_stats_input.charge",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.setStats()",
+      "java_expr": "        stats.addPercent(Stat.charge, charge);",
+      "rule": "The charge field: listed raw as an addPercent row.",
+      "tests": [
+        "test_c08_item_set_stats_registration",
+        "test_all_c08_item_set_stats_input_evidence_is_exact",
+        "test_item_set_stats_state",
+        "test_reference_graph_and_actual_c08_item_set_stats"
+      ],
+      "runtime_proof": "/root/C08ItemSetStatsProof"
+    },
+    "source_item_set_stats_result.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_set_stats_state",
+      "godot_symbol": "source_item_set_stats_result.stats",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.setStats()",
+      "java_expr": "        stats.addPercent(Stat.explosiveness, explosiveness);",
+      "rule": "The ordered stat entry list [kind, stat, value, unit?] in Java add order.",
+      "tests": [
+        "test_c08_item_set_stats_registration",
+        "test_all_c08_item_set_stats_input_evidence_is_exact",
+        "test_item_set_stats_state",
+        "test_reference_graph_and_actual_c08_item_set_stats"
+      ],
+      "runtime_proof": "/root/C08ItemSetStatsProof"
+    },
+    "source_liquid_set_stats_input.explosiveness": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_set_stats_state",
+      "godot_symbol": "source_liquid_set_stats_input.explosiveness",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.setStats()",
+      "java_expr": "        stats.addPercent(Stat.explosiveness, explosiveness);",
+      "rule": "The explosiveness field: listed raw as an addPercent row.",
+      "tests": [
+        "test_c08_liquid_set_stats_registration",
+        "test_all_c08_liquid_set_stats_input_evidence_is_exact",
+        "test_liquid_set_stats_state",
+        "test_reference_graph_and_actual_c08_liquid_set_stats"
+      ],
+      "runtime_proof": "/root/C08LiquidSetStatsProof"
+    },
+    "source_liquid_set_stats_input.flammability": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_set_stats_state",
+      "godot_symbol": "source_liquid_set_stats_input.flammability",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.setStats()",
+      "java_expr": "        stats.addPercent(Stat.flammability, flammability);",
+      "rule": "The flammability field: listed raw as an addPercent row.",
+      "tests": [
+        "test_c08_liquid_set_stats_registration",
+        "test_all_c08_liquid_set_stats_input_evidence_is_exact",
+        "test_liquid_set_stats_state",
+        "test_reference_graph_and_actual_c08_liquid_set_stats"
+      ],
+      "runtime_proof": "/root/C08LiquidSetStatsProof"
+    },
+    "source_liquid_set_stats_input.temperature": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_set_stats_state",
+      "godot_symbol": "source_liquid_set_stats_input.temperature",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.setStats()",
+      "java_expr": "        stats.addPercent(Stat.temperature, temperature);",
+      "rule": "The temperature field: listed raw as an addPercent row.",
+      "tests": [
+        "test_c08_liquid_set_stats_registration",
+        "test_all_c08_liquid_set_stats_input_evidence_is_exact",
+        "test_liquid_set_stats_state",
+        "test_reference_graph_and_actual_c08_liquid_set_stats"
+      ],
+      "runtime_proof": "/root/C08LiquidSetStatsProof"
+    },
+    "source_liquid_set_stats_input.heat_capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_set_stats_state",
+      "godot_symbol": "source_liquid_set_stats_input.heat_capacity",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.setStats()",
+      "java_expr": "        stats.addPercent(Stat.heatCapacity, heatCapacity);",
+      "rule": "The heatCapacity field: listed raw as an addPercent row.",
+      "tests": [
+        "test_c08_liquid_set_stats_registration",
+        "test_all_c08_liquid_set_stats_input_evidence_is_exact",
+        "test_liquid_set_stats_state",
+        "test_reference_graph_and_actual_c08_liquid_set_stats"
+      ],
+      "runtime_proof": "/root/C08LiquidSetStatsProof"
+    },
+    "source_liquid_set_stats_input.viscosity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_set_stats_state",
+      "godot_symbol": "source_liquid_set_stats_input.viscosity",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.setStats()",
+      "java_expr": "        stats.addPercent(Stat.viscosity, viscosity);",
+      "rule": "The viscosity field: listed raw as an addPercent row.",
+      "tests": [
+        "test_c08_liquid_set_stats_registration",
+        "test_all_c08_liquid_set_stats_input_evidence_is_exact",
+        "test_liquid_set_stats_state",
+        "test_reference_graph_and_actual_c08_liquid_set_stats"
+      ],
+      "runtime_proof": "/root/C08LiquidSetStatsProof"
+    },
+    "source_liquid_set_stats_result.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_set_stats_state",
+      "godot_symbol": "source_liquid_set_stats_result.stats",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.setStats()",
+      "java_expr": "        stats.addPercent(Stat.explosiveness, explosiveness);",
+      "rule": "The ordered stat entry list [kind, stat, value, unit?] in Java add order.",
+      "tests": [
+        "test_c08_liquid_set_stats_registration",
+        "test_all_c08_liquid_set_stats_input_evidence_is_exact",
+        "test_liquid_set_stats_state",
+        "test_reference_graph_and_actual_c08_liquid_set_stats"
+      ],
+      "runtime_proof": "/root/C08LiquidSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.damage_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.damage_multiplier",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "        if(damageMultiplier != 1) stats.addMultModifier(Stat.damageMultiplier, damageMultiplier);",
+      "rule": "The damageMultiplier field: row only when not 1.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.health_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.health_multiplier",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "        if(healthMultiplier != 1) stats.addMultModifier(Stat.healthMultiplier, healthMultiplier);",
+      "rule": "The healthMultiplier field: row only when not 1.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.speed_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.speed_multiplier",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "        if(speedMultiplier != 1) stats.addMultModifier(Stat.speedMultiplier, speedMultiplier);",
+      "rule": "The speedMultiplier field: row only when not 1.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.reload_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.reload_multiplier",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "        if(reloadMultiplier != 1) stats.addMultModifier(Stat.reloadMultiplier, reloadMultiplier);",
+      "rule": "The reloadMultiplier field: row only when not 1.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.build_speed_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.build_speed_multiplier",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "        if(buildSpeedMultiplier != 1) stats.addMultModifier(Stat.buildSpeedMultiplier, buildSpeedMultiplier);",
+      "rule": "The buildSpeedMultiplier field: row only when not 1.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.damage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.damage",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "        if(damage > 0) stats.add(Stat.damage, damage * 60f, StatUnit.perSecond);",
+      "rule": "The damage field: positive lists damage per second, negative lists healing per second, zero lists neither.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.interval_damage_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.interval_damage_time",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "        if(intervalDamageTime > 0f && intervalDamage > 0){",
+      "rule": "The intervalDamageTime field: interval rows only when positive with positive interval damage.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.interval_damage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.interval_damage",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "            stats.add(Stat.damage, intervalDamage);",
+      "rule": "The intervalDamage field: listed raw plus the frequency row.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.opposites": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.opposites",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "        for(var e : opposites.toSeq().sort()){",
+      "rule": "The pre-sorted emoji-prefixed opposite strings: one row each, in frame order.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.reactive": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.reactive",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "        if(reactive){",
+      "rule": "The reactive flag: gates the reactive row lookup.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.reactive_other": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.reactive_other",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "            var other = Vars.content.statusEffects().find(f -> f.affinities.contains(this));",
+      "rule": "The precomputed reactive other emoji string, null when no status effect has this as affinity.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.reactive_transition_damage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.reactive_transition_damage",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "            if(other != null && other.transitionDamage > 0){",
+      "rule": "The reactive other transition damage: row only when positive, text truncates toward zero.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.affinities": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.affinities",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "            for(var e : affinities.toSeq().sort()){",
+      "rule": "The pre-sorted emoji-prefixed affinity strings: listed only when no reactive row was added.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.transition_damage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.transition_damage",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "            if(affinities.size > 0 && transitionDamage != 0){",
+      "rule": "The transitionDamage field: affinity transition row only when affinities exist and it is nonzero.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_input.damage_localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_input.damage_localized",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "                stats.add(Stat.affinities, \"/ [accent]\" + (int)transitionDamage + \" \" + Stat.damage.localized());",
+      "rule": "The precomputed localized damage stat text used in reactive/affinity rows.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_status_effect_set_stats_result.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_set_stats_state",
+      "godot_symbol": "source_status_effect_set_stats_result.stats",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.setStats()",
+      "java_expr": "        if(damageMultiplier != 1) stats.addMultModifier(Stat.damageMultiplier, damageMultiplier);",
+      "rule": "The ordered stat entry list [kind, stat, value, unit?] in Java add order.",
+      "tests": [
+        "test_c08_status_effect_set_stats_registration",
+        "test_all_c08_status_effect_set_stats_input_evidence_is_exact",
+        "test_status_effect_set_stats_state",
+        "test_reference_graph_and_actual_c08_status_effect_set_stats"
+      ],
+      "runtime_proof": "/root/C08StatusEffectSetStatsProof"
+    },
+    "source_unlockable_content_check_stats_input.stats_intialized": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_check_stats_state",
+      "godot_symbol": "source_unlockable_content_check_stats_input.stats_intialized",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.checkStats()",
+      "java_expr": "        if(!stats.intialized){",
+      "rule": "The stats intialized flag (Java spelling): setStats runs only when unset.",
+      "tests": [
+        "test_c08_unlockable_content_check_stats_registration",
+        "test_all_c08_unlockable_content_check_stats_input_evidence_is_exact",
+        "test_unlockable_content_check_stats_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_check_stats"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentCheckStatsProof"
+    },
+    "source_unlockable_content_check_stats_result.set_stats_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_check_stats_state",
+      "godot_symbol": "source_unlockable_content_check_stats_result.set_stats_called",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.checkStats()",
+      "java_expr": "            setStats();",
+      "rule": "Whether setStats was invoked: true only when the flag was unset.",
+      "tests": [
+        "test_c08_unlockable_content_check_stats_registration",
+        "test_all_c08_unlockable_content_check_stats_input_evidence_is_exact",
+        "test_unlockable_content_check_stats_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_check_stats"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentCheckStatsProof"
+    },
+    "source_unlockable_content_check_stats_result.stats_intialized": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_check_stats_state",
+      "godot_symbol": "source_unlockable_content_check_stats_result.stats_intialized",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.checkStats()",
+      "java_expr": "            stats.intialized = true;",
+      "rule": "The intialized flag after the call: always true.",
+      "tests": [
+        "test_c08_unlockable_content_check_stats_registration",
+        "test_all_c08_unlockable_content_check_stats_input_evidence_is_exact",
+        "test_unlockable_content_check_stats_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_check_stats"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentCheckStatsProof"
     }
   },
   "version": 1
