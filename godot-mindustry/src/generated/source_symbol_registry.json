@@ -243098,6 +243098,1414 @@
         "test_reference_graph_and_actual_c08_renderer_get_land_time_in"
       ],
       "runtime_proof": "/root/C08RendererGetLandTimeInProof"
+    },
+    "source_planet_preset_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_preset_state",
+      "godot_symbol": "source_planet_preset_input.sectors",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.preset(int, SectorPreset)",
+      "java_expr": "    public void preset(int index, SectorPreset preset){",
+      "rule": "The sector descriptor array.",
+      "tests": [
+        "test_c08_planet_preset_registration",
+        "test_all_c08_planet_preset_input_evidence_is_exact",
+        "test_planet_preset_state",
+        "test_reference_graph_and_actual_c08_planet_preset"
+      ],
+      "runtime_proof": "/root/C08PlanetPresetProof"
+    },
+    "source_planet_preset_input.index": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_preset_state",
+      "godot_symbol": "source_planet_preset_input.index",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.preset(int, SectorPreset)",
+      "java_expr": "    public void preset(int index, SectorPreset preset){",
+      "rule": "The sector index argument.",
+      "tests": [
+        "test_c08_planet_preset_registration",
+        "test_all_c08_planet_preset_input_evidence_is_exact",
+        "test_planet_preset_state",
+        "test_reference_graph_and_actual_c08_planet_preset"
+      ],
+      "runtime_proof": "/root/C08PlanetPresetProof"
+    },
+    "source_planet_preset_input.preset": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_preset_state",
+      "godot_symbol": "source_planet_preset_input.preset",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.preset(int, SectorPreset)",
+      "java_expr": "        sectors.get(index).preset = preset;",
+      "rule": "The SectorPreset descriptor to assign, or null.",
+      "tests": [
+        "test_c08_planet_preset_registration",
+        "test_all_c08_planet_preset_input_evidence_is_exact",
+        "test_planet_preset_state",
+        "test_reference_graph_and_actual_c08_planet_preset"
+      ],
+      "runtime_proof": "/root/C08PlanetPresetProof"
+    },
+    "source_planet_preset_result.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_preset_state",
+      "godot_symbol": "source_planet_preset_result.sectors",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.preset(int, SectorPreset)",
+      "java_expr": "        sectors.get(index).preset = preset;",
+      "rule": "The sector array with the preset assigned at index.",
+      "tests": [
+        "test_c08_planet_preset_registration",
+        "test_all_c08_planet_preset_input_evidence_is_exact",
+        "test_planet_preset_state",
+        "test_reference_graph_and_actual_c08_planet_preset"
+      ],
+      "runtime_proof": "/root/C08PlanetPresetProof"
+    },
+    "source_planet_preset_result.index": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_preset_state",
+      "godot_symbol": "source_planet_preset_result.index",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.preset(int, SectorPreset)",
+      "java_expr": "        sectors.get(index).preset = preset;",
+      "rule": "The assigned index.",
+      "tests": [
+        "test_c08_planet_preset_registration",
+        "test_all_c08_planet_preset_input_evidence_is_exact",
+        "test_planet_preset_state",
+        "test_reference_graph_and_actual_c08_planet_preset"
+      ],
+      "runtime_proof": "/root/C08PlanetPresetProof"
+    },
+    "source_planet_preset_result.preset": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_preset_state",
+      "godot_symbol": "source_planet_preset_result.preset",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.preset(int, SectorPreset)",
+      "java_expr": "        sectors.get(index).preset = preset;",
+      "rule": "The assigned preset descriptor.",
+      "tests": [
+        "test_c08_planet_preset_registration",
+        "test_all_c08_planet_preset_input_evidence_is_exact",
+        "test_planet_preset_state",
+        "test_reference_graph_and_actual_c08_planet_preset"
+      ],
+      "runtime_proof": "/root/C08PlanetPresetProof"
+    },
+    "source_status_effect_init_runnable_input.run": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_init_runnable_state",
+      "godot_symbol": "source_status_effect_init_runnable_input.run",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.init(Runnable)",
+      "java_expr": "    public void init(Runnable run){",
+      "rule": "The Runnable token to store as initblock.",
+      "tests": [
+        "test_c08_status_effect_init_runnable_registration",
+        "test_all_c08_status_effect_init_runnable_input_evidence_is_exact",
+        "test_status_effect_init_runnable_state",
+        "test_reference_graph_and_actual_c08_status_effect_init_runnable"
+      ],
+      "runtime_proof": "/root/C08StatusEffectInitRunnableProof"
+    },
+    "source_status_effect_init_runnable_input.previous_initblock": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_init_runnable_state",
+      "godot_symbol": "source_status_effect_init_runnable_input.previous_initblock",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.init(Runnable)",
+      "java_expr": "        this.initblock = run;",
+      "rule": "The initblock token being replaced, or null.",
+      "tests": [
+        "test_c08_status_effect_init_runnable_registration",
+        "test_all_c08_status_effect_init_runnable_input_evidence_is_exact",
+        "test_status_effect_init_runnable_state",
+        "test_reference_graph_and_actual_c08_status_effect_init_runnable"
+      ],
+      "runtime_proof": "/root/C08StatusEffectInitRunnableProof"
+    },
+    "source_status_effect_init_runnable_result.initblock": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_init_runnable_state",
+      "godot_symbol": "source_status_effect_init_runnable_result.initblock",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.init(Runnable)",
+      "java_expr": "        this.initblock = run;",
+      "rule": "The stored initblock token.",
+      "tests": [
+        "test_c08_status_effect_init_runnable_registration",
+        "test_all_c08_status_effect_init_runnable_input_evidence_is_exact",
+        "test_status_effect_init_runnable_state",
+        "test_reference_graph_and_actual_c08_status_effect_init_runnable"
+      ],
+      "runtime_proof": "/root/C08StatusEffectInitRunnableProof"
+    },
+    "source_status_effect_init_runnable_result.replaced": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_init_runnable_state",
+      "godot_symbol": "source_status_effect_init_runnable_result.replaced",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.init(Runnable)",
+      "java_expr": "        this.initblock = run;",
+      "rule": "Whether a previous initblock was overwritten.",
+      "tests": [
+        "test_c08_status_effect_init_runnable_registration",
+        "test_all_c08_status_effect_init_runnable_input_evidence_is_exact",
+        "test_status_effect_init_runnable_state",
+        "test_reference_graph_and_actual_c08_status_effect_init_runnable"
+      ],
+      "runtime_proof": "/root/C08StatusEffectInitRunnableProof"
+    },
+    "source_item_seq_iterator_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_iterator_state",
+      "godot_symbol": "source_item_seq_iterator_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.iterator()",
+      "java_expr": "    public Iterator<ItemStack> iterator(){",
+      "rule": "The per-item amount array.",
+      "tests": [
+        "test_c08_item_seq_iterator_registration",
+        "test_all_c08_item_seq_iterator_input_evidence_is_exact",
+        "test_item_seq_iterator_state",
+        "test_reference_graph_and_actual_c08_item_seq_iterator"
+      ],
+      "runtime_proof": "/root/C08ItemSeqIteratorProof"
+    },
+    "source_item_seq_iterator_input.item_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_iterator_state",
+      "godot_symbol": "source_item_seq_iterator_input.item_names",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.iterator()",
+      "java_expr": "        return toSeq().iterator();",
+      "rule": "The precomputed item name per index.",
+      "tests": [
+        "test_c08_item_seq_iterator_registration",
+        "test_all_c08_item_seq_iterator_input_evidence_is_exact",
+        "test_item_seq_iterator_state",
+        "test_reference_graph_and_actual_c08_item_seq_iterator"
+      ],
+      "runtime_proof": "/root/C08ItemSeqIteratorProof"
+    },
+    "source_item_seq_iterator_result.items": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_iterator_state",
+      "godot_symbol": "source_item_seq_iterator_result.items",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.iterator()",
+      "java_expr": "        return toSeq().iterator();",
+      "rule": "The nonzero ItemStack descriptors the iterator walks, in id order.",
+      "tests": [
+        "test_c08_item_seq_iterator_registration",
+        "test_all_c08_item_seq_iterator_input_evidence_is_exact",
+        "test_item_seq_iterator_state",
+        "test_reference_graph_and_actual_c08_item_seq_iterator"
+      ],
+      "runtime_proof": "/root/C08ItemSeqIteratorProof"
+    },
+    "source_item_seq_iterator_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_iterator_state",
+      "godot_symbol": "source_item_seq_iterator_result.count",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.iterator()",
+      "java_expr": "        return toSeq().iterator();",
+      "rule": "How many stacks the iterator yields.",
+      "tests": [
+        "test_c08_item_seq_iterator_registration",
+        "test_all_c08_item_seq_iterator_input_evidence_is_exact",
+        "test_item_seq_iterator_state",
+        "test_reference_graph_and_actual_c08_item_seq_iterator"
+      ],
+      "runtime_proof": "/root/C08ItemSeqIteratorProof"
+    },
+    "source_map_locales_contains_property_locale_input.locales": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_contains_property_locale_state",
+      "godot_symbol": "source_map_locales_contains_property_locale_input.locales",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.containsProperty(String, String)",
+      "java_expr": "    private boolean containsProperty(String locale, String key){",
+      "rule": "The locale -> property map frame.",
+      "tests": [
+        "test_c08_map_locales_contains_property_locale_registration",
+        "test_all_c08_map_locales_contains_property_locale_input_evidence_is_exact",
+        "test_map_locales_contains_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_contains_property_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesContainsPropertyLocaleProof"
+    },
+    "source_map_locales_contains_property_locale_input.locale": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_contains_property_locale_state",
+      "godot_symbol": "source_map_locales_contains_property_locale_input.locale",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.containsProperty(String, String)",
+      "java_expr": "    private boolean containsProperty(String locale, String key){",
+      "rule": "The locale argument.",
+      "tests": [
+        "test_c08_map_locales_contains_property_locale_registration",
+        "test_all_c08_map_locales_contains_property_locale_input_evidence_is_exact",
+        "test_map_locales_contains_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_contains_property_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesContainsPropertyLocaleProof"
+    },
+    "source_map_locales_contains_property_locale_input.key": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_contains_property_locale_state",
+      "godot_symbol": "source_map_locales_contains_property_locale_input.key",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.containsProperty(String, String)",
+      "java_expr": "        return get(locale).containsKey(key);",
+      "rule": "The property key argument.",
+      "tests": [
+        "test_c08_map_locales_contains_property_locale_registration",
+        "test_all_c08_map_locales_contains_property_locale_input_evidence_is_exact",
+        "test_map_locales_contains_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_contains_property_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesContainsPropertyLocaleProof"
+    },
+    "source_map_locales_contains_property_locale_result.contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_contains_property_locale_state",
+      "godot_symbol": "source_map_locales_contains_property_locale_result.contains",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.containsProperty(String, String)",
+      "java_expr": "        return get(locale).containsKey(key);",
+      "rule": "Whether the locale map holds the key.",
+      "tests": [
+        "test_c08_map_locales_contains_property_locale_registration",
+        "test_all_c08_map_locales_contains_property_locale_input_evidence_is_exact",
+        "test_map_locales_contains_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_contains_property_locale"
+      ],
+      "runtime_proof": "/root/C08MapLocalesContainsPropertyLocaleProof"
+    },
+    "source_tech_tree_node_root_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_root_state",
+      "godot_symbol": "source_tech_tree_node_root_input.name",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeRoot(String, UnlockableContent, Runnable)",
+      "java_expr": "    public static TechNode nodeRoot(String name, UnlockableContent content, Runnable children){",
+      "rule": "The root name argument.",
+      "tests": [
+        "test_c08_tech_tree_node_root_registration",
+        "test_all_c08_tech_tree_node_root_input_evidence_is_exact",
+        "test_tech_tree_node_root_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_root"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRootProof"
+    },
+    "source_tech_tree_node_root_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_root_state",
+      "godot_symbol": "source_tech_tree_node_root_input.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeRoot(String, UnlockableContent, Runnable)",
+      "java_expr": "    public static TechNode nodeRoot(String name, UnlockableContent content, Runnable children){",
+      "rule": "The content descriptor argument.",
+      "tests": [
+        "test_c08_tech_tree_node_root_registration",
+        "test_all_c08_tech_tree_node_root_input_evidence_is_exact",
+        "test_tech_tree_node_root_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_root"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRootProof"
+    },
+    "source_tech_tree_node_root_input.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_root_state",
+      "godot_symbol": "source_tech_tree_node_root_input.children",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeRoot(String, UnlockableContent, Runnable)",
+      "java_expr": "        return nodeRoot(name, content, false, children);",
+      "rule": "The children Runnable token, forwarded uninvoked here.",
+      "tests": [
+        "test_c08_tech_tree_node_root_registration",
+        "test_all_c08_tech_tree_node_root_input_evidence_is_exact",
+        "test_tech_tree_node_root_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_root"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRootProof"
+    },
+    "source_tech_tree_node_root_input.research_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_root_state",
+      "godot_symbol": "source_tech_tree_node_root_input.research_requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeRoot(String, UnlockableContent, Runnable)",
+      "java_expr": "        return nodeRoot(name, content, false, children);",
+      "rule": "The precomputed researchRequirements of the content (twin callee N1311/12, body not quoted).",
+      "tests": [
+        "test_c08_tech_tree_node_root_registration",
+        "test_all_c08_tech_tree_node_root_input_evidence_is_exact",
+        "test_tech_tree_node_root_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_root"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRootProof"
+    },
+    "source_tech_tree_node_root_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_root_state",
+      "godot_symbol": "source_tech_tree_node_root_result.name",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeRoot(String, UnlockableContent, Runnable)",
+      "java_expr": "        return nodeRoot(name, content, false, children);",
+      "rule": "The root name forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_root_registration",
+        "test_all_c08_tech_tree_node_root_input_evidence_is_exact",
+        "test_tech_tree_node_root_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_root"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRootProof"
+    },
+    "source_tech_tree_node_root_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_root_state",
+      "godot_symbol": "source_tech_tree_node_root_result.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeRoot(String, UnlockableContent, Runnable)",
+      "java_expr": "        return nodeRoot(name, content, false, children);",
+      "rule": "The content descriptor forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_root_registration",
+        "test_all_c08_tech_tree_node_root_input_evidence_is_exact",
+        "test_tech_tree_node_root_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_root"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRootProof"
+    },
+    "source_tech_tree_node_root_result.require_unlock": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_root_state",
+      "godot_symbol": "source_tech_tree_node_root_result.require_unlock",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeRoot(String, UnlockableContent, Runnable)",
+      "java_expr": "        return nodeRoot(name, content, false, children);",
+      "rule": "Always false in the three-arg form.",
+      "tests": [
+        "test_c08_tech_tree_node_root_registration",
+        "test_all_c08_tech_tree_node_root_input_evidence_is_exact",
+        "test_tech_tree_node_root_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_root"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRootProof"
+    },
+    "source_tech_tree_node_root_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_root_state",
+      "godot_symbol": "source_tech_tree_node_root_result.requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeRoot(String, UnlockableContent, Runnable)",
+      "java_expr": "        return nodeRoot(name, content, false, children);",
+      "rule": "The precomputed research requirements.",
+      "tests": [
+        "test_c08_tech_tree_node_root_registration",
+        "test_all_c08_tech_tree_node_root_input_evidence_is_exact",
+        "test_tech_tree_node_root_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_root"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRootProof"
+    },
+    "source_tech_tree_node_root_result.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_root_state",
+      "godot_symbol": "source_tech_tree_node_root_result.children",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeRoot(String, UnlockableContent, Runnable)",
+      "java_expr": "        return nodeRoot(name, content, false, children);",
+      "rule": "The children token forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_root_registration",
+        "test_all_c08_tech_tree_node_root_input_evidence_is_exact",
+        "test_tech_tree_node_root_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_root"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRootProof"
+    },
+    "source_tech_tree_node_root_result.children_run": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_root_state",
+      "godot_symbol": "source_tech_tree_node_root_result.children_run",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeRoot(String, UnlockableContent, Runnable)",
+      "java_expr": "        return nodeRoot(name, content, false, children);",
+      "rule": "The core node builder runs children; pinned true.",
+      "tests": [
+        "test_c08_tech_tree_node_root_registration",
+        "test_all_c08_tech_tree_node_root_input_evidence_is_exact",
+        "test_tech_tree_node_root_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_root"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRootProof"
+    },
+    "source_tech_tree_node_children_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_children_state",
+      "godot_symbol": "source_tech_tree_node_children_input.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Runnable)",
+      "java_expr": "    public static TechNode node(UnlockableContent content, Runnable children){",
+      "rule": "The content descriptor argument.",
+      "tests": [
+        "test_c08_tech_tree_node_children_registration",
+        "test_all_c08_tech_tree_node_children_input_evidence_is_exact",
+        "test_tech_tree_node_children_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_children"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeChildrenProof"
+    },
+    "source_tech_tree_node_children_input.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_children_state",
+      "godot_symbol": "source_tech_tree_node_children_input.children",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), children);",
+      "rule": "The children Runnable token.",
+      "tests": [
+        "test_c08_tech_tree_node_children_registration",
+        "test_all_c08_tech_tree_node_children_input_evidence_is_exact",
+        "test_tech_tree_node_children_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_children"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeChildrenProof"
+    },
+    "source_tech_tree_node_children_input.research_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_children_state",
+      "godot_symbol": "source_tech_tree_node_children_input.research_requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), children);",
+      "rule": "The precomputed researchRequirements (twin callee N1311/12, body not quoted).",
+      "tests": [
+        "test_c08_tech_tree_node_children_registration",
+        "test_all_c08_tech_tree_node_children_input_evidence_is_exact",
+        "test_tech_tree_node_children_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_children"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeChildrenProof"
+    },
+    "source_tech_tree_node_children_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_children_state",
+      "godot_symbol": "source_tech_tree_node_children_result.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), children);",
+      "rule": "The content descriptor forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_children_registration",
+        "test_all_c08_tech_tree_node_children_input_evidence_is_exact",
+        "test_tech_tree_node_children_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_children"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeChildrenProof"
+    },
+    "source_tech_tree_node_children_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_children_state",
+      "godot_symbol": "source_tech_tree_node_children_result.requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), children);",
+      "rule": "The precomputed research requirements.",
+      "tests": [
+        "test_c08_tech_tree_node_children_registration",
+        "test_all_c08_tech_tree_node_children_input_evidence_is_exact",
+        "test_tech_tree_node_children_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_children"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeChildrenProof"
+    },
+    "source_tech_tree_node_children_result.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_children_state",
+      "godot_symbol": "source_tech_tree_node_children_result.objectives",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), children);",
+      "rule": "Null: the requirements overload passes null objectives downstream.",
+      "tests": [
+        "test_c08_tech_tree_node_children_registration",
+        "test_all_c08_tech_tree_node_children_input_evidence_is_exact",
+        "test_tech_tree_node_children_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_children"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeChildrenProof"
+    },
+    "source_tech_tree_node_children_result.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_children_state",
+      "godot_symbol": "source_tech_tree_node_children_result.children",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), children);",
+      "rule": "The children token forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_children_registration",
+        "test_all_c08_tech_tree_node_children_input_evidence_is_exact",
+        "test_tech_tree_node_children_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_children"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeChildrenProof"
+    },
+    "source_tech_tree_node_children_result.children_run": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_children_state",
+      "godot_symbol": "source_tech_tree_node_children_result.children_run",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), children);",
+      "rule": "The core node builder runs children; pinned true.",
+      "tests": [
+        "test_c08_tech_tree_node_children_registration",
+        "test_all_c08_tech_tree_node_children_input_evidence_is_exact",
+        "test_tech_tree_node_children_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_children"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeChildrenProof"
+    },
+    "source_tech_tree_node_requirements_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_requirements_state",
+      "godot_symbol": "source_tech_tree_node_requirements_input.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, ItemStack[], Runnable)",
+      "java_expr": "    public static TechNode node(UnlockableContent content, ItemStack[] requirements, Runnable children){",
+      "rule": "The content descriptor argument.",
+      "tests": [
+        "test_c08_tech_tree_node_requirements_registration",
+        "test_all_c08_tech_tree_node_requirements_input_evidence_is_exact",
+        "test_tech_tree_node_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_requirements"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRequirementsProof"
+    },
+    "source_tech_tree_node_requirements_input.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_requirements_state",
+      "godot_symbol": "source_tech_tree_node_requirements_input.requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, ItemStack[], Runnable)",
+      "java_expr": "        return node(content, requirements, null, children);",
+      "rule": "The explicit ItemStack requirements argument.",
+      "tests": [
+        "test_c08_tech_tree_node_requirements_registration",
+        "test_all_c08_tech_tree_node_requirements_input_evidence_is_exact",
+        "test_tech_tree_node_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_requirements"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRequirementsProof"
+    },
+    "source_tech_tree_node_requirements_input.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_requirements_state",
+      "godot_symbol": "source_tech_tree_node_requirements_input.children",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, ItemStack[], Runnable)",
+      "java_expr": "        return node(content, requirements, null, children);",
+      "rule": "The children Runnable token.",
+      "tests": [
+        "test_c08_tech_tree_node_requirements_registration",
+        "test_all_c08_tech_tree_node_requirements_input_evidence_is_exact",
+        "test_tech_tree_node_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_requirements"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRequirementsProof"
+    },
+    "source_tech_tree_node_requirements_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_requirements_state",
+      "godot_symbol": "source_tech_tree_node_requirements_result.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, ItemStack[], Runnable)",
+      "java_expr": "        return node(content, requirements, null, children);",
+      "rule": "The content descriptor forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_requirements_registration",
+        "test_all_c08_tech_tree_node_requirements_input_evidence_is_exact",
+        "test_tech_tree_node_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_requirements"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRequirementsProof"
+    },
+    "source_tech_tree_node_requirements_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_requirements_state",
+      "godot_symbol": "source_tech_tree_node_requirements_result.requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, ItemStack[], Runnable)",
+      "java_expr": "        return node(content, requirements, null, children);",
+      "rule": "The explicit requirements forwarded verbatim.",
+      "tests": [
+        "test_c08_tech_tree_node_requirements_registration",
+        "test_all_c08_tech_tree_node_requirements_input_evidence_is_exact",
+        "test_tech_tree_node_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_requirements"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRequirementsProof"
+    },
+    "source_tech_tree_node_requirements_result.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_requirements_state",
+      "godot_symbol": "source_tech_tree_node_requirements_result.objectives",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, ItemStack[], Runnable)",
+      "java_expr": "        return node(content, requirements, null, children);",
+      "rule": "Always null in this overload.",
+      "tests": [
+        "test_c08_tech_tree_node_requirements_registration",
+        "test_all_c08_tech_tree_node_requirements_input_evidence_is_exact",
+        "test_tech_tree_node_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_requirements"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRequirementsProof"
+    },
+    "source_tech_tree_node_requirements_result.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_requirements_state",
+      "godot_symbol": "source_tech_tree_node_requirements_result.children",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, ItemStack[], Runnable)",
+      "java_expr": "        return node(content, requirements, null, children);",
+      "rule": "The children token forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_requirements_registration",
+        "test_all_c08_tech_tree_node_requirements_input_evidence_is_exact",
+        "test_tech_tree_node_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_requirements"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRequirementsProof"
+    },
+    "source_tech_tree_node_requirements_result.children_run": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_requirements_state",
+      "godot_symbol": "source_tech_tree_node_requirements_result.children_run",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, ItemStack[], Runnable)",
+      "java_expr": "        return node(content, requirements, null, children);",
+      "rule": "The core node builder runs children; pinned true.",
+      "tests": [
+        "test_c08_tech_tree_node_requirements_registration",
+        "test_all_c08_tech_tree_node_requirements_input_evidence_is_exact",
+        "test_tech_tree_node_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_requirements"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRequirementsProof"
+    },
+    "source_tech_tree_node_objectives_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_objectives_state",
+      "godot_symbol": "source_tech_tree_node_objectives_input.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "    public static TechNode node(UnlockableContent content, Seq<Objective> objectives, Runnable children){",
+      "rule": "The content descriptor argument.",
+      "tests": [
+        "test_c08_tech_tree_node_objectives_registration",
+        "test_all_c08_tech_tree_node_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeObjectivesProof"
+    },
+    "source_tech_tree_node_objectives_input.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_objectives_state",
+      "godot_symbol": "source_tech_tree_node_objectives_input.objectives",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+      "rule": "The objectives argument.",
+      "tests": [
+        "test_c08_tech_tree_node_objectives_registration",
+        "test_all_c08_tech_tree_node_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeObjectivesProof"
+    },
+    "source_tech_tree_node_objectives_input.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_objectives_state",
+      "godot_symbol": "source_tech_tree_node_objectives_input.children",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+      "rule": "The children Runnable token.",
+      "tests": [
+        "test_c08_tech_tree_node_objectives_registration",
+        "test_all_c08_tech_tree_node_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeObjectivesProof"
+    },
+    "source_tech_tree_node_objectives_input.research_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_objectives_state",
+      "godot_symbol": "source_tech_tree_node_objectives_input.research_requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+      "rule": "The precomputed researchRequirements (twin callee N1311/12, body not quoted).",
+      "tests": [
+        "test_c08_tech_tree_node_objectives_registration",
+        "test_all_c08_tech_tree_node_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeObjectivesProof"
+    },
+    "source_tech_tree_node_objectives_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_objectives_state",
+      "godot_symbol": "source_tech_tree_node_objectives_result.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+      "rule": "The content descriptor forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_objectives_registration",
+        "test_all_c08_tech_tree_node_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeObjectivesProof"
+    },
+    "source_tech_tree_node_objectives_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_objectives_state",
+      "godot_symbol": "source_tech_tree_node_objectives_result.requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+      "rule": "The precomputed research requirements.",
+      "tests": [
+        "test_c08_tech_tree_node_objectives_registration",
+        "test_all_c08_tech_tree_node_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeObjectivesProof"
+    },
+    "source_tech_tree_node_objectives_result.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_objectives_state",
+      "godot_symbol": "source_tech_tree_node_objectives_result.objectives",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+      "rule": "The objectives forwarded verbatim.",
+      "tests": [
+        "test_c08_tech_tree_node_objectives_registration",
+        "test_all_c08_tech_tree_node_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeObjectivesProof"
+    },
+    "source_tech_tree_node_objectives_result.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_objectives_state",
+      "godot_symbol": "source_tech_tree_node_objectives_result.children",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+      "rule": "The children token forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_objectives_registration",
+        "test_all_c08_tech_tree_node_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeObjectivesProof"
+    },
+    "source_tech_tree_node_objectives_result.children_run": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_objectives_state",
+      "godot_symbol": "source_tech_tree_node_objectives_result.children_run",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+      "rule": "The core node builder runs children; pinned true.",
+      "tests": [
+        "test_c08_tech_tree_node_objectives_registration",
+        "test_all_c08_tech_tree_node_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeObjectivesProof"
+    },
+    "source_tech_tree_node_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_state",
+      "godot_symbol": "source_tech_tree_node_input.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent)",
+      "java_expr": "    public static TechNode node(UnlockableContent block){",
+      "rule": "The content descriptor argument (Java names it block).",
+      "tests": [
+        "test_c08_tech_tree_node_registration",
+        "test_all_c08_tech_tree_node_input_evidence_is_exact",
+        "test_tech_tree_node_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProof"
+    },
+    "source_tech_tree_node_input.research_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_state",
+      "godot_symbol": "source_tech_tree_node_input.research_requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent)",
+      "java_expr": "        return node(block, () -> {});",
+      "rule": "The precomputed researchRequirements the downstream overload resolves (twin callee N1311/12, body not quoted).",
+      "tests": [
+        "test_c08_tech_tree_node_registration",
+        "test_all_c08_tech_tree_node_input_evidence_is_exact",
+        "test_tech_tree_node_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProof"
+    },
+    "source_tech_tree_node_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_state",
+      "godot_symbol": "source_tech_tree_node_result.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent)",
+      "java_expr": "        return node(block, () -> {});",
+      "rule": "The content descriptor forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_registration",
+        "test_all_c08_tech_tree_node_input_evidence_is_exact",
+        "test_tech_tree_node_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProof"
+    },
+    "source_tech_tree_node_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_state",
+      "godot_symbol": "source_tech_tree_node_result.requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent)",
+      "java_expr": "        return node(block, () -> {});",
+      "rule": "The precomputed research requirements.",
+      "tests": [
+        "test_c08_tech_tree_node_registration",
+        "test_all_c08_tech_tree_node_input_evidence_is_exact",
+        "test_tech_tree_node_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProof"
+    },
+    "source_tech_tree_node_result.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_state",
+      "godot_symbol": "source_tech_tree_node_result.objectives",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent)",
+      "java_expr": "        return node(block, () -> {});",
+      "rule": "Null downstream, as in the children overload.",
+      "tests": [
+        "test_c08_tech_tree_node_registration",
+        "test_all_c08_tech_tree_node_input_evidence_is_exact",
+        "test_tech_tree_node_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProof"
+    },
+    "source_tech_tree_node_result.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_state",
+      "godot_symbol": "source_tech_tree_node_result.children",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent)",
+      "java_expr": "        return node(block, () -> {});",
+      "rule": "The empty runnable descriptor.",
+      "tests": [
+        "test_c08_tech_tree_node_registration",
+        "test_all_c08_tech_tree_node_input_evidence_is_exact",
+        "test_tech_tree_node_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProof"
+    },
+    "source_tech_tree_node_result.children_run": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_state",
+      "godot_symbol": "source_tech_tree_node_result.children_run",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.node(UnlockableContent)",
+      "java_expr": "        return node(block, () -> {});",
+      "rule": "The empty runnable runs in the core builder; pinned true.",
+      "tests": [
+        "test_c08_tech_tree_node_registration",
+        "test_all_c08_tech_tree_node_input_evidence_is_exact",
+        "test_tech_tree_node_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProof"
+    },
+    "source_tech_tree_node_produce_objectives_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_objectives_state",
+      "godot_symbol": "source_tech_tree_node_produce_objectives_input.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "    public static TechNode nodeProduce(UnlockableContent content, Seq<Objective> objectives, Runnable children){",
+      "rule": "The content descriptor argument.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_objectives_registration",
+        "test_all_c08_tech_tree_node_produce_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_produce_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceObjectivesProof"
+    },
+    "source_tech_tree_node_produce_objectives_input.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_objectives_state",
+      "godot_symbol": "source_tech_tree_node_produce_objectives_input.objectives",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+      "rule": "The objectives argument the Produce objective is appended to.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_objectives_registration",
+        "test_all_c08_tech_tree_node_produce_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_produce_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceObjectivesProof"
+    },
+    "source_tech_tree_node_produce_objectives_input.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_objectives_state",
+      "godot_symbol": "source_tech_tree_node_produce_objectives_input.children",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+      "rule": "The children Runnable token.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_objectives_registration",
+        "test_all_c08_tech_tree_node_produce_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_produce_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceObjectivesProof"
+    },
+    "source_tech_tree_node_produce_objectives_input.research_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_objectives_state",
+      "godot_symbol": "source_tech_tree_node_produce_objectives_input.research_requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+      "rule": "The precomputed researchRequirements (twin callee N1311/12, body not quoted).",
+      "tests": [
+        "test_c08_tech_tree_node_produce_objectives_registration",
+        "test_all_c08_tech_tree_node_produce_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_produce_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceObjectivesProof"
+    },
+    "source_tech_tree_node_produce_objectives_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_objectives_state",
+      "godot_symbol": "source_tech_tree_node_produce_objectives_result.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+      "rule": "The content descriptor forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_objectives_registration",
+        "test_all_c08_tech_tree_node_produce_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_produce_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceObjectivesProof"
+    },
+    "source_tech_tree_node_produce_objectives_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_objectives_state",
+      "godot_symbol": "source_tech_tree_node_produce_objectives_result.requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+      "rule": "The precomputed research requirements.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_objectives_registration",
+        "test_all_c08_tech_tree_node_produce_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_produce_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceObjectivesProof"
+    },
+    "source_tech_tree_node_produce_objectives_result.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_objectives_state",
+      "godot_symbol": "source_tech_tree_node_produce_objectives_result.objectives",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+      "rule": "The objectives with Produce(content) appended last.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_objectives_registration",
+        "test_all_c08_tech_tree_node_produce_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_produce_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceObjectivesProof"
+    },
+    "source_tech_tree_node_produce_objectives_result.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_objectives_state",
+      "godot_symbol": "source_tech_tree_node_produce_objectives_result.children",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+      "rule": "The children token forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_objectives_registration",
+        "test_all_c08_tech_tree_node_produce_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_produce_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceObjectivesProof"
+    },
+    "source_tech_tree_node_produce_objectives_result.children_run": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_objectives_state",
+      "godot_symbol": "source_tech_tree_node_produce_objectives_result.children_run",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable)",
+      "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+      "rule": "The core node builder runs children; pinned true.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_objectives_registration",
+        "test_all_c08_tech_tree_node_produce_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_produce_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce_objectives"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceObjectivesProof"
+    },
+    "source_tech_tree_node_produce_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_state",
+      "godot_symbol": "source_tech_tree_node_produce_input.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Runnable)",
+      "java_expr": "    public static TechNode nodeProduce(UnlockableContent content, Runnable children){",
+      "rule": "The content descriptor argument.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_registration",
+        "test_all_c08_tech_tree_node_produce_input_evidence_is_exact",
+        "test_tech_tree_node_produce_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceProof"
+    },
+    "source_tech_tree_node_produce_input.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_state",
+      "godot_symbol": "source_tech_tree_node_produce_input.children",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Runnable)",
+      "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+      "rule": "The children Runnable token.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_registration",
+        "test_all_c08_tech_tree_node_produce_input_evidence_is_exact",
+        "test_tech_tree_node_produce_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceProof"
+    },
+    "source_tech_tree_node_produce_input.research_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_state",
+      "godot_symbol": "source_tech_tree_node_produce_input.research_requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Runnable)",
+      "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+      "rule": "The precomputed researchRequirements the downstream overload resolves (twin callee N1311/12, body not quoted).",
+      "tests": [
+        "test_c08_tech_tree_node_produce_registration",
+        "test_all_c08_tech_tree_node_produce_input_evidence_is_exact",
+        "test_tech_tree_node_produce_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceProof"
+    },
+    "source_tech_tree_node_produce_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_state",
+      "godot_symbol": "source_tech_tree_node_produce_result.content",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Runnable)",
+      "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+      "rule": "The content descriptor forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_registration",
+        "test_all_c08_tech_tree_node_produce_input_evidence_is_exact",
+        "test_tech_tree_node_produce_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceProof"
+    },
+    "source_tech_tree_node_produce_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_state",
+      "godot_symbol": "source_tech_tree_node_produce_result.requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Runnable)",
+      "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+      "rule": "The precomputed research requirements.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_registration",
+        "test_all_c08_tech_tree_node_produce_input_evidence_is_exact",
+        "test_tech_tree_node_produce_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceProof"
+    },
+    "source_tech_tree_node_produce_result.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_state",
+      "godot_symbol": "source_tech_tree_node_produce_result.objectives",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Runnable)",
+      "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+      "rule": "The fresh empty objectives Seq this overload creates.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_registration",
+        "test_all_c08_tech_tree_node_produce_input_evidence_is_exact",
+        "test_tech_tree_node_produce_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceProof"
+    },
+    "source_tech_tree_node_produce_result.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_state",
+      "godot_symbol": "source_tech_tree_node_produce_result.children",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Runnable)",
+      "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+      "rule": "The children token forwarded.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_registration",
+        "test_all_c08_tech_tree_node_produce_input_evidence_is_exact",
+        "test_tech_tree_node_produce_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceProof"
+    },
+    "source_tech_tree_node_produce_result.children_run": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_tree_node_produce_state",
+      "godot_symbol": "source_tech_tree_node_produce_result.children_run",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.nodeProduce(UnlockableContent, Runnable)",
+      "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+      "rule": "The core node builder runs children; pinned true.",
+      "tests": [
+        "test_c08_tech_tree_node_produce_registration",
+        "test_all_c08_tech_tree_node_produce_input_evidence_is_exact",
+        "test_tech_tree_node_produce_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeProduceProof"
+    },
+    "source_planet_apply_rules_input.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_state",
+      "godot_symbol": "source_planet_apply_rules_input.rules",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules)",
+      "java_expr": "    public void applyRules(Rules rules){",
+      "rule": "The Rules descriptor argument.",
+      "tests": [
+        "test_c08_planet_apply_rules_registration",
+        "test_all_c08_planet_apply_rules_input_evidence_is_exact",
+        "test_planet_apply_rules_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesProof"
+    },
+    "source_planet_apply_rules_input.rule_setter": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_state",
+      "godot_symbol": "source_planet_apply_rules_input.rule_setter",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules)",
+      "java_expr": "        applyRules(rules, false);",
+      "rule": "The ruleSetter descriptor the two-arg callee applies, carried precomputed.",
+      "tests": [
+        "test_c08_planet_apply_rules_registration",
+        "test_all_c08_planet_apply_rules_input_evidence_is_exact",
+        "test_planet_apply_rules_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesProof"
+    },
+    "source_planet_apply_rules_result.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_state",
+      "godot_symbol": "source_planet_apply_rules_result.rules",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules)",
+      "java_expr": "        applyRules(rules, false);",
+      "rule": "The Rules descriptor forwarded to the two-arg form.",
+      "tests": [
+        "test_c08_planet_apply_rules_registration",
+        "test_all_c08_planet_apply_rules_input_evidence_is_exact",
+        "test_planet_apply_rules_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesProof"
+    },
+    "source_planet_apply_rules_result.custom_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_state",
+      "godot_symbol": "source_planet_apply_rules_result.custom_game",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules)",
+      "java_expr": "        applyRules(rules, false);",
+      "rule": "Always false: the one-arg form is the campaign path.",
+      "tests": [
+        "test_c08_planet_apply_rules_registration",
+        "test_all_c08_planet_apply_rules_input_evidence_is_exact",
+        "test_planet_apply_rules_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesProof"
+    },
+    "source_planet_apply_rules_result.rule_setter": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_state",
+      "godot_symbol": "source_planet_apply_rules_result.rule_setter",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules)",
+      "java_expr": "        applyRules(rules, false);",
+      "rule": "The ruleSetter descriptor echoed for the callee.",
+      "tests": [
+        "test_c08_planet_apply_rules_registration",
+        "test_all_c08_planet_apply_rules_input_evidence_is_exact",
+        "test_planet_apply_rules_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesProof"
+    },
+    "source_planet_get_sector_ray_input.ray": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state",
+      "godot_symbol": "source_planet_get_sector_ray_input.ray",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ray)",
+      "java_expr": "    public @Nullable Sector getSector(Ray ray){",
+      "rule": "The Ray descriptor argument.",
+      "tests": [
+        "test_c08_planet_get_sector_ray_registration",
+        "test_all_c08_planet_get_sector_ray_input_evidence_is_exact",
+        "test_planet_get_sector_ray_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorRayProof"
+    },
+    "source_planet_get_sector_ray_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state",
+      "godot_symbol": "source_planet_get_sector_ray_input.radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ray)",
+      "java_expr": "        return getSector(ray, radius);",
+      "rule": "The planet radius field, precomputed.",
+      "tests": [
+        "test_c08_planet_get_sector_ray_registration",
+        "test_all_c08_planet_get_sector_ray_input_evidence_is_exact",
+        "test_planet_get_sector_ray_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorRayProof"
+    },
+    "source_planet_get_sector_ray_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state",
+      "godot_symbol": "source_planet_get_sector_ray_input.sector",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ray)",
+      "java_expr": "        return getSector(ray, radius);",
+      "rule": "The precomputed two-arg lookup result, or null on a miss.",
+      "tests": [
+        "test_c08_planet_get_sector_ray_registration",
+        "test_all_c08_planet_get_sector_ray_input_evidence_is_exact",
+        "test_planet_get_sector_ray_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorRayProof"
+    },
+    "source_planet_get_sector_ray_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state",
+      "godot_symbol": "source_planet_get_sector_ray_result.sector",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ray)",
+      "java_expr": "        return getSector(ray, radius);",
+      "rule": "The sector the ray hits, or null.",
+      "tests": [
+        "test_c08_planet_get_sector_ray_registration",
+        "test_all_c08_planet_get_sector_ray_input_evidence_is_exact",
+        "test_planet_get_sector_ray_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorRayProof"
+    },
+    "source_planet_get_sector_ray_result.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state",
+      "godot_symbol": "source_planet_get_sector_ray_result.radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ray)",
+      "java_expr": "        return getSector(ray, radius);",
+      "rule": "The radius forwarded to the two-arg form.",
+      "tests": [
+        "test_c08_planet_get_sector_ray_registration",
+        "test_all_c08_planet_get_sector_ray_input_evidence_is_exact",
+        "test_planet_get_sector_ray_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorRayProof"
+    },
+    "source_planet_get_sector_ray_result.ray": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state",
+      "godot_symbol": "source_planet_get_sector_ray_result.ray",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ray)",
+      "java_expr": "    public @Nullable Sector getSector(Ray ray){",
+      "rule": "The Ray descriptor echoed.",
+      "tests": [
+        "test_c08_planet_get_sector_ray_registration",
+        "test_all_c08_planet_get_sector_ray_input_evidence_is_exact",
+        "test_planet_get_sector_ray_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorRayProof"
     }
   },
   "version": 1

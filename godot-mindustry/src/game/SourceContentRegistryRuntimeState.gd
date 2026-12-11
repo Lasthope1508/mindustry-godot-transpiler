@@ -1910,6 +1910,18 @@ static func source_item_seq_remove_item_state(values: Array, total: int, item_id
 static func source_item_seq_remove_item_amount_state(values: Array, total: int, item_id: int, amount: int) -> Dictionary:
 	return source_item_seq_add_item_amount_state(values, total, item_id, -amount)
 
+# ItemSeq.iterator() (N2701, ItemSeq.java:167-169):
+#     public Iterator<ItemStack> iterator(){
+#         return toSeq().iterator();
+#     }
+# A delegate over the already-ported toSeq filter
+# (N2623): GD calls it and returns the walked
+# stacks plus their count. TRAP (zero skipped):
+# amount 0 yields no stack; negatives are kept.
+static func source_item_seq_iterator_state(values: Array, item_names: Array) -> Dictionary:
+	var seq: Array = source_item_seq_to_seq_state(values, item_names).get("seq")
+	return {"items": seq, "count": seq.size()}
+
 # Planet.getStartSector() (N2608, Planet.java:287-289):
 #     public @Nullable Sector getStartSector(){
 #         return sectors.size == 0 ? null : sectors.get(startSector);
@@ -2231,6 +2243,40 @@ static func source_planet_look_at_state(tile_v: Vector3, rotation: float) -> Dic
 	var c: float = cos(angle)
 	var s: float = sin(angle)
 	return {"look_at": Vector3(c * tile_v.x + s * tile_v.z, tile_v.y, -s * tile_v.x + c * tile_v.z)}
+
+# Planet.applyRules(Rules) (N2701, Planet.java:291-293):
+#     public void applyRules(Rules rules){
+#         applyRules(rules, false);
+#     }
+# A one-line delegation: GD returns the forwarded
+# Rules and ruleSetter descriptors with custom_game
+# false; the two-arg callee body is not ported here.
+# TRAP: customGame is hard-coded false.
+static func source_planet_apply_rules_state(rules: Variant, rule_setter: Variant) -> Dictionary:
+	return {"rules": rules, "custom_game": false, "rule_setter": rule_setter}
+
+# Planet.preset(int, SectorPreset) (N2701, Planet.java:323-325):
+#     public void preset(int index, SectorPreset preset){
+#         sectors.get(index).preset = preset;
+#     }
+# A single assignment into the sector array; GD
+# assigns into a deep copy and never mutates frame
+# inputs. TRAP: a null preset clears the slot.
+static func source_planet_preset_state(sectors: Array, index: int, preset: Variant) -> Dictionary:
+	var out: Array = sectors.duplicate(true)
+	out[index]["preset"] = preset
+	return {"sectors": out, "index": index, "preset": preset}
+
+# Planet.getSector(Ray) (N2701, Planet.java:499-501):
+#     public @Nullable Sector getSector(Ray ray){
+#         return getSector(ray, radius);
+#     }
+# A delegate to the two-arg lookup: the frame
+# carries the ray, the precomputed radius and the
+# precomputed lookup result. TRAP (null miss): a
+# miss is null, never a sentinel; sector 0 is real.
+static func source_planet_get_sector_ray_state(ray: Variant, radius: float, sector: Variant) -> Dictionary:
+	return {"sector": sector, "radius": radius, "ray": ray}
 
 # Planets.makeAsteroid() (N2648, Planets.java:172-210):
 #     private static Planet makeAsteroid(String name, Planet parent, Block base, Block tint, int seed, float tintThresh, int pieces, float scale, Cons<AsteroidGenerator> cgen){
@@ -3271,6 +3317,16 @@ static func source_liquid_init_state(gas: bool, boil_point: float, color: Color,
 static func source_status_effect_init_state(initblock_present: bool) -> Dictionary:
 	return {"initblock_ran": initblock_present}
 
+# StatusEffect.init(Runnable) (N2701, StatusEffect.java:88-90):
+#     public void init(Runnable run){
+#         this.initblock = run;
+#     }
+# A setter: GD stores the token without invoking
+# it (init() runs it later). TRAP: storing null
+# clears initblock.
+static func source_status_effect_init_runnable_state(run: Variant, previous_initblock: Variant) -> Dictionary:
+	return {"initblock": run, "replaced": previous_initblock != null}
+
 # MapLocales.copy() (N2656, MapLocales.java:35-44):
 #     public MapLocales copy(){
 #         MapLocales out = new MapLocales();
@@ -3359,6 +3415,20 @@ static func source_map_locales_get_property_locale_state(in_locale: bool, locale
 # the key is enough.
 static func source_map_locales_contains_property_state(in_current_locale: bool, in_english: bool) -> Dictionary:
 	return {"contains": in_current_locale or in_english}
+
+# MapLocales.containsProperty(String, String) (N2701, MapLocales.java:68-71):
+#     private boolean containsProperty(String locale, String key){
+#         if(!containsKey(locale)) return false;
+#         return get(locale).containsKey(key);
+#     }
+# The private two-arg helper, body as written.
+# TRAP (no fallback): NO English fallback here;
+# that lives in the one-arg form. A missing locale
+# is false, never an error.
+static func source_map_locales_contains_property_locale_state(locales: Dictionary, locale: String, key: String) -> Dictionary:
+	if not locales.has(locale):
+		return {"contains": false}
+	return {"contains": locales[locale].has(key)}
 
 # MapLocales.getFormatted(String, Object...) (N2656, MapLocales.java:73-93):
 #     public String getFormatted(String key, Object... args){

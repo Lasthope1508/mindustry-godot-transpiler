@@ -4779,6 +4779,314 @@
       "rule": "Source-backed Planet.hasGrid() state from Planet.java.; Source-backed Planet.isLandable() state from Planet.java.; Source-backed Planet.visible() state from Planet.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_planet_preset_state; SourceContentRegistryRuntimeState.source_status_effect_init_runnable_state; SourceContentRegistryRuntimeState.source_item_seq_iterator_state; SourceContentRegistryRuntimeState.source_map_locales_contains_property_locale_state; SourceTechTreeState.source_tech_tree_node_root_state; SourceTechTreeState.source_tech_tree_node_children_state; SourceTechTreeState.source_tech_tree_node_requirements_state; SourceTechTreeState.source_tech_tree_node_objectives_state; SourceTechTreeState.source_tech_tree_node_state; SourceTechTreeState.source_tech_tree_node_produce_objectives_state; SourceTechTreeState.source_tech_tree_node_produce_state; SourceContentRegistryRuntimeState.source_planet_apply_rules_state; SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_planet_preset_state; SourceContentRegistryRuntimeState.source_status_effect_init_runnable_state; SourceContentRegistryRuntimeState.source_item_seq_iterator_state; SourceContentRegistryRuntimeState.source_map_locales_contains_property_locale_state; SourceTechTreeState.source_tech_tree_node_root_state; SourceTechTreeState.source_tech_tree_node_children_state; SourceTechTreeState.source_tech_tree_node_requirements_state; SourceTechTreeState.source_tech_tree_node_objectives_state; SourceTechTreeState.source_tech_tree_node_state; SourceTechTreeState.source_tech_tree_node_produce_objectives_state; SourceTechTreeState.source_tech_tree_node_produce_state; SourceContentRegistryRuntimeState.source_planet_apply_rules_state; SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state",
+      "status": "active",
+      "source_slice": "N2701",
+      "java_source": "core/src/mindustry/type/Planet.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/type/ItemSeq.java; core/src/mindustry/type/MapLocales.java; core/src/mindustry/content/TechTree.java; core/src/mindustry/content/TechTree.java; core/src/mindustry/content/TechTree.java; core/src/mindustry/content/TechTree.java; core/src/mindustry/content/TechTree.java; core/src/mindustry/content/TechTree.java; core/src/mindustry/content/TechTree.java; core/src/mindustry/type/Planet.java; core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.preset(int, SectorPreset); StatusEffect.init(Runnable); ItemSeq.iterator(); MapLocales.containsProperty(String, String); TechTree.nodeRoot(String, UnlockableContent, Runnable); TechTree.node(UnlockableContent, Runnable); TechTree.node(UnlockableContent, ItemStack[], Runnable); TechTree.node(UnlockableContent, Seq<Objective>, Runnable); TechTree.node(UnlockableContent); TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable); TechTree.nodeProduce(UnlockableContent, Runnable); Planet.applyRules(Rules); Planet.getSector(Ray)",
+      "params": [
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_planet_preset_input.sectors"
+        },
+        {
+          "name": "index",
+          "type": "int",
+          "schema": "source_planet_preset_input.index"
+        },
+        {
+          "name": "preset",
+          "type": "Variant",
+          "schema": "source_planet_preset_input.preset"
+        },
+        {
+          "name": "run",
+          "type": "Variant",
+          "schema": "source_status_effect_init_runnable_input.run"
+        },
+        {
+          "name": "previous_initblock",
+          "type": "Variant",
+          "schema": "source_status_effect_init_runnable_input.previous_initblock"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_iterator_input.values"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_iterator_input.item_names"
+        },
+        {
+          "name": "locales",
+          "type": "Dictionary",
+          "schema": "source_map_locales_contains_property_locale_input.locales"
+        },
+        {
+          "name": "locale",
+          "type": "String",
+          "schema": "source_map_locales_contains_property_locale_input.locale"
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "schema": "source_map_locales_contains_property_locale_input.key"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_tech_tree_node_root_input.name"
+        },
+        {
+          "name": "content",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_root_input.content"
+        },
+        {
+          "name": "children",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_root_input.children"
+        },
+        {
+          "name": "research_requirements",
+          "type": "Array",
+          "schema": "source_tech_tree_node_root_input.research_requirements"
+        },
+        {
+          "name": "content",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_children_input.content"
+        },
+        {
+          "name": "children",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_children_input.children"
+        },
+        {
+          "name": "research_requirements",
+          "type": "Array",
+          "schema": "source_tech_tree_node_children_input.research_requirements"
+        },
+        {
+          "name": "content",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_requirements_input.content"
+        },
+        {
+          "name": "requirements",
+          "type": "Array",
+          "schema": "source_tech_tree_node_requirements_input.requirements"
+        },
+        {
+          "name": "children",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_requirements_input.children"
+        },
+        {
+          "name": "content",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_objectives_input.content"
+        },
+        {
+          "name": "objectives",
+          "type": "Array",
+          "schema": "source_tech_tree_node_objectives_input.objectives"
+        },
+        {
+          "name": "children",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_objectives_input.children"
+        },
+        {
+          "name": "research_requirements",
+          "type": "Array",
+          "schema": "source_tech_tree_node_objectives_input.research_requirements"
+        },
+        {
+          "name": "content",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_input.content"
+        },
+        {
+          "name": "research_requirements",
+          "type": "Array",
+          "schema": "source_tech_tree_node_input.research_requirements"
+        },
+        {
+          "name": "content",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_produce_objectives_input.content"
+        },
+        {
+          "name": "objectives",
+          "type": "Array",
+          "schema": "source_tech_tree_node_produce_objectives_input.objectives"
+        },
+        {
+          "name": "children",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_produce_objectives_input.children"
+        },
+        {
+          "name": "research_requirements",
+          "type": "Array",
+          "schema": "source_tech_tree_node_produce_objectives_input.research_requirements"
+        },
+        {
+          "name": "content",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_produce_input.content"
+        },
+        {
+          "name": "children",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_produce_input.children"
+        },
+        {
+          "name": "research_requirements",
+          "type": "Array",
+          "schema": "source_tech_tree_node_produce_input.research_requirements"
+        },
+        {
+          "name": "rules",
+          "type": "Variant",
+          "schema": "source_planet_apply_rules_input.rules"
+        },
+        {
+          "name": "rule_setter",
+          "type": "Variant",
+          "schema": "source_planet_apply_rules_input.rule_setter"
+        },
+        {
+          "name": "ray",
+          "type": "Variant",
+          "schema": "source_planet_get_sector_ray_input.ray"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_get_sector_ray_input.radius"
+        },
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_planet_get_sector_ray_input.sector"
+        }
+      ],
+      "return_keys": [
+        "sectors",
+        "index",
+        "preset",
+        "initblock",
+        "replaced",
+        "items",
+        "count",
+        "contains",
+        "name",
+        "content",
+        "require_unlock",
+        "requirements",
+        "children",
+        "children_run",
+        "content",
+        "requirements",
+        "objectives",
+        "children",
+        "children_run",
+        "content",
+        "requirements",
+        "objectives",
+        "children",
+        "children_run",
+        "content",
+        "requirements",
+        "objectives",
+        "children",
+        "children_run",
+        "content",
+        "requirements",
+        "objectives",
+        "children",
+        "children_run",
+        "content",
+        "requirements",
+        "objectives",
+        "children",
+        "children_run",
+        "content",
+        "requirements",
+        "objectives",
+        "children",
+        "children_run",
+        "rules",
+        "custom_game",
+        "rule_setter",
+        "sector",
+        "radius",
+        "ray"
+      ],
+      "tests": [
+        "test_c08_planet_preset_registration",
+        "test_all_c08_planet_preset_input_evidence_is_exact",
+        "test_planet_preset_state",
+        "test_reference_graph_and_actual_c08_planet_preset",
+        "test_c08_status_effect_init_runnable_registration",
+        "test_all_c08_status_effect_init_runnable_input_evidence_is_exact",
+        "test_status_effect_init_runnable_state",
+        "test_reference_graph_and_actual_c08_status_effect_init_runnable",
+        "test_c08_item_seq_iterator_registration",
+        "test_all_c08_item_seq_iterator_input_evidence_is_exact",
+        "test_item_seq_iterator_state",
+        "test_reference_graph_and_actual_c08_item_seq_iterator",
+        "test_c08_map_locales_contains_property_locale_registration",
+        "test_all_c08_map_locales_contains_property_locale_input_evidence_is_exact",
+        "test_map_locales_contains_property_locale_state",
+        "test_reference_graph_and_actual_c08_map_locales_contains_property_locale",
+        "test_c08_tech_tree_node_root_registration",
+        "test_all_c08_tech_tree_node_root_input_evidence_is_exact",
+        "test_tech_tree_node_root_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_root",
+        "test_c08_tech_tree_node_children_registration",
+        "test_all_c08_tech_tree_node_children_input_evidence_is_exact",
+        "test_tech_tree_node_children_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_children",
+        "test_c08_tech_tree_node_requirements_registration",
+        "test_all_c08_tech_tree_node_requirements_input_evidence_is_exact",
+        "test_tech_tree_node_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_requirements",
+        "test_c08_tech_tree_node_objectives_registration",
+        "test_all_c08_tech_tree_node_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_objectives",
+        "test_c08_tech_tree_node_registration",
+        "test_all_c08_tech_tree_node_input_evidence_is_exact",
+        "test_tech_tree_node_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node",
+        "test_c08_tech_tree_node_produce_objectives_registration",
+        "test_all_c08_tech_tree_node_produce_objectives_input_evidence_is_exact",
+        "test_tech_tree_node_produce_objectives_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce_objectives",
+        "test_c08_tech_tree_node_produce_registration",
+        "test_all_c08_tech_tree_node_produce_input_evidence_is_exact",
+        "test_tech_tree_node_produce_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_produce",
+        "test_c08_planet_apply_rules_registration",
+        "test_all_c08_planet_apply_rules_input_evidence_is_exact",
+        "test_planet_apply_rules_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules",
+        "test_c08_planet_get_sector_ray_registration",
+        "test_all_c08_planet_get_sector_ray_input_evidence_is_exact",
+        "test_planet_get_sector_ray_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray"
+      ],
+      "runtime_proof": "/root/C08PlanetPresetProof; /root/C08StatusEffectInitRunnableProof; /root/C08ItemSeqIteratorProof; /root/C08MapLocalesContainsPropertyLocaleProof; /root/C08TechTreeNodeRootProof; /root/C08TechTreeNodeChildrenProof; /root/C08TechTreeNodeRequirementsProof; /root/C08TechTreeNodeObjectivesProof; /root/C08TechTreeNodeProof; /root/C08TechTreeNodeProduceObjectivesProof; /root/C08TechTreeNodeProduceProof; /root/C08PlanetApplyRulesProof; /root/C08PlanetGetSectorRayProof",
+      "rule": "Source-backed Planet.preset(int, SectorPreset); StatusEffect.init(Runnable); ItemSeq.iterator(); MapLocales.containsProperty(String, String); TechTree.nodeRoot(String, UnlockableContent, Runnable); TechTree.node(UnlockableContent, Runnable); TechTree.node(UnlockableContent, ItemStack[], Runnable); TechTree.node(UnlockableContent, Seq<Objective>, Runnable); TechTree.node(UnlockableContent); TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable); TechTree.nodeProduce(UnlockableContent, Runnable); Planet.applyRules(Rules); Planet.getSector(Ray) state.",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_planet_update_total_radius_state; SourceContentRegistryRuntimeState.source_planet_get_orbit_angle_state; SourceContentRegistryRuntimeState.source_planet_get_transform_state; SourceContentRegistryRuntimeState.source_planet_look_at_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_planet_update_total_radius_state; SourceContentRegistryRuntimeState.source_planet_get_orbit_angle_state; SourceContentRegistryRuntimeState.source_planet_get_transform_state; SourceContentRegistryRuntimeState.source_planet_look_at_state",
       "status": "active",

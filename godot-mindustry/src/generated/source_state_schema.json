@@ -311403,6 +311403,1120 @@
       },
       "runtime_proof": "/root/C08RendererGetLandTimeInProof",
       "rule": "Source-backed Renderer.getLandTimeIn() state from Renderer.java."
+    },
+    "source_planet_preset_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_preset_state",
+      "source_slice": "N2701",
+      "keys": {
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void preset(int index, SectorPreset preset){",
+          "rule": "The sector descriptor array.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_preset_state"
+          ]
+        },
+        "index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void preset(int index, SectorPreset preset){",
+          "rule": "The sector index argument.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_preset_state"
+          ]
+        },
+        "preset": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        sectors.get(index).preset = preset;",
+          "rule": "The SectorPreset descriptor to assign, or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_preset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetPresetProof",
+      "rule": "Source-backed Planet.preset(int, SectorPreset) state."
+    },
+    "source_planet_preset_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_preset_state",
+      "source_slice": "N2701",
+      "keys": {
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        sectors.get(index).preset = preset;",
+          "rule": "The sector array with the preset assigned at index.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_preset_state"
+          ]
+        },
+        "index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        sectors.get(index).preset = preset;",
+          "rule": "The assigned index.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_preset_state"
+          ]
+        },
+        "preset": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        sectors.get(index).preset = preset;",
+          "rule": "The assigned preset descriptor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_preset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetPresetProof",
+      "rule": "Source-backed Planet.preset(int, SectorPreset) state."
+    },
+    "source_status_effect_init_runnable_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_init_runnable_state",
+      "source_slice": "N2701",
+      "keys": {
+        "run": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "    public void init(Runnable run){",
+          "rule": "The Runnable token to store as initblock.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_init_runnable_state"
+          ]
+        },
+        "previous_initblock": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        this.initblock = run;",
+          "rule": "The initblock token being replaced, or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_init_runnable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectInitRunnableProof",
+      "rule": "Source-backed StatusEffect.init(Runnable) state."
+    },
+    "source_status_effect_init_runnable_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_init_runnable_state",
+      "source_slice": "N2701",
+      "keys": {
+        "initblock": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        this.initblock = run;",
+          "rule": "The stored initblock token.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_init_runnable_state"
+          ]
+        },
+        "replaced": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        this.initblock = run;",
+          "rule": "Whether a previous initblock was overwritten.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_init_runnable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectInitRunnableProof",
+      "rule": "Source-backed StatusEffect.init(Runnable) state."
+    },
+    "source_item_seq_iterator_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_iterator_state",
+      "source_slice": "N2701",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public Iterator<ItemStack> iterator(){",
+          "rule": "The per-item amount array.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_iterator_state"
+          ]
+        },
+        "item_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        return toSeq().iterator();",
+          "rule": "The precomputed item name per index.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_iterator_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqIteratorProof",
+      "rule": "Source-backed ItemSeq.iterator() state."
+    },
+    "source_item_seq_iterator_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_iterator_state",
+      "source_slice": "N2701",
+      "keys": {
+        "items": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        return toSeq().iterator();",
+          "rule": "The nonzero ItemStack descriptors the iterator walks, in id order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_iterator_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        return toSeq().iterator();",
+          "rule": "How many stacks the iterator yields.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_iterator_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqIteratorProof",
+      "rule": "Source-backed ItemSeq.iterator() state."
+    },
+    "source_map_locales_contains_property_locale_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_contains_property_locale_state",
+      "source_slice": "N2701",
+      "keys": {
+        "locales": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "    private boolean containsProperty(String locale, String key){",
+          "rule": "The locale -> property map frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_contains_property_locale_state"
+          ]
+        },
+        "locale": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "    private boolean containsProperty(String locale, String key){",
+          "rule": "The locale argument.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_contains_property_locale_state"
+          ]
+        },
+        "key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return get(locale).containsKey(key);",
+          "rule": "The property key argument.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_contains_property_locale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesContainsPropertyLocaleProof",
+      "rule": "Source-backed MapLocales.containsProperty(String, String) state."
+    },
+    "source_map_locales_contains_property_locale_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_contains_property_locale_state",
+      "source_slice": "N2701",
+      "keys": {
+        "contains": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        return get(locale).containsKey(key);",
+          "rule": "Whether the locale map holds the key.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_contains_property_locale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesContainsPropertyLocaleProof",
+      "rule": "Source-backed MapLocales.containsProperty(String, String) state."
+    },
+    "source_tech_tree_node_root_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_root_state",
+      "source_slice": "N2701",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode nodeRoot(String name, UnlockableContent content, Runnable children){",
+          "rule": "The root name argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_state"
+          ]
+        },
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode nodeRoot(String name, UnlockableContent content, Runnable children){",
+          "rule": "The content descriptor argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeRoot(name, content, false, children);",
+          "rule": "The children Runnable token, forwarded uninvoked here.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_state"
+          ]
+        },
+        "research_requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeRoot(name, content, false, children);",
+          "rule": "The precomputed researchRequirements of the content (twin callee N1311/12, body not quoted).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeRootProof",
+      "rule": "Source-backed TechTree.nodeRoot(String, UnlockableContent, Runnable) state."
+    },
+    "source_tech_tree_node_root_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_root_state",
+      "source_slice": "N2701",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeRoot(name, content, false, children);",
+          "rule": "The root name forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_state"
+          ]
+        },
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeRoot(name, content, false, children);",
+          "rule": "The content descriptor forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_state"
+          ]
+        },
+        "require_unlock": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeRoot(name, content, false, children);",
+          "rule": "Always false in the three-arg form.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_state"
+          ]
+        },
+        "requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeRoot(name, content, false, children);",
+          "rule": "The precomputed research requirements.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeRoot(name, content, false, children);",
+          "rule": "The children token forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_state"
+          ]
+        },
+        "children_run": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeRoot(name, content, false, children);",
+          "rule": "The core node builder runs children; pinned true.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeRootProof",
+      "rule": "Source-backed TechTree.nodeRoot(String, UnlockableContent, Runnable) state."
+    },
+    "source_tech_tree_node_children_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_children_state",
+      "source_slice": "N2701",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode node(UnlockableContent content, Runnable children){",
+          "rule": "The content descriptor argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_children_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), children);",
+          "rule": "The children Runnable token.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_children_state"
+          ]
+        },
+        "research_requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), children);",
+          "rule": "The precomputed researchRequirements (twin callee N1311/12, body not quoted).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_children_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeChildrenProof",
+      "rule": "Source-backed TechTree.node(UnlockableContent, Runnable) state."
+    },
+    "source_tech_tree_node_children_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_children_state",
+      "source_slice": "N2701",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), children);",
+          "rule": "The content descriptor forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_children_state"
+          ]
+        },
+        "requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), children);",
+          "rule": "The precomputed research requirements.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_children_state"
+          ]
+        },
+        "objectives": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), children);",
+          "rule": "Null: the requirements overload passes null objectives downstream.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_children_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), children);",
+          "rule": "The children token forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_children_state"
+          ]
+        },
+        "children_run": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), children);",
+          "rule": "The core node builder runs children; pinned true.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_children_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeChildrenProof",
+      "rule": "Source-backed TechTree.node(UnlockableContent, Runnable) state."
+    },
+    "source_tech_tree_node_requirements_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_requirements_state",
+      "source_slice": "N2701",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode node(UnlockableContent content, ItemStack[] requirements, Runnable children){",
+          "rule": "The content descriptor argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_requirements_state"
+          ]
+        },
+        "requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, requirements, null, children);",
+          "rule": "The explicit ItemStack requirements argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_requirements_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, requirements, null, children);",
+          "rule": "The children Runnable token.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeRequirementsProof",
+      "rule": "Source-backed TechTree.node(UnlockableContent, ItemStack[], Runnable) state."
+    },
+    "source_tech_tree_node_requirements_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_requirements_state",
+      "source_slice": "N2701",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, requirements, null, children);",
+          "rule": "The content descriptor forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_requirements_state"
+          ]
+        },
+        "requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, requirements, null, children);",
+          "rule": "The explicit requirements forwarded verbatim.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_requirements_state"
+          ]
+        },
+        "objectives": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, requirements, null, children);",
+          "rule": "Always null in this overload.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_requirements_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, requirements, null, children);",
+          "rule": "The children token forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_requirements_state"
+          ]
+        },
+        "children_run": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, requirements, null, children);",
+          "rule": "The core node builder runs children; pinned true.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeRequirementsProof",
+      "rule": "Source-backed TechTree.node(UnlockableContent, ItemStack[], Runnable) state."
+    },
+    "source_tech_tree_node_objectives_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_objectives_state",
+      "source_slice": "N2701",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode node(UnlockableContent content, Seq<Objective> objectives, Runnable children){",
+          "rule": "The content descriptor argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_objectives_state"
+          ]
+        },
+        "objectives": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+          "rule": "The objectives argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_objectives_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+          "rule": "The children Runnable token.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_objectives_state"
+          ]
+        },
+        "research_requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+          "rule": "The precomputed researchRequirements (twin callee N1311/12, body not quoted).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_objectives_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeObjectivesProof",
+      "rule": "Source-backed TechTree.node(UnlockableContent, Seq<Objective>, Runnable) state."
+    },
+    "source_tech_tree_node_objectives_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_objectives_state",
+      "source_slice": "N2701",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+          "rule": "The content descriptor forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_objectives_state"
+          ]
+        },
+        "requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+          "rule": "The precomputed research requirements.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_objectives_state"
+          ]
+        },
+        "objectives": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+          "rule": "The objectives forwarded verbatim.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_objectives_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+          "rule": "The children token forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_objectives_state"
+          ]
+        },
+        "children_run": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives, children);",
+          "rule": "The core node builder runs children; pinned true.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_objectives_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeObjectivesProof",
+      "rule": "Source-backed TechTree.node(UnlockableContent, Seq<Objective>, Runnable) state."
+    },
+    "source_tech_tree_node_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_state",
+      "source_slice": "N2701",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode node(UnlockableContent block){",
+          "rule": "The content descriptor argument (Java names it block).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_state"
+          ]
+        },
+        "research_requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(block, () -> {});",
+          "rule": "The precomputed researchRequirements the downstream overload resolves (twin callee N1311/12, body not quoted).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeProof",
+      "rule": "Source-backed TechTree.node(UnlockableContent) state."
+    },
+    "source_tech_tree_node_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_state",
+      "source_slice": "N2701",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(block, () -> {});",
+          "rule": "The content descriptor forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_state"
+          ]
+        },
+        "requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(block, () -> {});",
+          "rule": "The precomputed research requirements.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_state"
+          ]
+        },
+        "objectives": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(block, () -> {});",
+          "rule": "Null downstream, as in the children overload.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_state"
+          ]
+        },
+        "children": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(block, () -> {});",
+          "rule": "The empty runnable descriptor.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_state"
+          ]
+        },
+        "children_run": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(block, () -> {});",
+          "rule": "The empty runnable runs in the core builder; pinned true.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeProof",
+      "rule": "Source-backed TechTree.node(UnlockableContent) state."
+    },
+    "source_tech_tree_node_produce_objectives_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_produce_objectives_state",
+      "source_slice": "N2701",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode nodeProduce(UnlockableContent content, Seq<Objective> objectives, Runnable children){",
+          "rule": "The content descriptor argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_objectives_state"
+          ]
+        },
+        "objectives": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+          "rule": "The objectives argument the Produce objective is appended to.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_objectives_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+          "rule": "The children Runnable token.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_objectives_state"
+          ]
+        },
+        "research_requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+          "rule": "The precomputed researchRequirements (twin callee N1311/12, body not quoted).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_objectives_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeProduceObjectivesProof",
+      "rule": "Source-backed TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable) state."
+    },
+    "source_tech_tree_node_produce_objectives_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_produce_objectives_state",
+      "source_slice": "N2701",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+          "rule": "The content descriptor forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_objectives_state"
+          ]
+        },
+        "requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+          "rule": "The precomputed research requirements.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_objectives_state"
+          ]
+        },
+        "objectives": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+          "rule": "The objectives with Produce(content) appended last.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_objectives_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+          "rule": "The children token forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_objectives_state"
+          ]
+        },
+        "children_run": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return node(content, content.researchRequirements(), objectives.add(new Produce(content)), children);",
+          "rule": "The core node builder runs children; pinned true.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_objectives_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeProduceObjectivesProof",
+      "rule": "Source-backed TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable) state."
+    },
+    "source_tech_tree_node_produce_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_produce_state",
+      "source_slice": "N2701",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode nodeProduce(UnlockableContent content, Runnable children){",
+          "rule": "The content descriptor argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+          "rule": "The children Runnable token.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_state"
+          ]
+        },
+        "research_requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+          "rule": "The precomputed researchRequirements the downstream overload resolves (twin callee N1311/12, body not quoted).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeProduceProof",
+      "rule": "Source-backed TechTree.nodeProduce(UnlockableContent, Runnable) state."
+    },
+    "source_tech_tree_node_produce_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_produce_state",
+      "source_slice": "N2701",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+          "rule": "The content descriptor forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_state"
+          ]
+        },
+        "requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+          "rule": "The precomputed research requirements.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_state"
+          ]
+        },
+        "objectives": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+          "rule": "The fresh empty objectives Seq this overload creates.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+          "rule": "The children token forwarded.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_state"
+          ]
+        },
+        "children_run": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        return nodeProduce(content, new Seq<>(), children);",
+          "rule": "The core node builder runs children; pinned true.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_produce_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeProduceProof",
+      "rule": "Source-backed TechTree.nodeProduce(UnlockableContent, Runnable) state."
+    },
+    "source_planet_apply_rules_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_state",
+      "source_slice": "N2701",
+      "keys": {
+        "rules": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void applyRules(Rules rules){",
+          "rule": "The Rules descriptor argument.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_state"
+          ]
+        },
+        "rule_setter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        applyRules(rules, false);",
+          "rule": "The ruleSetter descriptor the two-arg callee applies, carried precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetApplyRulesProof",
+      "rule": "Source-backed Planet.applyRules(Rules) state."
+    },
+    "source_planet_apply_rules_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_state",
+      "source_slice": "N2701",
+      "keys": {
+        "rules": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        applyRules(rules, false);",
+          "rule": "The Rules descriptor forwarded to the two-arg form.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_state"
+          ]
+        },
+        "custom_game": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        applyRules(rules, false);",
+          "rule": "Always false: the one-arg form is the campaign path.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_state"
+          ]
+        },
+        "rule_setter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        applyRules(rules, false);",
+          "rule": "The ruleSetter descriptor echoed for the callee.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetApplyRulesProof",
+      "rule": "Source-backed Planet.applyRules(Rules) state."
+    },
+    "source_planet_get_sector_ray_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state",
+      "source_slice": "N2701",
+      "keys": {
+        "ray": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public @Nullable Sector getSector(Ray ray){",
+          "rule": "The Ray descriptor argument.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return getSector(ray, radius);",
+          "rule": "The planet radius field, precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return getSector(ray, radius);",
+          "rule": "The precomputed two-arg lookup result, or null on a miss.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetSectorRayProof",
+      "rule": "Source-backed Planet.getSector(Ray) state."
+    },
+    "source_planet_get_sector_ray_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state",
+      "source_slice": "N2701",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return getSector(ray, radius);",
+          "rule": "The sector the ray hits, or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return getSector(ray, radius);",
+          "rule": "The radius forwarded to the two-arg form.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state"
+          ]
+        },
+        "ray": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public @Nullable Sector getSector(Ray ray){",
+          "rule": "The Ray descriptor echoed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetSectorRayProof",
+      "rule": "Source-backed Planet.getSector(Ray) state."
     }
   },
   "version": 1
