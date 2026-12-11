@@ -112749,6 +112749,252 @@
       ],
       "runtime_proof": "/root/C08NetServerAddLogicDataHandlerProof",
       "rule": "Source-backed NetServer.addLogicDataHandler(String, Cons2<Player, Object>) state from NetServer.java."
+    },
+    "SourceGameState.source_fog_control_get_discovered_state": {
+      "status": "active",
+      "source_slice": "N2692",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.getDiscovered(Team)",
+      "params": [
+        {
+          "name": "fog",
+          "type": "Dictionary",
+          "schema": "source_fog_control_get_discovered_input.fog"
+        },
+        {
+          "name": "fog_present",
+          "type": "bool",
+          "schema": "source_fog_control_get_discovered_input.fog_present"
+        },
+        {
+          "name": "team_id",
+          "type": "int",
+          "schema": "source_fog_control_get_discovered_input.team_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "static_data"
+      ],
+      "tests": [
+        "test_c08_fog_control_get_discovered_registration",
+        "test_all_c08_fog_control_get_discovered_input_evidence_is_exact",
+        "test_fog_control_get_discovered_state",
+        "test_reference_graph_and_actual_c08_fog_control_get_discovered"
+      ],
+      "runtime_proof": "/root/C08FogControlGetDiscoveredProof",
+      "rule": "Source-backed FogControl.getDiscovered(Team) state from FogControl.java."
+    },
+    "SourceGameState.source_fog_control_is_discovered_state": {
+      "status": "active",
+      "source_slice": "N2692",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.isDiscovered(Team, int, int)",
+      "params": [
+        {
+          "name": "fog",
+          "type": "Dictionary",
+          "schema": "source_fog_control_is_discovered_input.fog"
+        },
+        {
+          "name": "fog_present",
+          "type": "bool",
+          "schema": "source_fog_control_is_discovered_input.fog_present"
+        },
+        {
+          "name": "team_id",
+          "type": "int",
+          "schema": "source_fog_control_is_discovered_input.team_id"
+        },
+        {
+          "name": "team_present",
+          "type": "bool",
+          "schema": "source_fog_control_is_discovered_input.team_present"
+        },
+        {
+          "name": "team_is_ai",
+          "type": "bool",
+          "schema": "source_fog_control_is_discovered_input.team_is_ai"
+        },
+        {
+          "name": "rules_fog",
+          "type": "bool",
+          "schema": "source_fog_control_is_discovered_input.rules_fog"
+        },
+        {
+          "name": "rules_static_fog",
+          "type": "bool",
+          "schema": "source_fog_control_is_discovered_input.rules_static_fog"
+        },
+        {
+          "name": "ww",
+          "type": "int",
+          "schema": "source_fog_control_is_discovered_input.ww"
+        },
+        {
+          "name": "wh",
+          "type": "int",
+          "schema": "source_fog_control_is_discovered_input.wh"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_fog_control_is_discovered_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_fog_control_is_discovered_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "discovered"
+      ],
+      "tests": [
+        "test_c08_fog_control_is_discovered_registration",
+        "test_all_c08_fog_control_is_discovered_input_evidence_is_exact",
+        "test_fog_control_is_discovered_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_discovered"
+      ],
+      "runtime_proof": "/root/C08FogControlIsDiscoveredProof",
+      "rule": "Source-backed FogControl.isDiscovered(Team, int, int) state from FogControl.java."
+    },
+    "SourceGameState.source_fog_control_is_visible_tile_state": {
+      "status": "active",
+      "source_slice": "N2692",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.isVisibleTile(Team, int, int)",
+      "params": [
+        {
+          "name": "fog",
+          "type": "Dictionary",
+          "schema": "source_fog_control_is_visible_tile_input.fog"
+        },
+        {
+          "name": "fog_present",
+          "type": "bool",
+          "schema": "source_fog_control_is_visible_tile_input.fog_present"
+        },
+        {
+          "name": "team_id",
+          "type": "int",
+          "schema": "source_fog_control_is_visible_tile_input.team_id"
+        },
+        {
+          "name": "team_present",
+          "type": "bool",
+          "schema": "source_fog_control_is_visible_tile_input.team_present"
+        },
+        {
+          "name": "team_is_ai",
+          "type": "bool",
+          "schema": "source_fog_control_is_visible_tile_input.team_is_ai"
+        },
+        {
+          "name": "rules_fog",
+          "type": "bool",
+          "schema": "source_fog_control_is_visible_tile_input.rules_fog"
+        },
+        {
+          "name": "ww",
+          "type": "int",
+          "schema": "source_fog_control_is_visible_tile_input.ww"
+        },
+        {
+          "name": "wh",
+          "type": "int",
+          "schema": "source_fog_control_is_visible_tile_input.wh"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_fog_control_is_visible_tile_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_fog_control_is_visible_tile_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visible"
+      ],
+      "tests": [
+        "test_c08_fog_control_is_visible_tile_registration",
+        "test_all_c08_fog_control_is_visible_tile_input_evidence_is_exact",
+        "test_fog_control_is_visible_tile_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_visible_tile"
+      ],
+      "runtime_proof": "/root/C08FogControlIsVisibleTileProof",
+      "rule": "Source-backed FogControl.isVisibleTile(Team, int, int) state from FogControl.java."
+    },
+    "SourceGameState.source_fog_control_should_write_state": {
+      "status": "active",
+      "source_slice": "N2692",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.shouldWrite()",
+      "params": [
+        {
+          "name": "rules_fog",
+          "type": "bool",
+          "schema": "source_fog_control_should_write_input.rules_fog"
+        },
+        {
+          "name": "rules_static_fog",
+          "type": "bool",
+          "schema": "source_fog_control_should_write_input.rules_static_fog"
+        },
+        {
+          "name": "fog_present",
+          "type": "bool",
+          "schema": "source_fog_control_should_write_input.fog_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "should_write"
+      ],
+      "tests": [
+        "test_c08_fog_control_should_write_registration",
+        "test_all_c08_fog_control_should_write_input_evidence_is_exact",
+        "test_fog_control_should_write_state",
+        "test_reference_graph_and_actual_c08_fog_control_should_write"
+      ],
+      "runtime_proof": "/root/C08FogControlShouldWriteProof",
+      "rule": "Source-backed FogControl.shouldWrite() state from FogControl.java."
+    },
+    "SourceGameState.source_fog_control_reset_fog_state": {
+      "status": "active",
+      "source_slice": "N2692",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.resetFog()",
+      "params": [
+        {
+          "name": "fog",
+          "type": "Dictionary",
+          "schema": "source_fog_control_reset_fog_input.fog"
+        },
+        {
+          "name": "fog_present",
+          "type": "bool",
+          "schema": "source_fog_control_reset_fog_input.fog_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "fog",
+        "fog_present"
+      ],
+      "tests": [
+        "test_c08_fog_control_reset_fog_registration",
+        "test_all_c08_fog_control_reset_fog_input_evidence_is_exact",
+        "test_fog_control_reset_fog_state",
+        "test_reference_graph_and_actual_c08_fog_control_reset_fog"
+      ],
+      "runtime_proof": "/root/C08FogControlResetFogProof",
+      "rule": "Source-backed FogControl.resetFog() state from FogControl.java."
     }
   },
   "policy": {

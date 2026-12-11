@@ -91,3 +91,54 @@ static func source_gamemode_to_string_state(mode_name: String, display_name: Str
 # Frame: LongSeq maps to Array of int; the frame hands a snapshot Array.
 static func source_attack_indicators_list_state(indicators: Array) -> Dictionary:
 	return {"indicators": indicators}
+
+
+# FogControl.getDiscovered(Team) (FogControl.java:100-102):
+# Frame: fog Dictionary team_id -> {static_data, read} bool Arrays (arc Bits),
+# fog_present bool models fog == null. Returns the stored static_data itself.
+static func source_fog_control_get_discovered_state(fog: Dictionary, fog_present: bool, team_id: int) -> Dictionary:
+	if not fog_present or not fog.has(team_id):
+		return {"static_data": null}
+	return {"static_data": fog[team_id].get("static_data")}
+
+
+# FogControl.isDiscovered(Team, int, int) (FogControl.java:104-111):
+# Frame: rules_fog/rules_static_fog bools, team_present models team == null,
+# team_is_ai is the precomputed team.isAI() result, ww/wh world size.
+# Delegates to the same-slice getDiscovered above, as Java does.
+static func source_fog_control_is_discovered_state(fog: Dictionary, fog_present: bool, team_id: int, team_present: bool, team_is_ai: bool, rules_fog: bool, rules_static_fog: bool, ww: int, wh: int, x: int, y: int) -> Dictionary:
+	if not rules_static_fog or not rules_fog or not team_present or team_is_ai:
+		return {"discovered": true}
+	var data: Variant = source_fog_control_get_discovered_state(fog, fog_present, team_id).get("static_data")
+	if data == null:
+		return {"discovered": false}
+	if x < 0 or y < 0 or x >= ww or y >= wh:
+		return {"discovered": false}
+	var index: int = x + y * ww
+	return {"discovered": index >= 0 and index < data.size() and data[index] == true}
+
+
+# FogControl.isVisibleTile(Team, int, int) (FogControl.java:117-123):
+# Frame: rules_fog bool only (staticFog not consulted), team_present models
+# team == null, team_is_ai precomputed, ww/wh world size. Coordinates are
+# clamped arc Mathf.clamp style: max(min(v, max), min).
+static func source_fog_control_is_visible_tile_state(fog: Dictionary, fog_present: bool, team_id: int, team_present: bool, team_is_ai: bool, rules_fog: bool, ww: int, wh: int, x: int, y: int) -> Dictionary:
+	if not rules_fog or not team_present or team_is_ai:
+		return {"visible": true}
+	if not fog_present or not fog.has(team_id):
+		return {"visible": false}
+	var read: Array = fog[team_id].get("read", [])
+	var index: int = maxi(mini(x, ww - 1), 0) + maxi(mini(y, wh - 1), 0) * ww
+	return {"visible": index >= 0 and index < read.size() and read[index] == true}
+
+
+# FogControl.resetFog() (FogControl.java:125-127):
+# Frame: fog Dictionary plus fog_present bool; Java assigns fog = null only.
+static func source_fog_control_reset_fog_state(fog: Dictionary, fog_present: bool) -> Dictionary:
+	return {"fog": null, "fog_present": false}
+
+
+# FogControl.shouldWrite() (FogControl.java:509-512):
+# Frame: rules_fog/rules_static_fog bools, fog_present models fog != null.
+static func source_fog_control_should_write_state(rules_fog: bool, rules_static_fog: bool, fog_present: bool) -> Dictionary:
+	return {"should_write": rules_fog and rules_static_fog and fog_present}

@@ -306365,6 +306365,446 @@
       },
       "runtime_proof": "/root/C08NetServerAddLogicDataHandlerProof",
       "rule": "Source-backed NetServer.addLogicDataHandler(String, Cons2<Player, Object>) state from NetServer.java."
+    },
+    "source_fog_control_get_discovered_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_get_discovered_state",
+      "source_slice": "N2692",
+      "keys": {
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return fog == null || fog[team.id] == null ? null : fog[team.id].staticData;",
+          "rule": "FogData array indexed by team as a Dictionary frame team_id -> {static_data, read}; Bits modelled as Array of bool.",
+          "used_by": [
+            "SourceGameState.source_fog_control_get_discovered_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return fog == null || fog[team.id] == null ? null : fog[team.id].staticData;",
+          "rule": "False models fog == null (FogControl.java:101).",
+          "used_by": [
+            "SourceGameState.source_fog_control_get_discovered_state"
+          ]
+        },
+        "team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public @Nullable Bits getDiscovered(Team team){",
+          "rule": "Team.id index into the fog array.",
+          "used_by": [
+            "SourceGameState.source_fog_control_get_discovered_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlGetDiscoveredProof",
+      "rule": "Source-backed FogControl.getDiscovered(Team) state from FogControl.java."
+    },
+    "source_fog_control_get_discovered_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_get_discovered_state",
+      "source_slice": "N2692",
+      "keys": {
+        "static_data": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return fog == null || fog[team.id] == null ? null : fog[team.id].staticData;",
+          "rule": "The stored staticData Bits as Array of bool (identical object), or null when fog or the team entry is null.",
+          "used_by": [
+            "SourceGameState.source_fog_control_get_discovered_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlGetDiscoveredProof",
+      "rule": "Source-backed FogControl.getDiscovered(Team) state from FogControl.java."
+    },
+    "source_fog_control_is_discovered_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_is_discovered_state",
+      "source_slice": "N2692",
+      "keys": {
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        var data = getDiscovered(team);",
+          "rule": "FogData array indexed by team as a Dictionary frame team_id -> {static_data, read}.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_discovered_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        var data = getDiscovered(team);",
+          "rule": "False models fog == null, so getDiscovered returns null.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_discovered_state"
+          ]
+        },
+        "team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public boolean isDiscovered(Team team, int x, int y){",
+          "rule": "Team.id index into the fog array.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_discovered_state"
+          ]
+        },
+        "team_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(!state.rules.staticFog || !state.rules.fog || team == null || team.isAI()) return true;",
+          "rule": "False models team == null, which returns true.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_discovered_state"
+          ]
+        },
+        "team_is_ai": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(!state.rules.staticFog || !state.rules.fog || team == null || team.isAI()) return true;",
+          "rule": "Precomputed team.isAI() (twin-pending callee, entered as input bool); AI teams return true.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_discovered_state"
+          ]
+        },
+        "rules_fog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(!state.rules.staticFog || !state.rules.fog || team == null || team.isAI()) return true;",
+          "rule": "state.rules.fog; false returns true.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_discovered_state"
+          ]
+        },
+        "rules_static_fog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(!state.rules.staticFog || !state.rules.fog || team == null || team.isAI()) return true;",
+          "rule": "state.rules.staticFog; false returns true.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_discovered_state"
+          ]
+        },
+        "ww": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(x < 0 || y < 0 || x >= ww || y >= wh) return false;",
+          "rule": "World width in tiles.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_discovered_state"
+          ]
+        },
+        "wh": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(x < 0 || y < 0 || x >= ww || y >= wh) return false;",
+          "rule": "World height in tiles.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_discovered_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public boolean isDiscovered(Team team, int x, int y){",
+          "rule": "Tile x coordinate.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_discovered_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public boolean isDiscovered(Team team, int x, int y){",
+          "rule": "Tile y coordinate.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_discovered_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlIsDiscoveredProof",
+      "rule": "Source-backed FogControl.isDiscovered(Team, int, int) state from FogControl.java."
+    },
+    "source_fog_control_is_discovered_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_is_discovered_state",
+      "source_slice": "N2692",
+      "keys": {
+        "discovered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return data.get(x + y * ww);",
+          "rule": "True when fog rules are off, team is null/AI, or the static bit at x + y * ww is set; false when data is null or coordinates are out of bounds.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_discovered_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlIsDiscoveredProof",
+      "rule": "Source-backed FogControl.isDiscovered(Team, int, int) state from FogControl.java."
+    },
+    "source_fog_control_is_visible_tile_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_is_visible_tile_state",
+      "source_slice": "N2692",
+      "keys": {
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        var data = data(team);",
+          "rule": "FogData array indexed by team as a Dictionary frame team_id -> {static_data, read}.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_tile_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        var data = data(team);",
+          "rule": "False models fog == null, so data(team) returns null.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_tile_state"
+          ]
+        },
+        "team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public boolean isVisibleTile(Team team, int x, int y){",
+          "rule": "Team.id index into the fog array.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_tile_state"
+          ]
+        },
+        "team_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(!state.rules.fog|| team == null || team.isAI()) return true;",
+          "rule": "False models team == null, which returns true.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_tile_state"
+          ]
+        },
+        "team_is_ai": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(!state.rules.fog|| team == null || team.isAI()) return true;",
+          "rule": "Precomputed team.isAI() (twin-pending callee, entered as input bool); AI teams return true.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_tile_state"
+          ]
+        },
+        "rules_fog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(!state.rules.fog|| team == null || team.isAI()) return true;",
+          "rule": "state.rules.fog; false returns true. staticFog is not consulted by this method.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_tile_state"
+          ]
+        },
+        "ww": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return data.read.get(Mathf.clamp(x, 0, ww - 1) + Mathf.clamp(y, 0, wh - 1) * ww);",
+          "rule": "World width in tiles; clamp upper bound is ww - 1.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_tile_state"
+          ]
+        },
+        "wh": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return data.read.get(Mathf.clamp(x, 0, ww - 1) + Mathf.clamp(y, 0, wh - 1) * ww);",
+          "rule": "World height in tiles; clamp upper bound is wh - 1.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_tile_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public boolean isVisibleTile(Team team, int x, int y){",
+          "rule": "Tile x coordinate, clamped into the world.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_tile_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public boolean isVisibleTile(Team team, int x, int y){",
+          "rule": "Tile y coordinate, clamped into the world.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlIsVisibleTileProof",
+      "rule": "Source-backed FogControl.isVisibleTile(Team, int, int) state from FogControl.java."
+    },
+    "source_fog_control_is_visible_tile_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_is_visible_tile_state",
+      "source_slice": "N2692",
+      "keys": {
+        "visible": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return data.read.get(Mathf.clamp(x, 0, ww - 1) + Mathf.clamp(y, 0, wh - 1) * ww);",
+          "rule": "True when fog rule is off, team is null/AI, or the read bit at the clamped index is set; false when data is null.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlIsVisibleTileProof",
+      "rule": "Source-backed FogControl.isVisibleTile(Team, int, int) state from FogControl.java."
+    },
+    "source_fog_control_should_write_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_should_write_state",
+      "source_slice": "N2692",
+      "keys": {
+        "rules_fog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return state.rules.fog && state.rules.staticFog && fog != null;",
+          "rule": "state.rules.fog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_should_write_state"
+          ]
+        },
+        "rules_static_fog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return state.rules.fog && state.rules.staticFog && fog != null;",
+          "rule": "state.rules.staticFog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_should_write_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return state.rules.fog && state.rules.staticFog && fog != null;",
+          "rule": "Models fog != null.",
+          "used_by": [
+            "SourceGameState.source_fog_control_should_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlShouldWriteProof",
+      "rule": "Source-backed FogControl.shouldWrite() state from FogControl.java."
+    },
+    "source_fog_control_should_write_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_should_write_state",
+      "source_slice": "N2692",
+      "keys": {
+        "should_write": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return state.rules.fog && state.rules.staticFog && fog != null;",
+          "rule": "True only when fog and staticFog rules are on and fog data exists.",
+          "used_by": [
+            "SourceGameState.source_fog_control_should_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlShouldWriteProof",
+      "rule": "Source-backed FogControl.shouldWrite() state from FogControl.java."
+    },
+    "source_fog_control_reset_fog_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_reset_fog_state",
+      "source_slice": "N2692",
+      "keys": {
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        fog = null;",
+          "rule": "FogData array as a Dictionary frame team_id -> {static_data, read}; discarded by the reset.",
+          "used_by": [
+            "SourceGameState.source_fog_control_reset_fog_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        fog = null;",
+          "rule": "Models fog != null before the reset.",
+          "used_by": [
+            "SourceGameState.source_fog_control_reset_fog_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlResetFogProof",
+      "rule": "Source-backed FogControl.resetFog() state from FogControl.java."
+    },
+    "source_fog_control_reset_fog_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_reset_fog_state",
+      "source_slice": "N2692",
+      "keys": {
+        "fog": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        fog = null;",
+          "rule": "Null after the reset, mirroring fog = null.",
+          "used_by": [
+            "SourceGameState.source_fog_control_reset_fog_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        fog = null;",
+          "rule": "False after the reset.",
+          "used_by": [
+            "SourceGameState.source_fog_control_reset_fog_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlResetFogProof",
+      "rule": "Source-backed FogControl.resetFog() state from FogControl.java."
     }
   },
   "version": 1
