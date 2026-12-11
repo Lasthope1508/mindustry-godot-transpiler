@@ -241994,6 +241994,1110 @@
         "test_reference_graph_and_actual_c08_event_type_unit_damage_event_set"
       ],
       "runtime_proof": "/root/C08EventTypeUnitDamageEventSetProof"
+    },
+    "source_net_client_reset_timeout_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_reset_timeout_state",
+      "godot_symbol": "source_net_client_reset_timeout_input.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.resetTimeout()",
+      "java_expr": "    private float timeoutTime = 0f;",
+      "rule": "NetClient state Dictionary holding the timeout_time field.",
+      "tests": [
+        "test_c08_net_client_reset_timeout_registration",
+        "test_all_c08_net_client_reset_timeout_input_evidence_is_exact",
+        "test_net_client_reset_timeout_state",
+        "test_reference_graph_and_actual_c08_net_client_reset_timeout"
+      ],
+      "runtime_proof": "/root/C08NetClientResetTimeoutProof"
+    },
+    "source_net_client_reset_timeout_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_reset_timeout_state",
+      "godot_symbol": "source_net_client_reset_timeout_result.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.resetTimeout()",
+      "java_expr": "        timeoutTime = 0f;",
+      "rule": "Same state Dictionary, mutated in place.",
+      "tests": [
+        "test_c08_net_client_reset_timeout_registration",
+        "test_all_c08_net_client_reset_timeout_input_evidence_is_exact",
+        "test_net_client_reset_timeout_state",
+        "test_reference_graph_and_actual_c08_net_client_reset_timeout"
+      ],
+      "runtime_proof": "/root/C08NetClientResetTimeoutProof"
+    },
+    "source_net_client_reset_timeout_result.timeout_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_reset_timeout_state",
+      "godot_symbol": "source_net_client_reset_timeout_result.timeout_time",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.resetTimeout()",
+      "java_expr": "        timeoutTime = 0f;",
+      "rule": "Timeout counter after the reset, exactly 0.",
+      "tests": [
+        "test_c08_net_client_reset_timeout_registration",
+        "test_all_c08_net_client_reset_timeout_input_evidence_is_exact",
+        "test_net_client_reset_timeout_state",
+        "test_reference_graph_and_actual_c08_net_client_reset_timeout"
+      ],
+      "runtime_proof": "/root/C08NetClientResetTimeoutProof"
+    },
+    "source_net_client_begin_connecting_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_begin_connecting_state",
+      "godot_symbol": "source_net_client_begin_connecting_input.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.beginConnecting()",
+      "java_expr": "    private boolean connecting = false;",
+      "rule": "NetClient state Dictionary holding the connecting field.",
+      "tests": [
+        "test_c08_net_client_begin_connecting_registration",
+        "test_all_c08_net_client_begin_connecting_input_evidence_is_exact",
+        "test_net_client_begin_connecting_state",
+        "test_reference_graph_and_actual_c08_net_client_begin_connecting"
+      ],
+      "runtime_proof": "/root/C08NetClientBeginConnectingProof"
+    },
+    "source_net_client_begin_connecting_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_begin_connecting_state",
+      "godot_symbol": "source_net_client_begin_connecting_result.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.beginConnecting()",
+      "java_expr": "        connecting = true;",
+      "rule": "Same state Dictionary, mutated in place.",
+      "tests": [
+        "test_c08_net_client_begin_connecting_registration",
+        "test_all_c08_net_client_begin_connecting_input_evidence_is_exact",
+        "test_net_client_begin_connecting_state",
+        "test_reference_graph_and_actual_c08_net_client_begin_connecting"
+      ],
+      "runtime_proof": "/root/C08NetClientBeginConnectingProof"
+    },
+    "source_net_client_begin_connecting_result.connecting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_begin_connecting_state",
+      "godot_symbol": "source_net_client_begin_connecting_result.connecting",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.beginConnecting()",
+      "java_expr": "        connecting = true;",
+      "rule": "Connecting flag after the call, always true.",
+      "tests": [
+        "test_c08_net_client_begin_connecting_registration",
+        "test_all_c08_net_client_begin_connecting_input_evidence_is_exact",
+        "test_net_client_begin_connecting_state",
+        "test_reference_graph_and_actual_c08_net_client_begin_connecting"
+      ],
+      "runtime_proof": "/root/C08NetClientBeginConnectingProof"
+    },
+    "source_net_client_set_quiet_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_quiet_state",
+      "godot_symbol": "source_net_client_set_quiet_input.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setQuiet()",
+      "java_expr": "    private boolean quiet = false;",
+      "rule": "NetClient state Dictionary holding the quiet field.",
+      "tests": [
+        "test_c08_net_client_set_quiet_registration",
+        "test_all_c08_net_client_set_quiet_input_evidence_is_exact",
+        "test_net_client_set_quiet_state",
+        "test_reference_graph_and_actual_c08_net_client_set_quiet"
+      ],
+      "runtime_proof": "/root/C08NetClientSetQuietProof"
+    },
+    "source_net_client_set_quiet_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_quiet_state",
+      "godot_symbol": "source_net_client_set_quiet_result.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setQuiet()",
+      "java_expr": "        quiet = true;",
+      "rule": "Same state Dictionary, mutated in place.",
+      "tests": [
+        "test_c08_net_client_set_quiet_registration",
+        "test_all_c08_net_client_set_quiet_input_evidence_is_exact",
+        "test_net_client_set_quiet_state",
+        "test_reference_graph_and_actual_c08_net_client_set_quiet"
+      ],
+      "runtime_proof": "/root/C08NetClientSetQuietProof"
+    },
+    "source_net_client_set_quiet_result.quiet": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_quiet_state",
+      "godot_symbol": "source_net_client_set_quiet_result.quiet",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setQuiet()",
+      "java_expr": "        quiet = true;",
+      "rule": "Quiet flag after the call, always true.",
+      "tests": [
+        "test_c08_net_client_set_quiet_registration",
+        "test_all_c08_net_client_set_quiet_input_evidence_is_exact",
+        "test_net_client_set_quiet_state",
+        "test_reference_graph_and_actual_c08_net_client_set_quiet"
+      ],
+      "runtime_proof": "/root/C08NetClientSetQuietProof"
+    },
+    "source_net_client_clear_removed_entity_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_clear_removed_entity_state",
+      "godot_symbol": "source_net_client_clear_removed_entity_input.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clearRemovedEntity(int)",
+      "java_expr": "    private IntSet removed = new IntSet();",
+      "rule": "NetClient state Dictionary holding the removed_ids set frame.",
+      "tests": [
+        "test_c08_net_client_clear_removed_entity_registration",
+        "test_all_c08_net_client_clear_removed_entity_input_evidence_is_exact",
+        "test_net_client_clear_removed_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_clear_removed_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientClearRemovedEntityProof"
+    },
+    "source_net_client_clear_removed_entity_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_clear_removed_entity_state",
+      "godot_symbol": "source_net_client_clear_removed_entity_input.id",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clearRemovedEntity(int)",
+      "java_expr": "    public void clearRemovedEntity(int id){",
+      "rule": "Entity id argument.",
+      "tests": [
+        "test_c08_net_client_clear_removed_entity_registration",
+        "test_all_c08_net_client_clear_removed_entity_input_evidence_is_exact",
+        "test_net_client_clear_removed_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_clear_removed_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientClearRemovedEntityProof"
+    },
+    "source_net_client_clear_removed_entity_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_clear_removed_entity_state",
+      "godot_symbol": "source_net_client_clear_removed_entity_result.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clearRemovedEntity(int)",
+      "java_expr": "        removed.remove(id);",
+      "rule": "Same state Dictionary, mutated in place.",
+      "tests": [
+        "test_c08_net_client_clear_removed_entity_registration",
+        "test_all_c08_net_client_clear_removed_entity_input_evidence_is_exact",
+        "test_net_client_clear_removed_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_clear_removed_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientClearRemovedEntityProof"
+    },
+    "source_net_client_clear_removed_entity_result.removed_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_clear_removed_entity_state",
+      "godot_symbol": "source_net_client_clear_removed_entity_result.removed_ids",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clearRemovedEntity(int)",
+      "java_expr": "        removed.remove(id);",
+      "rule": "Removed-entity id set after the removal.",
+      "tests": [
+        "test_c08_net_client_clear_removed_entity_registration",
+        "test_all_c08_net_client_clear_removed_entity_input_evidence_is_exact",
+        "test_net_client_clear_removed_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_clear_removed_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientClearRemovedEntityProof"
+    },
+    "source_net_client_add_removed_entity_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_add_removed_entity_state",
+      "godot_symbol": "source_net_client_add_removed_entity_input.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.addRemovedEntity(int)",
+      "java_expr": "    private IntSet removed = new IntSet();",
+      "rule": "NetClient state Dictionary holding the removed_ids set frame.",
+      "tests": [
+        "test_c08_net_client_add_removed_entity_registration",
+        "test_all_c08_net_client_add_removed_entity_input_evidence_is_exact",
+        "test_net_client_add_removed_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_add_removed_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientAddRemovedEntityProof"
+    },
+    "source_net_client_add_removed_entity_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_add_removed_entity_state",
+      "godot_symbol": "source_net_client_add_removed_entity_input.id",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.addRemovedEntity(int)",
+      "java_expr": "    public void addRemovedEntity(int id){",
+      "rule": "Entity id argument.",
+      "tests": [
+        "test_c08_net_client_add_removed_entity_registration",
+        "test_all_c08_net_client_add_removed_entity_input_evidence_is_exact",
+        "test_net_client_add_removed_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_add_removed_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientAddRemovedEntityProof"
+    },
+    "source_net_client_add_removed_entity_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_add_removed_entity_state",
+      "godot_symbol": "source_net_client_add_removed_entity_result.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.addRemovedEntity(int)",
+      "java_expr": "        removed.add(id);",
+      "rule": "Same state Dictionary, mutated in place.",
+      "tests": [
+        "test_c08_net_client_add_removed_entity_registration",
+        "test_all_c08_net_client_add_removed_entity_input_evidence_is_exact",
+        "test_net_client_add_removed_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_add_removed_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientAddRemovedEntityProof"
+    },
+    "source_net_client_add_removed_entity_result.removed_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_add_removed_entity_state",
+      "godot_symbol": "source_net_client_add_removed_entity_result.removed_ids",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.addRemovedEntity(int)",
+      "java_expr": "        removed.add(id);",
+      "rule": "Removed-entity id set after the add.",
+      "tests": [
+        "test_c08_net_client_add_removed_entity_registration",
+        "test_all_c08_net_client_add_removed_entity_input_evidence_is_exact",
+        "test_net_client_add_removed_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_add_removed_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientAddRemovedEntityProof"
+    },
+    "source_net_client_complete_objective_input.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_complete_objective_state",
+      "godot_symbol": "source_net_client_complete_objective_input.objectives",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.completeObjective(int)",
+      "java_expr": "        var obj = state.rules.objectives.get(index);",
+      "rule": "Objective token list frame (state.rules.objectives.all); entries may be null.",
+      "tests": [
+        "test_c08_net_client_complete_objective_registration",
+        "test_all_c08_net_client_complete_objective_input_evidence_is_exact",
+        "test_net_client_complete_objective_state",
+        "test_reference_graph_and_actual_c08_net_client_complete_objective"
+      ],
+      "runtime_proof": "/root/C08NetClientCompleteObjectiveProof"
+    },
+    "source_net_client_complete_objective_input.index": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_complete_objective_state",
+      "godot_symbol": "source_net_client_complete_objective_input.index",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.completeObjective(int)",
+      "java_expr": "    public static void completeObjective(int index){",
+      "rule": "Objective index argument.",
+      "tests": [
+        "test_c08_net_client_complete_objective_registration",
+        "test_all_c08_net_client_complete_objective_input_evidence_is_exact",
+        "test_net_client_complete_objective_state",
+        "test_reference_graph_and_actual_c08_net_client_complete_objective"
+      ],
+      "runtime_proof": "/root/C08NetClientCompleteObjectiveProof"
+    },
+    "source_net_client_complete_objective_result.done_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_complete_objective_state",
+      "godot_symbol": "source_net_client_complete_objective_result.done_called",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.completeObjective(int)",
+      "java_expr": "            obj.done();",
+      "rule": "True exactly when the indexed objective exists and done() would run; the objective logic itself is not executed.",
+      "tests": [
+        "test_c08_net_client_complete_objective_registration",
+        "test_all_c08_net_client_complete_objective_input_evidence_is_exact",
+        "test_net_client_complete_objective_state",
+        "test_reference_graph_and_actual_c08_net_client_complete_objective"
+      ],
+      "runtime_proof": "/root/C08NetClientCompleteObjectiveProof"
+    },
+    "source_net_client_complete_objective_result.objective": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_complete_objective_state",
+      "godot_symbol": "source_net_client_complete_objective_result.objective",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.completeObjective(int)",
+      "java_expr": "        var obj = state.rules.objectives.get(index);",
+      "rule": "The objective token at the index, or null when out of bounds or a null entry.",
+      "tests": [
+        "test_c08_net_client_complete_objective_registration",
+        "test_all_c08_net_client_complete_objective_input_evidence_is_exact",
+        "test_net_client_complete_objective_state",
+        "test_reference_graph_and_actual_c08_net_client_complete_objective"
+      ],
+      "runtime_proof": "/root/C08NetClientCompleteObjectiveProof"
+    },
+    "source_net_client_player_disconnect_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_player_disconnect_state",
+      "godot_symbol": "source_net_client_player_disconnect_input.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.playerDisconnect(int)",
+      "java_expr": "        if(netClient != null){",
+      "rule": "NetClient state Dictionary, or null when no client exists.",
+      "tests": [
+        "test_c08_net_client_player_disconnect_registration",
+        "test_all_c08_net_client_player_disconnect_input_evidence_is_exact",
+        "test_net_client_player_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_client_player_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetClientPlayerDisconnectProof"
+    },
+    "source_net_client_player_disconnect_input.player_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_player_disconnect_state",
+      "godot_symbol": "source_net_client_player_disconnect_input.player_ids",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.playerDisconnect(int)",
+      "java_expr": "        Groups.player.removeByID(playerid);",
+      "rule": "Player id list frame (Groups.player contents).",
+      "tests": [
+        "test_c08_net_client_player_disconnect_registration",
+        "test_all_c08_net_client_player_disconnect_input_evidence_is_exact",
+        "test_net_client_player_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_client_player_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetClientPlayerDisconnectProof"
+    },
+    "source_net_client_player_disconnect_input.playerid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_player_disconnect_state",
+      "godot_symbol": "source_net_client_player_disconnect_input.playerid",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.playerDisconnect(int)",
+      "java_expr": "    public static void playerDisconnect(int playerid){",
+      "rule": "Disconnecting player id argument.",
+      "tests": [
+        "test_c08_net_client_player_disconnect_registration",
+        "test_all_c08_net_client_player_disconnect_input_evidence_is_exact",
+        "test_net_client_player_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_client_player_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetClientPlayerDisconnectProof"
+    },
+    "source_net_client_player_disconnect_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_player_disconnect_state",
+      "godot_symbol": "source_net_client_player_disconnect_result.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.playerDisconnect(int)",
+      "java_expr": "        if(netClient != null){",
+      "rule": "Same state Dictionary (or null), mutated in place when present.",
+      "tests": [
+        "test_c08_net_client_player_disconnect_registration",
+        "test_all_c08_net_client_player_disconnect_input_evidence_is_exact",
+        "test_net_client_player_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_client_player_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetClientPlayerDisconnectProof"
+    },
+    "source_net_client_player_disconnect_result.removed_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_player_disconnect_state",
+      "godot_symbol": "source_net_client_player_disconnect_result.removed_ids",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.playerDisconnect(int)",
+      "java_expr": "            netClient.addRemovedEntity(playerid);",
+      "rule": "Removed-entity id set after the add; empty when state is null.",
+      "tests": [
+        "test_c08_net_client_player_disconnect_registration",
+        "test_all_c08_net_client_player_disconnect_input_evidence_is_exact",
+        "test_net_client_player_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_client_player_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetClientPlayerDisconnectProof"
+    },
+    "source_net_client_player_disconnect_result.player_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_player_disconnect_state",
+      "godot_symbol": "source_net_client_player_disconnect_result.player_ids",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.playerDisconnect(int)",
+      "java_expr": "        Groups.player.removeByID(playerid);",
+      "rule": "Player id list after removal, mutated in place.",
+      "tests": [
+        "test_c08_net_client_player_disconnect_registration",
+        "test_all_c08_net_client_player_disconnect_input_evidence_is_exact",
+        "test_net_client_player_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_client_player_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetClientPlayerDisconnectProof"
+    },
+    "source_net_client_player_disconnect_result.player_removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_player_disconnect_state",
+      "godot_symbol": "source_net_client_player_disconnect_result.player_removed",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.playerDisconnect(int)",
+      "java_expr": "        Groups.player.removeByID(playerid);",
+      "rule": "True exactly when the id was present and removed (EntityGroup.removeByID no-ops when absent).",
+      "tests": [
+        "test_c08_net_client_player_disconnect_registration",
+        "test_all_c08_net_client_player_disconnect_input_evidence_is_exact",
+        "test_net_client_player_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_client_player_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetClientPlayerDisconnectProof"
+    },
+    "source_renderer_camera_shake_input.shake_intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_camera_shake_state",
+      "godot_symbol": "source_renderer_camera_shake_input.shake_intensity",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.shake(float, float)",
+      "java_expr": "        shakeIntensity = Math.max(shakeIntensity, Mathf.clamp(intensity, 0, 100));",
+      "rule": "Current shakeIntensity field value.",
+      "tests": [
+        "test_c08_renderer_camera_shake_registration",
+        "test_all_c08_renderer_camera_shake_input_evidence_is_exact",
+        "test_renderer_camera_shake_state",
+        "test_reference_graph_and_actual_c08_renderer_camera_shake"
+      ],
+      "runtime_proof": "/root/C08RendererCameraShakeProof"
+    },
+    "source_renderer_camera_shake_input.shake_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_camera_shake_state",
+      "godot_symbol": "source_renderer_camera_shake_input.shake_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.shake(float, float)",
+      "java_expr": "        shakeTime = Math.max(shakeTime, duration);",
+      "rule": "Current shakeTime field value.",
+      "tests": [
+        "test_c08_renderer_camera_shake_registration",
+        "test_all_c08_renderer_camera_shake_input_evidence_is_exact",
+        "test_renderer_camera_shake_state",
+        "test_reference_graph_and_actual_c08_renderer_camera_shake"
+      ],
+      "runtime_proof": "/root/C08RendererCameraShakeProof"
+    },
+    "source_renderer_camera_shake_input.intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_camera_shake_state",
+      "godot_symbol": "source_renderer_camera_shake_input.intensity",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.shake(float, float)",
+      "java_expr": "    public void shake(float intensity, float duration){",
+      "rule": "Shake intensity argument, clamped to [0, 100] by arc Mathf.clamp.",
+      "tests": [
+        "test_c08_renderer_camera_shake_registration",
+        "test_all_c08_renderer_camera_shake_input_evidence_is_exact",
+        "test_renderer_camera_shake_state",
+        "test_reference_graph_and_actual_c08_renderer_camera_shake"
+      ],
+      "runtime_proof": "/root/C08RendererCameraShakeProof"
+    },
+    "source_renderer_camera_shake_input.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_camera_shake_state",
+      "godot_symbol": "source_renderer_camera_shake_input.duration",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.shake(float, float)",
+      "java_expr": "    public void shake(float intensity, float duration){",
+      "rule": "Shake duration argument.",
+      "tests": [
+        "test_c08_renderer_camera_shake_registration",
+        "test_all_c08_renderer_camera_shake_input_evidence_is_exact",
+        "test_renderer_camera_shake_state",
+        "test_reference_graph_and_actual_c08_renderer_camera_shake"
+      ],
+      "runtime_proof": "/root/C08RendererCameraShakeProof"
+    },
+    "source_renderer_camera_shake_result.shake_intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_camera_shake_state",
+      "godot_symbol": "source_renderer_camera_shake_result.shake_intensity",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.shake(float, float)",
+      "java_expr": "        shakeIntensity = Math.max(shakeIntensity, Mathf.clamp(intensity, 0, 100));",
+      "rule": "shakeIntensity after max with the clamped intensity, float32.",
+      "tests": [
+        "test_c08_renderer_camera_shake_registration",
+        "test_all_c08_renderer_camera_shake_input_evidence_is_exact",
+        "test_renderer_camera_shake_state",
+        "test_reference_graph_and_actual_c08_renderer_camera_shake"
+      ],
+      "runtime_proof": "/root/C08RendererCameraShakeProof"
+    },
+    "source_renderer_camera_shake_result.shake_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_camera_shake_state",
+      "godot_symbol": "source_renderer_camera_shake_result.shake_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.shake(float, float)",
+      "java_expr": "        shakeTime = Math.max(shakeTime, duration);",
+      "rule": "shakeTime after max with the duration, float32.",
+      "tests": [
+        "test_c08_renderer_camera_shake_registration",
+        "test_all_c08_renderer_camera_shake_input_evidence_is_exact",
+        "test_renderer_camera_shake_state",
+        "test_reference_graph_and_actual_c08_renderer_camera_shake"
+      ],
+      "runtime_proof": "/root/C08RendererCameraShakeProof"
+    },
+    "source_renderer_camera_shake_result.shake_reduction": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_camera_shake_state",
+      "godot_symbol": "source_renderer_camera_shake_result.shake_reduction",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.shake(float, float)",
+      "java_expr": "        shakeReduction = shakeIntensity / shakeTime;",
+      "rule": "shakeIntensity / shakeTime recomputed from the NEW fields, float32; zero time gives inf/NaN like Java.",
+      "tests": [
+        "test_c08_renderer_camera_shake_registration",
+        "test_all_c08_renderer_camera_shake_input_evidence_is_exact",
+        "test_renderer_camera_shake_state",
+        "test_reference_graph_and_actual_c08_renderer_camera_shake"
+      ],
+      "runtime_proof": "/root/C08RendererCameraShakeProof"
+    },
+    "source_renderer_add_env_renderer_input.env_renderers": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_add_env_renderer_state",
+      "godot_symbol": "source_renderer_add_env_renderer_input.env_renderers",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.addEnvRenderer(int, Runnable)",
+      "java_expr": "    public Seq<EnvRenderer> envRenderers = new Seq<>();",
+      "rule": "Env renderer descriptor list frame (envRenderers contents).",
+      "tests": [
+        "test_c08_renderer_add_env_renderer_registration",
+        "test_all_c08_renderer_add_env_renderer_input_evidence_is_exact",
+        "test_renderer_add_env_renderer_state",
+        "test_reference_graph_and_actual_c08_renderer_add_env_renderer"
+      ],
+      "runtime_proof": "/root/C08RendererAddEnvRendererProof"
+    },
+    "source_renderer_add_env_renderer_input.mask": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_add_env_renderer_state",
+      "godot_symbol": "source_renderer_add_env_renderer_input.mask",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.addEnvRenderer(int, Runnable)",
+      "java_expr": "    public void addEnvRenderer(int mask, Runnable render){",
+      "rule": "Environment bitmask argument (EnvRenderer.env).",
+      "tests": [
+        "test_c08_renderer_add_env_renderer_registration",
+        "test_all_c08_renderer_add_env_renderer_input_evidence_is_exact",
+        "test_renderer_add_env_renderer_state",
+        "test_reference_graph_and_actual_c08_renderer_add_env_renderer"
+      ],
+      "runtime_proof": "/root/C08RendererAddEnvRendererProof"
+    },
+    "source_renderer_add_env_renderer_input.render": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_add_env_renderer_state",
+      "godot_symbol": "source_renderer_add_env_renderer_input.render",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.addEnvRenderer(int, Runnable)",
+      "java_expr": "    public void addEnvRenderer(int mask, Runnable render){",
+      "rule": "Runnable token, stored by identity and never invoked.",
+      "tests": [
+        "test_c08_renderer_add_env_renderer_registration",
+        "test_all_c08_renderer_add_env_renderer_input_evidence_is_exact",
+        "test_renderer_add_env_renderer_state",
+        "test_reference_graph_and_actual_c08_renderer_add_env_renderer"
+      ],
+      "runtime_proof": "/root/C08RendererAddEnvRendererProof"
+    },
+    "source_renderer_add_env_renderer_result.env_renderers": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_add_env_renderer_state",
+      "godot_symbol": "source_renderer_add_env_renderer_result.env_renderers",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.addEnvRenderer(int, Runnable)",
+      "java_expr": "        envRenderers.add(new EnvRenderer(mask, render));",
+      "rule": "Descriptor list with the new entry appended; input list never mutated.",
+      "tests": [
+        "test_c08_renderer_add_env_renderer_registration",
+        "test_all_c08_renderer_add_env_renderer_input_evidence_is_exact",
+        "test_renderer_add_env_renderer_state",
+        "test_reference_graph_and_actual_c08_renderer_add_env_renderer"
+      ],
+      "runtime_proof": "/root/C08RendererAddEnvRendererProof"
+    },
+    "source_renderer_add_env_renderer_result.env_renderer": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_add_env_renderer_state",
+      "godot_symbol": "source_renderer_add_env_renderer_result.env_renderer",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.addEnvRenderer(int, Runnable)",
+      "java_expr": "        envRenderers.add(new EnvRenderer(mask, render));",
+      "rule": "The new EnvRenderer descriptor {env, renderer}.",
+      "tests": [
+        "test_c08_renderer_add_env_renderer_registration",
+        "test_all_c08_renderer_add_env_renderer_input_evidence_is_exact",
+        "test_renderer_add_env_renderer_state",
+        "test_reference_graph_and_actual_c08_renderer_add_env_renderer"
+      ],
+      "runtime_proof": "/root/C08RendererAddEnvRendererProof"
+    },
+    "source_renderer_add_custom_background_input.custom_backgrounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_add_custom_background_state",
+      "godot_symbol": "source_renderer_add_custom_background_input.custom_backgrounds",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.addCustomBackground(String, Runnable)",
+      "java_expr": "    public ObjectMap<String, Runnable> customBackgrounds = new ObjectMap<>();",
+      "rule": "Custom background registry frame, name -> Runnable token.",
+      "tests": [
+        "test_c08_renderer_add_custom_background_registration",
+        "test_all_c08_renderer_add_custom_background_input_evidence_is_exact",
+        "test_renderer_add_custom_background_state",
+        "test_reference_graph_and_actual_c08_renderer_add_custom_background"
+      ],
+      "runtime_proof": "/root/C08RendererAddCustomBackgroundProof"
+    },
+    "source_renderer_add_custom_background_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_add_custom_background_state",
+      "godot_symbol": "source_renderer_add_custom_background_input.name",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.addCustomBackground(String, Runnable)",
+      "java_expr": "    public void addCustomBackground(String name, Runnable render){",
+      "rule": "Background name argument.",
+      "tests": [
+        "test_c08_renderer_add_custom_background_registration",
+        "test_all_c08_renderer_add_custom_background_input_evidence_is_exact",
+        "test_renderer_add_custom_background_state",
+        "test_reference_graph_and_actual_c08_renderer_add_custom_background"
+      ],
+      "runtime_proof": "/root/C08RendererAddCustomBackgroundProof"
+    },
+    "source_renderer_add_custom_background_input.render": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_add_custom_background_state",
+      "godot_symbol": "source_renderer_add_custom_background_input.render",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.addCustomBackground(String, Runnable)",
+      "java_expr": "    public void addCustomBackground(String name, Runnable render){",
+      "rule": "Runnable token, stored by identity and never invoked.",
+      "tests": [
+        "test_c08_renderer_add_custom_background_registration",
+        "test_all_c08_renderer_add_custom_background_input_evidence_is_exact",
+        "test_renderer_add_custom_background_state",
+        "test_reference_graph_and_actual_c08_renderer_add_custom_background"
+      ],
+      "runtime_proof": "/root/C08RendererAddCustomBackgroundProof"
+    },
+    "source_renderer_add_custom_background_result.custom_backgrounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_add_custom_background_state",
+      "godot_symbol": "source_renderer_add_custom_background_result.custom_backgrounds",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.addCustomBackground(String, Runnable)",
+      "java_expr": "        customBackgrounds.put(name, render);",
+      "rule": "Registry with the entry put; input Dictionary never mutated.",
+      "tests": [
+        "test_c08_renderer_add_custom_background_registration",
+        "test_all_c08_renderer_add_custom_background_input_evidence_is_exact",
+        "test_renderer_add_custom_background_state",
+        "test_reference_graph_and_actual_c08_renderer_add_custom_background"
+      ],
+      "runtime_proof": "/root/C08RendererAddCustomBackgroundProof"
+    },
+    "source_renderer_add_custom_background_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_add_custom_background_state",
+      "godot_symbol": "source_renderer_add_custom_background_result.name",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.addCustomBackground(String, Runnable)",
+      "java_expr": "        customBackgrounds.put(name, render);",
+      "rule": "The name just registered.",
+      "tests": [
+        "test_c08_renderer_add_custom_background_registration",
+        "test_all_c08_renderer_add_custom_background_input_evidence_is_exact",
+        "test_renderer_add_custom_background_state",
+        "test_reference_graph_and_actual_c08_renderer_add_custom_background"
+      ],
+      "runtime_proof": "/root/C08RendererAddCustomBackgroundProof"
+    },
+    "source_renderer_scale_camera_input.target_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_scale_camera_state",
+      "godot_symbol": "source_renderer_scale_camera_input.target_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.scaleCamera(float)",
+      "java_expr": "    targetscale = Scl.scl(4),",
+      "rule": "Current targetscale field value.",
+      "tests": [
+        "test_c08_renderer_scale_camera_registration",
+        "test_all_c08_renderer_scale_camera_input_evidence_is_exact",
+        "test_renderer_scale_camera_state",
+        "test_reference_graph_and_actual_c08_renderer_scale_camera"
+      ],
+      "runtime_proof": "/root/C08RendererScaleCameraProof"
+    },
+    "source_renderer_scale_camera_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_scale_camera_state",
+      "godot_symbol": "source_renderer_scale_camera_input.amount",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.scaleCamera(float)",
+      "java_expr": "    public void scaleCamera(float amount){",
+      "rule": "Zoom amount argument; the factor is (amount / 4) + 1 in float arithmetic.",
+      "tests": [
+        "test_c08_renderer_scale_camera_registration",
+        "test_all_c08_renderer_scale_camera_input_evidence_is_exact",
+        "test_renderer_scale_camera_state",
+        "test_reference_graph_and_actual_c08_renderer_scale_camera"
+      ],
+      "runtime_proof": "/root/C08RendererScaleCameraProof"
+    },
+    "source_renderer_scale_camera_input.logic_cutscene": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_scale_camera_state",
+      "godot_symbol": "source_renderer_scale_camera_input.logic_cutscene",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.scaleCamera(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "control.input.logicCutscene frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_scale_camera_registration",
+        "test_all_c08_renderer_scale_camera_input_evidence_is_exact",
+        "test_renderer_scale_camera_state",
+        "test_reference_graph_and_actual_c08_renderer_scale_camera"
+      ],
+      "runtime_proof": "/root/C08RendererScaleCameraProof"
+    },
+    "source_renderer_scale_camera_input.min_zoom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_scale_camera_state",
+      "godot_symbol": "source_renderer_scale_camera_input.min_zoom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.scaleCamera(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "minZoom field frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_scale_camera_registration",
+        "test_all_c08_renderer_scale_camera_input_evidence_is_exact",
+        "test_renderer_scale_camera_state",
+        "test_reference_graph_and_actual_c08_renderer_scale_camera"
+      ],
+      "runtime_proof": "/root/C08RendererScaleCameraProof"
+    },
+    "source_renderer_scale_camera_input.min_zoom_in_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_scale_camera_state",
+      "godot_symbol": "source_renderer_scale_camera_input.min_zoom_in_game",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.scaleCamera(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "minZoomInGame field frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_scale_camera_registration",
+        "test_all_c08_renderer_scale_camera_input_evidence_is_exact",
+        "test_renderer_scale_camera_state",
+        "test_reference_graph_and_actual_c08_renderer_scale_camera"
+      ],
+      "runtime_proof": "/root/C08RendererScaleCameraProof"
+    },
+    "source_renderer_scale_camera_input.max_zoom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_scale_camera_state",
+      "godot_symbol": "source_renderer_scale_camera_input.max_zoom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.scaleCamera(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "maxZoom field frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_scale_camera_registration",
+        "test_all_c08_renderer_scale_camera_input_evidence_is_exact",
+        "test_renderer_scale_camera_state",
+        "test_reference_graph_and_actual_c08_renderer_scale_camera"
+      ],
+      "runtime_proof": "/root/C08RendererScaleCameraProof"
+    },
+    "source_renderer_scale_camera_input.max_zoom_in_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_scale_camera_state",
+      "godot_symbol": "source_renderer_scale_camera_input.max_zoom_in_game",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.scaleCamera(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "maxZoomInGame field frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_scale_camera_registration",
+        "test_all_c08_renderer_scale_camera_input_evidence_is_exact",
+        "test_renderer_scale_camera_state",
+        "test_reference_graph_and_actual_c08_renderer_scale_camera"
+      ],
+      "runtime_proof": "/root/C08RendererScaleCameraProof"
+    },
+    "source_renderer_scale_camera_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_scale_camera_state",
+      "godot_symbol": "source_renderer_scale_camera_input.scl",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.scaleCamera(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "arc Scl scl factor frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_scale_camera_registration",
+        "test_all_c08_renderer_scale_camera_input_evidence_is_exact",
+        "test_renderer_scale_camera_state",
+        "test_reference_graph_and_actual_c08_renderer_scale_camera"
+      ],
+      "runtime_proof": "/root/C08RendererScaleCameraProof"
+    },
+    "source_renderer_scale_camera_input.debug_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_scale_camera_state",
+      "godot_symbol": "source_renderer_scale_camera_input.debug_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.scaleCamera(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "arc Scl debugScale factor frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_scale_camera_registration",
+        "test_all_c08_renderer_scale_camera_input_evidence_is_exact",
+        "test_renderer_scale_camera_state",
+        "test_reference_graph_and_actual_c08_renderer_scale_camera"
+      ],
+      "runtime_proof": "/root/C08RendererScaleCameraProof"
+    },
+    "source_renderer_scale_camera_result.target_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_scale_camera_state",
+      "godot_symbol": "source_renderer_scale_camera_result.target_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.scaleCamera(float)",
+      "java_expr": "        targetscale *= (amount / 4) + 1;",
+      "rule": "targetscale after the multiply and clampScale(), float32.",
+      "tests": [
+        "test_c08_renderer_scale_camera_registration",
+        "test_all_c08_renderer_scale_camera_input_evidence_is_exact",
+        "test_renderer_scale_camera_state",
+        "test_reference_graph_and_actual_c08_renderer_scale_camera"
+      ],
+      "runtime_proof": "/root/C08RendererScaleCameraProof"
+    },
+    "source_renderer_set_scale_input.scale_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_set_scale_state",
+      "godot_symbol": "source_renderer_set_scale_input.scale_value",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setScale(float)",
+      "java_expr": "    public void setScale(float scl){",
+      "rule": "Scale argument assigned to targetscale before clamping.",
+      "tests": [
+        "test_c08_renderer_set_scale_registration",
+        "test_all_c08_renderer_set_scale_input_evidence_is_exact",
+        "test_renderer_set_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_set_scale"
+      ],
+      "runtime_proof": "/root/C08RendererSetScaleProof"
+    },
+    "source_renderer_set_scale_input.logic_cutscene": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_set_scale_state",
+      "godot_symbol": "source_renderer_set_scale_input.logic_cutscene",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setScale(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "control.input.logicCutscene frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_set_scale_registration",
+        "test_all_c08_renderer_set_scale_input_evidence_is_exact",
+        "test_renderer_set_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_set_scale"
+      ],
+      "runtime_proof": "/root/C08RendererSetScaleProof"
+    },
+    "source_renderer_set_scale_input.min_zoom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_set_scale_state",
+      "godot_symbol": "source_renderer_set_scale_input.min_zoom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setScale(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "minZoom field frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_set_scale_registration",
+        "test_all_c08_renderer_set_scale_input_evidence_is_exact",
+        "test_renderer_set_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_set_scale"
+      ],
+      "runtime_proof": "/root/C08RendererSetScaleProof"
+    },
+    "source_renderer_set_scale_input.min_zoom_in_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_set_scale_state",
+      "godot_symbol": "source_renderer_set_scale_input.min_zoom_in_game",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setScale(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "minZoomInGame field frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_set_scale_registration",
+        "test_all_c08_renderer_set_scale_input_evidence_is_exact",
+        "test_renderer_set_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_set_scale"
+      ],
+      "runtime_proof": "/root/C08RendererSetScaleProof"
+    },
+    "source_renderer_set_scale_input.max_zoom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_set_scale_state",
+      "godot_symbol": "source_renderer_set_scale_input.max_zoom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setScale(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "maxZoom field frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_set_scale_registration",
+        "test_all_c08_renderer_set_scale_input_evidence_is_exact",
+        "test_renderer_set_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_set_scale"
+      ],
+      "runtime_proof": "/root/C08RendererSetScaleProof"
+    },
+    "source_renderer_set_scale_input.max_zoom_in_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_set_scale_state",
+      "godot_symbol": "source_renderer_set_scale_input.max_zoom_in_game",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setScale(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "maxZoomInGame field frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_set_scale_registration",
+        "test_all_c08_renderer_set_scale_input_evidence_is_exact",
+        "test_renderer_set_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_set_scale"
+      ],
+      "runtime_proof": "/root/C08RendererSetScaleProof"
+    },
+    "source_renderer_set_scale_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_set_scale_state",
+      "godot_symbol": "source_renderer_set_scale_input.scl",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setScale(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "arc Scl scl factor frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_set_scale_registration",
+        "test_all_c08_renderer_set_scale_input_evidence_is_exact",
+        "test_renderer_set_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_set_scale"
+      ],
+      "runtime_proof": "/root/C08RendererSetScaleProof"
+    },
+    "source_renderer_set_scale_input.debug_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_set_scale_state",
+      "godot_symbol": "source_renderer_set_scale_input.debug_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setScale(float)",
+      "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+      "rule": "arc Scl debugScale factor frame input for the clampScale callee.",
+      "tests": [
+        "test_c08_renderer_set_scale_registration",
+        "test_all_c08_renderer_set_scale_input_evidence_is_exact",
+        "test_renderer_set_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_set_scale"
+      ],
+      "runtime_proof": "/root/C08RendererSetScaleProof"
+    },
+    "source_renderer_set_scale_result.target_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_set_scale_state",
+      "godot_symbol": "source_renderer_set_scale_result.target_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setScale(float)",
+      "java_expr": "        targetscale = scl;",
+      "rule": "targetscale after assignment and clampScale(), float32.",
+      "tests": [
+        "test_c08_renderer_set_scale_registration",
+        "test_all_c08_renderer_set_scale_input_evidence_is_exact",
+        "test_renderer_set_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_set_scale"
+      ],
+      "runtime_proof": "/root/C08RendererSetScaleProof"
+    },
+    "source_renderer_get_land_time_in_input.launch_animator_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_land_time_in_state",
+      "godot_symbol": "source_renderer_get_land_time_in_input.launch_animator_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getLandTimeIn()",
+      "java_expr": "    private @Nullable LaunchAnimator launchAnimator;",
+      "rule": "Whether launchAnimator is non-null.",
+      "tests": [
+        "test_c08_renderer_get_land_time_in_registration",
+        "test_all_c08_renderer_get_land_time_in_input_evidence_is_exact",
+        "test_renderer_get_land_time_in_state",
+        "test_reference_graph_and_actual_c08_renderer_get_land_time_in"
+      ],
+      "runtime_proof": "/root/C08RendererGetLandTimeInProof"
+    },
+    "source_renderer_get_land_time_in_input.land_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_land_time_in_state",
+      "godot_symbol": "source_renderer_get_land_time_in_input.land_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getLandTimeIn()",
+      "java_expr": "    landTime,",
+      "rule": "landTime field value.",
+      "tests": [
+        "test_c08_renderer_get_land_time_in_registration",
+        "test_all_c08_renderer_get_land_time_in_input_evidence_is_exact",
+        "test_renderer_get_land_time_in_state",
+        "test_reference_graph_and_actual_c08_renderer_get_land_time_in"
+      ],
+      "runtime_proof": "/root/C08RendererGetLandTimeInProof"
+    },
+    "source_renderer_get_land_time_in_input.launch_duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_land_time_in_state",
+      "godot_symbol": "source_renderer_get_land_time_in_input.launch_duration",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getLandTimeIn()",
+      "java_expr": "        float fin = landTime / launchAnimator.launchDuration();",
+      "rule": "launchAnimator.launchDuration() precomputed.",
+      "tests": [
+        "test_c08_renderer_get_land_time_in_registration",
+        "test_all_c08_renderer_get_land_time_in_input_evidence_is_exact",
+        "test_renderer_get_land_time_in_state",
+        "test_reference_graph_and_actual_c08_renderer_get_land_time_in"
+      ],
+      "runtime_proof": "/root/C08RendererGetLandTimeInProof"
+    },
+    "source_renderer_get_land_time_in_input.launching": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_land_time_in_state",
+      "godot_symbol": "source_renderer_get_land_time_in_input.launching",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getLandTimeIn()",
+      "java_expr": "    private boolean launching;",
+      "rule": "launching flag: true while launching, false while landing.",
+      "tests": [
+        "test_c08_renderer_get_land_time_in_registration",
+        "test_all_c08_renderer_get_land_time_in_input_evidence_is_exact",
+        "test_renderer_get_land_time_in_state",
+        "test_reference_graph_and_actual_c08_renderer_get_land_time_in"
+      ],
+      "runtime_proof": "/root/C08RendererGetLandTimeInProof"
+    },
+    "source_renderer_get_land_time_in_result.land_time_in": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_land_time_in_state",
+      "godot_symbol": "source_renderer_get_land_time_in_result.land_time_in",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getLandTimeIn()",
+      "java_expr": "        return fin;",
+      "rule": "Landing/launch fraction fin, float32, deliberately NOT clamped to [0, 1] like Java.",
+      "tests": [
+        "test_c08_renderer_get_land_time_in_registration",
+        "test_all_c08_renderer_get_land_time_in_input_evidence_is_exact",
+        "test_renderer_get_land_time_in_state",
+        "test_reference_graph_and_actual_c08_renderer_get_land_time_in"
+      ],
+      "runtime_proof": "/root/C08RendererGetLandTimeInProof"
     }
   },
   "version": 1

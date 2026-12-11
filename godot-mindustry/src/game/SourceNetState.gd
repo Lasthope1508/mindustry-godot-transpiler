@@ -835,6 +835,73 @@ static func source_net_client_clear_objectives_state(objectives: Array) -> Dicti
 	objectives.clear()
 	return {"objectives": objectives}
 
+# NetClient.completeObjective(int) (NetClient.java:457-462, N2700):
+# Frame: objectives token Array (state.rules.objectives.all);
+# MapObjectives.get bounds-checks, so out-of-bounds and null
+# entries never call done(); done() is the done_called flag,
+# objective script logic is not run.
+static func source_net_client_complete_objective_state(objectives: Array, index: int) -> Dictionary:
+	var objective: Variant = null
+	if index >= 0 and index < objectives.size():
+		objective = objectives[index]
+	return {"done_called": objective != null, "objective": objective}
+
+# NetClient.playerDisconnect(int) (NetClient.java:497-502, N2700):
+# Frame: state Dictionary or null (the netClient null check);
+# addRemovedEntity runs only when state is present, while the
+# Groups.player removal is always attempted and no-ops when the
+# id is absent.
+static func source_net_client_player_disconnect_state(state: Variant, player_ids: Array, playerid: int) -> Dictionary:
+	var removed_ids: Array = []
+	if state != null:
+		removed_ids = source_net_client_add_removed_entity_state(state, playerid).get("removed_ids")
+	var player_removed: bool = player_ids.has(playerid)
+	if player_removed:
+		player_ids.erase(playerid)
+	return {"state": state, "removed_ids": removed_ids, "player_ids": player_ids, "player_removed": player_removed}
+
+# NetClient.resetTimeout() (NetClient.java:671-673, N2700):
+# Frame: state Dictionary mutated in place; timeout_time set to
+# exactly 0 regardless of the prior value.
+static func source_net_client_reset_timeout_state(state: Dictionary) -> Dictionary:
+	state["timeout_time"] = 0.0
+	return {"state": state, "timeout_time": state["timeout_time"]}
+
+# NetClient.beginConnecting() (NetClient.java:708-710, N2700):
+# Frame: state Dictionary mutated in place; connecting set true,
+# quiet/timeout untouched (unlike the private reset()).
+static func source_net_client_begin_connecting_state(state: Dictionary) -> Dictionary:
+	state["connecting"] = true
+	return {"state": state, "connecting": state["connecting"]}
+
+# NetClient.setQuiet() (NetClient.java:726-728, N2700):
+# Frame: state Dictionary mutated in place; quiet set true only,
+# connecting is not cleared (unlike disconnectQuietly()).
+static func source_net_client_set_quiet_state(state: Dictionary) -> Dictionary:
+	state["quiet"] = true
+	return {"state": state, "quiet": state["quiet"]}
+
+# NetClient.clearRemovedEntity(int) (NetClient.java:730-732, N2700):
+# Frame: state Dictionary mutated in place; removed is an arc
+# IntSet modeled as an Array of unique ids, removing an absent
+# id is a no-op.
+static func source_net_client_clear_removed_entity_state(state: Dictionary, id: int) -> Dictionary:
+	var removed_ids: Array = state.get("removed_ids", [])
+	removed_ids.erase(id)
+	state["removed_ids"] = removed_ids
+	return {"state": state, "removed_ids": removed_ids}
+
+# NetClient.addRemovedEntity(int) (NetClient.java:734-736, N2700):
+# Frame: state Dictionary mutated in place; removed is an arc
+# IntSet modeled as an Array of unique ids, adding a present id
+# keeps one copy (set semantics).
+static func source_net_client_add_removed_entity_state(state: Dictionary, id: int) -> Dictionary:
+	var removed_ids: Array = state.get("removed_ids", [])
+	if not removed_ids.has(id):
+		removed_ids.append(id)
+	state["removed_ids"] = removed_ids
+	return {"state": state, "removed_ids": removed_ids}
+
 # NetServer.addPacketHandler(String, Cons2<Player, String>) (NetServer.java):
 # public void addPacketHandler(String type, Cons2<Player, String> handler){
 # customPacketHandlers.get(type, Seq::new).add(handler);

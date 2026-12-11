@@ -310479,6 +310479,930 @@
       },
       "runtime_proof": "/root/C08EventTypeUnitDamageEventSetProof",
       "rule": "Source-backed EventType.UnitDamageEvent.set(Unit, Bullet) state from EventType.java."
+    },
+    "source_net_client_reset_timeout_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_reset_timeout_state",
+      "source_slice": "N2700",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    private float timeoutTime = 0f;",
+          "rule": "NetClient state Dictionary holding the timeout_time field.",
+          "used_by": [
+            "SourceNetState.source_net_client_reset_timeout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientResetTimeoutProof",
+      "rule": "Source-backed NetClient.resetTimeout() state from NetClient.java."
+    },
+    "source_net_client_reset_timeout_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_reset_timeout_state",
+      "source_slice": "N2700",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        timeoutTime = 0f;",
+          "rule": "Same state Dictionary, mutated in place.",
+          "used_by": [
+            "SourceNetState.source_net_client_reset_timeout_state"
+          ]
+        },
+        "timeout_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        timeoutTime = 0f;",
+          "rule": "Timeout counter after the reset, exactly 0.",
+          "used_by": [
+            "SourceNetState.source_net_client_reset_timeout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientResetTimeoutProof",
+      "rule": "Source-backed NetClient.resetTimeout() state from NetClient.java."
+    },
+    "source_net_client_begin_connecting_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_begin_connecting_state",
+      "source_slice": "N2700",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    private boolean connecting = false;",
+          "rule": "NetClient state Dictionary holding the connecting field.",
+          "used_by": [
+            "SourceNetState.source_net_client_begin_connecting_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientBeginConnectingProof",
+      "rule": "Source-backed NetClient.beginConnecting() state from NetClient.java."
+    },
+    "source_net_client_begin_connecting_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_begin_connecting_state",
+      "source_slice": "N2700",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        connecting = true;",
+          "rule": "Same state Dictionary, mutated in place.",
+          "used_by": [
+            "SourceNetState.source_net_client_begin_connecting_state"
+          ]
+        },
+        "connecting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        connecting = true;",
+          "rule": "Connecting flag after the call, always true.",
+          "used_by": [
+            "SourceNetState.source_net_client_begin_connecting_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientBeginConnectingProof",
+      "rule": "Source-backed NetClient.beginConnecting() state from NetClient.java."
+    },
+    "source_net_client_set_quiet_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_set_quiet_state",
+      "source_slice": "N2700",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    private boolean quiet = false;",
+          "rule": "NetClient state Dictionary holding the quiet field.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_quiet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSetQuietProof",
+      "rule": "Source-backed NetClient.setQuiet() state from NetClient.java."
+    },
+    "source_net_client_set_quiet_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_set_quiet_state",
+      "source_slice": "N2700",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        quiet = true;",
+          "rule": "Same state Dictionary, mutated in place.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_quiet_state"
+          ]
+        },
+        "quiet": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        quiet = true;",
+          "rule": "Quiet flag after the call, always true.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_quiet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSetQuietProof",
+      "rule": "Source-backed NetClient.setQuiet() state from NetClient.java."
+    },
+    "source_net_client_clear_removed_entity_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_clear_removed_entity_state",
+      "source_slice": "N2700",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    private IntSet removed = new IntSet();",
+          "rule": "NetClient state Dictionary holding the removed_ids set frame.",
+          "used_by": [
+            "SourceNetState.source_net_client_clear_removed_entity_state"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public void clearRemovedEntity(int id){",
+          "rule": "Entity id argument.",
+          "used_by": [
+            "SourceNetState.source_net_client_clear_removed_entity_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientClearRemovedEntityProof",
+      "rule": "Source-backed NetClient.clearRemovedEntity(int) state from NetClient.java."
+    },
+    "source_net_client_clear_removed_entity_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_clear_removed_entity_state",
+      "source_slice": "N2700",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        removed.remove(id);",
+          "rule": "Same state Dictionary, mutated in place.",
+          "used_by": [
+            "SourceNetState.source_net_client_clear_removed_entity_state"
+          ]
+        },
+        "removed_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        removed.remove(id);",
+          "rule": "Removed-entity id set after the removal.",
+          "used_by": [
+            "SourceNetState.source_net_client_clear_removed_entity_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientClearRemovedEntityProof",
+      "rule": "Source-backed NetClient.clearRemovedEntity(int) state from NetClient.java."
+    },
+    "source_net_client_add_removed_entity_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_add_removed_entity_state",
+      "source_slice": "N2700",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    private IntSet removed = new IntSet();",
+          "rule": "NetClient state Dictionary holding the removed_ids set frame.",
+          "used_by": [
+            "SourceNetState.source_net_client_add_removed_entity_state"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public void addRemovedEntity(int id){",
+          "rule": "Entity id argument.",
+          "used_by": [
+            "SourceNetState.source_net_client_add_removed_entity_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientAddRemovedEntityProof",
+      "rule": "Source-backed NetClient.addRemovedEntity(int) state from NetClient.java."
+    },
+    "source_net_client_add_removed_entity_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_add_removed_entity_state",
+      "source_slice": "N2700",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        removed.add(id);",
+          "rule": "Same state Dictionary, mutated in place.",
+          "used_by": [
+            "SourceNetState.source_net_client_add_removed_entity_state"
+          ]
+        },
+        "removed_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        removed.add(id);",
+          "rule": "Removed-entity id set after the add.",
+          "used_by": [
+            "SourceNetState.source_net_client_add_removed_entity_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientAddRemovedEntityProof",
+      "rule": "Source-backed NetClient.addRemovedEntity(int) state from NetClient.java."
+    },
+    "source_net_client_complete_objective_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_complete_objective_state",
+      "source_slice": "N2700",
+      "keys": {
+        "objectives": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        var obj = state.rules.objectives.get(index);",
+          "rule": "Objective token list frame (state.rules.objectives.all); entries may be null.",
+          "used_by": [
+            "SourceNetState.source_net_client_complete_objective_state"
+          ]
+        },
+        "index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void completeObjective(int index){",
+          "rule": "Objective index argument.",
+          "used_by": [
+            "SourceNetState.source_net_client_complete_objective_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientCompleteObjectiveProof",
+      "rule": "Source-backed NetClient.completeObjective(int) state from NetClient.java."
+    },
+    "source_net_client_complete_objective_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_complete_objective_state",
+      "source_slice": "N2700",
+      "keys": {
+        "done_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            obj.done();",
+          "rule": "True exactly when the indexed objective exists and done() would run; the objective logic itself is not executed.",
+          "used_by": [
+            "SourceNetState.source_net_client_complete_objective_state"
+          ]
+        },
+        "objective": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        var obj = state.rules.objectives.get(index);",
+          "rule": "The objective token at the index, or null when out of bounds or a null entry.",
+          "used_by": [
+            "SourceNetState.source_net_client_complete_objective_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientCompleteObjectiveProof",
+      "rule": "Source-backed NetClient.completeObjective(int) state from NetClient.java."
+    },
+    "source_net_client_player_disconnect_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_player_disconnect_state",
+      "source_slice": "N2700",
+      "keys": {
+        "state": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(netClient != null){",
+          "rule": "NetClient state Dictionary, or null when no client exists.",
+          "used_by": [
+            "SourceNetState.source_net_client_player_disconnect_state"
+          ]
+        },
+        "player_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        Groups.player.removeByID(playerid);",
+          "rule": "Player id list frame (Groups.player contents).",
+          "used_by": [
+            "SourceNetState.source_net_client_player_disconnect_state"
+          ]
+        },
+        "playerid": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void playerDisconnect(int playerid){",
+          "rule": "Disconnecting player id argument.",
+          "used_by": [
+            "SourceNetState.source_net_client_player_disconnect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientPlayerDisconnectProof",
+      "rule": "Source-backed NetClient.playerDisconnect(int) state from NetClient.java."
+    },
+    "source_net_client_player_disconnect_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_player_disconnect_state",
+      "source_slice": "N2700",
+      "keys": {
+        "state": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(netClient != null){",
+          "rule": "Same state Dictionary (or null), mutated in place when present.",
+          "used_by": [
+            "SourceNetState.source_net_client_player_disconnect_state"
+          ]
+        },
+        "removed_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            netClient.addRemovedEntity(playerid);",
+          "rule": "Removed-entity id set after the add; empty when state is null.",
+          "used_by": [
+            "SourceNetState.source_net_client_player_disconnect_state"
+          ]
+        },
+        "player_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        Groups.player.removeByID(playerid);",
+          "rule": "Player id list after removal, mutated in place.",
+          "used_by": [
+            "SourceNetState.source_net_client_player_disconnect_state"
+          ]
+        },
+        "player_removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        Groups.player.removeByID(playerid);",
+          "rule": "True exactly when the id was present and removed (EntityGroup.removeByID no-ops when absent).",
+          "used_by": [
+            "SourceNetState.source_net_client_player_disconnect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientPlayerDisconnectProof",
+      "rule": "Source-backed NetClient.playerDisconnect(int) state from NetClient.java."
+    },
+    "source_renderer_camera_shake_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_camera_shake_state",
+      "source_slice": "N2700",
+      "keys": {
+        "shake_intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        shakeIntensity = Math.max(shakeIntensity, Mathf.clamp(intensity, 0, 100));",
+          "rule": "Current shakeIntensity field value.",
+          "used_by": [
+            "SourceRendererState.source_renderer_camera_shake_state"
+          ]
+        },
+        "shake_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        shakeTime = Math.max(shakeTime, duration);",
+          "rule": "Current shakeTime field value.",
+          "used_by": [
+            "SourceRendererState.source_renderer_camera_shake_state"
+          ]
+        },
+        "intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void shake(float intensity, float duration){",
+          "rule": "Shake intensity argument, clamped to [0, 100] by arc Mathf.clamp.",
+          "used_by": [
+            "SourceRendererState.source_renderer_camera_shake_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void shake(float intensity, float duration){",
+          "rule": "Shake duration argument.",
+          "used_by": [
+            "SourceRendererState.source_renderer_camera_shake_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererCameraShakeProof",
+      "rule": "Source-backed Renderer.shake(float, float) state from Renderer.java."
+    },
+    "source_renderer_camera_shake_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_camera_shake_state",
+      "source_slice": "N2700",
+      "keys": {
+        "shake_intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        shakeIntensity = Math.max(shakeIntensity, Mathf.clamp(intensity, 0, 100));",
+          "rule": "shakeIntensity after max with the clamped intensity, float32.",
+          "used_by": [
+            "SourceRendererState.source_renderer_camera_shake_state"
+          ]
+        },
+        "shake_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        shakeTime = Math.max(shakeTime, duration);",
+          "rule": "shakeTime after max with the duration, float32.",
+          "used_by": [
+            "SourceRendererState.source_renderer_camera_shake_state"
+          ]
+        },
+        "shake_reduction": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        shakeReduction = shakeIntensity / shakeTime;",
+          "rule": "shakeIntensity / shakeTime recomputed from the NEW fields, float32; zero time gives inf/NaN like Java.",
+          "used_by": [
+            "SourceRendererState.source_renderer_camera_shake_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererCameraShakeProof",
+      "rule": "Source-backed Renderer.shake(float, float) state from Renderer.java."
+    },
+    "source_renderer_add_env_renderer_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_add_env_renderer_state",
+      "source_slice": "N2700",
+      "keys": {
+        "env_renderers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public Seq<EnvRenderer> envRenderers = new Seq<>();",
+          "rule": "Env renderer descriptor list frame (envRenderers contents).",
+          "used_by": [
+            "SourceRendererState.source_renderer_add_env_renderer_state"
+          ]
+        },
+        "mask": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void addEnvRenderer(int mask, Runnable render){",
+          "rule": "Environment bitmask argument (EnvRenderer.env).",
+          "used_by": [
+            "SourceRendererState.source_renderer_add_env_renderer_state"
+          ]
+        },
+        "render": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void addEnvRenderer(int mask, Runnable render){",
+          "rule": "Runnable token, stored by identity and never invoked.",
+          "used_by": [
+            "SourceRendererState.source_renderer_add_env_renderer_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererAddEnvRendererProof",
+      "rule": "Source-backed Renderer.addEnvRenderer(int, Runnable) state from Renderer.java."
+    },
+    "source_renderer_add_env_renderer_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_add_env_renderer_state",
+      "source_slice": "N2700",
+      "keys": {
+        "env_renderers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        envRenderers.add(new EnvRenderer(mask, render));",
+          "rule": "Descriptor list with the new entry appended; input list never mutated.",
+          "used_by": [
+            "SourceRendererState.source_renderer_add_env_renderer_state"
+          ]
+        },
+        "env_renderer": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        envRenderers.add(new EnvRenderer(mask, render));",
+          "rule": "The new EnvRenderer descriptor {env, renderer}.",
+          "used_by": [
+            "SourceRendererState.source_renderer_add_env_renderer_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererAddEnvRendererProof",
+      "rule": "Source-backed Renderer.addEnvRenderer(int, Runnable) state from Renderer.java."
+    },
+    "source_renderer_add_custom_background_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_add_custom_background_state",
+      "source_slice": "N2700",
+      "keys": {
+        "custom_backgrounds": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public ObjectMap<String, Runnable> customBackgrounds = new ObjectMap<>();",
+          "rule": "Custom background registry frame, name -> Runnable token.",
+          "used_by": [
+            "SourceRendererState.source_renderer_add_custom_background_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void addCustomBackground(String name, Runnable render){",
+          "rule": "Background name argument.",
+          "used_by": [
+            "SourceRendererState.source_renderer_add_custom_background_state"
+          ]
+        },
+        "render": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void addCustomBackground(String name, Runnable render){",
+          "rule": "Runnable token, stored by identity and never invoked.",
+          "used_by": [
+            "SourceRendererState.source_renderer_add_custom_background_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererAddCustomBackgroundProof",
+      "rule": "Source-backed Renderer.addCustomBackground(String, Runnable) state from Renderer.java."
+    },
+    "source_renderer_add_custom_background_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_add_custom_background_state",
+      "source_slice": "N2700",
+      "keys": {
+        "custom_backgrounds": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        customBackgrounds.put(name, render);",
+          "rule": "Registry with the entry put; input Dictionary never mutated.",
+          "used_by": [
+            "SourceRendererState.source_renderer_add_custom_background_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        customBackgrounds.put(name, render);",
+          "rule": "The name just registered.",
+          "used_by": [
+            "SourceRendererState.source_renderer_add_custom_background_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererAddCustomBackgroundProof",
+      "rule": "Source-backed Renderer.addCustomBackground(String, Runnable) state from Renderer.java."
+    },
+    "source_renderer_scale_camera_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_scale_camera_state",
+      "source_slice": "N2700",
+      "keys": {
+        "target_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    targetscale = Scl.scl(4),",
+          "rule": "Current targetscale field value.",
+          "used_by": [
+            "SourceRendererState.source_renderer_scale_camera_state"
+          ]
+        },
+        "amount": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void scaleCamera(float amount){",
+          "rule": "Zoom amount argument; the factor is (amount / 4) + 1 in float arithmetic.",
+          "used_by": [
+            "SourceRendererState.source_renderer_scale_camera_state"
+          ]
+        },
+        "logic_cutscene": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "control.input.logicCutscene frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_scale_camera_state"
+          ]
+        },
+        "min_zoom": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "minZoom field frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_scale_camera_state"
+          ]
+        },
+        "min_zoom_in_game": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "minZoomInGame field frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_scale_camera_state"
+          ]
+        },
+        "max_zoom": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "maxZoom field frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_scale_camera_state"
+          ]
+        },
+        "max_zoom_in_game": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "maxZoomInGame field frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_scale_camera_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "arc Scl scl factor frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_scale_camera_state"
+          ]
+        },
+        "debug_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "arc Scl debugScale factor frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_scale_camera_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererScaleCameraProof",
+      "rule": "Source-backed Renderer.scaleCamera(float) state from Renderer.java."
+    },
+    "source_renderer_scale_camera_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_scale_camera_state",
+      "source_slice": "N2700",
+      "keys": {
+        "target_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale *= (amount / 4) + 1;",
+          "rule": "targetscale after the multiply and clampScale(), float32.",
+          "used_by": [
+            "SourceRendererState.source_renderer_scale_camera_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererScaleCameraProof",
+      "rule": "Source-backed Renderer.scaleCamera(float) state from Renderer.java."
+    },
+    "source_renderer_set_scale_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_set_scale_state",
+      "source_slice": "N2700",
+      "keys": {
+        "scale_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void setScale(float scl){",
+          "rule": "Scale argument assigned to targetscale before clamping.",
+          "used_by": [
+            "SourceRendererState.source_renderer_set_scale_state"
+          ]
+        },
+        "logic_cutscene": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "control.input.logicCutscene frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_set_scale_state"
+          ]
+        },
+        "min_zoom": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "minZoom field frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_set_scale_state"
+          ]
+        },
+        "min_zoom_in_game": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "minZoomInGame field frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_set_scale_state"
+          ]
+        },
+        "max_zoom": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "maxZoom field frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_set_scale_state"
+          ]
+        },
+        "max_zoom_in_game": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "maxZoomInGame field frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_set_scale_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "arc Scl scl factor frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_set_scale_state"
+          ]
+        },
+        "debug_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = Mathf.clamp(targetscale, minScale(), maxScale());",
+          "rule": "arc Scl debugScale factor frame input for the clampScale callee.",
+          "used_by": [
+            "SourceRendererState.source_renderer_set_scale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererSetScaleProof",
+      "rule": "Source-backed Renderer.setScale(float) state from Renderer.java."
+    },
+    "source_renderer_set_scale_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_set_scale_state",
+      "source_slice": "N2700",
+      "keys": {
+        "target_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        targetscale = scl;",
+          "rule": "targetscale after assignment and clampScale(), float32.",
+          "used_by": [
+            "SourceRendererState.source_renderer_set_scale_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererSetScaleProof",
+      "rule": "Source-backed Renderer.setScale(float) state from Renderer.java."
+    },
+    "source_renderer_get_land_time_in_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_get_land_time_in_state",
+      "source_slice": "N2700",
+      "keys": {
+        "launch_animator_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    private @Nullable LaunchAnimator launchAnimator;",
+          "rule": "Whether launchAnimator is non-null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_land_time_in_state"
+          ]
+        },
+        "land_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    landTime,",
+          "rule": "landTime field value.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_land_time_in_state"
+          ]
+        },
+        "launch_duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        float fin = landTime / launchAnimator.launchDuration();",
+          "rule": "launchAnimator.launchDuration() precomputed.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_land_time_in_state"
+          ]
+        },
+        "launching": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    private boolean launching;",
+          "rule": "launching flag: true while launching, false while landing.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_land_time_in_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererGetLandTimeInProof",
+      "rule": "Source-backed Renderer.getLandTimeIn() state from Renderer.java."
+    },
+    "source_renderer_get_land_time_in_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_get_land_time_in_state",
+      "source_slice": "N2700",
+      "keys": {
+        "land_time_in": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return fin;",
+          "rule": "Landing/launch fraction fin, float32, deliberately NOT clamped to [0, 1] like Java.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_land_time_in_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererGetLandTimeInProof",
+      "rule": "Source-backed Renderer.getLandTimeIn() state from Renderer.java."
     }
   },
   "version": 1

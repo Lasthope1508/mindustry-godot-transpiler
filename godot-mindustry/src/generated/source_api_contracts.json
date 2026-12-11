@@ -114823,6 +114823,494 @@
       ],
       "runtime_proof": "/root/C08EventTypeUnitDamageEventSetProof",
       "rule": "Source-backed EventType.UnitDamageEvent.set(Unit, Bullet) state from EventType.java."
+    },
+    "SourceNetState.source_net_client_reset_timeout_state": {
+      "status": "active",
+      "source_slice": "N2700",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.resetTimeout()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_reset_timeout_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "timeout_time"
+      ],
+      "tests": [
+        "test_c08_net_client_reset_timeout_registration",
+        "test_all_c08_net_client_reset_timeout_input_evidence_is_exact",
+        "test_net_client_reset_timeout_state",
+        "test_reference_graph_and_actual_c08_net_client_reset_timeout"
+      ],
+      "runtime_proof": "/root/C08NetClientResetTimeoutProof",
+      "rule": "Source-backed NetClient.resetTimeout() state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_begin_connecting_state": {
+      "status": "active",
+      "source_slice": "N2700",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.beginConnecting()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_begin_connecting_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "connecting"
+      ],
+      "tests": [
+        "test_c08_net_client_begin_connecting_registration",
+        "test_all_c08_net_client_begin_connecting_input_evidence_is_exact",
+        "test_net_client_begin_connecting_state",
+        "test_reference_graph_and_actual_c08_net_client_begin_connecting"
+      ],
+      "runtime_proof": "/root/C08NetClientBeginConnectingProof",
+      "rule": "Source-backed NetClient.beginConnecting() state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_set_quiet_state": {
+      "status": "active",
+      "source_slice": "N2700",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.setQuiet()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_set_quiet_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "quiet"
+      ],
+      "tests": [
+        "test_c08_net_client_set_quiet_registration",
+        "test_all_c08_net_client_set_quiet_input_evidence_is_exact",
+        "test_net_client_set_quiet_state",
+        "test_reference_graph_and_actual_c08_net_client_set_quiet"
+      ],
+      "runtime_proof": "/root/C08NetClientSetQuietProof",
+      "rule": "Source-backed NetClient.setQuiet() state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_clear_removed_entity_state": {
+      "status": "active",
+      "source_slice": "N2700",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.clearRemovedEntity(int)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_clear_removed_entity_input.state"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_net_client_clear_removed_entity_input.id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "removed_ids"
+      ],
+      "tests": [
+        "test_c08_net_client_clear_removed_entity_registration",
+        "test_all_c08_net_client_clear_removed_entity_input_evidence_is_exact",
+        "test_net_client_clear_removed_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_clear_removed_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientClearRemovedEntityProof",
+      "rule": "Source-backed NetClient.clearRemovedEntity(int) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_add_removed_entity_state": {
+      "status": "active",
+      "source_slice": "N2700",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.addRemovedEntity(int)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_add_removed_entity_input.state"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_net_client_add_removed_entity_input.id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "removed_ids"
+      ],
+      "tests": [
+        "test_c08_net_client_add_removed_entity_registration",
+        "test_all_c08_net_client_add_removed_entity_input_evidence_is_exact",
+        "test_net_client_add_removed_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_add_removed_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientAddRemovedEntityProof",
+      "rule": "Source-backed NetClient.addRemovedEntity(int) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_complete_objective_state": {
+      "status": "active",
+      "source_slice": "N2700",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.completeObjective(int)",
+      "params": [
+        {
+          "name": "objectives",
+          "type": "Array",
+          "schema": "source_net_client_complete_objective_input.objectives"
+        },
+        {
+          "name": "index",
+          "type": "int",
+          "schema": "source_net_client_complete_objective_input.index"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "done_called",
+        "objective"
+      ],
+      "tests": [
+        "test_c08_net_client_complete_objective_registration",
+        "test_all_c08_net_client_complete_objective_input_evidence_is_exact",
+        "test_net_client_complete_objective_state",
+        "test_reference_graph_and_actual_c08_net_client_complete_objective"
+      ],
+      "runtime_proof": "/root/C08NetClientCompleteObjectiveProof",
+      "rule": "Source-backed NetClient.completeObjective(int) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_player_disconnect_state": {
+      "status": "active",
+      "source_slice": "N2700",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.playerDisconnect(int)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Variant",
+          "schema": "source_net_client_player_disconnect_input.state"
+        },
+        {
+          "name": "player_ids",
+          "type": "Array",
+          "schema": "source_net_client_player_disconnect_input.player_ids"
+        },
+        {
+          "name": "playerid",
+          "type": "int",
+          "schema": "source_net_client_player_disconnect_input.playerid"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "removed_ids",
+        "player_ids",
+        "player_removed"
+      ],
+      "tests": [
+        "test_c08_net_client_player_disconnect_registration",
+        "test_all_c08_net_client_player_disconnect_input_evidence_is_exact",
+        "test_net_client_player_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_client_player_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetClientPlayerDisconnectProof",
+      "rule": "Source-backed NetClient.playerDisconnect(int) state from NetClient.java."
+    },
+    "SourceRendererState.source_renderer_camera_shake_state": {
+      "status": "active",
+      "source_slice": "N2700",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.shake(float, float)",
+      "params": [
+        {
+          "name": "shake_intensity",
+          "type": "float",
+          "schema": "source_renderer_camera_shake_input.shake_intensity"
+        },
+        {
+          "name": "shake_time",
+          "type": "float",
+          "schema": "source_renderer_camera_shake_input.shake_time"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_renderer_camera_shake_input.intensity"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_renderer_camera_shake_input.duration"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "shake_intensity",
+        "shake_time",
+        "shake_reduction"
+      ],
+      "tests": [
+        "test_c08_renderer_camera_shake_registration",
+        "test_all_c08_renderer_camera_shake_input_evidence_is_exact",
+        "test_renderer_camera_shake_state",
+        "test_reference_graph_and_actual_c08_renderer_camera_shake"
+      ],
+      "runtime_proof": "/root/C08RendererCameraShakeProof",
+      "rule": "Source-backed Renderer.shake(float, float) state from Renderer.java."
+    },
+    "SourceRendererState.source_renderer_add_env_renderer_state": {
+      "status": "active",
+      "source_slice": "N2700",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.addEnvRenderer(int, Runnable)",
+      "params": [
+        {
+          "name": "env_renderers",
+          "type": "Array",
+          "schema": "source_renderer_add_env_renderer_input.env_renderers"
+        },
+        {
+          "name": "mask",
+          "type": "int",
+          "schema": "source_renderer_add_env_renderer_input.mask"
+        },
+        {
+          "name": "render",
+          "type": "Variant",
+          "schema": "source_renderer_add_env_renderer_input.render"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "env_renderers",
+        "env_renderer"
+      ],
+      "tests": [
+        "test_c08_renderer_add_env_renderer_registration",
+        "test_all_c08_renderer_add_env_renderer_input_evidence_is_exact",
+        "test_renderer_add_env_renderer_state",
+        "test_reference_graph_and_actual_c08_renderer_add_env_renderer"
+      ],
+      "runtime_proof": "/root/C08RendererAddEnvRendererProof",
+      "rule": "Source-backed Renderer.addEnvRenderer(int, Runnable) state from Renderer.java."
+    },
+    "SourceRendererState.source_renderer_add_custom_background_state": {
+      "status": "active",
+      "source_slice": "N2700",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.addCustomBackground(String, Runnable)",
+      "params": [
+        {
+          "name": "custom_backgrounds",
+          "type": "Dictionary",
+          "schema": "source_renderer_add_custom_background_input.custom_backgrounds"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_renderer_add_custom_background_input.name"
+        },
+        {
+          "name": "render",
+          "type": "Variant",
+          "schema": "source_renderer_add_custom_background_input.render"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "custom_backgrounds",
+        "name"
+      ],
+      "tests": [
+        "test_c08_renderer_add_custom_background_registration",
+        "test_all_c08_renderer_add_custom_background_input_evidence_is_exact",
+        "test_renderer_add_custom_background_state",
+        "test_reference_graph_and_actual_c08_renderer_add_custom_background"
+      ],
+      "runtime_proof": "/root/C08RendererAddCustomBackgroundProof",
+      "rule": "Source-backed Renderer.addCustomBackground(String, Runnable) state from Renderer.java."
+    },
+    "SourceRendererState.source_renderer_scale_camera_state": {
+      "status": "active",
+      "source_slice": "N2700",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.scaleCamera(float)",
+      "params": [
+        {
+          "name": "target_scale",
+          "type": "float",
+          "schema": "source_renderer_scale_camera_input.target_scale"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "schema": "source_renderer_scale_camera_input.amount"
+        },
+        {
+          "name": "logic_cutscene",
+          "type": "bool",
+          "schema": "source_renderer_scale_camera_input.logic_cutscene"
+        },
+        {
+          "name": "min_zoom",
+          "type": "float",
+          "schema": "source_renderer_scale_camera_input.min_zoom"
+        },
+        {
+          "name": "min_zoom_in_game",
+          "type": "float",
+          "schema": "source_renderer_scale_camera_input.min_zoom_in_game"
+        },
+        {
+          "name": "max_zoom",
+          "type": "float",
+          "schema": "source_renderer_scale_camera_input.max_zoom"
+        },
+        {
+          "name": "max_zoom_in_game",
+          "type": "float",
+          "schema": "source_renderer_scale_camera_input.max_zoom_in_game"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_renderer_scale_camera_input.scl"
+        },
+        {
+          "name": "debug_scale",
+          "type": "float",
+          "schema": "source_renderer_scale_camera_input.debug_scale"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "target_scale"
+      ],
+      "tests": [
+        "test_c08_renderer_scale_camera_registration",
+        "test_all_c08_renderer_scale_camera_input_evidence_is_exact",
+        "test_renderer_scale_camera_state",
+        "test_reference_graph_and_actual_c08_renderer_scale_camera"
+      ],
+      "runtime_proof": "/root/C08RendererScaleCameraProof",
+      "rule": "Source-backed Renderer.scaleCamera(float) state from Renderer.java."
+    },
+    "SourceRendererState.source_renderer_set_scale_state": {
+      "status": "active",
+      "source_slice": "N2700",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.setScale(float)",
+      "params": [
+        {
+          "name": "scale_value",
+          "type": "float",
+          "schema": "source_renderer_set_scale_input.scale_value"
+        },
+        {
+          "name": "logic_cutscene",
+          "type": "bool",
+          "schema": "source_renderer_set_scale_input.logic_cutscene"
+        },
+        {
+          "name": "min_zoom",
+          "type": "float",
+          "schema": "source_renderer_set_scale_input.min_zoom"
+        },
+        {
+          "name": "min_zoom_in_game",
+          "type": "float",
+          "schema": "source_renderer_set_scale_input.min_zoom_in_game"
+        },
+        {
+          "name": "max_zoom",
+          "type": "float",
+          "schema": "source_renderer_set_scale_input.max_zoom"
+        },
+        {
+          "name": "max_zoom_in_game",
+          "type": "float",
+          "schema": "source_renderer_set_scale_input.max_zoom_in_game"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_renderer_set_scale_input.scl"
+        },
+        {
+          "name": "debug_scale",
+          "type": "float",
+          "schema": "source_renderer_set_scale_input.debug_scale"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "target_scale"
+      ],
+      "tests": [
+        "test_c08_renderer_set_scale_registration",
+        "test_all_c08_renderer_set_scale_input_evidence_is_exact",
+        "test_renderer_set_scale_state",
+        "test_reference_graph_and_actual_c08_renderer_set_scale"
+      ],
+      "runtime_proof": "/root/C08RendererSetScaleProof",
+      "rule": "Source-backed Renderer.setScale(float) state from Renderer.java."
+    },
+    "SourceRendererState.source_renderer_get_land_time_in_state": {
+      "status": "active",
+      "source_slice": "N2700",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.getLandTimeIn()",
+      "params": [
+        {
+          "name": "launch_animator_present",
+          "type": "bool",
+          "schema": "source_renderer_get_land_time_in_input.launch_animator_present"
+        },
+        {
+          "name": "land_time",
+          "type": "float",
+          "schema": "source_renderer_get_land_time_in_input.land_time"
+        },
+        {
+          "name": "launch_duration",
+          "type": "float",
+          "schema": "source_renderer_get_land_time_in_input.launch_duration"
+        },
+        {
+          "name": "launching",
+          "type": "bool",
+          "schema": "source_renderer_get_land_time_in_input.launching"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "land_time_in"
+      ],
+      "tests": [
+        "test_c08_renderer_get_land_time_in_registration",
+        "test_all_c08_renderer_get_land_time_in_input_evidence_is_exact",
+        "test_renderer_get_land_time_in_state",
+        "test_reference_graph_and_actual_c08_renderer_get_land_time_in"
+      ],
+      "runtime_proof": "/root/C08RendererGetLandTimeInProof",
+      "rule": "Source-backed Renderer.getLandTimeIn() state from Renderer.java."
     }
   },
   "policy": {
