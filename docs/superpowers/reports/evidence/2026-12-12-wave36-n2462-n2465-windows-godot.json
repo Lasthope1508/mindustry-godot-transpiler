@@ -1,0 +1,30 @@
+{
+  "integration_sha": "4c96a61cdb8fa46f3f6863622ff091c1c0612172",
+  "engine": "4.6.2.stable.official.71f334935",
+  "slices": {
+    "N2462": {
+      "tests": 4,
+      "subtests": 18,
+      "passed": true
+    },
+    "N2463": {
+      "tests": 4,
+      "subtests": 48,
+      "passed": true
+    },
+    "N2464": {
+      "tests": 4,
+      "subtests": 29,
+      "passed": true
+    },
+    "N2465": {
+      "tests": 4,
+      "subtests": 36,
+      "passed": true
+    }
+  },
+  "total_tests": 16,
+  "total_subtests": 131,
+  "port_7777": "free before each run and released after",
+  "errors": []
+}
