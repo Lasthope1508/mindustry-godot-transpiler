@@ -28,6 +28,7 @@ def render_witness_cohort(project: Path, upstream_java: Path) -> str:
     base = build_lvar_value_cohort(project, upstream_java)
     hashes = {'Base': base['methods']['mindustry.logic.LVar.obj()'][0]['sha256']}
     resources = {'Base': RESOURCE, **{name: PREFIX + name + '.gd' for name in AUTHORITY}}
+    aliases = {name: name + 'Ref' if name != 'Base' else name for name in resources}
     for name, (digest, parent, own) in AUTHORITY.items():
         raw = (project / resources[name].removeprefix('res://')).read_bytes().replace(b'\r\n', b'\n')
         if hashlib.sha256(raw).hexdigest() != digest:
@@ -42,7 +43,7 @@ def render_witness_cohort(project: Path, upstream_java: Path) -> str:
         hashes[name] = digest
     lines = ['# Generated proof-only cohort. NEVER enroll in production.', 'extends RefCounted', '']
     for name, resource in resources.items():
-        lines.append(f'const {name} = preload("{resource}")')
+        lines.append(f'const {aliases[name]} = preload("{resource}")')
     lines += ['', 'const METHODS := {']
     for method, names in ENROLLED.items():
         lines.append(f'\t"mindustry.logic.LVar.{method}()": [')
@@ -51,7 +52,7 @@ def render_witness_cohort(project: Path, upstream_java: Path) -> str:
             while chain[-1] != 'Base':
                 chain.append(AUTHORITY[chain[-1]][1])
             digests = ', '.join('"' + hashes[item] + '"' for item in chain)
-            lines += ['\t\t{"script": ' + name + ', "chain": [' + ', '.join(chain) + '],',
+            lines += ['\t\t{"script": ' + aliases[name] + ', "chain": [' + ', '.join(aliases[item] for item in chain) + '],',
                       '\t\t "sha256": "' + hashes[name] + '", "chain_sha256": [' + digests + ']},']
         lines.append('\t],')
     return '\n'.join(lines + ['}', ''])
