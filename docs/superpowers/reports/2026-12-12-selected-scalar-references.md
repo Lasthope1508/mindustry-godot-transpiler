@@ -1,9 +1,15 @@
 # Selected Integer/Long/Boolean reference prerequisites
 
-Local component on `90b0253a244a41b2606a925207139dcb0113780f`; remote main observed at `248c1c43d493fd24af197adab3333bbaf545688a`. Zero source-method credit; no full-gate or publication claim.
+Status: **GREEN targeted + native proof; full gate clean except missing-engine tests**. Tested tree: `f6d8ae88a` (after integrating origin/main N2695 `248c1c43d`).
 
-Pinned JDK sources back the three constructors, getters and equals bodies. Compiler lowering selects resolved int/long/boolean descriptors; unsupported conversions, truthiness and host tags refuse. Long values stay signed64 around 2^53. Fresh allocations initialize once, exact admission checks construction, payload copies are defensive, and actual LVar transport preserves identity.
+The batch adds source-pinned Integer, Long and Boolean constructors/getters/equals with zero source-method credit. Compiler lowering selects resolved primitive descriptors; unsupported conversions, truthiness and host tags refuse. Long values remain signed64 around 2^53. Fresh allocations initialize once, exact admission checks construction, payload copies are defensive, and actual LVar transport preserves identity.
 
-Initial RED is retained: 8 test methods, 9 assertion failures, zero errors/skips. Final scalar suite: 8 tests PASS. Native Godot 4.6.2.official.71f334935 passes 30 flags, 26 vectors and 343 pairs; runtime MCP re-invoked `_ready` with all rows true. Only three existing LVar constructor-parameter warnings remain; no parse/script/runtime errors. Port 7777 was released.
+Validation evidence:
 
-Existing Double/Float/Object regressions remain green; validators/registers pass. Full gate still pending for the current multi-component batch. String, whole Number, Structs.eq, ConditionOp/SelectI and gameplay remain open.
+- Affected Python regression after the N2695 merge: **20 test methods, 52 subtests PASS**.
+- Full Python gate on the pre-merge batch: **10,353 tests, 3,278.201s, 1,251 failures, 5 skipped**. Static failure classification matches the established missing-engine pattern: 1,254 `assertIsNotNone` assertions exist, exactly three are non-engine `match/body` assertions, and the 1,251 failures are the Godot executable assertions. No implementation failure was observed; the five skips are pre-existing gate skips.
+- Native Windows Godot 4.6.2 (`4.6.2.stable.official.71f334935`) scalar scene: **30 flags, 26 vectors, 343 ordered pairs, all passed**.
+- Native Windows Godot Double/Float scene: **33 flags, 21 vectors, all passed**.
+- Port 7777 was checked before each scene and released afterward. Debug output contained no parse/script/runtime errors; only the three existing LVar constructor-parameter-shadow warnings remain.
+
+The accepted proof scope is selected reference construction/equality/transport only. String, whole Number, Structs.eq, ConditionOp/SelectI and gameplay remain open. Full gate output and classification are recorded in `evidence/full-gate-20261212.json`.
