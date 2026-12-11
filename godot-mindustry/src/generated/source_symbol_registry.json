@@ -238922,6 +238922,454 @@
         "test_reference_graph_and_actual_c08_arc_net_provider_get_connections"
       ],
       "runtime_proof": "/root/C08ArcNetProviderGetConnectionsProof"
+    },
+    "source_administration_remove_subnet_ban_input.ip": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_remove_subnet_ban_state",
+      "godot_symbol": "source_administration_remove_subnet_ban_input.ip",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.removeSubnetBan(String)",
+      "java_expr": "    public void removeSubnetBan(String ip){",
+      "rule": "Subnet string to remove; null removes the first null entry (arc Seq.remove identity branch).",
+      "tests": [
+        "test_c08_administration_remove_subnet_ban_registration",
+        "test_all_c08_administration_remove_subnet_ban_input_evidence_is_exact",
+        "test_administration_remove_subnet_ban_state",
+        "test_reference_graph_and_actual_c08_administration_remove_subnet_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationRemoveSubnetBanProof"
+    },
+    "source_administration_remove_subnet_ban_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_remove_subnet_ban_state",
+      "godot_symbol": "source_administration_remove_subnet_ban_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.removeSubnetBan(String)",
+      "java_expr": "        subnetBans.remove(ip);",
+      "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, modified}; mutated in place.",
+      "tests": [
+        "test_c08_administration_remove_subnet_ban_registration",
+        "test_all_c08_administration_remove_subnet_ban_input_evidence_is_exact",
+        "test_administration_remove_subnet_ban_state",
+        "test_reference_graph_and_actual_c08_administration_remove_subnet_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationRemoveSubnetBanProof"
+    },
+    "source_administration_remove_subnet_ban_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_remove_subnet_ban_state",
+      "godot_symbol": "source_administration_remove_subnet_ban_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.removeSubnetBan(String)",
+      "java_expr": "        subnetBans.remove(ip);",
+      "rule": "Same state Dictionary, first matching subnet ban removed with ordered shift.",
+      "tests": [
+        "test_c08_administration_remove_subnet_ban_registration",
+        "test_all_c08_administration_remove_subnet_ban_input_evidence_is_exact",
+        "test_administration_remove_subnet_ban_state",
+        "test_reference_graph_and_actual_c08_administration_remove_subnet_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationRemoveSubnetBanProof"
+    },
+    "source_administration_remove_subnet_ban_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_remove_subnet_ban_state",
+      "godot_symbol": "source_administration_remove_subnet_ban_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.removeSubnetBan(String)",
+      "java_expr": "        save();",
+      "rule": "Modified flag after save() delegation; always true.",
+      "tests": [
+        "test_c08_administration_remove_subnet_ban_registration",
+        "test_all_c08_administration_remove_subnet_ban_input_evidence_is_exact",
+        "test_administration_remove_subnet_ban_state",
+        "test_reference_graph_and_actual_c08_administration_remove_subnet_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationRemoveSubnetBanProof"
+    },
+    "source_administration_add_subnet_ban_input.ip": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_subnet_ban_state",
+      "godot_symbol": "source_administration_add_subnet_ban_input.ip",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addSubnetBan(String)",
+      "java_expr": "    public void addSubnetBan(String ip){",
+      "rule": "Subnet string to append; duplicates and null are appended as-is.",
+      "tests": [
+        "test_c08_administration_add_subnet_ban_registration",
+        "test_all_c08_administration_add_subnet_ban_input_evidence_is_exact",
+        "test_administration_add_subnet_ban_state",
+        "test_reference_graph_and_actual_c08_administration_add_subnet_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddSubnetBanProof"
+    },
+    "source_administration_add_subnet_ban_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_subnet_ban_state",
+      "godot_symbol": "source_administration_add_subnet_ban_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addSubnetBan(String)",
+      "java_expr": "        subnetBans.add(ip);",
+      "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, modified}; mutated in place.",
+      "tests": [
+        "test_c08_administration_add_subnet_ban_registration",
+        "test_all_c08_administration_add_subnet_ban_input_evidence_is_exact",
+        "test_administration_add_subnet_ban_state",
+        "test_reference_graph_and_actual_c08_administration_add_subnet_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddSubnetBanProof"
+    },
+    "source_administration_add_subnet_ban_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_subnet_ban_state",
+      "godot_symbol": "source_administration_add_subnet_ban_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addSubnetBan(String)",
+      "java_expr": "        subnetBans.add(ip);",
+      "rule": "Same state Dictionary with the subnet ban appended.",
+      "tests": [
+        "test_c08_administration_add_subnet_ban_registration",
+        "test_all_c08_administration_add_subnet_ban_input_evidence_is_exact",
+        "test_administration_add_subnet_ban_state",
+        "test_reference_graph_and_actual_c08_administration_add_subnet_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddSubnetBanProof"
+    },
+    "source_administration_add_subnet_ban_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_subnet_ban_state",
+      "godot_symbol": "source_administration_add_subnet_ban_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addSubnetBan(String)",
+      "java_expr": "        save();",
+      "rule": "Modified flag after save() delegation; always true.",
+      "tests": [
+        "test_c08_administration_add_subnet_ban_registration",
+        "test_all_c08_administration_add_subnet_ban_input_evidence_is_exact",
+        "test_administration_add_subnet_ban_state",
+        "test_reference_graph_and_actual_c08_administration_add_subnet_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddSubnetBanProof"
+    },
+    "source_administration_add_name_ban_input.regex": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_name_ban_state",
+      "godot_symbol": "source_administration_add_name_ban_input.regex",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addNameBan(String)",
+      "java_expr": "    public void addNameBan(String regex) throws PatternSyntaxException{",
+      "rule": "Regex source compiled with Pattern.CASE_INSENSITIVE (flag 2).",
+      "tests": [
+        "test_c08_administration_add_name_ban_registration",
+        "test_all_c08_administration_add_name_ban_input_evidence_is_exact",
+        "test_administration_add_name_ban_state",
+        "test_reference_graph_and_actual_c08_administration_add_name_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddNameBanProof"
+    },
+    "source_administration_add_name_ban_input.compile_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_name_ban_state",
+      "godot_symbol": "source_administration_add_name_ban_input.compile_error",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addNameBan(String)",
+      "java_expr": "        bannedNames.add(Pattern.compile(regex, Pattern.CASE_INSENSITIVE));",
+      "rule": "Precomputed Pattern.compile failure text; empty when the regex compiles. Non-empty models the thrown PatternSyntaxException: nothing is added and save() is not reached.",
+      "tests": [
+        "test_c08_administration_add_name_ban_registration",
+        "test_all_c08_administration_add_name_ban_input_evidence_is_exact",
+        "test_administration_add_name_ban_state",
+        "test_reference_graph_and_actual_c08_administration_add_name_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddNameBanProof"
+    },
+    "source_administration_add_name_ban_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_name_ban_state",
+      "godot_symbol": "source_administration_add_name_ban_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addNameBan(String)",
+      "java_expr": "        bannedNames.add(Pattern.compile(regex, Pattern.CASE_INSENSITIVE));",
+      "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, modified}; mutated in place.",
+      "tests": [
+        "test_c08_administration_add_name_ban_registration",
+        "test_all_c08_administration_add_name_ban_input_evidence_is_exact",
+        "test_administration_add_name_ban_state",
+        "test_reference_graph_and_actual_c08_administration_add_name_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddNameBanProof"
+    },
+    "source_administration_add_name_ban_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_name_ban_state",
+      "godot_symbol": "source_administration_add_name_ban_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addNameBan(String)",
+      "java_expr": "        bannedNames.add(Pattern.compile(regex, Pattern.CASE_INSENSITIVE));",
+      "rule": "Same state Dictionary with {pattern, flags} appended on success.",
+      "tests": [
+        "test_c08_administration_add_name_ban_registration",
+        "test_all_c08_administration_add_name_ban_input_evidence_is_exact",
+        "test_administration_add_name_ban_state",
+        "test_reference_graph_and_actual_c08_administration_add_name_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddNameBanProof"
+    },
+    "source_administration_add_name_ban_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_name_ban_state",
+      "godot_symbol": "source_administration_add_name_ban_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addNameBan(String)",
+      "java_expr": "        save();",
+      "rule": "Modified flag after the call; set only on successful compile + save().",
+      "tests": [
+        "test_c08_administration_add_name_ban_registration",
+        "test_all_c08_administration_add_name_ban_input_evidence_is_exact",
+        "test_administration_add_name_ban_state",
+        "test_reference_graph_and_actual_c08_administration_add_name_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddNameBanProof"
+    },
+    "source_administration_add_name_ban_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_add_name_ban_state",
+      "godot_symbol": "source_administration_add_name_ban_result.error",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.addNameBan(String)",
+      "java_expr": "    public void addNameBan(String regex) throws PatternSyntaxException{",
+      "rule": "Empty on success, or the PatternSyntaxException text when compile fails.",
+      "tests": [
+        "test_c08_administration_add_name_ban_registration",
+        "test_all_c08_administration_add_name_ban_input_evidence_is_exact",
+        "test_administration_add_name_ban_state",
+        "test_reference_graph_and_actual_c08_administration_add_name_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddNameBanProof"
+    },
+    "source_administration_admin_player_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_admin_player_state",
+      "godot_symbol": "source_administration_admin_player_input.id",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.adminPlayer(String, String)",
+      "java_expr": "    public boolean adminPlayer(String id, String usid){",
+      "rule": "Player UUID key into the player_info frame.",
+      "tests": [
+        "test_c08_administration_admin_player_registration",
+        "test_all_c08_administration_admin_player_input_evidence_is_exact",
+        "test_administration_admin_player_state",
+        "test_reference_graph_and_actual_c08_administration_admin_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationAdminPlayerProof"
+    },
+    "source_administration_admin_player_input.usid": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_admin_player_state",
+      "godot_symbol": "source_administration_admin_player_input.usid",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.adminPlayer(String, String)",
+      "java_expr": "        info.adminUsid = usid;",
+      "rule": "Admin usid stored on the PlayerInfo.",
+      "tests": [
+        "test_c08_administration_admin_player_registration",
+        "test_all_c08_administration_admin_player_input_evidence_is_exact",
+        "test_administration_admin_player_state",
+        "test_reference_graph_and_actual_c08_administration_admin_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationAdminPlayerProof"
+    },
+    "source_administration_admin_player_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_admin_player_state",
+      "godot_symbol": "source_administration_admin_player_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.adminPlayer(String, String)",
+      "java_expr": "        PlayerInfo info = getCreateInfo(id);",
+      "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, modified}; mutated in place.",
+      "tests": [
+        "test_c08_administration_admin_player_registration",
+        "test_all_c08_administration_admin_player_input_evidence_is_exact",
+        "test_administration_admin_player_state",
+        "test_reference_graph_and_actual_c08_administration_admin_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationAdminPlayerProof"
+    },
+    "source_administration_admin_player_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_admin_player_state",
+      "godot_symbol": "source_administration_admin_player_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.adminPlayer(String, String)",
+      "java_expr": "        info.admin = true;",
+      "rule": "Same state Dictionary with the info made admin.",
+      "tests": [
+        "test_c08_administration_admin_player_registration",
+        "test_all_c08_administration_admin_player_input_evidence_is_exact",
+        "test_administration_admin_player_state",
+        "test_reference_graph_and_actual_c08_administration_admin_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationAdminPlayerProof"
+    },
+    "source_administration_admin_player_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_admin_player_state",
+      "godot_symbol": "source_administration_admin_player_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.adminPlayer(String, String)",
+      "java_expr": "        save();",
+      "rule": "Modified flag after save() delegation; always true.",
+      "tests": [
+        "test_c08_administration_admin_player_registration",
+        "test_all_c08_administration_admin_player_input_evidence_is_exact",
+        "test_administration_admin_player_state",
+        "test_reference_graph_and_actual_c08_administration_admin_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationAdminPlayerProof"
+    },
+    "source_administration_admin_player_result.was_admin": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_admin_player_state",
+      "godot_symbol": "source_administration_admin_player_result.was_admin",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.adminPlayer(String, String)",
+      "java_expr": "        return wasAdmin;",
+      "rule": "Whether the player was already an admin before this call.",
+      "tests": [
+        "test_c08_administration_admin_player_registration",
+        "test_all_c08_administration_admin_player_input_evidence_is_exact",
+        "test_administration_admin_player_state",
+        "test_reference_graph_and_actual_c08_administration_admin_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationAdminPlayerProof"
+    },
+    "source_administration_un_admin_player_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_un_admin_player_state",
+      "godot_symbol": "source_administration_un_admin_player_input.id",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unAdminPlayer(String)",
+      "java_expr": "    public boolean unAdminPlayer(String id){",
+      "rule": "Player UUID key into the player_info frame.",
+      "tests": [
+        "test_c08_administration_un_admin_player_registration",
+        "test_all_c08_administration_un_admin_player_input_evidence_is_exact",
+        "test_administration_un_admin_player_state",
+        "test_reference_graph_and_actual_c08_administration_un_admin_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnAdminPlayerProof"
+    },
+    "source_administration_un_admin_player_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_un_admin_player_state",
+      "godot_symbol": "source_administration_un_admin_player_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unAdminPlayer(String)",
+      "java_expr": "        PlayerInfo info = getCreateInfo(id);",
+      "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, modified}; mutated in place.",
+      "tests": [
+        "test_c08_administration_un_admin_player_registration",
+        "test_all_c08_administration_un_admin_player_input_evidence_is_exact",
+        "test_administration_un_admin_player_state",
+        "test_reference_graph_and_actual_c08_administration_un_admin_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnAdminPlayerProof"
+    },
+    "source_administration_un_admin_player_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_un_admin_player_state",
+      "godot_symbol": "source_administration_un_admin_player_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unAdminPlayer(String)",
+      "java_expr": "        info.admin = false;",
+      "rule": "Same state Dictionary; admin cleared only when it was set, admin_usid kept.",
+      "tests": [
+        "test_c08_administration_un_admin_player_registration",
+        "test_all_c08_administration_un_admin_player_input_evidence_is_exact",
+        "test_administration_un_admin_player_state",
+        "test_reference_graph_and_actual_c08_administration_un_admin_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnAdminPlayerProof"
+    },
+    "source_administration_un_admin_player_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_un_admin_player_state",
+      "godot_symbol": "source_administration_un_admin_player_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unAdminPlayer(String)",
+      "java_expr": "        save();",
+      "rule": "Modified flag after the call; set by the save() on the admin path, or by getCreateInfo creation for an absent id.",
+      "tests": [
+        "test_c08_administration_un_admin_player_registration",
+        "test_all_c08_administration_un_admin_player_input_evidence_is_exact",
+        "test_administration_un_admin_player_state",
+        "test_reference_graph_and_actual_c08_administration_un_admin_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnAdminPlayerProof"
+    },
+    "source_administration_un_admin_player_result.was_admin": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_un_admin_player_state",
+      "godot_symbol": "source_administration_un_admin_player_result.was_admin",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unAdminPlayer(String)",
+      "java_expr": "        return true;",
+      "rule": "Whether the player was an admin in the first place.",
+      "tests": [
+        "test_c08_administration_un_admin_player_registration",
+        "test_all_c08_administration_un_admin_player_input_evidence_is_exact",
+        "test_administration_un_admin_player_state",
+        "test_reference_graph_and_actual_c08_administration_un_admin_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnAdminPlayerProof"
+    },
+    "source_administration_save_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_save_state",
+      "godot_symbol": "source_administration_save_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.save()",
+      "java_expr": "    public void save(){",
+      "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, modified}; mutated in place.",
+      "tests": [
+        "test_c08_administration_save_registration",
+        "test_all_c08_administration_save_input_evidence_is_exact",
+        "test_administration_save_state",
+        "test_reference_graph_and_actual_c08_administration_save"
+      ],
+      "runtime_proof": "/root/C08AdministrationSaveProof"
+    },
+    "source_administration_save_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_save_state",
+      "godot_symbol": "source_administration_save_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.save()",
+      "java_expr": "        modified = true;",
+      "rule": "Same state Dictionary with modified set; no settings write.",
+      "tests": [
+        "test_c08_administration_save_registration",
+        "test_all_c08_administration_save_input_evidence_is_exact",
+        "test_administration_save_state",
+        "test_reference_graph_and_actual_c08_administration_save"
+      ],
+      "runtime_proof": "/root/C08AdministrationSaveProof"
+    },
+    "source_administration_save_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_save_state",
+      "godot_symbol": "source_administration_save_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.save()",
+      "java_expr": "        modified = true;",
+      "rule": "Modified flag after the call; always true.",
+      "tests": [
+        "test_c08_administration_save_registration",
+        "test_all_c08_administration_save_input_evidence_is_exact",
+        "test_administration_save_state",
+        "test_reference_graph_and_actual_c08_administration_save"
+      ],
+      "runtime_proof": "/root/C08AdministrationSaveProof"
     }
   },
   "version": 1

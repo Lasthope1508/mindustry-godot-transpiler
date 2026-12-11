@@ -113564,6 +113564,200 @@
       ],
       "runtime_proof": "/root/C08ArcNetProviderGetConnectionsProof",
       "rule": "Source-backed ArcNetProvider.getConnections() state from ArcNetProvider.java."
+    },
+    "SourceAdministrationState.source_administration_remove_subnet_ban_state": {
+      "status": "active",
+      "source_slice": "N2695",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.removeSubnetBan(String)",
+      "params": [
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_administration_remove_subnet_ban_input.ip"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_remove_subnet_ban_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified"
+      ],
+      "tests": [
+        "test_c08_administration_remove_subnet_ban_registration",
+        "test_all_c08_administration_remove_subnet_ban_input_evidence_is_exact",
+        "test_administration_remove_subnet_ban_state",
+        "test_reference_graph_and_actual_c08_administration_remove_subnet_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationRemoveSubnetBanProof",
+      "rule": "Source-backed Administration.removeSubnetBan(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_add_subnet_ban_state": {
+      "status": "active",
+      "source_slice": "N2695",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.addSubnetBan(String)",
+      "params": [
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_administration_add_subnet_ban_input.ip"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_add_subnet_ban_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified"
+      ],
+      "tests": [
+        "test_c08_administration_add_subnet_ban_registration",
+        "test_all_c08_administration_add_subnet_ban_input_evidence_is_exact",
+        "test_administration_add_subnet_ban_state",
+        "test_reference_graph_and_actual_c08_administration_add_subnet_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddSubnetBanProof",
+      "rule": "Source-backed Administration.addSubnetBan(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_add_name_ban_state": {
+      "status": "active",
+      "source_slice": "N2695",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.addNameBan(String)",
+      "params": [
+        {
+          "name": "regex",
+          "type": "String",
+          "schema": "source_administration_add_name_ban_input.regex"
+        },
+        {
+          "name": "compile_error",
+          "type": "String",
+          "schema": "source_administration_add_name_ban_input.compile_error"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_add_name_ban_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "error"
+      ],
+      "tests": [
+        "test_c08_administration_add_name_ban_registration",
+        "test_all_c08_administration_add_name_ban_input_evidence_is_exact",
+        "test_administration_add_name_ban_state",
+        "test_reference_graph_and_actual_c08_administration_add_name_ban"
+      ],
+      "runtime_proof": "/root/C08AdministrationAddNameBanProof",
+      "rule": "Source-backed Administration.addNameBan(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_admin_player_state": {
+      "status": "active",
+      "source_slice": "N2695",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.adminPlayer(String, String)",
+      "params": [
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_administration_admin_player_input.id"
+        },
+        {
+          "name": "usid",
+          "type": "String",
+          "schema": "source_administration_admin_player_input.usid"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_admin_player_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "was_admin"
+      ],
+      "tests": [
+        "test_c08_administration_admin_player_registration",
+        "test_all_c08_administration_admin_player_input_evidence_is_exact",
+        "test_administration_admin_player_state",
+        "test_reference_graph_and_actual_c08_administration_admin_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationAdminPlayerProof",
+      "rule": "Source-backed Administration.adminPlayer(String, String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_un_admin_player_state": {
+      "status": "active",
+      "source_slice": "N2695",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.unAdminPlayer(String)",
+      "params": [
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_administration_un_admin_player_input.id"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_un_admin_player_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "was_admin"
+      ],
+      "tests": [
+        "test_c08_administration_un_admin_player_registration",
+        "test_all_c08_administration_un_admin_player_input_evidence_is_exact",
+        "test_administration_un_admin_player_state",
+        "test_reference_graph_and_actual_c08_administration_un_admin_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnAdminPlayerProof",
+      "rule": "Source-backed Administration.unAdminPlayer(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_save_state": {
+      "status": "active",
+      "source_slice": "N2695",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.save()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_save_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified"
+      ],
+      "tests": [
+        "test_c08_administration_save_registration",
+        "test_all_c08_administration_save_input_evidence_is_exact",
+        "test_administration_save_state",
+        "test_reference_graph_and_actual_c08_administration_save"
+      ],
+      "runtime_proof": "/root/C08AdministrationSaveProof",
+      "rule": "Source-backed Administration.save() state from Administration.java."
     }
   },
   "policy": {

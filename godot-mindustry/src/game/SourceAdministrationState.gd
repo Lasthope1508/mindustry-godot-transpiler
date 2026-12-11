@@ -558,3 +558,93 @@ static func _strip_colors(text: String) -> String:
 # this function sits after the Config block.
 static func source_player_info_plain_last_name_state(last_name: String) -> Dictionary:
 	return {"plain_last_name": _strip_colors(last_name)}
+
+# Administration mutators (N2695, C8-33 SLOT-B8).
+# Frame: state Dictionary {subnet_bans: Array,
+# banned_names: Array, player_info: Dictionary,
+# modified: bool} mutated in place; save() only
+# sets the modified flag. The ban/unban IP/ID
+# family and forceSave are Windows-line Tier-C
+# and are not ported here.
+
+# Administration.removeSubnetBan(String)
+# (Administration.java:125-128): ordered Seq.remove
+# deletes the first equals match and shifts the
+# rest left; a null ip removes the first null
+# entry. save() runs even when nothing matched.
+static func source_administration_remove_subnet_ban_state(ip: Variant, state: Dictionary) -> Dictionary:
+	var bans: Array = state.get("subnet_bans", [])
+	for i in bans.size():
+		if bans[i] == ip:
+			bans.remove_at(i)
+			break
+	source_administration_save_state(state)
+	return {"state": state, "modified": state.get("modified", false)}
+
+# Administration.addSubnetBan(String)
+# (Administration.java:130-133): Seq.add appends
+# unconditionally, duplicates and null included.
+static func source_administration_add_subnet_ban_state(ip: Variant, state: Dictionary) -> Dictionary:
+	var bans: Array = state.get("subnet_bans", [])
+	bans.append(ip)
+	source_administration_save_state(state)
+	return {"state": state, "modified": state.get("modified", false)}
+
+# Administration.addNameBan(String)
+# (Administration.java:139-142): Pattern.compile
+# with CASE_INSENSITIVE (flag 2). A compile
+# failure throws before the add and the save, so
+# the precomputed compile_error leaves state and
+# modified untouched.
+static func source_administration_add_name_ban_state(regex: String, compile_error: String, state: Dictionary) -> Dictionary:
+	if compile_error != "":
+		return {"state": state, "modified": state.get("modified", false), "error": compile_error}
+	var names: Array = state.get("banned_names", [])
+	names.append({"pattern": regex, "flags": 2})
+	source_administration_save_state(state)
+	return {"state": state, "modified": state.get("modified", false), "error": ""}
+
+# Administration.getCreateInfo(String)
+# (Administration.java:459-468), private callee
+# modelled for adminPlayer/unAdminPlayer: an
+# absent id creates the info, puts it and saves.
+static func _administration_get_create_info(state: Dictionary, id: String) -> Dictionary:
+	var player_info: Dictionary = state.get("player_info", {})
+	if player_info.has(id):
+		return player_info[id]
+	var info := {"id": id, "admin": false, "admin_usid": null}
+	player_info[id] = info
+	source_administration_save_state(state)
+	return info
+
+# Administration.adminPlayer(String, String)
+# (Administration.java:328-338): wasAdmin is read
+# before adminUsid/admin are overwritten.
+static func source_administration_admin_player_state(id: String, usid: String, state: Dictionary) -> Dictionary:
+	var info := _administration_get_create_info(state, id)
+	var was_admin: bool = info.get("admin", false)
+	info["admin_usid"] = usid
+	info["admin"] = true
+	source_administration_save_state(state)
+	return {"state": state, "modified": state.get("modified", false), "was_admin": was_admin}
+
+# Administration.unAdminPlayer(String)
+# (Administration.java:344-353): getCreateInfo runs
+# before the admin check, so an absent id is
+# created and saved yet returns false; adminUsid
+# is never cleared.
+static func source_administration_un_admin_player_state(id: String, state: Dictionary) -> Dictionary:
+	var info := _administration_get_create_info(state, id)
+	if not info.get("admin", false):
+		return {"state": state, "modified": state.get("modified", false), "was_admin": false}
+	info["admin"] = false
+	source_administration_save_state(state)
+	return {"state": state, "modified": state.get("modified", false), "was_admin": true}
+
+# Administration.save() (Administration.java:
+# 470-472): only the modified flag is set; the
+# settings write lives in forceSave (Windows
+# line, not ported).
+static func source_administration_save_state(state: Dictionary) -> Dictionary:
+	state["modified"] = true
+	return {"state": state, "modified": true}

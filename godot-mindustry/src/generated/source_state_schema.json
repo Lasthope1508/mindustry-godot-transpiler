@@ -307920,6 +307920,394 @@
       },
       "runtime_proof": "/root/C08ArcNetProviderGetConnectionsProof",
       "rule": "Source-backed ArcNetProvider.getConnections() state from ArcNetProvider.java."
+    },
+    "source_administration_remove_subnet_ban_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_remove_subnet_ban_state",
+      "source_slice": "N2695",
+      "keys": {
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public void removeSubnetBan(String ip){",
+          "rule": "Subnet string to remove; null removes the first null entry (arc Seq.remove identity branch).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_remove_subnet_ban_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        subnetBans.remove(ip);",
+          "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, modified}; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_remove_subnet_ban_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationRemoveSubnetBanProof",
+      "rule": "Source-backed Administration.removeSubnetBan(String) state from Administration.java."
+    },
+    "source_administration_remove_subnet_ban_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_remove_subnet_ban_state",
+      "source_slice": "N2695",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        subnetBans.remove(ip);",
+          "rule": "Same state Dictionary, first matching subnet ban removed with ordered shift.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_remove_subnet_ban_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        save();",
+          "rule": "Modified flag after save() delegation; always true.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_remove_subnet_ban_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationRemoveSubnetBanProof",
+      "rule": "Source-backed Administration.removeSubnetBan(String) state from Administration.java."
+    },
+    "source_administration_add_subnet_ban_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_add_subnet_ban_state",
+      "source_slice": "N2695",
+      "keys": {
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public void addSubnetBan(String ip){",
+          "rule": "Subnet string to append; duplicates and null are appended as-is.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_subnet_ban_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        subnetBans.add(ip);",
+          "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, modified}; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_subnet_ban_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAddSubnetBanProof",
+      "rule": "Source-backed Administration.addSubnetBan(String) state from Administration.java."
+    },
+    "source_administration_add_subnet_ban_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_add_subnet_ban_state",
+      "source_slice": "N2695",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        subnetBans.add(ip);",
+          "rule": "Same state Dictionary with the subnet ban appended.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_subnet_ban_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        save();",
+          "rule": "Modified flag after save() delegation; always true.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_subnet_ban_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAddSubnetBanProof",
+      "rule": "Source-backed Administration.addSubnetBan(String) state from Administration.java."
+    },
+    "source_administration_add_name_ban_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_add_name_ban_state",
+      "source_slice": "N2695",
+      "keys": {
+        "regex": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public void addNameBan(String regex) throws PatternSyntaxException{",
+          "rule": "Regex source compiled with Pattern.CASE_INSENSITIVE (flag 2).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_name_ban_state"
+          ]
+        },
+        "compile_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        bannedNames.add(Pattern.compile(regex, Pattern.CASE_INSENSITIVE));",
+          "rule": "Precomputed Pattern.compile failure text; empty when the regex compiles. Non-empty models the thrown PatternSyntaxException: nothing is added and save() is not reached.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_name_ban_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        bannedNames.add(Pattern.compile(regex, Pattern.CASE_INSENSITIVE));",
+          "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, modified}; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_name_ban_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAddNameBanProof",
+      "rule": "Source-backed Administration.addNameBan(String) state from Administration.java."
+    },
+    "source_administration_add_name_ban_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_add_name_ban_state",
+      "source_slice": "N2695",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        bannedNames.add(Pattern.compile(regex, Pattern.CASE_INSENSITIVE));",
+          "rule": "Same state Dictionary with {pattern, flags} appended on success.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_name_ban_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        save();",
+          "rule": "Modified flag after the call; set only on successful compile + save().",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_name_ban_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public void addNameBan(String regex) throws PatternSyntaxException{",
+          "rule": "Empty on success, or the PatternSyntaxException text when compile fails.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_add_name_ban_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAddNameBanProof",
+      "rule": "Source-backed Administration.addNameBan(String) state from Administration.java."
+    },
+    "source_administration_admin_player_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_admin_player_state",
+      "source_slice": "N2695",
+      "keys": {
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean adminPlayer(String id, String usid){",
+          "rule": "Player UUID key into the player_info frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_admin_player_state"
+          ]
+        },
+        "usid": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        info.adminUsid = usid;",
+          "rule": "Admin usid stored on the PlayerInfo.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_admin_player_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        PlayerInfo info = getCreateInfo(id);",
+          "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, modified}; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_admin_player_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAdminPlayerProof",
+      "rule": "Source-backed Administration.adminPlayer(String, String) state from Administration.java."
+    },
+    "source_administration_admin_player_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_admin_player_state",
+      "source_slice": "N2695",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        info.admin = true;",
+          "rule": "Same state Dictionary with the info made admin.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_admin_player_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        save();",
+          "rule": "Modified flag after save() delegation; always true.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_admin_player_state"
+          ]
+        },
+        "was_admin": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return wasAdmin;",
+          "rule": "Whether the player was already an admin before this call.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_admin_player_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAdminPlayerProof",
+      "rule": "Source-backed Administration.adminPlayer(String, String) state from Administration.java."
+    },
+    "source_administration_un_admin_player_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_un_admin_player_state",
+      "source_slice": "N2695",
+      "keys": {
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean unAdminPlayer(String id){",
+          "rule": "Player UUID key into the player_info frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_un_admin_player_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        PlayerInfo info = getCreateInfo(id);",
+          "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, modified}; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_un_admin_player_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationUnAdminPlayerProof",
+      "rule": "Source-backed Administration.unAdminPlayer(String) state from Administration.java."
+    },
+    "source_administration_un_admin_player_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_un_admin_player_state",
+      "source_slice": "N2695",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        info.admin = false;",
+          "rule": "Same state Dictionary; admin cleared only when it was set, admin_usid kept.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_un_admin_player_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        save();",
+          "rule": "Modified flag after the call; set by the save() on the admin path, or by getCreateInfo creation for an absent id.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_un_admin_player_state"
+          ]
+        },
+        "was_admin": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return true;",
+          "rule": "Whether the player was an admin in the first place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_un_admin_player_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationUnAdminPlayerProof",
+      "rule": "Source-backed Administration.unAdminPlayer(String) state from Administration.java."
+    },
+    "source_administration_save_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_save_state",
+      "source_slice": "N2695",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public void save(){",
+          "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, modified}; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationSaveProof",
+      "rule": "Source-backed Administration.save() state from Administration.java."
+    },
+    "source_administration_save_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_save_state",
+      "source_slice": "N2695",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        modified = true;",
+          "rule": "Same state Dictionary with modified set; no settings write.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_save_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        modified = true;",
+          "rule": "Modified flag after the call; always true.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationSaveProof",
+      "rule": "Source-backed Administration.save() state from Administration.java."
     }
   },
   "version": 1
