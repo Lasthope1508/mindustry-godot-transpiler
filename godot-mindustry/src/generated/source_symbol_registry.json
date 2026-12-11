@@ -223975,15 +223975,18 @@
       ],
       "runtime_proof": "/root/JavaEqualsAdmissionNativeProof",
       "production_enrolled_resources": [
-        "res://src/runtime/JavaObjectReference.gd"
+        "res://src/runtime/JavaObjectReference.gd",
+        "res://src/runtime/java_references/DoubleReference.gd",
+        "res://src/runtime/java_references/FloatReference.gd"
       ],
       "generated_adapter_state": {
         "Cohort.ENTRIES": "Immutable compiler-derived exact Script/full-chain/source-digest entries, separate from proof witnesses.",
-        "DESCRIPTOR": "Selected java.lang.Object.equals(java.lang.Object) source invocation descriptor."
+        "DESCRIPTOR": "Selected java.lang.Object.equals(java.lang.Object) source invocation descriptor.",
+        "construction_invariant": "Compiler-selected wrapper entries additionally require completed exact-script source construction for both operands; base Object has no payload invariant."
       },
       "generated_adapter_api": {
         "invoke(receiver: Object, obj: Variant)": "Null receiver produces source NPE. Unsupported receiver/argument refuses before effects. Then invokes canonical virtual equals on the same admitted receiver.",
-        "_admitted(receiver: Object, entries: Array)": "Internal exact loaded Script ancestry plus loaded/disk CRLF-to-LF source hash check; no marker or reflection admission.",
+        "_admitted(receiver: Object, entries: Array)": "Internal exact loaded Script ancestry plus loaded/disk CRLF-to-LF source hash check; no marker or reflection admission. Selected Double/Float additionally require their registered construction invariant after source admission.",
         "_validate_result(result: Variant)": "Exact Completion/refusal identity; NORMAL_VALUE must contain boolean; THROW requires trusted Throwable ancestry. Propagates existing carrier unchanged."
       },
       "generated_adapter_temporaries": {
@@ -223999,13 +224002,13 @@
         "result": "Invocation-local compatibility data; no persistent Java state."
       },
       "pending_domains": [
-        "Production String and boxed references",
+        "Production String, Integer/Long/Boolean and other boxed references",
         "Source subclass equals implementations and reviewed enrollment",
         "Full Java Object domain",
         "Structs.eq, ConditionOp and real generated callers"
       ],
-      "acceptance_scope": "Closed default Object base invocation and negative native witnesses; neither arbitrary Java equality nor completed ConditionOp.",
-      "rule": "Unknown legacy/canonical subclasses and reference arguments refuse before getter effects. Same-source-body/hash authority comes from independent reviewed adapter pin. Actual source-null is Java THROW; malformed result/unsupported host ABI is infrastructure refusal, never false or source catch input."
+      "acceptance_scope": "Closed default Object plus selected source-authoritative Double/Float reference invocation. No whole Number, arbitrary Java equality or completed ConditionOp.",
+      "rule": "Unknown legacy/canonical subclasses and reference arguments refuse before getter effects. Same-source-body/hash authority comes from independent reviewed adapter pin. Actual source-null is Java THROW; malformed result/unsupported host ABI is infrastructure refusal, never false or source catch input. Double/Float source/adapter authority is independent of metadata hashes; uninitialized exact scripts and host derivatives are not admitted."
     },
     "source_crash_handler_get_mod_cause_state_input.mods_present": {
       "status": "source-backed",
@@ -237606,6 +237609,149 @@
         "test_reference_graph_and_actual_c08_world_set_generating"
       ],
       "runtime_proof": "/root/C08WorldSetGeneratingProof"
+    },
+    "java_boxed_double_reference.generated_prerequisite": {
+      "status": "generated",
+      "godot_owner": "DoubleReference",
+      "godot_symbol": "DoubleReference.java_invoke_equals__java_lang_Object",
+      "runtime_path": "src/runtime/java_references/DoubleReference.gd",
+      "source_method_credit": 0,
+      "java_expr": "Selected OpenJDK17 Double primitive constructors, private final value and type-specific canonical-bit equals(Object).",
+      "source_pin": {
+        "java_class": "java.lang.Double",
+        "java_superclass": "java.lang.Number",
+        "final": true,
+        "constructors": [
+          "(double)"
+        ],
+        "source_sha256": "5db931464cde092ba06d8dd11fcb61b5177a64169a9f2b55f27aaa2442b098be",
+        "source_path": "java.base/java/lang/Double.java",
+        "field": "private final double value;",
+        "physical_layout": "RefCounted selected reference adapter",
+        "claims_full_number_implementation": false,
+        "artifact": "Microsoft OpenJDK 17.0.19.10-hotspot lib/src.zip",
+        "fixture": "tools/mindustry_godot_transpiler/fixtures/jdk17_selected_float_references/Double.java"
+      },
+      "tests": [
+        "test_java_boxed_float_references",
+        "test_java_equals_admission"
+      ],
+      "runtime_proof": "/root/JavaBoxedFloatReferencesNativeProof",
+      "generated_adapter_state": {
+        "_value": "Physical native float stores source private-final double value. Float is narrowed to binary32 before assignment; no supported mutator.",
+        "_constructed": "Physical successful-construction invariant; false for raw zeroarg allocation. Supported construction can succeed once only.",
+        "_selected_descriptor": "Exact validated source constructor descriptor retained for inspection; a tag alone never admits a reference.",
+        "RESOURCE": "Exact physical adapter script path.",
+        "JAVA_QUALIFIED_NAME": "Source identity metadata only.",
+        "JAVA_SOURCE_SUPERCLASS": "Source Number ancestry only; physical RefCounted layout does not establish Number assignability or conversions.",
+        "SOURCE_SHA256": "Pinned full JDK source artifact identity; independent compiler authority validates fixtures and emitted adapter bytes.",
+        "CONSTRUCTORS": "Only the selected source primitive constructor descriptors."
+      },
+      "generated_adapter_api": {
+        "allocate_selected(descriptor, args)": "Physical compiler-selected fresh allocation; Completion NORMAL_VALUE(reference) or infrastructure refusal, no cache or auto-boxing.",
+        "construct_selected(descriptor, args)": "Exact descriptor, arity and primitive guards before single final-value assignment; repeated construction refuses without mutation.",
+        "adapter_is_constructed()": "Exact Script and successful-construction state, plus Float binary32 invariant; used only after source/ancestry admission.",
+        "adapter_selected_descriptor()": "Read-only physical selected-overload inspection.",
+        "adapter_payload_bytes_copy()": "Fresh owned little-endian IEEE payload copy for physical inspection; not a fabricated Java byte-array method.",
+        "_canonical_bits()": "Source Double.doubleToLongBits or Float.floatToIntBits equality key: canonical NaN, distinct signed zero.",
+        "java_invoke_equals__java_lang_Object(_args)": "Selected source virtual equals on the same valid reference returns boolean Completion; rejects unsupported host ABI before comparison."
+      },
+      "generated_adapter_temporaries": {
+        "descriptor": "Invocation-local physical transport; no new persistent Java state.",
+        "args": "Invocation-local physical transport; no new persistent Java state.",
+        "_args": "Invocation-local physical transport; no new persistent Java state.",
+        "allocated_reference": "Invocation-local physical transport; no new persistent Java state.",
+        "result": "Invocation-local physical transport; no new persistent Java state.",
+        "value": "Invocation-local physical transport; no new persistent Java state.",
+        "narrowed": "Invocation-local physical transport; no new persistent Java state.",
+        "bytes": "Invocation-local physical transport; no new persistent Java state.",
+        "obj": "Invocation-local physical transport; no new persistent Java state.",
+        "dispatch": "Invocation-local physical transport; no new persistent Java state.",
+        "cohort": "Invocation-local physical transport; no new persistent Java state."
+      },
+      "generated_compiler_api": {
+        "render_allocation_call": "Real Java ClassCreator AST and resolved primitive local type select exact overload before shared host numeric representation; unsupported implicit conversions/other expressions refuse."
+      },
+      "pending_domains": [
+        "Other JDK constructors and methods",
+        "Canonical Number runtime/hierarchy integration",
+        "String, Integer/Long/Boolean reference adapters",
+        "Actual Structs.eq, ConditionOp and live source callers"
+      ],
+      "acceptance_scope": "Selected primitive construction/equality/reference transport only; no whole JDK/Number or gameplay completion claim.",
+      "rule": "Source-valid calls through the reviewed ABI cannot reinitialize or mutate final payload; inspection returns copies. Raw host reflection is outside this ABI, not protected by underscores/digests. Final host subclasses and uninitialized exact scripts refuse. NaN raw sign/payload is not a portable promise; equality canonicalizes source NaNs. No VM-owned canonical class or existing method owner is replaced."
+    },
+    "java_boxed_float_reference.generated_prerequisite": {
+      "status": "generated",
+      "godot_owner": "FloatReference",
+      "godot_symbol": "FloatReference.java_invoke_equals__java_lang_Object",
+      "runtime_path": "src/runtime/java_references/FloatReference.gd",
+      "source_method_credit": 0,
+      "java_expr": "Selected OpenJDK17 Float primitive constructors, private final value and type-specific canonical-bit equals(Object).",
+      "source_pin": {
+        "java_class": "java.lang.Float",
+        "java_superclass": "java.lang.Number",
+        "final": true,
+        "constructors": [
+          "(float)",
+          "(double)"
+        ],
+        "source_sha256": "db1a98b7ee5635a46d333b6ea1ac6664a14cdf64a3f2a2516cd9866781b12781",
+        "source_path": "java.base/java/lang/Float.java",
+        "field": "private final float value;",
+        "physical_layout": "RefCounted selected reference adapter",
+        "claims_full_number_implementation": false,
+        "artifact": "Microsoft OpenJDK 17.0.19.10-hotspot lib/src.zip",
+        "fixture": "tools/mindustry_godot_transpiler/fixtures/jdk17_selected_float_references/Float.java"
+      },
+      "tests": [
+        "test_java_boxed_float_references",
+        "test_java_equals_admission"
+      ],
+      "runtime_proof": "/root/JavaBoxedFloatReferencesNativeProof",
+      "generated_adapter_state": {
+        "_value": "Physical native float stores source private-final float value. Float is narrowed to binary32 before assignment; no supported mutator.",
+        "_constructed": "Physical successful-construction invariant; false for raw zeroarg allocation. Supported construction can succeed once only.",
+        "_selected_descriptor": "Exact validated source constructor descriptor retained for inspection; a tag alone never admits a reference.",
+        "RESOURCE": "Exact physical adapter script path.",
+        "JAVA_QUALIFIED_NAME": "Source identity metadata only.",
+        "JAVA_SOURCE_SUPERCLASS": "Source Number ancestry only; physical RefCounted layout does not establish Number assignability or conversions.",
+        "SOURCE_SHA256": "Pinned full JDK source artifact identity; independent compiler authority validates fixtures and emitted adapter bytes.",
+        "CONSTRUCTORS": "Only the selected source primitive constructor descriptors."
+      },
+      "generated_adapter_api": {
+        "allocate_selected(descriptor, args)": "Physical compiler-selected fresh allocation; Completion NORMAL_VALUE(reference) or infrastructure refusal, no cache or auto-boxing.",
+        "construct_selected(descriptor, args)": "Exact descriptor, arity and primitive guards before single final-value assignment; repeated construction refuses without mutation.",
+        "adapter_is_constructed()": "Exact Script and successful-construction state, plus Float binary32 invariant; used only after source/ancestry admission.",
+        "adapter_selected_descriptor()": "Read-only physical selected-overload inspection.",
+        "adapter_payload_bytes_copy()": "Fresh owned little-endian IEEE payload copy for physical inspection; not a fabricated Java byte-array method.",
+        "_canonical_bits()": "Source Double.doubleToLongBits or Float.floatToIntBits equality key: canonical NaN, distinct signed zero.",
+        "java_invoke_equals__java_lang_Object(_args)": "Selected source virtual equals on the same valid reference returns boolean Completion; rejects unsupported host ABI before comparison."
+      },
+      "generated_adapter_temporaries": {
+        "descriptor": "Invocation-local physical transport; no new persistent Java state.",
+        "args": "Invocation-local physical transport; no new persistent Java state.",
+        "_args": "Invocation-local physical transport; no new persistent Java state.",
+        "allocated_reference": "Invocation-local physical transport; no new persistent Java state.",
+        "result": "Invocation-local physical transport; no new persistent Java state.",
+        "value": "Invocation-local physical transport; no new persistent Java state.",
+        "narrowed": "Invocation-local physical transport; no new persistent Java state.",
+        "bytes": "Invocation-local physical transport; no new persistent Java state.",
+        "obj": "Invocation-local physical transport; no new persistent Java state.",
+        "dispatch": "Invocation-local physical transport; no new persistent Java state.",
+        "cohort": "Invocation-local physical transport; no new persistent Java state."
+      },
+      "generated_compiler_api": {
+        "render_allocation_call": "Real Java ClassCreator AST and resolved primitive local type select exact overload before shared host numeric representation; unsupported implicit conversions/other expressions refuse."
+      },
+      "pending_domains": [
+        "Other JDK constructors and methods",
+        "Canonical Number runtime/hierarchy integration",
+        "String, Integer/Long/Boolean reference adapters",
+        "Actual Structs.eq, ConditionOp and live source callers"
+      ],
+      "acceptance_scope": "Selected primitive construction/equality/reference transport only; no whole JDK/Number or gameplay completion claim.",
+      "rule": "Source-valid calls through the reviewed ABI cannot reinitialize or mutate final payload; inspection returns copies. Raw host reflection is outside this ABI, not protected by underscores/digests. Final host subclasses and uninitialized exact scripts refuse. NaN raw sign/payload is not a portable promise; equality canonicalizes source NaNs. No VM-owned canonical class or existing method owner is replaced."
     },
     "source_net_client_add_packet_handler_input.custom_packet_handlers": {
       "status": "source-backed",

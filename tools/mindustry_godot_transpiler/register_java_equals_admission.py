@@ -11,7 +11,7 @@ REGISTRY=PROJECT/'src/generated/source_symbol_registry.json'
 KEY='java_equals_dispatch.generated_admission'
 
 
-def record():
+def _base_record():
     return dict(status='generated',godot_owner='JavaEqualsDispatch',godot_symbol='JavaEqualsDispatch.invoke',
         runtime_path='src/runtime/JavaEqualsDispatch.gd',source_method_credit=0,
         java_expr='Compatibility boundary for virtual Object.equals(Object): exact admitted receiver/argument references and NORMAL_VALUE(boolean)/THROW transport.',
@@ -33,12 +33,36 @@ def record():
         rule='Unknown legacy/canonical subclasses and reference arguments refuse before getter effects. Same-source-body/hash authority comes from independent reviewed adapter pin. Actual source-null is Java THROW; malformed result/unsupported host ABI is infrastructure refusal, never false or source catch input.')
 
 
+def record():
+    value = _base_record()
+    value['production_enrolled_resources'] += [
+        'res://src/runtime/java_references/DoubleReference.gd',
+        'res://src/runtime/java_references/FloatReference.gd']
+    value['generated_adapter_state']['construction_invariant'] = 'Compiler-selected wrapper entries additionally require completed exact-script source construction for both operands; base Object has no payload invariant.'
+    value['generated_adapter_api']['_admitted(receiver: Object, entries: Array)'] += ' Selected Double/Float additionally require their registered construction invariant after source admission.'
+    value['pending_domains'][0] = 'Production String, Integer/Long/Boolean and other boxed references'
+    value['acceptance_scope'] = 'Closed default Object plus selected source-authoritative Double/Float reference invocation. No whole Number, arbitrary Java equality or completed ConditionOp.'
+    value['rule'] += ' Double/Float source/adapter authority is independent of metadata hashes; uninitialized exact scripts and host derivatives are not admitted.'
+    return value
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--verify',action='store_true');args=parser.parse_args()
     assert (PROJECT/'src/generated/value_dispatch/JavaEqualsCohort.gd').read_text(encoding='utf8')==render_equals_cohort(PROJECT)
     original=REGISTRY.read_text(encoding='utf8');data=json.loads(original);expected=record()
     if KEY in data['symbols']:
-        assert data['symbols'][KEY]==expected,'refuse to overwrite existing owner'
+        if data['symbols'][KEY] != expected:
+            assert not args.verify and data['symbols'][KEY] == _base_record(), 'refuse to overwrite unknown owner/version'
+            marker = '    ' + json.dumps(KEY) + ': '
+            start = original.index(marker) + len(marker)
+            _, length = json.JSONDecoder().raw_decode(original[start:])
+            replacement = json.dumps(expected, ensure_ascii=False, indent=2).replace('\n', '\n    ')
+            updated = original[:start] + replacement + original[start + length:]
+            parsed = json.loads(updated)
+            assert parsed['symbols'][KEY] == expected
+            parsed['symbols'][KEY] = data['symbols'][KEY]
+            assert parsed == data, 'other registry entries must be preserved'
+            REGISTRY.write_text(updated, encoding='utf8', newline='\n')
     else:
         assert not args.verify,'equals registration missing'
         end=original.rfind('\n  },');assert end>0

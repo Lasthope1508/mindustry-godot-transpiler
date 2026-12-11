@@ -1,0 +1,197 @@
+{
+  "updated_at": "2026-12-11T09:17:45.513200+00:00",
+  "base": "f4d35338d16452e6e82ceb6e34c69814a1abc8f0",
+  "integrated_main": "88b5f56716455587d5281bf54805f915f34053f0",
+  "source_hashes": {
+    "godot-mindustry/src/generated/source_symbol_registry.json": "960215fdd280c8e460f8c6a87df2a26422219874cf5a2307f51d48cb3eb1797a",
+    "godot-mindustry/src/generated/value_dispatch/JavaEqualsCohort.gd": "552a5471fedd2e0f25d5ea2bcb4f3cd45a3d76f0bc11a3daf810033caba2c6c5",
+    "godot-mindustry/src/runtime/JavaEqualsDispatch.gd": "276e6dd7c0a7e467de9c40331515a546289f6a6f94d1e4ec8ca1c1584b0e3b5e",
+    "godot-mindustry/src/runtime/java_references/DoubleReference.gd": "a3f9ca31296ac95a184d0faac0af20837bb7b1e0bd23a8140470fe690596b1c7",
+    "godot-mindustry/src/runtime/java_references/FloatReference.gd": "0d595ba610e8c3114b727cef254a141be3a0b7601c8b1af8eb66f994857f3023",
+    "godot-mindustry/tools/runtime_proofs/JavaBoxedFloatReferencesProof.gd": "34d3a73c64e428a8d32d5a41fb0a608c3fb845f35359f4b0ddedaa4d71b69ead",
+    "godot-mindustry/tools/runtime_proofs/JavaBoxedFloatReferencesNativeProof.gd": "f5a6328d75584294295cf21ddff81231b1aedd7e8eff1190f44806ec61439622",
+    "godot-mindustry/tools/runtime_proofs/JavaBoxedFloatReferencesNativeProof.tscn": "8419275c75801ea6326b790064481e0b1d28e1c4eeefa413b53492ab000cbb27",
+    "tools/mindustry_godot_transpiler/fixtures/jdk17_selected_float_references/Double.java": "5db931464cde092ba06d8dd11fcb61b5177a64169a9f2b55f27aaa2442b098be",
+    "tools/mindustry_godot_transpiler/fixtures/jdk17_selected_float_references/Float.java": "db1a98b7ee5635a46d333b6ea1ac6664a14cdf64a3f2a2516cd9866781b12781",
+    "tools/mindustry_godot_transpiler/mindustry_port/boxed_float_references.py": "33ae00cf2f2a1e00e9c51cac4d1be98a918c7b44cc0e46cac36c7fc3c8a8d2b8",
+    "tools/mindustry_godot_transpiler/mindustry_port/object_reference_cohorts.py": "d2cab248a5d67f346ead529a722fc1b26f6a8f0729084ca57470289cc6b965fa",
+    "tools/mindustry_godot_transpiler/register_java_boxed_float_references.py": "f34b399edc198409bc576d3edf44c2e6232618289d996381df20a81a9b16887a",
+    "tools/mindustry_godot_transpiler/register_java_equals_admission.py": "f0d9bf15f8f7055fa7ce6774992623144e2ea4a25dc2d396f166486079b8932b",
+    "tools/mindustry_godot_transpiler/tests/test_java_boxed_float_references.py": "557d0a0418475fb5eb44193f21cfc5368d871bcbb3a1ca8a9c5d28a575224b22",
+    "tools/mindustry_godot_transpiler/tests/test_java_equals_admission.py": "db452d3ad7195cd66a607e0ff3823e105025d6bc4c764e6ff0f81901d6810471"
+  },
+  "selected_tests": 50,
+  "selected_subtests": 95,
+  "wiring_tests": 32,
+  "wiring_subtests": 250,
+  "native_flags": 33,
+  "native_vectors": 21,
+  "native_errors": 0,
+  "legacy_lvar_warnings": 3,
+  "six_validators": true,
+  "two_register_verifications": true,
+  "port7777_free": true,
+  "source_method_credit": 0,
+  "local_component_accepted": true,
+  "full_gate": false,
+  "published": false,
+  "archive_sha256": "bd792deaf3260b2c5f2b37cfc1a51da2ed7becef3e85577b91cf85bf63b08f7f",
+  "members": {
+    "Double.java": {
+      "bytes": 49193,
+      "sha256": "5db931464cde092ba06d8dd11fcb61b5177a64169a9f2b55f27aaa2442b098be"
+    },
+    "Float.java": {
+      "bytes": 40472,
+      "sha256": "db1a98b7ee5635a46d333b6ea1ac6664a14cdf64a3f2a2516cd9866781b12781"
+    },
+    "component-acceptance.json": {
+      "bytes": 2958,
+      "sha256": "23091323f9c0112a62de65c066377deada6cc201c7203bc419dc3f9ee57c8b96"
+    },
+    "initial-red/result.json": {
+      "bytes": 1269,
+      "sha256": "b5da120ae4c1824f46f30631068d14d036d5aae5f7352b9c97eeeecff1e03bee"
+    },
+    "initial-red/stderr.log": {
+      "bytes": 4679,
+      "sha256": "7c77a28c458c1c9905cc231568b25a155821b5a6b9c5e0f9f4f22e752c7d4e6d"
+    },
+    "initial-red/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial-red/test_java_boxed_float_references.py": {
+      "bytes": 7193,
+      "sha256": "8d200f618d36cdad810bec249b6ef3c81c0fdfccd09b77873e7d93385fa09642"
+    },
+    "jdk-oracle/BoxedFloatReferenceOracle-run-stderr.log": {
+      "bytes": 184,
+      "sha256": "bd88fbe05c42e29edd09ab44e5ec7c263445d2e823ac715350280809a0a7dca4"
+    },
+    "jdk-oracle/BoxedFloatReferenceOracle-run-stdout.log": {
+      "bytes": 5383,
+      "sha256": "44d37613d308bacdf7dc5f3d472aa1fa816435c50111818dad1b1722a4876517"
+    },
+    "jdk-oracle/parent-verification.json": {
+      "bytes": 963,
+      "sha256": "f388d0b54fd5d658ab5ae459b7b79df1594b16c5657bf538b01273b63d5100a4"
+    },
+    "native-before-warning-repair-debug.json": {
+      "bytes": 10884,
+      "sha256": "78727e9c1d48606d85e3d3323efb46d63fbc80191dd7dd23af1dab487c1af849"
+    },
+    "native-final-debug.json": {
+      "bytes": 10377,
+      "sha256": "8f6a79dc665067401a52040d7d8c21bca061c24bb62e049eb37fbd3caf29c999"
+    },
+    "native-final-mcp-transcript.json": {
+      "bytes": 25105,
+      "sha256": "1b7874a267569c6ef7c081c44cde8006d4c3c08cdf4ff048b431514bb9715014"
+    },
+    "native-final-run.json": {
+      "bytes": 146,
+      "sha256": "1860cffeef0865fed2924a938771294b7b2a6cc69d10803e286bfff1ca29b283"
+    },
+    "native-final-stop.json": {
+      "bytes": 10430,
+      "sha256": "eb464fefe2d6059f2610f0c54f5a6ac9ceeb740e429701336c9dc88e7c772a93"
+    },
+    "native-initial-debug.json": {
+      "bytes": 5993,
+      "sha256": "6876238aa72029392f7940c686d4c9257f88dafc804626a67828e15fc81107c4"
+    },
+    "native-initial-run.json": {
+      "bytes": 146,
+      "sha256": "1860cffeef0865fed2924a938771294b7b2a6cc69d10803e286bfff1ca29b283"
+    },
+    "native-mcp-transcript.json": {
+      "bytes": 25105,
+      "sha256": "977e80c674d755a7ae9c499902e61ea09528d3f396524f12a100882e67123da7"
+    },
+    "selected-and-wiring-final/equals-admission-six-validators.json": {
+      "bytes": 73388,
+      "sha256": "a261f9a933f0c18cba9cf484f82c05d30134fc7a06e37239cc25757fa5fb4788"
+    },
+    "selected-and-wiring-final/selected-affected.json": {
+      "bytes": 673,
+      "sha256": "d9c45eb65c518d567d68e060c41da0909f2e3cbc3e45ac11ae7f22904bc5bdeb"
+    },
+    "selected-and-wiring-final/selected-affected.log": {
+      "bytes": 16981,
+      "sha256": "c13fef1e6475e1cab987e46c094bd61a4d70779d7f152b31c8e5c24ef7f549f0"
+    },
+    "selected-and-wiring-final/summary.json": {
+      "bytes": 250,
+      "sha256": "903d84e6520cf07485b3d40f7aeedd5365e701b3ac910dbac56603fc7589aa19"
+    },
+    "selected-and-wiring-final/validators.log": {
+      "bytes": 205,
+      "sha256": "0965084002c87b6e4a97a3a37f4aca4a075fc89de413a8115d7a09689c43fd81"
+    },
+    "selected-and-wiring-final/wiring.json": {
+      "bytes": 546,
+      "sha256": "29d29652a5db5e984fad1c7030434d0e424e686bda7f000933477fbdeab262a3"
+    },
+    "selected-and-wiring-final/wiring.log": {
+      "bytes": 5725,
+      "sha256": "e5c2c7d80c25f9b2ad9a3cd021c7aa149b568b3d10cb79cc8d9dc9f4a33fa494"
+    },
+    "selected-and-wiring/equals-admission-six-validators.json": {
+      "bytes": 73388,
+      "sha256": "a261f9a933f0c18cba9cf484f82c05d30134fc7a06e37239cc25757fa5fb4788"
+    },
+    "selected-and-wiring/selected-affected.json": {
+      "bytes": 673,
+      "sha256": "d9c45eb65c518d567d68e060c41da0909f2e3cbc3e45ac11ae7f22904bc5bdeb"
+    },
+    "selected-and-wiring/selected-affected.log": {
+      "bytes": 16981,
+      "sha256": "7f5e0306aa23ee1dad94704a5ac221a6c9689e2aa3623761d4bec497d6e905cb"
+    },
+    "selected-and-wiring/summary.json": {
+      "bytes": 250,
+      "sha256": "f292daae337bee80dc292ad9ebb83954f80ae2b03bc2adaadca0673a42cfc4f0"
+    },
+    "selected-and-wiring/validators.log": {
+      "bytes": 205,
+      "sha256": "0965084002c87b6e4a97a3a37f4aca4a075fc89de413a8115d7a09689c43fd81"
+    },
+    "selected-and-wiring/wiring.json": {
+      "bytes": 546,
+      "sha256": "29d29652a5db5e984fad1c7030434d0e424e686bda7f000933477fbdeab262a3"
+    },
+    "selected-and-wiring/wiring.log": {
+      "bytes": 5725,
+      "sha256": "68bfb5ffd65220dab2c8b4e58f77acdfddacef802e0921ae16e2a9f42ca4672a"
+    },
+    "shadow-warning-repair/DoubleReference.gd": {
+      "bytes": 3479,
+      "sha256": "f2ea169ab1dbc68ff6f2c1405ea0e1976ce36ebe461c9335eb98b9c5561c2a6c"
+    },
+    "shadow-warning-repair/FloatReference.gd": {
+      "bytes": 3779,
+      "sha256": "4a4dda78b5501c6da3f50106b6c17ca157f096fca598bfc449289cc424cb4ba5"
+    },
+    "shadow-warning-repair/JavaEqualsCohort-before.gd": {
+      "bytes": 912,
+      "sha256": "0c2c57a9147ac92001952e5f64f6d43437a7cb7b4ba08d835b5dea43b96c6f9a"
+    },
+    "shadow-warning-repair/audit.json": {
+      "bytes": 155,
+      "sha256": "3ff59b8414601ef356b03a9952b9d7da339d9172a2816f9e2bc78cbc55847bcc"
+    },
+    "shadow-warning-repair/java_boxed_double_reference.generated_prerequisite-before.json": {
+      "bytes": 5324,
+      "sha256": "4ea44ee2a189c140e0bc43ea6240524ad4d3a94ca416400be6d751a290401089"
+    },
+    "shadow-warning-repair/java_boxed_float_reference.generated_prerequisite-before.json": {
+      "bytes": 5333,
+      "sha256": "87175b542b9f53900fdb84d8b05122df77897ef82b196fa992258722b0792021"
+    },
+    "source-and-ssot-preflight.json": {
+      "bytes": 30059,
+      "sha256": "7598bd454b8e610eedb211a7d3c37caf8912f3a398e9df6d4364c58e3b8d936e"
+    }
+  }
+}
