@@ -313077,6 +313077,336 @@
       },
       "runtime_proof": "/root/C08ContentLoaderEachProof",
       "rule": "Source-backed ContentLoader.each(Cons<Content>) state from ContentLoader.java."
+    },
+    "source_sector_near_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_near_state",
+      "source_slice": "N2704",
+      "keys": {
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "    public Seq<Sector> near(){",
+          "rule": "The planet sector descriptor array (Planet.sectors).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_near_state"
+          ]
+        },
+        "tile_tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        for(Ptile tile : tile.tiles){",
+          "rule": "The adjacent Ptile ids (tile.tiles), in Java iteration order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_near_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorNearProof",
+      "rule": "Source-backed Sector.near() state."
+    },
+    "source_sector_near_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_near_state",
+      "source_slice": "N2704",
+      "keys": {
+        "near": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            tmpSeq1.add(planet.getSector(tile));",
+          "rule": "The adjacent sector descriptors, one per tile id, in order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_near_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return tmpSeq1;",
+          "rule": "The number of adjacent sectors.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_near_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorNearProof",
+      "rule": "Source-backed Sector.near() state."
+    },
+    "source_sector_near_cons_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_near_cons_state",
+      "source_slice": "N2704",
+      "keys": {
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "    public void near(Cons<Sector> cons){",
+          "rule": "The planet sector descriptor array (Planet.sectors).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_near_cons_state"
+          ]
+        },
+        "tile_tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        for(Ptile tile : tile.tiles){",
+          "rule": "The adjacent Ptile ids (tile.tiles), in Java iteration order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_near_cons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorNearConsProof",
+      "rule": "Source-backed Sector.near(Cons<Sector>) state."
+    },
+    "source_sector_near_cons_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_near_cons_state",
+      "source_slice": "N2704",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            cons.get(planet.getSector(tile));",
+          "rule": "The sector descriptors the consumer would receive, in visit order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_near_cons_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            cons.get(planet.getSector(tile));",
+          "rule": "The number of consumer invocations.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_near_cons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorNearConsProof",
+      "rule": "Source-backed Sector.near(Cons<Sector>) state."
+    },
+    "source_sector_is_near_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_is_near_state",
+      "source_slice": "N2704",
+      "keys": {
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "    public boolean isNear(Sector other){",
+          "rule": "The planet sector descriptor array (Planet.sectors).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_near_state"
+          ]
+        },
+        "tile_tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        for(var tile : tile.tiles){",
+          "rule": "The adjacent Ptile ids (tile.tiles), in Java iteration order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_near_state"
+          ]
+        },
+        "other": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            if(planet.getSector(tile) == other){",
+          "rule": "The other sector descriptor compared by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_near_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIsNearProof",
+      "rule": "Source-backed Sector.isNear(Sector) state."
+    },
+    "source_sector_is_near_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_is_near_state",
+      "source_slice": "N2704",
+      "keys": {
+        "is_near": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            if(planet.getSector(tile) == other){",
+          "rule": "True exactly when an adjacent sector is the other sector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_is_near_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIsNearProof",
+      "rule": "Source-backed Sector.isNear(Sector) state."
+    },
+    "source_planet_update_base_coverage_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_update_base_coverage_state",
+      "source_slice": "N2704",
+      "keys": {
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        for(Sector sector : sectors){",
+          "rule": "Sector descriptors: tile_tiles, generate_enemy_base, has_enemy_base, preset_present, preset_require_unlock, preset_difficulty (precomputed).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_update_base_coverage_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetUpdateBaseCoverageProof",
+      "rule": "Source-backed Planet.updateBaseCoverage() state."
+    },
+    "source_planet_update_base_coverage_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_update_base_coverage_state",
+      "source_slice": "N2704",
+      "keys": {
+        "threats": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            sector.threat = sector.preset == null || (!sector.preset.requireUnlock && sector.preset.difficulty == 0f) ?",
+          "rule": "The threat value assigned to each sector, in sector order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_update_base_coverage_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetUpdateBaseCoverageProof",
+      "rule": "Source-backed Planet.updateBaseCoverage() state."
+    },
+    "source_planet_remove_content_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_remove_content_state",
+      "source_slice": "N2704",
+      "keys": {
+        "parent_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(parent != null){",
+          "rule": "Whether the planet has a parent planet.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_remove_content_state"
+          ]
+        },
+        "parent_children": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            parent.children.remove(this);",
+          "rule": "The parent children descriptors (name/orbit_radius/total_radius).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_remove_content_state"
+          ]
+        },
+        "self_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            parent.children.remove(this);",
+          "rule": "The identity token of this planet inside parent_children.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_remove_content_state"
+          ]
+        },
+        "parent_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            parent.updateTotalRadius();",
+          "rule": "The parent radius fed to the N2675 updateTotalRadius model.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_remove_content_state"
+          ]
+        },
+        "mesh_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            if(mesh != null) mesh.dispose();",
+          "rule": "Whether mesh is non-null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_remove_content_state"
+          ]
+        },
+        "cloud_mesh_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            if(cloudMesh != null) cloudMesh.dispose();",
+          "rule": "Whether cloudMesh is non-null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_remove_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetRemoveContentProof",
+      "rule": "Source-backed Planet.removeContent() state."
+    },
+    "source_planet_remove_content_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_remove_content_state",
+      "source_slice": "N2704",
+      "keys": {
+        "children": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            parent.children.remove(this);",
+          "rule": "The parent children after removal (unchanged copy without a parent).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_remove_content_state"
+          ]
+        },
+        "total_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            parent.updateTotalRadius();",
+          "rule": "The parent totalRadius after updateTotalRadius (parent_radius without a parent).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_remove_content_state"
+          ]
+        },
+        "mesh_disposed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            if(mesh != null) mesh.dispose();",
+          "rule": "True exactly when mesh.dispose() ran.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_remove_content_state"
+          ]
+        },
+        "cloud_mesh_disposed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            if(cloudMesh != null) cloudMesh.dispose();",
+          "rule": "True exactly when cloudMesh.dispose() ran.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_remove_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetRemoveContentProof",
+      "rule": "Source-backed Planet.removeContent() state."
     }
   },
   "version": 1

@@ -245114,6 +245114,390 @@
         "test_reference_graph_and_actual_c08_content_loader_each"
       ],
       "runtime_proof": "/root/C08ContentLoaderEachProof"
+    },
+    "source_sector_near_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_near_state",
+      "godot_symbol": "source_sector_near_input.sectors",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.near()",
+      "java_expr": "    public Seq<Sector> near(){",
+      "rule": "The planet sector descriptor array (Planet.sectors).",
+      "tests": [
+        "test_c08_sector_near_registration",
+        "test_all_c08_sector_near_input_evidence_is_exact",
+        "test_sector_near_state",
+        "test_reference_graph_and_actual_c08_sector_near"
+      ],
+      "runtime_proof": "/root/C08SectorNearProof"
+    },
+    "source_sector_near_input.tile_tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_near_state",
+      "godot_symbol": "source_sector_near_input.tile_tiles",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.near()",
+      "java_expr": "        for(Ptile tile : tile.tiles){",
+      "rule": "The adjacent Ptile ids (tile.tiles), in Java iteration order.",
+      "tests": [
+        "test_c08_sector_near_registration",
+        "test_all_c08_sector_near_input_evidence_is_exact",
+        "test_sector_near_state",
+        "test_reference_graph_and_actual_c08_sector_near"
+      ],
+      "runtime_proof": "/root/C08SectorNearProof"
+    },
+    "source_sector_near_result.near": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_near_state",
+      "godot_symbol": "source_sector_near_result.near",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.near()",
+      "java_expr": "            tmpSeq1.add(planet.getSector(tile));",
+      "rule": "The adjacent sector descriptors, one per tile id, in order.",
+      "tests": [
+        "test_c08_sector_near_registration",
+        "test_all_c08_sector_near_input_evidence_is_exact",
+        "test_sector_near_state",
+        "test_reference_graph_and_actual_c08_sector_near"
+      ],
+      "runtime_proof": "/root/C08SectorNearProof"
+    },
+    "source_sector_near_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_near_state",
+      "godot_symbol": "source_sector_near_result.count",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.near()",
+      "java_expr": "        return tmpSeq1;",
+      "rule": "The number of adjacent sectors.",
+      "tests": [
+        "test_c08_sector_near_registration",
+        "test_all_c08_sector_near_input_evidence_is_exact",
+        "test_sector_near_state",
+        "test_reference_graph_and_actual_c08_sector_near"
+      ],
+      "runtime_proof": "/root/C08SectorNearProof"
+    },
+    "source_sector_near_cons_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_near_cons_state",
+      "godot_symbol": "source_sector_near_cons_input.sectors",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.near(Cons<Sector>)",
+      "java_expr": "    public void near(Cons<Sector> cons){",
+      "rule": "The planet sector descriptor array (Planet.sectors).",
+      "tests": [
+        "test_c08_sector_near_cons_registration",
+        "test_all_c08_sector_near_cons_input_evidence_is_exact",
+        "test_sector_near_cons_state",
+        "test_reference_graph_and_actual_c08_sector_near_cons"
+      ],
+      "runtime_proof": "/root/C08SectorNearConsProof"
+    },
+    "source_sector_near_cons_input.tile_tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_near_cons_state",
+      "godot_symbol": "source_sector_near_cons_input.tile_tiles",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.near(Cons<Sector>)",
+      "java_expr": "        for(Ptile tile : tile.tiles){",
+      "rule": "The adjacent Ptile ids (tile.tiles), in Java iteration order.",
+      "tests": [
+        "test_c08_sector_near_cons_registration",
+        "test_all_c08_sector_near_cons_input_evidence_is_exact",
+        "test_sector_near_cons_state",
+        "test_reference_graph_and_actual_c08_sector_near_cons"
+      ],
+      "runtime_proof": "/root/C08SectorNearConsProof"
+    },
+    "source_sector_near_cons_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_near_cons_state",
+      "godot_symbol": "source_sector_near_cons_result.visited",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.near(Cons<Sector>)",
+      "java_expr": "            cons.get(planet.getSector(tile));",
+      "rule": "The sector descriptors the consumer would receive, in visit order.",
+      "tests": [
+        "test_c08_sector_near_cons_registration",
+        "test_all_c08_sector_near_cons_input_evidence_is_exact",
+        "test_sector_near_cons_state",
+        "test_reference_graph_and_actual_c08_sector_near_cons"
+      ],
+      "runtime_proof": "/root/C08SectorNearConsProof"
+    },
+    "source_sector_near_cons_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_near_cons_state",
+      "godot_symbol": "source_sector_near_cons_result.count",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.near(Cons<Sector>)",
+      "java_expr": "            cons.get(planet.getSector(tile));",
+      "rule": "The number of consumer invocations.",
+      "tests": [
+        "test_c08_sector_near_cons_registration",
+        "test_all_c08_sector_near_cons_input_evidence_is_exact",
+        "test_sector_near_cons_state",
+        "test_reference_graph_and_actual_c08_sector_near_cons"
+      ],
+      "runtime_proof": "/root/C08SectorNearConsProof"
+    },
+    "source_sector_is_near_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_is_near_state",
+      "godot_symbol": "source_sector_is_near_input.sectors",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.isNear(Sector)",
+      "java_expr": "    public boolean isNear(Sector other){",
+      "rule": "The planet sector descriptor array (Planet.sectors).",
+      "tests": [
+        "test_c08_sector_is_near_registration",
+        "test_all_c08_sector_is_near_input_evidence_is_exact",
+        "test_sector_is_near_state",
+        "test_reference_graph_and_actual_c08_sector_is_near"
+      ],
+      "runtime_proof": "/root/C08SectorIsNearProof"
+    },
+    "source_sector_is_near_input.tile_tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_is_near_state",
+      "godot_symbol": "source_sector_is_near_input.tile_tiles",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.isNear(Sector)",
+      "java_expr": "        for(var tile : tile.tiles){",
+      "rule": "The adjacent Ptile ids (tile.tiles), in Java iteration order.",
+      "tests": [
+        "test_c08_sector_is_near_registration",
+        "test_all_c08_sector_is_near_input_evidence_is_exact",
+        "test_sector_is_near_state",
+        "test_reference_graph_and_actual_c08_sector_is_near"
+      ],
+      "runtime_proof": "/root/C08SectorIsNearProof"
+    },
+    "source_sector_is_near_input.other": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_is_near_state",
+      "godot_symbol": "source_sector_is_near_input.other",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.isNear(Sector)",
+      "java_expr": "            if(planet.getSector(tile) == other){",
+      "rule": "The other sector descriptor compared by identity.",
+      "tests": [
+        "test_c08_sector_is_near_registration",
+        "test_all_c08_sector_is_near_input_evidence_is_exact",
+        "test_sector_is_near_state",
+        "test_reference_graph_and_actual_c08_sector_is_near"
+      ],
+      "runtime_proof": "/root/C08SectorIsNearProof"
+    },
+    "source_sector_is_near_result.is_near": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_is_near_state",
+      "godot_symbol": "source_sector_is_near_result.is_near",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.isNear(Sector)",
+      "java_expr": "            if(planet.getSector(tile) == other){",
+      "rule": "True exactly when an adjacent sector is the other sector.",
+      "tests": [
+        "test_c08_sector_is_near_registration",
+        "test_all_c08_sector_is_near_input_evidence_is_exact",
+        "test_sector_is_near_state",
+        "test_reference_graph_and_actual_c08_sector_is_near"
+      ],
+      "runtime_proof": "/root/C08SectorIsNearProof"
+    },
+    "source_planet_update_base_coverage_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_update_base_coverage_state",
+      "godot_symbol": "source_planet_update_base_coverage_input.sectors",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.updateBaseCoverage()",
+      "java_expr": "        for(Sector sector : sectors){",
+      "rule": "Sector descriptors: tile_tiles, generate_enemy_base, has_enemy_base, preset_present, preset_require_unlock, preset_difficulty (precomputed).",
+      "tests": [
+        "test_c08_planet_update_base_coverage_registration",
+        "test_all_c08_planet_update_base_coverage_input_evidence_is_exact",
+        "test_planet_update_base_coverage_state",
+        "test_reference_graph_and_actual_c08_planet_update_base_coverage"
+      ],
+      "runtime_proof": "/root/C08PlanetUpdateBaseCoverageProof"
+    },
+    "source_planet_update_base_coverage_result.threats": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_update_base_coverage_state",
+      "godot_symbol": "source_planet_update_base_coverage_result.threats",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.updateBaseCoverage()",
+      "java_expr": "            sector.threat = sector.preset == null || (!sector.preset.requireUnlock && sector.preset.difficulty == 0f) ?",
+      "rule": "The threat value assigned to each sector, in sector order.",
+      "tests": [
+        "test_c08_planet_update_base_coverage_registration",
+        "test_all_c08_planet_update_base_coverage_input_evidence_is_exact",
+        "test_planet_update_base_coverage_state",
+        "test_reference_graph_and_actual_c08_planet_update_base_coverage"
+      ],
+      "runtime_proof": "/root/C08PlanetUpdateBaseCoverageProof"
+    },
+    "source_planet_remove_content_input.parent_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_remove_content_state",
+      "godot_symbol": "source_planet_remove_content_input.parent_present",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.removeContent()",
+      "java_expr": "        if(parent != null){",
+      "rule": "Whether the planet has a parent planet.",
+      "tests": [
+        "test_c08_planet_remove_content_registration",
+        "test_all_c08_planet_remove_content_input_evidence_is_exact",
+        "test_planet_remove_content_state",
+        "test_reference_graph_and_actual_c08_planet_remove_content"
+      ],
+      "runtime_proof": "/root/C08PlanetRemoveContentProof"
+    },
+    "source_planet_remove_content_input.parent_children": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_remove_content_state",
+      "godot_symbol": "source_planet_remove_content_input.parent_children",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.removeContent()",
+      "java_expr": "            parent.children.remove(this);",
+      "rule": "The parent children descriptors (name/orbit_radius/total_radius).",
+      "tests": [
+        "test_c08_planet_remove_content_registration",
+        "test_all_c08_planet_remove_content_input_evidence_is_exact",
+        "test_planet_remove_content_state",
+        "test_reference_graph_and_actual_c08_planet_remove_content"
+      ],
+      "runtime_proof": "/root/C08PlanetRemoveContentProof"
+    },
+    "source_planet_remove_content_input.self_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_remove_content_state",
+      "godot_symbol": "source_planet_remove_content_input.self_name",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.removeContent()",
+      "java_expr": "            parent.children.remove(this);",
+      "rule": "The identity token of this planet inside parent_children.",
+      "tests": [
+        "test_c08_planet_remove_content_registration",
+        "test_all_c08_planet_remove_content_input_evidence_is_exact",
+        "test_planet_remove_content_state",
+        "test_reference_graph_and_actual_c08_planet_remove_content"
+      ],
+      "runtime_proof": "/root/C08PlanetRemoveContentProof"
+    },
+    "source_planet_remove_content_input.parent_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_remove_content_state",
+      "godot_symbol": "source_planet_remove_content_input.parent_radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.removeContent()",
+      "java_expr": "            parent.updateTotalRadius();",
+      "rule": "The parent radius fed to the N2675 updateTotalRadius model.",
+      "tests": [
+        "test_c08_planet_remove_content_registration",
+        "test_all_c08_planet_remove_content_input_evidence_is_exact",
+        "test_planet_remove_content_state",
+        "test_reference_graph_and_actual_c08_planet_remove_content"
+      ],
+      "runtime_proof": "/root/C08PlanetRemoveContentProof"
+    },
+    "source_planet_remove_content_input.mesh_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_remove_content_state",
+      "godot_symbol": "source_planet_remove_content_input.mesh_present",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.removeContent()",
+      "java_expr": "            if(mesh != null) mesh.dispose();",
+      "rule": "Whether mesh is non-null.",
+      "tests": [
+        "test_c08_planet_remove_content_registration",
+        "test_all_c08_planet_remove_content_input_evidence_is_exact",
+        "test_planet_remove_content_state",
+        "test_reference_graph_and_actual_c08_planet_remove_content"
+      ],
+      "runtime_proof": "/root/C08PlanetRemoveContentProof"
+    },
+    "source_planet_remove_content_input.cloud_mesh_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_remove_content_state",
+      "godot_symbol": "source_planet_remove_content_input.cloud_mesh_present",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.removeContent()",
+      "java_expr": "            if(cloudMesh != null) cloudMesh.dispose();",
+      "rule": "Whether cloudMesh is non-null.",
+      "tests": [
+        "test_c08_planet_remove_content_registration",
+        "test_all_c08_planet_remove_content_input_evidence_is_exact",
+        "test_planet_remove_content_state",
+        "test_reference_graph_and_actual_c08_planet_remove_content"
+      ],
+      "runtime_proof": "/root/C08PlanetRemoveContentProof"
+    },
+    "source_planet_remove_content_result.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_remove_content_state",
+      "godot_symbol": "source_planet_remove_content_result.children",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.removeContent()",
+      "java_expr": "            parent.children.remove(this);",
+      "rule": "The parent children after removal (unchanged copy without a parent).",
+      "tests": [
+        "test_c08_planet_remove_content_registration",
+        "test_all_c08_planet_remove_content_input_evidence_is_exact",
+        "test_planet_remove_content_state",
+        "test_reference_graph_and_actual_c08_planet_remove_content"
+      ],
+      "runtime_proof": "/root/C08PlanetRemoveContentProof"
+    },
+    "source_planet_remove_content_result.total_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_remove_content_state",
+      "godot_symbol": "source_planet_remove_content_result.total_radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.removeContent()",
+      "java_expr": "            parent.updateTotalRadius();",
+      "rule": "The parent totalRadius after updateTotalRadius (parent_radius without a parent).",
+      "tests": [
+        "test_c08_planet_remove_content_registration",
+        "test_all_c08_planet_remove_content_input_evidence_is_exact",
+        "test_planet_remove_content_state",
+        "test_reference_graph_and_actual_c08_planet_remove_content"
+      ],
+      "runtime_proof": "/root/C08PlanetRemoveContentProof"
+    },
+    "source_planet_remove_content_result.mesh_disposed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_remove_content_state",
+      "godot_symbol": "source_planet_remove_content_result.mesh_disposed",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.removeContent()",
+      "java_expr": "            if(mesh != null) mesh.dispose();",
+      "rule": "True exactly when mesh.dispose() ran.",
+      "tests": [
+        "test_c08_planet_remove_content_registration",
+        "test_all_c08_planet_remove_content_input_evidence_is_exact",
+        "test_planet_remove_content_state",
+        "test_reference_graph_and_actual_c08_planet_remove_content"
+      ],
+      "runtime_proof": "/root/C08PlanetRemoveContentProof"
+    },
+    "source_planet_remove_content_result.cloud_mesh_disposed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_remove_content_state",
+      "godot_symbol": "source_planet_remove_content_result.cloud_mesh_disposed",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.removeContent()",
+      "java_expr": "            if(cloudMesh != null) cloudMesh.dispose();",
+      "rule": "True exactly when cloudMesh.dispose() ran.",
+      "tests": [
+        "test_c08_planet_remove_content_registration",
+        "test_all_c08_planet_remove_content_input_evidence_is_exact",
+        "test_planet_remove_content_state",
+        "test_reference_graph_and_actual_c08_planet_remove_content"
+      ],
+      "runtime_proof": "/root/C08PlanetRemoveContentProof"
     }
   },
   "version": 1

@@ -934,6 +934,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2701 `C08PlanetPresetProof` + `C08StatusEffectInitRunnableProof` + `C08ItemSeqIteratorProof` + `C08MapLocalesContainsPropertyLocaleProof` + `C08TechTreeNodeRootProof` + `C08TechTreeNodeChildrenProof` + `C08TechTreeNodeRequirementsProof` + `C08TechTreeNodeObjectivesProof` + `C08TechTreeNodeProof` + `C08TechTreeNodeProduceObjectivesProof` + `C08TechTreeNodeProduceProof` + `C08PlanetApplyRulesProof` + `C08PlanetGetSectorRayProof` — Linux GREEN 2026-12-11 (8 key each). First commit: 42f1ad50.
 - [ ] N2702 `C08WorldSolidProof` + `C08WorldPassableProof` + `C08WorldWallSolidProof` + `C08WorldWallSolidFullProof` + `C08WorldIsAccessibleProof` — Linux GREEN 2026-12-11 (8 key each). First commit: c761388e.
 - [ ] N2703 `C08ContentLoaderHandleContentProof` + `C08ContentLoaderRemoveLastProof` + `C08ContentLoaderHandleMappableContentProof` + `C08ContentLoaderRemoveProof` + `C08ContentLoaderEachProof` — Linux GREEN 2026-12-11 (8 key each). First commit: 10098ea0.
+- [ ] N2704 `C08SectorNearProof` + `C08SectorNearConsProof` + `C08SectorIsNearProof` + `C08PlanetUpdateBaseCoverageProof` + `C08PlanetRemoveContentProof` — Linux GREEN 2026-12-11 (8 key each). First commit: 1c936427.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

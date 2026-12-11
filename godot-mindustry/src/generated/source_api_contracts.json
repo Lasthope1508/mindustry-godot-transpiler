@@ -116425,6 +116425,296 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderEachProof",
       "rule": "Source-backed ContentLoader.each(Cons<Content>) state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_near_state": {
+      "status": "active",
+      "source_slice": "N2704",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.near()",
+      "params": [
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_sector_near_input.sectors"
+        },
+        {
+          "name": "tile_tiles",
+          "type": "Array",
+          "schema": "source_sector_near_input.tile_tiles"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "near",
+        "count"
+      ],
+      "tests": [
+        "test_c08_sector_near_registration",
+        "test_all_c08_sector_near_input_evidence_is_exact",
+        "test_sector_near_state",
+        "test_reference_graph_and_actual_c08_sector_near"
+      ],
+      "runtime_proof": "/root/C08SectorNearProof",
+      "rule": "Source-backed Sector.near() state."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_near_cons_state": {
+      "status": "active",
+      "source_slice": "N2704",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.near(Cons<Sector>)",
+      "params": [
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_sector_near_cons_input.sectors"
+        },
+        {
+          "name": "tile_tiles",
+          "type": "Array",
+          "schema": "source_sector_near_cons_input.tile_tiles"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "count"
+      ],
+      "tests": [
+        "test_c08_sector_near_cons_registration",
+        "test_all_c08_sector_near_cons_input_evidence_is_exact",
+        "test_sector_near_cons_state",
+        "test_reference_graph_and_actual_c08_sector_near_cons"
+      ],
+      "runtime_proof": "/root/C08SectorNearConsProof",
+      "rule": "Source-backed Sector.near(Cons<Sector>) state."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_is_near_state": {
+      "status": "active",
+      "source_slice": "N2704",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.isNear(Sector)",
+      "params": [
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_sector_is_near_input.sectors"
+        },
+        {
+          "name": "tile_tiles",
+          "type": "Array",
+          "schema": "source_sector_is_near_input.tile_tiles"
+        },
+        {
+          "name": "other",
+          "type": "Variant",
+          "schema": "source_sector_is_near_input.other"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_near"
+      ],
+      "tests": [
+        "test_c08_sector_is_near_registration",
+        "test_all_c08_sector_is_near_input_evidence_is_exact",
+        "test_sector_is_near_state",
+        "test_reference_graph_and_actual_c08_sector_is_near"
+      ],
+      "runtime_proof": "/root/C08SectorIsNearProof",
+      "rule": "Source-backed Sector.isNear(Sector) state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_update_base_coverage_state": {
+      "status": "active",
+      "source_slice": "N2704",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.updateBaseCoverage()",
+      "params": [
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_planet_update_base_coverage_input.sectors"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "threats"
+      ],
+      "tests": [
+        "test_c08_planet_update_base_coverage_registration",
+        "test_all_c08_planet_update_base_coverage_input_evidence_is_exact",
+        "test_planet_update_base_coverage_state",
+        "test_reference_graph_and_actual_c08_planet_update_base_coverage"
+      ],
+      "runtime_proof": "/root/C08PlanetUpdateBaseCoverageProof",
+      "rule": "Source-backed Planet.updateBaseCoverage() state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_remove_content_state": {
+      "status": "active",
+      "source_slice": "N2704",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.removeContent()",
+      "params": [
+        {
+          "name": "parent_present",
+          "type": "bool",
+          "schema": "source_planet_remove_content_input.parent_present"
+        },
+        {
+          "name": "parent_children",
+          "type": "Array",
+          "schema": "source_planet_remove_content_input.parent_children"
+        },
+        {
+          "name": "self_name",
+          "type": "String",
+          "schema": "source_planet_remove_content_input.self_name"
+        },
+        {
+          "name": "parent_radius",
+          "type": "float",
+          "schema": "source_planet_remove_content_input.parent_radius"
+        },
+        {
+          "name": "mesh_present",
+          "type": "bool",
+          "schema": "source_planet_remove_content_input.mesh_present"
+        },
+        {
+          "name": "cloud_mesh_present",
+          "type": "bool",
+          "schema": "source_planet_remove_content_input.cloud_mesh_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "children",
+        "total_radius",
+        "mesh_disposed",
+        "cloud_mesh_disposed"
+      ],
+      "tests": [
+        "test_c08_planet_remove_content_registration",
+        "test_all_c08_planet_remove_content_input_evidence_is_exact",
+        "test_planet_remove_content_state",
+        "test_reference_graph_and_actual_c08_planet_remove_content"
+      ],
+      "runtime_proof": "/root/C08PlanetRemoveContentProof",
+      "rule": "Source-backed Planet.removeContent() state."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_near_state; SourceContentRegistryRuntimeState.source_sector_near_cons_state; SourceContentRegistryRuntimeState.source_sector_is_near_state; SourceContentRegistryRuntimeState.source_planet_update_base_coverage_state; SourceContentRegistryRuntimeState.source_planet_remove_content_state": {
+      "status": "active",
+      "source_slice": "N2704",
+      "java_source": "core/src/mindustry/type/Sector.java; core/src/mindustry/type/Planet.java",
+      "source_method": "Sector.near(); Sector.near(Cons<Sector>); Sector.isNear(Sector); Planet.updateBaseCoverage(); Planet.removeContent()",
+      "params": [
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_sector_near_input.sectors"
+        },
+        {
+          "name": "tile_tiles",
+          "type": "Array",
+          "schema": "source_sector_near_input.tile_tiles"
+        },
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_sector_near_cons_input.sectors"
+        },
+        {
+          "name": "tile_tiles",
+          "type": "Array",
+          "schema": "source_sector_near_cons_input.tile_tiles"
+        },
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_sector_is_near_input.sectors"
+        },
+        {
+          "name": "tile_tiles",
+          "type": "Array",
+          "schema": "source_sector_is_near_input.tile_tiles"
+        },
+        {
+          "name": "other",
+          "type": "Variant",
+          "schema": "source_sector_is_near_input.other"
+        },
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_planet_update_base_coverage_input.sectors"
+        },
+        {
+          "name": "parent_present",
+          "type": "bool",
+          "schema": "source_planet_remove_content_input.parent_present"
+        },
+        {
+          "name": "parent_children",
+          "type": "Array",
+          "schema": "source_planet_remove_content_input.parent_children"
+        },
+        {
+          "name": "self_name",
+          "type": "String",
+          "schema": "source_planet_remove_content_input.self_name"
+        },
+        {
+          "name": "parent_radius",
+          "type": "float",
+          "schema": "source_planet_remove_content_input.parent_radius"
+        },
+        {
+          "name": "mesh_present",
+          "type": "bool",
+          "schema": "source_planet_remove_content_input.mesh_present"
+        },
+        {
+          "name": "cloud_mesh_present",
+          "type": "bool",
+          "schema": "source_planet_remove_content_input.cloud_mesh_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "near",
+        "count",
+        "visited",
+        "count",
+        "is_near",
+        "threats",
+        "children",
+        "total_radius",
+        "mesh_disposed",
+        "cloud_mesh_disposed"
+      ],
+      "tests": [
+        "test_c08_sector_near_registration",
+        "test_all_c08_sector_near_input_evidence_is_exact",
+        "test_sector_near_state",
+        "test_reference_graph_and_actual_c08_sector_near",
+        "test_c08_sector_near_cons_registration",
+        "test_all_c08_sector_near_cons_input_evidence_is_exact",
+        "test_sector_near_cons_state",
+        "test_reference_graph_and_actual_c08_sector_near_cons",
+        "test_c08_sector_is_near_registration",
+        "test_all_c08_sector_is_near_input_evidence_is_exact",
+        "test_sector_is_near_state",
+        "test_reference_graph_and_actual_c08_sector_is_near",
+        "test_c08_planet_update_base_coverage_registration",
+        "test_all_c08_planet_update_base_coverage_input_evidence_is_exact",
+        "test_planet_update_base_coverage_state",
+        "test_reference_graph_and_actual_c08_planet_update_base_coverage",
+        "test_c08_planet_remove_content_registration",
+        "test_all_c08_planet_remove_content_input_evidence_is_exact",
+        "test_planet_remove_content_state",
+        "test_reference_graph_and_actual_c08_planet_remove_content"
+      ],
+      "runtime_proof": "/root/C08SectorNearProof; /root/C08SectorNearConsProof; /root/C08SectorIsNearProof; /root/C08PlanetUpdateBaseCoverageProof; /root/C08PlanetRemoveContentProof",
+      "rule": "Source-backed Sector.near(); Sector.near(Cons<Sector>); Sector.isNear(Sector); Planet.updateBaseCoverage(); Planet.removeContent() state."
     }
   },
   "policy": {

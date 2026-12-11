@@ -2278,6 +2278,85 @@ static func source_planet_preset_state(sectors: Array, index: int, preset: Varia
 static func source_planet_get_sector_ray_state(ray: Variant, radius: float, sector: Variant) -> Dictionary:
 	return {"sector": sector, "radius": radius, "ray": ray}
 
+# Planet.removeContent() (N2704, Planet.java:240-247):
+#     public void removeContent(){
+#         super.removeContent();
+#         if(parent != null){
+#             parent.children.remove(this);
+#             parent.updateTotalRadius();
+#             if(mesh != null) mesh.dispose();
+#             if(cloudMesh != null) cloudMesh.dispose();
+#         }
+#     }
+# super is the empty Content.removeContent() body
+# (Content.java:33). The frame carries parent
+# presence, the parent children descriptors, this
+# planet identity token, the parent radius and mesh
+# presence flags -- never the live Planet. Removal
+# drops the first matching child (arc Seq.remove
+# value equality); total radius replays the N2675
+# updateTotalRadius model over the remaining
+# children. TRAP (dispose inside parent branch): a
+# parentless planet disposes nothing and keeps the
+# children copy and parent radius untouched.
+static func source_planet_remove_content_state(parent_present: bool, parent_children: Array, self_name: String, parent_radius: float, mesh_present: bool, cloud_mesh_present: bool) -> Dictionary:
+	var children: Array = parent_children.duplicate()
+	if not parent_present:
+		return {"children": children, "total_radius": parent_radius, "mesh_disposed": false, "cloud_mesh_disposed": false}
+	for i in range(children.size()):
+		if children[i].get("name", "") == self_name:
+			children.remove_at(i)
+			break
+	var total_radius: float = source_planet_update_total_radius_state(parent_radius, children)["total_radius"]
+	return {"children": children, "total_radius": total_radius, "mesh_disposed": mesh_present, "cloud_mesh_disposed": cloud_mesh_present}
+
+# Planet.updateBaseCoverage() (N2704, Planet.java:386-401):
+#     public void updateBaseCoverage(){
+#         for(Sector sector : sectors){
+#             float sum = 1f;
+#             for(Sector other : sector.near()){
+#                 if(other.generateEnemyBase){
+#                     sum += 0.9f;
+#                 }
+#             }
+#             if(sector.hasEnemyBase()){
+#                 sum += 0.88f;
+#             }
+#             sector.threat = sector.preset == null || (!sector.preset.requireUnlock && sector.preset.difficulty == 0f) ?
+#                 Math.max(Math.min(sum / 5f, 1.2f), 0.3f) :
+#                 Mathf.clamp(sector.preset.difficulty / 10f);
+#         }
+#     }
+# Sector descriptors carry precomputed tile_tiles,
+# generate_enemy_base, has_enemy_base and preset
+# fields -- never the live Sector or SectorPreset.
+# Neighbours resolve through tile ids into the same
+# sectors array (the N2613 getSector model). TRAP
+# (float32): every sum step and the final division
+# round through float32 exactly as Java float math;
+# the preset branch needs preset present and
+# (requireUnlock or difficulty != 0), and
+# Mathf.clamp(float) clamps into [0, 1]
+# (arc Mathf.java:402-404).
+static func source_planet_update_base_coverage_state(sectors: Array) -> Dictionary:
+	var threats: Array = []
+	for sector in sectors:
+		var sum: float = 1.0
+		for tile_id in sector.get("tile_tiles", []):
+			if sectors[tile_id].get("generate_enemy_base", false):
+				sum = PackedFloat32Array([sum + 0.9])[0]
+		if sector.get("has_enemy_base", false):
+			sum = PackedFloat32Array([sum + 0.88])[0]
+		var preset_present: bool = sector.get("preset_present", false)
+		var difficulty: float = PackedFloat32Array([sector.get("preset_difficulty", 0.0)])[0]
+		var threat: float
+		if not preset_present or (not sector.get("preset_require_unlock", false) and difficulty == 0.0):
+			threat = maxf(minf(PackedFloat32Array([sum / 5.0])[0], PackedFloat32Array([1.2])[0]), PackedFloat32Array([0.3])[0])
+		else:
+			threat = maxf(minf(PackedFloat32Array([difficulty / 10.0])[0], 1.0), 0.0)
+		threats.append(threat)
+	return {"threats": threats}
+
 # Planets.makeAsteroid() (N2648, Planets.java:172-210):
 #     private static Planet makeAsteroid(String name, Planet parent, Block base, Block tint, int seed, float tintThresh, int pieces, float scale, Cons<AsteroidGenerator> cgen){
 #         return new Planet(name, parent, 0.12f){{
@@ -2348,6 +2427,65 @@ static func source_planets_make_asteroid_state(name: String, parent_name: String
 		},
 	}
 	return {"planet": planet}
+
+# Sector.near() (N2704, Sector.java:54-61):
+#     public Seq<Sector> near(){
+#         tmpSeq1.clear();
+#         for(Ptile tile : tile.tiles){
+#             tmpSeq1.add(planet.getSector(tile));
+#         }
+#         return tmpSeq1;
+#     }
+# The frame carries the planet sector descriptor
+# array plus the adjacent tile id list; each id
+# resolves through the N2613 getSector model
+# (sectors[tile_id]) -- never the live Sector or
+# Ptile. TRAP (aliasing): Java clears and returns
+# the shared static tmpSeq1, so a later near() call
+# mutates an earlier result; GD returns a fresh
+# Array each call. First of the three N2704 Sector
+# methods, before displayThreat (Java 79).
+static func source_sector_near_state(sectors: Array, tile_tiles: Array) -> Dictionary:
+	var near: Array = []
+	for tile_id in tile_tiles:
+		near.append(source_planet_get_sector_state(sectors, tile_id)["sector"])
+	return {"near": near, "count": near.size()}
+
+# Sector.near(Cons<Sector>) (N2704, Sector.java:63-67):
+#     public void near(Cons<Sector> cons){
+#         for(Ptile tile : tile.tiles){
+#             cons.get(planet.getSector(tile));
+#         }
+#     }
+# Same frame as near(); the Cons callback is never
+# invoked for real -- GD returns the visited
+# descriptor list in Java visit order. TRAP (no
+# shared tmpSeq): this overload streams per tile
+# and never touches tmpSeq1.
+static func source_sector_near_cons_state(sectors: Array, tile_tiles: Array) -> Dictionary:
+	var visited: Array = []
+	for tile_id in tile_tiles:
+		visited.append(source_planet_get_sector_state(sectors, tile_id)["sector"])
+	return {"visited": visited, "count": visited.size()}
+
+# Sector.isNear(Sector) (N2704, Sector.java:69-76):
+#     public boolean isNear(Sector other){
+#         for(var tile : tile.tiles){
+#             if(planet.getSector(tile) == other){
+#                 return true;
+#             }
+#         }
+#         return false;
+#     }
+# TRAP (identity): Java compares with == (reference
+# identity), so an equal-but-distinct sector object
+# is not near; frame descriptors carry identity
+# tokens and GD compares those tokens.
+static func source_sector_is_near_state(sectors: Array, tile_tiles: Array, other: Variant) -> Dictionary:
+	for tile_id in tile_tiles:
+		if source_planet_get_sector_state(sectors, tile_id)["sector"] == other:
+			return {"is_near": true}
+	return {"is_near": false}
 
 # Sector.displayThreat() (N2656, Sector.java:79-84):
 #     public String displayThreat(){
