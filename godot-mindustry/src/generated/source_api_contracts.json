@@ -112995,6 +112995,194 @@
       ],
       "runtime_proof": "/root/C08FogControlResetFogProof",
       "rule": "Source-backed FogControl.resetFog() state from FogControl.java."
+    },
+    "SourceMapObjectivesState.source_map_markers_add_state": {
+      "status": "active",
+      "source_slice": "N2693",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "source_method": "MapMarkers.add(int, ObjectiveMarker)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_map_markers_add_input.id"
+        },
+        {
+          "name": "marker",
+          "type": "Variant",
+          "schema": "source_map_markers_add_input.marker"
+        },
+        {
+          "name": "map",
+          "type": "Dictionary",
+          "schema": "source_map_markers_add_input.map"
+        },
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_map_markers_add_input.all"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "map",
+        "all",
+        "marker",
+        "error"
+      ],
+      "tests": [
+        "test_c08_map_markers_add_registration",
+        "test_all_c08_map_markers_add_input_evidence_is_exact",
+        "test_map_markers_add_state",
+        "test_reference_graph_and_actual_c08_map_markers_add"
+      ],
+      "runtime_proof": "/root/C08MapMarkersAddProof",
+      "rule": "Source-backed MapMarkers.add(int, ObjectiveMarker) state from MapMarkers.java."
+    },
+    "SourceMapObjectivesState.source_map_markers_remove_state": {
+      "status": "active",
+      "source_slice": "N2693",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "source_method": "MapMarkers.remove(int)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_map_markers_remove_input.id"
+        },
+        {
+          "name": "map",
+          "type": "Dictionary",
+          "schema": "source_map_markers_remove_input.map"
+        },
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_map_markers_remove_input.all"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "map",
+        "all",
+        "error"
+      ],
+      "tests": [
+        "test_c08_map_markers_remove_registration",
+        "test_all_c08_map_markers_remove_input_evidence_is_exact",
+        "test_map_markers_remove_state",
+        "test_reference_graph_and_actual_c08_map_markers_remove"
+      ],
+      "runtime_proof": "/root/C08MapMarkersRemoveProof",
+      "rule": "Source-backed MapMarkers.remove(int) state from MapMarkers.java."
+    },
+    "SourceGameState.source_attack_indicators_add_state": {
+      "status": "active",
+      "source_slice": "N2693",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "source_method": "AttackIndicators.add(int, int)",
+      "params": [
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_attack_indicators_add_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_attack_indicators_add_input.y"
+        },
+        {
+          "name": "indicators",
+          "type": "Array",
+          "schema": "source_attack_indicators_add_input.indicators"
+        },
+        {
+          "name": "pos_to_index",
+          "type": "Dictionary",
+          "schema": "source_attack_indicators_add_input.pos_to_index"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "indicators",
+        "pos_to_index"
+      ],
+      "tests": [
+        "test_c08_attack_indicators_add_registration",
+        "test_all_c08_attack_indicators_add_input_evidence_is_exact",
+        "test_attack_indicators_add_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_add"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsAddProof",
+      "rule": "Source-backed AttackIndicators.add(int, int) state from AttackIndicators.java."
+    },
+    "SourceGameState.source_attack_indicators_clear_state": {
+      "status": "active",
+      "source_slice": "N2693",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "source_method": "AttackIndicators.clear()",
+      "params": [
+        {
+          "name": "indicators",
+          "type": "Array",
+          "schema": "source_attack_indicators_clear_input.indicators"
+        },
+        {
+          "name": "pos_to_index",
+          "type": "Dictionary",
+          "schema": "source_attack_indicators_clear_input.pos_to_index"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "indicators",
+        "pos_to_index"
+      ],
+      "tests": [
+        "test_c08_attack_indicators_clear_registration",
+        "test_all_c08_attack_indicators_clear_input_evidence_is_exact",
+        "test_attack_indicators_clear_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_clear"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsClearProof",
+      "rule": "Source-backed AttackIndicators.clear() state from AttackIndicators.java."
+    },
+    "SourceGameState.source_attack_indicators_update_state": {
+      "status": "active",
+      "source_slice": "N2693",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "source_method": "AttackIndicators.update()",
+      "params": [
+        {
+          "name": "indicators",
+          "type": "Array",
+          "schema": "source_attack_indicators_update_input.indicators"
+        },
+        {
+          "name": "pos_to_index",
+          "type": "Dictionary",
+          "schema": "source_attack_indicators_update_input.pos_to_index"
+        },
+        {
+          "name": "delta",
+          "type": "float",
+          "schema": "source_attack_indicators_update_input.delta"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "indicators",
+        "pos_to_index"
+      ],
+      "tests": [
+        "test_c08_attack_indicators_update_registration",
+        "test_all_c08_attack_indicators_update_input_evidence_is_exact",
+        "test_attack_indicators_update_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_update"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsUpdateProof",
+      "rule": "Source-backed AttackIndicators.update() state from AttackIndicators.java."
     }
   },
   "policy": {

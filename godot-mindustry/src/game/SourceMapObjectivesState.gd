@@ -19,6 +19,50 @@ class_name SourceMapObjectivesState
 # after any() in Java order.
 
 
+# MapMarkers.add(int, ObjectiveMarker) (MapMarkers.java:17-27):
+# Frame: map Dictionary id -> marker Dictionary {token,
+# array_index}, all Array of the same marker Dictionaries.
+# Mutation is in place, as in Java: map is updated before
+# all.set, so an out-of-bounds prev array_index leaves the
+# map already replaced and reports the Seq.set error text.
+static func source_map_markers_add_state(id: int, marker: Variant, map: Dictionary, all: Array) -> Dictionary:
+	if marker == null:
+		return {"map": map, "all": all, "marker": null, "error": ""}
+	var prev: Variant = map.get(id)
+	map[id] = marker
+	if prev != null:
+		var prev_index: int = prev.get("array_index")
+		if prev_index < 0 or prev_index >= all.size():
+			return {"map": map, "all": all, "marker": marker, "error": "index can't be >= size: %d >= %d" % [prev_index, all.size()]}
+		all[prev_index] = marker
+		marker["array_index"] = prev_index
+	else:
+		all.append(marker)
+		marker["array_index"] = all.size() - 1
+	return {"map": map, "all": all, "marker": marker, "error": ""}
+
+
+# MapMarkers.remove(int) (MapMarkers.java:30-40):
+# Frame: same map/all frame as add above. The map entry is
+# removed before all.remove; arc Seq is unordered, so the
+# last element swaps into the hole and only that swapped
+# element gets its array_index fixed (bug-faithful: every
+# other element keeps its index, as does the removed one).
+static func source_map_markers_remove_state(id: int, map: Dictionary, all: Array) -> Dictionary:
+	var prev: Variant = map.get(id)
+	map.erase(id)
+	if prev != null:
+		var prev_index: int = prev.get("array_index")
+		if prev_index < 0 or prev_index >= all.size():
+			return {"map": map, "all": all, "error": "index can't be >= size: %d >= %d" % [prev_index, all.size()]}
+		var replaced: bool = all.size() > prev_index + 1
+		all[prev_index] = all[all.size() - 1]
+		all.pop_back()
+		if replaced:
+			all[prev_index]["array_index"] = prev_index
+	return {"map": map, "all": all, "error": ""}
+
+
 # MapMarkers.get(int) (MapMarkers.java:44-46):
 #     public @Nullable ObjectiveMarker get(int id){
 #         return map.get(id);

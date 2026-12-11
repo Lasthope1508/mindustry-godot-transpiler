@@ -93,6 +93,97 @@ static func source_attack_indicators_list_state(indicators: Array) -> Dictionary
 	return {"indicators": indicators}
 
 
+# AttackIndicators packed-long helpers: the generated
+# Indicator struct packs pos (int) in the low 32 bits and
+# time (float bits) in the high 32 bits. Point2.pack casts
+# both coordinates to shorts: x in the high 16 bits of pos,
+# y in the low 16 bits.
+static func _attack_indicator_pos(l: int) -> int:
+	var p: int = l & 0xFFFFFFFF
+	return p - 0x100000000 if p >= 0x80000000 else p
+
+
+static func _attack_indicator_time(l: int) -> float:
+	var buf := PackedByteArray()
+	buf.resize(4)
+	buf.encode_u32(0, (l >> 32) & 0xFFFFFFFF)
+	return buf.decode_float(0)
+
+
+static func _attack_indicator_with_time(l: int, time: float) -> int:
+	var buf := PackedByteArray()
+	buf.resize(4)
+	buf.encode_float(0, time)
+	return (l & 0xFFFFFFFF) | (buf.decode_s32(0) << 32)
+
+
+static func _attack_indicator_pack(pos: int, time: float) -> int:
+	return _attack_indicator_with_time(pos & 0xFFFFFFFF, time)
+
+
+static func _attack_indicator_point_pack(x: int, y: int) -> int:
+	var sx: int = x & 0xFFFF
+	if sx >= 0x8000:
+		sx -= 0x10000
+	return (sx << 16) | (y & 0xFFFF)
+
+
+# AttackIndicators.clear() (AttackIndicators.java:20-23):
+# Frame: indicators Array of packed longs, pos_to_index
+# Dictionary pos -> index. Both cleared in place.
+static func source_attack_indicators_clear_state(indicators: Array, pos_to_index: Dictionary) -> Dictionary:
+	indicators.clear()
+	pos_to_index.clear()
+	return {"indicators": indicators, "pos_to_index": pos_to_index}
+
+
+# AttackIndicators.add(int, int) (AttackIndicators.java:25-37):
+# Frame: same indicators/pos_to_index frame as clear above.
+# An existing pos only resets its time to 0; a stale index
+# at or past the end writes the backing slot in Java and
+# has no observable effect on the frame, so it is a no-op.
+static func source_attack_indicators_add_state(x: int, y: int, indicators: Array, pos_to_index: Dictionary) -> Dictionary:
+	var pos: int = _attack_indicator_point_pack(x, y)
+	var index: int = pos_to_index.get(pos, -1)
+	if index != -1:
+		if index >= 0 and index < indicators.size():
+			indicators[index] = _attack_indicator_with_time(indicators[index], 0.0)
+	else:
+		indicators.append(_attack_indicator_pack(pos, 0.0))
+		pos_to_index[pos] = indicators.size() - 1
+	return {"indicators": indicators, "pos_to_index": pos_to_index}
+
+
+# AttackIndicators.update() (AttackIndicators.java:40-54):
+# Frame: same indicators/pos_to_index frame, delta is the
+# precomputed Time.delta, duration is 900 (15f * 60f).
+# Time addition is float32. Removal swaps the last element
+# into the hole (LongSeq is unordered) and reprocesses it;
+# when the removed element was last, the stale backing slot
+# still holds it, so its pos is re-registered at the old
+# index (bug-faithful).
+static func source_attack_indicators_update_state(indicators: Array, pos_to_index: Dictionary, delta: float) -> Dictionary:
+	var i: int = 0
+	while i < indicators.size():
+		var l: int = indicators[i]
+		var buf := PackedByteArray()
+		buf.resize(4)
+		buf.encode_float(0, _attack_indicator_time(l) + delta)
+		l = _attack_indicator_with_time(l, buf.decode_float(0))
+		indicators[i] = l
+		if _attack_indicator_time(l) >= 900.0:
+			var removed_pos: int = _attack_indicator_pos(l)
+			indicators[i] = indicators[indicators.size() - 1]
+			indicators.pop_back()
+			pos_to_index.erase(removed_pos)
+			if indicators.size() > 0:
+				var relocated_pos: int = _attack_indicator_pos(indicators[i]) if i < indicators.size() else removed_pos
+				pos_to_index[relocated_pos] = i
+			i -= 1
+		i += 1
+	return {"indicators": indicators, "pos_to_index": pos_to_index}
+
+
 # FogControl.getDiscovered(Team) (FogControl.java:100-102):
 # Frame: fog Dictionary team_id -> {static_data, read} bool Arrays (arc Bits),
 # fog_present bool models fog == null. Returns the stored static_data itself.

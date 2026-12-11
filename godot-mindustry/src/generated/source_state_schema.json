@@ -306805,6 +306805,386 @@
       },
       "runtime_proof": "/root/C08FogControlResetFogProof",
       "rule": "Source-backed FogControl.resetFog() state from FogControl.java."
+    },
+    "source_map_markers_add_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_add_state",
+      "source_slice": "N2693",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "    public void add(int id, ObjectiveMarker marker){",
+          "rule": "Marker unique ID key into the map frame.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_add_state"
+          ]
+        },
+        "marker": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        if(marker == null) return;",
+          "rule": "Marker Dictionary {token, array_index}, or null for the Java null no-op.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_add_state"
+          ]
+        },
+        "map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        var prev = map.put(id, marker);",
+          "rule": "IntMap frame id -> marker Dictionary; mutated in place.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_add_state"
+          ]
+        },
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "            all.add(marker);",
+          "rule": "Seq frame of marker Dictionaries in array order; mutated in place.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_add_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersAddProof",
+      "rule": "Source-backed MapMarkers.add(int, ObjectiveMarker) state from MapMarkers.java."
+    },
+    "source_map_markers_add_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_add_state",
+      "source_slice": "N2693",
+      "keys": {
+        "map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        var prev = map.put(id, marker);",
+          "rule": "Same map Dictionary, updated in place.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_add_state"
+          ]
+        },
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "            all.set(prev.arrayIndex, marker);",
+          "rule": "Same all Array, replaced or appended in place.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_add_state"
+          ]
+        },
+        "marker": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "            marker.arrayIndex = all.size - 1;",
+          "rule": "The marker Dictionary with its array_index set, or null.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_add_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "            all.set(prev.arrayIndex, marker);",
+          "rule": "Empty, or the Seq.set out-of-bounds text when prev array_index is stale.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_add_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersAddProof",
+      "rule": "Source-backed MapMarkers.add(int, ObjectiveMarker) state from MapMarkers.java."
+    },
+    "source_map_markers_remove_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_remove_state",
+      "source_slice": "N2693",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "    public void remove(int id){",
+          "rule": "Marker unique ID key into the map frame.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_remove_state"
+          ]
+        },
+        "map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        var prev = map.remove(id);",
+          "rule": "IntMap frame id -> marker Dictionary; mutated in place.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_remove_state"
+          ]
+        },
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "                all.remove(prev.arrayIndex);",
+          "rule": "Seq frame of marker Dictionaries in array order; mutated in place.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_remove_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersRemoveProof",
+      "rule": "Source-backed MapMarkers.remove(int) state from MapMarkers.java."
+    },
+    "source_map_markers_remove_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_remove_state",
+      "source_slice": "N2693",
+      "keys": {
+        "map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        var prev = map.remove(id);",
+          "rule": "Same map Dictionary with the entry removed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_remove_state"
+          ]
+        },
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "                all.get(prev.arrayIndex).arrayIndex = prev.arrayIndex;",
+          "rule": "Same all Array with the last element swapped into the hole.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_remove_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "                all.remove(prev.arrayIndex);",
+          "rule": "Empty, or the Seq.remove out-of-bounds text when prev array_index is stale.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_remove_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersRemoveProof",
+      "rule": "Source-backed MapMarkers.remove(int) state from MapMarkers.java."
+    },
+    "source_attack_indicators_add_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_attack_indicators_add_state",
+      "source_slice": "N2693",
+      "keys": {
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "        int pos = Point2.pack(x, y);",
+          "rule": "Tile x, cast to short by Point2.pack.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_add_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "        int pos = Point2.pack(x, y);",
+          "rule": "Tile y, cast to short by Point2.pack.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_add_state"
+          ]
+        },
+        "indicators": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "            indicators.add(Indicator.get(pos, 0f));",
+          "rule": "LongSeq frame of packed indicator longs; mutated in place.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_add_state"
+          ]
+        },
+        "pos_to_index": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "        int index = posToIndex.get(pos, -1);",
+          "rule": "IntIntMap frame pos -> index; mutated in place.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_add_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AttackIndicatorsAddProof",
+      "rule": "Source-backed AttackIndicators.add(int, int) state from AttackIndicators.java."
+    },
+    "source_attack_indicators_add_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_attack_indicators_add_state",
+      "source_slice": "N2693",
+      "keys": {
+        "indicators": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "            indicators.items[index] = Indicator.time(indicators.items[index], 0f);",
+          "rule": "Same indicators Array, appended or time-reset in place.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_add_state"
+          ]
+        },
+        "pos_to_index": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "            posToIndex.put(pos, indicators.size - 1);",
+          "rule": "Same pos_to_index Dictionary, updated in place.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_add_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AttackIndicatorsAddProof",
+      "rule": "Source-backed AttackIndicators.add(int, int) state from AttackIndicators.java."
+    },
+    "source_attack_indicators_clear_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_attack_indicators_clear_state",
+      "source_slice": "N2693",
+      "keys": {
+        "indicators": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "        indicators.clear();",
+          "rule": "LongSeq frame of packed indicator longs; cleared in place.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_clear_state"
+          ]
+        },
+        "pos_to_index": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "        posToIndex.clear();",
+          "rule": "IntIntMap frame pos -> index; cleared in place.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_clear_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AttackIndicatorsClearProof",
+      "rule": "Source-backed AttackIndicators.clear() state from AttackIndicators.java."
+    },
+    "source_attack_indicators_clear_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_attack_indicators_clear_state",
+      "source_slice": "N2693",
+      "keys": {
+        "indicators": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "        indicators.clear();",
+          "rule": "Same indicators Array, now empty.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_clear_state"
+          ]
+        },
+        "pos_to_index": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "        posToIndex.clear();",
+          "rule": "Same pos_to_index Dictionary, now empty.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_clear_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AttackIndicatorsClearProof",
+      "rule": "Source-backed AttackIndicators.clear() state from AttackIndicators.java."
+    },
+    "source_attack_indicators_update_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_attack_indicators_update_state",
+      "source_slice": "N2693",
+      "keys": {
+        "indicators": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "        long[] items = indicators.items;",
+          "rule": "LongSeq frame of packed indicator longs; mutated in place.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_update_state"
+          ]
+        },
+        "pos_to_index": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "                posToIndex.remove(Indicator.pos(l));",
+          "rule": "IntIntMap frame pos -> index; mutated in place.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_update_state"
+          ]
+        },
+        "delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "            items[i] = l = Indicator.time(l, Indicator.time(l) + Time.delta);",
+          "rule": "Precomputed Time.delta, added in float32.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AttackIndicatorsUpdateProof",
+      "rule": "Source-backed AttackIndicators.update() state from AttackIndicators.java."
+    },
+    "source_attack_indicators_update_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_attack_indicators_update_state",
+      "source_slice": "N2693",
+      "keys": {
+        "indicators": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "                indicators.removeIndex(i);",
+          "rule": "Same indicators Array with expired entries swap-removed.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_update_state"
+          ]
+        },
+        "pos_to_index": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/AttackIndicators.java",
+          "java_expr": "                    posToIndex.put(Indicator.pos(items[i]), i);",
+          "rule": "Same pos_to_index Dictionary with relocations applied.",
+          "used_by": [
+            "SourceGameState.source_attack_indicators_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AttackIndicatorsUpdateProof",
+      "rule": "Source-backed AttackIndicators.update() state from AttackIndicators.java."
     }
   },
   "version": 1

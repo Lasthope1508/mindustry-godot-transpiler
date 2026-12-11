@@ -237642,6 +237642,470 @@
         "test_reference_graph_and_actual_c08_fog_control_reset_fog"
       ],
       "runtime_proof": "/root/C08FogControlResetFogProof"
+    },
+    "source_map_markers_add_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_add_state",
+      "godot_symbol": "source_map_markers_add_input.id",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.add(int, ObjectiveMarker)",
+      "java_expr": "    public void add(int id, ObjectiveMarker marker){",
+      "rule": "Marker unique ID key into the map frame.",
+      "tests": [
+        "test_c08_map_markers_add_registration",
+        "test_all_c08_map_markers_add_input_evidence_is_exact",
+        "test_map_markers_add_state",
+        "test_reference_graph_and_actual_c08_map_markers_add"
+      ],
+      "runtime_proof": "/root/C08MapMarkersAddProof"
+    },
+    "source_map_markers_add_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_add_state",
+      "godot_symbol": "source_map_markers_add_input.marker",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.add(int, ObjectiveMarker)",
+      "java_expr": "        if(marker == null) return;",
+      "rule": "Marker Dictionary {token, array_index}, or null for the Java null no-op.",
+      "tests": [
+        "test_c08_map_markers_add_registration",
+        "test_all_c08_map_markers_add_input_evidence_is_exact",
+        "test_map_markers_add_state",
+        "test_reference_graph_and_actual_c08_map_markers_add"
+      ],
+      "runtime_proof": "/root/C08MapMarkersAddProof"
+    },
+    "source_map_markers_add_input.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_add_state",
+      "godot_symbol": "source_map_markers_add_input.map",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.add(int, ObjectiveMarker)",
+      "java_expr": "        var prev = map.put(id, marker);",
+      "rule": "IntMap frame id -> marker Dictionary; mutated in place.",
+      "tests": [
+        "test_c08_map_markers_add_registration",
+        "test_all_c08_map_markers_add_input_evidence_is_exact",
+        "test_map_markers_add_state",
+        "test_reference_graph_and_actual_c08_map_markers_add"
+      ],
+      "runtime_proof": "/root/C08MapMarkersAddProof"
+    },
+    "source_map_markers_add_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_add_state",
+      "godot_symbol": "source_map_markers_add_input.all",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.add(int, ObjectiveMarker)",
+      "java_expr": "            all.add(marker);",
+      "rule": "Seq frame of marker Dictionaries in array order; mutated in place.",
+      "tests": [
+        "test_c08_map_markers_add_registration",
+        "test_all_c08_map_markers_add_input_evidence_is_exact",
+        "test_map_markers_add_state",
+        "test_reference_graph_and_actual_c08_map_markers_add"
+      ],
+      "runtime_proof": "/root/C08MapMarkersAddProof"
+    },
+    "source_map_markers_add_result.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_add_state",
+      "godot_symbol": "source_map_markers_add_result.map",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.add(int, ObjectiveMarker)",
+      "java_expr": "        var prev = map.put(id, marker);",
+      "rule": "Same map Dictionary, updated in place.",
+      "tests": [
+        "test_c08_map_markers_add_registration",
+        "test_all_c08_map_markers_add_input_evidence_is_exact",
+        "test_map_markers_add_state",
+        "test_reference_graph_and_actual_c08_map_markers_add"
+      ],
+      "runtime_proof": "/root/C08MapMarkersAddProof"
+    },
+    "source_map_markers_add_result.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_add_state",
+      "godot_symbol": "source_map_markers_add_result.all",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.add(int, ObjectiveMarker)",
+      "java_expr": "            all.set(prev.arrayIndex, marker);",
+      "rule": "Same all Array, replaced or appended in place.",
+      "tests": [
+        "test_c08_map_markers_add_registration",
+        "test_all_c08_map_markers_add_input_evidence_is_exact",
+        "test_map_markers_add_state",
+        "test_reference_graph_and_actual_c08_map_markers_add"
+      ],
+      "runtime_proof": "/root/C08MapMarkersAddProof"
+    },
+    "source_map_markers_add_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_add_state",
+      "godot_symbol": "source_map_markers_add_result.marker",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.add(int, ObjectiveMarker)",
+      "java_expr": "            marker.arrayIndex = all.size - 1;",
+      "rule": "The marker Dictionary with its array_index set, or null.",
+      "tests": [
+        "test_c08_map_markers_add_registration",
+        "test_all_c08_map_markers_add_input_evidence_is_exact",
+        "test_map_markers_add_state",
+        "test_reference_graph_and_actual_c08_map_markers_add"
+      ],
+      "runtime_proof": "/root/C08MapMarkersAddProof"
+    },
+    "source_map_markers_add_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_add_state",
+      "godot_symbol": "source_map_markers_add_result.error",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.add(int, ObjectiveMarker)",
+      "java_expr": "            all.set(prev.arrayIndex, marker);",
+      "rule": "Empty, or the Seq.set out-of-bounds text when prev array_index is stale.",
+      "tests": [
+        "test_c08_map_markers_add_registration",
+        "test_all_c08_map_markers_add_input_evidence_is_exact",
+        "test_map_markers_add_state",
+        "test_reference_graph_and_actual_c08_map_markers_add"
+      ],
+      "runtime_proof": "/root/C08MapMarkersAddProof"
+    },
+    "source_map_markers_remove_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_remove_state",
+      "godot_symbol": "source_map_markers_remove_input.id",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.remove(int)",
+      "java_expr": "    public void remove(int id){",
+      "rule": "Marker unique ID key into the map frame.",
+      "tests": [
+        "test_c08_map_markers_remove_registration",
+        "test_all_c08_map_markers_remove_input_evidence_is_exact",
+        "test_map_markers_remove_state",
+        "test_reference_graph_and_actual_c08_map_markers_remove"
+      ],
+      "runtime_proof": "/root/C08MapMarkersRemoveProof"
+    },
+    "source_map_markers_remove_input.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_remove_state",
+      "godot_symbol": "source_map_markers_remove_input.map",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.remove(int)",
+      "java_expr": "        var prev = map.remove(id);",
+      "rule": "IntMap frame id -> marker Dictionary; mutated in place.",
+      "tests": [
+        "test_c08_map_markers_remove_registration",
+        "test_all_c08_map_markers_remove_input_evidence_is_exact",
+        "test_map_markers_remove_state",
+        "test_reference_graph_and_actual_c08_map_markers_remove"
+      ],
+      "runtime_proof": "/root/C08MapMarkersRemoveProof"
+    },
+    "source_map_markers_remove_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_remove_state",
+      "godot_symbol": "source_map_markers_remove_input.all",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.remove(int)",
+      "java_expr": "                all.remove(prev.arrayIndex);",
+      "rule": "Seq frame of marker Dictionaries in array order; mutated in place.",
+      "tests": [
+        "test_c08_map_markers_remove_registration",
+        "test_all_c08_map_markers_remove_input_evidence_is_exact",
+        "test_map_markers_remove_state",
+        "test_reference_graph_and_actual_c08_map_markers_remove"
+      ],
+      "runtime_proof": "/root/C08MapMarkersRemoveProof"
+    },
+    "source_map_markers_remove_result.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_remove_state",
+      "godot_symbol": "source_map_markers_remove_result.map",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.remove(int)",
+      "java_expr": "        var prev = map.remove(id);",
+      "rule": "Same map Dictionary with the entry removed.",
+      "tests": [
+        "test_c08_map_markers_remove_registration",
+        "test_all_c08_map_markers_remove_input_evidence_is_exact",
+        "test_map_markers_remove_state",
+        "test_reference_graph_and_actual_c08_map_markers_remove"
+      ],
+      "runtime_proof": "/root/C08MapMarkersRemoveProof"
+    },
+    "source_map_markers_remove_result.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_remove_state",
+      "godot_symbol": "source_map_markers_remove_result.all",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.remove(int)",
+      "java_expr": "                all.get(prev.arrayIndex).arrayIndex = prev.arrayIndex;",
+      "rule": "Same all Array with the last element swapped into the hole.",
+      "tests": [
+        "test_c08_map_markers_remove_registration",
+        "test_all_c08_map_markers_remove_input_evidence_is_exact",
+        "test_map_markers_remove_state",
+        "test_reference_graph_and_actual_c08_map_markers_remove"
+      ],
+      "runtime_proof": "/root/C08MapMarkersRemoveProof"
+    },
+    "source_map_markers_remove_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_remove_state",
+      "godot_symbol": "source_map_markers_remove_result.error",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.remove(int)",
+      "java_expr": "                all.remove(prev.arrayIndex);",
+      "rule": "Empty, or the Seq.remove out-of-bounds text when prev array_index is stale.",
+      "tests": [
+        "test_c08_map_markers_remove_registration",
+        "test_all_c08_map_markers_remove_input_evidence_is_exact",
+        "test_map_markers_remove_state",
+        "test_reference_graph_and_actual_c08_map_markers_remove"
+      ],
+      "runtime_proof": "/root/C08MapMarkersRemoveProof"
+    },
+    "source_attack_indicators_add_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_add_state",
+      "godot_symbol": "source_attack_indicators_add_input.x",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.add(int, int)",
+      "java_expr": "        int pos = Point2.pack(x, y);",
+      "rule": "Tile x, cast to short by Point2.pack.",
+      "tests": [
+        "test_c08_attack_indicators_add_registration",
+        "test_all_c08_attack_indicators_add_input_evidence_is_exact",
+        "test_attack_indicators_add_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_add"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsAddProof"
+    },
+    "source_attack_indicators_add_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_add_state",
+      "godot_symbol": "source_attack_indicators_add_input.y",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.add(int, int)",
+      "java_expr": "        int pos = Point2.pack(x, y);",
+      "rule": "Tile y, cast to short by Point2.pack.",
+      "tests": [
+        "test_c08_attack_indicators_add_registration",
+        "test_all_c08_attack_indicators_add_input_evidence_is_exact",
+        "test_attack_indicators_add_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_add"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsAddProof"
+    },
+    "source_attack_indicators_add_input.indicators": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_add_state",
+      "godot_symbol": "source_attack_indicators_add_input.indicators",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.add(int, int)",
+      "java_expr": "            indicators.add(Indicator.get(pos, 0f));",
+      "rule": "LongSeq frame of packed indicator longs; mutated in place.",
+      "tests": [
+        "test_c08_attack_indicators_add_registration",
+        "test_all_c08_attack_indicators_add_input_evidence_is_exact",
+        "test_attack_indicators_add_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_add"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsAddProof"
+    },
+    "source_attack_indicators_add_input.pos_to_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_add_state",
+      "godot_symbol": "source_attack_indicators_add_input.pos_to_index",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.add(int, int)",
+      "java_expr": "        int index = posToIndex.get(pos, -1);",
+      "rule": "IntIntMap frame pos -> index; mutated in place.",
+      "tests": [
+        "test_c08_attack_indicators_add_registration",
+        "test_all_c08_attack_indicators_add_input_evidence_is_exact",
+        "test_attack_indicators_add_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_add"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsAddProof"
+    },
+    "source_attack_indicators_add_result.indicators": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_add_state",
+      "godot_symbol": "source_attack_indicators_add_result.indicators",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.add(int, int)",
+      "java_expr": "            indicators.items[index] = Indicator.time(indicators.items[index], 0f);",
+      "rule": "Same indicators Array, appended or time-reset in place.",
+      "tests": [
+        "test_c08_attack_indicators_add_registration",
+        "test_all_c08_attack_indicators_add_input_evidence_is_exact",
+        "test_attack_indicators_add_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_add"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsAddProof"
+    },
+    "source_attack_indicators_add_result.pos_to_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_add_state",
+      "godot_symbol": "source_attack_indicators_add_result.pos_to_index",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.add(int, int)",
+      "java_expr": "            posToIndex.put(pos, indicators.size - 1);",
+      "rule": "Same pos_to_index Dictionary, updated in place.",
+      "tests": [
+        "test_c08_attack_indicators_add_registration",
+        "test_all_c08_attack_indicators_add_input_evidence_is_exact",
+        "test_attack_indicators_add_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_add"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsAddProof"
+    },
+    "source_attack_indicators_clear_input.indicators": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_clear_state",
+      "godot_symbol": "source_attack_indicators_clear_input.indicators",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.clear()",
+      "java_expr": "        indicators.clear();",
+      "rule": "LongSeq frame of packed indicator longs; cleared in place.",
+      "tests": [
+        "test_c08_attack_indicators_clear_registration",
+        "test_all_c08_attack_indicators_clear_input_evidence_is_exact",
+        "test_attack_indicators_clear_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_clear"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsClearProof"
+    },
+    "source_attack_indicators_clear_input.pos_to_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_clear_state",
+      "godot_symbol": "source_attack_indicators_clear_input.pos_to_index",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.clear()",
+      "java_expr": "        posToIndex.clear();",
+      "rule": "IntIntMap frame pos -> index; cleared in place.",
+      "tests": [
+        "test_c08_attack_indicators_clear_registration",
+        "test_all_c08_attack_indicators_clear_input_evidence_is_exact",
+        "test_attack_indicators_clear_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_clear"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsClearProof"
+    },
+    "source_attack_indicators_clear_result.indicators": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_clear_state",
+      "godot_symbol": "source_attack_indicators_clear_result.indicators",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.clear()",
+      "java_expr": "        indicators.clear();",
+      "rule": "Same indicators Array, now empty.",
+      "tests": [
+        "test_c08_attack_indicators_clear_registration",
+        "test_all_c08_attack_indicators_clear_input_evidence_is_exact",
+        "test_attack_indicators_clear_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_clear"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsClearProof"
+    },
+    "source_attack_indicators_clear_result.pos_to_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_clear_state",
+      "godot_symbol": "source_attack_indicators_clear_result.pos_to_index",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.clear()",
+      "java_expr": "        posToIndex.clear();",
+      "rule": "Same pos_to_index Dictionary, now empty.",
+      "tests": [
+        "test_c08_attack_indicators_clear_registration",
+        "test_all_c08_attack_indicators_clear_input_evidence_is_exact",
+        "test_attack_indicators_clear_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_clear"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsClearProof"
+    },
+    "source_attack_indicators_update_input.indicators": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_update_state",
+      "godot_symbol": "source_attack_indicators_update_input.indicators",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.update()",
+      "java_expr": "        long[] items = indicators.items;",
+      "rule": "LongSeq frame of packed indicator longs; mutated in place.",
+      "tests": [
+        "test_c08_attack_indicators_update_registration",
+        "test_all_c08_attack_indicators_update_input_evidence_is_exact",
+        "test_attack_indicators_update_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_update"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsUpdateProof"
+    },
+    "source_attack_indicators_update_input.pos_to_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_update_state",
+      "godot_symbol": "source_attack_indicators_update_input.pos_to_index",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.update()",
+      "java_expr": "                posToIndex.remove(Indicator.pos(l));",
+      "rule": "IntIntMap frame pos -> index; mutated in place.",
+      "tests": [
+        "test_c08_attack_indicators_update_registration",
+        "test_all_c08_attack_indicators_update_input_evidence_is_exact",
+        "test_attack_indicators_update_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_update"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsUpdateProof"
+    },
+    "source_attack_indicators_update_input.delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_update_state",
+      "godot_symbol": "source_attack_indicators_update_input.delta",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.update()",
+      "java_expr": "            items[i] = l = Indicator.time(l, Indicator.time(l) + Time.delta);",
+      "rule": "Precomputed Time.delta, added in float32.",
+      "tests": [
+        "test_c08_attack_indicators_update_registration",
+        "test_all_c08_attack_indicators_update_input_evidence_is_exact",
+        "test_attack_indicators_update_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_update"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsUpdateProof"
+    },
+    "source_attack_indicators_update_result.indicators": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_update_state",
+      "godot_symbol": "source_attack_indicators_update_result.indicators",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.update()",
+      "java_expr": "                indicators.removeIndex(i);",
+      "rule": "Same indicators Array with expired entries swap-removed.",
+      "tests": [
+        "test_c08_attack_indicators_update_registration",
+        "test_all_c08_attack_indicators_update_input_evidence_is_exact",
+        "test_attack_indicators_update_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_update"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsUpdateProof"
+    },
+    "source_attack_indicators_update_result.pos_to_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_attack_indicators_update_state",
+      "godot_symbol": "source_attack_indicators_update_result.pos_to_index",
+      "java_source": "core/src/mindustry/game/AttackIndicators.java",
+      "java_method": "AttackIndicators.update()",
+      "java_expr": "                    posToIndex.put(Indicator.pos(items[i]), i);",
+      "rule": "Same pos_to_index Dictionary with relocations applied.",
+      "tests": [
+        "test_c08_attack_indicators_update_registration",
+        "test_all_c08_attack_indicators_update_input_evidence_is_exact",
+        "test_attack_indicators_update_state",
+        "test_reference_graph_and_actual_c08_attack_indicators_update"
+      ],
+      "runtime_proof": "/root/C08AttackIndicatorsUpdateProof"
     }
   },
   "version": 1
