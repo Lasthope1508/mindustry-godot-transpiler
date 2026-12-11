@@ -244826,6 +244826,294 @@
         "test_reference_graph_and_actual_c08_world_is_accessible"
       ],
       "runtime_proof": "/root/C08WorldIsAccessibleProof"
+    },
+    "source_content_loader_handle_content_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_handle_content_state",
+      "godot_symbol": "source_content_loader_handle_content_input.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.handleContent(Content)",
+      "java_expr": "    public void handleContent(Content content){",
+      "rule": "Content descriptor {name,type_ordinal,is_mappable,minfo}.",
+      "tests": [
+        "test_c08_content_loader_handle_content_registration",
+        "test_all_c08_content_loader_handle_content_input_evidence_is_exact",
+        "test_content_loader_handle_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_handle_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderHandleContentProof"
+    },
+    "source_content_loader_handle_content_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_handle_content_state",
+      "godot_symbol": "source_content_loader_handle_content_input.state",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.handleContent(Content)",
+      "java_expr": "        this.lastAdded = content;",
+      "rule": "Frame state {content_map, content_name_map, name_map, last_added, current_mod}.",
+      "tests": [
+        "test_c08_content_loader_handle_content_registration",
+        "test_all_c08_content_loader_handle_content_input_evidence_is_exact",
+        "test_content_loader_handle_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_handle_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderHandleContentProof"
+    },
+    "source_content_loader_handle_content_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_handle_content_state",
+      "godot_symbol": "source_content_loader_handle_content_result.state",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.handleContent(Content)",
+      "java_expr": "        contentMap[content.getContentType().ordinal()].add(content);",
+      "rule": "Same state Dictionary mutated in place.",
+      "tests": [
+        "test_c08_content_loader_handle_content_registration",
+        "test_all_c08_content_loader_handle_content_input_evidence_is_exact",
+        "test_content_loader_handle_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_handle_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderHandleContentProof"
+    },
+    "source_content_loader_handle_content_result.last_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_handle_content_state",
+      "godot_symbol": "source_content_loader_handle_content_result.last_added",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.handleContent(Content)",
+      "java_expr": "        this.lastAdded = content;",
+      "rule": "The content descriptor itself, now state last_added.",
+      "tests": [
+        "test_c08_content_loader_handle_content_registration",
+        "test_all_c08_content_loader_handle_content_input_evidence_is_exact",
+        "test_content_loader_handle_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_handle_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderHandleContentProof"
+    },
+    "source_content_loader_remove_last_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_remove_last_state",
+      "godot_symbol": "source_content_loader_remove_last_input.state",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.removeLast()",
+      "java_expr": "        if(lastAdded != null && contentMap[lastAdded.getContentType().ordinal()].peek() == lastAdded){",
+      "rule": "Frame state {content_map, content_name_map, name_map, last_added, current_mod}; content descriptor {name,type_ordinal,is_mappable,minfo}; identity via is_same.",
+      "tests": [
+        "test_c08_content_loader_remove_last_registration",
+        "test_all_c08_content_loader_remove_last_input_evidence_is_exact",
+        "test_content_loader_remove_last_state",
+        "test_reference_graph_and_actual_c08_content_loader_remove_last"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderRemoveLastProof"
+    },
+    "source_content_loader_remove_last_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_remove_last_state",
+      "godot_symbol": "source_content_loader_remove_last_result.state",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.removeLast()",
+      "java_expr": "            contentMap[lastAdded.getContentType().ordinal()].pop();",
+      "rule": "Same state Dictionary mutated in place; last_added is NOT cleared (bug-faithful).",
+      "tests": [
+        "test_c08_content_loader_remove_last_registration",
+        "test_all_c08_content_loader_remove_last_input_evidence_is_exact",
+        "test_content_loader_remove_last_state",
+        "test_reference_graph_and_actual_c08_content_loader_remove_last"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderRemoveLastProof"
+    },
+    "source_content_loader_remove_last_result.removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_remove_last_state",
+      "godot_symbol": "source_content_loader_remove_last_result.removed",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.removeLast()",
+      "java_expr": "            contentMap[lastAdded.getContentType().ordinal()].pop();",
+      "rule": "True only when peek was lastAdded and it was popped.",
+      "tests": [
+        "test_c08_content_loader_remove_last_registration",
+        "test_all_c08_content_loader_remove_last_input_evidence_is_exact",
+        "test_content_loader_remove_last_state",
+        "test_reference_graph_and_actual_c08_content_loader_remove_last"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderRemoveLastProof"
+    },
+    "source_content_loader_remove_last_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_remove_last_state",
+      "godot_symbol": "source_content_loader_remove_last_result.error",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.removeLast()",
+      "java_expr": "        if(lastAdded != null && contentMap[lastAdded.getContentType().ordinal()].peek() == lastAdded){",
+      "rule": "Null normally; descriptor message when lastAdded non-null but its type seq is empty (Java peek throws).",
+      "tests": [
+        "test_c08_content_loader_remove_last_registration",
+        "test_all_c08_content_loader_remove_last_input_evidence_is_exact",
+        "test_content_loader_remove_last_state",
+        "test_reference_graph_and_actual_c08_content_loader_remove_last"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderRemoveLastProof"
+    },
+    "source_content_loader_handle_mappable_content_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_handle_mappable_content_state",
+      "godot_symbol": "source_content_loader_handle_mappable_content_input.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.handleMappableContent(MappableContent)",
+      "java_expr": "    public void handleMappableContent(MappableContent content){",
+      "rule": "MappableContent descriptor {name,type_ordinal,is_mappable,minfo{mod,source_file}}.",
+      "tests": [
+        "test_c08_content_loader_handle_mappable_content_registration",
+        "test_all_c08_content_loader_handle_mappable_content_input_evidence_is_exact",
+        "test_content_loader_handle_mappable_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_handle_mappable_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderHandleMappableContentProof"
+    },
+    "source_content_loader_handle_mappable_content_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_handle_mappable_content_state",
+      "godot_symbol": "source_content_loader_handle_mappable_content_input.state",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.handleMappableContent(MappableContent)",
+      "java_expr": "        if(contentNameMap[content.getContentType().ordinal()].containsKey(content.name)){",
+      "rule": "Frame state {content_map, content_name_map, name_map, last_added, current_mod}.",
+      "tests": [
+        "test_c08_content_loader_handle_mappable_content_registration",
+        "test_all_c08_content_loader_handle_mappable_content_input_evidence_is_exact",
+        "test_content_loader_handle_mappable_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_handle_mappable_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderHandleMappableContentProof"
+    },
+    "source_content_loader_handle_mappable_content_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_handle_mappable_content_state",
+      "godot_symbol": "source_content_loader_handle_mappable_content_result.state",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.handleMappableContent(MappableContent)",
+      "java_expr": "        nameMap.put(content.name, content);",
+      "rule": "Same state Dictionary mutated in place.",
+      "tests": [
+        "test_c08_content_loader_handle_mappable_content_registration",
+        "test_all_c08_content_loader_handle_mappable_content_input_evidence_is_exact",
+        "test_content_loader_handle_mappable_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_handle_mappable_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderHandleMappableContentProof"
+    },
+    "source_content_loader_handle_mappable_content_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_handle_mappable_content_state",
+      "godot_symbol": "source_content_loader_handle_mappable_content_result.error",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.handleMappableContent(MappableContent)",
+      "java_expr": "            throw new IllegalArgumentException(\"Two content objects defined with the same name: '\" + content.name + \"'\");",
+      "rule": "Null on success; the IllegalArgumentException message on duplicate name.",
+      "tests": [
+        "test_c08_content_loader_handle_mappable_content_registration",
+        "test_all_c08_content_loader_handle_mappable_content_input_evidence_is_exact",
+        "test_content_loader_handle_mappable_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_handle_mappable_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderHandleMappableContentProof"
+    },
+    "source_content_loader_remove_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_remove_state",
+      "godot_symbol": "source_content_loader_remove_input.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.remove(Content)",
+      "java_expr": "    public void remove(@Nullable Content content){",
+      "rule": "Content descriptor {name,type_ordinal,is_mappable,minfo} or null.",
+      "tests": [
+        "test_c08_content_loader_remove_registration",
+        "test_all_c08_content_loader_remove_input_evidence_is_exact",
+        "test_content_loader_remove_state",
+        "test_reference_graph_and_actual_c08_content_loader_remove"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderRemoveProof"
+    },
+    "source_content_loader_remove_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_remove_state",
+      "godot_symbol": "source_content_loader_remove_input.state",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.remove(Content)",
+      "java_expr": "        getBy(type).remove(content);",
+      "rule": "Frame state {content_map, content_name_map, name_map, last_added, current_mod}.",
+      "tests": [
+        "test_c08_content_loader_remove_registration",
+        "test_all_c08_content_loader_remove_input_evidence_is_exact",
+        "test_content_loader_remove_state",
+        "test_reference_graph_and_actual_c08_content_loader_remove"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderRemoveProof"
+    },
+    "source_content_loader_remove_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_remove_state",
+      "godot_symbol": "source_content_loader_remove_result.state",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.remove(Content)",
+      "java_expr": "        getBy(type).remove(content);",
+      "rule": "Same state Dictionary mutated in place.",
+      "tests": [
+        "test_c08_content_loader_remove_registration",
+        "test_all_c08_content_loader_remove_input_evidence_is_exact",
+        "test_content_loader_remove_state",
+        "test_reference_graph_and_actual_c08_content_loader_remove"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderRemoveProof"
+    },
+    "source_content_loader_remove_result.remove_content_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_remove_state",
+      "godot_symbol": "source_content_loader_remove_result.remove_content_called",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.remove(Content)",
+      "java_expr": "        content.removeContent();",
+      "rule": "True when content.removeContent() would run (any non-null content, even absent); callee not ported.",
+      "tests": [
+        "test_c08_content_loader_remove_registration",
+        "test_all_c08_content_loader_remove_input_evidence_is_exact",
+        "test_content_loader_remove_state",
+        "test_reference_graph_and_actual_c08_content_loader_remove"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderRemoveProof"
+    },
+    "source_content_loader_each_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_each_state",
+      "godot_symbol": "source_content_loader_each_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.each(Cons<Content>)",
+      "java_expr": "        for(Seq<Content> seq : contentMap){",
+      "rule": "Per-type seqs by ContentType ordinal, each an Array of content descriptors.",
+      "tests": [
+        "test_c08_content_loader_each_registration",
+        "test_all_c08_content_loader_each_input_evidence_is_exact",
+        "test_content_loader_each_state",
+        "test_reference_graph_and_actual_c08_content_loader_each"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderEachProof"
+    },
+    "source_content_loader_each_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_each_state",
+      "godot_symbol": "source_content_loader_each_result.visited",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.each(Cons<Content>)",
+      "java_expr": "            seq.each(cons);",
+      "rule": "Descriptors in visit order (ordinal-major, seq order); the Cons callback is not invoked.",
+      "tests": [
+        "test_c08_content_loader_each_registration",
+        "test_all_c08_content_loader_each_input_evidence_is_exact",
+        "test_content_loader_each_state",
+        "test_reference_graph_and_actual_c08_content_loader_each"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderEachProof"
     }
   },
   "version": 1

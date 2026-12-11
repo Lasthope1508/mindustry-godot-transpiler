@@ -312807,6 +312807,276 @@
       },
       "runtime_proof": "/root/C08WorldIsAccessibleProof",
       "rule": "Source-backed World.isAccessible(int, int) state from World.java."
+    },
+    "source_content_loader_handle_content_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_handle_content_state",
+      "source_slice": "N2703",
+      "keys": {
+        "content": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public void handleContent(Content content){",
+          "rule": "Content descriptor {name,type_ordinal,is_mappable,minfo}.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_handle_content_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        this.lastAdded = content;",
+          "rule": "Frame state {content_map, content_name_map, name_map, last_added, current_mod}.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_handle_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderHandleContentProof",
+      "rule": "Source-backed ContentLoader.handleContent(Content) state from ContentLoader.java."
+    },
+    "source_content_loader_handle_content_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_handle_content_state",
+      "source_slice": "N2703",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        contentMap[content.getContentType().ordinal()].add(content);",
+          "rule": "Same state Dictionary mutated in place.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_handle_content_state"
+          ]
+        },
+        "last_added": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        this.lastAdded = content;",
+          "rule": "The content descriptor itself, now state last_added.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_handle_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderHandleContentProof",
+      "rule": "Source-backed ContentLoader.handleContent(Content) state from ContentLoader.java."
+    },
+    "source_content_loader_remove_last_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_remove_last_state",
+      "source_slice": "N2703",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        if(lastAdded != null && contentMap[lastAdded.getContentType().ordinal()].peek() == lastAdded){",
+          "rule": "Frame state {content_map, content_name_map, name_map, last_added, current_mod}; content descriptor {name,type_ordinal,is_mappable,minfo}; identity via is_same.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_remove_last_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderRemoveLastProof",
+      "rule": "Source-backed ContentLoader.removeLast() state from ContentLoader.java."
+    },
+    "source_content_loader_remove_last_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_remove_last_state",
+      "source_slice": "N2703",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "            contentMap[lastAdded.getContentType().ordinal()].pop();",
+          "rule": "Same state Dictionary mutated in place; last_added is NOT cleared (bug-faithful).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_remove_last_state"
+          ]
+        },
+        "removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "            contentMap[lastAdded.getContentType().ordinal()].pop();",
+          "rule": "True only when peek was lastAdded and it was popped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_remove_last_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        if(lastAdded != null && contentMap[lastAdded.getContentType().ordinal()].peek() == lastAdded){",
+          "rule": "Null normally; descriptor message when lastAdded non-null but its type seq is empty (Java peek throws).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_remove_last_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderRemoveLastProof",
+      "rule": "Source-backed ContentLoader.removeLast() state from ContentLoader.java."
+    },
+    "source_content_loader_handle_mappable_content_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_handle_mappable_content_state",
+      "source_slice": "N2703",
+      "keys": {
+        "content": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public void handleMappableContent(MappableContent content){",
+          "rule": "MappableContent descriptor {name,type_ordinal,is_mappable,minfo{mod,source_file}}.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_handle_mappable_content_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        if(contentNameMap[content.getContentType().ordinal()].containsKey(content.name)){",
+          "rule": "Frame state {content_map, content_name_map, name_map, last_added, current_mod}.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_handle_mappable_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderHandleMappableContentProof",
+      "rule": "Source-backed ContentLoader.handleMappableContent(MappableContent) state from ContentLoader.java."
+    },
+    "source_content_loader_handle_mappable_content_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_handle_mappable_content_state",
+      "source_slice": "N2703",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        nameMap.put(content.name, content);",
+          "rule": "Same state Dictionary mutated in place.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_handle_mappable_content_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "            throw new IllegalArgumentException(\"Two content objects defined with the same name: '\" + content.name + \"'\");",
+          "rule": "Null on success; the IllegalArgumentException message on duplicate name.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_handle_mappable_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderHandleMappableContentProof",
+      "rule": "Source-backed ContentLoader.handleMappableContent(MappableContent) state from ContentLoader.java."
+    },
+    "source_content_loader_remove_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_remove_state",
+      "source_slice": "N2703",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public void remove(@Nullable Content content){",
+          "rule": "Content descriptor {name,type_ordinal,is_mappable,minfo} or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_remove_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        getBy(type).remove(content);",
+          "rule": "Frame state {content_map, content_name_map, name_map, last_added, current_mod}.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_remove_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderRemoveProof",
+      "rule": "Source-backed ContentLoader.remove(Content) state from ContentLoader.java."
+    },
+    "source_content_loader_remove_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_remove_state",
+      "source_slice": "N2703",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        getBy(type).remove(content);",
+          "rule": "Same state Dictionary mutated in place.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_remove_state"
+          ]
+        },
+        "remove_content_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        content.removeContent();",
+          "rule": "True when content.removeContent() would run (any non-null content, even absent); callee not ported.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_remove_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderRemoveProof",
+      "rule": "Source-backed ContentLoader.remove(Content) state from ContentLoader.java."
+    },
+    "source_content_loader_each_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_each_state",
+      "source_slice": "N2703",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        for(Seq<Content> seq : contentMap){",
+          "rule": "Per-type seqs by ContentType ordinal, each an Array of content descriptors.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_each_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderEachProof",
+      "rule": "Source-backed ContentLoader.each(Cons<Content>) state from ContentLoader.java."
+    },
+    "source_content_loader_each_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_each_state",
+      "source_slice": "N2703",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "            seq.each(cons);",
+          "rule": "Descriptors in visit order (ordinal-major, seq order); the Cons callback is not invoked.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_each_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderEachProof",
+      "rule": "Source-backed ContentLoader.each(Cons<Content>) state from ContentLoader.java."
     }
   },
   "version": 1

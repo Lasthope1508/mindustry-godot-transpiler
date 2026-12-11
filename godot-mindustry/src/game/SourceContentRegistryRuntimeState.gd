@@ -3508,6 +3508,38 @@ static func source_map_locales_current_locale_state(locale_setting: String, defa
 static func source_content_loader_get_last_added_state(last_added) -> Dictionary:
 	return {"last_added": last_added}
 
+# ContentLoader.removeLast() (ContentLoader.java:166-174, N2703):
+# Frame: state {content_map, content_name_map, name_map,
+# last_added, current_mod} by type ordinal; content
+# descriptor {name, type_ordinal, is_mappable, minfo};
+# identity via is_same. Peek identity decides the pop;
+# only the per-type name map loses a mappable name --
+# the global name_map keeps it, and last_added is NOT
+# cleared. Empty seq with last_added set is the Java
+# peek throw, returned as an error descriptor.
+static func source_content_loader_remove_last_state(state: Dictionary) -> Dictionary:
+	var last_added = state.get("last_added")
+	if last_added == null:
+		return {"state": state, "removed": false, "error": null}
+	var seq: Array = state["content_map"][last_added["type_ordinal"]]
+	if seq.is_empty():
+		return {"state": state, "removed": false, "error": "peek on empty content seq"}
+	if not is_same(seq[seq.size() - 1], last_added):
+		return {"state": state, "removed": false, "error": null}
+	seq.pop_back()
+	if last_added.get("is_mappable", false):
+		state["content_name_map"][last_added["type_ordinal"]].erase(last_added["name"])
+	return {"state": state, "removed": true, "error": null}
+
+# ContentLoader.handleContent(Content)
+# (ContentLoader.java:175-178, N2703):
+# Sets last_added, then appends to the per-type seq.
+# Name maps are not touched here.
+static func source_content_loader_handle_content_state(content: Dictionary, state: Dictionary) -> Dictionary:
+	state["last_added"] = content
+	state["content_map"][content["type_ordinal"]].append(content)
+	return {"state": state, "last_added": content}
+
 # ContentLoader.setCurrentMod(LoadedMod)
 # (ContentLoader.java:180-182, N2699):
 # Frame: LoadedMod descriptor token stored by identity;
@@ -3543,6 +3575,28 @@ static func source_content_loader_transform_name_state(name: String, current_mod
 	if current_mod_name == null:
 		return {"transformed_name": name}
 	return {"transformed_name": current_mod_name + "-" + name}
+
+# ContentLoader.handleMappableContent(MappableContent)
+# (ContentLoader.java:188-207, N2703):
+# Duplicate name in the per-type map pops the peek only
+# when it is the same object, then throws -- returned
+# as an error descriptor. Under a current mod, minfo
+# mod is assigned and a null source_file defaults to
+# the content name. Success puts into both name maps.
+static func source_content_loader_handle_mappable_content_state(content: Dictionary, state: Dictionary) -> Dictionary:
+	var ordinal: int = content["type_ordinal"]
+	if state["content_name_map"][ordinal].has(content["name"]):
+		var list: Array = state["content_map"][ordinal]
+		if list.size() > 0 and is_same(list[list.size() - 1], content):
+			list.pop_back()
+		return {"state": state, "error": "Two content objects defined with the same name: '" + content["name"] + "'"}
+	if state.get("current_mod") != null:
+		content["minfo"]["mod"] = state["current_mod"]
+		if content["minfo"].get("source_file") == null:
+			content["minfo"]["source_file"] = content["name"]
+	state["content_name_map"][ordinal][content["name"]] = content
+	state["name_map"][content["name"]] = content
+	return {"state": state, "error": null}
 
 # ContentLoader.setTemporaryMapper(MappableContent[][])
 # (ContentLoader.java:209-211, N2699):
@@ -3608,6 +3662,17 @@ static func source_content_loader_by_name_state(name, name_map: Dictionary) -> D
 # callback iteration).
 static func source_content_loader_get_content_map_state(content_map: Array) -> Dictionary:
 	return {"content_map": content_map}
+
+# ContentLoader.each(Cons<Content>)
+# (ContentLoader.java:222-226, N2703):
+# Ordinal-major, then seq order. The visited-order
+# list replaces the Cons callback, never invoked.
+static func source_content_loader_each_state(content_map: Array) -> Dictionary:
+	var visited: Array = []
+	for seq in content_map:
+		for content in seq:
+			visited.append(content)
+	return {"visited": visited}
 
 # ContentLoader.getByName(ContentType, String) (N2554, ContentLoader.java:228-240):
 #     public <T extends MappableContent> T getByName(ContentType type, String name){
@@ -3764,6 +3829,29 @@ static func source_content_loader_get_by_state(type_ordinal: int, content_map: A
 # a plain int, never inferred.
 static func source_content_loader_get_names_by_state(type_ordinal: int, content_name_map: Array) -> Dictionary:
 	return {"names": content_name_map[type_ordinal]}
+
+# ContentLoader.remove(Content)
+# (ContentLoader.java:270-280, N2703):
+# Null is a no-op without removeContent. Non-null
+# removes by identity from the per-type seq (ordered
+# shift), drops the per-type name entry, drops the
+# global name entry only when it points at the same
+# object, and always calls removeContent -- flagged
+# as remove_content_called, callee not ported.
+static func source_content_loader_remove_state(content, state: Dictionary) -> Dictionary:
+	if content == null:
+		return {"state": state, "remove_content_called": false}
+	var ordinal: int = content["type_ordinal"]
+	var seq: Array = state["content_map"][ordinal]
+	for i in range(seq.size()):
+		if is_same(seq[i], content):
+			seq.remove_at(i)
+			break
+	if content.get("is_mappable", false):
+		state["content_name_map"][ordinal].erase(content["name"])
+		if is_same(state["name_map"].get(content["name"]), content):
+			state["name_map"].erase(content["name"])
+	return {"state": state, "remove_content_called": true}
 
 # ContentLoader.blocks() (N2566, ContentLoader.java:284-286):
 #     public Seq<Block> blocks(){

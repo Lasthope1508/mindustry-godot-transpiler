@@ -116280,6 +116280,151 @@
       ],
       "runtime_proof": "/root/C08WorldIsAccessibleProof",
       "rule": "Source-backed World.isAccessible(int, int) state from World.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_handle_content_state": {
+      "status": "active",
+      "source_slice": "N2703",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.handleContent(Content)",
+      "params": [
+        {
+          "name": "content",
+          "type": "Dictionary",
+          "schema": "source_content_loader_handle_content_input.content"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_content_loader_handle_content_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "last_added"
+      ],
+      "tests": [
+        "test_c08_content_loader_handle_content_registration",
+        "test_all_c08_content_loader_handle_content_input_evidence_is_exact",
+        "test_content_loader_handle_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_handle_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderHandleContentProof",
+      "rule": "Source-backed ContentLoader.handleContent(Content) state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_remove_last_state": {
+      "status": "active",
+      "source_slice": "N2703",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.removeLast()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_content_loader_remove_last_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "removed",
+        "error"
+      ],
+      "tests": [
+        "test_c08_content_loader_remove_last_registration",
+        "test_all_c08_content_loader_remove_last_input_evidence_is_exact",
+        "test_content_loader_remove_last_state",
+        "test_reference_graph_and_actual_c08_content_loader_remove_last"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderRemoveLastProof",
+      "rule": "Source-backed ContentLoader.removeLast() state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_handle_mappable_content_state": {
+      "status": "active",
+      "source_slice": "N2703",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.handleMappableContent(MappableContent)",
+      "params": [
+        {
+          "name": "content",
+          "type": "Dictionary",
+          "schema": "source_content_loader_handle_mappable_content_input.content"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_content_loader_handle_mappable_content_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "error"
+      ],
+      "tests": [
+        "test_c08_content_loader_handle_mappable_content_registration",
+        "test_all_c08_content_loader_handle_mappable_content_input_evidence_is_exact",
+        "test_content_loader_handle_mappable_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_handle_mappable_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderHandleMappableContentProof",
+      "rule": "Source-backed ContentLoader.handleMappableContent(MappableContent) state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_remove_state": {
+      "status": "active",
+      "source_slice": "N2703",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.remove(Content)",
+      "params": [
+        {
+          "name": "content",
+          "type": "Variant",
+          "schema": "source_content_loader_remove_input.content"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_content_loader_remove_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "remove_content_called"
+      ],
+      "tests": [
+        "test_c08_content_loader_remove_registration",
+        "test_all_c08_content_loader_remove_input_evidence_is_exact",
+        "test_content_loader_remove_state",
+        "test_reference_graph_and_actual_c08_content_loader_remove"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderRemoveProof",
+      "rule": "Source-backed ContentLoader.remove(Content) state from ContentLoader.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_each_state": {
+      "status": "active",
+      "source_slice": "N2703",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.each(Cons<Content>)",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_each_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited"
+      ],
+      "tests": [
+        "test_c08_content_loader_each_registration",
+        "test_all_c08_content_loader_each_input_evidence_is_exact",
+        "test_content_loader_each_state",
+        "test_reference_graph_and_actual_c08_content_loader_each"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderEachProof",
+      "rule": "Source-backed ContentLoader.each(Cons<Content>) state from ContentLoader.java."
     }
   },
   "policy": {
