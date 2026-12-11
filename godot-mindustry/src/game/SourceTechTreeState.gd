@@ -42,6 +42,17 @@ static func source_tech_node_localized_name_state(name: String, localized: Strin
 static func source_tech_tree_node_root_state(name: String, content: Variant, children: Variant, research_requirements: Array) -> Dictionary:
 	return {"name": name, "content": content, "require_unlock": false, "requirements": research_requirements, "children": children, "children_run": true}
 
+# TechTree.nodeRoot(String, UnlockableContent, boolean, Runnable) (N2705, TechTree.java:23-29):
+# The core root builder: node() runs children first,
+# then name and requiresUnlock are assigned and the
+# root is appended to roots. Flattened frame: the
+# roots list is copied, never mutated in place.
+static func source_tech_tree_node_root_require_unlock_state(name: String, content: Variant, require_unlock: bool, children: Variant, research_requirements: Array, roots: Array) -> Dictionary:
+	var root: Dictionary = {"name": name, "content": content, "require_unlock": require_unlock, "requirements": research_requirements, "children": children, "children_run": true}
+	var out_roots: Array = roots.duplicate()
+	out_roots.append(root)
+	return {"name": name, "content": content, "require_unlock": require_unlock, "requirements": research_requirements, "children": children, "children_run": true, "roots": out_roots}
+
 # TechTree.node(UnlockableContent, Runnable) (N2701, TechTree.java:31-33):
 #     public static TechNode node(UnlockableContent content, Runnable children){
 #         return node(content, content.researchRequirements(), children);
@@ -59,6 +70,30 @@ static func source_tech_tree_node_children_state(content: Variant, children: Var
 # entirely; objectives hard-coded null.
 static func source_tech_tree_node_requirements_state(content: Variant, requirements: Array, children: Variant) -> Dictionary:
 	return {"content": content, "requirements": requirements, "objectives": null, "children": children, "children_run": true}
+
+# TechTree.node(UnlockableContent, ItemStack[], Seq<Objective>, Runnable) (N2705, TechTree.java:39-56):
+# The core builder. Constructor objectives are
+# precomputed in the frame; the argument objectives
+# append after them. A SectorPreset context inserts
+# SectorComplete at index 0 unless already present
+# for that preset. Children run with this node as
+# context, then the previous context is restored.
+static func source_tech_tree_node_full_state(content: Variant, requirements: Array, objectives: Variant, children: Variant, ctor_objectives: Array, context: Dictionary) -> Dictionary:
+	var out_objectives: Array = ctor_objectives.duplicate()
+	if objectives != null:
+		out_objectives.append_array(objectives)
+	var inserted: bool = false
+	if context.get("present", false) and context.get("is_sector_preset", false):
+		var preset: Variant = context.get("content")
+		var already: bool = false
+		for objective in out_objectives:
+			if objective is Dictionary and objective.get("type") == "SectorComplete" and objective.get("preset") == preset:
+				already = true
+				break
+		if not already:
+			out_objectives.insert(0, {"type": "SectorComplete", "preset": preset})
+			inserted = true
+	return {"content": content, "requirements": requirements, "objectives": out_objectives, "children": children, "children_run": true, "sector_complete_inserted": inserted, "context_restored": true}
 
 # TechTree.node(UnlockableContent, Seq<Objective>, Runnable) (N2701, TechTree.java:58-60):
 #     public static TechNode node(UnlockableContent content, Seq<Objective> objectives, Runnable children){
@@ -98,3 +133,67 @@ static func source_tech_tree_node_produce_objectives_state(content: Variant, obj
 # happens in the downstream overload.
 static func source_tech_tree_node_produce_state(content: Variant, children: Variant, research_requirements: Array) -> Dictionary:
 	return {"content": content, "requirements": research_requirements, "objectives": [], "children": children, "children_run": true}
+
+# Flattened-traversal helper for TechNode.each: preorder
+# indices over the flattened node list, self first.
+static func _tech_node_preorder(nodes: Array, index: int, visited: Array) -> void:
+	visited.append(index)
+	for child in nodes[index].get("children", []):
+		_tech_node_preorder(nodes, int(child), visited)
+
+# TechTree.TechNode.each(Cons<TechNode>) (N2705, TechTree.java:142-147):
+# Preorder including itself; the frame returns the
+# visit list instead of invoking a consumer.
+static func source_tech_node_each_state(nodes: Array, root_index: int) -> Dictionary:
+	var visited: Array = []
+	_tech_node_preorder(nodes, root_index, visited)
+	var contents: Array = []
+	for index in visited:
+		contents.append(nodes[index].get("content"))
+	return {"visited": visited, "visited_contents": contents}
+
+# TechTree.TechNode.addDatabaseTab(UnlockableContent) (N2705, TechTree.java:150-152):
+# Appends the tab to every node in the subtree,
+# self included, duplicates kept. Input untouched.
+static func source_tech_node_add_database_tab_state(nodes: Array, root_index: int, tab: Variant) -> Dictionary:
+	var visited: Array = []
+	_tech_node_preorder(nodes, root_index, visited)
+	var out: Array = nodes.duplicate(true)
+	for index in visited:
+		var tabs: Array = out[index].get("database_tabs", [])
+		tabs.append(tab)
+		out[index]["database_tabs"] = tabs
+	return {"nodes": out, "visited": visited}
+
+# TechTree.TechNode.addPlanet(Planet) (N2705, TechTree.java:155-157):
+# Appends the planet to shown_planets of every node
+# in the subtree, self included, duplicates kept.
+static func source_tech_node_add_planet_state(nodes: Array, root_index: int, planet: Variant) -> Dictionary:
+	var visited: Array = []
+	_tech_node_preorder(nodes, root_index, visited)
+	var out: Array = nodes.duplicate(true)
+	for index in visited:
+		var planets: Array = out[index].get("shown_planets", [])
+		planets.append(planet)
+		out[index]["shown_planets"] = planets
+	return {"nodes": out, "visited": visited}
+
+# TechTree.TechNode.remove() (N2705, TechTree.java:186-191):
+# Removes only from all and from the parent children
+# list; own children and parent pointer stay. A root
+# has no parent step. Inputs untouched.
+static func source_tech_node_remove_state(nodes: Array, all: Array, node_index: int) -> Dictionary:
+	var out_all: Array = all.duplicate()
+	var removed_from_all: bool = out_all.has(node_index)
+	if removed_from_all:
+		out_all.erase(node_index)
+	var out: Array = nodes.duplicate(true)
+	var parent: int = int(nodes[node_index].get("parent", -1))
+	var removed_from_parent: bool = false
+	if parent >= 0:
+		var siblings: Array = out[parent].get("children", [])
+		removed_from_parent = siblings.has(node_index)
+		if removed_from_parent:
+			siblings.erase(node_index)
+			out[parent]["children"] = siblings
+	return {"all": out_all, "nodes": out, "removed_from_all": removed_from_all, "removed_from_parent": removed_from_parent}

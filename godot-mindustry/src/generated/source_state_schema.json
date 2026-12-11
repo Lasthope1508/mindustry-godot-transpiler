@@ -313407,6 +313407,584 @@
       },
       "runtime_proof": "/root/C08PlanetRemoveContentProof",
       "rule": "Source-backed Planet.removeContent() state."
+    },
+    "source_tech_tree_node_root_require_unlock_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state",
+      "source_slice": "N2705",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode nodeRoot(String name, UnlockableContent content, boolean requireUnlock, Runnable children){",
+          "rule": "The root name argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state"
+          ]
+        },
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode nodeRoot(String name, UnlockableContent content, boolean requireUnlock, Runnable children){",
+          "rule": "The content descriptor argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state"
+          ]
+        },
+        "require_unlock": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode nodeRoot(String name, UnlockableContent content, boolean requireUnlock, Runnable children){",
+          "rule": "The requireUnlock flag argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        var root = node(content, content.researchRequirements(), children);",
+          "rule": "The children Runnable token, run inside the core node builder.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state"
+          ]
+        },
+        "research_requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        var root = node(content, content.researchRequirements(), children);",
+          "rule": "The precomputed researchRequirements of the content (twin callee N1311/12, body not quoted).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state"
+          ]
+        },
+        "roots": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        roots.add(root);",
+          "rule": "The flattened roots list before this root is appended.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeRootRequireUnlockProof",
+      "rule": "Source-backed TechTree.nodeRoot(String, UnlockableContent, boolean, Runnable) state."
+    },
+    "source_tech_tree_node_root_require_unlock_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state",
+      "source_slice": "N2705",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        root.name = name;",
+          "rule": "The root name assigned after construction.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state"
+          ]
+        },
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        var root = node(content, content.researchRequirements(), children);",
+          "rule": "The content descriptor of the root node.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state"
+          ]
+        },
+        "require_unlock": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        root.requiresUnlock = requireUnlock;",
+          "rule": "The requiresUnlock flag assigned from the argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state"
+          ]
+        },
+        "requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        var root = node(content, content.researchRequirements(), children);",
+          "rule": "The precomputed research requirements passed to the core builder.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        var root = node(content, content.researchRequirements(), children);",
+          "rule": "The children token forwarded to the core builder.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state"
+          ]
+        },
+        "children_run": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        var root = node(content, content.researchRequirements(), children);",
+          "rule": "The core node builder runs children; pinned true.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state"
+          ]
+        },
+        "roots": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        roots.add(root);",
+          "rule": "The roots list with the new root appended last; input list untouched.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeRootRequireUnlockProof",
+      "rule": "Source-backed TechTree.nodeRoot(String, UnlockableContent, boolean, Runnable) state."
+    },
+    "source_tech_tree_node_full_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_full_state",
+      "source_slice": "N2705",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode node(UnlockableContent content, ItemStack[] requirements, Seq<Objective> objectives, Runnable children){",
+          "rule": "The content descriptor argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_full_state"
+          ]
+        },
+        "requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode node(UnlockableContent content, ItemStack[] requirements, Seq<Objective> objectives, Runnable children){",
+          "rule": "The explicit ItemStack requirements argument.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_full_state"
+          ]
+        },
+        "objectives": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        if(objectives != null){",
+          "rule": "The objectives Seq argument, or null.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_full_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        children.run();",
+          "rule": "The children Runnable token, run with this node as context.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_full_state"
+          ]
+        },
+        "ctor_objectives": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        TechNode node = new TechNode(context, content, requirements);",
+          "rule": "The precomputed constructor objectives (Research dependencies); the TechNode constructor itself is out of scope.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_full_state"
+          ]
+        },
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        if(context != null && context.content instanceof SectorPreset preset && !node.objectives.contains(o -> o instanceof SectorComplete sc && sc.preset == preset)){",
+          "rule": "The flattened context descriptor {present, content, is_sector_preset}.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeFullProof",
+      "rule": "Source-backed TechTree.node(UnlockableContent, ItemStack[], Seq<Objective>, Runnable) state."
+    },
+    "source_tech_tree_node_full_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_tree_node_full_state",
+      "source_slice": "N2705",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        TechNode node = new TechNode(context, content, requirements);",
+          "rule": "The content descriptor of the built node.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_full_state"
+          ]
+        },
+        "requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "    public static TechNode node(UnlockableContent content, ItemStack[] requirements, Seq<Objective> objectives, Runnable children){",
+          "rule": "The explicit requirements passed to the constructor.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_full_state"
+          ]
+        },
+        "objectives": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            node.objectives.insert(0, new SectorComplete(preset));",
+          "rule": "Constructor objectives plus the argument objectives, with SectorComplete inserted at index 0 when the sector-parent rule fires.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_full_state"
+          ]
+        },
+        "children": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        children.run();",
+          "rule": "The children token run under this node as context.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_full_state"
+          ]
+        },
+        "children_run": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        children.run();",
+          "rule": "Children run exactly once; pinned true.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_full_state"
+          ]
+        },
+        "sector_complete_inserted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            node.objectives.insert(0, new SectorComplete(preset));",
+          "rule": "Whether the missing sector parent dependency was inserted.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_full_state"
+          ]
+        },
+        "context_restored": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        context = prev;",
+          "rule": "The previous context is restored after children run; pinned true.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_tree_node_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechTreeNodeFullProof",
+      "rule": "Source-backed TechTree.node(UnlockableContent, ItemStack[], Seq<Objective>, Runnable) state."
+    },
+    "source_tech_node_each_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_each_state",
+      "source_slice": "N2705",
+      "keys": {
+        "nodes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        public void each(Cons<TechNode> consumer){",
+          "rule": "The flattened node list {parent, children, content, objectives, database_tabs, shown_planets}.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_each_state"
+          ]
+        },
+        "root_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        public void each(Cons<TechNode> consumer){",
+          "rule": "The index of the node each() is called on.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_each_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeEachProof",
+      "rule": "Source-backed TechTree.TechNode.each(Cons<TechNode>) state."
+    },
+    "source_tech_node_each_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_each_state",
+      "source_slice": "N2705",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            consumer.get(this);",
+          "rule": "Node indices in preorder, including the root itself first.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_each_state"
+          ]
+        },
+        "visited_contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            consumer.get(this);",
+          "rule": "Content descriptors in the same preorder.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_each_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeEachProof",
+      "rule": "Source-backed TechTree.TechNode.each(Cons<TechNode>) state."
+    },
+    "source_tech_node_add_database_tab_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_add_database_tab_state",
+      "source_slice": "N2705",
+      "keys": {
+        "nodes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        public void addDatabaseTab(UnlockableContent tab){",
+          "rule": "The flattened node list.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_add_database_tab_state"
+          ]
+        },
+        "root_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        public void addDatabaseTab(UnlockableContent tab){",
+          "rule": "The index of the node addDatabaseTab() is called on.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_add_database_tab_state"
+          ]
+        },
+        "tab": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        public void addDatabaseTab(UnlockableContent tab){",
+          "rule": "The database tab content descriptor.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_add_database_tab_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeAddDatabaseTabProof",
+      "rule": "Source-backed TechTree.TechNode.addDatabaseTab(UnlockableContent) state."
+    },
+    "source_tech_node_add_database_tab_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_add_database_tab_state",
+      "source_slice": "N2705",
+      "keys": {
+        "nodes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            each(node -> node.content.databaseTabs.add(tab));",
+          "rule": "The node list copy with the tab appended to database_tabs of every visited node.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_add_database_tab_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            each(node -> node.content.databaseTabs.add(tab));",
+          "rule": "Node indices the tab was applied to, preorder including self.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_add_database_tab_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeAddDatabaseTabProof",
+      "rule": "Source-backed TechTree.TechNode.addDatabaseTab(UnlockableContent) state."
+    },
+    "source_tech_node_add_planet_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_add_planet_state",
+      "source_slice": "N2705",
+      "keys": {
+        "nodes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        public void addPlanet(Planet planet){",
+          "rule": "The flattened node list.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_add_planet_state"
+          ]
+        },
+        "root_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        public void addPlanet(Planet planet){",
+          "rule": "The index of the node addPlanet() is called on.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_add_planet_state"
+          ]
+        },
+        "planet": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        public void addPlanet(Planet planet){",
+          "rule": "The planet descriptor.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_add_planet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeAddPlanetProof",
+      "rule": "Source-backed TechTree.TechNode.addPlanet(Planet) state."
+    },
+    "source_tech_node_add_planet_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_add_planet_state",
+      "source_slice": "N2705",
+      "keys": {
+        "nodes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            each(node -> node.content.shownPlanets.add(planet));",
+          "rule": "The node list copy with the planet appended to shown_planets of every visited node.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_add_planet_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            each(node -> node.content.shownPlanets.add(planet));",
+          "rule": "Node indices the planet was applied to, preorder including self.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_add_planet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeAddPlanetProof",
+      "rule": "Source-backed TechTree.TechNode.addPlanet(Planet) state."
+    },
+    "source_tech_node_remove_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_remove_state",
+      "source_slice": "N2705",
+      "keys": {
+        "nodes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        public void remove(){",
+          "rule": "The flattened node list.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_remove_state"
+          ]
+        },
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            all.remove(this);",
+          "rule": "The flattened TechTree.all index list.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_remove_state"
+          ]
+        },
+        "node_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        public void remove(){",
+          "rule": "The index of the node remove() is called on.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_remove_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeRemoveProof",
+      "rule": "Source-backed TechTree.TechNode.remove() state."
+    },
+    "source_tech_node_remove_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_remove_state",
+      "source_slice": "N2705",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            all.remove(this);",
+          "rule": "The all list copy with this node removed.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_remove_state"
+          ]
+        },
+        "nodes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "                parent.children.remove(this);",
+          "rule": "The node list copy with this node removed from its parent children.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_remove_state"
+          ]
+        },
+        "removed_from_all": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            all.remove(this);",
+          "rule": "Whether the node was present in all.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_remove_state"
+          ]
+        },
+        "removed_from_parent": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "                parent.children.remove(this);",
+          "rule": "Whether a parent existed and held this node as a child.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_remove_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeRemoveProof",
+      "rule": "Source-backed TechTree.TechNode.remove() state."
     }
   },
   "version": 1

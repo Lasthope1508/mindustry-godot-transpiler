@@ -116715,6 +116715,259 @@
       ],
       "runtime_proof": "/root/C08SectorNearProof; /root/C08SectorNearConsProof; /root/C08SectorIsNearProof; /root/C08PlanetUpdateBaseCoverageProof; /root/C08PlanetRemoveContentProof",
       "rule": "Source-backed Sector.near(); Sector.near(Cons<Sector>); Sector.isNear(Sector); Planet.updateBaseCoverage(); Planet.removeContent() state."
+    },
+    "SourceTechTreeState.source_tech_tree_node_root_require_unlock_state": {
+      "status": "active",
+      "source_slice": "N2705",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "source_method": "TechTree.nodeRoot(String, UnlockableContent, boolean, Runnable)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_tech_tree_node_root_require_unlock_input.name"
+        },
+        {
+          "name": "content",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_root_require_unlock_input.content"
+        },
+        {
+          "name": "require_unlock",
+          "type": "bool",
+          "schema": "source_tech_tree_node_root_require_unlock_input.require_unlock"
+        },
+        {
+          "name": "children",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_root_require_unlock_input.children"
+        },
+        {
+          "name": "research_requirements",
+          "type": "Array",
+          "schema": "source_tech_tree_node_root_require_unlock_input.research_requirements"
+        },
+        {
+          "name": "roots",
+          "type": "Array",
+          "schema": "source_tech_tree_node_root_require_unlock_input.roots"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "name",
+        "content",
+        "require_unlock",
+        "requirements",
+        "children",
+        "children_run",
+        "roots"
+      ],
+      "tests": [
+        "test_c08_tech_tree_node_root_require_unlock_registration",
+        "test_all_c08_tech_tree_node_root_require_unlock_input_evidence_is_exact",
+        "test_tech_tree_node_root_require_unlock_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_root_require_unlock"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeRootRequireUnlockProof",
+      "rule": "Source-backed TechTree.nodeRoot(String, UnlockableContent, boolean, Runnable) state."
+    },
+    "SourceTechTreeState.source_tech_tree_node_full_state": {
+      "status": "active",
+      "source_slice": "N2705",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "source_method": "TechTree.node(UnlockableContent, ItemStack[], Seq<Objective>, Runnable)",
+      "params": [
+        {
+          "name": "content",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_full_input.content"
+        },
+        {
+          "name": "requirements",
+          "type": "Array",
+          "schema": "source_tech_tree_node_full_input.requirements"
+        },
+        {
+          "name": "objectives",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_full_input.objectives"
+        },
+        {
+          "name": "children",
+          "type": "Variant",
+          "schema": "source_tech_tree_node_full_input.children"
+        },
+        {
+          "name": "ctor_objectives",
+          "type": "Array",
+          "schema": "source_tech_tree_node_full_input.ctor_objectives"
+        },
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_tech_tree_node_full_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content",
+        "requirements",
+        "objectives",
+        "children",
+        "children_run",
+        "sector_complete_inserted",
+        "context_restored"
+      ],
+      "tests": [
+        "test_c08_tech_tree_node_full_registration",
+        "test_all_c08_tech_tree_node_full_input_evidence_is_exact",
+        "test_tech_tree_node_full_state",
+        "test_reference_graph_and_actual_c08_tech_tree_node_full"
+      ],
+      "runtime_proof": "/root/C08TechTreeNodeFullProof",
+      "rule": "Source-backed TechTree.node(UnlockableContent, ItemStack[], Seq<Objective>, Runnable) state."
+    },
+    "SourceTechTreeState.source_tech_node_each_state": {
+      "status": "active",
+      "source_slice": "N2705",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "source_method": "TechTree.TechNode.each(Cons<TechNode>)",
+      "params": [
+        {
+          "name": "nodes",
+          "type": "Array",
+          "schema": "source_tech_node_each_input.nodes"
+        },
+        {
+          "name": "root_index",
+          "type": "int",
+          "schema": "source_tech_node_each_input.root_index"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "visited_contents"
+      ],
+      "tests": [
+        "test_c08_tech_node_each_registration",
+        "test_all_c08_tech_node_each_input_evidence_is_exact",
+        "test_tech_node_each_state",
+        "test_reference_graph_and_actual_c08_tech_node_each"
+      ],
+      "runtime_proof": "/root/C08TechNodeEachProof",
+      "rule": "Source-backed TechTree.TechNode.each(Cons<TechNode>) state."
+    },
+    "SourceTechTreeState.source_tech_node_add_database_tab_state": {
+      "status": "active",
+      "source_slice": "N2705",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "source_method": "TechTree.TechNode.addDatabaseTab(UnlockableContent)",
+      "params": [
+        {
+          "name": "nodes",
+          "type": "Array",
+          "schema": "source_tech_node_add_database_tab_input.nodes"
+        },
+        {
+          "name": "root_index",
+          "type": "int",
+          "schema": "source_tech_node_add_database_tab_input.root_index"
+        },
+        {
+          "name": "tab",
+          "type": "Variant",
+          "schema": "source_tech_node_add_database_tab_input.tab"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "nodes",
+        "visited"
+      ],
+      "tests": [
+        "test_c08_tech_node_add_database_tab_registration",
+        "test_all_c08_tech_node_add_database_tab_input_evidence_is_exact",
+        "test_tech_node_add_database_tab_state",
+        "test_reference_graph_and_actual_c08_tech_node_add_database_tab"
+      ],
+      "runtime_proof": "/root/C08TechNodeAddDatabaseTabProof",
+      "rule": "Source-backed TechTree.TechNode.addDatabaseTab(UnlockableContent) state."
+    },
+    "SourceTechTreeState.source_tech_node_add_planet_state": {
+      "status": "active",
+      "source_slice": "N2705",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "source_method": "TechTree.TechNode.addPlanet(Planet)",
+      "params": [
+        {
+          "name": "nodes",
+          "type": "Array",
+          "schema": "source_tech_node_add_planet_input.nodes"
+        },
+        {
+          "name": "root_index",
+          "type": "int",
+          "schema": "source_tech_node_add_planet_input.root_index"
+        },
+        {
+          "name": "planet",
+          "type": "Variant",
+          "schema": "source_tech_node_add_planet_input.planet"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "nodes",
+        "visited"
+      ],
+      "tests": [
+        "test_c08_tech_node_add_planet_registration",
+        "test_all_c08_tech_node_add_planet_input_evidence_is_exact",
+        "test_tech_node_add_planet_state",
+        "test_reference_graph_and_actual_c08_tech_node_add_planet"
+      ],
+      "runtime_proof": "/root/C08TechNodeAddPlanetProof",
+      "rule": "Source-backed TechTree.TechNode.addPlanet(Planet) state."
+    },
+    "SourceTechTreeState.source_tech_node_remove_state": {
+      "status": "active",
+      "source_slice": "N2705",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "source_method": "TechTree.TechNode.remove()",
+      "params": [
+        {
+          "name": "nodes",
+          "type": "Array",
+          "schema": "source_tech_node_remove_input.nodes"
+        },
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_tech_node_remove_input.all"
+        },
+        {
+          "name": "node_index",
+          "type": "int",
+          "schema": "source_tech_node_remove_input.node_index"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "all",
+        "nodes",
+        "removed_from_all",
+        "removed_from_parent"
+      ],
+      "tests": [
+        "test_c08_tech_node_remove_registration",
+        "test_all_c08_tech_node_remove_input_evidence_is_exact",
+        "test_tech_node_remove_state",
+        "test_reference_graph_and_actual_c08_tech_node_remove"
+      ],
+      "runtime_proof": "/root/C08TechNodeRemoveProof",
+      "rule": "Source-backed TechTree.TechNode.remove() state."
     }
   },
   "policy": {
