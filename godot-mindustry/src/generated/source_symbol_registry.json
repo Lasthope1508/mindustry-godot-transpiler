@@ -239866,6 +239866,230 @@
         "test_reference_graph_and_actual_c08_administration_update_player_joined"
       ],
       "runtime_proof": "/root/C08AdministrationUpdatePlayerJoinedProof"
+    },
+    "source_campaign_rules_apply_input.campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_campaign_rules_apply_state",
+      "godot_symbol": "source_campaign_rules_apply_input.campaign",
+      "java_source": "core/src/mindustry/game/CampaignRules.java",
+      "java_method": "CampaignRules.apply(Planet, Rules)",
+      "java_expr": "    public void apply(Planet planet, Rules rules){",
+      "rule": "CampaignRules fields plus precomputed Difficulty multipliers.",
+      "tests": [
+        "test_c08_campaign_rules_apply_registration",
+        "test_all_c08_campaign_rules_apply_input_evidence_is_exact",
+        "test_campaign_rules_apply_state",
+        "test_reference_graph_and_actual_c08_campaign_rules_apply"
+      ],
+      "runtime_proof": "/root/C08CampaignRulesApplyProof"
+    },
+    "source_campaign_rules_apply_input.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_campaign_rules_apply_state",
+      "godot_symbol": "source_campaign_rules_apply_input.rules",
+      "java_source": "core/src/mindustry/game/CampaignRules.java",
+      "java_method": "CampaignRules.apply(Planet, Rules)",
+      "java_expr": "        rules.staticFog = rules.fog = fog;",
+      "rule": "Rules snapshot mutated in place.",
+      "tests": [
+        "test_c08_campaign_rules_apply_registration",
+        "test_all_c08_campaign_rules_apply_input_evidence_is_exact",
+        "test_campaign_rules_apply_state",
+        "test_reference_graph_and_actual_c08_campaign_rules_apply"
+      ],
+      "runtime_proof": "/root/C08CampaignRulesApplyProof"
+    },
+    "source_campaign_rules_apply_input.wave_team_rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_campaign_rules_apply_state",
+      "godot_symbol": "source_campaign_rules_apply_input.wave_team_rules",
+      "java_source": "core/src/mindustry/game/CampaignRules.java",
+      "java_method": "CampaignRules.apply(Planet, Rules)",
+      "java_expr": "            boolean swapped = rules.teams.get(rules.waveTeam).rtsAi != enabled;",
+      "rule": "Precomputed wave-team TeamRules entry; Team.rules() not called.",
+      "tests": [
+        "test_c08_campaign_rules_apply_registration",
+        "test_all_c08_campaign_rules_apply_input_evidence_is_exact",
+        "test_campaign_rules_apply_state",
+        "test_reference_graph_and_actual_c08_campaign_rules_apply"
+      ],
+      "runtime_proof": "/root/C08CampaignRulesApplyProof"
+    },
+    "source_campaign_rules_apply_input.planet_show_rts_ai_rule": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_campaign_rules_apply_state",
+      "godot_symbol": "source_campaign_rules_apply_input.planet_show_rts_ai_rule",
+      "java_source": "core/src/mindustry/game/CampaignRules.java",
+      "java_method": "CampaignRules.apply(Planet, Rules)",
+      "java_expr": "        if(planet.showRtsAIRule){",
+      "rule": "Precomputed planet.showRtsAIRule.",
+      "tests": [
+        "test_c08_campaign_rules_apply_registration",
+        "test_all_c08_campaign_rules_apply_input_evidence_is_exact",
+        "test_campaign_rules_apply_state",
+        "test_reference_graph_and_actual_c08_campaign_rules_apply"
+      ],
+      "runtime_proof": "/root/C08CampaignRulesApplyProof"
+    },
+    "source_campaign_rules_apply_input.is_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_campaign_rules_apply_state",
+      "godot_symbol": "source_campaign_rules_apply_input.is_game",
+      "java_source": "core/src/mindustry/game/CampaignRules.java",
+      "java_method": "CampaignRules.apply(Planet, Rules)",
+      "java_expr": "            if(swapped && Vars.state.isGame()){",
+      "rule": "Precomputed Vars.state.isGame().",
+      "tests": [
+        "test_c08_campaign_rules_apply_registration",
+        "test_all_c08_campaign_rules_apply_input_evidence_is_exact",
+        "test_campaign_rules_apply_state",
+        "test_reference_graph_and_actual_c08_campaign_rules_apply"
+      ],
+      "runtime_proof": "/root/C08CampaignRulesApplyProof"
+    },
+    "source_campaign_rules_apply_input.units": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_campaign_rules_apply_state",
+      "godot_symbol": "source_campaign_rules_apply_input.units",
+      "java_source": "core/src/mindustry/game/CampaignRules.java",
+      "java_method": "CampaignRules.apply(Planet, Rules)",
+      "java_expr": "                    if(u.team == rules.waveTeam && !u.isPlayer()){",
+      "rule": "Unit descriptors {team, is_player} for the resetController branch.",
+      "tests": [
+        "test_c08_campaign_rules_apply_registration",
+        "test_all_c08_campaign_rules_apply_input_evidence_is_exact",
+        "test_campaign_rules_apply_state",
+        "test_reference_graph_and_actual_c08_campaign_rules_apply"
+      ],
+      "runtime_proof": "/root/C08CampaignRulesApplyProof"
+    },
+    "source_campaign_rules_apply_result.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_campaign_rules_apply_state",
+      "godot_symbol": "source_campaign_rules_apply_result.rules",
+      "java_source": "core/src/mindustry/game/CampaignRules.java",
+      "java_method": "CampaignRules.apply(Planet, Rules)",
+      "java_expr": "        rules.objectiveTimerMultiplier = difficulty.waveTimeMultiplier;",
+      "rule": "Same rules Dictionary after apply.",
+      "tests": [
+        "test_c08_campaign_rules_apply_registration",
+        "test_all_c08_campaign_rules_apply_input_evidence_is_exact",
+        "test_campaign_rules_apply_state",
+        "test_reference_graph_and_actual_c08_campaign_rules_apply"
+      ],
+      "runtime_proof": "/root/C08CampaignRulesApplyProof"
+    },
+    "source_campaign_rules_apply_result.wave_team_rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_campaign_rules_apply_state",
+      "godot_symbol": "source_campaign_rules_apply_result.wave_team_rules",
+      "java_source": "core/src/mindustry/game/CampaignRules.java",
+      "java_method": "CampaignRules.apply(Planet, Rules)",
+      "java_expr": "        rules.teams.get(rules.waveTeam).unitBuildSpeedMultiplier = difficulty.enemySpawnMultiplier;",
+      "rule": "Same wave-team rules Dictionary after apply.",
+      "tests": [
+        "test_c08_campaign_rules_apply_registration",
+        "test_all_c08_campaign_rules_apply_input_evidence_is_exact",
+        "test_campaign_rules_apply_state",
+        "test_reference_graph_and_actual_c08_campaign_rules_apply"
+      ],
+      "runtime_proof": "/root/C08CampaignRulesApplyProof"
+    },
+    "source_campaign_rules_apply_result.reset_unit_indexes": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_campaign_rules_apply_state",
+      "godot_symbol": "source_campaign_rules_apply_result.reset_unit_indexes",
+      "java_source": "core/src/mindustry/game/CampaignRules.java",
+      "java_method": "CampaignRules.apply(Planet, Rules)",
+      "java_expr": "                        u.resetController();",
+      "rule": "Indexes of units whose controller Java would reset.",
+      "tests": [
+        "test_c08_campaign_rules_apply_registration",
+        "test_all_c08_campaign_rules_apply_input_evidence_is_exact",
+        "test_campaign_rules_apply_state",
+        "test_reference_graph_and_actual_c08_campaign_rules_apply"
+      ],
+      "runtime_proof": "/root/C08CampaignRulesApplyProof"
+    },
+    "source_gamemode_apply_input.mode_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_gamemode_apply_state",
+      "godot_symbol": "source_gamemode_apply_input.mode_name",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "java_method": "Gamemode.apply(Rules)",
+      "java_expr": "    public Rules apply(Rules in){",
+      "rule": "Gamemode enum constant name selecting the preset lambda.",
+      "tests": [
+        "test_c08_gamemode_apply_registration",
+        "test_all_c08_gamemode_apply_input_evidence_is_exact",
+        "test_gamemode_apply_state",
+        "test_reference_graph_and_actual_c08_gamemode_apply"
+      ],
+      "runtime_proof": "/root/C08GamemodeApplyProof"
+    },
+    "source_gamemode_apply_input.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_gamemode_apply_state",
+      "godot_symbol": "source_gamemode_apply_input.rules",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "java_method": "Gamemode.apply(Rules)",
+      "java_expr": "        rules.get(in);",
+      "rule": "Rules snapshot mutated in place by the preset.",
+      "tests": [
+        "test_c08_gamemode_apply_registration",
+        "test_all_c08_gamemode_apply_input_evidence_is_exact",
+        "test_gamemode_apply_state",
+        "test_reference_graph_and_actual_c08_gamemode_apply"
+      ],
+      "runtime_proof": "/root/C08GamemodeApplyProof"
+    },
+    "source_gamemode_apply_input.wave_team_rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_gamemode_apply_state",
+      "godot_symbol": "source_gamemode_apply_input.wave_team_rules",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "java_method": "Gamemode.apply(Rules)",
+      "java_expr": "        rules.waveTeam.rules().infiniteResources = true;",
+      "rule": "Precomputed waveTeam.rules() entry; Team.rules() not called.",
+      "tests": [
+        "test_c08_gamemode_apply_registration",
+        "test_all_c08_gamemode_apply_input_evidence_is_exact",
+        "test_gamemode_apply_state",
+        "test_reference_graph_and_actual_c08_gamemode_apply"
+      ],
+      "runtime_proof": "/root/C08GamemodeApplyProof"
+    },
+    "source_gamemode_apply_result.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_gamemode_apply_state",
+      "godot_symbol": "source_gamemode_apply_result.rules",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "java_method": "Gamemode.apply(Rules)",
+      "java_expr": "        return in;",
+      "rule": "Same rules Dictionary, returned by identity.",
+      "tests": [
+        "test_c08_gamemode_apply_registration",
+        "test_all_c08_gamemode_apply_input_evidence_is_exact",
+        "test_gamemode_apply_state",
+        "test_reference_graph_and_actual_c08_gamemode_apply"
+      ],
+      "runtime_proof": "/root/C08GamemodeApplyProof"
+    },
+    "source_gamemode_apply_result.wave_team_rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_gamemode_apply_state",
+      "godot_symbol": "source_gamemode_apply_result.wave_team_rules",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "java_method": "Gamemode.apply(Rules)",
+      "java_expr": "        rules.waveTeam.rules().infiniteResources = true;",
+      "rule": "Same wave-team rules Dictionary after apply.",
+      "tests": [
+        "test_c08_gamemode_apply_registration",
+        "test_all_c08_gamemode_apply_input_evidence_is_exact",
+        "test_gamemode_apply_state",
+        "test_reference_graph_and_actual_c08_gamemode_apply"
+      ],
+      "runtime_proof": "/root/C08GamemodeApplyProof"
     }
   },
   "version": 1

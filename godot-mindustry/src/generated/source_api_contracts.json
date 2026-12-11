@@ -113944,6 +113944,94 @@
       ],
       "runtime_proof": "/root/C08AdministrationUpdatePlayerJoinedProof",
       "rule": "Source-backed Administration.updatePlayerJoined(String, String, String) state from Administration.java."
+    },
+    "SourceGameState.source_campaign_rules_apply_state": {
+      "status": "active",
+      "source_slice": "N2697",
+      "java_source": "core/src/mindustry/game/CampaignRules.java",
+      "source_method": "CampaignRules.apply(Planet, Rules)",
+      "params": [
+        {
+          "name": "campaign",
+          "type": "Dictionary",
+          "schema": "source_campaign_rules_apply_input.campaign"
+        },
+        {
+          "name": "rules",
+          "type": "Dictionary",
+          "schema": "source_campaign_rules_apply_input.rules"
+        },
+        {
+          "name": "wave_team_rules",
+          "type": "Dictionary",
+          "schema": "source_campaign_rules_apply_input.wave_team_rules"
+        },
+        {
+          "name": "planet_show_rts_ai_rule",
+          "type": "bool",
+          "schema": "source_campaign_rules_apply_input.planet_show_rts_ai_rule"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_campaign_rules_apply_input.is_game"
+        },
+        {
+          "name": "units",
+          "type": "Array",
+          "schema": "source_campaign_rules_apply_input.units"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "rules",
+        "wave_team_rules",
+        "reset_unit_indexes"
+      ],
+      "tests": [
+        "test_c08_campaign_rules_apply_registration",
+        "test_all_c08_campaign_rules_apply_input_evidence_is_exact",
+        "test_campaign_rules_apply_state",
+        "test_reference_graph_and_actual_c08_campaign_rules_apply"
+      ],
+      "runtime_proof": "/root/C08CampaignRulesApplyProof",
+      "rule": "Source-backed CampaignRules.apply(Planet, Rules) state from CampaignRules.java."
+    },
+    "SourceGameState.source_gamemode_apply_state": {
+      "status": "active",
+      "source_slice": "N2697",
+      "java_source": "core/src/mindustry/game/Gamemode.java",
+      "source_method": "Gamemode.apply(Rules)",
+      "params": [
+        {
+          "name": "mode_name",
+          "type": "String",
+          "schema": "source_gamemode_apply_input.mode_name"
+        },
+        {
+          "name": "rules",
+          "type": "Dictionary",
+          "schema": "source_gamemode_apply_input.rules"
+        },
+        {
+          "name": "wave_team_rules",
+          "type": "Dictionary",
+          "schema": "source_gamemode_apply_input.wave_team_rules"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "rules",
+        "wave_team_rules"
+      ],
+      "tests": [
+        "test_c08_gamemode_apply_registration",
+        "test_all_c08_gamemode_apply_input_evidence_is_exact",
+        "test_gamemode_apply_state",
+        "test_reference_graph_and_actual_c08_gamemode_apply"
+      ],
+      "runtime_proof": "/root/C08GamemodeApplyProof",
+      "rule": "Source-backed Gamemode.apply(Rules) state from Gamemode.java."
     }
   },
   "policy": {

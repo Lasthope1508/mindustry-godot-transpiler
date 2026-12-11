@@ -17,6 +17,52 @@ class_name SourceGameState
 # in Java order.)
 
 
+# CampaignRules.apply(Planet, Rules) (CampaignRules.java:18-43,
+# N2697, batch C8-44 SLOT-C1 -- Tier C):
+# Frame: campaign Dictionary carries the CampaignRules fields
+# plus the three precomputed Difficulty multipliers; rules
+# Dictionary is mutated in place; wave_team_rules Dictionary
+# is the precomputed rules.teams.get(rules.waveTeam) entry
+# (Team.rules() is twin-pending and is NOT called);
+# planet_show_rts_ai_rule and is_game are precomputed bools;
+# units is an Array of {team, is_player} descriptors and the
+# resetController branch returns the matching unit indexes
+# instead of touching live Groups. sectorInvasion,
+# legacyLaunchPads and clearSectorOnLose are never applied
+# by the Java body and stay untouched. Float fields are
+# float32, as in Java.
+static func _campaign_rules_float32(value: float) -> float:
+	var buf := PackedByteArray()
+	buf.resize(4)
+	buf.encode_float(0, value)
+	return buf.decode_float(0)
+
+
+static func source_campaign_rules_apply_state(campaign: Dictionary, rules: Dictionary, wave_team_rules: Dictionary, planet_show_rts_ai_rule: bool, is_game: bool, units: Array) -> Dictionary:
+	rules["static_fog"] = campaign.get("fog", false)
+	rules["fog"] = campaign.get("fog", false)
+	rules["hide_spawns"] = campaign.get("hide_spawns", false)
+	rules["random_wave_ai"] = campaign.get("random_wave_ai", false)
+	rules["pause_disabled"] = campaign.get("pause_disabled", false)
+	rules["objective_timer_multiplier"] = _campaign_rules_float32(campaign.get("difficulty_wave_time_multiplier", 1.0))
+	var reset_unit_indexes: Array = []
+	if planet_show_rts_ai_rule:
+		var enabled: bool = campaign.get("rts_ai", false) and rules.get("attack_mode", false)
+		var swapped: bool = wave_team_rules.get("rts_ai", false) != enabled
+		wave_team_rules["rts_ai"] = enabled
+		wave_team_rules["rts_max_squad"] = 15
+		if swapped and is_game:
+			for i in units.size():
+				var unit: Dictionary = units[i]
+				if unit.get("team") == rules.get("wave_team") and not unit.get("is_player", false):
+					reset_unit_indexes.append(i)
+	wave_team_rules["block_health_multiplier"] = _campaign_rules_float32(campaign.get("difficulty_enemy_health_multiplier", 1.0))
+	wave_team_rules["unit_health_multiplier"] = _campaign_rules_float32(campaign.get("difficulty_enemy_health_multiplier", 1.0))
+	wave_team_rules["unit_cost_multiplier"] = _campaign_rules_float32(1.0 / _campaign_rules_float32(campaign.get("difficulty_enemy_spawn_multiplier", 1.0)))
+	wave_team_rules["unit_build_speed_multiplier"] = _campaign_rules_float32(campaign.get("difficulty_enemy_spawn_multiplier", 1.0))
+	return {"rules": rules, "wave_team_rules": wave_team_rules, "reset_unit_indexes": reset_unit_indexes}
+
+
 # Difficulty.info() (Difficulty.java:23-30):
 #     public String info(){
 #         String res =
@@ -59,6 +105,47 @@ static func source_difficulty_percent_stat_state(val: float) -> Dictionary:
 # Frame: Java (int) truncates toward zero; GD int() does the same.
 static func source_difficulty_percent_stat_neg_state(val: float) -> Dictionary:
 	return {"stat": ("[stat]+" if int(val * 100 - 100) > 0 else "[negstat]") + str(int(val * 100 - 100)) + "%[]"}
+
+
+# Gamemode.apply(Rules) (Gamemode.java:68-71, N2697, batch
+# C8-44 SLOT-C1 -- Tier C): runs the enum preset lambda
+# (Gamemode.java:10-41) on the rules and returns the same
+# object.
+# Frame: mode_name selects the preset; rules Dictionary is
+# mutated in place and returned by identity; wave_team_rules
+# Dictionary is the precomputed waveTeam.rules() entry for
+# the attack preset (Team.rules() is twin-pending and is
+# NOT called). Time.toMinutes is the arc constant
+# 60f * 60f, so attack waveSpacing is 7200f.
+static func source_gamemode_apply_state(mode_name: String, rules: Dictionary, wave_team_rules: Dictionary) -> Dictionary:
+	match mode_name:
+		"survival":
+			rules["wave_timer"] = true
+			rules["waves"] = true
+		"sandbox":
+			rules["infinite_resources"] = true
+			rules["allow_edit_rules"] = true
+			rules["waves"] = true
+			rules["wave_timer"] = false
+		"attack":
+			rules["attack_mode"] = true
+			rules["wave_timer"] = true
+			rules["wave_spacing"] = 7200.0
+			wave_team_rules["infinite_resources"] = true
+		"pvp":
+			rules["pvp"] = true
+			rules["enemy_core_build_radius"] = 600.0
+			rules["build_cost_multiplier"] = 1.0
+			rules["build_speed_multiplier"] = 1.0
+			rules["unit_build_speed_multiplier"] = 2.0
+			rules["attack_mode"] = true
+		"editor":
+			rules["infinite_resources"] = true
+			rules["instant_build"] = true
+			rules["editor"] = true
+			rules["waves"] = false
+			rules["wave_timer"] = false
+	return {"rules": rules, "wave_team_rules": wave_team_rules}
 
 
 # Gamemode.valid(Map) (Gamemode.java:74-76):

@@ -308708,6 +308708,182 @@
       },
       "runtime_proof": "/root/C08AdministrationUpdatePlayerJoinedProof",
       "rule": "Source-backed Administration.updatePlayerJoined(String, String, String) state from Administration.java."
+    },
+    "source_campaign_rules_apply_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_campaign_rules_apply_state",
+      "source_slice": "N2697",
+      "keys": {
+        "campaign": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/CampaignRules.java",
+          "java_expr": "    public void apply(Planet planet, Rules rules){",
+          "rule": "CampaignRules fields plus precomputed Difficulty multipliers.",
+          "used_by": [
+            "SourceGameState.source_campaign_rules_apply_state"
+          ]
+        },
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/CampaignRules.java",
+          "java_expr": "        rules.staticFog = rules.fog = fog;",
+          "rule": "Rules snapshot mutated in place.",
+          "used_by": [
+            "SourceGameState.source_campaign_rules_apply_state"
+          ]
+        },
+        "wave_team_rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/CampaignRules.java",
+          "java_expr": "            boolean swapped = rules.teams.get(rules.waveTeam).rtsAi != enabled;",
+          "rule": "Precomputed wave-team TeamRules entry; Team.rules() not called.",
+          "used_by": [
+            "SourceGameState.source_campaign_rules_apply_state"
+          ]
+        },
+        "planet_show_rts_ai_rule": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/CampaignRules.java",
+          "java_expr": "        if(planet.showRtsAIRule){",
+          "rule": "Precomputed planet.showRtsAIRule.",
+          "used_by": [
+            "SourceGameState.source_campaign_rules_apply_state"
+          ]
+        },
+        "is_game": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/CampaignRules.java",
+          "java_expr": "            if(swapped && Vars.state.isGame()){",
+          "rule": "Precomputed Vars.state.isGame().",
+          "used_by": [
+            "SourceGameState.source_campaign_rules_apply_state"
+          ]
+        },
+        "units": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/CampaignRules.java",
+          "java_expr": "                    if(u.team == rules.waveTeam && !u.isPlayer()){",
+          "rule": "Unit descriptors {team, is_player} for the resetController branch.",
+          "used_by": [
+            "SourceGameState.source_campaign_rules_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CampaignRulesApplyProof",
+      "rule": "Source-backed CampaignRules.apply(Planet, Rules) state from CampaignRules.java."
+    },
+    "source_campaign_rules_apply_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_campaign_rules_apply_state",
+      "source_slice": "N2697",
+      "keys": {
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/CampaignRules.java",
+          "java_expr": "        rules.objectiveTimerMultiplier = difficulty.waveTimeMultiplier;",
+          "rule": "Same rules Dictionary after apply.",
+          "used_by": [
+            "SourceGameState.source_campaign_rules_apply_state"
+          ]
+        },
+        "wave_team_rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/CampaignRules.java",
+          "java_expr": "        rules.teams.get(rules.waveTeam).unitBuildSpeedMultiplier = difficulty.enemySpawnMultiplier;",
+          "rule": "Same wave-team rules Dictionary after apply.",
+          "used_by": [
+            "SourceGameState.source_campaign_rules_apply_state"
+          ]
+        },
+        "reset_unit_indexes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/CampaignRules.java",
+          "java_expr": "                        u.resetController();",
+          "rule": "Indexes of units whose controller Java would reset.",
+          "used_by": [
+            "SourceGameState.source_campaign_rules_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CampaignRulesApplyProof",
+      "rule": "Source-backed CampaignRules.apply(Planet, Rules) state from CampaignRules.java."
+    },
+    "source_gamemode_apply_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_gamemode_apply_state",
+      "source_slice": "N2697",
+      "keys": {
+        "mode_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Gamemode.java",
+          "java_expr": "    public Rules apply(Rules in){",
+          "rule": "Gamemode enum constant name selecting the preset lambda.",
+          "used_by": [
+            "SourceGameState.source_gamemode_apply_state"
+          ]
+        },
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Gamemode.java",
+          "java_expr": "        rules.get(in);",
+          "rule": "Rules snapshot mutated in place by the preset.",
+          "used_by": [
+            "SourceGameState.source_gamemode_apply_state"
+          ]
+        },
+        "wave_team_rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Gamemode.java",
+          "java_expr": "        rules.waveTeam.rules().infiniteResources = true;",
+          "rule": "Precomputed waveTeam.rules() entry; Team.rules() not called.",
+          "used_by": [
+            "SourceGameState.source_gamemode_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GamemodeApplyProof",
+      "rule": "Source-backed Gamemode.apply(Rules) state from Gamemode.java."
+    },
+    "source_gamemode_apply_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_gamemode_apply_state",
+      "source_slice": "N2697",
+      "keys": {
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Gamemode.java",
+          "java_expr": "        return in;",
+          "rule": "Same rules Dictionary, returned by identity.",
+          "used_by": [
+            "SourceGameState.source_gamemode_apply_state"
+          ]
+        },
+        "wave_team_rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Gamemode.java",
+          "java_expr": "        rules.waveTeam.rules().infiniteResources = true;",
+          "rule": "Same wave-team rules Dictionary after apply.",
+          "used_by": [
+            "SourceGameState.source_gamemode_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GamemodeApplyProof",
+      "rule": "Source-backed Gamemode.apply(Rules) state from Gamemode.java."
     }
   },
   "version": 1
