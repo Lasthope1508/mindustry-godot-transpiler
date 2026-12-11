@@ -239370,6 +239370,502 @@
         "test_reference_graph_and_actual_c08_administration_save"
       ],
       "runtime_proof": "/root/C08AdministrationSaveProof"
+    },
+    "source_administration_whitelist_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_whitelist_state",
+      "godot_symbol": "source_administration_whitelist_input.id",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.whitelist(String)",
+      "java_expr": "    public boolean whitelist(String id){",
+      "rule": "Player UUID key into the player_info frame.",
+      "tests": [
+        "test_c08_administration_whitelist_registration",
+        "test_all_c08_administration_whitelist_input_evidence_is_exact",
+        "test_administration_whitelist_state",
+        "test_reference_graph_and_actual_c08_administration_whitelist"
+      ],
+      "runtime_proof": "/root/C08AdministrationWhitelistProof"
+    },
+    "source_administration_whitelist_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_whitelist_state",
+      "godot_symbol": "source_administration_whitelist_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.whitelist(String)",
+      "java_expr": "        PlayerInfo info = getCreateInfo(id);",
+      "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, whitelist, kicked_ips, modified}; mutated in place.",
+      "tests": [
+        "test_c08_administration_whitelist_registration",
+        "test_all_c08_administration_whitelist_input_evidence_is_exact",
+        "test_administration_whitelist_state",
+        "test_reference_graph_and_actual_c08_administration_whitelist"
+      ],
+      "runtime_proof": "/root/C08AdministrationWhitelistProof"
+    },
+    "source_administration_whitelist_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_whitelist_state",
+      "godot_symbol": "source_administration_whitelist_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.whitelist(String)",
+      "java_expr": "        whitelist.add(info.adminUsid + id);",
+      "rule": "Same state Dictionary with the key appended when absent.",
+      "tests": [
+        "test_c08_administration_whitelist_registration",
+        "test_all_c08_administration_whitelist_input_evidence_is_exact",
+        "test_administration_whitelist_state",
+        "test_reference_graph_and_actual_c08_administration_whitelist"
+      ],
+      "runtime_proof": "/root/C08AdministrationWhitelistProof"
+    },
+    "source_administration_whitelist_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_whitelist_state",
+      "godot_symbol": "source_administration_whitelist_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.whitelist(String)",
+      "java_expr": "        save();",
+      "rule": "Modified flag after save() or a getCreateInfo creation.",
+      "tests": [
+        "test_c08_administration_whitelist_registration",
+        "test_all_c08_administration_whitelist_input_evidence_is_exact",
+        "test_administration_whitelist_state",
+        "test_reference_graph_and_actual_c08_administration_whitelist"
+      ],
+      "runtime_proof": "/root/C08AdministrationWhitelistProof"
+    },
+    "source_administration_whitelist_result.whitelisted": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_whitelist_state",
+      "godot_symbol": "source_administration_whitelist_result.whitelisted",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.whitelist(String)",
+      "java_expr": "        return true;",
+      "rule": "True when the key was newly added, false when already present.",
+      "tests": [
+        "test_c08_administration_whitelist_registration",
+        "test_all_c08_administration_whitelist_input_evidence_is_exact",
+        "test_administration_whitelist_state",
+        "test_reference_graph_and_actual_c08_administration_whitelist"
+      ],
+      "runtime_proof": "/root/C08AdministrationWhitelistProof"
+    },
+    "source_administration_unwhitelist_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unwhitelist_state",
+      "godot_symbol": "source_administration_unwhitelist_input.id",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unwhitelist(String)",
+      "java_expr": "    public boolean unwhitelist(String id){",
+      "rule": "Player UUID key into the player_info frame.",
+      "tests": [
+        "test_c08_administration_unwhitelist_registration",
+        "test_all_c08_administration_unwhitelist_input_evidence_is_exact",
+        "test_administration_unwhitelist_state",
+        "test_reference_graph_and_actual_c08_administration_unwhitelist"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnwhitelistProof"
+    },
+    "source_administration_unwhitelist_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unwhitelist_state",
+      "godot_symbol": "source_administration_unwhitelist_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unwhitelist(String)",
+      "java_expr": "        PlayerInfo info = getCreateInfo(id);",
+      "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, whitelist, kicked_ips, modified}; mutated in place.",
+      "tests": [
+        "test_c08_administration_unwhitelist_registration",
+        "test_all_c08_administration_unwhitelist_input_evidence_is_exact",
+        "test_administration_unwhitelist_state",
+        "test_reference_graph_and_actual_c08_administration_unwhitelist"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnwhitelistProof"
+    },
+    "source_administration_unwhitelist_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unwhitelist_state",
+      "godot_symbol": "source_administration_unwhitelist_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unwhitelist(String)",
+      "java_expr": "            whitelist.remove(info.adminUsid + id);",
+      "rule": "Same state Dictionary with the first matching key removed.",
+      "tests": [
+        "test_c08_administration_unwhitelist_registration",
+        "test_all_c08_administration_unwhitelist_input_evidence_is_exact",
+        "test_administration_unwhitelist_state",
+        "test_reference_graph_and_actual_c08_administration_unwhitelist"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnwhitelistProof"
+    },
+    "source_administration_unwhitelist_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unwhitelist_state",
+      "godot_symbol": "source_administration_unwhitelist_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unwhitelist(String)",
+      "java_expr": "            save();",
+      "rule": "Modified flag after save() or a getCreateInfo creation.",
+      "tests": [
+        "test_c08_administration_unwhitelist_registration",
+        "test_all_c08_administration_unwhitelist_input_evidence_is_exact",
+        "test_administration_unwhitelist_state",
+        "test_reference_graph_and_actual_c08_administration_unwhitelist"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnwhitelistProof"
+    },
+    "source_administration_unwhitelist_result.unwhitelisted": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unwhitelist_state",
+      "godot_symbol": "source_administration_unwhitelist_result.unwhitelisted",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unwhitelist(String)",
+      "java_expr": "            return true;",
+      "rule": "True when the key was present and removed, false otherwise.",
+      "tests": [
+        "test_c08_administration_unwhitelist_registration",
+        "test_all_c08_administration_unwhitelist_input_evidence_is_exact",
+        "test_administration_unwhitelist_state",
+        "test_reference_graph_and_actual_c08_administration_unwhitelist"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnwhitelistProof"
+    },
+    "source_administration_get_info_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_get_info_state",
+      "godot_symbol": "source_administration_get_info_input.id",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.getInfo(String)",
+      "java_expr": "    public PlayerInfo getInfo(String id){",
+      "rule": "Player UUID key into the player_info frame.",
+      "tests": [
+        "test_c08_administration_get_info_registration",
+        "test_all_c08_administration_get_info_input_evidence_is_exact",
+        "test_administration_get_info_state",
+        "test_reference_graph_and_actual_c08_administration_get_info"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetInfoProof"
+    },
+    "source_administration_get_info_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_get_info_state",
+      "godot_symbol": "source_administration_get_info_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.getInfo(String)",
+      "java_expr": "        return getCreateInfo(id);",
+      "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, whitelist, kicked_ips, modified}; mutated in place.",
+      "tests": [
+        "test_c08_administration_get_info_registration",
+        "test_all_c08_administration_get_info_input_evidence_is_exact",
+        "test_administration_get_info_state",
+        "test_reference_graph_and_actual_c08_administration_get_info"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetInfoProof"
+    },
+    "source_administration_get_info_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_get_info_state",
+      "godot_symbol": "source_administration_get_info_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.getInfo(String)",
+      "java_expr": "        return getCreateInfo(id);",
+      "rule": "Same state Dictionary, with a fresh info put when the id was absent.",
+      "tests": [
+        "test_c08_administration_get_info_registration",
+        "test_all_c08_administration_get_info_input_evidence_is_exact",
+        "test_administration_get_info_state",
+        "test_reference_graph_and_actual_c08_administration_get_info"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetInfoProof"
+    },
+    "source_administration_get_info_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_get_info_state",
+      "godot_symbol": "source_administration_get_info_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.getInfo(String)",
+      "java_expr": "        return getCreateInfo(id);",
+      "rule": "Modified flag; true when getCreateInfo created and saved a fresh info.",
+      "tests": [
+        "test_c08_administration_get_info_registration",
+        "test_all_c08_administration_get_info_input_evidence_is_exact",
+        "test_administration_get_info_state",
+        "test_reference_graph_and_actual_c08_administration_get_info"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetInfoProof"
+    },
+    "source_administration_get_info_result.info": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_get_info_state",
+      "godot_symbol": "source_administration_get_info_result.info",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.getInfo(String)",
+      "java_expr": "        return getCreateInfo(id);",
+      "rule": "The PlayerInfo dict for the id, created with {id, admin: false, admin_usid: null} when absent.",
+      "tests": [
+        "test_c08_administration_get_info_registration",
+        "test_all_c08_administration_get_info_input_evidence_is_exact",
+        "test_administration_get_info_state",
+        "test_reference_graph_and_actual_c08_administration_get_info"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetInfoProof"
+    },
+    "source_administration_handle_kicked_input.uuid": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_handle_kicked_state",
+      "godot_symbol": "source_administration_handle_kicked_input.uuid",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.handleKicked(String, String, long)",
+      "java_expr": "    public void handleKicked(String uuid, String ip, long duration){",
+      "rule": "Player UUID key into the player_info frame.",
+      "tests": [
+        "test_c08_administration_handle_kicked_registration",
+        "test_all_c08_administration_handle_kicked_input_evidence_is_exact",
+        "test_administration_handle_kicked_state",
+        "test_reference_graph_and_actual_c08_administration_handle_kicked"
+      ],
+      "runtime_proof": "/root/C08AdministrationHandleKickedProof"
+    },
+    "source_administration_handle_kicked_input.ip": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_handle_kicked_state",
+      "godot_symbol": "source_administration_handle_kicked_input.ip",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.handleKicked(String, String, long)",
+      "java_expr": "        kickedIPs.put(ip, Math.max(kickedIPs.get(ip, 0L), Time.millis() + duration));",
+      "rule": "IP key into the kicked_ips frame.",
+      "tests": [
+        "test_c08_administration_handle_kicked_registration",
+        "test_all_c08_administration_handle_kicked_input_evidence_is_exact",
+        "test_administration_handle_kicked_state",
+        "test_reference_graph_and_actual_c08_administration_handle_kicked"
+      ],
+      "runtime_proof": "/root/C08AdministrationHandleKickedProof"
+    },
+    "source_administration_handle_kicked_input.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_handle_kicked_state",
+      "godot_symbol": "source_administration_handle_kicked_input.duration",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.handleKicked(String, String, long)",
+      "java_expr": "        kickedIPs.put(ip, Math.max(kickedIPs.get(ip, 0L), Time.millis() + duration));",
+      "rule": "Kick duration in milliseconds added to now_millis.",
+      "tests": [
+        "test_c08_administration_handle_kicked_registration",
+        "test_all_c08_administration_handle_kicked_input_evidence_is_exact",
+        "test_administration_handle_kicked_state",
+        "test_reference_graph_and_actual_c08_administration_handle_kicked"
+      ],
+      "runtime_proof": "/root/C08AdministrationHandleKickedProof"
+    },
+    "source_administration_handle_kicked_input.now_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_handle_kicked_state",
+      "godot_symbol": "source_administration_handle_kicked_input.now_millis",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.handleKicked(String, String, long)",
+      "java_expr": "        kickedIPs.put(ip, Math.max(kickedIPs.get(ip, 0L), Time.millis() + duration));",
+      "rule": "Precomputed Time.millis() value supplied by the frame.",
+      "tests": [
+        "test_c08_administration_handle_kicked_registration",
+        "test_all_c08_administration_handle_kicked_input_evidence_is_exact",
+        "test_administration_handle_kicked_state",
+        "test_reference_graph_and_actual_c08_administration_handle_kicked"
+      ],
+      "runtime_proof": "/root/C08AdministrationHandleKickedProof"
+    },
+    "source_administration_handle_kicked_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_handle_kicked_state",
+      "godot_symbol": "source_administration_handle_kicked_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.handleKicked(String, String, long)",
+      "java_expr": "        PlayerInfo info = getInfo(uuid);",
+      "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, whitelist, kicked_ips, modified}; mutated in place.",
+      "tests": [
+        "test_c08_administration_handle_kicked_registration",
+        "test_all_c08_administration_handle_kicked_input_evidence_is_exact",
+        "test_administration_handle_kicked_state",
+        "test_reference_graph_and_actual_c08_administration_handle_kicked"
+      ],
+      "runtime_proof": "/root/C08AdministrationHandleKickedProof"
+    },
+    "source_administration_handle_kicked_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_handle_kicked_state",
+      "godot_symbol": "source_administration_handle_kicked_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.handleKicked(String, String, long)",
+      "java_expr": "        info.timesKicked++;",
+      "rule": "Same state Dictionary with kicked_ips and the info updated.",
+      "tests": [
+        "test_c08_administration_handle_kicked_registration",
+        "test_all_c08_administration_handle_kicked_input_evidence_is_exact",
+        "test_administration_handle_kicked_state",
+        "test_reference_graph_and_actual_c08_administration_handle_kicked"
+      ],
+      "runtime_proof": "/root/C08AdministrationHandleKickedProof"
+    },
+    "source_administration_handle_kicked_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_handle_kicked_state",
+      "godot_symbol": "source_administration_handle_kicked_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.handleKicked(String, String, long)",
+      "java_expr": "        PlayerInfo info = getInfo(uuid);",
+      "rule": "Modified flag; only a getInfo creation saves.",
+      "tests": [
+        "test_c08_administration_handle_kicked_registration",
+        "test_all_c08_administration_handle_kicked_input_evidence_is_exact",
+        "test_administration_handle_kicked_state",
+        "test_reference_graph_and_actual_c08_administration_handle_kicked"
+      ],
+      "runtime_proof": "/root/C08AdministrationHandleKickedProof"
+    },
+    "source_administration_handle_kicked_result.times_kicked": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_handle_kicked_state",
+      "godot_symbol": "source_administration_handle_kicked_result.times_kicked",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.handleKicked(String, String, long)",
+      "java_expr": "        info.timesKicked++;",
+      "rule": "Info timesKicked after the increment.",
+      "tests": [
+        "test_c08_administration_handle_kicked_registration",
+        "test_all_c08_administration_handle_kicked_input_evidence_is_exact",
+        "test_administration_handle_kicked_state",
+        "test_reference_graph_and_actual_c08_administration_handle_kicked"
+      ],
+      "runtime_proof": "/root/C08AdministrationHandleKickedProof"
+    },
+    "source_administration_handle_kicked_result.last_kicked": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_handle_kicked_state",
+      "godot_symbol": "source_administration_handle_kicked_result.last_kicked",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.handleKicked(String, String, long)",
+      "java_expr": "        info.lastKicked = Math.max(Time.millis() + duration, info.lastKicked);",
+      "rule": "Info lastKicked after the max with now_millis + duration.",
+      "tests": [
+        "test_c08_administration_handle_kicked_registration",
+        "test_all_c08_administration_handle_kicked_input_evidence_is_exact",
+        "test_administration_handle_kicked_state",
+        "test_reference_graph_and_actual_c08_administration_handle_kicked"
+      ],
+      "runtime_proof": "/root/C08AdministrationHandleKickedProof"
+    },
+    "source_administration_update_player_joined_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_update_player_joined_state",
+      "godot_symbol": "source_administration_update_player_joined_input.id",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.updatePlayerJoined(String, String, String)",
+      "java_expr": "    public void updatePlayerJoined(String id, String ip, String name){",
+      "rule": "Player UUID key into the player_info frame.",
+      "tests": [
+        "test_c08_administration_update_player_joined_registration",
+        "test_all_c08_administration_update_player_joined_input_evidence_is_exact",
+        "test_administration_update_player_joined_state",
+        "test_reference_graph_and_actual_c08_administration_update_player_joined"
+      ],
+      "runtime_proof": "/root/C08AdministrationUpdatePlayerJoinedProof"
+    },
+    "source_administration_update_player_joined_input.ip": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_update_player_joined_state",
+      "godot_symbol": "source_administration_update_player_joined_input.ip",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.updatePlayerJoined(String, String, String)",
+      "java_expr": "        info.lastIP = ip;",
+      "rule": "Joining IP stored as lastIP and appended to ips when absent.",
+      "tests": [
+        "test_c08_administration_update_player_joined_registration",
+        "test_all_c08_administration_update_player_joined_input_evidence_is_exact",
+        "test_administration_update_player_joined_state",
+        "test_reference_graph_and_actual_c08_administration_update_player_joined"
+      ],
+      "runtime_proof": "/root/C08AdministrationUpdatePlayerJoinedProof"
+    },
+    "source_administration_update_player_joined_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_update_player_joined_state",
+      "godot_symbol": "source_administration_update_player_joined_input.name",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.updatePlayerJoined(String, String, String)",
+      "java_expr": "        info.lastName = name;",
+      "rule": "Joining name stored as lastName and appended to names when absent.",
+      "tests": [
+        "test_c08_administration_update_player_joined_registration",
+        "test_all_c08_administration_update_player_joined_input_evidence_is_exact",
+        "test_administration_update_player_joined_state",
+        "test_reference_graph_and_actual_c08_administration_update_player_joined"
+      ],
+      "runtime_proof": "/root/C08AdministrationUpdatePlayerJoinedProof"
+    },
+    "source_administration_update_player_joined_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_update_player_joined_state",
+      "godot_symbol": "source_administration_update_player_joined_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.updatePlayerJoined(String, String, String)",
+      "java_expr": "        PlayerInfo info = getCreateInfo(id);",
+      "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, whitelist, kicked_ips, modified}; mutated in place.",
+      "tests": [
+        "test_c08_administration_update_player_joined_registration",
+        "test_all_c08_administration_update_player_joined_input_evidence_is_exact",
+        "test_administration_update_player_joined_state",
+        "test_reference_graph_and_actual_c08_administration_update_player_joined"
+      ],
+      "runtime_proof": "/root/C08AdministrationUpdatePlayerJoinedProof"
+    },
+    "source_administration_update_player_joined_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_update_player_joined_state",
+      "godot_symbol": "source_administration_update_player_joined_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.updatePlayerJoined(String, String, String)",
+      "java_expr": "        info.timesJoined++;",
+      "rule": "Same state Dictionary with the info updated.",
+      "tests": [
+        "test_c08_administration_update_player_joined_registration",
+        "test_all_c08_administration_update_player_joined_input_evidence_is_exact",
+        "test_administration_update_player_joined_state",
+        "test_reference_graph_and_actual_c08_administration_update_player_joined"
+      ],
+      "runtime_proof": "/root/C08AdministrationUpdatePlayerJoinedProof"
+    },
+    "source_administration_update_player_joined_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_update_player_joined_state",
+      "godot_symbol": "source_administration_update_player_joined_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.updatePlayerJoined(String, String, String)",
+      "java_expr": "        PlayerInfo info = getCreateInfo(id);",
+      "rule": "Modified flag; only a getCreateInfo creation saves.",
+      "tests": [
+        "test_c08_administration_update_player_joined_registration",
+        "test_all_c08_administration_update_player_joined_input_evidence_is_exact",
+        "test_administration_update_player_joined_state",
+        "test_reference_graph_and_actual_c08_administration_update_player_joined"
+      ],
+      "runtime_proof": "/root/C08AdministrationUpdatePlayerJoinedProof"
+    },
+    "source_administration_update_player_joined_result.times_joined": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_update_player_joined_state",
+      "godot_symbol": "source_administration_update_player_joined_result.times_joined",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.updatePlayerJoined(String, String, String)",
+      "java_expr": "        info.timesJoined++;",
+      "rule": "Info timesJoined after the increment.",
+      "tests": [
+        "test_c08_administration_update_player_joined_registration",
+        "test_all_c08_administration_update_player_joined_input_evidence_is_exact",
+        "test_administration_update_player_joined_state",
+        "test_reference_graph_and_actual_c08_administration_update_player_joined"
+      ],
+      "runtime_proof": "/root/C08AdministrationUpdatePlayerJoinedProof"
     }
   },
   "version": 1

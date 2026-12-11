@@ -308308,6 +308308,406 @@
       },
       "runtime_proof": "/root/C08AdministrationSaveProof",
       "rule": "Source-backed Administration.save() state from Administration.java."
+    },
+    "source_administration_whitelist_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_whitelist_state",
+      "source_slice": "N2696",
+      "keys": {
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean whitelist(String id){",
+          "rule": "Player UUID key into the player_info frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_whitelist_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        PlayerInfo info = getCreateInfo(id);",
+          "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, whitelist, kicked_ips, modified}; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_whitelist_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationWhitelistProof",
+      "rule": "Source-backed Administration.whitelist(String) state from Administration.java."
+    },
+    "source_administration_whitelist_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_whitelist_state",
+      "source_slice": "N2696",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        whitelist.add(info.adminUsid + id);",
+          "rule": "Same state Dictionary with the key appended when absent.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_whitelist_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        save();",
+          "rule": "Modified flag after save() or a getCreateInfo creation.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_whitelist_state"
+          ]
+        },
+        "whitelisted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return true;",
+          "rule": "True when the key was newly added, false when already present.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_whitelist_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationWhitelistProof",
+      "rule": "Source-backed Administration.whitelist(String) state from Administration.java."
+    },
+    "source_administration_unwhitelist_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_unwhitelist_state",
+      "source_slice": "N2696",
+      "keys": {
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean unwhitelist(String id){",
+          "rule": "Player UUID key into the player_info frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unwhitelist_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        PlayerInfo info = getCreateInfo(id);",
+          "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, whitelist, kicked_ips, modified}; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unwhitelist_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationUnwhitelistProof",
+      "rule": "Source-backed Administration.unwhitelist(String) state from Administration.java."
+    },
+    "source_administration_unwhitelist_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_unwhitelist_state",
+      "source_slice": "N2696",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            whitelist.remove(info.adminUsid + id);",
+          "rule": "Same state Dictionary with the first matching key removed.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unwhitelist_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            save();",
+          "rule": "Modified flag after save() or a getCreateInfo creation.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unwhitelist_state"
+          ]
+        },
+        "unwhitelisted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return true;",
+          "rule": "True when the key was present and removed, false otherwise.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unwhitelist_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationUnwhitelistProof",
+      "rule": "Source-backed Administration.unwhitelist(String) state from Administration.java."
+    },
+    "source_administration_get_info_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_info_state",
+      "source_slice": "N2696",
+      "keys": {
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public PlayerInfo getInfo(String id){",
+          "rule": "Player UUID key into the player_info frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_info_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return getCreateInfo(id);",
+          "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, whitelist, kicked_ips, modified}; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetInfoProof",
+      "rule": "Source-backed Administration.getInfo(String) state from Administration.java."
+    },
+    "source_administration_get_info_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_get_info_state",
+      "source_slice": "N2696",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return getCreateInfo(id);",
+          "rule": "Same state Dictionary, with a fresh info put when the id was absent.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_info_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return getCreateInfo(id);",
+          "rule": "Modified flag; true when getCreateInfo created and saved a fresh info.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_info_state"
+          ]
+        },
+        "info": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return getCreateInfo(id);",
+          "rule": "The PlayerInfo dict for the id, created with {id, admin: false, admin_usid: null} when absent.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_get_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationGetInfoProof",
+      "rule": "Source-backed Administration.getInfo(String) state from Administration.java."
+    },
+    "source_administration_handle_kicked_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_handle_kicked_state",
+      "source_slice": "N2696",
+      "keys": {
+        "uuid": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public void handleKicked(String uuid, String ip, long duration){",
+          "rule": "Player UUID key into the player_info frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_handle_kicked_state"
+          ]
+        },
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        kickedIPs.put(ip, Math.max(kickedIPs.get(ip, 0L), Time.millis() + duration));",
+          "rule": "IP key into the kicked_ips frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_handle_kicked_state"
+          ]
+        },
+        "duration": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        kickedIPs.put(ip, Math.max(kickedIPs.get(ip, 0L), Time.millis() + duration));",
+          "rule": "Kick duration in milliseconds added to now_millis.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_handle_kicked_state"
+          ]
+        },
+        "now_millis": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        kickedIPs.put(ip, Math.max(kickedIPs.get(ip, 0L), Time.millis() + duration));",
+          "rule": "Precomputed Time.millis() value supplied by the frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_handle_kicked_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        PlayerInfo info = getInfo(uuid);",
+          "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, whitelist, kicked_ips, modified}; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_handle_kicked_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationHandleKickedProof",
+      "rule": "Source-backed Administration.handleKicked(String, String, long) state from Administration.java."
+    },
+    "source_administration_handle_kicked_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_handle_kicked_state",
+      "source_slice": "N2696",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        info.timesKicked++;",
+          "rule": "Same state Dictionary with kicked_ips and the info updated.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_handle_kicked_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        PlayerInfo info = getInfo(uuid);",
+          "rule": "Modified flag; only a getInfo creation saves.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_handle_kicked_state"
+          ]
+        },
+        "times_kicked": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        info.timesKicked++;",
+          "rule": "Info timesKicked after the increment.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_handle_kicked_state"
+          ]
+        },
+        "last_kicked": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        info.lastKicked = Math.max(Time.millis() + duration, info.lastKicked);",
+          "rule": "Info lastKicked after the max with now_millis + duration.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_handle_kicked_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationHandleKickedProof",
+      "rule": "Source-backed Administration.handleKicked(String, String, long) state from Administration.java."
+    },
+    "source_administration_update_player_joined_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_update_player_joined_state",
+      "source_slice": "N2696",
+      "keys": {
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public void updatePlayerJoined(String id, String ip, String name){",
+          "rule": "Player UUID key into the player_info frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_update_player_joined_state"
+          ]
+        },
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        info.lastIP = ip;",
+          "rule": "Joining IP stored as lastIP and appended to ips when absent.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_update_player_joined_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        info.lastName = name;",
+          "rule": "Joining name stored as lastName and appended to names when absent.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_update_player_joined_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        PlayerInfo info = getCreateInfo(id);",
+          "rule": "Administration state snapshot {subnet_bans, banned_names, player_info, whitelist, kicked_ips, modified}; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_update_player_joined_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationUpdatePlayerJoinedProof",
+      "rule": "Source-backed Administration.updatePlayerJoined(String, String, String) state from Administration.java."
+    },
+    "source_administration_update_player_joined_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_update_player_joined_state",
+      "source_slice": "N2696",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        info.timesJoined++;",
+          "rule": "Same state Dictionary with the info updated.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_update_player_joined_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        PlayerInfo info = getCreateInfo(id);",
+          "rule": "Modified flag; only a getCreateInfo creation saves.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_update_player_joined_state"
+          ]
+        },
+        "times_joined": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        info.timesJoined++;",
+          "rule": "Info timesJoined after the increment.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_update_player_joined_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationUpdatePlayerJoinedProof",
+      "rule": "Source-backed Administration.updatePlayerJoined(String, String, String) state from Administration.java."
     }
   },
   "version": 1

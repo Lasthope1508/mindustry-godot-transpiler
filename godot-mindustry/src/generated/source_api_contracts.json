@@ -113758,6 +113758,192 @@
       ],
       "runtime_proof": "/root/C08AdministrationSaveProof",
       "rule": "Source-backed Administration.save() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_whitelist_state": {
+      "status": "active",
+      "source_slice": "N2696",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.whitelist(String)",
+      "params": [
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_administration_whitelist_input.id"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_whitelist_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "whitelisted"
+      ],
+      "tests": [
+        "test_c08_administration_whitelist_registration",
+        "test_all_c08_administration_whitelist_input_evidence_is_exact",
+        "test_administration_whitelist_state",
+        "test_reference_graph_and_actual_c08_administration_whitelist"
+      ],
+      "runtime_proof": "/root/C08AdministrationWhitelistProof",
+      "rule": "Source-backed Administration.whitelist(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_unwhitelist_state": {
+      "status": "active",
+      "source_slice": "N2696",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.unwhitelist(String)",
+      "params": [
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_administration_unwhitelist_input.id"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_unwhitelist_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "unwhitelisted"
+      ],
+      "tests": [
+        "test_c08_administration_unwhitelist_registration",
+        "test_all_c08_administration_unwhitelist_input_evidence_is_exact",
+        "test_administration_unwhitelist_state",
+        "test_reference_graph_and_actual_c08_administration_unwhitelist"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnwhitelistProof",
+      "rule": "Source-backed Administration.unwhitelist(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_get_info_state": {
+      "status": "active",
+      "source_slice": "N2696",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.getInfo(String)",
+      "params": [
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_administration_get_info_input.id"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_get_info_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "info"
+      ],
+      "tests": [
+        "test_c08_administration_get_info_registration",
+        "test_all_c08_administration_get_info_input_evidence_is_exact",
+        "test_administration_get_info_state",
+        "test_reference_graph_and_actual_c08_administration_get_info"
+      ],
+      "runtime_proof": "/root/C08AdministrationGetInfoProof",
+      "rule": "Source-backed Administration.getInfo(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_handle_kicked_state": {
+      "status": "active",
+      "source_slice": "N2696",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.handleKicked(String, String, long)",
+      "params": [
+        {
+          "name": "uuid",
+          "type": "String",
+          "schema": "source_administration_handle_kicked_input.uuid"
+        },
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_administration_handle_kicked_input.ip"
+        },
+        {
+          "name": "duration",
+          "type": "int",
+          "schema": "source_administration_handle_kicked_input.duration"
+        },
+        {
+          "name": "now_millis",
+          "type": "int",
+          "schema": "source_administration_handle_kicked_input.now_millis"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_handle_kicked_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "times_kicked",
+        "last_kicked"
+      ],
+      "tests": [
+        "test_c08_administration_handle_kicked_registration",
+        "test_all_c08_administration_handle_kicked_input_evidence_is_exact",
+        "test_administration_handle_kicked_state",
+        "test_reference_graph_and_actual_c08_administration_handle_kicked"
+      ],
+      "runtime_proof": "/root/C08AdministrationHandleKickedProof",
+      "rule": "Source-backed Administration.handleKicked(String, String, long) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_update_player_joined_state": {
+      "status": "active",
+      "source_slice": "N2696",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.updatePlayerJoined(String, String, String)",
+      "params": [
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_administration_update_player_joined_input.id"
+        },
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_administration_update_player_joined_input.ip"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_administration_update_player_joined_input.name"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_update_player_joined_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "times_joined"
+      ],
+      "tests": [
+        "test_c08_administration_update_player_joined_registration",
+        "test_all_c08_administration_update_player_joined_input_evidence_is_exact",
+        "test_administration_update_player_joined_state",
+        "test_reference_graph_and_actual_c08_administration_update_player_joined"
+      ],
+      "runtime_proof": "/root/C08AdministrationUpdatePlayerJoinedProof",
+      "rule": "Source-backed Administration.updatePlayerJoined(String, String, String) state from Administration.java."
     }
   },
   "policy": {

@@ -648,3 +648,99 @@ static func source_administration_un_admin_player_state(id: String, state: Dicti
 static func source_administration_save_state(state: Dictionary) -> Dictionary:
 	state["modified"] = true
 	return {"state": state, "modified": true}
+
+# Administration player-info transforms (N2696,
+# C8-33 SLOT-B9). Frame extends the N2695 state
+# Dictionary with whitelist: Array and
+# kicked_ips: Dictionary; info dicts carry
+# admin_usid/times_kicked/last_kicked/last_name/
+# last_ip/times_joined/names/ips with PlayerInfo
+# defaults when absent. getCreateInfo stays the
+# N2695 private helper. The ban/unban IP/ID
+# family and forceSave are Windows-line Tier-C
+# and are not ported here.
+
+# Administration.handleKicked(String, String,
+# long) (Administration.java:113-119): now_millis
+# is the precomputed Time.millis(); kickedIPs and
+# lastKicked both keep the max of stored and
+# now_millis + duration. No save() of its own --
+# only getInfo creating an absent info saves.
+static func source_administration_handle_kicked_state(uuid: String, ip: String, duration: int, now_millis: int, state: Dictionary) -> Dictionary:
+	var kicked_ips: Dictionary = state.get("kicked_ips", {})
+	var until := now_millis + duration
+	kicked_ips[ip] = maxi(int(kicked_ips.get(ip, 0)), until)
+	state["kicked_ips"] = kicked_ips
+	var info := _administration_get_create_info(state, uuid)
+	var times_kicked := int(info.get("times_kicked", 0)) + 1
+	info["times_kicked"] = times_kicked
+	var last_kicked := maxi(until, int(info.get("last_kicked", 0)))
+	info["last_kicked"] = last_kicked
+	return {"state": state, "modified": state.get("modified", false), "times_kicked": times_kicked, "last_kicked": last_kicked}
+
+# Administration.updatePlayerJoined(String,
+# String, String) (Administration.java:207-214):
+# lastName/lastIP overwritten, timesJoined counts
+# every call, names/ips append only when absent
+# (contains(name, false) is case sensitive). No
+# save() of its own.
+static func source_administration_update_player_joined_state(id: String, ip: String, name: String, state: Dictionary) -> Dictionary:
+	var info := _administration_get_create_info(state, id)
+	info["last_name"] = name
+	info["last_ip"] = ip
+	var times_joined := int(info.get("times_joined", 0)) + 1
+	info["times_joined"] = times_joined
+	var names: Array = info.get("names", [])
+	if not names.has(name):
+		names.append(name)
+	info["names"] = names
+	var ips: Array = info.get("ips", [])
+	if not ips.has(ip):
+		ips.append(ip)
+	info["ips"] = ips
+	return {"state": state, "modified": state.get("modified", false), "times_joined": times_joined}
+
+# Administration.whitelist(String)
+# (Administration.java:363-369): the key is
+# adminUsid + id; a fresh info has a null
+# adminUsid, so Java string concat makes the key
+# start with the literal null text. A duplicate
+# returns false with no add and no save.
+static func source_administration_whitelist_state(id: String, state: Dictionary) -> Dictionary:
+	var info := _administration_get_create_info(state, id)
+	var admin_usid: Variant = info.get("admin_usid", null)
+	var key := ("null" if admin_usid == null else str(admin_usid)) + id
+	var whitelist: Array = state.get("whitelist", [])
+	if whitelist.has(key):
+		return {"state": state, "modified": state.get("modified", false), "whitelisted": false}
+	whitelist.append(key)
+	state["whitelist"] = whitelist
+	source_administration_save_state(state)
+	return {"state": state, "modified": state.get("modified", false), "whitelisted": true}
+
+# Administration.unwhitelist(String)
+# (Administration.java:371-379): ordered
+# Seq.remove deletes only the first equals match
+# and saves; an absent key returns false with no
+# save, but getCreateInfo may still have created
+# and saved a fresh info.
+static func source_administration_unwhitelist_state(id: String, state: Dictionary) -> Dictionary:
+	var info := _administration_get_create_info(state, id)
+	var admin_usid: Variant = info.get("admin_usid", null)
+	var key := ("null" if admin_usid == null else str(admin_usid)) + id
+	var whitelist: Array = state.get("whitelist", [])
+	if whitelist.has(key):
+		whitelist.erase(key)
+		state["whitelist"] = whitelist
+		source_administration_save_state(state)
+		return {"state": state, "modified": state.get("modified", false), "unwhitelisted": true}
+	return {"state": state, "modified": state.get("modified", false), "unwhitelisted": false}
+
+# Administration.getInfo(String)
+# (Administration.java:438-440): plain delegation
+# to getCreateInfo -- an absent id is created,
+# put and saved; an existing id returns the same
+# info untouched.
+static func source_administration_get_info_state(id: String, state: Dictionary) -> Dictionary:
+	var info := _administration_get_create_info(state, id)
+	return {"state": state, "modified": state.get("modified", false), "info": info}
