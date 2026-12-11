@@ -7,6 +7,7 @@ import hashlib
 from pathlib import Path
 from .boxed_float_references import validate_runtime_adapters
 from .scalar_references import validate_runtime_adapters as validate_scalar_adapters
+from .string_references import validate_runtime_adapter as validate_string_adapter
 
 RESOURCE = 'res://src/runtime/JavaObjectReference.gd'
 REVIEWED_DIGEST = 'c4deee122cd8014f8f036dd54303070deee69b460852b52c02cf52ca37df52ac'
@@ -18,6 +19,7 @@ def render_equals_cohort(project: Path) -> str:
         raise ValueError('default Object identity adapter differs from reviewed source')
     selected = validate_runtime_adapters(project)
     selected.update(validate_scalar_adapters(project))
+    string_text = validate_string_adapter(project)
     lines = [
         '# Generated closed production Object.equals cohort; zero method credit.',
         '# New source-backed references require explicit reviewed enrollment.',
@@ -25,7 +27,9 @@ def render_equals_cohort(project: Path) -> str:
         'const Reference = preload("' + RESOURCE + '")', '',
     ]
     aliases = []
-    for name, (relative, text) in zip(['DoubleRef', 'FloatRef', 'IntegerRef', 'LongRef', 'BooleanRef'], selected.items()):
+    selected_items = list(zip(['DoubleRef', 'FloatRef', 'IntegerRef', 'LongRef', 'BooleanRef'], selected.items()))
+    selected_items.append(('StringRef', ('src/runtime/java_references/StringReference.gd', string_text)))
+    for name, (relative, text) in selected_items:
         lines.append('const ' + name + ' = preload("res://' + relative + '")')
         aliases.append((name, hashlib.sha256(text.encode('utf8')).hexdigest()))
     lines.extend([

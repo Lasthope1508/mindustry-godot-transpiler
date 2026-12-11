@@ -12,4 +12,4 @@ Validation evidence:
 - Native Windows Godot Double/Float scene: **33 flags, 21 vectors, all passed**.
 - Port 7777 was checked before each scene and released afterward. Debug output contained no parse/script/runtime errors; only the three existing LVar constructor-parameter-shadow warnings remain.
 
-The accepted proof scope is selected reference construction/equality/transport only. String, whole Number, Structs.eq, ConditionOp/SelectI and gameplay remain open. Full gate output and classification are recorded in `evidence/full-gate-20261212.json`.
+The accepted proof scope is selected reference construction/equality/transport only. String(char[]) is now covered by the adjacent selected String prerequisite report; String methods beyond that seam, whole Number, Structs.eq, ConditionOp/SelectI and gameplay remain open. Full gate output and classification are recorded in `evidence/full-gate-20261212.json`.

@@ -51,12 +51,13 @@ def record():
     value['production_enrolled_resources'] += [
         'res://src/runtime/java_references/IntegerReference.gd',
         'res://src/runtime/java_references/LongReference.gd',
-        'res://src/runtime/java_references/BooleanReference.gd']
-    value['generated_adapter_state']['construction_invariant'] = 'All five compiler-selected wrapper entries require completed exact-script source construction for both operands; base Object has no payload invariant.'
+        'res://src/runtime/java_references/BooleanReference.gd',
+        'res://src/runtime/java_references/StringReference.gd']
+    value['generated_adapter_state']['construction_invariant'] = 'All six compiler-selected wrapper entries require completed exact-script source construction for both operands; base Object has no payload invariant.'
     value['generated_adapter_api']['_admitted(receiver: Object, entries: Array)'] += ' Integer/Long/Boolean follow the same exact-script construction admission.'
-    value['pending_domains'][0] = 'Production String and other boxed references/operations'
-    value['acceptance_scope'] = 'Closed default Object and selected Double/Float/Integer/Long/Boolean reference invocation; no whole Number, arbitrary Java equality or completed ConditionOp.'
-    value['rule'] += ' Scalar source constructors/getters/equals have separate independent authority; host primitive tags never choose int versus long source overloads.'
+    value['pending_domains'][0] = 'Other boxed references/operations and String methods beyond char[]/equals'
+    value['acceptance_scope'] = 'Closed default Object and selected Double/Float/Integer/Long/Boolean/String reference invocation; no whole Number, arbitrary Java equality or completed ConditionOp.'
+    value['rule'] += ' Scalar and String source constructors/getters/equals have separate independent authority; host primitive tags never choose an overload and native Godot String is not String storage.'
     return value
 
 
@@ -70,7 +71,7 @@ def main():
             marker = '    ' + json.dumps(KEY) + ': '
             start = original.index(marker) + len(marker)
             _, length = json.JSONDecoder().raw_decode(original[start:])
-            replacement = json.dumps(expected, ensure_ascii=False, indent=2).replace('\n', '\n    ')
+            replacement = json.dumps(expected, ensure_ascii=True, indent=2).replace('\n', '\n    ')
             updated = original[:start] + replacement + original[start + length:]
             parsed = json.loads(updated)
             assert parsed['symbols'][KEY] == expected

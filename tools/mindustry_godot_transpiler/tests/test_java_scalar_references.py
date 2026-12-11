@@ -211,10 +211,10 @@ class JavaScalarReferenceTests(unittest.TestCase):
         from mindustry_port.object_reference_cohorts import render_equals_cohort
         cohort = render_equals_cohort(PROJECT)
         self.assertEqual((PROJECT / 'src/generated/value_dispatch/JavaEqualsCohort.gd').read_text(encoding='utf8'), cohort)
-        for name in ['Integer', 'Long', 'Boolean', 'Double', 'Float']:
+        for name in ['Integer', 'Long', 'Boolean', 'Double', 'Float', 'String']:
             self.assertIn('java_references/' + name + 'Reference.gd', cohort)
         self.assertIn('JavaObjectReference.gd', cohort)
-        self.assertEqual(cohort.count('"construction_invariant": true'), 5)
+        self.assertEqual(cohort.count('"construction_invariant": true'), 6)
 
     def test_native_selected_scalar_payload_admission_and_actual_lvar_transport(self):
         self.assertTrue((PROJECT / PROOF).is_file(), 'actual scalar proof missing')
