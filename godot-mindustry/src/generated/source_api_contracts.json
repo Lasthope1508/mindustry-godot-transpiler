@@ -116105,6 +116105,181 @@
       ],
       "runtime_proof": "/root/C08PlanetPresetProof; /root/C08StatusEffectInitRunnableProof; /root/C08ItemSeqIteratorProof; /root/C08MapLocalesContainsPropertyLocaleProof; /root/C08TechTreeNodeRootProof; /root/C08TechTreeNodeChildrenProof; /root/C08TechTreeNodeRequirementsProof; /root/C08TechTreeNodeObjectivesProof; /root/C08TechTreeNodeProof; /root/C08TechTreeNodeProduceObjectivesProof; /root/C08TechTreeNodeProduceProof; /root/C08PlanetApplyRulesProof; /root/C08PlanetGetSectorRayProof",
       "rule": "Source-backed Planet.preset(int, SectorPreset); StatusEffect.init(Runnable); ItemSeq.iterator(); MapLocales.containsProperty(String, String); TechTree.nodeRoot(String, UnlockableContent, Runnable); TechTree.node(UnlockableContent, Runnable); TechTree.node(UnlockableContent, ItemStack[], Runnable); TechTree.node(UnlockableContent, Seq<Objective>, Runnable); TechTree.node(UnlockableContent); TechTree.nodeProduce(UnlockableContent, Seq<Objective>, Runnable); TechTree.nodeProduce(UnlockableContent, Runnable); Planet.applyRules(Rules); Planet.getSector(Ray) state."
+    },
+    "SourceWorldState.source_world_solid_state": {
+      "status": "active",
+      "source_slice": "N2702",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.solid(int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_solid_input.tiles"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_solid_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_solid_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "solid"
+      ],
+      "tests": [
+        "test_c08_world_solid_registration",
+        "test_all_c08_world_solid_input_evidence_is_exact",
+        "test_world_solid_state",
+        "test_reference_graph_and_actual_c08_world_solid"
+      ],
+      "runtime_proof": "/root/C08WorldSolidProof",
+      "rule": "Source-backed World.solid(int, int) state from World.java."
+    },
+    "SourceWorldState.source_world_passable_state": {
+      "status": "active",
+      "source_slice": "N2702",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.passable(int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_passable_input.tiles"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_passable_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_passable_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "passable"
+      ],
+      "tests": [
+        "test_c08_world_passable_registration",
+        "test_all_c08_world_passable_input_evidence_is_exact",
+        "test_world_passable_state",
+        "test_reference_graph_and_actual_c08_world_passable"
+      ],
+      "runtime_proof": "/root/C08WorldPassableProof",
+      "rule": "Source-backed World.passable(int, int) state from World.java."
+    },
+    "SourceWorldState.source_world_wall_solid_state": {
+      "status": "active",
+      "source_slice": "N2702",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.wallSolid(int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_wall_solid_input.tiles"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_wall_solid_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_wall_solid_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "wall_solid"
+      ],
+      "tests": [
+        "test_c08_world_wall_solid_registration",
+        "test_all_c08_world_wall_solid_input_evidence_is_exact",
+        "test_world_wall_solid_state",
+        "test_reference_graph_and_actual_c08_world_wall_solid"
+      ],
+      "runtime_proof": "/root/C08WorldWallSolidProof",
+      "rule": "Source-backed World.wallSolid(int, int) state from World.java."
+    },
+    "SourceWorldState.source_world_wall_solid_full_state": {
+      "status": "active",
+      "source_slice": "N2702",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.wallSolidFull(int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_wall_solid_full_input.tiles"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_wall_solid_full_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_wall_solid_full_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "wall_solid_full"
+      ],
+      "tests": [
+        "test_c08_world_wall_solid_full_registration",
+        "test_all_c08_world_wall_solid_full_input_evidence_is_exact",
+        "test_world_wall_solid_full_state",
+        "test_reference_graph_and_actual_c08_world_wall_solid_full"
+      ],
+      "runtime_proof": "/root/C08WorldWallSolidFullProof",
+      "rule": "Source-backed World.wallSolidFull(int, int) state from World.java."
+    },
+    "SourceWorldState.source_world_is_accessible_state": {
+      "status": "active",
+      "source_slice": "N2702",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.isAccessible(int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_is_accessible_input.tiles"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_is_accessible_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_is_accessible_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_accessible"
+      ],
+      "tests": [
+        "test_c08_world_is_accessible_registration",
+        "test_all_c08_world_is_accessible_input_evidence_is_exact",
+        "test_world_is_accessible_state",
+        "test_reference_graph_and_actual_c08_world_is_accessible"
+      ],
+      "runtime_proof": "/root/C08WorldIsAccessibleProof",
+      "rule": "Source-backed World.isAccessible(int, int) state from World.java."
     }
   },
   "policy": {

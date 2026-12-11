@@ -32,6 +32,57 @@ static func source_world_add_map_loader_state(custom_map_loaders: Dictionary, ma
 static func source_world_is_invalid_map_state(invalid_map: bool) -> Dictionary:
 	return {"is_invalid_map": invalid_map}
 
+# World.solid(int, int) (N2702, World.java:64-68):
+# tile(x, y) lookup-result frame: tiles dict
+# keyed "x,y" to a tile descriptor; a missing
+# key is the null tile. The tile(int,int) body
+# itself is a twin via N918 and is NOT ported.
+# Null tile counts as solid; a present tile
+# delegates to Tile.solid() (frame field
+# solid), not block().solid.
+static func source_world_solid_state(tiles: Dictionary, x: int, y: int) -> Dictionary:
+	var tile: Variant = tiles.get(str(x) + "," + str(y))
+	return {"solid": tile == null or bool(tile.get("solid", false))}
+
+# World.passable(int, int) (N2702,
+# World.java:70-74): same lookup-result frame.
+# Inverse null polarity vs solid(): the null
+# tile is NOT passable; a present tile
+# delegates to Tile.passable() (frame field
+# passable).
+static func source_world_passable_state(tiles: Dictionary, x: int, y: int) -> Dictionary:
+	var tile: Variant = tiles.get(str(x) + "," + str(y))
+	return {"passable": tile != null and bool(tile.get("passable", false))}
+
+# World.wallSolid(int, int) (N2702,
+# World.java:76-79): same lookup-result frame.
+# Null tile counts as wall-solid; a present
+# tile reads block().solid (frame field
+# block_solid), not Tile.solid().
+static func source_world_wall_solid_state(tiles: Dictionary, x: int, y: int) -> Dictionary:
+	var tile: Variant = tiles.get(str(x) + "," + str(y))
+	return {"wall_solid": tile == null or bool(tile.get("block_solid", false))}
+
+# World.wallSolidFull(int, int) (N2702,
+# World.java:81-84): same lookup-result frame.
+# Null tile counts as wall-solid-full; a
+# present tile needs BOTH block().solid AND
+# block().fillsTile (frame fields block_solid
+# and fills_tile).
+static func source_world_wall_solid_full_state(tiles: Dictionary, x: int, y: int) -> Dictionary:
+	var tile: Variant = tiles.get(str(x) + "," + str(y))
+	return {"wall_solid_full": tile == null or (bool(tile.get("block_solid", false)) and bool(tile.get("fills_tile", false)))}
+
+# World.isAccessible(int, int) (N2702,
+# World.java:86-88): calls wallSolid of this
+# same slot on the four neighbors in Java
+# short-circuit order down, up, left, right.
+# Null neighbors are wall-solid, so a center
+# with no present open neighbor is NOT
+# accessible; the center tile is never read.
+static func source_world_is_accessible_state(tiles: Dictionary, x: int, y: int) -> Dictionary:
+	return {"is_accessible": not bool(source_world_wall_solid_state(tiles, x, y - 1).get("wall_solid", true)) or not bool(source_world_wall_solid_state(tiles, x, y + 1).get("wall_solid", true)) or not bool(source_world_wall_solid_state(tiles, x - 1, y).get("wall_solid", true)) or not bool(source_world_wall_solid_state(tiles, x + 1, y).get("wall_solid", true))}
+
 # World.width() (N2565, World.java:90-92):
 #     public int width(){
 #         return tiles.width;

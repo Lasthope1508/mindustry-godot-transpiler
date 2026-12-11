@@ -312517,6 +312517,296 @@
       },
       "runtime_proof": "/root/C08PlanetGetSectorRayProof",
       "rule": "Source-backed Planet.getSector(Ray) state."
+    },
+    "source_world_solid_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_solid_state",
+      "source_slice": "N2702",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile == null || tile.solid();",
+          "rule": "Frame tiles dict \"x,y\" -> {solid,passable,block_solid,fills_tile} lookup-result model (C8-34 SLOT-B6); a missing key is the null tile; the twin callee tile(int,int) body (N918) is NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_solid_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public boolean solid(int x, int y){",
+          "rule": "Tile x.",
+          "used_by": [
+            "SourceWorldState.source_world_solid_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public boolean solid(int x, int y){",
+          "rule": "Tile y.",
+          "used_by": [
+            "SourceWorldState.source_world_solid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldSolidProof",
+      "rule": "Source-backed World.solid(int, int) state from World.java."
+    },
+    "source_world_solid_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_solid_state",
+      "source_slice": "N2702",
+      "keys": {
+        "solid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile == null || tile.solid();",
+          "rule": "A missing tiles key is the null tile and counts as solid; a present tile delegates to Tile.solid() (frame field solid), NOT block().solid.",
+          "used_by": [
+            "SourceWorldState.source_world_solid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldSolidProof",
+      "rule": "Source-backed World.solid(int, int) state from World.java."
+    },
+    "source_world_passable_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_passable_state",
+      "source_slice": "N2702",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile != null && tile.passable();",
+          "rule": "Frame tiles dict \"x,y\" -> {solid,passable,block_solid,fills_tile} lookup-result model (C8-34 SLOT-B6); a missing key is the null tile; the twin callee tile(int,int) body (N918) is NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_passable_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public boolean passable(int x, int y){",
+          "rule": "Tile x.",
+          "used_by": [
+            "SourceWorldState.source_world_passable_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public boolean passable(int x, int y){",
+          "rule": "Tile y.",
+          "used_by": [
+            "SourceWorldState.source_world_passable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldPassableProof",
+      "rule": "Source-backed World.passable(int, int) state from World.java."
+    },
+    "source_world_passable_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_passable_state",
+      "source_slice": "N2702",
+      "keys": {
+        "passable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile != null && tile.passable();",
+          "rule": "Inverse null polarity vs solid(): a missing tiles key is the null tile and is NOT passable; a present tile delegates to Tile.passable() (frame field passable).",
+          "used_by": [
+            "SourceWorldState.source_world_passable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldPassableProof",
+      "rule": "Source-backed World.passable(int, int) state from World.java."
+    },
+    "source_world_wall_solid_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_wall_solid_state",
+      "source_slice": "N2702",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile == null || tile.block().solid;",
+          "rule": "Frame tiles dict \"x,y\" -> {solid,passable,block_solid,fills_tile} lookup-result model (C8-34 SLOT-B6); a missing key is the null tile; the twin callee tile(int,int) body (N918) is NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_wall_solid_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public boolean wallSolid(int x, int y){",
+          "rule": "Tile x.",
+          "used_by": [
+            "SourceWorldState.source_world_wall_solid_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public boolean wallSolid(int x, int y){",
+          "rule": "Tile y.",
+          "used_by": [
+            "SourceWorldState.source_world_wall_solid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldWallSolidProof",
+      "rule": "Source-backed World.wallSolid(int, int) state from World.java."
+    },
+    "source_world_wall_solid_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_wall_solid_state",
+      "source_slice": "N2702",
+      "keys": {
+        "wall_solid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile == null || tile.block().solid;",
+          "rule": "A missing tiles key is the null tile and counts as wall-solid; a present tile reads block().solid (frame field block_solid), NOT Tile.solid().",
+          "used_by": [
+            "SourceWorldState.source_world_wall_solid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldWallSolidProof",
+      "rule": "Source-backed World.wallSolid(int, int) state from World.java."
+    },
+    "source_world_wall_solid_full_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_wall_solid_full_state",
+      "source_slice": "N2702",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile == null || (tile.block().solid && tile.block().fillsTile);",
+          "rule": "Frame tiles dict \"x,y\" -> {solid,passable,block_solid,fills_tile} lookup-result model (C8-34 SLOT-B6); a missing key is the null tile; the twin callee tile(int,int) body (N918) is NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_wall_solid_full_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public boolean wallSolidFull(int x, int y){",
+          "rule": "Tile x.",
+          "used_by": [
+            "SourceWorldState.source_world_wall_solid_full_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public boolean wallSolidFull(int x, int y){",
+          "rule": "Tile y.",
+          "used_by": [
+            "SourceWorldState.source_world_wall_solid_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldWallSolidFullProof",
+      "rule": "Source-backed World.wallSolidFull(int, int) state from World.java."
+    },
+    "source_world_wall_solid_full_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_wall_solid_full_state",
+      "source_slice": "N2702",
+      "keys": {
+        "wall_solid_full": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile == null || (tile.block().solid && tile.block().fillsTile);",
+          "rule": "A missing tiles key is the null tile and counts as wall-solid-full; a present tile needs BOTH block().solid AND block().fillsTile (frame fields block_solid, fills_tile).",
+          "used_by": [
+            "SourceWorldState.source_world_wall_solid_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldWallSolidFullProof",
+      "rule": "Source-backed World.wallSolidFull(int, int) state from World.java."
+    },
+    "source_world_is_accessible_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_is_accessible_state",
+      "source_slice": "N2702",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return !wallSolid(x, y - 1) || !wallSolid(x, y + 1) || !wallSolid(x - 1, y) || !wallSolid(x + 1, y);",
+          "rule": "Frame tiles dict \"x,y\" -> {solid,passable,block_solid,fills_tile} lookup-result model (C8-34 SLOT-B6); a missing key is the null tile; the twin callee tile(int,int) body (N918) is NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_is_accessible_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public boolean isAccessible(int x, int y){",
+          "rule": "Tile x.",
+          "used_by": [
+            "SourceWorldState.source_world_is_accessible_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public boolean isAccessible(int x, int y){",
+          "rule": "Tile y.",
+          "used_by": [
+            "SourceWorldState.source_world_is_accessible_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldIsAccessibleProof",
+      "rule": "Source-backed World.isAccessible(int, int) state from World.java."
+    },
+    "source_world_is_accessible_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_is_accessible_state",
+      "source_slice": "N2702",
+      "keys": {
+        "is_accessible": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return !wallSolid(x, y - 1) || !wallSolid(x, y + 1) || !wallSolid(x - 1, y) || !wallSolid(x + 1, y);",
+          "rule": "Calls wallSolid of this same slot on the four neighbors in Java short-circuit order down, up, left, right; null neighbors are wall-solid, so a center with no present open neighbor is NOT accessible. The center tile itself is never read.",
+          "used_by": [
+            "SourceWorldState.source_world_is_accessible_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldIsAccessibleProof",
+      "rule": "Source-backed World.isAccessible(int, int) state from World.java."
     }
   },
   "version": 1

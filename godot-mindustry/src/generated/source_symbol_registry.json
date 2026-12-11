@@ -244506,6 +244506,326 @@
         "test_reference_graph_and_actual_c08_planet_get_sector_ray"
       ],
       "runtime_proof": "/root/C08PlanetGetSectorRayProof"
+    },
+    "source_world_solid_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_solid_state",
+      "godot_symbol": "source_world_solid_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.solid(int, int)",
+      "java_expr": "        return tile == null || tile.solid();",
+      "rule": "Frame tiles dict \"x,y\" -> {solid,passable,block_solid,fills_tile} lookup-result model (C8-34 SLOT-B6); a missing key is the null tile; the twin callee tile(int,int) body (N918) is NOT ported.",
+      "tests": [
+        "test_c08_world_solid_registration",
+        "test_all_c08_world_solid_input_evidence_is_exact",
+        "test_world_solid_state",
+        "test_reference_graph_and_actual_c08_world_solid"
+      ],
+      "runtime_proof": "/root/C08WorldSolidProof"
+    },
+    "source_world_solid_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_solid_state",
+      "godot_symbol": "source_world_solid_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.solid(int, int)",
+      "java_expr": "    public boolean solid(int x, int y){",
+      "rule": "Tile x.",
+      "tests": [
+        "test_c08_world_solid_registration",
+        "test_all_c08_world_solid_input_evidence_is_exact",
+        "test_world_solid_state",
+        "test_reference_graph_and_actual_c08_world_solid"
+      ],
+      "runtime_proof": "/root/C08WorldSolidProof"
+    },
+    "source_world_solid_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_solid_state",
+      "godot_symbol": "source_world_solid_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.solid(int, int)",
+      "java_expr": "    public boolean solid(int x, int y){",
+      "rule": "Tile y.",
+      "tests": [
+        "test_c08_world_solid_registration",
+        "test_all_c08_world_solid_input_evidence_is_exact",
+        "test_world_solid_state",
+        "test_reference_graph_and_actual_c08_world_solid"
+      ],
+      "runtime_proof": "/root/C08WorldSolidProof"
+    },
+    "source_world_solid_result.solid": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_solid_state",
+      "godot_symbol": "source_world_solid_result.solid",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.solid(int, int)",
+      "java_expr": "        return tile == null || tile.solid();",
+      "rule": "A missing tiles key is the null tile and counts as solid; a present tile delegates to Tile.solid() (frame field solid), NOT block().solid.",
+      "tests": [
+        "test_c08_world_solid_registration",
+        "test_all_c08_world_solid_input_evidence_is_exact",
+        "test_world_solid_state",
+        "test_reference_graph_and_actual_c08_world_solid"
+      ],
+      "runtime_proof": "/root/C08WorldSolidProof"
+    },
+    "source_world_passable_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_passable_state",
+      "godot_symbol": "source_world_passable_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.passable(int, int)",
+      "java_expr": "        return tile != null && tile.passable();",
+      "rule": "Frame tiles dict \"x,y\" -> {solid,passable,block_solid,fills_tile} lookup-result model (C8-34 SLOT-B6); a missing key is the null tile; the twin callee tile(int,int) body (N918) is NOT ported.",
+      "tests": [
+        "test_c08_world_passable_registration",
+        "test_all_c08_world_passable_input_evidence_is_exact",
+        "test_world_passable_state",
+        "test_reference_graph_and_actual_c08_world_passable"
+      ],
+      "runtime_proof": "/root/C08WorldPassableProof"
+    },
+    "source_world_passable_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_passable_state",
+      "godot_symbol": "source_world_passable_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.passable(int, int)",
+      "java_expr": "    public boolean passable(int x, int y){",
+      "rule": "Tile x.",
+      "tests": [
+        "test_c08_world_passable_registration",
+        "test_all_c08_world_passable_input_evidence_is_exact",
+        "test_world_passable_state",
+        "test_reference_graph_and_actual_c08_world_passable"
+      ],
+      "runtime_proof": "/root/C08WorldPassableProof"
+    },
+    "source_world_passable_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_passable_state",
+      "godot_symbol": "source_world_passable_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.passable(int, int)",
+      "java_expr": "    public boolean passable(int x, int y){",
+      "rule": "Tile y.",
+      "tests": [
+        "test_c08_world_passable_registration",
+        "test_all_c08_world_passable_input_evidence_is_exact",
+        "test_world_passable_state",
+        "test_reference_graph_and_actual_c08_world_passable"
+      ],
+      "runtime_proof": "/root/C08WorldPassableProof"
+    },
+    "source_world_passable_result.passable": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_passable_state",
+      "godot_symbol": "source_world_passable_result.passable",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.passable(int, int)",
+      "java_expr": "        return tile != null && tile.passable();",
+      "rule": "Inverse null polarity vs solid(): a missing tiles key is the null tile and is NOT passable; a present tile delegates to Tile.passable() (frame field passable).",
+      "tests": [
+        "test_c08_world_passable_registration",
+        "test_all_c08_world_passable_input_evidence_is_exact",
+        "test_world_passable_state",
+        "test_reference_graph_and_actual_c08_world_passable"
+      ],
+      "runtime_proof": "/root/C08WorldPassableProof"
+    },
+    "source_world_wall_solid_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_wall_solid_state",
+      "godot_symbol": "source_world_wall_solid_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.wallSolid(int, int)",
+      "java_expr": "        return tile == null || tile.block().solid;",
+      "rule": "Frame tiles dict \"x,y\" -> {solid,passable,block_solid,fills_tile} lookup-result model (C8-34 SLOT-B6); a missing key is the null tile; the twin callee tile(int,int) body (N918) is NOT ported.",
+      "tests": [
+        "test_c08_world_wall_solid_registration",
+        "test_all_c08_world_wall_solid_input_evidence_is_exact",
+        "test_world_wall_solid_state",
+        "test_reference_graph_and_actual_c08_world_wall_solid"
+      ],
+      "runtime_proof": "/root/C08WorldWallSolidProof"
+    },
+    "source_world_wall_solid_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_wall_solid_state",
+      "godot_symbol": "source_world_wall_solid_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.wallSolid(int, int)",
+      "java_expr": "    public boolean wallSolid(int x, int y){",
+      "rule": "Tile x.",
+      "tests": [
+        "test_c08_world_wall_solid_registration",
+        "test_all_c08_world_wall_solid_input_evidence_is_exact",
+        "test_world_wall_solid_state",
+        "test_reference_graph_and_actual_c08_world_wall_solid"
+      ],
+      "runtime_proof": "/root/C08WorldWallSolidProof"
+    },
+    "source_world_wall_solid_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_wall_solid_state",
+      "godot_symbol": "source_world_wall_solid_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.wallSolid(int, int)",
+      "java_expr": "    public boolean wallSolid(int x, int y){",
+      "rule": "Tile y.",
+      "tests": [
+        "test_c08_world_wall_solid_registration",
+        "test_all_c08_world_wall_solid_input_evidence_is_exact",
+        "test_world_wall_solid_state",
+        "test_reference_graph_and_actual_c08_world_wall_solid"
+      ],
+      "runtime_proof": "/root/C08WorldWallSolidProof"
+    },
+    "source_world_wall_solid_result.wall_solid": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_wall_solid_state",
+      "godot_symbol": "source_world_wall_solid_result.wall_solid",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.wallSolid(int, int)",
+      "java_expr": "        return tile == null || tile.block().solid;",
+      "rule": "A missing tiles key is the null tile and counts as wall-solid; a present tile reads block().solid (frame field block_solid), NOT Tile.solid().",
+      "tests": [
+        "test_c08_world_wall_solid_registration",
+        "test_all_c08_world_wall_solid_input_evidence_is_exact",
+        "test_world_wall_solid_state",
+        "test_reference_graph_and_actual_c08_world_wall_solid"
+      ],
+      "runtime_proof": "/root/C08WorldWallSolidProof"
+    },
+    "source_world_wall_solid_full_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_wall_solid_full_state",
+      "godot_symbol": "source_world_wall_solid_full_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.wallSolidFull(int, int)",
+      "java_expr": "        return tile == null || (tile.block().solid && tile.block().fillsTile);",
+      "rule": "Frame tiles dict \"x,y\" -> {solid,passable,block_solid,fills_tile} lookup-result model (C8-34 SLOT-B6); a missing key is the null tile; the twin callee tile(int,int) body (N918) is NOT ported.",
+      "tests": [
+        "test_c08_world_wall_solid_full_registration",
+        "test_all_c08_world_wall_solid_full_input_evidence_is_exact",
+        "test_world_wall_solid_full_state",
+        "test_reference_graph_and_actual_c08_world_wall_solid_full"
+      ],
+      "runtime_proof": "/root/C08WorldWallSolidFullProof"
+    },
+    "source_world_wall_solid_full_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_wall_solid_full_state",
+      "godot_symbol": "source_world_wall_solid_full_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.wallSolidFull(int, int)",
+      "java_expr": "    public boolean wallSolidFull(int x, int y){",
+      "rule": "Tile x.",
+      "tests": [
+        "test_c08_world_wall_solid_full_registration",
+        "test_all_c08_world_wall_solid_full_input_evidence_is_exact",
+        "test_world_wall_solid_full_state",
+        "test_reference_graph_and_actual_c08_world_wall_solid_full"
+      ],
+      "runtime_proof": "/root/C08WorldWallSolidFullProof"
+    },
+    "source_world_wall_solid_full_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_wall_solid_full_state",
+      "godot_symbol": "source_world_wall_solid_full_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.wallSolidFull(int, int)",
+      "java_expr": "    public boolean wallSolidFull(int x, int y){",
+      "rule": "Tile y.",
+      "tests": [
+        "test_c08_world_wall_solid_full_registration",
+        "test_all_c08_world_wall_solid_full_input_evidence_is_exact",
+        "test_world_wall_solid_full_state",
+        "test_reference_graph_and_actual_c08_world_wall_solid_full"
+      ],
+      "runtime_proof": "/root/C08WorldWallSolidFullProof"
+    },
+    "source_world_wall_solid_full_result.wall_solid_full": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_wall_solid_full_state",
+      "godot_symbol": "source_world_wall_solid_full_result.wall_solid_full",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.wallSolidFull(int, int)",
+      "java_expr": "        return tile == null || (tile.block().solid && tile.block().fillsTile);",
+      "rule": "A missing tiles key is the null tile and counts as wall-solid-full; a present tile needs BOTH block().solid AND block().fillsTile (frame fields block_solid, fills_tile).",
+      "tests": [
+        "test_c08_world_wall_solid_full_registration",
+        "test_all_c08_world_wall_solid_full_input_evidence_is_exact",
+        "test_world_wall_solid_full_state",
+        "test_reference_graph_and_actual_c08_world_wall_solid_full"
+      ],
+      "runtime_proof": "/root/C08WorldWallSolidFullProof"
+    },
+    "source_world_is_accessible_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_is_accessible_state",
+      "godot_symbol": "source_world_is_accessible_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.isAccessible(int, int)",
+      "java_expr": "        return !wallSolid(x, y - 1) || !wallSolid(x, y + 1) || !wallSolid(x - 1, y) || !wallSolid(x + 1, y);",
+      "rule": "Frame tiles dict \"x,y\" -> {solid,passable,block_solid,fills_tile} lookup-result model (C8-34 SLOT-B6); a missing key is the null tile; the twin callee tile(int,int) body (N918) is NOT ported.",
+      "tests": [
+        "test_c08_world_is_accessible_registration",
+        "test_all_c08_world_is_accessible_input_evidence_is_exact",
+        "test_world_is_accessible_state",
+        "test_reference_graph_and_actual_c08_world_is_accessible"
+      ],
+      "runtime_proof": "/root/C08WorldIsAccessibleProof"
+    },
+    "source_world_is_accessible_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_is_accessible_state",
+      "godot_symbol": "source_world_is_accessible_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.isAccessible(int, int)",
+      "java_expr": "    public boolean isAccessible(int x, int y){",
+      "rule": "Tile x.",
+      "tests": [
+        "test_c08_world_is_accessible_registration",
+        "test_all_c08_world_is_accessible_input_evidence_is_exact",
+        "test_world_is_accessible_state",
+        "test_reference_graph_and_actual_c08_world_is_accessible"
+      ],
+      "runtime_proof": "/root/C08WorldIsAccessibleProof"
+    },
+    "source_world_is_accessible_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_is_accessible_state",
+      "godot_symbol": "source_world_is_accessible_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.isAccessible(int, int)",
+      "java_expr": "    public boolean isAccessible(int x, int y){",
+      "rule": "Tile y.",
+      "tests": [
+        "test_c08_world_is_accessible_registration",
+        "test_all_c08_world_is_accessible_input_evidence_is_exact",
+        "test_world_is_accessible_state",
+        "test_reference_graph_and_actual_c08_world_is_accessible"
+      ],
+      "runtime_proof": "/root/C08WorldIsAccessibleProof"
+    },
+    "source_world_is_accessible_result.is_accessible": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_is_accessible_state",
+      "godot_symbol": "source_world_is_accessible_result.is_accessible",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.isAccessible(int, int)",
+      "java_expr": "        return !wallSolid(x, y - 1) || !wallSolid(x, y + 1) || !wallSolid(x - 1, y) || !wallSolid(x + 1, y);",
+      "rule": "Calls wallSolid of this same slot on the four neighbors in Java short-circuit order down, up, left, right; null neighbors are wall-solid, so a center with no present open neighbor is NOT accessible. The center tile itself is never read.",
+      "tests": [
+        "test_c08_world_is_accessible_registration",
+        "test_all_c08_world_is_accessible_input_evidence_is_exact",
+        "test_world_is_accessible_state",
+        "test_reference_graph_and_actual_c08_world_is_accessible"
+      ],
+      "runtime_proof": "/root/C08WorldIsAccessibleProof"
     }
   },
   "version": 1
