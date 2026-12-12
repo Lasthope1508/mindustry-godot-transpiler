@@ -321572,6 +321572,514 @@
       },
       "runtime_proof": "/root/C08UniverseSecondsProof",
       "rule": "Source-backed Universe.seconds() state from Universe.java."
+    },
+    "source_mods_sort_mods_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_sort_mods_state",
+      "source_slice": "N2723",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        mods.sort(Structs.comps(Structs.comparingInt(m -> m.state.ordinal()), Structs.comparing(m -> m.name)));",
+          "rule": "Frame field mods of Mods.sortMods().",
+          "used_by": [
+            "SourceModsState.source_mods_sort_mods_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsSortModsProof",
+      "rule": "Source-backed Mods.sortMods() state from Mods.java."
+    },
+    "source_mods_sort_mods_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_sort_mods_state",
+      "source_slice": "N2723",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        mods.sort(Structs.comps(Structs.comparingInt(m -> m.state.ordinal()), Structs.comparing(m -> m.name)));",
+          "rule": "Frame field mods of Mods.sortMods().",
+          "used_by": [
+            "SourceModsState.source_mods_sort_mods_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsSortModsProof",
+      "rule": "Source-backed Mods.sortMods() state from Mods.java."
+    },
+    "source_mods_update_dependencies_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_update_dependencies_state",
+      "source_slice": "N2723",
+      "keys": {
+        "meta_dependencies": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        mod.dependencies = mod.meta.dependencies.map(this::locateMod);",
+          "rule": "Frame field meta_dependencies of Mods.updateDependencies(LoadedMod).",
+          "used_by": [
+            "SourceModsState.source_mods_update_dependencies_state"
+          ]
+        },
+        "meta_soft_dependencies": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        mod.softDependencies = mod.meta.softDependencies.map(this::locateMod);",
+          "rule": "Frame field meta_soft_dependencies of Mods.updateDependencies(LoadedMod).",
+          "used_by": [
+            "SourceModsState.source_mods_update_dependencies_state"
+          ]
+        },
+        "located_dependencies": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        mod.dependencies = mod.meta.dependencies.map(this::locateMod);",
+          "rule": "Frame field located_dependencies of Mods.updateDependencies(LoadedMod).",
+          "used_by": [
+            "SourceModsState.source_mods_update_dependencies_state"
+          ]
+        },
+        "located_soft_dependencies": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        mod.softDependencies = mod.meta.softDependencies.map(this::locateMod);",
+          "rule": "Frame field located_soft_dependencies of Mods.updateDependencies(LoadedMod).",
+          "used_by": [
+            "SourceModsState.source_mods_update_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsUpdateDependenciesProof",
+      "rule": "Source-backed Mods.updateDependencies(LoadedMod) state from Mods.java."
+    },
+    "source_mods_update_dependencies_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_update_dependencies_state",
+      "source_slice": "N2723",
+      "keys": {
+        "dependencies": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        mod.dependencies = mod.meta.dependencies.map(this::locateMod);",
+          "rule": "Frame field dependencies of Mods.updateDependencies(LoadedMod).",
+          "used_by": [
+            "SourceModsState.source_mods_update_dependencies_state"
+          ]
+        },
+        "soft_dependencies": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        mod.softDependencies = mod.meta.softDependencies.map(this::locateMod);",
+          "rule": "Frame field soft_dependencies of Mods.updateDependencies(LoadedMod).",
+          "used_by": [
+            "SourceModsState.source_mods_update_dependencies_state"
+          ]
+        },
+        "missing_dependencies": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                mod.missingDependencies.add(mod.meta.dependencies.get(i));",
+          "rule": "Frame field missing_dependencies of Mods.updateDependencies(LoadedMod).",
+          "used_by": [
+            "SourceModsState.source_mods_update_dependencies_state"
+          ]
+        },
+        "missing_soft_dependencies": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                mod.missingSoftDependencies.add(mod.meta.softDependencies.get(i));",
+          "rule": "Frame field missing_soft_dependencies of Mods.updateDependencies(LoadedMod).",
+          "used_by": [
+            "SourceModsState.source_mods_update_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsUpdateDependenciesProof",
+      "rule": "Source-backed Mods.updateDependencies(LoadedMod) state from Mods.java."
+    },
+    "source_data_manager_rebuild_ordered_assets_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_rebuild_ordered_assets_state",
+      "source_slice": "N2723",
+      "keys": {
+        "types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        for(DataAssetType type : DataAssetType.all){",
+          "rule": "Frame field types of DataManager.rebuildOrderedAssets().",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_rebuild_ordered_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerRebuildOrderedAssetsProof",
+      "rule": "Source-backed DataManager.rebuildOrderedAssets() state from DataManager.java."
+    },
+    "source_data_manager_rebuild_ordered_assets_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_rebuild_ordered_assets_state",
+      "source_slice": "N2723",
+      "keys": {
+        "ordered_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "                orderedAssets.addAll(seq);",
+          "rule": "Frame field ordered_assets of DataManager.rebuildOrderedAssets().",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_rebuild_ordered_assets_state"
+          ]
+        },
+        "ordered_external_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "                    orderedExternalAssets.addAll(seq);",
+          "rule": "Frame field ordered_external_assets of DataManager.rebuildOrderedAssets().",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_rebuild_ordered_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerRebuildOrderedAssetsProof",
+      "rule": "Source-backed DataManager.rebuildOrderedAssets() state from DataManager.java."
+    },
+    "source_data_asset_update_data_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_update_data_state",
+      "source_slice": "N2723",
+      "keys": {
+        "data": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(Vars.assetCache.add(data));",
+          "rule": "Frame field data of DataAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_update_data_state"
+          ]
+        },
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(Vars.assetCache.add(data));",
+          "rule": "Frame field hash_to_file of DataAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_update_data_state"
+          ]
+        },
+        "cache_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(Vars.assetCache.add(data));",
+          "rule": "Frame field cache_directory of DataAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_update_data_state"
+          ]
+        },
+        "existing_file_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(Vars.assetCache.add(data));",
+          "rule": "Frame field existing_file_length of DataAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_update_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetUpdateDataProof",
+      "rule": "Source-backed DataAsset.updateData(byte[]) state from DataAsset.java."
+    },
+    "source_data_asset_update_data_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_update_data_state",
+      "source_slice": "N2723",
+      "keys": {
+        "byte_hash": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(Vars.assetCache.add(data));",
+          "rule": "Frame field byte_hash of DataAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_update_data_state"
+          ]
+        },
+        "string_hash": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(Vars.assetCache.add(data));",
+          "rule": "Frame field string_hash of DataAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_update_data_state"
+          ]
+        },
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(Vars.assetCache.add(data));",
+          "rule": "Frame field hash_to_file of DataAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_update_data_state"
+          ]
+        },
+        "wrote": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(Vars.assetCache.add(data));",
+          "rule": "Frame field wrote of DataAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_update_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetUpdateDataProof",
+      "rule": "Source-backed DataAsset.updateData(byte[]) state from DataAsset.java."
+    },
+    "source_bundle_asset_update_data_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_bundle_asset_update_data_state",
+      "source_slice": "N2723",
+      "keys": {
+        "data": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "        super.updateData(data);",
+          "rule": "Frame field data of BundleAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_update_data_state"
+          ]
+        },
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "        super.updateData(data);",
+          "rule": "Frame field hash_to_file of BundleAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_update_data_state"
+          ]
+        },
+        "cache_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "        super.updateData(data);",
+          "rule": "Frame field cache_directory of BundleAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_update_data_state"
+          ]
+        },
+        "existing_file_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "        super.updateData(data);",
+          "rule": "Frame field existing_file_length of BundleAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_update_data_state"
+          ]
+        },
+        "cached_bundle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "        this.cachedBundle = null;",
+          "rule": "Frame field cached_bundle of BundleAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_update_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BundleAssetUpdateDataProof",
+      "rule": "Source-backed BundleAsset.updateData(byte[]) state from BundleAsset.java."
+    },
+    "source_bundle_asset_update_data_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_bundle_asset_update_data_state",
+      "source_slice": "N2723",
+      "keys": {
+        "byte_hash": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "        super.updateData(data);",
+          "rule": "Frame field byte_hash of BundleAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_update_data_state"
+          ]
+        },
+        "string_hash": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "        super.updateData(data);",
+          "rule": "Frame field string_hash of BundleAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_update_data_state"
+          ]
+        },
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "        super.updateData(data);",
+          "rule": "Frame field hash_to_file of BundleAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_update_data_state"
+          ]
+        },
+        "wrote": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "        super.updateData(data);",
+          "rule": "Frame field wrote of BundleAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_update_data_state"
+          ]
+        },
+        "cached_bundle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "        this.cachedBundle = null;",
+          "rule": "Frame field cached_bundle of BundleAsset.updateData(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_update_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BundleAssetUpdateDataProof",
+      "rule": "Source-backed BundleAsset.updateData(byte[]) state from BundleAsset.java."
+    },
+    "source_data_asset_cache_add_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_add_state",
+      "source_slice": "N2723",
+      "keys": {
+        "bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        byte[] hash = Streams.sha256(bytes);",
+          "rule": "Frame field bytes of DataAssetCache.add(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_add_state"
+          ]
+        },
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        hashToFile.put(name, file);",
+          "rule": "Frame field hash_to_file of DataAssetCache.add(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_add_state"
+          ]
+        },
+        "cache_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        Fi file = Vars.assetCacheDirectory.child(name);",
+          "rule": "Frame field cache_directory of DataAssetCache.add(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_add_state"
+          ]
+        },
+        "existing_file_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        if(file.length() != bytes.length){",
+          "rule": "Frame field existing_file_length of DataAssetCache.add(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_add_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheAddProof",
+      "rule": "Source-backed DataAssetCache.add(byte[]) state from DataAssetCache.java."
+    },
+    "source_data_asset_cache_add_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_add_state",
+      "source_slice": "N2723",
+      "keys": {
+        "hash": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        return hash;",
+          "rule": "Frame field hash of DataAssetCache.add(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_add_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        String name = encodeHash(hash);",
+          "rule": "Frame field name of DataAssetCache.add(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_add_state"
+          ]
+        },
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        Fi file = Vars.assetCacheDirectory.child(name);",
+          "rule": "Frame field file of DataAssetCache.add(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_add_state"
+          ]
+        },
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        hashToFile.put(name, file);",
+          "rule": "Frame field hash_to_file of DataAssetCache.add(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_add_state"
+          ]
+        },
+        "wrote": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "            file.writeBytes(bytes);",
+          "rule": "Frame field wrote of DataAssetCache.add(byte[]).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_add_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheAddProof",
+      "rule": "Source-backed DataAssetCache.add(byte[]) state from DataAssetCache.java."
     }
   },
   "version": 1

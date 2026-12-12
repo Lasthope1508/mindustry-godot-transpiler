@@ -255322,6 +255322,646 @@
         "test_reference_graph_and_actual_c08_universe_seconds"
       ],
       "runtime_proof": "/root/C08UniverseSecondsProof"
+    },
+    "source_mods_sort_mods_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_sort_mods_state",
+      "godot_symbol": "source_mods_sort_mods_input.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.sortMods()",
+      "java_expr": "        mods.sort(Structs.comps(Structs.comparingInt(m -> m.state.ordinal()), Structs.comparing(m -> m.name)));",
+      "rule": "Frame field mods of Mods.sortMods().",
+      "tests": [
+        "test_c08_mods_sort_mods_registration",
+        "test_all_c08_mods_sort_mods_input_evidence_is_exact",
+        "test_mods_sort_mods_state",
+        "test_reference_graph_and_actual_c08_mods_sort_mods"
+      ],
+      "runtime_proof": "/root/C08ModsSortModsProof"
+    },
+    "source_mods_sort_mods_result.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_sort_mods_state",
+      "godot_symbol": "source_mods_sort_mods_result.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.sortMods()",
+      "java_expr": "        mods.sort(Structs.comps(Structs.comparingInt(m -> m.state.ordinal()), Structs.comparing(m -> m.name)));",
+      "rule": "Frame field mods of Mods.sortMods().",
+      "tests": [
+        "test_c08_mods_sort_mods_registration",
+        "test_all_c08_mods_sort_mods_input_evidence_is_exact",
+        "test_mods_sort_mods_state",
+        "test_reference_graph_and_actual_c08_mods_sort_mods"
+      ],
+      "runtime_proof": "/root/C08ModsSortModsProof"
+    },
+    "source_mods_update_dependencies_input.meta_dependencies": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_update_dependencies_state",
+      "godot_symbol": "source_mods_update_dependencies_input.meta_dependencies",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.updateDependencies(LoadedMod)",
+      "java_expr": "        mod.dependencies = mod.meta.dependencies.map(this::locateMod);",
+      "rule": "Frame field meta_dependencies of Mods.updateDependencies(LoadedMod).",
+      "tests": [
+        "test_c08_mods_update_dependencies_registration",
+        "test_all_c08_mods_update_dependencies_input_evidence_is_exact",
+        "test_mods_update_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_update_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsUpdateDependenciesProof"
+    },
+    "source_mods_update_dependencies_input.meta_soft_dependencies": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_update_dependencies_state",
+      "godot_symbol": "source_mods_update_dependencies_input.meta_soft_dependencies",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.updateDependencies(LoadedMod)",
+      "java_expr": "        mod.softDependencies = mod.meta.softDependencies.map(this::locateMod);",
+      "rule": "Frame field meta_soft_dependencies of Mods.updateDependencies(LoadedMod).",
+      "tests": [
+        "test_c08_mods_update_dependencies_registration",
+        "test_all_c08_mods_update_dependencies_input_evidence_is_exact",
+        "test_mods_update_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_update_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsUpdateDependenciesProof"
+    },
+    "source_mods_update_dependencies_input.located_dependencies": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_update_dependencies_state",
+      "godot_symbol": "source_mods_update_dependencies_input.located_dependencies",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.updateDependencies(LoadedMod)",
+      "java_expr": "        mod.dependencies = mod.meta.dependencies.map(this::locateMod);",
+      "rule": "Frame field located_dependencies of Mods.updateDependencies(LoadedMod).",
+      "tests": [
+        "test_c08_mods_update_dependencies_registration",
+        "test_all_c08_mods_update_dependencies_input_evidence_is_exact",
+        "test_mods_update_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_update_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsUpdateDependenciesProof"
+    },
+    "source_mods_update_dependencies_input.located_soft_dependencies": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_update_dependencies_state",
+      "godot_symbol": "source_mods_update_dependencies_input.located_soft_dependencies",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.updateDependencies(LoadedMod)",
+      "java_expr": "        mod.softDependencies = mod.meta.softDependencies.map(this::locateMod);",
+      "rule": "Frame field located_soft_dependencies of Mods.updateDependencies(LoadedMod).",
+      "tests": [
+        "test_c08_mods_update_dependencies_registration",
+        "test_all_c08_mods_update_dependencies_input_evidence_is_exact",
+        "test_mods_update_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_update_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsUpdateDependenciesProof"
+    },
+    "source_mods_update_dependencies_result.dependencies": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_update_dependencies_state",
+      "godot_symbol": "source_mods_update_dependencies_result.dependencies",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.updateDependencies(LoadedMod)",
+      "java_expr": "        mod.dependencies = mod.meta.dependencies.map(this::locateMod);",
+      "rule": "Frame field dependencies of Mods.updateDependencies(LoadedMod).",
+      "tests": [
+        "test_c08_mods_update_dependencies_registration",
+        "test_all_c08_mods_update_dependencies_input_evidence_is_exact",
+        "test_mods_update_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_update_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsUpdateDependenciesProof"
+    },
+    "source_mods_update_dependencies_result.soft_dependencies": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_update_dependencies_state",
+      "godot_symbol": "source_mods_update_dependencies_result.soft_dependencies",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.updateDependencies(LoadedMod)",
+      "java_expr": "        mod.softDependencies = mod.meta.softDependencies.map(this::locateMod);",
+      "rule": "Frame field soft_dependencies of Mods.updateDependencies(LoadedMod).",
+      "tests": [
+        "test_c08_mods_update_dependencies_registration",
+        "test_all_c08_mods_update_dependencies_input_evidence_is_exact",
+        "test_mods_update_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_update_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsUpdateDependenciesProof"
+    },
+    "source_mods_update_dependencies_result.missing_dependencies": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_update_dependencies_state",
+      "godot_symbol": "source_mods_update_dependencies_result.missing_dependencies",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.updateDependencies(LoadedMod)",
+      "java_expr": "                mod.missingDependencies.add(mod.meta.dependencies.get(i));",
+      "rule": "Frame field missing_dependencies of Mods.updateDependencies(LoadedMod).",
+      "tests": [
+        "test_c08_mods_update_dependencies_registration",
+        "test_all_c08_mods_update_dependencies_input_evidence_is_exact",
+        "test_mods_update_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_update_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsUpdateDependenciesProof"
+    },
+    "source_mods_update_dependencies_result.missing_soft_dependencies": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_update_dependencies_state",
+      "godot_symbol": "source_mods_update_dependencies_result.missing_soft_dependencies",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.updateDependencies(LoadedMod)",
+      "java_expr": "                mod.missingSoftDependencies.add(mod.meta.softDependencies.get(i));",
+      "rule": "Frame field missing_soft_dependencies of Mods.updateDependencies(LoadedMod).",
+      "tests": [
+        "test_c08_mods_update_dependencies_registration",
+        "test_all_c08_mods_update_dependencies_input_evidence_is_exact",
+        "test_mods_update_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_update_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsUpdateDependenciesProof"
+    },
+    "source_data_manager_rebuild_ordered_assets_input.types": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_rebuild_ordered_assets_state",
+      "godot_symbol": "source_data_manager_rebuild_ordered_assets_input.types",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.rebuildOrderedAssets()",
+      "java_expr": "        for(DataAssetType type : DataAssetType.all){",
+      "rule": "Frame field types of DataManager.rebuildOrderedAssets().",
+      "tests": [
+        "test_c08_data_manager_rebuild_ordered_assets_registration",
+        "test_all_c08_data_manager_rebuild_ordered_assets_input_evidence_is_exact",
+        "test_data_manager_rebuild_ordered_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_rebuild_ordered_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerRebuildOrderedAssetsProof"
+    },
+    "source_data_manager_rebuild_ordered_assets_result.ordered_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_rebuild_ordered_assets_state",
+      "godot_symbol": "source_data_manager_rebuild_ordered_assets_result.ordered_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.rebuildOrderedAssets()",
+      "java_expr": "                orderedAssets.addAll(seq);",
+      "rule": "Frame field ordered_assets of DataManager.rebuildOrderedAssets().",
+      "tests": [
+        "test_c08_data_manager_rebuild_ordered_assets_registration",
+        "test_all_c08_data_manager_rebuild_ordered_assets_input_evidence_is_exact",
+        "test_data_manager_rebuild_ordered_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_rebuild_ordered_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerRebuildOrderedAssetsProof"
+    },
+    "source_data_manager_rebuild_ordered_assets_result.ordered_external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_rebuild_ordered_assets_state",
+      "godot_symbol": "source_data_manager_rebuild_ordered_assets_result.ordered_external_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.rebuildOrderedAssets()",
+      "java_expr": "                    orderedExternalAssets.addAll(seq);",
+      "rule": "Frame field ordered_external_assets of DataManager.rebuildOrderedAssets().",
+      "tests": [
+        "test_c08_data_manager_rebuild_ordered_assets_registration",
+        "test_all_c08_data_manager_rebuild_ordered_assets_input_evidence_is_exact",
+        "test_data_manager_rebuild_ordered_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_rebuild_ordered_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerRebuildOrderedAssetsProof"
+    },
+    "source_data_asset_update_data_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_update_data_state",
+      "godot_symbol": "source_data_asset_update_data_input.data",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.updateData(byte[])",
+      "java_expr": "        setHash(Vars.assetCache.add(data));",
+      "rule": "Frame field data of DataAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_data_asset_update_data_registration",
+        "test_all_c08_data_asset_update_data_input_evidence_is_exact",
+        "test_data_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_data_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08DataAssetUpdateDataProof"
+    },
+    "source_data_asset_update_data_input.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_update_data_state",
+      "godot_symbol": "source_data_asset_update_data_input.hash_to_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.updateData(byte[])",
+      "java_expr": "        setHash(Vars.assetCache.add(data));",
+      "rule": "Frame field hash_to_file of DataAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_data_asset_update_data_registration",
+        "test_all_c08_data_asset_update_data_input_evidence_is_exact",
+        "test_data_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_data_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08DataAssetUpdateDataProof"
+    },
+    "source_data_asset_update_data_input.cache_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_update_data_state",
+      "godot_symbol": "source_data_asset_update_data_input.cache_directory",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.updateData(byte[])",
+      "java_expr": "        setHash(Vars.assetCache.add(data));",
+      "rule": "Frame field cache_directory of DataAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_data_asset_update_data_registration",
+        "test_all_c08_data_asset_update_data_input_evidence_is_exact",
+        "test_data_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_data_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08DataAssetUpdateDataProof"
+    },
+    "source_data_asset_update_data_input.existing_file_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_update_data_state",
+      "godot_symbol": "source_data_asset_update_data_input.existing_file_length",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.updateData(byte[])",
+      "java_expr": "        setHash(Vars.assetCache.add(data));",
+      "rule": "Frame field existing_file_length of DataAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_data_asset_update_data_registration",
+        "test_all_c08_data_asset_update_data_input_evidence_is_exact",
+        "test_data_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_data_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08DataAssetUpdateDataProof"
+    },
+    "source_data_asset_update_data_result.byte_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_update_data_state",
+      "godot_symbol": "source_data_asset_update_data_result.byte_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.updateData(byte[])",
+      "java_expr": "        setHash(Vars.assetCache.add(data));",
+      "rule": "Frame field byte_hash of DataAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_data_asset_update_data_registration",
+        "test_all_c08_data_asset_update_data_input_evidence_is_exact",
+        "test_data_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_data_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08DataAssetUpdateDataProof"
+    },
+    "source_data_asset_update_data_result.string_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_update_data_state",
+      "godot_symbol": "source_data_asset_update_data_result.string_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.updateData(byte[])",
+      "java_expr": "        setHash(Vars.assetCache.add(data));",
+      "rule": "Frame field string_hash of DataAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_data_asset_update_data_registration",
+        "test_all_c08_data_asset_update_data_input_evidence_is_exact",
+        "test_data_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_data_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08DataAssetUpdateDataProof"
+    },
+    "source_data_asset_update_data_result.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_update_data_state",
+      "godot_symbol": "source_data_asset_update_data_result.hash_to_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.updateData(byte[])",
+      "java_expr": "        setHash(Vars.assetCache.add(data));",
+      "rule": "Frame field hash_to_file of DataAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_data_asset_update_data_registration",
+        "test_all_c08_data_asset_update_data_input_evidence_is_exact",
+        "test_data_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_data_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08DataAssetUpdateDataProof"
+    },
+    "source_data_asset_update_data_result.wrote": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_update_data_state",
+      "godot_symbol": "source_data_asset_update_data_result.wrote",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.updateData(byte[])",
+      "java_expr": "        setHash(Vars.assetCache.add(data));",
+      "rule": "Frame field wrote of DataAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_data_asset_update_data_registration",
+        "test_all_c08_data_asset_update_data_input_evidence_is_exact",
+        "test_data_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_data_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08DataAssetUpdateDataProof"
+    },
+    "source_bundle_asset_update_data_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_update_data_state",
+      "godot_symbol": "source_bundle_asset_update_data_input.data",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.updateData(byte[])",
+      "java_expr": "        super.updateData(data);",
+      "rule": "Frame field data of BundleAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_bundle_asset_update_data_registration",
+        "test_all_c08_bundle_asset_update_data_input_evidence_is_exact",
+        "test_bundle_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08BundleAssetUpdateDataProof"
+    },
+    "source_bundle_asset_update_data_input.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_update_data_state",
+      "godot_symbol": "source_bundle_asset_update_data_input.hash_to_file",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.updateData(byte[])",
+      "java_expr": "        super.updateData(data);",
+      "rule": "Frame field hash_to_file of BundleAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_bundle_asset_update_data_registration",
+        "test_all_c08_bundle_asset_update_data_input_evidence_is_exact",
+        "test_bundle_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08BundleAssetUpdateDataProof"
+    },
+    "source_bundle_asset_update_data_input.cache_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_update_data_state",
+      "godot_symbol": "source_bundle_asset_update_data_input.cache_directory",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.updateData(byte[])",
+      "java_expr": "        super.updateData(data);",
+      "rule": "Frame field cache_directory of BundleAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_bundle_asset_update_data_registration",
+        "test_all_c08_bundle_asset_update_data_input_evidence_is_exact",
+        "test_bundle_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08BundleAssetUpdateDataProof"
+    },
+    "source_bundle_asset_update_data_input.existing_file_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_update_data_state",
+      "godot_symbol": "source_bundle_asset_update_data_input.existing_file_length",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.updateData(byte[])",
+      "java_expr": "        super.updateData(data);",
+      "rule": "Frame field existing_file_length of BundleAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_bundle_asset_update_data_registration",
+        "test_all_c08_bundle_asset_update_data_input_evidence_is_exact",
+        "test_bundle_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08BundleAssetUpdateDataProof"
+    },
+    "source_bundle_asset_update_data_input.cached_bundle": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_update_data_state",
+      "godot_symbol": "source_bundle_asset_update_data_input.cached_bundle",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.updateData(byte[])",
+      "java_expr": "        this.cachedBundle = null;",
+      "rule": "Frame field cached_bundle of BundleAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_bundle_asset_update_data_registration",
+        "test_all_c08_bundle_asset_update_data_input_evidence_is_exact",
+        "test_bundle_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08BundleAssetUpdateDataProof"
+    },
+    "source_bundle_asset_update_data_result.byte_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_update_data_state",
+      "godot_symbol": "source_bundle_asset_update_data_result.byte_hash",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.updateData(byte[])",
+      "java_expr": "        super.updateData(data);",
+      "rule": "Frame field byte_hash of BundleAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_bundle_asset_update_data_registration",
+        "test_all_c08_bundle_asset_update_data_input_evidence_is_exact",
+        "test_bundle_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08BundleAssetUpdateDataProof"
+    },
+    "source_bundle_asset_update_data_result.string_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_update_data_state",
+      "godot_symbol": "source_bundle_asset_update_data_result.string_hash",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.updateData(byte[])",
+      "java_expr": "        super.updateData(data);",
+      "rule": "Frame field string_hash of BundleAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_bundle_asset_update_data_registration",
+        "test_all_c08_bundle_asset_update_data_input_evidence_is_exact",
+        "test_bundle_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08BundleAssetUpdateDataProof"
+    },
+    "source_bundle_asset_update_data_result.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_update_data_state",
+      "godot_symbol": "source_bundle_asset_update_data_result.hash_to_file",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.updateData(byte[])",
+      "java_expr": "        super.updateData(data);",
+      "rule": "Frame field hash_to_file of BundleAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_bundle_asset_update_data_registration",
+        "test_all_c08_bundle_asset_update_data_input_evidence_is_exact",
+        "test_bundle_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08BundleAssetUpdateDataProof"
+    },
+    "source_bundle_asset_update_data_result.wrote": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_update_data_state",
+      "godot_symbol": "source_bundle_asset_update_data_result.wrote",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.updateData(byte[])",
+      "java_expr": "        super.updateData(data);",
+      "rule": "Frame field wrote of BundleAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_bundle_asset_update_data_registration",
+        "test_all_c08_bundle_asset_update_data_input_evidence_is_exact",
+        "test_bundle_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08BundleAssetUpdateDataProof"
+    },
+    "source_bundle_asset_update_data_result.cached_bundle": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_update_data_state",
+      "godot_symbol": "source_bundle_asset_update_data_result.cached_bundle",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.updateData(byte[])",
+      "java_expr": "        this.cachedBundle = null;",
+      "rule": "Frame field cached_bundle of BundleAsset.updateData(byte[]).",
+      "tests": [
+        "test_c08_bundle_asset_update_data_registration",
+        "test_all_c08_bundle_asset_update_data_input_evidence_is_exact",
+        "test_bundle_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08BundleAssetUpdateDataProof"
+    },
+    "source_data_asset_cache_add_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_add_state",
+      "godot_symbol": "source_data_asset_cache_add_input.bytes",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.add(byte[])",
+      "java_expr": "        byte[] hash = Streams.sha256(bytes);",
+      "rule": "Frame field bytes of DataAssetCache.add(byte[]).",
+      "tests": [
+        "test_c08_data_asset_cache_add_registration",
+        "test_all_c08_data_asset_cache_add_input_evidence_is_exact",
+        "test_data_asset_cache_add_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddProof"
+    },
+    "source_data_asset_cache_add_input.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_add_state",
+      "godot_symbol": "source_data_asset_cache_add_input.hash_to_file",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.add(byte[])",
+      "java_expr": "        hashToFile.put(name, file);",
+      "rule": "Frame field hash_to_file of DataAssetCache.add(byte[]).",
+      "tests": [
+        "test_c08_data_asset_cache_add_registration",
+        "test_all_c08_data_asset_cache_add_input_evidence_is_exact",
+        "test_data_asset_cache_add_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddProof"
+    },
+    "source_data_asset_cache_add_input.cache_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_add_state",
+      "godot_symbol": "source_data_asset_cache_add_input.cache_directory",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.add(byte[])",
+      "java_expr": "        Fi file = Vars.assetCacheDirectory.child(name);",
+      "rule": "Frame field cache_directory of DataAssetCache.add(byte[]).",
+      "tests": [
+        "test_c08_data_asset_cache_add_registration",
+        "test_all_c08_data_asset_cache_add_input_evidence_is_exact",
+        "test_data_asset_cache_add_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddProof"
+    },
+    "source_data_asset_cache_add_input.existing_file_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_add_state",
+      "godot_symbol": "source_data_asset_cache_add_input.existing_file_length",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.add(byte[])",
+      "java_expr": "        if(file.length() != bytes.length){",
+      "rule": "Frame field existing_file_length of DataAssetCache.add(byte[]).",
+      "tests": [
+        "test_c08_data_asset_cache_add_registration",
+        "test_all_c08_data_asset_cache_add_input_evidence_is_exact",
+        "test_data_asset_cache_add_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddProof"
+    },
+    "source_data_asset_cache_add_result.hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_add_state",
+      "godot_symbol": "source_data_asset_cache_add_result.hash",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.add(byte[])",
+      "java_expr": "        return hash;",
+      "rule": "Frame field hash of DataAssetCache.add(byte[]).",
+      "tests": [
+        "test_c08_data_asset_cache_add_registration",
+        "test_all_c08_data_asset_cache_add_input_evidence_is_exact",
+        "test_data_asset_cache_add_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddProof"
+    },
+    "source_data_asset_cache_add_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_add_state",
+      "godot_symbol": "source_data_asset_cache_add_result.name",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.add(byte[])",
+      "java_expr": "        String name = encodeHash(hash);",
+      "rule": "Frame field name of DataAssetCache.add(byte[]).",
+      "tests": [
+        "test_c08_data_asset_cache_add_registration",
+        "test_all_c08_data_asset_cache_add_input_evidence_is_exact",
+        "test_data_asset_cache_add_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddProof"
+    },
+    "source_data_asset_cache_add_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_add_state",
+      "godot_symbol": "source_data_asset_cache_add_result.file",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.add(byte[])",
+      "java_expr": "        Fi file = Vars.assetCacheDirectory.child(name);",
+      "rule": "Frame field file of DataAssetCache.add(byte[]).",
+      "tests": [
+        "test_c08_data_asset_cache_add_registration",
+        "test_all_c08_data_asset_cache_add_input_evidence_is_exact",
+        "test_data_asset_cache_add_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddProof"
+    },
+    "source_data_asset_cache_add_result.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_add_state",
+      "godot_symbol": "source_data_asset_cache_add_result.hash_to_file",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.add(byte[])",
+      "java_expr": "        hashToFile.put(name, file);",
+      "rule": "Frame field hash_to_file of DataAssetCache.add(byte[]).",
+      "tests": [
+        "test_c08_data_asset_cache_add_registration",
+        "test_all_c08_data_asset_cache_add_input_evidence_is_exact",
+        "test_data_asset_cache_add_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddProof"
+    },
+    "source_data_asset_cache_add_result.wrote": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_add_state",
+      "godot_symbol": "source_data_asset_cache_add_result.wrote",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.add(byte[])",
+      "java_expr": "            file.writeBytes(bytes);",
+      "rule": "Frame field wrote of DataAssetCache.add(byte[]).",
+      "tests": [
+        "test_c08_data_asset_cache_add_registration",
+        "test_all_c08_data_asset_cache_add_input_evidence_is_exact",
+        "test_data_asset_cache_add_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddProof"
     }
   },
   "version": 1

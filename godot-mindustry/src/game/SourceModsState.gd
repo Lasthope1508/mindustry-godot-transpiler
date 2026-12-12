@@ -149,6 +149,54 @@ static func source_mods_skip_mod_loading_state(failed_to_launch: bool, modcrashd
 	return {"skip_mod_loading": failed_to_launch and modcrashdisable}
 
 
+# Mods.sortMods() (N2723, Mods.java:573-576): sorts the
+# mod list by state ordinal first, then by name, so
+# servers handle mods properly and the dialog order is
+# right. Frame: mod descriptors {name, state_ordinal}
+# in current list order; GD stable-sorts a copy with an
+# insertion sort (arc Seq.sort is stable for equal
+# comparator keys) and leaves the input list untouched.
+# Before updateDependencies (578) in Java order.
+static func source_mods_sort_mods_state(mods: Array) -> Dictionary:
+	var sorted_mods: Array = mods.duplicate()
+	for i in range(1, sorted_mods.size()):
+		var current: Dictionary = sorted_mods[i]
+		var j := i - 1
+		while j >= 0 and _mods_sort_after(sorted_mods[j], current):
+			sorted_mods[j + 1] = sorted_mods[j]
+			j -= 1
+		sorted_mods[j + 1] = current
+	return {"mods": sorted_mods}
+
+
+static func _mods_sort_after(left: Dictionary, right: Dictionary) -> bool:
+	if int(left.get("state_ordinal")) != int(right.get("state_ordinal")):
+		return int(left.get("state_ordinal")) > int(right.get("state_ordinal"))
+	return String(left.get("name")) > String(right.get("name"))
+
+
+# Mods.updateDependencies(LoadedMod) (N2723,
+# Mods.java:578-593): clears the dependency lists, maps
+# meta dependency names through locateMod, then
+# collects the meta names whose located mod is null
+# into missingDependencies / missingSoftDependencies.
+# Frame: meta name lists plus the locateMod result per
+# name precomputed (located mod name, or null;
+# locateMod was ported in N2618). Order is preserved
+# and duplicates are kept, like the Java loops. Between
+# sortMods (573) and orderedMods (598) in Java order.
+static func source_mods_update_dependencies_state(meta_dependencies: Array, meta_soft_dependencies: Array, located_dependencies: Array, located_soft_dependencies: Array) -> Dictionary:
+	var missing_dependencies: Array = []
+	for i in meta_dependencies.size():
+		if located_dependencies[i] == null:
+			missing_dependencies.append(meta_dependencies[i])
+	var missing_soft_dependencies: Array = []
+	for i in meta_soft_dependencies.size():
+		if located_soft_dependencies[i] == null:
+			missing_soft_dependencies.append(meta_soft_dependencies[i])
+	return {"dependencies": located_dependencies.duplicate(), "soft_dependencies": located_soft_dependencies.duplicate(), "missing_dependencies": missing_dependencies, "missing_soft_dependencies": missing_soft_dependencies}
+
+
 # Mods.orderedMods() (N2679, Mods.java:598-608):
 #     public Seq<LoadedMod> orderedMods(){
 #         if(lastOrderedMods == null){

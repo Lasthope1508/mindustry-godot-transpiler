@@ -3,6 +3,26 @@ class_name SourceDataManagerState
 
 const source_data_asset_state := preload("res://src/game/SourceDataAssetState.gd")
 
+# DataManager.rebuildOrderedAssets() (N2723,
+# DataManager.java:228-237): clears both ordered lists,
+# then walks DataAssetType.all in ordinal order,
+# appending each type seq to orderedAssets and, for
+# non-embedded types only, to orderedExternalAssets.
+# Frame: one descriptor per type in ordinal order,
+# {embedded, has_seq, assets}; has_seq false models
+# assets.get(type) returning null. Before
+# getMissingAssets (240) in Java order.
+static func source_data_manager_rebuild_ordered_assets_state(types: Array) -> Dictionary:
+	var ordered_assets: Array = []
+	var ordered_external_assets: Array = []
+	for type_entry in types:
+		if type_entry.get("has_seq"):
+			ordered_assets.append_array(type_entry.get("assets"))
+			if not type_entry.get("embedded"):
+				ordered_external_assets.append_array(type_entry.get("assets"))
+	return {"ordered_assets": ordered_assets, "ordered_external_assets": ordered_external_assets}
+
+
 # DataManager.getMissingAssets() (N2684, DataManager.java):
 #     public Seq<DataAsset> getMissingAssets(){
 #         return orderedExternalAssets.select(d -> !d.isCached());

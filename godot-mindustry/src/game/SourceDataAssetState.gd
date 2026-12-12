@@ -21,6 +21,19 @@ class_name SourceDataAssetState
 # Function order follows the Java order within
 # the family.
 
+# BundleAsset.updateData(byte[]) (N2723,
+# BundleAsset.java:25-28): runs the super
+# DataAsset.updateData port first, then clears
+# cachedBundle to null. Frame: the same data plus
+# file-descriptor frame as DataAsset.updateData in
+# this slice, plus the current cached bundle value.
+# Before getType (31) in Java order.
+static func source_bundle_asset_update_data_state(data: Array, hash_to_file: Dictionary, cache_directory: String, existing_file_length: int, cached_bundle: Variant) -> Dictionary:
+	var result: Dictionary = source_data_asset_update_data_state(data, hash_to_file, cache_directory, existing_file_length)
+	result["cached_bundle"] = null
+	return result
+
+
 # BundleAsset.getType() (BundleAsset.java:31-33):
 #     @Override
 #     public DataAssetType getType(){
@@ -156,6 +169,23 @@ static func source_data_asset_type_create_state(asset_kind: String) -> Dictionar
 # KickReason.toString precedent, N2630).
 static func source_data_asset_type_localized_state(type_name: String, localized: String) -> Dictionary:
 	return {"localized": localized}
+
+# DataAsset.updateData(byte[]) (N2723,
+# DataAsset.java:27-29): caches the data through
+# DataAssetCache.add and feeds the returned hash to
+# setHash. Frame: data bytes as an Array of ints
+# (0-255) plus the file-descriptor frame confirmed by
+# the main thread at numbering for this slot (hash map,
+# cache directory and existing file length
+# precomputed, disk write as the wrote descriptor). GD
+# delegates to the same-slot cache add port, then the
+# already-ported N2679 setHash function. Before setHash
+# (31) in Java order.
+static func source_data_asset_update_data_state(data: Array, hash_to_file: Dictionary, cache_directory: String, existing_file_length: int) -> Dictionary:
+	var added: Dictionary = source_data_asset_cache_add_state(data, hash_to_file, cache_directory, existing_file_length)
+	var hash_result: Dictionary = source_data_asset_set_hash_state(added.get("hash"))
+	return {"byte_hash": hash_result.get("byte_hash"), "string_hash": hash_result.get("string_hash"), "hash_to_file": added.get("hash_to_file"), "wrote": added.get("wrote")}
+
 
 # DataAsset.setHash(byte[]) (N2679,
 # DataAsset.java:31-35):
@@ -380,6 +410,41 @@ static func source_data_asset_cache_add_override_state(hash_to_file: Dictionary,
 	var updated: Dictionary = hash_to_file.duplicate()
 	updated[hash] = source
 	return {"hash_to_file": updated}
+
+# DataAssetCache.add(byte[]) (N2723,
+# DataAssetCache.java:26-36): sha256 of the bytes, the
+# base32 encodeHash name, the child file under the
+# cache directory, a write only when the existing file
+# length differs from the byte count, then the map put
+# and the hash return. FILE-DESCRIPTOR FRAME confirmed
+# by the main thread at numbering (draft C8-35 SLOT-B9
+# conditional): GD computes the sha256 itself with
+# HashingContext (empty input guarded, since update
+# errors on an empty buffer) and the name via the
+# already-ported N2664 encodeHash; the cache directory
+# path and existing file length (0 for a missing file)
+# arrive precomputed and the disk write is the wrote
+# descriptor. The synchronized qualifier has no GD
+# equivalent. Between addOverride (21) and get (40) in
+# Java order.
+static func source_data_asset_cache_add_state(bytes: Array, hash_to_file: Dictionary, cache_directory: String, existing_file_length: int) -> Dictionary:
+	var context := HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	if not bytes.is_empty():
+		var packed := PackedByteArray()
+		for value in bytes:
+			packed.append(int(value) & 0xFF)
+		context.update(packed)
+	var digest: PackedByteArray = context.finish()
+	var hash: Array = []
+	for value in digest:
+		hash.append(int(value))
+	var name: String = source_data_asset_cache_encode_hash_state(hash).get("hash")
+	var file := cache_directory + "/" + name
+	var updated: Dictionary = hash_to_file.duplicate()
+	updated[name] = file
+	return {"hash": hash, "name": name, "file": file, "hash_to_file": updated, "wrote": existing_file_length != bytes.size()}
+
 
 # DataAssetCache.get(String) (N2651, DataAssetCache.java:42-45):
 #     public synchronized @Nullable Fi get(String shaHash){

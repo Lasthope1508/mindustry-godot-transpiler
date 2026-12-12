@@ -121127,6 +121127,236 @@
       ],
       "runtime_proof": "/root/C08UniverseSecondsProof",
       "rule": "Source-backed Universe.seconds() state from Universe.java."
+    },
+    "SourceModsState.source_mods_sort_mods_state": {
+      "status": "active",
+      "source_slice": "N2723",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.sortMods()",
+      "params": [
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_sort_mods_input.mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mods"
+      ],
+      "tests": [
+        "test_c08_mods_sort_mods_registration",
+        "test_all_c08_mods_sort_mods_input_evidence_is_exact",
+        "test_mods_sort_mods_state",
+        "test_reference_graph_and_actual_c08_mods_sort_mods"
+      ],
+      "runtime_proof": "/root/C08ModsSortModsProof",
+      "rule": "Source-backed Mods.sortMods() state from Mods.java."
+    },
+    "SourceModsState.source_mods_update_dependencies_state": {
+      "status": "active",
+      "source_slice": "N2723",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.updateDependencies(LoadedMod)",
+      "params": [
+        {
+          "name": "meta_dependencies",
+          "type": "Array",
+          "schema": "source_mods_update_dependencies_input.meta_dependencies"
+        },
+        {
+          "name": "meta_soft_dependencies",
+          "type": "Array",
+          "schema": "source_mods_update_dependencies_input.meta_soft_dependencies"
+        },
+        {
+          "name": "located_dependencies",
+          "type": "Array",
+          "schema": "source_mods_update_dependencies_input.located_dependencies"
+        },
+        {
+          "name": "located_soft_dependencies",
+          "type": "Array",
+          "schema": "source_mods_update_dependencies_input.located_soft_dependencies"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "dependencies",
+        "soft_dependencies",
+        "missing_dependencies",
+        "missing_soft_dependencies"
+      ],
+      "tests": [
+        "test_c08_mods_update_dependencies_registration",
+        "test_all_c08_mods_update_dependencies_input_evidence_is_exact",
+        "test_mods_update_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_update_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsUpdateDependenciesProof",
+      "rule": "Source-backed Mods.updateDependencies(LoadedMod) state from Mods.java."
+    },
+    "SourceDataManagerState.source_data_manager_rebuild_ordered_assets_state": {
+      "status": "active",
+      "source_slice": "N2723",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.rebuildOrderedAssets()",
+      "params": [
+        {
+          "name": "types",
+          "type": "Array",
+          "schema": "source_data_manager_rebuild_ordered_assets_input.types"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ordered_assets",
+        "ordered_external_assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_rebuild_ordered_assets_registration",
+        "test_all_c08_data_manager_rebuild_ordered_assets_input_evidence_is_exact",
+        "test_data_manager_rebuild_ordered_assets_state",
+        "test_reference_graph_and_actual_c08_data_manager_rebuild_ordered_assets"
+      ],
+      "runtime_proof": "/root/C08DataManagerRebuildOrderedAssetsProof",
+      "rule": "Source-backed DataManager.rebuildOrderedAssets() state from DataManager.java."
+    },
+    "SourceDataAssetState.source_data_asset_update_data_state": {
+      "status": "active",
+      "source_slice": "N2723",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "source_method": "DataAsset.updateData(byte[])",
+      "params": [
+        {
+          "name": "data",
+          "type": "Array",
+          "schema": "source_data_asset_update_data_input.data"
+        },
+        {
+          "name": "hash_to_file",
+          "type": "Dictionary",
+          "schema": "source_data_asset_update_data_input.hash_to_file"
+        },
+        {
+          "name": "cache_directory",
+          "type": "String",
+          "schema": "source_data_asset_update_data_input.cache_directory"
+        },
+        {
+          "name": "existing_file_length",
+          "type": "int",
+          "schema": "source_data_asset_update_data_input.existing_file_length"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "byte_hash",
+        "string_hash",
+        "hash_to_file",
+        "wrote"
+      ],
+      "tests": [
+        "test_c08_data_asset_update_data_registration",
+        "test_all_c08_data_asset_update_data_input_evidence_is_exact",
+        "test_data_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_data_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08DataAssetUpdateDataProof",
+      "rule": "Source-backed DataAsset.updateData(byte[]) state from DataAsset.java."
+    },
+    "SourceDataAssetState.source_bundle_asset_update_data_state": {
+      "status": "active",
+      "source_slice": "N2723",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "source_method": "BundleAsset.updateData(byte[])",
+      "params": [
+        {
+          "name": "data",
+          "type": "Array",
+          "schema": "source_bundle_asset_update_data_input.data"
+        },
+        {
+          "name": "hash_to_file",
+          "type": "Dictionary",
+          "schema": "source_bundle_asset_update_data_input.hash_to_file"
+        },
+        {
+          "name": "cache_directory",
+          "type": "String",
+          "schema": "source_bundle_asset_update_data_input.cache_directory"
+        },
+        {
+          "name": "existing_file_length",
+          "type": "int",
+          "schema": "source_bundle_asset_update_data_input.existing_file_length"
+        },
+        {
+          "name": "cached_bundle",
+          "type": "Variant",
+          "schema": "source_bundle_asset_update_data_input.cached_bundle"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "byte_hash",
+        "string_hash",
+        "hash_to_file",
+        "wrote",
+        "cached_bundle"
+      ],
+      "tests": [
+        "test_c08_bundle_asset_update_data_registration",
+        "test_all_c08_bundle_asset_update_data_input_evidence_is_exact",
+        "test_bundle_asset_update_data_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_update_data"
+      ],
+      "runtime_proof": "/root/C08BundleAssetUpdateDataProof",
+      "rule": "Source-backed BundleAsset.updateData(byte[]) state from BundleAsset.java."
+    },
+    "SourceDataAssetState.source_data_asset_cache_add_state": {
+      "status": "active",
+      "source_slice": "N2723",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "source_method": "DataAssetCache.add(byte[])",
+      "params": [
+        {
+          "name": "bytes",
+          "type": "Array",
+          "schema": "source_data_asset_cache_add_input.bytes"
+        },
+        {
+          "name": "hash_to_file",
+          "type": "Dictionary",
+          "schema": "source_data_asset_cache_add_input.hash_to_file"
+        },
+        {
+          "name": "cache_directory",
+          "type": "String",
+          "schema": "source_data_asset_cache_add_input.cache_directory"
+        },
+        {
+          "name": "existing_file_length",
+          "type": "int",
+          "schema": "source_data_asset_cache_add_input.existing_file_length"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "hash",
+        "name",
+        "file",
+        "hash_to_file",
+        "wrote"
+      ],
+      "tests": [
+        "test_c08_data_asset_cache_add_registration",
+        "test_all_c08_data_asset_cache_add_input_evidence_is_exact",
+        "test_data_asset_cache_add_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_add"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheAddProof",
+      "rule": "Source-backed DataAssetCache.add(byte[]) state from DataAssetCache.java."
     }
   },
   "policy": {
