@@ -223980,12 +223980,13 @@
         "res://src/runtime/java_references/FloatReference.gd",
         "res://src/runtime/java_references/IntegerReference.gd",
         "res://src/runtime/java_references/LongReference.gd",
-        "res://src/runtime/java_references/BooleanReference.gd"
+        "res://src/runtime/java_references/BooleanReference.gd",
+        "res://src/runtime/java_references/StringReference.gd"
       ],
       "generated_adapter_state": {
         "Cohort.ENTRIES": "Immutable compiler-derived exact Script/full-chain/source-digest entries, separate from proof witnesses.",
         "DESCRIPTOR": "Selected java.lang.Object.equals(java.lang.Object) source invocation descriptor.",
-        "construction_invariant": "All five compiler-selected wrapper entries require completed exact-script source construction for both operands; base Object has no payload invariant."
+        "construction_invariant": "All six compiler-selected wrapper entries require completed exact-script source construction for both operands; base Object has no payload invariant."
       },
       "generated_adapter_api": {
         "invoke(receiver: Object, obj: Variant)": "Null receiver produces source NPE. Unsupported receiver/argument refuses before effects. Then invokes canonical virtual equals on the same admitted receiver.",
@@ -224005,13 +224006,13 @@
         "result": "Invocation-local compatibility data; no persistent Java state."
       },
       "pending_domains": [
-        "Production String and other boxed references/operations",
+        "Other boxed references/operations and String methods beyond char[]/equals",
         "Source subclass equals implementations and reviewed enrollment",
         "Full Java Object domain",
         "Structs.eq, ConditionOp and real generated callers"
       ],
-      "acceptance_scope": "Closed default Object and selected Double/Float/Integer/Long/Boolean reference invocation; no whole Number, arbitrary Java equality or completed ConditionOp.",
-      "rule": "Unknown legacy/canonical subclasses and reference arguments refuse before getter effects. Same-source-body/hash authority comes from independent reviewed adapter pin. Actual source-null is Java THROW; malformed result/unsupported host ABI is infrastructure refusal, never false or source catch input. Double/Float source/adapter authority is independent of metadata hashes; uninitialized exact scripts and host derivatives are not admitted. Scalar source constructors/getters/equals have separate independent authority; host primitive tags never choose int versus long source overloads."
+      "acceptance_scope": "Closed default Object and selected Double/Float/Integer/Long/Boolean/String reference invocation; no whole Number, arbitrary Java equality or completed ConditionOp.",
+      "rule": "Unknown legacy/canonical subclasses and reference arguments refuse before getter effects. Same-source-body/hash authority comes from independent reviewed adapter pin. Actual source-null is Java THROW; malformed result/unsupported host ABI is infrastructure refusal, never false or source catch input. Double/Float source/adapter authority is independent of metadata hashes; uninitialized exact scripts and host derivatives are not admitted. Scalar and String source constructors/getters/equals have separate independent authority; host primitive tags never choose an overload and native Godot String is not String storage."
     },
     "source_crash_handler_get_mod_cause_state_input.mods_present": {
       "status": "source-backed",
