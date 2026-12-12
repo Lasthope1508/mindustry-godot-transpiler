@@ -26,11 +26,24 @@ Các owner/reservation được giữ:
 - C8-26 A6–A11 và C8-27 A2/A4 tiếp tục thuộc VM theo bàn giao; kiểm signature
   trước mỗi lần triển khai cạnh các slot này.
 
-Cụm có signature rõ để kiểm FREE tiếp: Administration.PlayerAction hai
-overload set(Player,ActionType,Tile/Unit) và reset(). Chưa cấp N, chưa claim
-FREE/PASS/credit. Giữ chính xác source: mỗi setter chỉ ghi ba field của nó và
-trả cùng receiver; reset chỉ xóa các field được Java chỉ định, không tự xóa
-rotation/payload/unitIDs và các field khác mà source giữ lại.
+Cụm `Administration` gồm đúng 5 method sau (đối chiếu
+`mindustry-upstream/core/src/mindustry/net/Administration.java` với ledger):
+
+- `Administration.banPlayer(String uuid)`
+- `Administration.banPlayerIP(String ip)`
+- `Administration.banPlayerID(String id)`
+- `Administration.unbanPlayerIP(String ip)`
+- `Administration.unbanPlayerID(String id)`
+
+Đây là danh sách tên để chốt ranh giới bàn giao; chưa cấp N, chưa claim
+FREE/PASS/credit. Các method này giữ nguyên event/save side effects của Java
+khi được triển khai ở line Windows.
+
+Cụm `PlayerAction` riêng gồm hai overload `set(Player,ActionType,Tile/Unit)`
+và `reset()`. Chưa cấp N, chưa claim FREE/PASS/credit. Mỗi setter chỉ ghi ba
+field của nó và trả cùng receiver; `reset` chỉ xóa các field được Java chỉ
+định, không tự xóa rotation/payload/unitIDs và các field khác mà source giữ
+lại.
 
 Ưu tiên trước mắt vẫn là đóng batch Windows N3018–N3022 qua mirror/full gate
 0F/0E rồi publish. Receipt này xác nhận quyền sở hữu công việc, không xác nhận
