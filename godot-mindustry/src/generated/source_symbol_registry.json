@@ -253109,6 +253109,70 @@
       },
       "acceptance_scope": "Selected String(char[]) construction, UTF-16 code-unit copy, toCharArray and equals only; zero extra source credit.",
       "rule": "The adapter preserves exact code units including unpaired surrogates and NUL, pins one compact-string profile, never uses native Godot String as semantic storage, and never adds normalization or interning."
+    },
+    "source_administration_force_save_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_force_save_state",
+      "godot_symbol": "source_administration_force_save_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.forceSave()",
+      "java_expr": "    public void forceSave(){",
+      "rule": "Administration state snapshot with modified, loaded, player_info, kicked_ips, banned_ips, whitelist, subnet_bans and banned_names; mutated in place.",
+      "tests": [
+        "test_c08_administration_force_save_registration",
+        "test_all_c08_administration_force_save_input_evidence_is_exact",
+        "test_administration_force_save_state",
+        "test_reference_graph_and_actual_c08_administration_force_save"
+      ],
+      "runtime_proof": "/root/C08AdministrationForceSaveProof"
+    },
+    "source_administration_force_save_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_force_save_state",
+      "godot_symbol": "source_administration_force_save_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.forceSave()",
+      "java_expr": "            modified = false;",
+      "rule": "Same state Dictionary after the guarded settings write and modified reset.",
+      "tests": [
+        "test_c08_administration_force_save_registration",
+        "test_all_c08_administration_force_save_input_evidence_is_exact",
+        "test_administration_force_save_state",
+        "test_reference_graph_and_actual_c08_administration_force_save"
+      ],
+      "runtime_proof": "/root/C08AdministrationForceSaveProof"
+    },
+    "source_administration_force_save_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_force_save_state",
+      "godot_symbol": "source_administration_force_save_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.forceSave()",
+      "java_expr": "            modified = false;",
+      "rule": "Modified flag after forceSave; false only when both modified and loaded were true.",
+      "tests": [
+        "test_c08_administration_force_save_registration",
+        "test_all_c08_administration_force_save_input_evidence_is_exact",
+        "test_administration_force_save_state",
+        "test_reference_graph_and_actual_c08_administration_force_save"
+      ],
+      "runtime_proof": "/root/C08AdministrationForceSaveProof"
+    },
+    "source_administration_force_save_result.persisted": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_force_save_state",
+      "godot_symbol": "source_administration_force_save_result.persisted",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.forceSave()",
+      "java_expr": "        if(modified && loaded){",
+      "rule": "Whether the guarded settings write branch executed.",
+      "tests": [
+        "test_c08_administration_force_save_registration",
+        "test_all_c08_administration_force_save_input_evidence_is_exact",
+        "test_administration_force_save_state",
+        "test_reference_graph_and_actual_c08_administration_force_save"
+      ],
+      "runtime_proof": "/root/C08AdministrationForceSaveProof"
     }
   },
   "version": 1

@@ -649,6 +649,16 @@ static func source_administration_save_state(state: Dictionary) -> Dictionary:
 	state["modified"] = true
 	return {"state": state, "modified": true}
 
+# Administration.forceSave() (Administration.java:474-484): settings are
+# written only when both modified and loaded are true, then modified is reset.
+# The settings backend is outside this pure state adapter; persisted reports
+# that the guarded write branch was taken while preserving the source fields.
+static func source_administration_force_save_state(state: Dictionary) -> Dictionary:
+	var persisted := bool(state.get("modified", false)) and bool(state.get("loaded", false))
+	if persisted:
+		state["modified"] = false
+	return {"state": state, "modified": bool(state.get("modified", false)), "persisted": persisted}
+
 # Administration player-info transforms (N2696,
 # C8-33 SLOT-B9). Frame extends the N2695 state
 # Dictionary with whitelist: Array and

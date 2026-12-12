@@ -318537,6 +318537,64 @@
       },
       "runtime_proof": "/root/C08WorldRaycastProof",
       "rule": "Source-backed World.raycast(int, int, int, int, Raycaster) state from World.java."
+    },
+    "source_administration_force_save_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_force_save_state",
+      "source_slice": "N3023",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public void forceSave(){",
+          "rule": "Administration state snapshot with modified, loaded, player_info, kicked_ips, banned_ips, whitelist, subnet_bans and banned_names; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_force_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationForceSaveProof",
+      "rule": "Source-backed Administration.forceSave() state from Administration.java."
+    },
+    "source_administration_force_save_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_force_save_state",
+      "source_slice": "N3023",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            modified = false;",
+          "rule": "Same state Dictionary after the guarded settings write and modified reset.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_force_save_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            modified = false;",
+          "rule": "Modified flag after forceSave; false only when both modified and loaded were true.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_force_save_state"
+          ]
+        },
+        "persisted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        if(modified && loaded){",
+          "rule": "Whether the guarded settings write branch executed.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_force_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationForceSaveProof",
+      "rule": "Source-backed Administration.forceSave() state from Administration.java."
     }
   },
   "version": 1

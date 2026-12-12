@@ -142128,6 +142128,47 @@
         "Same Bresenham walk as raycastEach; accept checked before endpoint, so endpoint/start acceptance returns true.",
         "The other four methods of the N2715 bundle (World.addDarkness(Tiles); World.getWallDarkness(Tile); World.raycastEachWorld(float, float, float, float, Raycaster); World.raycastEach(int, int, int, int, Raycaster)) are separate GD functions in the same slice, each with its own register script -- this script ports ONLY World.raycast(int, int, int, int, Raycaster)."
       ]
+    },
+    "N3023": {
+      "status": "done",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_class": "mindustry.net.Administration",
+      "java_method": "Administration.forceSave()",
+      "godot_owner": "SourceAdministrationState.source_administration_force_save_state",
+      "exact_exprs": [
+        "public class Administration{",
+        "    private boolean modified, loaded;",
+        "    public void forceSave(){",
+        "        if(modified && loaded){",
+        "            Core.settings.putJson(\"player-data\", playerInfo);",
+        "            Core.settings.putJson(\"ip-kicks\", kickedIPs);",
+        "            Core.settings.putJson(\"ip-bans\", String.class, bannedIPs);",
+        "            Core.settings.putJson(\"whitelist-ids\", String.class, whitelist);",
+        "            Core.settings.putJson(\"banned-subnets\", String.class, subnetBans);",
+        "            Core.settings.putJson(\"banned-names\", String.class, bannedNames.map(Pattern::pattern));",
+        "            modified = false;"
+      ],
+      "source_symbols": [
+        "source_administration_force_save_input.state",
+        "source_administration_force_save_result.state",
+        "source_administration_force_save_result.modified",
+        "source_administration_force_save_result.persisted"
+      ],
+      "tests": [
+        "test_c08_administration_force_save_registration",
+        "test_all_c08_administration_force_save_input_evidence_is_exact",
+        "test_administration_force_save_state",
+        "test_reference_graph_and_actual_c08_administration_force_save"
+      ],
+      "runtime_proof": "/root/C08AdministrationForceSaveProof",
+      "deferred_exprs": [
+        "Administration.forceSave() Windows Godot proof -- debt in GOAL.md section 5: the N3023 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Administration.forceSave() is CLEAN, verified at HEAD a203eeab: java_method `Administration.forceSave()` is 0-hit in the ledger and every distinctive decl/body line is 0-hit in ledger exact_exprs; the shared getCreateInfo call line also appears in N2616 (different method) and the class line is decl-share, so the decl+body pair is clean. No twin-register needed.",
+        "Boundary (recorded 2026-12-11): Administration Tier-C (5 methods) transferred to the Windows line per docs/superpowers/handoffs/2026-12-08-c08-net-tier-c-transfer.md; cross-check of draft C8-33 section 6.3 + draft C8-30 section A.3 shows the transferred 5 are the ban/unban IP/ID family + forceSave (or the ban family incl. banPlayer) -- these 6 save-flag mutators are outside that set and stay on the VM line. banPlayer/banIP/unbanIP/banID/unbanID/forceSave are NOT ported here.",
+        "Frame (C8-33 SLOT-B8): state Dictionary mutated in place; save() only sets modified = true, the settings write lives in forceSave (Windows line, not ported).",
+        "The other five methods of the N3023 bundle are separate GD functions in the same slice, each with its own register script -- this script ports ONLY Administration.forceSave().",
+        "CANONICAL-ONLY bundle (no java_source under /type/): no mirror contract is created in the type JSONs for N3023."
+      ]
     }
   },
   "version": 1

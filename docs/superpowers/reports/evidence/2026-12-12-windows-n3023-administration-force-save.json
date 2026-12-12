@@ -1,0 +1,20 @@
+{
+  "slice": "N3023",
+  "method": "Administration.forceSave()",
+  "tested_source": "0c51d07d42adf15f92e486900c245700cbf08671",
+  "engine": "4.6.2.stable.official.71f334935",
+  "tests": 3,
+  "subtests": 7,
+  "passed": true,
+  "matches": true,
+  "runtime_errors": [],
+  "port_7777": "free before run and released after",
+  "proof_flags": [
+    "guard_requires_modified_and_loaded",
+    "persisted_resets_modified",
+    "unloaded_preserves_modified",
+    "state_identity",
+    "registry_valid",
+    "one_headquarter_per_ssot"
+  ]
+}
