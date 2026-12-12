@@ -19,4 +19,3 @@ Validation on source `75999dbd29f74d5ae654ae4cb10e25f16f138bd8`:
 
 Remaining Administration Tier C methods are `banPlayerID`, `unbanPlayerIP`,
 and `unbanPlayerID`. `banPlayer(String)` remains a wrapper, not a sixth slice.
-
