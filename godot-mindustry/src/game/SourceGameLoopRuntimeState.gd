@@ -220,6 +220,21 @@ static func source_game_loop_state_accessors_state(state_name: String, astate_na
 	result["state"] = state_name
 	return result
 
+# Logic.researched(Content) (Logic.java:443-452, N2730):
+# Frame: unlockedNowHost bool precomputed (twin
+# body not ported), researched set as name list,
+# event-fire flag descriptor.
+static func source_logic_researched_state(content: Variant, unlocked_now_host: bool, researched: Array) -> Dictionary:
+	var result: Array = researched.duplicate()
+	if content == null or not bool(content.get("is_unlockable", false)):
+		return {"researched": result, "added": false, "unlock_event_fired": false, "event_content": null}
+	var content_name := str(content.get("name", ""))
+	var added := not result.has(content_name)
+	if added:
+		result.append(content_name)
+	var fired := not unlocked_now_host
+	return {"researched": result, "added": added, "unlock_event_fired": fired, "event_content": content_name if fired else null}
+
 static func ready(game: Object) -> void:
 	# Vars.headless (Vars.java:208-209) via DisplayServer
 	# (decision 2026-11-17 ~12:56, Option 1): a headless display

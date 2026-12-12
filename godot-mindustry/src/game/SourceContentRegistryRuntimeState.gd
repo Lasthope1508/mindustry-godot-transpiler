@@ -3725,6 +3725,30 @@ static func source_map_locales_get_formatted_state(base_text: String, args: Arra
 static func source_map_locales_current_locale_state(locale_setting: String, default_language: String) -> Dictionary:
 	return {"locale": default_language if locale_setting == "default" else locale_setting}
 
+# ContentLoader.logContent() (ContentLoader.java:84-101,
+# N2730): Frame: content descriptors plus type
+# names precomputed; id-check throw and log
+# lines as descriptors. Before getLastAdded (161).
+static func source_content_loader_log_content_state(content_map: Array, type_names: Array) -> Dictionary:
+	for arr in content_map:
+		for i in range(arr.size()):
+			var entry: Dictionary = arr[i]
+			if int(entry.get("id", -1)) != i:
+				return {"throws": true, "error": "Out-of-order IDs for content '" + str(entry.get("name", "")) + "' (expected " + str(i) + " but got " + str(entry.get("id")) + ")", "lines": [], "total": 0}
+	var lines: Array = ["--- CONTENT INFO ---"]
+	for k in range(content_map.size()):
+		if k >= type_names.size():
+			return {"throws": true, "error": "IndexOutOfBounds", "lines": lines, "total": 0}
+		lines.append("[" + str(type_names[k]) + "]: loaded " + str(content_map[k].size()))
+	var total := 0
+	for k in range(type_names.size()):
+		if k >= content_map.size():
+			return {"throws": true, "error": "IndexOutOfBounds", "lines": lines, "total": total}
+		total += content_map[k].size()
+	lines.append("Total content loaded: " + str(total))
+	lines.append("-------------------")
+	return {"throws": false, "error": null, "lines": lines, "total": total}
+
 # ContentLoader.getLastAdded() (N2607, ContentLoader.java:161-163):
 #     public @Nullable Content getLastAdded(){
 #         return lastAdded;

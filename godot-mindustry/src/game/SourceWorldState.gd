@@ -385,6 +385,38 @@ static func source_world_unconv_state(coord: float, tilesize: float) -> Dictiona
 static func source_world_pack_array_state(x: int, y: int, tiles_width: int) -> Dictionary:
 	return {"index": x + y * tiles_width}
 
+# World.clearBuildings() (World.java:182-188, N2730):
+# Frame: tile descriptors, removed-buildings
+# list result; input not mutated. After
+# packArray (178), before resize (194).
+static func source_world_clear_buildings_state(tiles: Array) -> Dictionary:
+	var removed: Array = []
+	var result_tiles: Array = []
+	for tile in tiles:
+		if tile == null:
+			result_tiles.append(null)
+			continue
+		var copy: Dictionary = tile.duplicate()
+		if copy.get("build") != null:
+			removed.append(copy.get("build"))
+			copy["build"] = null
+		result_tiles.append(copy)
+	return {"tiles": result_tiles, "removed_builds": removed, "removed_count": removed.size()}
+
+# World.resize(int, int) (World.java:194-202, N2730):
+# Frame: Tiles descriptor; clearBuildings
+# sibling always first, fresh grid only when
+# dimensions differ. Before getQuadBounds (240).
+static func source_world_resize_state(width: int, height: int, tiles: Dictionary) -> Dictionary:
+	var cleared: Dictionary = source_world_clear_buildings_state(tiles.get("tiles", []))
+	if int(tiles.get("width", 0)) != width or int(tiles.get("height", 0)) != height:
+		if width < 0 or height < 0:
+			return {"tiles": {"width": tiles.get("width"), "height": tiles.get("height"), "tiles": cleared.get("tiles")}, "resized": false, "removed_builds": cleared.get("removed_builds"), "throws": true}
+		var empty: Array = []
+		empty.resize(width * height)
+		return {"tiles": {"width": width, "height": height, "tiles": empty}, "resized": true, "removed_builds": cleared.get("removed_builds"), "throws": false}
+	return {"tiles": {"width": tiles.get("width"), "height": tiles.get("height"), "tiles": cleared.get("tiles")}, "resized": false, "removed_builds": cleared.get("removed_builds"), "throws": false}
+
 # World.getQuadBounds(Rect) (N2627, World.java:240-242):
 #     public Rect getQuadBounds(Rect in){
 #         return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);

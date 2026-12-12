@@ -50,3 +50,34 @@ static func source_game_headless_state(game: Object) -> Dictionary:
 # other function in this file.
 static func source_control_is_high_score_state(hiscore: bool) -> Dictionary:
 	return {"is_high_score": hiscore}
+
+# Control.pause() (Control.java:614-620, N2730):
+# Frame: settings/net/state flags precomputed;
+# state.set returned as descriptor, event bus
+# not ported. After isHighScore (589), before
+# resume (623).
+static func source_control_pause_state(background_pause: bool, net_active: bool, pause_disabled: bool, state_name: String, was_paused: bool, background_paused: bool) -> Dictionary:
+	var result_background := background_paused
+	var result_was := was_paused
+	var result_state := state_name
+	var state_set: Variant = null
+	if background_pause and not net_active and not pause_disabled:
+		result_background = true
+		result_was = state_name == "paused"
+		if state_name == "playing":
+			result_state = "paused"
+			state_set = "paused"
+	return {"background_paused": result_background, "was_paused": result_was, "state_name": result_state, "state_set": state_set}
+
+# Control.resume() (Control.java:623-629, N2730):
+# Frame: flags precomputed; backgroundPaused
+# cleared unconditionally after the guard.
+static func source_control_resume_state(state_name: String, was_paused: bool, background_pause: bool, net_active: bool, pause_disabled: bool, background_paused: bool) -> Dictionary:
+	var result_state := state_name
+	var state_set: Variant = null
+	var result_background := background_paused
+	if state_name == "paused" and not was_paused and background_pause and not net_active and not pause_disabled:
+		result_state = "playing"
+		state_set = "playing"
+	result_background = false
+	return {"state_name": result_state, "state_set": state_set, "background_paused": result_background}

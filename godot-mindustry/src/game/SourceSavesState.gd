@@ -65,6 +65,16 @@ static func source_saves_get_sector_file_state(save_dir: String, planet_name: St
 	return {"sector_file": save_dir + "/sector-" + planet_name + "-" + str(sector_id) + "." + extension}
 
 
+# Saves.getNextSlotFile() (Saves.java:284-291, N2730):
+# Frame: exists-list precomputed, Fi.child by
+# concatenation. Between getSectorFile and
+# getSaveSlots (293).
+static func source_saves_get_next_slot_file_state(save_dir: String, extension: String, existing_files: Array) -> Dictionary:
+	var i := 0
+	while existing_files.has(save_dir + "/" + str(i) + "." + extension):
+		i += 1
+	return {"file": save_dir + "/" + str(i) + "." + extension, "index": i}
+
 # Saves.getSaveSlots() (Saves.java.java:293-295):
 #     public Seq<SaveSlot> getSaveSlots(){
 #         return saves;

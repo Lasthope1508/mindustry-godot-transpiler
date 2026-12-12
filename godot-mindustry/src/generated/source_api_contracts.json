@@ -122640,6 +122640,422 @@
       ],
       "runtime_proof": "/root/C08BlankPlanetGeneratorAddWeatherProof",
       "rule": "Source-backed BlankPlanetGenerator.addWeather(Sector, Rules) state from BlankPlanetGenerator.java."
+    },
+    "SourceGameHeadlessState.source_control_pause_state": {
+      "status": "active",
+      "source_slice": "N2730",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.pause()",
+      "params": [
+        {
+          "name": "background_pause",
+          "type": "bool",
+          "schema": "source_control_pause_input.background_pause"
+        },
+        {
+          "name": "net_active",
+          "type": "bool",
+          "schema": "source_control_pause_input.net_active"
+        },
+        {
+          "name": "pause_disabled",
+          "type": "bool",
+          "schema": "source_control_pause_input.pause_disabled"
+        },
+        {
+          "name": "state_name",
+          "type": "String",
+          "schema": "source_control_pause_input.state_name"
+        },
+        {
+          "name": "was_paused",
+          "type": "bool",
+          "schema": "source_control_pause_input.was_paused"
+        },
+        {
+          "name": "background_paused",
+          "type": "bool",
+          "schema": "source_control_pause_input.background_paused"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "background_paused",
+        "was_paused",
+        "state_name",
+        "state_set"
+      ],
+      "tests": [
+        "test_c08_control_pause_registration",
+        "test_all_c08_control_pause_input_evidence_is_exact",
+        "test_control_pause_state",
+        "test_reference_graph_and_actual_c08_control_pause"
+      ],
+      "runtime_proof": "/root/C08ControlPauseProof",
+      "rule": "Source-backed Control.pause() state from Control.java."
+    },
+    "SourceGameHeadlessState.source_control_resume_state": {
+      "status": "active",
+      "source_slice": "N2730",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.resume()",
+      "params": [
+        {
+          "name": "state_name",
+          "type": "String",
+          "schema": "source_control_resume_input.state_name"
+        },
+        {
+          "name": "was_paused",
+          "type": "bool",
+          "schema": "source_control_resume_input.was_paused"
+        },
+        {
+          "name": "background_pause",
+          "type": "bool",
+          "schema": "source_control_resume_input.background_pause"
+        },
+        {
+          "name": "net_active",
+          "type": "bool",
+          "schema": "source_control_resume_input.net_active"
+        },
+        {
+          "name": "pause_disabled",
+          "type": "bool",
+          "schema": "source_control_resume_input.pause_disabled"
+        },
+        {
+          "name": "background_paused",
+          "type": "bool",
+          "schema": "source_control_resume_input.background_paused"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state_name",
+        "state_set",
+        "background_paused"
+      ],
+      "tests": [
+        "test_c08_control_resume_registration",
+        "test_all_c08_control_resume_input_evidence_is_exact",
+        "test_control_resume_state",
+        "test_reference_graph_and_actual_c08_control_resume"
+      ],
+      "runtime_proof": "/root/C08ControlResumeProof",
+      "rule": "Source-backed Control.resume() state from Control.java."
+    },
+    "SourceNetState.source_net_client_disconnect_quietly_state": {
+      "status": "active",
+      "source_slice": "N2730",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.disconnectQuietly()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_disconnect_quietly_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "quiet",
+        "connecting",
+        "net_disconnect"
+      ],
+      "tests": [
+        "test_c08_net_client_disconnect_quietly_registration",
+        "test_all_c08_net_client_disconnect_quietly_input_evidence_is_exact",
+        "test_net_client_disconnect_quietly_state",
+        "test_reference_graph_and_actual_c08_net_client_disconnect_quietly"
+      ],
+      "runtime_proof": "/root/C08NetClientDisconnectQuietlyProof",
+      "rule": "Source-backed NetClient.disconnectQuietly() state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_disconnect_no_reset_state": {
+      "status": "active",
+      "source_slice": "N2730",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.disconnectNoReset()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_disconnect_no_reset_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "quiet",
+        "quiet_reset",
+        "net_disconnect"
+      ],
+      "tests": [
+        "test_c08_net_client_disconnect_no_reset_registration",
+        "test_all_c08_net_client_disconnect_no_reset_input_evidence_is_exact",
+        "test_net_client_disconnect_no_reset_state",
+        "test_reference_graph_and_actual_c08_net_client_disconnect_no_reset"
+      ],
+      "runtime_proof": "/root/C08NetClientDisconnectNoResetProof",
+      "rule": "Source-backed NetClient.disconnectNoReset() state from NetClient.java."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_log_content_state": {
+      "status": "active",
+      "source_slice": "N2730",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.logContent()",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_log_content_input.content_map"
+        },
+        {
+          "name": "type_names",
+          "type": "Array",
+          "schema": "source_content_loader_log_content_input.type_names"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "throws",
+        "error",
+        "lines",
+        "total"
+      ],
+      "tests": [
+        "test_c08_content_loader_log_content_registration",
+        "test_all_c08_content_loader_log_content_input_evidence_is_exact",
+        "test_content_loader_log_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_log_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLogContentProof",
+      "rule": "Source-backed ContentLoader.logContent() state from ContentLoader.java."
+    },
+    "SourceGameLoopRuntimeState.source_logic_researched_state": {
+      "status": "active",
+      "source_slice": "N2730",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "source_method": "Logic.researched(Content)",
+      "params": [
+        {
+          "name": "content",
+          "type": "Variant",
+          "schema": "source_logic_researched_input.content"
+        },
+        {
+          "name": "unlocked_now_host",
+          "type": "bool",
+          "schema": "source_logic_researched_input.unlocked_now_host"
+        },
+        {
+          "name": "researched",
+          "type": "Array",
+          "schema": "source_logic_researched_input.researched"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "researched",
+        "added",
+        "unlock_event_fired",
+        "event_content"
+      ],
+      "tests": [
+        "test_c08_logic_researched_registration",
+        "test_all_c08_logic_researched_input_evidence_is_exact",
+        "test_logic_researched_state",
+        "test_reference_graph_and_actual_c08_logic_researched"
+      ],
+      "runtime_proof": "/root/C08LogicResearchedProof",
+      "rule": "Source-backed Logic.researched(Content) state from Logic.java."
+    },
+    "SourceWorldState.source_world_clear_buildings_state": {
+      "status": "active",
+      "source_slice": "N2730",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.clearBuildings()",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_world_clear_buildings_input.tiles"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tiles",
+        "removed_builds",
+        "removed_count"
+      ],
+      "tests": [
+        "test_c08_world_clear_buildings_registration",
+        "test_all_c08_world_clear_buildings_input_evidence_is_exact",
+        "test_world_clear_buildings_state",
+        "test_reference_graph_and_actual_c08_world_clear_buildings"
+      ],
+      "runtime_proof": "/root/C08WorldClearBuildingsProof",
+      "rule": "Source-backed World.clearBuildings() state from World.java."
+    },
+    "SourceWorldState.source_world_resize_state": {
+      "status": "active",
+      "source_slice": "N2730",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.resize(int, int)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_resize_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_resize_input.height"
+        },
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_resize_input.tiles"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tiles",
+        "resized",
+        "removed_builds",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_world_resize_registration",
+        "test_all_c08_world_resize_input_evidence_is_exact",
+        "test_world_resize_state",
+        "test_reference_graph_and_actual_c08_world_resize"
+      ],
+      "runtime_proof": "/root/C08WorldResizeProof",
+      "rule": "Source-backed World.resize(int, int) state from World.java."
+    },
+    "SourceSavesState.source_saves_get_next_slot_file_state": {
+      "status": "active",
+      "source_slice": "N2730",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.getNextSlotFile()",
+      "params": [
+        {
+          "name": "save_dir",
+          "type": "String",
+          "schema": "source_saves_get_next_slot_file_input.save_dir"
+        },
+        {
+          "name": "extension",
+          "type": "String",
+          "schema": "source_saves_get_next_slot_file_input.extension"
+        },
+        {
+          "name": "existing_files",
+          "type": "Array",
+          "schema": "source_saves_get_next_slot_file_input.existing_files"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "index"
+      ],
+      "tests": [
+        "test_c08_saves_get_next_slot_file_registration",
+        "test_all_c08_saves_get_next_slot_file_input_evidence_is_exact",
+        "test_saves_get_next_slot_file_state",
+        "test_reference_graph_and_actual_c08_saves_get_next_slot_file"
+      ],
+      "runtime_proof": "/root/C08SavesGetNextSlotFileProof",
+      "rule": "Source-backed Saves.getNextSlotFile() state from Saves.java."
+    },
+    "SourceMapState.source_map_add_steam_id_state": {
+      "status": "active",
+      "source_slice": "N2730",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.addSteamID(String)",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_add_steam_id_input.tags"
+        },
+        {
+          "name": "editor_tags",
+          "type": "Dictionary",
+          "schema": "source_map_add_steam_id_input.editor_tags"
+        },
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_map_add_steam_id_input.id"
+        },
+        {
+          "name": "editor_save_throws",
+          "type": "bool",
+          "schema": "source_map_add_steam_id_input.editor_save_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tags",
+        "editor_tags",
+        "editor_saved",
+        "log_error",
+        "map_publish_event_fired"
+      ],
+      "tests": [
+        "test_c08_map_add_steam_id_registration",
+        "test_all_c08_map_add_steam_id_input_evidence_is_exact",
+        "test_map_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapAddSteamIdProof",
+      "rule": "Source-backed Map.addSteamID(String) state from Map.java."
+    },
+    "SourceMapState.source_map_remove_steam_id_state": {
+      "status": "active",
+      "source_slice": "N2730",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.removeSteamID()",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_remove_steam_id_input.tags"
+        },
+        {
+          "name": "editor_tags",
+          "type": "Dictionary",
+          "schema": "source_map_remove_steam_id_input.editor_tags"
+        },
+        {
+          "name": "editor_save_throws",
+          "type": "bool",
+          "schema": "source_map_remove_steam_id_input.editor_save_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tags",
+        "editor_tags",
+        "editor_saved",
+        "log_error",
+        "map_publish_event_fired"
+      ],
+      "tests": [
+        "test_c08_map_remove_steam_id_registration",
+        "test_all_c08_map_remove_steam_id_input_evidence_is_exact",
+        "test_map_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapRemoveSteamIdProof",
+      "rule": "Source-backed Map.removeSteamID() state from Map.java."
     }
   },
   "policy": {

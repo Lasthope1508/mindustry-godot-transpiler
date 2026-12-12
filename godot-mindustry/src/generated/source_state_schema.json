@@ -324340,6 +324340,954 @@
       },
       "runtime_proof": "/root/C08BlankPlanetGeneratorAddWeatherProof",
       "rule": "Source-backed BlankPlanetGenerator.addWeather(Sector, Rules) state from BlankPlanetGenerator.java."
+    },
+    "source_control_pause_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_pause_state",
+      "source_slice": "N2730",
+      "keys": {
+        "background_pause": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+          "rule": "Settings backgroundpause flag precomputed (default true in Java).",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_pause_state"
+          ]
+        },
+        "net_active": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+          "rule": "Net active flag precomputed; active net blocks the pause.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_pause_state"
+          ]
+        },
+        "pause_disabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+          "rule": "Rules pauseDisabled flag precomputed.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_pause_state"
+          ]
+        },
+        "state_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            wasPaused = state.is(State.paused);",
+          "rule": "GameState name descriptor: paused, playing or menu.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_pause_state"
+          ]
+        },
+        "was_paused": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            wasPaused = state.is(State.paused);",
+          "rule": "Prior wasPaused field; overwritten only inside the guard.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_pause_state"
+          ]
+        },
+        "background_paused": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            backgroundPaused = true;",
+          "rule": "Prior backgroundPaused field; set true only inside the guard.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_pause_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPauseProof",
+      "rule": "Source-backed Control.pause() state from Control.java."
+    },
+    "source_control_pause_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_pause_state",
+      "source_slice": "N2730",
+      "keys": {
+        "background_paused": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            backgroundPaused = true;",
+          "rule": "BackgroundPaused after the call.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_pause_state"
+          ]
+        },
+        "was_paused": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            wasPaused = state.is(State.paused);",
+          "rule": "WasPaused after the call; snapshot of paused state inside the guard.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_pause_state"
+          ]
+        },
+        "state_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(state.is(State.playing)) state.set(State.paused);",
+          "rule": "State name after the call; playing becomes paused inside the guard.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_pause_state"
+          ]
+        },
+        "state_set": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(state.is(State.playing)) state.set(State.paused);",
+          "rule": "State.set descriptor: paused when fired, else null; event bus not ported.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_pause_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPauseProof",
+      "rule": "Source-backed Control.pause() state from Control.java."
+    },
+    "source_control_resume_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_resume_state",
+      "source_slice": "N2730",
+      "keys": {
+        "state_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(state.is(State.paused) && !wasPaused && settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+          "rule": "GameState name descriptor: paused, playing or menu.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_resume_state"
+          ]
+        },
+        "was_paused": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(state.is(State.paused) && !wasPaused && settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+          "rule": "WasPaused snapshot; true blocks the resume.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_resume_state"
+          ]
+        },
+        "background_pause": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(state.is(State.paused) && !wasPaused && settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+          "rule": "Settings backgroundpause flag precomputed.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_resume_state"
+          ]
+        },
+        "net_active": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(state.is(State.paused) && !wasPaused && settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+          "rule": "Net active flag precomputed.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_resume_state"
+          ]
+        },
+        "pause_disabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(state.is(State.paused) && !wasPaused && settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+          "rule": "Rules pauseDisabled flag precomputed.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_resume_state"
+          ]
+        },
+        "background_paused": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        backgroundPaused = false;",
+          "rule": "Prior backgroundPaused field; always cleared.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_resume_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlResumeProof",
+      "rule": "Source-backed Control.resume() state from Control.java."
+    },
+    "source_control_resume_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_resume_state",
+      "source_slice": "N2730",
+      "keys": {
+        "state_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            state.set(State.playing);",
+          "rule": "State name after the call; paused becomes playing inside the guard.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_resume_state"
+          ]
+        },
+        "state_set": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            state.set(State.playing);",
+          "rule": "State.set descriptor: playing when fired, else null.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_resume_state"
+          ]
+        },
+        "background_paused": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        backgroundPaused = false;",
+          "rule": "Always false after the call, guard or not.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_resume_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlResumeProof",
+      "rule": "Source-backed Control.resume() state from Control.java."
+    },
+    "source_net_client_disconnect_quietly_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_disconnect_quietly_state",
+      "source_slice": "N2730",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        connecting = false;",
+          "rule": "NetClient state descriptor mutated in place, sibling N2700 pattern.",
+          "used_by": [
+            "SourceNetState.source_net_client_disconnect_quietly_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientDisconnectQuietlyProof",
+      "rule": "Source-backed NetClient.disconnectQuietly() state from NetClient.java."
+    },
+    "source_net_client_disconnect_quietly_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_disconnect_quietly_state",
+      "source_slice": "N2730",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        connecting = false;",
+          "rule": "State after quiet set and connecting cleared.",
+          "used_by": [
+            "SourceNetState.source_net_client_disconnect_quietly_state"
+          ]
+        },
+        "quiet": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public void disconnectQuietly(){",
+          "rule": "Quiet flag after the call, always true.",
+          "used_by": [
+            "SourceNetState.source_net_client_disconnect_quietly_state"
+          ]
+        },
+        "connecting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        connecting = false;",
+          "rule": "Connecting flag after the call, always false.",
+          "used_by": [
+            "SourceNetState.source_net_client_disconnect_quietly_state"
+          ]
+        },
+        "net_disconnect": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        net.disconnect();",
+          "rule": "Net.disconnect descriptor flag; live net not ported.",
+          "used_by": [
+            "SourceNetState.source_net_client_disconnect_quietly_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientDisconnectQuietlyProof",
+      "rule": "Source-backed NetClient.disconnectQuietly() state from NetClient.java."
+    },
+    "source_net_client_disconnect_no_reset_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_disconnect_no_reset_state",
+      "source_slice": "N2730",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        quiet = quietReset = true;",
+          "rule": "NetClient state descriptor mutated in place, sibling N2700 pattern.",
+          "used_by": [
+            "SourceNetState.source_net_client_disconnect_no_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientDisconnectNoResetProof",
+      "rule": "Source-backed NetClient.disconnectNoReset() state from NetClient.java."
+    },
+    "source_net_client_disconnect_no_reset_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_disconnect_no_reset_state",
+      "source_slice": "N2730",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        quiet = quietReset = true;",
+          "rule": "State after quiet and quietReset set.",
+          "used_by": [
+            "SourceNetState.source_net_client_disconnect_no_reset_state"
+          ]
+        },
+        "quiet": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        quiet = quietReset = true;",
+          "rule": "Quiet flag after the call, always true.",
+          "used_by": [
+            "SourceNetState.source_net_client_disconnect_no_reset_state"
+          ]
+        },
+        "quiet_reset": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        quiet = quietReset = true;",
+          "rule": "QuietReset flag after the call, always true.",
+          "used_by": [
+            "SourceNetState.source_net_client_disconnect_no_reset_state"
+          ]
+        },
+        "net_disconnect": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        net.disconnect();",
+          "rule": "Net.disconnect descriptor flag; live net not ported.",
+          "used_by": [
+            "SourceNetState.source_net_client_disconnect_no_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientDisconnectNoResetProof",
+      "rule": "Source-backed NetClient.disconnectNoReset() state from NetClient.java."
+    },
+    "source_content_loader_log_content_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_log_content_state",
+      "source_slice": "N2730",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        for(Seq<Content> arr : contentMap){",
+          "rule": "Per-type content descriptor lists {id, name} precomputed; live Content graph not ported.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_log_content_state"
+          ]
+        },
+        "type_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "            Log.debug(\"[@]: loaded @\", ContentType.all[k].name(), contentMap[k].size);",
+          "rule": "ContentType.all names precomputed in ordinal order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_log_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderLogContentProof",
+      "rule": "Source-backed ContentLoader.logContent() state from ContentLoader.java."
+    },
+    "source_content_loader_log_content_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_log_content_state",
+      "source_slice": "N2730",
+      "keys": {
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "                    throw new IllegalArgumentException(\"Out-of-order IDs for content '\" + arr.get(i) + \"' (expected \" + i + \" but got \" + id + \")\");",
+          "rule": "True when the id check or type indexing throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_log_content_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "                    throw new IllegalArgumentException(\"Out-of-order IDs for content '\" + arr.get(i) + \"' (expected \" + i + \" but got \" + id + \")\");",
+          "rule": "Throw message descriptor, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_log_content_state"
+          ]
+        },
+        "lines": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        Log.debug(\"--- CONTENT INFO ---\");",
+          "rule": "Debug log lines descriptor in Java order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_log_content_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        Log.debug(\"Total content loaded: @\", Seq.with(ContentType.all).sum(c -> contentMap[c.ordinal()].size));",
+          "rule": "Total content across all types.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_log_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderLogContentProof",
+      "rule": "Source-backed ContentLoader.logContent() state from ContentLoader.java."
+    },
+    "source_logic_researched_input": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_researched_state",
+      "source_slice": "N2730",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        if(!(content instanceof UnlockableContent u)) return;",
+          "rule": "Content descriptor {is_unlockable, name} or null precomputed.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_researched_state"
+          ]
+        },
+        "unlocked_now_host": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        boolean was = u.unlockedNowHost();",
+          "rule": "UnlockedNowHost result precomputed; twin body via N2124 not ported or quoted.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_researched_state"
+          ]
+        },
+        "researched": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state.rules.researched.add(u);",
+          "rule": "Rules researched set as name list; input not mutated.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_researched_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicResearchedProof",
+      "rule": "Source-backed Logic.researched(Content) state from Logic.java."
+    },
+    "source_logic_researched_result": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_researched_state",
+      "source_slice": "N2730",
+      "keys": {
+        "researched": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state.rules.researched.add(u);",
+          "rule": "Researched set after the add, duplicates kept once.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_researched_state"
+          ]
+        },
+        "added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state.rules.researched.add(u);",
+          "rule": "True when the content was newly added to the set.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_researched_state"
+          ]
+        },
+        "unlock_event_fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "            Events.fire(new UnlockEvent(u));",
+          "rule": "UnlockEvent descriptor flag; fired only when not previously unlocked.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_researched_state"
+          ]
+        },
+        "event_content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "            Events.fire(new UnlockEvent(u));",
+          "rule": "Event content name when fired, else null.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_researched_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicResearchedProof",
+      "rule": "Source-backed Logic.researched(Content) state from Logic.java."
+    },
+    "source_world_clear_buildings_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_clear_buildings_state",
+      "source_slice": "N2730",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "Tile descriptor list, null or {build} precomputed; live Tile graph not ported.",
+          "used_by": [
+            "SourceWorldState.source_world_clear_buildings_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldClearBuildingsProof",
+      "rule": "Source-backed World.clearBuildings() state from World.java."
+    },
+    "source_world_clear_buildings_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_clear_buildings_state",
+      "source_slice": "N2730",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                tile.build.remove();",
+          "rule": "Tile descriptors after building removal, builds cleared.",
+          "used_by": [
+            "SourceWorldState.source_world_clear_buildings_state"
+          ]
+        },
+        "removed_builds": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                tile.build.remove();",
+          "rule": "Removed building descriptors in tile iteration order.",
+          "used_by": [
+            "SourceWorldState.source_world_clear_buildings_state"
+          ]
+        },
+        "removed_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                tile.build.remove();",
+          "rule": "Number of buildings removed.",
+          "used_by": [
+            "SourceWorldState.source_world_clear_buildings_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldClearBuildingsProof",
+      "rule": "Source-backed World.clearBuildings() state from World.java."
+    },
+    "source_world_resize_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_resize_state",
+      "source_slice": "N2730",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Tiles resize(int width, int height){",
+          "rule": "Requested tile width.",
+          "used_by": [
+            "SourceWorldState.source_world_resize_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Tiles resize(int width, int height){",
+          "rule": "Requested tile height.",
+          "used_by": [
+            "SourceWorldState.source_world_resize_state"
+          ]
+        },
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        if(tiles.width != width || tiles.height != height){",
+          "rule": "Tiles descriptor {width, height, tiles} precomputed.",
+          "used_by": [
+            "SourceWorldState.source_world_resize_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldResizeProof",
+      "rule": "Source-backed World.resize(int, int) state from World.java."
+    },
+    "source_world_resize_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_resize_state",
+      "source_slice": "N2730",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            tiles = new Tiles(width, height);",
+          "rule": "Resulting Tiles descriptor; fresh empty grid only when dimensions differ.",
+          "used_by": [
+            "SourceWorldState.source_world_resize_state"
+          ]
+        },
+        "resized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        if(tiles.width != width || tiles.height != height){",
+          "rule": "True when a new Tiles was allocated.",
+          "used_by": [
+            "SourceWorldState.source_world_resize_state"
+          ]
+        },
+        "removed_builds": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        clearBuildings();",
+          "rule": "Buildings removed by the clearBuildings sibling call, always first.",
+          "used_by": [
+            "SourceWorldState.source_world_resize_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            tiles = new Tiles(width, height);",
+          "rule": "True when negative dimensions make the Tiles allocation throw.",
+          "used_by": [
+            "SourceWorldState.source_world_resize_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldResizeProof",
+      "rule": "Source-backed World.resize(int, int) state from World.java."
+    },
+    "source_saves_get_next_slot_file_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_get_next_slot_file_state",
+      "source_slice": "N2730",
+      "keys": {
+        "save_dir": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        while((file = saveDirectory.child(i + \".\" + saveExtension)).exists()){",
+          "rule": "Save directory path precomputed; Fi.child modeled by concatenation.",
+          "used_by": [
+            "SourceSavesState.source_saves_get_next_slot_file_state"
+          ]
+        },
+        "extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        while((file = saveDirectory.child(i + \".\" + saveExtension)).exists()){",
+          "rule": "Save extension precomputed, msav in Java.",
+          "used_by": [
+            "SourceSavesState.source_saves_get_next_slot_file_state"
+          ]
+        },
+        "existing_files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        while((file = saveDirectory.child(i + \".\" + saveExtension)).exists()){",
+          "rule": "Existing file paths precomputed; filesystem not touched.",
+          "used_by": [
+            "SourceSavesState.source_saves_get_next_slot_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesGetNextSlotFileProof",
+      "rule": "Source-backed Saves.getNextSlotFile() state from Saves.java."
+    },
+    "source_saves_get_next_slot_file_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_get_next_slot_file_state",
+      "source_slice": "N2730",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "    public Fi getNextSlotFile(){",
+          "rule": "First free numbered slot file path.",
+          "used_by": [
+            "SourceSavesState.source_saves_get_next_slot_file_state"
+          ]
+        },
+        "index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            i ++;",
+          "rule": "Slot index of the first free file.",
+          "used_by": [
+            "SourceSavesState.source_saves_get_next_slot_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesGetNextSlotFileProof",
+      "rule": "Source-backed Saves.getNextSlotFile() state from Saves.java."
+    },
+    "source_map_add_steam_id_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_add_steam_id_state",
+      "source_slice": "N2730",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        tags.put(\"steamid\", id);",
+          "rule": "Map tags descriptor; input not mutated.",
+          "used_by": [
+            "SourceMapState.source_map_add_steam_id_state"
+          ]
+        },
+        "editor_tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        editor.tags.put(\"steamid\", id);",
+          "rule": "Editor tags descriptor; input not mutated.",
+          "used_by": [
+            "SourceMapState.source_map_add_steam_id_state"
+          ]
+        },
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "    public void addSteamID(String id){",
+          "rule": "Steam id to store under the steamid key.",
+          "used_by": [
+            "SourceMapState.source_map_add_steam_id_state"
+          ]
+        },
+        "editor_save_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            ui.editor.save();",
+          "rule": "Editor save failure precomputed; caught and logged in Java.",
+          "used_by": [
+            "SourceMapState.source_map_add_steam_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapAddSteamIdProof",
+      "rule": "Source-backed Map.addSteamID(String) state from Map.java."
+    },
+    "source_map_add_steam_id_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_add_steam_id_state",
+      "source_slice": "N2730",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        tags.put(\"steamid\", id);",
+          "rule": "Map tags after the put.",
+          "used_by": [
+            "SourceMapState.source_map_add_steam_id_state"
+          ]
+        },
+        "editor_tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        editor.tags.put(\"steamid\", id);",
+          "rule": "Editor tags after the put.",
+          "used_by": [
+            "SourceMapState.source_map_add_steam_id_state"
+          ]
+        },
+        "editor_saved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            ui.editor.save();",
+          "rule": "True when the editor save did not throw.",
+          "used_by": [
+            "SourceMapState.source_map_add_steam_id_state"
+          ]
+        },
+        "log_error": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            Log.err(e);",
+          "rule": "True when the caught save exception was logged.",
+          "used_by": [
+            "SourceMapState.source_map_add_steam_id_state"
+          ]
+        },
+        "map_publish_event_fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        Events.fire(new MapPublishEvent());",
+          "rule": "MapPublishEvent descriptor flag; always fired after the try/catch.",
+          "used_by": [
+            "SourceMapState.source_map_add_steam_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapAddSteamIdProof",
+      "rule": "Source-backed Map.addSteamID(String) state from Map.java."
+    },
+    "source_map_remove_steam_id_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_remove_steam_id_state",
+      "source_slice": "N2730",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        tags.remove(\"steamid\");",
+          "rule": "Map tags descriptor; input not mutated.",
+          "used_by": [
+            "SourceMapState.source_map_remove_steam_id_state"
+          ]
+        },
+        "editor_tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        editor.tags.remove(\"steamid\");",
+          "rule": "Editor tags descriptor; input not mutated.",
+          "used_by": [
+            "SourceMapState.source_map_remove_steam_id_state"
+          ]
+        },
+        "editor_save_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            ui.editor.save();",
+          "rule": "Editor save failure precomputed; caught and logged in Java.",
+          "used_by": [
+            "SourceMapState.source_map_remove_steam_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapRemoveSteamIdProof",
+      "rule": "Source-backed Map.removeSteamID() state from Map.java."
+    },
+    "source_map_remove_steam_id_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_remove_steam_id_state",
+      "source_slice": "N2730",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        tags.remove(\"steamid\");",
+          "rule": "Map tags after the remove.",
+          "used_by": [
+            "SourceMapState.source_map_remove_steam_id_state"
+          ]
+        },
+        "editor_tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        editor.tags.remove(\"steamid\");",
+          "rule": "Editor tags after the remove.",
+          "used_by": [
+            "SourceMapState.source_map_remove_steam_id_state"
+          ]
+        },
+        "editor_saved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            ui.editor.save();",
+          "rule": "True when the editor save did not throw.",
+          "used_by": [
+            "SourceMapState.source_map_remove_steam_id_state"
+          ]
+        },
+        "log_error": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            Log.err(e);",
+          "rule": "True when the caught save exception was logged.",
+          "used_by": [
+            "SourceMapState.source_map_remove_steam_id_state"
+          ]
+        },
+        "map_publish_event_fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "    public void removeSteamID(){",
+          "rule": "Always false; removeSteamID fires no MapPublishEvent unlike addSteamID.",
+          "used_by": [
+            "SourceMapState.source_map_remove_steam_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapRemoveSteamIdProof",
+      "rule": "Source-backed Map.removeSteamID() state from Map.java."
     }
   },
   "version": 1

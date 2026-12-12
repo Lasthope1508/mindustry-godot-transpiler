@@ -258858,6 +258858,1206 @@
         "test_reference_graph_and_actual_c08_blank_planet_generator_add_weather"
       ],
       "runtime_proof": "/root/C08BlankPlanetGeneratorAddWeatherProof"
+    },
+    "source_control_pause_input.background_pause": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_pause_state",
+      "godot_symbol": "source_control_pause_input.background_pause",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.pause()",
+      "java_expr": "        if(settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+      "rule": "Settings backgroundpause flag precomputed (default true in Java).",
+      "tests": [
+        "test_c08_control_pause_registration",
+        "test_all_c08_control_pause_input_evidence_is_exact",
+        "test_control_pause_state",
+        "test_reference_graph_and_actual_c08_control_pause"
+      ],
+      "runtime_proof": "/root/C08ControlPauseProof"
+    },
+    "source_control_pause_input.net_active": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_pause_state",
+      "godot_symbol": "source_control_pause_input.net_active",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.pause()",
+      "java_expr": "        if(settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+      "rule": "Net active flag precomputed; active net blocks the pause.",
+      "tests": [
+        "test_c08_control_pause_registration",
+        "test_all_c08_control_pause_input_evidence_is_exact",
+        "test_control_pause_state",
+        "test_reference_graph_and_actual_c08_control_pause"
+      ],
+      "runtime_proof": "/root/C08ControlPauseProof"
+    },
+    "source_control_pause_input.pause_disabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_pause_state",
+      "godot_symbol": "source_control_pause_input.pause_disabled",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.pause()",
+      "java_expr": "        if(settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+      "rule": "Rules pauseDisabled flag precomputed.",
+      "tests": [
+        "test_c08_control_pause_registration",
+        "test_all_c08_control_pause_input_evidence_is_exact",
+        "test_control_pause_state",
+        "test_reference_graph_and_actual_c08_control_pause"
+      ],
+      "runtime_proof": "/root/C08ControlPauseProof"
+    },
+    "source_control_pause_input.state_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_pause_state",
+      "godot_symbol": "source_control_pause_input.state_name",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.pause()",
+      "java_expr": "            wasPaused = state.is(State.paused);",
+      "rule": "GameState name descriptor: paused, playing or menu.",
+      "tests": [
+        "test_c08_control_pause_registration",
+        "test_all_c08_control_pause_input_evidence_is_exact",
+        "test_control_pause_state",
+        "test_reference_graph_and_actual_c08_control_pause"
+      ],
+      "runtime_proof": "/root/C08ControlPauseProof"
+    },
+    "source_control_pause_input.was_paused": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_pause_state",
+      "godot_symbol": "source_control_pause_input.was_paused",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.pause()",
+      "java_expr": "            wasPaused = state.is(State.paused);",
+      "rule": "Prior wasPaused field; overwritten only inside the guard.",
+      "tests": [
+        "test_c08_control_pause_registration",
+        "test_all_c08_control_pause_input_evidence_is_exact",
+        "test_control_pause_state",
+        "test_reference_graph_and_actual_c08_control_pause"
+      ],
+      "runtime_proof": "/root/C08ControlPauseProof"
+    },
+    "source_control_pause_input.background_paused": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_pause_state",
+      "godot_symbol": "source_control_pause_input.background_paused",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.pause()",
+      "java_expr": "            backgroundPaused = true;",
+      "rule": "Prior backgroundPaused field; set true only inside the guard.",
+      "tests": [
+        "test_c08_control_pause_registration",
+        "test_all_c08_control_pause_input_evidence_is_exact",
+        "test_control_pause_state",
+        "test_reference_graph_and_actual_c08_control_pause"
+      ],
+      "runtime_proof": "/root/C08ControlPauseProof"
+    },
+    "source_control_pause_result.background_paused": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_pause_state",
+      "godot_symbol": "source_control_pause_result.background_paused",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.pause()",
+      "java_expr": "            backgroundPaused = true;",
+      "rule": "BackgroundPaused after the call.",
+      "tests": [
+        "test_c08_control_pause_registration",
+        "test_all_c08_control_pause_input_evidence_is_exact",
+        "test_control_pause_state",
+        "test_reference_graph_and_actual_c08_control_pause"
+      ],
+      "runtime_proof": "/root/C08ControlPauseProof"
+    },
+    "source_control_pause_result.was_paused": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_pause_state",
+      "godot_symbol": "source_control_pause_result.was_paused",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.pause()",
+      "java_expr": "            wasPaused = state.is(State.paused);",
+      "rule": "WasPaused after the call; snapshot of paused state inside the guard.",
+      "tests": [
+        "test_c08_control_pause_registration",
+        "test_all_c08_control_pause_input_evidence_is_exact",
+        "test_control_pause_state",
+        "test_reference_graph_and_actual_c08_control_pause"
+      ],
+      "runtime_proof": "/root/C08ControlPauseProof"
+    },
+    "source_control_pause_result.state_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_pause_state",
+      "godot_symbol": "source_control_pause_result.state_name",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.pause()",
+      "java_expr": "            if(state.is(State.playing)) state.set(State.paused);",
+      "rule": "State name after the call; playing becomes paused inside the guard.",
+      "tests": [
+        "test_c08_control_pause_registration",
+        "test_all_c08_control_pause_input_evidence_is_exact",
+        "test_control_pause_state",
+        "test_reference_graph_and_actual_c08_control_pause"
+      ],
+      "runtime_proof": "/root/C08ControlPauseProof"
+    },
+    "source_control_pause_result.state_set": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_pause_state",
+      "godot_symbol": "source_control_pause_result.state_set",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.pause()",
+      "java_expr": "            if(state.is(State.playing)) state.set(State.paused);",
+      "rule": "State.set descriptor: paused when fired, else null; event bus not ported.",
+      "tests": [
+        "test_c08_control_pause_registration",
+        "test_all_c08_control_pause_input_evidence_is_exact",
+        "test_control_pause_state",
+        "test_reference_graph_and_actual_c08_control_pause"
+      ],
+      "runtime_proof": "/root/C08ControlPauseProof"
+    },
+    "source_control_resume_input.state_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_resume_state",
+      "godot_symbol": "source_control_resume_input.state_name",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.resume()",
+      "java_expr": "        if(state.is(State.paused) && !wasPaused && settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+      "rule": "GameState name descriptor: paused, playing or menu.",
+      "tests": [
+        "test_c08_control_resume_registration",
+        "test_all_c08_control_resume_input_evidence_is_exact",
+        "test_control_resume_state",
+        "test_reference_graph_and_actual_c08_control_resume"
+      ],
+      "runtime_proof": "/root/C08ControlResumeProof"
+    },
+    "source_control_resume_input.was_paused": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_resume_state",
+      "godot_symbol": "source_control_resume_input.was_paused",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.resume()",
+      "java_expr": "        if(state.is(State.paused) && !wasPaused && settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+      "rule": "WasPaused snapshot; true blocks the resume.",
+      "tests": [
+        "test_c08_control_resume_registration",
+        "test_all_c08_control_resume_input_evidence_is_exact",
+        "test_control_resume_state",
+        "test_reference_graph_and_actual_c08_control_resume"
+      ],
+      "runtime_proof": "/root/C08ControlResumeProof"
+    },
+    "source_control_resume_input.background_pause": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_resume_state",
+      "godot_symbol": "source_control_resume_input.background_pause",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.resume()",
+      "java_expr": "        if(state.is(State.paused) && !wasPaused && settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+      "rule": "Settings backgroundpause flag precomputed.",
+      "tests": [
+        "test_c08_control_resume_registration",
+        "test_all_c08_control_resume_input_evidence_is_exact",
+        "test_control_resume_state",
+        "test_reference_graph_and_actual_c08_control_resume"
+      ],
+      "runtime_proof": "/root/C08ControlResumeProof"
+    },
+    "source_control_resume_input.net_active": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_resume_state",
+      "godot_symbol": "source_control_resume_input.net_active",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.resume()",
+      "java_expr": "        if(state.is(State.paused) && !wasPaused && settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+      "rule": "Net active flag precomputed.",
+      "tests": [
+        "test_c08_control_resume_registration",
+        "test_all_c08_control_resume_input_evidence_is_exact",
+        "test_control_resume_state",
+        "test_reference_graph_and_actual_c08_control_resume"
+      ],
+      "runtime_proof": "/root/C08ControlResumeProof"
+    },
+    "source_control_resume_input.pause_disabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_resume_state",
+      "godot_symbol": "source_control_resume_input.pause_disabled",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.resume()",
+      "java_expr": "        if(state.is(State.paused) && !wasPaused && settings.getBool(\"backgroundpause\", true) && !net.active() && !state.rules.pauseDisabled){",
+      "rule": "Rules pauseDisabled flag precomputed.",
+      "tests": [
+        "test_c08_control_resume_registration",
+        "test_all_c08_control_resume_input_evidence_is_exact",
+        "test_control_resume_state",
+        "test_reference_graph_and_actual_c08_control_resume"
+      ],
+      "runtime_proof": "/root/C08ControlResumeProof"
+    },
+    "source_control_resume_input.background_paused": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_resume_state",
+      "godot_symbol": "source_control_resume_input.background_paused",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.resume()",
+      "java_expr": "        backgroundPaused = false;",
+      "rule": "Prior backgroundPaused field; always cleared.",
+      "tests": [
+        "test_c08_control_resume_registration",
+        "test_all_c08_control_resume_input_evidence_is_exact",
+        "test_control_resume_state",
+        "test_reference_graph_and_actual_c08_control_resume"
+      ],
+      "runtime_proof": "/root/C08ControlResumeProof"
+    },
+    "source_control_resume_result.state_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_resume_state",
+      "godot_symbol": "source_control_resume_result.state_name",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.resume()",
+      "java_expr": "            state.set(State.playing);",
+      "rule": "State name after the call; paused becomes playing inside the guard.",
+      "tests": [
+        "test_c08_control_resume_registration",
+        "test_all_c08_control_resume_input_evidence_is_exact",
+        "test_control_resume_state",
+        "test_reference_graph_and_actual_c08_control_resume"
+      ],
+      "runtime_proof": "/root/C08ControlResumeProof"
+    },
+    "source_control_resume_result.state_set": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_resume_state",
+      "godot_symbol": "source_control_resume_result.state_set",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.resume()",
+      "java_expr": "            state.set(State.playing);",
+      "rule": "State.set descriptor: playing when fired, else null.",
+      "tests": [
+        "test_c08_control_resume_registration",
+        "test_all_c08_control_resume_input_evidence_is_exact",
+        "test_control_resume_state",
+        "test_reference_graph_and_actual_c08_control_resume"
+      ],
+      "runtime_proof": "/root/C08ControlResumeProof"
+    },
+    "source_control_resume_result.background_paused": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_resume_state",
+      "godot_symbol": "source_control_resume_result.background_paused",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.resume()",
+      "java_expr": "        backgroundPaused = false;",
+      "rule": "Always false after the call, guard or not.",
+      "tests": [
+        "test_c08_control_resume_registration",
+        "test_all_c08_control_resume_input_evidence_is_exact",
+        "test_control_resume_state",
+        "test_reference_graph_and_actual_c08_control_resume"
+      ],
+      "runtime_proof": "/root/C08ControlResumeProof"
+    },
+    "source_net_client_disconnect_quietly_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_disconnect_quietly_state",
+      "godot_symbol": "source_net_client_disconnect_quietly_input.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.disconnectQuietly()",
+      "java_expr": "        connecting = false;",
+      "rule": "NetClient state descriptor mutated in place, sibling N2700 pattern.",
+      "tests": [
+        "test_c08_net_client_disconnect_quietly_registration",
+        "test_all_c08_net_client_disconnect_quietly_input_evidence_is_exact",
+        "test_net_client_disconnect_quietly_state",
+        "test_reference_graph_and_actual_c08_net_client_disconnect_quietly"
+      ],
+      "runtime_proof": "/root/C08NetClientDisconnectQuietlyProof"
+    },
+    "source_net_client_disconnect_quietly_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_disconnect_quietly_state",
+      "godot_symbol": "source_net_client_disconnect_quietly_result.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.disconnectQuietly()",
+      "java_expr": "        connecting = false;",
+      "rule": "State after quiet set and connecting cleared.",
+      "tests": [
+        "test_c08_net_client_disconnect_quietly_registration",
+        "test_all_c08_net_client_disconnect_quietly_input_evidence_is_exact",
+        "test_net_client_disconnect_quietly_state",
+        "test_reference_graph_and_actual_c08_net_client_disconnect_quietly"
+      ],
+      "runtime_proof": "/root/C08NetClientDisconnectQuietlyProof"
+    },
+    "source_net_client_disconnect_quietly_result.quiet": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_disconnect_quietly_state",
+      "godot_symbol": "source_net_client_disconnect_quietly_result.quiet",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.disconnectQuietly()",
+      "java_expr": "    public void disconnectQuietly(){",
+      "rule": "Quiet flag after the call, always true.",
+      "tests": [
+        "test_c08_net_client_disconnect_quietly_registration",
+        "test_all_c08_net_client_disconnect_quietly_input_evidence_is_exact",
+        "test_net_client_disconnect_quietly_state",
+        "test_reference_graph_and_actual_c08_net_client_disconnect_quietly"
+      ],
+      "runtime_proof": "/root/C08NetClientDisconnectQuietlyProof"
+    },
+    "source_net_client_disconnect_quietly_result.connecting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_disconnect_quietly_state",
+      "godot_symbol": "source_net_client_disconnect_quietly_result.connecting",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.disconnectQuietly()",
+      "java_expr": "        connecting = false;",
+      "rule": "Connecting flag after the call, always false.",
+      "tests": [
+        "test_c08_net_client_disconnect_quietly_registration",
+        "test_all_c08_net_client_disconnect_quietly_input_evidence_is_exact",
+        "test_net_client_disconnect_quietly_state",
+        "test_reference_graph_and_actual_c08_net_client_disconnect_quietly"
+      ],
+      "runtime_proof": "/root/C08NetClientDisconnectQuietlyProof"
+    },
+    "source_net_client_disconnect_quietly_result.net_disconnect": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_disconnect_quietly_state",
+      "godot_symbol": "source_net_client_disconnect_quietly_result.net_disconnect",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.disconnectQuietly()",
+      "java_expr": "        net.disconnect();",
+      "rule": "Net.disconnect descriptor flag; live net not ported.",
+      "tests": [
+        "test_c08_net_client_disconnect_quietly_registration",
+        "test_all_c08_net_client_disconnect_quietly_input_evidence_is_exact",
+        "test_net_client_disconnect_quietly_state",
+        "test_reference_graph_and_actual_c08_net_client_disconnect_quietly"
+      ],
+      "runtime_proof": "/root/C08NetClientDisconnectQuietlyProof"
+    },
+    "source_net_client_disconnect_no_reset_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_disconnect_no_reset_state",
+      "godot_symbol": "source_net_client_disconnect_no_reset_input.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.disconnectNoReset()",
+      "java_expr": "        quiet = quietReset = true;",
+      "rule": "NetClient state descriptor mutated in place, sibling N2700 pattern.",
+      "tests": [
+        "test_c08_net_client_disconnect_no_reset_registration",
+        "test_all_c08_net_client_disconnect_no_reset_input_evidence_is_exact",
+        "test_net_client_disconnect_no_reset_state",
+        "test_reference_graph_and_actual_c08_net_client_disconnect_no_reset"
+      ],
+      "runtime_proof": "/root/C08NetClientDisconnectNoResetProof"
+    },
+    "source_net_client_disconnect_no_reset_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_disconnect_no_reset_state",
+      "godot_symbol": "source_net_client_disconnect_no_reset_result.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.disconnectNoReset()",
+      "java_expr": "        quiet = quietReset = true;",
+      "rule": "State after quiet and quietReset set.",
+      "tests": [
+        "test_c08_net_client_disconnect_no_reset_registration",
+        "test_all_c08_net_client_disconnect_no_reset_input_evidence_is_exact",
+        "test_net_client_disconnect_no_reset_state",
+        "test_reference_graph_and_actual_c08_net_client_disconnect_no_reset"
+      ],
+      "runtime_proof": "/root/C08NetClientDisconnectNoResetProof"
+    },
+    "source_net_client_disconnect_no_reset_result.quiet": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_disconnect_no_reset_state",
+      "godot_symbol": "source_net_client_disconnect_no_reset_result.quiet",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.disconnectNoReset()",
+      "java_expr": "        quiet = quietReset = true;",
+      "rule": "Quiet flag after the call, always true.",
+      "tests": [
+        "test_c08_net_client_disconnect_no_reset_registration",
+        "test_all_c08_net_client_disconnect_no_reset_input_evidence_is_exact",
+        "test_net_client_disconnect_no_reset_state",
+        "test_reference_graph_and_actual_c08_net_client_disconnect_no_reset"
+      ],
+      "runtime_proof": "/root/C08NetClientDisconnectNoResetProof"
+    },
+    "source_net_client_disconnect_no_reset_result.quiet_reset": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_disconnect_no_reset_state",
+      "godot_symbol": "source_net_client_disconnect_no_reset_result.quiet_reset",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.disconnectNoReset()",
+      "java_expr": "        quiet = quietReset = true;",
+      "rule": "QuietReset flag after the call, always true.",
+      "tests": [
+        "test_c08_net_client_disconnect_no_reset_registration",
+        "test_all_c08_net_client_disconnect_no_reset_input_evidence_is_exact",
+        "test_net_client_disconnect_no_reset_state",
+        "test_reference_graph_and_actual_c08_net_client_disconnect_no_reset"
+      ],
+      "runtime_proof": "/root/C08NetClientDisconnectNoResetProof"
+    },
+    "source_net_client_disconnect_no_reset_result.net_disconnect": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_disconnect_no_reset_state",
+      "godot_symbol": "source_net_client_disconnect_no_reset_result.net_disconnect",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.disconnectNoReset()",
+      "java_expr": "        net.disconnect();",
+      "rule": "Net.disconnect descriptor flag; live net not ported.",
+      "tests": [
+        "test_c08_net_client_disconnect_no_reset_registration",
+        "test_all_c08_net_client_disconnect_no_reset_input_evidence_is_exact",
+        "test_net_client_disconnect_no_reset_state",
+        "test_reference_graph_and_actual_c08_net_client_disconnect_no_reset"
+      ],
+      "runtime_proof": "/root/C08NetClientDisconnectNoResetProof"
+    },
+    "source_content_loader_log_content_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_log_content_state",
+      "godot_symbol": "source_content_loader_log_content_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.logContent()",
+      "java_expr": "        for(Seq<Content> arr : contentMap){",
+      "rule": "Per-type content descriptor lists {id, name} precomputed; live Content graph not ported.",
+      "tests": [
+        "test_c08_content_loader_log_content_registration",
+        "test_all_c08_content_loader_log_content_input_evidence_is_exact",
+        "test_content_loader_log_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_log_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLogContentProof"
+    },
+    "source_content_loader_log_content_input.type_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_log_content_state",
+      "godot_symbol": "source_content_loader_log_content_input.type_names",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.logContent()",
+      "java_expr": "            Log.debug(\"[@]: loaded @\", ContentType.all[k].name(), contentMap[k].size);",
+      "rule": "ContentType.all names precomputed in ordinal order.",
+      "tests": [
+        "test_c08_content_loader_log_content_registration",
+        "test_all_c08_content_loader_log_content_input_evidence_is_exact",
+        "test_content_loader_log_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_log_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLogContentProof"
+    },
+    "source_content_loader_log_content_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_log_content_state",
+      "godot_symbol": "source_content_loader_log_content_result.throws",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.logContent()",
+      "java_expr": "                    throw new IllegalArgumentException(\"Out-of-order IDs for content '\" + arr.get(i) + \"' (expected \" + i + \" but got \" + id + \")\");",
+      "rule": "True when the id check or type indexing throws.",
+      "tests": [
+        "test_c08_content_loader_log_content_registration",
+        "test_all_c08_content_loader_log_content_input_evidence_is_exact",
+        "test_content_loader_log_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_log_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLogContentProof"
+    },
+    "source_content_loader_log_content_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_log_content_state",
+      "godot_symbol": "source_content_loader_log_content_result.error",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.logContent()",
+      "java_expr": "                    throw new IllegalArgumentException(\"Out-of-order IDs for content '\" + arr.get(i) + \"' (expected \" + i + \" but got \" + id + \")\");",
+      "rule": "Throw message descriptor, else null.",
+      "tests": [
+        "test_c08_content_loader_log_content_registration",
+        "test_all_c08_content_loader_log_content_input_evidence_is_exact",
+        "test_content_loader_log_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_log_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLogContentProof"
+    },
+    "source_content_loader_log_content_result.lines": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_log_content_state",
+      "godot_symbol": "source_content_loader_log_content_result.lines",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.logContent()",
+      "java_expr": "        Log.debug(\"--- CONTENT INFO ---\");",
+      "rule": "Debug log lines descriptor in Java order.",
+      "tests": [
+        "test_c08_content_loader_log_content_registration",
+        "test_all_c08_content_loader_log_content_input_evidence_is_exact",
+        "test_content_loader_log_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_log_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLogContentProof"
+    },
+    "source_content_loader_log_content_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_log_content_state",
+      "godot_symbol": "source_content_loader_log_content_result.total",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.logContent()",
+      "java_expr": "        Log.debug(\"Total content loaded: @\", Seq.with(ContentType.all).sum(c -> contentMap[c.ordinal()].size));",
+      "rule": "Total content across all types.",
+      "tests": [
+        "test_c08_content_loader_log_content_registration",
+        "test_all_c08_content_loader_log_content_input_evidence_is_exact",
+        "test_content_loader_log_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_log_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLogContentProof"
+    },
+    "source_logic_researched_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_researched_state",
+      "godot_symbol": "source_logic_researched_input.content",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.researched(Content)",
+      "java_expr": "        if(!(content instanceof UnlockableContent u)) return;",
+      "rule": "Content descriptor {is_unlockable, name} or null precomputed.",
+      "tests": [
+        "test_c08_logic_researched_registration",
+        "test_all_c08_logic_researched_input_evidence_is_exact",
+        "test_logic_researched_state",
+        "test_reference_graph_and_actual_c08_logic_researched"
+      ],
+      "runtime_proof": "/root/C08LogicResearchedProof"
+    },
+    "source_logic_researched_input.unlocked_now_host": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_researched_state",
+      "godot_symbol": "source_logic_researched_input.unlocked_now_host",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.researched(Content)",
+      "java_expr": "        boolean was = u.unlockedNowHost();",
+      "rule": "UnlockedNowHost result precomputed; twin body via N2124 not ported or quoted.",
+      "tests": [
+        "test_c08_logic_researched_registration",
+        "test_all_c08_logic_researched_input_evidence_is_exact",
+        "test_logic_researched_state",
+        "test_reference_graph_and_actual_c08_logic_researched"
+      ],
+      "runtime_proof": "/root/C08LogicResearchedProof"
+    },
+    "source_logic_researched_input.researched": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_researched_state",
+      "godot_symbol": "source_logic_researched_input.researched",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.researched(Content)",
+      "java_expr": "        state.rules.researched.add(u);",
+      "rule": "Rules researched set as name list; input not mutated.",
+      "tests": [
+        "test_c08_logic_researched_registration",
+        "test_all_c08_logic_researched_input_evidence_is_exact",
+        "test_logic_researched_state",
+        "test_reference_graph_and_actual_c08_logic_researched"
+      ],
+      "runtime_proof": "/root/C08LogicResearchedProof"
+    },
+    "source_logic_researched_result.researched": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_researched_state",
+      "godot_symbol": "source_logic_researched_result.researched",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.researched(Content)",
+      "java_expr": "        state.rules.researched.add(u);",
+      "rule": "Researched set after the add, duplicates kept once.",
+      "tests": [
+        "test_c08_logic_researched_registration",
+        "test_all_c08_logic_researched_input_evidence_is_exact",
+        "test_logic_researched_state",
+        "test_reference_graph_and_actual_c08_logic_researched"
+      ],
+      "runtime_proof": "/root/C08LogicResearchedProof"
+    },
+    "source_logic_researched_result.added": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_researched_state",
+      "godot_symbol": "source_logic_researched_result.added",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.researched(Content)",
+      "java_expr": "        state.rules.researched.add(u);",
+      "rule": "True when the content was newly added to the set.",
+      "tests": [
+        "test_c08_logic_researched_registration",
+        "test_all_c08_logic_researched_input_evidence_is_exact",
+        "test_logic_researched_state",
+        "test_reference_graph_and_actual_c08_logic_researched"
+      ],
+      "runtime_proof": "/root/C08LogicResearchedProof"
+    },
+    "source_logic_researched_result.unlock_event_fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_researched_state",
+      "godot_symbol": "source_logic_researched_result.unlock_event_fired",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.researched(Content)",
+      "java_expr": "            Events.fire(new UnlockEvent(u));",
+      "rule": "UnlockEvent descriptor flag; fired only when not previously unlocked.",
+      "tests": [
+        "test_c08_logic_researched_registration",
+        "test_all_c08_logic_researched_input_evidence_is_exact",
+        "test_logic_researched_state",
+        "test_reference_graph_and_actual_c08_logic_researched"
+      ],
+      "runtime_proof": "/root/C08LogicResearchedProof"
+    },
+    "source_logic_researched_result.event_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_researched_state",
+      "godot_symbol": "source_logic_researched_result.event_content",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.researched(Content)",
+      "java_expr": "            Events.fire(new UnlockEvent(u));",
+      "rule": "Event content name when fired, else null.",
+      "tests": [
+        "test_c08_logic_researched_registration",
+        "test_all_c08_logic_researched_input_evidence_is_exact",
+        "test_logic_researched_state",
+        "test_reference_graph_and_actual_c08_logic_researched"
+      ],
+      "runtime_proof": "/root/C08LogicResearchedProof"
+    },
+    "source_world_clear_buildings_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_clear_buildings_state",
+      "godot_symbol": "source_world_clear_buildings_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.clearBuildings()",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "Tile descriptor list, null or {build} precomputed; live Tile graph not ported.",
+      "tests": [
+        "test_c08_world_clear_buildings_registration",
+        "test_all_c08_world_clear_buildings_input_evidence_is_exact",
+        "test_world_clear_buildings_state",
+        "test_reference_graph_and_actual_c08_world_clear_buildings"
+      ],
+      "runtime_proof": "/root/C08WorldClearBuildingsProof"
+    },
+    "source_world_clear_buildings_result.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_clear_buildings_state",
+      "godot_symbol": "source_world_clear_buildings_result.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.clearBuildings()",
+      "java_expr": "                tile.build.remove();",
+      "rule": "Tile descriptors after building removal, builds cleared.",
+      "tests": [
+        "test_c08_world_clear_buildings_registration",
+        "test_all_c08_world_clear_buildings_input_evidence_is_exact",
+        "test_world_clear_buildings_state",
+        "test_reference_graph_and_actual_c08_world_clear_buildings"
+      ],
+      "runtime_proof": "/root/C08WorldClearBuildingsProof"
+    },
+    "source_world_clear_buildings_result.removed_builds": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_clear_buildings_state",
+      "godot_symbol": "source_world_clear_buildings_result.removed_builds",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.clearBuildings()",
+      "java_expr": "                tile.build.remove();",
+      "rule": "Removed building descriptors in tile iteration order.",
+      "tests": [
+        "test_c08_world_clear_buildings_registration",
+        "test_all_c08_world_clear_buildings_input_evidence_is_exact",
+        "test_world_clear_buildings_state",
+        "test_reference_graph_and_actual_c08_world_clear_buildings"
+      ],
+      "runtime_proof": "/root/C08WorldClearBuildingsProof"
+    },
+    "source_world_clear_buildings_result.removed_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_clear_buildings_state",
+      "godot_symbol": "source_world_clear_buildings_result.removed_count",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.clearBuildings()",
+      "java_expr": "                tile.build.remove();",
+      "rule": "Number of buildings removed.",
+      "tests": [
+        "test_c08_world_clear_buildings_registration",
+        "test_all_c08_world_clear_buildings_input_evidence_is_exact",
+        "test_world_clear_buildings_state",
+        "test_reference_graph_and_actual_c08_world_clear_buildings"
+      ],
+      "runtime_proof": "/root/C08WorldClearBuildingsProof"
+    },
+    "source_world_resize_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_resize_state",
+      "godot_symbol": "source_world_resize_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.resize(int, int)",
+      "java_expr": "    public Tiles resize(int width, int height){",
+      "rule": "Requested tile width.",
+      "tests": [
+        "test_c08_world_resize_registration",
+        "test_all_c08_world_resize_input_evidence_is_exact",
+        "test_world_resize_state",
+        "test_reference_graph_and_actual_c08_world_resize"
+      ],
+      "runtime_proof": "/root/C08WorldResizeProof"
+    },
+    "source_world_resize_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_resize_state",
+      "godot_symbol": "source_world_resize_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.resize(int, int)",
+      "java_expr": "    public Tiles resize(int width, int height){",
+      "rule": "Requested tile height.",
+      "tests": [
+        "test_c08_world_resize_registration",
+        "test_all_c08_world_resize_input_evidence_is_exact",
+        "test_world_resize_state",
+        "test_reference_graph_and_actual_c08_world_resize"
+      ],
+      "runtime_proof": "/root/C08WorldResizeProof"
+    },
+    "source_world_resize_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_resize_state",
+      "godot_symbol": "source_world_resize_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.resize(int, int)",
+      "java_expr": "        if(tiles.width != width || tiles.height != height){",
+      "rule": "Tiles descriptor {width, height, tiles} precomputed.",
+      "tests": [
+        "test_c08_world_resize_registration",
+        "test_all_c08_world_resize_input_evidence_is_exact",
+        "test_world_resize_state",
+        "test_reference_graph_and_actual_c08_world_resize"
+      ],
+      "runtime_proof": "/root/C08WorldResizeProof"
+    },
+    "source_world_resize_result.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_resize_state",
+      "godot_symbol": "source_world_resize_result.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.resize(int, int)",
+      "java_expr": "            tiles = new Tiles(width, height);",
+      "rule": "Resulting Tiles descriptor; fresh empty grid only when dimensions differ.",
+      "tests": [
+        "test_c08_world_resize_registration",
+        "test_all_c08_world_resize_input_evidence_is_exact",
+        "test_world_resize_state",
+        "test_reference_graph_and_actual_c08_world_resize"
+      ],
+      "runtime_proof": "/root/C08WorldResizeProof"
+    },
+    "source_world_resize_result.resized": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_resize_state",
+      "godot_symbol": "source_world_resize_result.resized",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.resize(int, int)",
+      "java_expr": "        if(tiles.width != width || tiles.height != height){",
+      "rule": "True when a new Tiles was allocated.",
+      "tests": [
+        "test_c08_world_resize_registration",
+        "test_all_c08_world_resize_input_evidence_is_exact",
+        "test_world_resize_state",
+        "test_reference_graph_and_actual_c08_world_resize"
+      ],
+      "runtime_proof": "/root/C08WorldResizeProof"
+    },
+    "source_world_resize_result.removed_builds": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_resize_state",
+      "godot_symbol": "source_world_resize_result.removed_builds",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.resize(int, int)",
+      "java_expr": "        clearBuildings();",
+      "rule": "Buildings removed by the clearBuildings sibling call, always first.",
+      "tests": [
+        "test_c08_world_resize_registration",
+        "test_all_c08_world_resize_input_evidence_is_exact",
+        "test_world_resize_state",
+        "test_reference_graph_and_actual_c08_world_resize"
+      ],
+      "runtime_proof": "/root/C08WorldResizeProof"
+    },
+    "source_world_resize_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_resize_state",
+      "godot_symbol": "source_world_resize_result.throws",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.resize(int, int)",
+      "java_expr": "            tiles = new Tiles(width, height);",
+      "rule": "True when negative dimensions make the Tiles allocation throw.",
+      "tests": [
+        "test_c08_world_resize_registration",
+        "test_all_c08_world_resize_input_evidence_is_exact",
+        "test_world_resize_state",
+        "test_reference_graph_and_actual_c08_world_resize"
+      ],
+      "runtime_proof": "/root/C08WorldResizeProof"
+    },
+    "source_saves_get_next_slot_file_input.save_dir": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_get_next_slot_file_state",
+      "godot_symbol": "source_saves_get_next_slot_file_input.save_dir",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.getNextSlotFile()",
+      "java_expr": "        while((file = saveDirectory.child(i + \".\" + saveExtension)).exists()){",
+      "rule": "Save directory path precomputed; Fi.child modeled by concatenation.",
+      "tests": [
+        "test_c08_saves_get_next_slot_file_registration",
+        "test_all_c08_saves_get_next_slot_file_input_evidence_is_exact",
+        "test_saves_get_next_slot_file_state",
+        "test_reference_graph_and_actual_c08_saves_get_next_slot_file"
+      ],
+      "runtime_proof": "/root/C08SavesGetNextSlotFileProof"
+    },
+    "source_saves_get_next_slot_file_input.extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_get_next_slot_file_state",
+      "godot_symbol": "source_saves_get_next_slot_file_input.extension",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.getNextSlotFile()",
+      "java_expr": "        while((file = saveDirectory.child(i + \".\" + saveExtension)).exists()){",
+      "rule": "Save extension precomputed, msav in Java.",
+      "tests": [
+        "test_c08_saves_get_next_slot_file_registration",
+        "test_all_c08_saves_get_next_slot_file_input_evidence_is_exact",
+        "test_saves_get_next_slot_file_state",
+        "test_reference_graph_and_actual_c08_saves_get_next_slot_file"
+      ],
+      "runtime_proof": "/root/C08SavesGetNextSlotFileProof"
+    },
+    "source_saves_get_next_slot_file_input.existing_files": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_get_next_slot_file_state",
+      "godot_symbol": "source_saves_get_next_slot_file_input.existing_files",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.getNextSlotFile()",
+      "java_expr": "        while((file = saveDirectory.child(i + \".\" + saveExtension)).exists()){",
+      "rule": "Existing file paths precomputed; filesystem not touched.",
+      "tests": [
+        "test_c08_saves_get_next_slot_file_registration",
+        "test_all_c08_saves_get_next_slot_file_input_evidence_is_exact",
+        "test_saves_get_next_slot_file_state",
+        "test_reference_graph_and_actual_c08_saves_get_next_slot_file"
+      ],
+      "runtime_proof": "/root/C08SavesGetNextSlotFileProof"
+    },
+    "source_saves_get_next_slot_file_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_get_next_slot_file_state",
+      "godot_symbol": "source_saves_get_next_slot_file_result.file",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.getNextSlotFile()",
+      "java_expr": "    public Fi getNextSlotFile(){",
+      "rule": "First free numbered slot file path.",
+      "tests": [
+        "test_c08_saves_get_next_slot_file_registration",
+        "test_all_c08_saves_get_next_slot_file_input_evidence_is_exact",
+        "test_saves_get_next_slot_file_state",
+        "test_reference_graph_and_actual_c08_saves_get_next_slot_file"
+      ],
+      "runtime_proof": "/root/C08SavesGetNextSlotFileProof"
+    },
+    "source_saves_get_next_slot_file_result.index": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_get_next_slot_file_state",
+      "godot_symbol": "source_saves_get_next_slot_file_result.index",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.getNextSlotFile()",
+      "java_expr": "            i ++;",
+      "rule": "Slot index of the first free file.",
+      "tests": [
+        "test_c08_saves_get_next_slot_file_registration",
+        "test_all_c08_saves_get_next_slot_file_input_evidence_is_exact",
+        "test_saves_get_next_slot_file_state",
+        "test_reference_graph_and_actual_c08_saves_get_next_slot_file"
+      ],
+      "runtime_proof": "/root/C08SavesGetNextSlotFileProof"
+    },
+    "source_map_add_steam_id_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_add_steam_id_state",
+      "godot_symbol": "source_map_add_steam_id_input.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.addSteamID(String)",
+      "java_expr": "        tags.put(\"steamid\", id);",
+      "rule": "Map tags descriptor; input not mutated.",
+      "tests": [
+        "test_c08_map_add_steam_id_registration",
+        "test_all_c08_map_add_steam_id_input_evidence_is_exact",
+        "test_map_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapAddSteamIdProof"
+    },
+    "source_map_add_steam_id_input.editor_tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_add_steam_id_state",
+      "godot_symbol": "source_map_add_steam_id_input.editor_tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.addSteamID(String)",
+      "java_expr": "        editor.tags.put(\"steamid\", id);",
+      "rule": "Editor tags descriptor; input not mutated.",
+      "tests": [
+        "test_c08_map_add_steam_id_registration",
+        "test_all_c08_map_add_steam_id_input_evidence_is_exact",
+        "test_map_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapAddSteamIdProof"
+    },
+    "source_map_add_steam_id_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_add_steam_id_state",
+      "godot_symbol": "source_map_add_steam_id_input.id",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.addSteamID(String)",
+      "java_expr": "    public void addSteamID(String id){",
+      "rule": "Steam id to store under the steamid key.",
+      "tests": [
+        "test_c08_map_add_steam_id_registration",
+        "test_all_c08_map_add_steam_id_input_evidence_is_exact",
+        "test_map_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapAddSteamIdProof"
+    },
+    "source_map_add_steam_id_input.editor_save_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_add_steam_id_state",
+      "godot_symbol": "source_map_add_steam_id_input.editor_save_throws",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.addSteamID(String)",
+      "java_expr": "            ui.editor.save();",
+      "rule": "Editor save failure precomputed; caught and logged in Java.",
+      "tests": [
+        "test_c08_map_add_steam_id_registration",
+        "test_all_c08_map_add_steam_id_input_evidence_is_exact",
+        "test_map_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapAddSteamIdProof"
+    },
+    "source_map_add_steam_id_result.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_add_steam_id_state",
+      "godot_symbol": "source_map_add_steam_id_result.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.addSteamID(String)",
+      "java_expr": "        tags.put(\"steamid\", id);",
+      "rule": "Map tags after the put.",
+      "tests": [
+        "test_c08_map_add_steam_id_registration",
+        "test_all_c08_map_add_steam_id_input_evidence_is_exact",
+        "test_map_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapAddSteamIdProof"
+    },
+    "source_map_add_steam_id_result.editor_tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_add_steam_id_state",
+      "godot_symbol": "source_map_add_steam_id_result.editor_tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.addSteamID(String)",
+      "java_expr": "        editor.tags.put(\"steamid\", id);",
+      "rule": "Editor tags after the put.",
+      "tests": [
+        "test_c08_map_add_steam_id_registration",
+        "test_all_c08_map_add_steam_id_input_evidence_is_exact",
+        "test_map_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapAddSteamIdProof"
+    },
+    "source_map_add_steam_id_result.editor_saved": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_add_steam_id_state",
+      "godot_symbol": "source_map_add_steam_id_result.editor_saved",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.addSteamID(String)",
+      "java_expr": "            ui.editor.save();",
+      "rule": "True when the editor save did not throw.",
+      "tests": [
+        "test_c08_map_add_steam_id_registration",
+        "test_all_c08_map_add_steam_id_input_evidence_is_exact",
+        "test_map_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapAddSteamIdProof"
+    },
+    "source_map_add_steam_id_result.log_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_add_steam_id_state",
+      "godot_symbol": "source_map_add_steam_id_result.log_error",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.addSteamID(String)",
+      "java_expr": "            Log.err(e);",
+      "rule": "True when the caught save exception was logged.",
+      "tests": [
+        "test_c08_map_add_steam_id_registration",
+        "test_all_c08_map_add_steam_id_input_evidence_is_exact",
+        "test_map_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapAddSteamIdProof"
+    },
+    "source_map_add_steam_id_result.map_publish_event_fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_add_steam_id_state",
+      "godot_symbol": "source_map_add_steam_id_result.map_publish_event_fired",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.addSteamID(String)",
+      "java_expr": "        Events.fire(new MapPublishEvent());",
+      "rule": "MapPublishEvent descriptor flag; always fired after the try/catch.",
+      "tests": [
+        "test_c08_map_add_steam_id_registration",
+        "test_all_c08_map_add_steam_id_input_evidence_is_exact",
+        "test_map_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapAddSteamIdProof"
+    },
+    "source_map_remove_steam_id_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_remove_steam_id_state",
+      "godot_symbol": "source_map_remove_steam_id_input.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.removeSteamID()",
+      "java_expr": "        tags.remove(\"steamid\");",
+      "rule": "Map tags descriptor; input not mutated.",
+      "tests": [
+        "test_c08_map_remove_steam_id_registration",
+        "test_all_c08_map_remove_steam_id_input_evidence_is_exact",
+        "test_map_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapRemoveSteamIdProof"
+    },
+    "source_map_remove_steam_id_input.editor_tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_remove_steam_id_state",
+      "godot_symbol": "source_map_remove_steam_id_input.editor_tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.removeSteamID()",
+      "java_expr": "        editor.tags.remove(\"steamid\");",
+      "rule": "Editor tags descriptor; input not mutated.",
+      "tests": [
+        "test_c08_map_remove_steam_id_registration",
+        "test_all_c08_map_remove_steam_id_input_evidence_is_exact",
+        "test_map_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapRemoveSteamIdProof"
+    },
+    "source_map_remove_steam_id_input.editor_save_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_remove_steam_id_state",
+      "godot_symbol": "source_map_remove_steam_id_input.editor_save_throws",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.removeSteamID()",
+      "java_expr": "            ui.editor.save();",
+      "rule": "Editor save failure precomputed; caught and logged in Java.",
+      "tests": [
+        "test_c08_map_remove_steam_id_registration",
+        "test_all_c08_map_remove_steam_id_input_evidence_is_exact",
+        "test_map_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapRemoveSteamIdProof"
+    },
+    "source_map_remove_steam_id_result.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_remove_steam_id_state",
+      "godot_symbol": "source_map_remove_steam_id_result.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.removeSteamID()",
+      "java_expr": "        tags.remove(\"steamid\");",
+      "rule": "Map tags after the remove.",
+      "tests": [
+        "test_c08_map_remove_steam_id_registration",
+        "test_all_c08_map_remove_steam_id_input_evidence_is_exact",
+        "test_map_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapRemoveSteamIdProof"
+    },
+    "source_map_remove_steam_id_result.editor_tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_remove_steam_id_state",
+      "godot_symbol": "source_map_remove_steam_id_result.editor_tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.removeSteamID()",
+      "java_expr": "        editor.tags.remove(\"steamid\");",
+      "rule": "Editor tags after the remove.",
+      "tests": [
+        "test_c08_map_remove_steam_id_registration",
+        "test_all_c08_map_remove_steam_id_input_evidence_is_exact",
+        "test_map_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapRemoveSteamIdProof"
+    },
+    "source_map_remove_steam_id_result.editor_saved": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_remove_steam_id_state",
+      "godot_symbol": "source_map_remove_steam_id_result.editor_saved",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.removeSteamID()",
+      "java_expr": "            ui.editor.save();",
+      "rule": "True when the editor save did not throw.",
+      "tests": [
+        "test_c08_map_remove_steam_id_registration",
+        "test_all_c08_map_remove_steam_id_input_evidence_is_exact",
+        "test_map_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapRemoveSteamIdProof"
+    },
+    "source_map_remove_steam_id_result.log_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_remove_steam_id_state",
+      "godot_symbol": "source_map_remove_steam_id_result.log_error",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.removeSteamID()",
+      "java_expr": "            Log.err(e);",
+      "rule": "True when the caught save exception was logged.",
+      "tests": [
+        "test_c08_map_remove_steam_id_registration",
+        "test_all_c08_map_remove_steam_id_input_evidence_is_exact",
+        "test_map_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapRemoveSteamIdProof"
+    },
+    "source_map_remove_steam_id_result.map_publish_event_fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_remove_steam_id_state",
+      "godot_symbol": "source_map_remove_steam_id_result.map_publish_event_fired",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.removeSteamID()",
+      "java_expr": "    public void removeSteamID(){",
+      "rule": "Always false; removeSteamID fires no MapPublishEvent unlike addSteamID.",
+      "tests": [
+        "test_c08_map_remove_steam_id_registration",
+        "test_all_c08_map_remove_steam_id_input_evidence_is_exact",
+        "test_map_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_map_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08MapRemoveSteamIdProof"
     }
   },
   "version": 1

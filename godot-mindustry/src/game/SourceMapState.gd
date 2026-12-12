@@ -208,6 +208,28 @@ static func source_map_has_tag_state(name: String, tags: Dictionary) -> Dictiona
 static func source_map_get_steam_id_state(tags: Dictionary) -> Dictionary:
 	return {"steam_id": tags.get("steamid")}
 
+# Map.addSteamID(String) (Map.java:166-175, N2730):
+# Frame: tags descriptors, editor-save and
+# event flags; inputs not mutated. Between
+# getSteamID (161) and removeSteamID (180).
+static func source_map_add_steam_id_state(tags: Dictionary, editor_tags: Dictionary, id: String, editor_save_throws: bool) -> Dictionary:
+	var result_tags: Dictionary = tags.duplicate()
+	var result_editor: Dictionary = editor_tags.duplicate()
+	result_tags["steamid"] = id
+	result_editor["steamid"] = id
+	return {"tags": result_tags, "editor_tags": result_editor, "editor_saved": not editor_save_throws, "log_error": editor_save_throws, "map_publish_event_fired": true}
+
+# Map.removeSteamID() (Map.java:180-189, N2730):
+# Frame: tags descriptors, editor-save flag;
+# no publish event on remove. Before
+# steamTitle (192).
+static func source_map_remove_steam_id_state(tags: Dictionary, editor_tags: Dictionary, editor_save_throws: bool) -> Dictionary:
+	var result_tags: Dictionary = tags.duplicate()
+	var result_editor: Dictionary = editor_tags.duplicate()
+	result_tags.erase("steamid")
+	result_editor.erase("steamid")
+	return {"tags": result_tags, "editor_tags": result_editor, "editor_saved": not editor_save_throws, "log_error": editor_save_throws, "map_publish_event_fired": false}
+
 # Map.steamTitle() (N2590, Map.java:192-194):
 #     public String steamTitle(){
 #         return name();

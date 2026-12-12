@@ -874,6 +874,23 @@ static func source_net_client_begin_connecting_state(state: Dictionary) -> Dicti
 	state["connecting"] = true
 	return {"state": state, "connecting": state["connecting"]}
 
+# NetClient.disconnectQuietly() (NetClient.java:713-717,
+# N2730): Frame: state mutated in place;
+# net.disconnect as descriptor flag. Between
+# beginConnecting (708) and disconnectNoReset (720).
+static func source_net_client_disconnect_quietly_state(state: Dictionary) -> Dictionary:
+	state["quiet"] = true
+	state["connecting"] = false
+	return {"state": state, "quiet": state["quiet"], "connecting": state["connecting"], "net_disconnect": true}
+
+# NetClient.disconnectNoReset() (NetClient.java:720-724,
+# N2730): Frame: state mutated in place;
+# connecting untouched. Before setQuiet (726).
+static func source_net_client_disconnect_no_reset_state(state: Dictionary) -> Dictionary:
+	state["quiet"] = true
+	state["quiet_reset"] = true
+	return {"state": state, "quiet": state["quiet"], "quiet_reset": state["quiet_reset"], "net_disconnect": true}
+
 # NetClient.setQuiet() (NetClient.java:726-728, N2700):
 # Frame: state Dictionary mutated in place; quiet set true only,
 # connecting is not cleared (unlike disconnectQuietly()).
