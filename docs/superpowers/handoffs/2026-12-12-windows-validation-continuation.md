@@ -18,11 +18,14 @@ owner**, chưa phải 62 method đã cấp số hoặc hoàn tất.
 Năm method thuộc owner `Administration` đã được chốt tên bằng đối chiếu
 `mindustry-upstream/core/src/mindustry/net/Administration.java` với ledger:
 
-1. `Administration.banPlayer(String uuid)`
-2. `Administration.banPlayerIP(String ip)`
-3. `Administration.banPlayerID(String id)`
-4. `Administration.unbanPlayerIP(String ip)`
-5. `Administration.unbanPlayerID(String id)`
+1. `Administration.banPlayerIP(String ip)`
+2. `Administration.banPlayerID(String id)`
+3. `Administration.unbanPlayerIP(String ip)`
+4. `Administration.unbanPlayerID(String id)`
+5. `Administration.forceSave()`
+
+`Administration.banPlayer(String uuid)` là wrapper gọi hai method ban theo ID/IP,
+nên không tính là method thứ năm của inventory Tier C.
 
 Các method trên chưa có N, chưa claim FREE/PASS/credit. Khi triển khai phải giữ
 đúng save/event side effects của Java.
