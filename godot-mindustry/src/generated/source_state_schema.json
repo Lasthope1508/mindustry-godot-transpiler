@@ -318042,6 +318042,406 @@
       },
       "runtime_proof": "/root/C08TypeIOWriteControllerProof",
       "rule": "Source-backed TypeIO.writeController(Writes, UnitController) state from TypeIO.java."
+    },
+    "source_world_add_darkness_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_add_darkness_state",
+      "source_slice": "N2715",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void addDarkness(Tiles tiles){",
+          "rule": "Map width in tiles (Tiles.width).",
+          "used_by": [
+            "SourceWorldState.source_world_add_darkness_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        byte[] dark = new byte[tiles.width * tiles.height];",
+          "rule": "Map height in tiles (Tiles.height).",
+          "used_by": [
+            "SourceWorldState.source_world_add_darkness_state"
+          ]
+        },
+        "darkened": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            if(tile.isDarkened()){",
+          "rule": "Row-major isDarkened flags, one per tile.",
+          "used_by": [
+            "SourceWorldState.source_world_add_darkness_state"
+          ]
+        },
+        "data": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                tile.data = dark[idx];",
+          "rule": "Row-major initial tile.data bytes.",
+          "used_by": [
+            "SourceWorldState.source_world_add_darkness_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldAddDarknessProof",
+      "rule": "Source-backed World.addDarkness(Tiles) state from World.java."
+    },
+    "source_world_add_darkness_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_add_darkness_state",
+      "source_slice": "N2715",
+      "keys": {
+        "data": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                if(full) tile.data = darkRadius + 1;",
+          "rule": "New row-major tile.data after darkness erosion and full promotion.",
+          "used_by": [
+            "SourceWorldState.source_world_add_darkness_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldAddDarknessProof",
+      "rule": "Source-backed World.addDarkness(Tiles) state from World.java."
+    },
+    "source_world_get_wall_darkness_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_get_wall_darkness_state",
+      "source_slice": "N2715",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                    if(tiles.in(cx, cy) && !rawTile(cx, cy).isDarkened()){",
+          "rule": "Map width in tiles for the in-bounds guard.",
+          "used_by": [
+            "SourceWorldState.source_world_get_wall_darkness_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                    if(tiles.in(cx, cy) && !rawTile(cx, cy).isDarkened()){",
+          "rule": "Map height in tiles for the in-bounds guard.",
+          "used_by": [
+            "SourceWorldState.source_world_get_wall_darkness_state"
+          ]
+        },
+        "darkened": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                    if(tiles.in(cx, cy) && !rawTile(cx, cy).isDarkened()){",
+          "rule": "Row-major isDarkened flags for rawTile lookups.",
+          "used_by": [
+            "SourceWorldState.source_world_get_wall_darkness_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            for(int cx = tile.x - darkRadius; cx <= tile.x + darkRadius; cx++){",
+          "rule": "Tile x.",
+          "used_by": [
+            "SourceWorldState.source_world_get_wall_darkness_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                for(int cy = tile.y - darkRadius; cy <= tile.y + darkRadius; cy++){",
+          "rule": "Tile y.",
+          "used_by": [
+            "SourceWorldState.source_world_get_wall_darkness_state"
+          ]
+        },
+        "is_darkened": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        if(tile.isDarkened()){",
+          "rule": "The tile own isDarkened flag.",
+          "used_by": [
+            "SourceWorldState.source_world_get_wall_darkness_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldGetWallDarknessProof",
+      "rule": "Source-backed World.getWallDarkness(Tile) state from World.java."
+    },
+    "source_world_get_wall_darkness_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_get_wall_darkness_state",
+      "source_slice": "N2715",
+      "keys": {
+        "wall_darkness": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            return (byte)Math.max((minDst - 1), 0);",
+          "rule": "Wall darkness byte value 0..4.",
+          "used_by": [
+            "SourceWorldState.source_world_get_wall_darkness_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldGetWallDarknessProof",
+      "rule": "Source-backed World.getWallDarkness(Tile) state from World.java."
+    },
+    "source_world_raycast_each_world_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_raycast_each_world_state",
+      "source_slice": "N2715",
+      "keys": {
+        "tile_x0": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        raycastEach(toTile(x0), toTile(y0), toTile(x1), toTile(y1), cons);",
+          "rule": "toTile(x0) precomputed; toTile body is a twin via N918 and is NOT ported.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_each_world_state"
+          ]
+        },
+        "tile_y0": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        raycastEach(toTile(x0), toTile(y0), toTile(x1), toTile(y1), cons);",
+          "rule": "toTile(y0) precomputed.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_each_world_state"
+          ]
+        },
+        "tile_x1": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        raycastEach(toTile(x0), toTile(y0), toTile(x1), toTile(y1), cons);",
+          "rule": "toTile(x1) precomputed.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_each_world_state"
+          ]
+        },
+        "tile_y1": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        raycastEach(toTile(x0), toTile(y0), toTile(x1), toTile(y1), cons);",
+          "rule": "toTile(y1) precomputed.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_each_world_state"
+          ]
+        },
+        "accept": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public static void raycastEachWorld(float x0, float y0, float x1, float y1, Raycaster cons){",
+          "rule": "Tiles where the Raycaster returns true; callback never invoked.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_each_world_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldRaycastEachWorldProof",
+      "rule": "Source-backed World.raycastEachWorld(float, float, float, float, Raycaster) state from World.java."
+    },
+    "source_world_raycast_each_world_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_raycast_each_world_state",
+      "source_slice": "N2715",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        raycastEach(toTile(x0), toTile(y0), toTile(x1), toTile(y1), cons);",
+          "rule": "Visited [x,y] pairs in walk order.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_each_world_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldRaycastEachWorldProof",
+      "rule": "Source-backed World.raycastEachWorld(float, float, float, float, Raycaster) state from World.java."
+    },
+    "source_world_raycast_each_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_raycast_each_state",
+      "source_slice": "N2715",
+      "keys": {
+        "x1": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public static void raycastEach(int x1, int y1, int x2, int y2, Raycaster cons){",
+          "rule": "Start tile x.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_each_state"
+          ]
+        },
+        "y1": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public static void raycastEach(int x1, int y1, int x2, int y2, Raycaster cons){",
+          "rule": "Start tile y.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_each_state"
+          ]
+        },
+        "x2": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public static void raycastEach(int x1, int y1, int x2, int y2, Raycaster cons){",
+          "rule": "End tile x.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_each_state"
+          ]
+        },
+        "y2": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public static void raycastEach(int x1, int y1, int x2, int y2, Raycaster cons){",
+          "rule": "End tile y.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_each_state"
+          ]
+        },
+        "accept": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            if(cons.accept(x, y)) break;",
+          "rule": "Tiles where the Raycaster returns true; callback never invoked.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_each_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldRaycastEachProof",
+      "rule": "Source-backed World.raycastEach(int, int, int, int, Raycaster) state from World.java."
+    },
+    "source_world_raycast_each_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_raycast_each_state",
+      "source_slice": "N2715",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            if(cons.accept(x, y)) break;",
+          "rule": "Visited [x,y] pairs in walk order, accepting tile last.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_each_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldRaycastEachProof",
+      "rule": "Source-backed World.raycastEach(int, int, int, int, Raycaster) state from World.java."
+    },
+    "source_world_raycast_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_raycast_state",
+      "source_slice": "N2715",
+      "keys": {
+        "x1": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public static boolean raycast(int x1, int y1, int x2, int y2, Raycaster cons){",
+          "rule": "Start tile x.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_state"
+          ]
+        },
+        "y1": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public static boolean raycast(int x1, int y1, int x2, int y2, Raycaster cons){",
+          "rule": "Start tile y.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_state"
+          ]
+        },
+        "x2": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public static boolean raycast(int x1, int y1, int x2, int y2, Raycaster cons){",
+          "rule": "End tile x.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_state"
+          ]
+        },
+        "y2": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public static boolean raycast(int x1, int y1, int x2, int y2, Raycaster cons){",
+          "rule": "End tile y.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_state"
+          ]
+        },
+        "accept": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            if(cons.accept(x, y)) return true;",
+          "rule": "Tiles where the Raycaster returns true; callback never invoked.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldRaycastProof",
+      "rule": "Source-backed World.raycast(int, int, int, int, Raycaster) state from World.java."
+    },
+    "source_world_raycast_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_raycast_state",
+      "source_slice": "N2715",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            if(cons.accept(x, y)) return true;",
+          "rule": "Visited [x,y] pairs in walk order.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_state"
+          ]
+        },
+        "accepted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            if(x == x2 && y == y2) return false;",
+          "rule": "True when a visited tile accepted.",
+          "used_by": [
+            "SourceWorldState.source_world_raycast_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldRaycastProof",
+      "rule": "Source-backed World.raycast(int, int, int, int, Raycaster) state from World.java."
     }
   },
   "version": 1

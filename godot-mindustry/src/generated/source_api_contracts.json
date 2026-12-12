@@ -119164,6 +119164,232 @@
       ],
       "runtime_proof": "/root/C08TypeIOWriteControllerProof",
       "rule": "Source-backed TypeIO.writeController(Writes, UnitController) state from TypeIO.java."
+    },
+    "SourceWorldState.source_world_add_darkness_state": {
+      "status": "active",
+      "source_slice": "N2715",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.addDarkness(Tiles)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_add_darkness_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_add_darkness_input.height"
+        },
+        {
+          "name": "darkened",
+          "type": "Array",
+          "schema": "source_world_add_darkness_input.darkened"
+        },
+        {
+          "name": "data",
+          "type": "Array",
+          "schema": "source_world_add_darkness_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "data"
+      ],
+      "tests": [
+        "test_c08_world_add_darkness_registration",
+        "test_all_c08_world_add_darkness_input_evidence_is_exact",
+        "test_world_add_darkness_state",
+        "test_reference_graph_and_actual_c08_world_add_darkness"
+      ],
+      "runtime_proof": "/root/C08WorldAddDarknessProof",
+      "rule": "Source-backed World.addDarkness(Tiles) state from World.java."
+    },
+    "SourceWorldState.source_world_get_wall_darkness_state": {
+      "status": "active",
+      "source_slice": "N2715",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.getWallDarkness(Tile)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_get_wall_darkness_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_get_wall_darkness_input.height"
+        },
+        {
+          "name": "darkened",
+          "type": "Array",
+          "schema": "source_world_get_wall_darkness_input.darkened"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_get_wall_darkness_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_get_wall_darkness_input.y"
+        },
+        {
+          "name": "is_darkened",
+          "type": "bool",
+          "schema": "source_world_get_wall_darkness_input.is_darkened"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "wall_darkness"
+      ],
+      "tests": [
+        "test_c08_world_get_wall_darkness_registration",
+        "test_all_c08_world_get_wall_darkness_input_evidence_is_exact",
+        "test_world_get_wall_darkness_state",
+        "test_reference_graph_and_actual_c08_world_get_wall_darkness"
+      ],
+      "runtime_proof": "/root/C08WorldGetWallDarknessProof",
+      "rule": "Source-backed World.getWallDarkness(Tile) state from World.java."
+    },
+    "SourceWorldState.source_world_raycast_each_world_state": {
+      "status": "active",
+      "source_slice": "N2715",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.raycastEachWorld(float, float, float, float, Raycaster)",
+      "params": [
+        {
+          "name": "tile_x0",
+          "type": "int",
+          "schema": "source_world_raycast_each_world_input.tile_x0"
+        },
+        {
+          "name": "tile_y0",
+          "type": "int",
+          "schema": "source_world_raycast_each_world_input.tile_y0"
+        },
+        {
+          "name": "tile_x1",
+          "type": "int",
+          "schema": "source_world_raycast_each_world_input.tile_x1"
+        },
+        {
+          "name": "tile_y1",
+          "type": "int",
+          "schema": "source_world_raycast_each_world_input.tile_y1"
+        },
+        {
+          "name": "accept",
+          "type": "Array",
+          "schema": "source_world_raycast_each_world_input.accept"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited"
+      ],
+      "tests": [
+        "test_c08_world_raycast_each_world_registration",
+        "test_all_c08_world_raycast_each_world_input_evidence_is_exact",
+        "test_world_raycast_each_world_state",
+        "test_reference_graph_and_actual_c08_world_raycast_each_world"
+      ],
+      "runtime_proof": "/root/C08WorldRaycastEachWorldProof",
+      "rule": "Source-backed World.raycastEachWorld(float, float, float, float, Raycaster) state from World.java."
+    },
+    "SourceWorldState.source_world_raycast_each_state": {
+      "status": "active",
+      "source_slice": "N2715",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.raycastEach(int, int, int, int, Raycaster)",
+      "params": [
+        {
+          "name": "x1",
+          "type": "int",
+          "schema": "source_world_raycast_each_input.x1"
+        },
+        {
+          "name": "y1",
+          "type": "int",
+          "schema": "source_world_raycast_each_input.y1"
+        },
+        {
+          "name": "x2",
+          "type": "int",
+          "schema": "source_world_raycast_each_input.x2"
+        },
+        {
+          "name": "y2",
+          "type": "int",
+          "schema": "source_world_raycast_each_input.y2"
+        },
+        {
+          "name": "accept",
+          "type": "Array",
+          "schema": "source_world_raycast_each_input.accept"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited"
+      ],
+      "tests": [
+        "test_c08_world_raycast_each_registration",
+        "test_all_c08_world_raycast_each_input_evidence_is_exact",
+        "test_world_raycast_each_state",
+        "test_reference_graph_and_actual_c08_world_raycast_each"
+      ],
+      "runtime_proof": "/root/C08WorldRaycastEachProof",
+      "rule": "Source-backed World.raycastEach(int, int, int, int, Raycaster) state from World.java."
+    },
+    "SourceWorldState.source_world_raycast_state": {
+      "status": "active",
+      "source_slice": "N2715",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.raycast(int, int, int, int, Raycaster)",
+      "params": [
+        {
+          "name": "x1",
+          "type": "int",
+          "schema": "source_world_raycast_input.x1"
+        },
+        {
+          "name": "y1",
+          "type": "int",
+          "schema": "source_world_raycast_input.y1"
+        },
+        {
+          "name": "x2",
+          "type": "int",
+          "schema": "source_world_raycast_input.x2"
+        },
+        {
+          "name": "y2",
+          "type": "int",
+          "schema": "source_world_raycast_input.y2"
+        },
+        {
+          "name": "accept",
+          "type": "Array",
+          "schema": "source_world_raycast_input.accept"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "accepted"
+      ],
+      "tests": [
+        "test_c08_world_raycast_registration",
+        "test_all_c08_world_raycast_input_evidence_is_exact",
+        "test_world_raycast_state",
+        "test_reference_graph_and_actual_c08_world_raycast"
+      ],
+      "runtime_proof": "/root/C08WorldRaycastProof",
+      "rule": "Source-backed World.raycast(int, int, int, int, Raycaster) state from World.java."
     }
   },
   "policy": {

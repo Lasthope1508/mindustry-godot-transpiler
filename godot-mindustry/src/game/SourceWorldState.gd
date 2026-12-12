@@ -465,6 +465,169 @@ static func source_world_is_generating_state(generating: bool) -> Dictionary:
 static func source_world_filter_context_state(map_id: int) -> Dictionary:
 	return {"context": {"kind": "filter", "map": map_id}}
 
+# World.addDarkness(Tiles) (N2715, World.java:395-446):
+# grid descriptor frame -- width/height plus the
+# row-major darkened flags and the initial tile
+# data bytes; GD returns a NEW data Array, the
+# inputs are never mutated. darkRadius is the
+# Vars constant 4. Darkened tiles start at 4,
+# then four erosion passes: a tile drops by one
+# when any in-bounds d4 neighbor is darker
+# (strictly smaller), floored at 0, double
+# buffered so a pass reads only the previous
+# pass. Finally darkened tiles take their dark
+# value, and a tile still at 4 whose in-bounds
+# neighbors are all darkened-at-4 (or which has
+# no in-bounds neighbor at all) is promoted to
+# 5 -- note the full check also runs on
+# non-darkened tiles, but a non-darkened tile
+# with any in-bounds neighbor can never be
+# full. After filterContext (337), before
+# getWallDarkness (449).
+static func source_world_add_darkness_state(width: int, height: int, darkened: Array, data: Array) -> Dictionary:
+	var dark: Array = []
+	dark.resize(width * height)
+	for i in range(width * height):
+		dark[i] = 4 if bool(darkened[i]) else 0
+	var write_buffer: Array = []
+	write_buffer.resize(width * height)
+	var d4: Array = [[1, 0], [0, 1], [-1, 0], [0, -1]]
+	for iteration in range(4):
+		for y in range(height):
+			for x in range(width):
+				var idx: int = y * width + x
+				var min_found: bool = false
+				for point in d4:
+					var new_x: int = x + int(point[0])
+					var new_y: int = y + int(point[1])
+					if new_x >= 0 and new_x < width and new_y >= 0 and new_y < height and int(dark[new_y * width + new_x]) < int(dark[idx]):
+						min_found = true
+						break
+				write_buffer[idx] = maxi(0, int(dark[idx]) - (1 if min_found else 0))
+		dark = write_buffer.duplicate()
+	var result: Array = data.duplicate()
+	for y in range(height):
+		for x in range(width):
+			var idx: int = y * width + x
+			if bool(darkened[idx]):
+				result[idx] = wrapi(int(dark[idx]), -128, 128)
+			if int(dark[idx]) == 4:
+				var full: bool = true
+				for point in d4:
+					var px: int = x + int(point[0])
+					var py: int = y + int(point[1])
+					if px >= 0 and px < width and py >= 0 and py < height and not (bool(darkened[idx]) and int(dark[py * width + px]) == 4):
+						full = false
+						break
+				if full:
+					result[idx] = 5
+	return {"data": result}
+
+# World.getWallDarkness(Tile) (N2715,
+# World.java:449-463): same grid descriptor
+# frame as addDarkness plus the tile coords and
+# its own darkened flag. A non-darkened tile is
+# 0. A darkened tile scans the darkRadius (4)
+# square around itself, cx outer / cy inner,
+# for the nearest non-darkened in-bounds tile
+# by Manhattan distance (rawTile is only read
+# after the in-bounds guard, so out-of-bounds
+# never throws); the result is that distance
+# minus one, floored at 0, capped at 4 when no
+# open tile is inside the square. After
+# addDarkness (395), before raycastEachWorld
+# (533).
+static func source_world_get_wall_darkness_state(width: int, height: int, darkened: Array, x: int, y: int, is_darkened: bool) -> Dictionary:
+	if not is_darkened:
+		return {"wall_darkness": 0}
+	var min_dst: int = 5
+	for cx in range(x - 4, x + 5):
+		for cy in range(y - 4, y + 5):
+			if cx >= 0 and cx < width and cy >= 0 and cy < height and not bool(darkened[cy * width + cx]):
+				min_dst = mini(min_dst, absi(cx - x) + absi(cy - y))
+	return {"wall_darkness": wrapi(maxi(min_dst - 1, 0), -128, 128)}
+
+# World.raycastEachWorld(float, float, float,
+# float, Raycaster) (N2715, World.java:533-535):
+# the frame carries the four tile coords
+# precomputed -- the toTile callee body is a
+# twin via N918 and is NOT ported here -- plus
+# the accept list (the tiles where the
+# Raycaster returns true). Delegates to
+# raycastEach of this same slot. After
+# getWallDarkness (449), before raycastEach
+# (537).
+static func source_world_raycast_each_world_state(tile_x0: int, tile_y0: int, tile_x1: int, tile_y1: int, accept: Array) -> Dictionary:
+	return source_world_raycast_each_state(tile_x0, tile_y0, tile_x1, tile_y1, accept)
+
+# World.raycastEach(int, int, int, int,
+# Raycaster) (N2715, World.java:537-557):
+# Bresenham walk; the accept list stands in for
+# the Raycaster callback (never invoked) and GD
+# returns the visited tiles in walk order. The
+# accept check runs BEFORE the endpoint check
+# each step, so an accepting tile -- including
+# the endpoint and the start -- is visited and
+# then stops the walk. After raycastEachWorld
+# (533), before raycast (559).
+static func source_world_raycast_each_state(x1: int, y1: int, x2: int, y2: int, accept: Array) -> Dictionary:
+	var visited: Array = []
+	var x: int = x1
+	var dx: int = absi(x2 - x)
+	var sx: int = 1 if x < x2 else -1
+	var y: int = y1
+	var dy: int = absi(y2 - y)
+	var sy: int = 1 if y < y2 else -1
+	var err: int = dx - dy
+	while true:
+		visited.append([x, y])
+		if accept.has([x, y]):
+			break
+		if x == x2 and y == y2:
+			break
+		var e2: int = 2 * err
+		if e2 > -dy:
+			err -= dy
+			x += sx
+		if e2 < dx:
+			err += dx
+			y += sy
+	return {"visited": visited}
+
+# World.raycast(int, int, int, int, Raycaster)
+# (N2715, World.java:559-579): the same
+# Bresenham walk as raycastEach, returning
+# whether any visited tile accepted; the
+# envelope also carries the visited list as
+# frame evidence. Accept is checked before the
+# endpoint, so accepting the endpoint or the
+# single start tile returns true. After
+# raycastEach (537), before makeSectorContext
+# (581).
+static func source_world_raycast_state(x1: int, y1: int, x2: int, y2: int, accept: Array) -> Dictionary:
+	var visited: Array = []
+	var x: int = x1
+	var dx: int = absi(x2 - x)
+	var sx: int = 1 if x < x2 else -1
+	var y: int = y1
+	var dy: int = absi(y2 - y)
+	var sy: int = 1 if y < y2 else -1
+	var err: int = dx - dy
+	while true:
+		visited.append([x, y])
+		if accept.has([x, y]):
+			return {"visited": visited, "accepted": true}
+		if x == x2 and y == y2:
+			return {"visited": visited, "accepted": false}
+		var e2: int = 2 * err
+		if e2 > -dy:
+			err = err - dy
+			x = x + sx
+		if e2 < dx:
+			err = err + dx
+			y = y + sy
+	return {"visited": visited, "accepted": false}
+
 # World.makeSectorContext(Sector) (N2613, World.java:581-582):
 #     public WorldContext makeSectorContext(Sector sector){
 #         return new Context(sector);
