@@ -23,6 +23,134 @@ class_name SourceSectorInfoState
 static func source_sector_info_sector_data_matches_state(preset_present: bool, map_width: int, map_height: int, last_width: int, last_height: int, preset_name: Variant, last_preset_name: Variant) -> Dictionary:
 	return {"matches": false if (preset_present and (map_width != last_width or map_height != last_height)) else (preset_name == last_preset_name)}
 
+# SectorInfo handle + updateStats family (N2716, batch C8-48
+# SLOT-B2 -- Tier B). Six SectorInfo methods
+# (SectorInfo.java:106-308), canonical-only.
+# All inputs are precomputed frame values -- no live
+# game object is read. Function order follows
+# the Java order within the family. ExportStat entries
+# arrive as dictionaries {item, counter, mean, loaded,
+# means, added, last}: means is the WindowedMean(60)
+# values array, added/last its addedValues/lastValue.
+# GD returns updated copies; inputs are not mutated.
+
+
+static func _sector_info_f32(value: float) -> float:
+	return PackedFloat32Array([value])[0]
+
+
+static func _sector_info_copy_stat(entry: Dictionary) -> Dictionary:
+	return {"item": entry["item"], "counter": entry["counter"], "mean": entry["mean"], "loaded": entry["loaded"], "means": (entry["means"] as Array).duplicate(), "added": entry["added"], "last": entry["last"]}
+
+
+static func _sector_info_fresh_stat(item_id: int) -> Dictionary:
+	var means: Array = []
+	means.resize(60)
+	means.fill(0.0)
+	return {"item": item_id, "counter": 0.0, "mean": 0.0, "loaded": false, "means": means, "added": 0, "last": 0}
+
+
+static func _sector_info_handle_stat_amount(stats: Array, item_id: int, amount: int) -> Array:
+	var result: Array = []
+	var found := false
+	for entry in stats:
+		var copy := _sector_info_copy_stat(entry)
+		if int(copy["item"]) == item_id and not found:
+			copy["counter"] = _sector_info_f32(float(copy["counter"]) + float(amount))
+			found = true
+		result.append(copy)
+	if not found:
+		var fresh := _sector_info_fresh_stat(item_id)
+		fresh["counter"] = _sector_info_f32(float(amount))
+		result.append(fresh)
+	return result
+
+
+static func _sector_info_windowed_raw_mean(values: Array, added: int, last: int) -> float:
+	if added >= values.size():
+		var total := 0.0
+		for value in values:
+			total = _sector_info_f32(total + float(value))
+		return _sector_info_f32(total / float(values.size()))
+	if added == 0:
+		return 0.0
+	var partial := 0.0
+	for i in range(last):
+		partial = _sector_info_f32(partial + float(values[i]))
+	return _sector_info_f32(partial / float(added))
+
+
+# SectorInfo.handleCoreItem(Item, int) (SectorInfo.java:106-109):
+#     public void handleCoreItem(Item item, int amount){
+#         if(coreDeltas == null) coreDeltas = new int[content.items().size];
+#         coreDeltas[item.id] += amount;
+# Frame: an empty core_deltas array stands for the null field;
+# GD allocates a zeroed items_size array like Java, then adds
+# with int32 wrap. Out-of-bounds item_id yields throws=true
+# with the (possibly freshly allocated) array.
+static func source_sector_info_handle_core_item_state(core_deltas: Array, items_size: int, item_id: int, amount: int) -> Dictionary:
+	var deltas: Array = []
+	if core_deltas.is_empty():
+		if items_size < 0:
+			return {"core_deltas": deltas, "throws": true}
+		deltas.resize(items_size)
+		deltas.fill(0)
+	else:
+		deltas = core_deltas.duplicate()
+	if item_id < 0 or item_id >= deltas.size():
+		return {"core_deltas": deltas, "throws": true}
+	deltas[item_id] = wrapi(int(deltas[item_id]) + amount, -2147483648, 2147483648)
+	return {"core_deltas": deltas, "throws": false}
+
+# SectorInfo.handleProduction(Item, int) (SectorInfo.java:112-115):
+#     public void handleProduction(Item item, int amount){
+#         if(productionDeltas == null) productionDeltas = new int[content.items().size];
+#         productionDeltas[item.id] += amount;
+# Frame: an empty production_deltas array stands for the null
+# field; same allocation, int32 wrap and throws envelope as
+# handleCoreItem above.
+static func source_sector_info_handle_production_state(production_deltas: Array, items_size: int, item_id: int, amount: int) -> Dictionary:
+	var deltas: Array = []
+	if production_deltas.is_empty():
+		if items_size < 0:
+			return {"production_deltas": deltas, "throws": true}
+		deltas.resize(items_size)
+		deltas.fill(0)
+	else:
+		deltas = production_deltas.duplicate()
+	if item_id < 0 or item_id >= deltas.size():
+		return {"production_deltas": deltas, "throws": true}
+	deltas[item_id] = wrapi(int(deltas[item_id]) + amount, -2147483648, 2147483648)
+	return {"production_deltas": deltas, "throws": false}
+
+# SectorInfo.handleItemExport(ItemStack) (SectorInfo.java:118-120):
+#     public void handleItemExport(ItemStack stack){
+#         handleItemExport(stack.item, stack.amount);
+# Frame: stack.item/stack.amount arrive precomputed as
+# item_id/amount; GD delegates to the sibling
+# handleItemExport(Item, int) port below, like Java.
+static func source_sector_info_handle_item_export_stack_state(export: Array, item_id: int, amount: int) -> Dictionary:
+	return source_sector_info_handle_item_export_state(export, item_id, amount)
+
+# SectorInfo.handleItemExport(Item, int) (SectorInfo.java:123-125):
+#     public void handleItemExport(Item item, int amount){
+#         export.get(item, ExportStat::new).counter += amount;
+# Frame: the export map arrives as an entry array in
+# frame-supplied order; GD get-or-new appends a fresh
+# ExportStat when absent and adds amount to the float
+# counter with float32 narrowing.
+static func source_sector_info_handle_item_export_state(export: Array, item_id: int, amount: int) -> Dictionary:
+	return {"export": _sector_info_handle_stat_amount(export, item_id, amount), "throws": false}
+
+# SectorInfo.handleItemImport(Item, int) (SectorInfo.java:128-130):
+#     public void handleItemImport(Item item, int amount){
+#         imports.get(item, ExportStat::new).counter += amount;
+# Frame: the imports map arrives as an entry array in
+# frame-supplied order; same get-or-new counter add as
+# handleItemExport above.
+static func source_sector_info_handle_item_import_state(imports: Array, item_id: int, amount: int) -> Dictionary:
+	return {"imports": _sector_info_handle_stat_amount(imports, item_id, amount), "throws": false}
+
 # SectorInfo.getExport(Item) (SectorInfo.java:132-134):
 #     public float getExport(Item item){
 #         return export.get(item, ExportStat::new).mean;
@@ -58,6 +186,52 @@ static func source_sector_info_get_import_rates_state(import_rates: Array) -> Di
 static func source_sector_info_get_import_rate_state(import_rates: Array, item_id: int) -> Dictionary:
 	return {"import_rate": import_rates[item_id]}
 
+
+# SectorInfo.updateStats(ObjectMap) (SectorInfo.java:297-309):
+#     void updateStats(ObjectMap<Item, ExportStat> map){
+#         map.each((item, stat) -> {
+#             if(!stat.loaded){
+#                 stat.means.fill(stat.mean);
+#                 stat.loaded = true;
+#             stat.means.add(Math.max(stat.counter, 0));
+#             stat.counter = 0;
+#             stat.mean = stat.means.rawMean();
+# Frame: the map arrives as an entry array in frame-supplied
+# iteration order (per-entry updates are independent, output
+# keeps input order). GD replays arc WindowedMean semantics:
+# fill sets added=window without touching last, add writes at
+# last and wraps, rawMean sums the full window when full else
+# values[0:last]/added -- all float32. Math.max(counter, 0)
+# keeps NaN and maps -0.0 to +0.0.
+static func source_sector_info_update_stats_state(stats: Array) -> Dictionary:
+	var result: Array = []
+	for entry in stats:
+		var stat := _sector_info_copy_stat(entry)
+		var means: Array = stat["means"]
+		if not bool(stat["loaded"]):
+			means.fill(_sector_info_f32(float(stat["mean"])))
+			stat["added"] = means.size()
+			stat["loaded"] = true
+		var counter := float(stat["counter"])
+		var sample := counter
+		if not is_nan(counter) and counter < 0.0:
+			sample = 0.0
+		if sample == 0.0:
+			sample = 0.0
+		var added := int(stat["added"])
+		var last := int(stat["last"])
+		if added < means.size():
+			added += 1
+		means[last] = _sector_info_f32(sample)
+		last += 1
+		if last > means.size() - 1:
+			last = 0
+		stat["added"] = added
+		stat["last"] = last
+		stat["counter"] = 0.0
+		stat["mean"] = _sector_info_windowed_raw_mean(means, added, last)
+		result.append(stat)
+	return {"stats": result, "throws": false}
 
 # SectorInfo + objectives x5 (N2647, batch C8-34
 # SLOT-B14 -- Tier B). Three SectorInfo methods

@@ -318442,6 +318442,414 @@
       },
       "runtime_proof": "/root/C08WorldRaycastProof",
       "rule": "Source-backed World.raycast(int, int, int, int, Raycaster) state from World.java."
+    },
+    "source_sector_info_handle_core_item_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_handle_core_item_state",
+      "source_slice": "N2716",
+      "keys": {
+        "core_deltas": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(coreDeltas == null) coreDeltas = new int[content.items().size];",
+          "rule": "Core deltas array; empty array stands for the null field Java lazily allocates.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_core_item_state"
+          ]
+        },
+        "items_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(coreDeltas == null) coreDeltas = new int[content.items().size];",
+          "rule": "content.items().size, the allocation length when coreDeltas is null.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_core_item_state"
+          ]
+        },
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void handleCoreItem(Item item, int amount){",
+          "rule": "item.id index into the deltas array.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_core_item_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        coreDeltas[item.id] += amount;",
+          "rule": "Signed amount added to the delta slot.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_core_item_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHandleCoreItemProof",
+      "rule": "Source-backed SectorInfo.handleCoreItem(Item, int) state from SectorInfo.java."
+    },
+    "source_sector_info_handle_core_item_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_handle_core_item_state",
+      "source_slice": "N2716",
+      "keys": {
+        "core_deltas": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        coreDeltas[item.id] += amount;",
+          "rule": "Updated deltas array (copy; input not mutated).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_core_item_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        coreDeltas[item.id] += amount;",
+          "rule": "True when item.id is out of bounds (Java ArrayIndexOutOfBounds after any allocation).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_core_item_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHandleCoreItemProof",
+      "rule": "Source-backed SectorInfo.handleCoreItem(Item, int) state from SectorInfo.java."
+    },
+    "source_sector_info_handle_production_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_handle_production_state",
+      "source_slice": "N2716",
+      "keys": {
+        "production_deltas": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(productionDeltas == null) productionDeltas = new int[content.items().size];",
+          "rule": "Production deltas array; empty array stands for the null field Java lazily allocates.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_production_state"
+          ]
+        },
+        "items_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(productionDeltas == null) productionDeltas = new int[content.items().size];",
+          "rule": "content.items().size, the allocation length when productionDeltas is null.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_production_state"
+          ]
+        },
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void handleProduction(Item item, int amount){",
+          "rule": "item.id index into the deltas array.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_production_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        productionDeltas[item.id] += amount;",
+          "rule": "Signed amount added to the delta slot.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_production_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHandleProductionProof",
+      "rule": "Source-backed SectorInfo.handleProduction(Item, int) state from SectorInfo.java."
+    },
+    "source_sector_info_handle_production_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_handle_production_state",
+      "source_slice": "N2716",
+      "keys": {
+        "production_deltas": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        productionDeltas[item.id] += amount;",
+          "rule": "Updated deltas array (copy; input not mutated).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_production_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        productionDeltas[item.id] += amount;",
+          "rule": "True when item.id is out of bounds (Java ArrayIndexOutOfBounds after any allocation).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_production_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHandleProductionProof",
+      "rule": "Source-backed SectorInfo.handleProduction(Item, int) state from SectorInfo.java."
+    },
+    "source_sector_info_handle_item_export_stack_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_handle_item_export_stack_state",
+      "source_slice": "N2716",
+      "keys": {
+        "export": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        handleItemExport(stack.item, stack.amount);",
+          "rule": "Export stat entries {item,counter,mean,loaded,means,added,last} in frame-supplied map order.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_export_stack_state"
+          ]
+        },
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        handleItemExport(stack.item, stack.amount);",
+          "rule": "stack.item.id.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_export_stack_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        handleItemExport(stack.item, stack.amount);",
+          "rule": "stack.amount.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_export_stack_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportStackProof",
+      "rule": "Source-backed SectorInfo.handleItemExport(ItemStack) state from SectorInfo.java."
+    },
+    "source_sector_info_handle_item_export_stack_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_handle_item_export_stack_state",
+      "source_slice": "N2716",
+      "keys": {
+        "export": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        handleItemExport(stack.item, stack.amount);",
+          "rule": "Updated export entries from the sibling handleItemExport(Item, int) port.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_export_stack_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        handleItemExport(stack.item, stack.amount);",
+          "rule": "Always false for a valid frame (null stack is not framed).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_export_stack_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportStackProof",
+      "rule": "Source-backed SectorInfo.handleItemExport(ItemStack) state from SectorInfo.java."
+    },
+    "source_sector_info_handle_item_export_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_handle_item_export_state",
+      "source_slice": "N2716",
+      "keys": {
+        "export": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        export.get(item, ExportStat::new).counter += amount;",
+          "rule": "Export stat entries {item,counter,mean,loaded,means,added,last} in frame-supplied map order.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_export_state"
+          ]
+        },
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void handleItemExport(Item item, int amount){",
+          "rule": "item.id key of the export map.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_export_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        export.get(item, ExportStat::new).counter += amount;",
+          "rule": "Signed amount added to the float counter.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_export_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportProof",
+      "rule": "Source-backed SectorInfo.handleItemExport(Item, int) state from SectorInfo.java."
+    },
+    "source_sector_info_handle_item_export_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_handle_item_export_state",
+      "source_slice": "N2716",
+      "keys": {
+        "export": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        export.get(item, ExportStat::new).counter += amount;",
+          "rule": "Updated export entries (get-or-new ExportStat appended when absent).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_export_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        export.get(item, ExportStat::new).counter += amount;",
+          "rule": "Always false for a valid frame.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_export_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportProof",
+      "rule": "Source-backed SectorInfo.handleItemExport(Item, int) state from SectorInfo.java."
+    },
+    "source_sector_info_handle_item_import_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_handle_item_import_state",
+      "source_slice": "N2716",
+      "keys": {
+        "imports": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        imports.get(item, ExportStat::new).counter += amount;",
+          "rule": "Import stat entries {item,counter,mean,loaded,means,added,last} in frame-supplied map order.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_import_state"
+          ]
+        },
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void handleItemImport(Item item, int amount){",
+          "rule": "item.id key of the imports map.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_import_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        imports.get(item, ExportStat::new).counter += amount;",
+          "rule": "Signed amount added to the float counter.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_import_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHandleItemImportProof",
+      "rule": "Source-backed SectorInfo.handleItemImport(Item, int) state from SectorInfo.java."
+    },
+    "source_sector_info_handle_item_import_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_handle_item_import_state",
+      "source_slice": "N2716",
+      "keys": {
+        "imports": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        imports.get(item, ExportStat::new).counter += amount;",
+          "rule": "Updated import entries (get-or-new ExportStat appended when absent).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_import_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        imports.get(item, ExportStat::new).counter += amount;",
+          "rule": "Always false for a valid frame.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_handle_item_import_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoHandleItemImportProof",
+      "rule": "Source-backed SectorInfo.handleItemImport(Item, int) state from SectorInfo.java."
+    },
+    "source_sector_info_update_stats_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_update_stats_state",
+      "source_slice": "N2716",
+      "keys": {
+        "stats": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    void updateStats(ObjectMap<Item, ExportStat> map){",
+          "rule": "Stat entries {item,counter,mean,loaded,means,added,last} in frame-supplied ObjectMap iteration order; means is the WindowedMean(60) values array, added/last its addedValues/lastValue.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoUpdateStatsProof",
+      "rule": "Source-backed SectorInfo.updateStats(ObjectMap<Item, ExportStat>) state from SectorInfo.java."
+    },
+    "source_sector_info_update_stats_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_update_stats_state",
+      "source_slice": "N2716",
+      "keys": {
+        "stats": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        map.each((item, stat) -> {",
+          "rule": "Updated entries in input order: fill-if-unloaded, add max(counter,0), counter reset, mean = rawMean.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_stats_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    void updateStats(ObjectMap<Item, ExportStat> map){",
+          "rule": "Always false for a valid frame.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoUpdateStatsProof",
+      "rule": "Source-backed SectorInfo.updateStats(ObjectMap<Item, ExportStat>) state from SectorInfo.java."
     }
   },
   "version": 1

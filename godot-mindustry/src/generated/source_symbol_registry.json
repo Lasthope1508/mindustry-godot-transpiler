@@ -251466,6 +251466,486 @@
         "test_reference_graph_and_actual_c08_world_raycast"
       ],
       "runtime_proof": "/root/C08WorldRaycastProof"
+    },
+    "source_sector_info_handle_core_item_input.core_deltas": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_core_item_state",
+      "godot_symbol": "source_sector_info_handle_core_item_input.core_deltas",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleCoreItem(Item, int)",
+      "java_expr": "        if(coreDeltas == null) coreDeltas = new int[content.items().size];",
+      "rule": "Core deltas array; empty array stands for the null field Java lazily allocates.",
+      "tests": [
+        "test_c08_sector_info_handle_core_item_registration",
+        "test_all_c08_sector_info_handle_core_item_input_evidence_is_exact",
+        "test_sector_info_handle_core_item_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_core_item"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleCoreItemProof"
+    },
+    "source_sector_info_handle_core_item_input.items_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_core_item_state",
+      "godot_symbol": "source_sector_info_handle_core_item_input.items_size",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleCoreItem(Item, int)",
+      "java_expr": "        if(coreDeltas == null) coreDeltas = new int[content.items().size];",
+      "rule": "content.items().size, the allocation length when coreDeltas is null.",
+      "tests": [
+        "test_c08_sector_info_handle_core_item_registration",
+        "test_all_c08_sector_info_handle_core_item_input_evidence_is_exact",
+        "test_sector_info_handle_core_item_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_core_item"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleCoreItemProof"
+    },
+    "source_sector_info_handle_core_item_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_core_item_state",
+      "godot_symbol": "source_sector_info_handle_core_item_input.item_id",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleCoreItem(Item, int)",
+      "java_expr": "    public void handleCoreItem(Item item, int amount){",
+      "rule": "item.id index into the deltas array.",
+      "tests": [
+        "test_c08_sector_info_handle_core_item_registration",
+        "test_all_c08_sector_info_handle_core_item_input_evidence_is_exact",
+        "test_sector_info_handle_core_item_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_core_item"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleCoreItemProof"
+    },
+    "source_sector_info_handle_core_item_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_core_item_state",
+      "godot_symbol": "source_sector_info_handle_core_item_input.amount",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleCoreItem(Item, int)",
+      "java_expr": "        coreDeltas[item.id] += amount;",
+      "rule": "Signed amount added to the delta slot.",
+      "tests": [
+        "test_c08_sector_info_handle_core_item_registration",
+        "test_all_c08_sector_info_handle_core_item_input_evidence_is_exact",
+        "test_sector_info_handle_core_item_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_core_item"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleCoreItemProof"
+    },
+    "source_sector_info_handle_core_item_result.core_deltas": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_core_item_state",
+      "godot_symbol": "source_sector_info_handle_core_item_result.core_deltas",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleCoreItem(Item, int)",
+      "java_expr": "        coreDeltas[item.id] += amount;",
+      "rule": "Updated deltas array (copy; input not mutated).",
+      "tests": [
+        "test_c08_sector_info_handle_core_item_registration",
+        "test_all_c08_sector_info_handle_core_item_input_evidence_is_exact",
+        "test_sector_info_handle_core_item_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_core_item"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleCoreItemProof"
+    },
+    "source_sector_info_handle_core_item_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_core_item_state",
+      "godot_symbol": "source_sector_info_handle_core_item_result.throws",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleCoreItem(Item, int)",
+      "java_expr": "        coreDeltas[item.id] += amount;",
+      "rule": "True when item.id is out of bounds (Java ArrayIndexOutOfBounds after any allocation).",
+      "tests": [
+        "test_c08_sector_info_handle_core_item_registration",
+        "test_all_c08_sector_info_handle_core_item_input_evidence_is_exact",
+        "test_sector_info_handle_core_item_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_core_item"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleCoreItemProof"
+    },
+    "source_sector_info_handle_production_input.production_deltas": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_production_state",
+      "godot_symbol": "source_sector_info_handle_production_input.production_deltas",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleProduction(Item, int)",
+      "java_expr": "        if(productionDeltas == null) productionDeltas = new int[content.items().size];",
+      "rule": "Production deltas array; empty array stands for the null field Java lazily allocates.",
+      "tests": [
+        "test_c08_sector_info_handle_production_registration",
+        "test_all_c08_sector_info_handle_production_input_evidence_is_exact",
+        "test_sector_info_handle_production_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_production"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleProductionProof"
+    },
+    "source_sector_info_handle_production_input.items_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_production_state",
+      "godot_symbol": "source_sector_info_handle_production_input.items_size",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleProduction(Item, int)",
+      "java_expr": "        if(productionDeltas == null) productionDeltas = new int[content.items().size];",
+      "rule": "content.items().size, the allocation length when productionDeltas is null.",
+      "tests": [
+        "test_c08_sector_info_handle_production_registration",
+        "test_all_c08_sector_info_handle_production_input_evidence_is_exact",
+        "test_sector_info_handle_production_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_production"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleProductionProof"
+    },
+    "source_sector_info_handle_production_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_production_state",
+      "godot_symbol": "source_sector_info_handle_production_input.item_id",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleProduction(Item, int)",
+      "java_expr": "    public void handleProduction(Item item, int amount){",
+      "rule": "item.id index into the deltas array.",
+      "tests": [
+        "test_c08_sector_info_handle_production_registration",
+        "test_all_c08_sector_info_handle_production_input_evidence_is_exact",
+        "test_sector_info_handle_production_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_production"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleProductionProof"
+    },
+    "source_sector_info_handle_production_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_production_state",
+      "godot_symbol": "source_sector_info_handle_production_input.amount",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleProduction(Item, int)",
+      "java_expr": "        productionDeltas[item.id] += amount;",
+      "rule": "Signed amount added to the delta slot.",
+      "tests": [
+        "test_c08_sector_info_handle_production_registration",
+        "test_all_c08_sector_info_handle_production_input_evidence_is_exact",
+        "test_sector_info_handle_production_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_production"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleProductionProof"
+    },
+    "source_sector_info_handle_production_result.production_deltas": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_production_state",
+      "godot_symbol": "source_sector_info_handle_production_result.production_deltas",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleProduction(Item, int)",
+      "java_expr": "        productionDeltas[item.id] += amount;",
+      "rule": "Updated deltas array (copy; input not mutated).",
+      "tests": [
+        "test_c08_sector_info_handle_production_registration",
+        "test_all_c08_sector_info_handle_production_input_evidence_is_exact",
+        "test_sector_info_handle_production_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_production"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleProductionProof"
+    },
+    "source_sector_info_handle_production_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_production_state",
+      "godot_symbol": "source_sector_info_handle_production_result.throws",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleProduction(Item, int)",
+      "java_expr": "        productionDeltas[item.id] += amount;",
+      "rule": "True when item.id is out of bounds (Java ArrayIndexOutOfBounds after any allocation).",
+      "tests": [
+        "test_c08_sector_info_handle_production_registration",
+        "test_all_c08_sector_info_handle_production_input_evidence_is_exact",
+        "test_sector_info_handle_production_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_production"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleProductionProof"
+    },
+    "source_sector_info_handle_item_export_stack_input.export": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_export_stack_state",
+      "godot_symbol": "source_sector_info_handle_item_export_stack_input.export",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemExport(ItemStack)",
+      "java_expr": "        handleItemExport(stack.item, stack.amount);",
+      "rule": "Export stat entries {item,counter,mean,loaded,means,added,last} in frame-supplied map order.",
+      "tests": [
+        "test_c08_sector_info_handle_item_export_stack_registration",
+        "test_all_c08_sector_info_handle_item_export_stack_input_evidence_is_exact",
+        "test_sector_info_handle_item_export_stack_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_export_stack"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportStackProof"
+    },
+    "source_sector_info_handle_item_export_stack_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_export_stack_state",
+      "godot_symbol": "source_sector_info_handle_item_export_stack_input.item_id",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemExport(ItemStack)",
+      "java_expr": "        handleItemExport(stack.item, stack.amount);",
+      "rule": "stack.item.id.",
+      "tests": [
+        "test_c08_sector_info_handle_item_export_stack_registration",
+        "test_all_c08_sector_info_handle_item_export_stack_input_evidence_is_exact",
+        "test_sector_info_handle_item_export_stack_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_export_stack"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportStackProof"
+    },
+    "source_sector_info_handle_item_export_stack_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_export_stack_state",
+      "godot_symbol": "source_sector_info_handle_item_export_stack_input.amount",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemExport(ItemStack)",
+      "java_expr": "        handleItemExport(stack.item, stack.amount);",
+      "rule": "stack.amount.",
+      "tests": [
+        "test_c08_sector_info_handle_item_export_stack_registration",
+        "test_all_c08_sector_info_handle_item_export_stack_input_evidence_is_exact",
+        "test_sector_info_handle_item_export_stack_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_export_stack"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportStackProof"
+    },
+    "source_sector_info_handle_item_export_stack_result.export": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_export_stack_state",
+      "godot_symbol": "source_sector_info_handle_item_export_stack_result.export",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemExport(ItemStack)",
+      "java_expr": "        handleItemExport(stack.item, stack.amount);",
+      "rule": "Updated export entries from the sibling handleItemExport(Item, int) port.",
+      "tests": [
+        "test_c08_sector_info_handle_item_export_stack_registration",
+        "test_all_c08_sector_info_handle_item_export_stack_input_evidence_is_exact",
+        "test_sector_info_handle_item_export_stack_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_export_stack"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportStackProof"
+    },
+    "source_sector_info_handle_item_export_stack_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_export_stack_state",
+      "godot_symbol": "source_sector_info_handle_item_export_stack_result.throws",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemExport(ItemStack)",
+      "java_expr": "        handleItemExport(stack.item, stack.amount);",
+      "rule": "Always false for a valid frame (null stack is not framed).",
+      "tests": [
+        "test_c08_sector_info_handle_item_export_stack_registration",
+        "test_all_c08_sector_info_handle_item_export_stack_input_evidence_is_exact",
+        "test_sector_info_handle_item_export_stack_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_export_stack"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportStackProof"
+    },
+    "source_sector_info_handle_item_export_input.export": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_export_state",
+      "godot_symbol": "source_sector_info_handle_item_export_input.export",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemExport(Item, int)",
+      "java_expr": "        export.get(item, ExportStat::new).counter += amount;",
+      "rule": "Export stat entries {item,counter,mean,loaded,means,added,last} in frame-supplied map order.",
+      "tests": [
+        "test_c08_sector_info_handle_item_export_registration",
+        "test_all_c08_sector_info_handle_item_export_input_evidence_is_exact",
+        "test_sector_info_handle_item_export_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_export"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportProof"
+    },
+    "source_sector_info_handle_item_export_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_export_state",
+      "godot_symbol": "source_sector_info_handle_item_export_input.item_id",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemExport(Item, int)",
+      "java_expr": "    public void handleItemExport(Item item, int amount){",
+      "rule": "item.id key of the export map.",
+      "tests": [
+        "test_c08_sector_info_handle_item_export_registration",
+        "test_all_c08_sector_info_handle_item_export_input_evidence_is_exact",
+        "test_sector_info_handle_item_export_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_export"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportProof"
+    },
+    "source_sector_info_handle_item_export_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_export_state",
+      "godot_symbol": "source_sector_info_handle_item_export_input.amount",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemExport(Item, int)",
+      "java_expr": "        export.get(item, ExportStat::new).counter += amount;",
+      "rule": "Signed amount added to the float counter.",
+      "tests": [
+        "test_c08_sector_info_handle_item_export_registration",
+        "test_all_c08_sector_info_handle_item_export_input_evidence_is_exact",
+        "test_sector_info_handle_item_export_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_export"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportProof"
+    },
+    "source_sector_info_handle_item_export_result.export": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_export_state",
+      "godot_symbol": "source_sector_info_handle_item_export_result.export",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemExport(Item, int)",
+      "java_expr": "        export.get(item, ExportStat::new).counter += amount;",
+      "rule": "Updated export entries (get-or-new ExportStat appended when absent).",
+      "tests": [
+        "test_c08_sector_info_handle_item_export_registration",
+        "test_all_c08_sector_info_handle_item_export_input_evidence_is_exact",
+        "test_sector_info_handle_item_export_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_export"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportProof"
+    },
+    "source_sector_info_handle_item_export_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_export_state",
+      "godot_symbol": "source_sector_info_handle_item_export_result.throws",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemExport(Item, int)",
+      "java_expr": "        export.get(item, ExportStat::new).counter += amount;",
+      "rule": "Always false for a valid frame.",
+      "tests": [
+        "test_c08_sector_info_handle_item_export_registration",
+        "test_all_c08_sector_info_handle_item_export_input_evidence_is_exact",
+        "test_sector_info_handle_item_export_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_export"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportProof"
+    },
+    "source_sector_info_handle_item_import_input.imports": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_import_state",
+      "godot_symbol": "source_sector_info_handle_item_import_input.imports",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemImport(Item, int)",
+      "java_expr": "        imports.get(item, ExportStat::new).counter += amount;",
+      "rule": "Import stat entries {item,counter,mean,loaded,means,added,last} in frame-supplied map order.",
+      "tests": [
+        "test_c08_sector_info_handle_item_import_registration",
+        "test_all_c08_sector_info_handle_item_import_input_evidence_is_exact",
+        "test_sector_info_handle_item_import_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_import"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemImportProof"
+    },
+    "source_sector_info_handle_item_import_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_import_state",
+      "godot_symbol": "source_sector_info_handle_item_import_input.item_id",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemImport(Item, int)",
+      "java_expr": "    public void handleItemImport(Item item, int amount){",
+      "rule": "item.id key of the imports map.",
+      "tests": [
+        "test_c08_sector_info_handle_item_import_registration",
+        "test_all_c08_sector_info_handle_item_import_input_evidence_is_exact",
+        "test_sector_info_handle_item_import_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_import"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemImportProof"
+    },
+    "source_sector_info_handle_item_import_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_import_state",
+      "godot_symbol": "source_sector_info_handle_item_import_input.amount",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemImport(Item, int)",
+      "java_expr": "        imports.get(item, ExportStat::new).counter += amount;",
+      "rule": "Signed amount added to the float counter.",
+      "tests": [
+        "test_c08_sector_info_handle_item_import_registration",
+        "test_all_c08_sector_info_handle_item_import_input_evidence_is_exact",
+        "test_sector_info_handle_item_import_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_import"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemImportProof"
+    },
+    "source_sector_info_handle_item_import_result.imports": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_import_state",
+      "godot_symbol": "source_sector_info_handle_item_import_result.imports",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemImport(Item, int)",
+      "java_expr": "        imports.get(item, ExportStat::new).counter += amount;",
+      "rule": "Updated import entries (get-or-new ExportStat appended when absent).",
+      "tests": [
+        "test_c08_sector_info_handle_item_import_registration",
+        "test_all_c08_sector_info_handle_item_import_input_evidence_is_exact",
+        "test_sector_info_handle_item_import_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_import"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemImportProof"
+    },
+    "source_sector_info_handle_item_import_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_handle_item_import_state",
+      "godot_symbol": "source_sector_info_handle_item_import_result.throws",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.handleItemImport(Item, int)",
+      "java_expr": "        imports.get(item, ExportStat::new).counter += amount;",
+      "rule": "Always false for a valid frame.",
+      "tests": [
+        "test_c08_sector_info_handle_item_import_registration",
+        "test_all_c08_sector_info_handle_item_import_input_evidence_is_exact",
+        "test_sector_info_handle_item_import_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_import"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemImportProof"
+    },
+    "source_sector_info_update_stats_input.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_stats_state",
+      "godot_symbol": "source_sector_info_update_stats_input.stats",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.updateStats(ObjectMap<Item, ExportStat>)",
+      "java_expr": "    void updateStats(ObjectMap<Item, ExportStat> map){",
+      "rule": "Stat entries {item,counter,mean,loaded,means,added,last} in frame-supplied ObjectMap iteration order; means is the WindowedMean(60) values array, added/last its addedValues/lastValue.",
+      "tests": [
+        "test_c08_sector_info_update_stats_registration",
+        "test_all_c08_sector_info_update_stats_input_evidence_is_exact",
+        "test_sector_info_update_stats_state",
+        "test_reference_graph_and_actual_c08_sector_info_update_stats"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateStatsProof"
+    },
+    "source_sector_info_update_stats_result.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_stats_state",
+      "godot_symbol": "source_sector_info_update_stats_result.stats",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.updateStats(ObjectMap<Item, ExportStat>)",
+      "java_expr": "        map.each((item, stat) -> {",
+      "rule": "Updated entries in input order: fill-if-unloaded, add max(counter,0), counter reset, mean = rawMean.",
+      "tests": [
+        "test_c08_sector_info_update_stats_registration",
+        "test_all_c08_sector_info_update_stats_input_evidence_is_exact",
+        "test_sector_info_update_stats_state",
+        "test_reference_graph_and_actual_c08_sector_info_update_stats"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateStatsProof"
+    },
+    "source_sector_info_update_stats_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_stats_state",
+      "godot_symbol": "source_sector_info_update_stats_result.throws",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.updateStats(ObjectMap<Item, ExportStat>)",
+      "java_expr": "    void updateStats(ObjectMap<Item, ExportStat> map){",
+      "rule": "Always false for a valid frame.",
+      "tests": [
+        "test_c08_sector_info_update_stats_registration",
+        "test_all_c08_sector_info_update_stats_input_evidence_is_exact",
+        "test_sector_info_update_stats_state",
+        "test_reference_graph_and_actual_c08_sector_info_update_stats"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateStatsProof"
     }
   },
   "version": 1

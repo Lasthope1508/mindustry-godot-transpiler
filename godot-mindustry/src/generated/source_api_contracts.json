@@ -119390,6 +119390,222 @@
       ],
       "runtime_proof": "/root/C08WorldRaycastProof",
       "rule": "Source-backed World.raycast(int, int, int, int, Raycaster) state from World.java."
+    },
+    "SourceSectorInfoState.source_sector_info_handle_core_item_state": {
+      "status": "active",
+      "source_slice": "N2716",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.handleCoreItem(Item, int)",
+      "params": [
+        {
+          "name": "core_deltas",
+          "type": "Array",
+          "schema": "source_sector_info_handle_core_item_input.core_deltas"
+        },
+        {
+          "name": "items_size",
+          "type": "int",
+          "schema": "source_sector_info_handle_core_item_input.items_size"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_sector_info_handle_core_item_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_sector_info_handle_core_item_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "core_deltas",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_sector_info_handle_core_item_registration",
+        "test_all_c08_sector_info_handle_core_item_input_evidence_is_exact",
+        "test_sector_info_handle_core_item_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_core_item"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleCoreItemProof",
+      "rule": "Source-backed SectorInfo.handleCoreItem(Item, int) state from SectorInfo.java."
+    },
+    "SourceSectorInfoState.source_sector_info_handle_production_state": {
+      "status": "active",
+      "source_slice": "N2716",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.handleProduction(Item, int)",
+      "params": [
+        {
+          "name": "production_deltas",
+          "type": "Array",
+          "schema": "source_sector_info_handle_production_input.production_deltas"
+        },
+        {
+          "name": "items_size",
+          "type": "int",
+          "schema": "source_sector_info_handle_production_input.items_size"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_sector_info_handle_production_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_sector_info_handle_production_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "production_deltas",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_sector_info_handle_production_registration",
+        "test_all_c08_sector_info_handle_production_input_evidence_is_exact",
+        "test_sector_info_handle_production_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_production"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleProductionProof",
+      "rule": "Source-backed SectorInfo.handleProduction(Item, int) state from SectorInfo.java."
+    },
+    "SourceSectorInfoState.source_sector_info_handle_item_export_stack_state": {
+      "status": "active",
+      "source_slice": "N2716",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.handleItemExport(ItemStack)",
+      "params": [
+        {
+          "name": "export",
+          "type": "Array",
+          "schema": "source_sector_info_handle_item_export_stack_input.export"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_sector_info_handle_item_export_stack_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_sector_info_handle_item_export_stack_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "export",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_sector_info_handle_item_export_stack_registration",
+        "test_all_c08_sector_info_handle_item_export_stack_input_evidence_is_exact",
+        "test_sector_info_handle_item_export_stack_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_export_stack"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportStackProof",
+      "rule": "Source-backed SectorInfo.handleItemExport(ItemStack) state from SectorInfo.java."
+    },
+    "SourceSectorInfoState.source_sector_info_handle_item_export_state": {
+      "status": "active",
+      "source_slice": "N2716",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.handleItemExport(Item, int)",
+      "params": [
+        {
+          "name": "export",
+          "type": "Array",
+          "schema": "source_sector_info_handle_item_export_input.export"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_sector_info_handle_item_export_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_sector_info_handle_item_export_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "export",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_sector_info_handle_item_export_registration",
+        "test_all_c08_sector_info_handle_item_export_input_evidence_is_exact",
+        "test_sector_info_handle_item_export_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_export"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemExportProof",
+      "rule": "Source-backed SectorInfo.handleItemExport(Item, int) state from SectorInfo.java."
+    },
+    "SourceSectorInfoState.source_sector_info_handle_item_import_state": {
+      "status": "active",
+      "source_slice": "N2716",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.handleItemImport(Item, int)",
+      "params": [
+        {
+          "name": "imports",
+          "type": "Array",
+          "schema": "source_sector_info_handle_item_import_input.imports"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_sector_info_handle_item_import_input.item_id"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_sector_info_handle_item_import_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "imports",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_sector_info_handle_item_import_registration",
+        "test_all_c08_sector_info_handle_item_import_input_evidence_is_exact",
+        "test_sector_info_handle_item_import_state",
+        "test_reference_graph_and_actual_c08_sector_info_handle_item_import"
+      ],
+      "runtime_proof": "/root/C08SectorInfoHandleItemImportProof",
+      "rule": "Source-backed SectorInfo.handleItemImport(Item, int) state from SectorInfo.java."
+    },
+    "SourceSectorInfoState.source_sector_info_update_stats_state": {
+      "status": "active",
+      "source_slice": "N2716",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.updateStats(ObjectMap<Item, ExportStat>)",
+      "params": [
+        {
+          "name": "stats",
+          "type": "Array",
+          "schema": "source_sector_info_update_stats_input.stats"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stats",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_sector_info_update_stats_registration",
+        "test_all_c08_sector_info_update_stats_input_evidence_is_exact",
+        "test_sector_info_update_stats_state",
+        "test_reference_graph_and_actual_c08_sector_info_update_stats"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateStatsProof",
+      "rule": "Source-backed SectorInfo.updateStats(ObjectMap<Item, ExportStat>) state from SectorInfo.java."
     }
   },
   "policy": {
